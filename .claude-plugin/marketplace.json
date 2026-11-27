@@ -1,0 +1,17 @@
+{
+  "name": "artemis",
+  "owner": {
+    "name": "Tessa Kriesel",
+    "url": "https://github.com/tessak22"
+  },
+  "metadata": {
+    "description": "Artemis, the agentic marketing layer for Quiver."
+  },
+  "plugins": [
+    {
+      "name": "artemis",
+      "description": "Developer-marketing skills that read and write a Quiver Hosted workspace and end in decisions a person approves.",
+      "source": "./"
+    }
+  ]
+}

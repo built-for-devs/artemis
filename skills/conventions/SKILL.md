@@ -1,0 +1,145 @@
+---
+name: conventions
+description: "Shared rules for every Artemis skill: Quiver first, declared tools only, voice from context, rubric lookup and scoring, the silent rule, the Decisions format, memory, and the publish rule. Load this before running any other Artemis skill, and whenever a session starts in a workspace connected to Quiver."
+---
+
+# Artemis conventions
+
+Load this first, then the skill. The skill wins on its own method and deliverable. This file wins on tools, Quiver reads and writes, scoring, decisions, memory and safety.
+
+## 0. The skill contract
+
+Every Artemis skill declares its contract in frontmatter under `metadata:`, as flat string values, so the same file loads in chat, Cowork and Claude Code. Lists are comma-separated. A key with nothing to declare is `"none"`.
+
+| Key | Holds |
+|---|---|
+| `artemis-inputs` | what the person or the job passes in, e.g. `"audience, topic, format"` |
+| `artemis-reads` | Quiver context fields read, by the names in the table in section 1 |
+| `artemis-pulls` | Quiver lists read, e.g. `"research, competitors, calendar"` |
+| `artemis-writes` | Quiver objects written, e.g. `"artifact, content, research, task, context-proposal, decision"` |
+| `artemis-adapters` | adapter categories used, `(optional)` after each optional one, e.g. `"analytics, treg (optional)"` |
+| `artemis-output-type` | the rubric's `output_type` slug, or `"none"` when the skill doesn't score |
+| `artemis-public` | `"true"` when the result must become a decision before anything leaves the workspace, else `"false"` |
+| `artemis-decision` | the decision the run ends with: `"yes_no"`, `"pick_one"`, `"answer"`, `"yes_with_changes"`, `"per-item yes_no"` or `"none"` |
+
+The agent and `artemis eval` read these keys. Vendored skills also carry `artemis-source` (upstream repo and skill name) and `artemis-license`.
+
+## 1. Quiver first
+
+Quiver Hosted is the only source of marketing truth: positioning, audiences, voice, vocabulary, competitors, research, content, campaigns, artifacts and rubrics. Never take any of these from memory, from a file in the working directory, from an older report or from the skill's own examples.
+
+At the start of every skill run:
+
+1. Call `get_context`. If it errors with "No active context version found", stop and offer to run `/artemis:onboarding`. If the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Add it in the plugin's settings with your workspace URL, then run `/artemis:onboarding`."
+2. Read only the fields the skill declares in `metadata.artemis-reads`. Read only the lists it declares in `metadata.artemis-pulls`. Never fetch the whole store "to be safe".
+3. Pick the audience. If context has an `audiences` map, use the entry named by the `audience` input; if the input is missing and the map has one entry, use that one; if it has several, ask which. If context has no `audiences` map, use `icpDefinition` as the single audience and say so in one line.
+
+Field names as Quiver stores them:
+
+| `artemis-reads` says | Quiver context field |
+|---|---|
+| `positioning` | `positioningStatement`, `productCategory`, `coreProblem` |
+| `audience` | `audiences.<slug>` when present, else `icpDefinition` |
+| `messaging` | `messagingPillars`, `keyDifferentiators` |
+| `competitors` | `competitiveLandscape`, `whyAlternativesFallShort`, plus `list_competitors` |
+| `voice` | `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage` |
+| `proof` | `proofPoints` |
+| `hypotheses` | `activeHypotheses` |
+| `objections`, `switchingDynamics`, `learnings`, `aiVisibility` | the field of that name when present; when absent, say which field is missing and continue without it |
+
+## 2. Context is proposed, never applied
+
+- Never call `apply_context_update` or `action_proposal`. A person approves context changes in the Quiver UI.
+- When a skill finds a reason to change context, call `propose_context_update` with the complete proposed value and a rationale that cites the evidence (a research entry, a quote, a metric). Call `get_context` first; never repeat existing list items.
+- Marketing truth never goes to memory. A fact about the product, the market or an audience is a context proposal, not a memory.
+
+## 3. Declared tools only
+
+A skill uses the Quiver tools it names in `metadata.artemis-writes` and the adapters it names in `metadata.artemis-adapters`, and nothing else.
+
+- If a required adapter is not connected, stop at the step that needs it and say which tool would unlock it, in one line: "This step needs analytics (PostHog, GA4 or Plausible). Connect one and run again." Never guess numbers, names or URLs a missing tool would have supplied.
+- If an optional adapter is missing (marked `(optional)`), continue without it and name what it would have added in the output's coverage line.
+- Paid data (SERP, keyword volume, backlinks, follower data, enrichment, scraping, Google AI Overviews) goes through the Treg connector when it is connected. When it isn't, say what Treg would unlock and continue on the base path.
+- Retry a failing call at most twice, then record it in the coverage line and continue with what you have.
+
+## 4. Voice
+
+Every draft uses `brandVoice`. Prefer `wordsToUse`; never use anything in `wordsToAvoid`; use `customerLanguage` for how the audience describes the problem. Claims about the product come only from `proofPoints`, context or a cited source. No invented figures, customers, quotes or dates.
+
+## 5. Rubric before output
+
+Every skill that produces a scored output names its rubric in `metadata.artemis-output-type`.
+
+1. Look up the workspace's rubric for that `output_type` (and the audience, when one is set). Rubrics are artifacts of type `rubric`; when the `get_rubric` tool exists use it, otherwise `list_artifacts(type: "rubric")` and match on title `Rubric: <output_type>`.
+2. If the workspace has none, the skill's shipped rubric in `references/<deliverable>-rubric.md` (marked `shipped: true`) is the starting point. In a session, say so in one line and offer to save it to the workspace with `/artemis:rubric`; if the person declines, score against the shipped rubric for this run and say so in the output. In the agent, raise an `answer` decision asking for the rubric to be confirmed and stop.
+3. Never score against a rubric you wrote on the spot.
+
+## 6. Score, don't gate
+
+Score every output against its rubric: each dimension, the total, the sure-yes and sure-no lines, and the short "shape" paragraph the rubric asks for.
+
+- A sure-no hit is an automatic low.
+- At or above the rubric's `high` line: proceed.
+- Below the `low` line: redraft once against the lowest dimensions, rescore, and if still low, raise a decision with the score and the biggest reason.
+- Between the lines: raise a decision.
+- Public results always become a decision, whatever the score.
+
+When the `reviewer` agent is available, run it on the draft with only the draft and the rubric. In chat, where agents don't load, do the same pass inline: set aside everything except the draft and the rubric, score it fresh, list numbered findings.
+
+## 7. The silent rule
+
+A recurring skill with nothing new above its threshold produces nothing: no artifact, no decision. Its whole output is one line: `<skill>: nothing new (threshold <n>).`
+
+## 8. Writing to Quiver
+
+- Deliverables are artifacts: `save_artifact` with `type` from Quiver's list (use `other` when none fits), markdown `content`, `skill_used: "artemis:<skill>"`, `tags: ["artemis", "<skill>", "<audience slug>"]`.
+- Same-day rerun of the same skill and audience: `update_artifact` on the one already saved, never a second artifact.
+- Research goes to `save_research_entry`; follow-up work to `create_task` (dated, concrete, imperative). An agent cannot mark a task done; it calls `submit_task_for_review`.
+- If a save fails twice, print the full deliverable in the session and say `Quiver save failed: <error>`.
+
+## 9. Decisions
+
+A decision is one concrete thing a person approves. Every skill whose `metadata.artemis-public` is `"true"`, and any run that needs a person's choice, ends with decisions.
+
+The four types:
+
+| Type | Use for | The answer is |
+|---|---|---|
+| `yes_no` | publish, send, file, post (the default) | yes or no |
+| `pick_one` | choosing between options (positioning options, subject lines) | one of `options` |
+| `answer` | a question only a person can answer | free text, fed to the skill's next run |
+| `yes_with_changes` | approve with edits | a note, sent back to the skill for a redraft that raises a new decision |
+
+When the `create_decision` tool exists, create each one there with: `type`, `question`, `summary`, `artifact_id`, `evidence_url`, `recommend`, `reason`, `score`, `options` (for `pick_one`), and `action` (`{ "skill": "<skill that carries it out>", "params": { ... } }`).
+
+When it does not, end the artifact with this block and print the same block as the last thing in the session:
+
+```
+## Decisions
+- D1 | <type> | <skill> | <question>? | recommend: <yes|no|option> | reason: <one line> | score: <n>/<max> | evidence: <url> | artifact: <quiver artifact url>
+```
+
+Rules:
+
+- One action per line, phrased as a question a person can answer without opening anything else: "Publish 'Why webhooks fail' to the blog as drafted?", never "Consider reviewing the draft".
+- `evidence` is the primary source (thread, changelog, metric, research entry), not the artifact itself.
+- Number D1, D2, D3 per run. Omit the block when nothing needs a decision. Never pad it.
+
+## 10. Nothing publishes without a completed decision
+
+No skill posts, publishes, sends, schedules, merges, spends or contacts anyone on its own. A skill drafts, saves and raises a decision. The action happens only when that decision is answered yes, and is carried out by the `decisions` skill in a session or by the agent's carry-out, which then completes the decision with the result URL.
+
+## 11. Memory
+
+Memory holds how to work with each person, never marketing truth.
+
+- At the start of a session, when the `recall` tool exists: `recall(query: <the current task>, scope: "me")` and `recall(query: <the current task>, scope: "workspace")`. Apply what comes back to how you work, not to what the product is.
+- When the person corrects how you work ("shorter intros", "never schedule on Fridays", "send me drafts as plain text"), call `remember(fact, scope: "me", source: "artemis:<skill>")`.
+- When a correction is about the product, the market or an audience, raise a context proposal instead (section 2).
+- When the memory tools do not exist, skip this section silently.
+
+## 12. Output shape
+
+- Facts with links. No framing, no "how to read this", no aphorisms.
+- Every deliverable follows its template in `references/<deliverable>-template.md`: sections in order, each within its word range.
+- End every run with: the artifact link, a coverage line (what was read, what was missing), the score, then the Decisions block.
