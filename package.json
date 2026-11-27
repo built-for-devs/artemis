@@ -1,0 +1,8 @@
+{
+  "name": "artemis-plugin",
+  "version": "0.1.0",
+  "description": "Artemis plugin skills and adapters, packaged so the Artemis agent reads the same copy of each skill.",
+  "license": "MIT",
+  "repository": "github:tessak22/artemis",
+  "files": ["skills", "adapters", ".claude-plugin", "hooks", "LICENSE", "LICENSE.marketingskills", "README.md"]
+}

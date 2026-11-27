@@ -2,11 +2,23 @@
   "name": "artemis",
   "version": "0.1.0",
   "description": "The agentic marketing layer for Quiver: skills for developer marketing that read and write a Quiver Hosted workspace, score every output against a rubric, and end in decisions a person approves.",
-  "author": { "name": "Tessa Kriesel", "url": "https://github.com/tessak22" },
+  "author": {
+    "name": "Tessa Kriesel",
+    "url": "https://github.com/tessak22"
+  },
   "homepage": "https://github.com/tessak22/artemis",
   "repository": "https://github.com/tessak22/artemis",
   "license": "MIT",
-  "keywords": ["marketing", "developer-marketing", "devrel", "quiver", "gtm"],
-  "skills": "./skills",
+  "keywords": [
+    "marketing",
+    "developer-marketing",
+    "devrel",
+    "quiver",
+    "gtm"
+  ],
+  "skills": [
+    "./skills",
+    "./adapters"
+  ],
   "hooks": "./hooks/session-start.json"
 }
