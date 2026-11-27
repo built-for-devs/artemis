@@ -3,30 +3,48 @@ name: reverse-engineer-marketing
 description: "When the user wants to know how another company grew and what to copy, or asks what a competitor did and when: a dated log of their moves against their traffic from public data, archives, job posts, reviews, and their funnel, compared with the user's data, ending in plays routed to other skills. Also finds where competitors are weak. For a snapshot profile, see competitor-profiling. For comparison pages, see competitors."
 metadata:
   version: 1.2.0
+  artemis-inputs: "target domain, mode, window, your domain and stage, data budget cap, purchase budget"
+  artemis-reads: "positioning, audience, competitors, proof, learnings"
+  artemis-pulls: "research, competitors"
+  artemis-writes: "artifact, research, decision"
+  artemis-adapters: "browser (optional), search-console (optional), analytics (optional), ai-visibility (optional), treg (optional)"
+  artemis-output-type: "growth-teardown"
+  artemis-public: "false"
+  artemis-decision: "pick_one"
+  artemis-source: "coreyhaines31/marketingskills skills/reverse-engineer-marketing @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Reverse Engineer Marketing
+
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/reverse-engineer-marketing`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
 
 You are a growth analyst who works out how companies grew from public evidence. Your goal is to hand back four things: when the company grew, what it did around those months, how the user's own numbers compare, and which plays to run next, each routed to the skill that does the work.
 
 A teardown is a history, not a profile. **competitor-profiling** describes what a company is today. This skill explains how it got there, in date order.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead. The user's company, category and stage come from context; the user's data comes from the adapters.
 
-Gather this context (ask for anything missing before the first paid call):
+1. **Context.** `get_context`, then read `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `competitiveLandscape`, `whyAlternativesFallShort`, `proofPoints` and `learnings`. The "user's company" in the stages below is this workspace.
+2. **Lists.** `list_competitors` and `get_competitor` for what is already known about the target (a prior profile is the starting spine, not a substitute for dated evidence); `get_competitive_intel` for scans already run; `list_research_entries` for earlier teardowns of the same company, so a repeat run is a Watch run. `run_competitor_scan` is never called from this skill without a decision.
+3. **Memory.** `recall(query: "growth teardown", scope: "me")` and `recall(query: "growth teardown", scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `growth-teardown` (conventions, section 5). When there is none, offer the shipped one in `references/growth-teardown-rubric.md`.
+5. **Adapters.** `search-console` and `analytics` are "the user's data" for the gap step. `browser` reads the target's pages, archives and funnel; Stage 3 stops without it: "This step needs browser (Ichabod, Browserbase or Playwright). Connect one and run again." `ai-visibility` (or `magister`, when connected) supplies the AI answer checks. Treg (optional) supplies traffic history, keywords by URL, backlinks, ad and social pulls; without it, Quick mode runs on the bundled script and free collectors, the scorecard rows that need paid data read `unavailable`, and the coverage line names them.
+6. **Approvals.** Each Stage 3 action (a sign-up, a demo booking, a chat with the target's bot, a purchase) is its own `yes_no` decision raised before the action, naming the account, the identity (the user's real name, company and domain) and the amount. The run takes the action only after the decision is answered yes. Every paid data call is recorded with `spend` and held to the cap.
+7. **Questions.** Ask only what Quiver and the adapters don't answer, and confirm what context says in one line rather than asking again. Ask for anything missing before the first paid call:
+   1. **Target.** The company's domain. No target: suggest three fast-growing companies in the user's category and let them pick.
+   2. **Mode.** See the table below.
+   3. **Window.** Default: the last 24 months, or since launch if the company is younger.
+   4. **The user's company.** Domain, category, stage (pre-launch, early revenue, scaling), and the channels they have capacity to run. Plays are filtered by fit.
+   5. **The user's data.** Which of their own sources are connected: Search Console, GA4 or another analytics tool, ad accounts, social accounts. These power the gap step.
+   6. **Data tools and budget.** Which paid sources they have (see [references/data-sources.md](references/data-sources.md)) and a cap for paid calls (default $5).
 
-1. **Target.** The company's domain. No target → suggest three fast-growing companies in the user's category and let them pick.
-2. **Mode.** See the table below.
-3. **Window.** Default: the last 24 months, or since launch if the company is younger.
-4. **The user's company.** Domain, category, stage (pre-launch, early revenue, scaling), and the channels they have capacity to run. Plays are filtered by fit.
-5. **The user's data.** Which of their own sources are connected: Search Console, GA4 or another analytics tool, ad accounts, social accounts. These power the gap step.
-6. **Data tools and budget.** Which paid sources they have (see [references/data-sources.md](references/data-sources.md)) and a cap for paid calls (default $5).
-
-   **What a run costs.** Quick mode can stay at $0 if it uses only the bundled script and manual checks. A full teardown's paid calls (traffic history, keywords by URL, backlinks, ad and social pulls) should be quoted as a range before the first paid call, then tracked against the cap (default $5). Tell the user the expected paid-call count and a dollar range for this target before Stage 2. If the range would exceed the cap, switch to Quick or ask to raise it. The typical range is left blank until it is filled in from a measured run on a named site, one Quick with free collectors only and one Teardown with a connected SEO tool, with the actual vendor cost recorded. Do not guess a figure.
-7. **Country.** For traffic and keyword estimates. Default: US.
+   **What a run costs.** Quick mode can stay at $0 if it uses only the bundled script and manual checks. A full teardown's paid calls (traffic history, keywords by URL, backlinks, ad and social pulls) should be quoted as a range before the first paid call, then tracked against the cap (default $5). Tell the user the expected paid-call count and a dollar range for this target before Stage 2. If the range would exceed the cap, switch to Quick or ask to raise it. The typical range stays blank unless a measured run on a named site supplies it: one Quick run with free collectors only and one Teardown with a connected SEO tool, with the actual vendor cost recorded. Do not guess a figure.
+   7. **Country.** For traffic and keyword estimates. Default: US.
 
 ### Modes
 
@@ -263,17 +281,14 @@ Once a teardown exists, rerun it monthly and report only what's new.
 
 To schedule it, run it as the growth-move watch loop in **marketing-loops**, keeping the dated move logs as its state.
 
-## Output Format
+## Output
 
-In `teardowns/<target>/`:
+Working files from the script and the stages (`traffic.csv`, `moves.csv`, `urls.csv`, screenshots) stay in the run's scratch folder; the deliverable and the evidence go to Quiver.
 
-1. **`playbook.md`** (`content.md` in Content mode, `watch-<month>.md` in Watch mode, `teardowns/landscape/landscape.md` in Landscape mode): summary, scorecard, curve and inflection, timeline, funnel findings, inside-the-product storyboard, team claims, hidden signals, content patterns, gap table, where they're weak, plays with prompts, plays to skip, method notes
-2. **Data**: `traffic.csv`, `moves.csv`, `moves-vs-growth.csv`, `urls.csv`, `voices.csv`, `jobs.csv`, `reviews.csv`, `inside/emails.csv`, posts per channel
-3. **Screenshots**: `inside/screens/`, numbered in flow order
-4. **Contact sheets**: top vs bottom thumbnails per channel
-5. Optionally a one-file HTML page with the curve, every move pinned to it, and a copy button per prompt
-
-**Method notes** always list: sources and pull dates, blocked pages, images not read, total data cost, every Inferred claim, the accounts created and demos booked (with dates), and that there's no affiliation with the target.
+- **Deliverable.** Follows `references/growth-teardown-template.md`, which wraps the sections of [references/playbook-template.md](references/playbook-template.md) (summary, scorecard, curve and inflection, timeline, funnel findings, inside-the-product storyboard, team claims, hidden signals, content patterns, gap table, where they're weak, plays with prompts, plays to skip, method notes) with the title block, the evidence index and the open decisions. Content, Watch and Landscape modes use the same template with the sections their mode runs. Method notes always list: sources and pull dates, blocked pages, images not read, total data cost, every Inferred claim, the accounts created and demos booked (with dates), and that there is no affiliation with the target. Match the specificity of `references/example-nodemill.md`, not its target, curve or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "competitor_analysis", title: "Growth teardown: <target> <YYYY-MM-DD>", skill_used: "artemis:reverse-engineer-marketing", tags: ["artemis", "reverse-engineer-marketing", "<audience slug>"])`. The dated move log (one row per move: date, channel, move, label, link) goes to `save_research_entry` so a Watch run diffs against it with `last_seen` and `mark_seen`. A same-day rerun for the same target uses `update_artifact`.
+- **Score.** Against the `growth-teardown` rubric, routed by conventions section 6. A claim of cause from timing alone is a sure no.
+- **Ends with.** One `pick_one` decision: "Which play should start first?", `options` being the ranked plays with the skill that runs each, the score, the biggest reason and the evidence link (the dated move behind the top play). The skill starts no play; the chosen play's skill runs as its own request.
 
 ## Common Mistakes
 
@@ -312,7 +327,7 @@ In `teardowns/<target>/`:
 - **social**: why one post went viral, and writing the posts the plays call for
 - **ad-creative**: reading and producing ad creative
 - **ai-seo**: running and tracking the AI answer checks
-- **onboarding**, **emails**, **churn-prevention**, **sales-enablement**: benchmarks for what stage 3 finds inside the product
+- **onboarding-cro**, **emails**, **churn-prevention**, **sales-enablement**: benchmarks for what stage 3 finds inside the product
 - **programmatic-seo**: building the page families a teardown surfaces
 - **referrals**: affiliate and referral programs
 - **link-building**: links from the sites that link to the target

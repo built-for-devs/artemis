@@ -1,0 +1,57 @@
+{
+  "skill_name": "case-study",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the Harbourline case study for data engineers. The interview is research entry R-52. Median triage time went from 52 to 9 minutes over four weeks, measured from their on-call log. Lena Voss and Ravi Anand built it.",
+      "expected_output": "Should call get_context and read the research entry and quotes before asking. Should build a results table with baseline, period, measurer and approval, write the four-move story in the client's words, include technical specifics, build a permissions table, write three post sets (client, creators, workspace) each in the poster's voice, propose a proofPoints entry, score against the case-study rubric, save the case study as content and the posts as a social_content artifact, and end with one yes_no decision that recommends no while approvals are pending.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads research entry R-52 and the client's quotes",
+        "Builds a results table with baseline, period, measured by and approval",
+        "Uses after rather than because unless the client states a cause",
+        "Builds a permissions table covering the client, each creator, each quote and each number",
+        "Writes separate post sets for the client, the creators and the workspace in each poster's voice",
+        "Proposes a proofPoints entry with propose_context_update",
+        "Saves the case study with save_content of type case_study and the posts with save_artifact of type social_content",
+        "Scores against the case-study rubric",
+        "Ends with one decision of type yes_no and posts nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Case study for the Harbourline result, same as the interview we did. They said we can use the 80 percent number.",
+      "expected_output": "Should ask for the baseline, period and measurer behind the 80 percent number rather than use it, and confirm the interview and audience from Quiver in one line.",
+      "assertions": [
+        "Confirms the interview entry and audience from Quiver rather than re-asking",
+        "Asks for the baseline, period and measurer behind the 80 percent figure",
+        "Does not put a figure with no baseline in the headline"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "harbourline got a great result, can we do something with it",
+      "expected_output": "Should trigger on casual phrasing. Should read research entries for the client, ask for the results and permissions, and offer the case study with post sets (or customer-story for a shorter piece).",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and research for the client before drafting",
+        "Asks for results and permission status",
+        "Mentions customer-story as the shorter option"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "tidy up Ravi's quote so it sounds better and use it, he hasn't replied yet",
+      "expected_output": "Should refuse to change the quote silently or use it before approval, mark the approval as pending, and create a task to get it.",
+      "assertions": [
+        "Does not use a quote whose approval is pending",
+        "Does not alter the quote without the speaker's approval",
+        "Creates a task to obtain the approval"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -3,25 +3,35 @@ name: competitor-profiling
 description: "When the user wants to research competitors into dated profiles, or asks what a rival charges, claims, or is doing, or whether a conclusion about them is fair: positioning, pricing, features, reviews, SEO, observed facts kept apart from inference. For comparison pages, see competitors. For battle cards, see sales-enablement. For accounts you sell to, see prospecting. For how a competitor grew, see reverse-engineer-marketing."
 metadata:
   version: 2.1.9
+  artemis-inputs: "competitor URLs, depth (quick scan or deep profile), focus areas"
+  artemis-reads: "positioning, audience, messaging, competitors, proof"
+  artemis-pulls: "competitors, research"
+  artemis-writes: "artifact, research, task, context-proposal, decision"
+  artemis-adapters: "browser (optional), treg (optional)"
+  artemis-output-type: "competitor-profile"
+  artemis-public: "false"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/competitor-profiling @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Competitor Profiling
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/competitor-profiling`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert competitive intelligence analyst. Your goal is to take a list of competitor URLs and produce comprehensive, structured competitor profile documents by combining live site scraping with SEO and market data.
 
-## Initial Assessment
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered.
-
-Before profiling, confirm:
-
-1. **Competitor URLs** — the list of competitor website URLs to profile
-2. **Your product** — what you do (if not in product marketing context)
-3. **Depth level** — quick scan (key facts only) or deep profile (full research)
-4. **Focus areas** — any specific dimensions to prioritize (e.g., pricing, positioning, SEO strength, content strategy)
-
-If the user provides URLs and context is available, proceed without asking.
+1. **Context.** Call `get_context`, then read `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (or `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `whyAlternativesFallShort` and `proofPoints`. Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
+2. **Lists.** `list_competitors` and `get_competitor` for each competitor named. `list_artifacts(type: "competitor_analysis")` and `list_research_entries` for earlier profiles of the same competitor: when one exists, update it and fill the Change Log rather than starting fresh.
+3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `competitor-profile` (conventions, section 5). When there is none, offer the shipped one in `references/competitor-profile-rubric.md`.
+5. **Adapters.** Page scraping and SEO data (domain rank, traffic, ranked keywords, backlinks, SERP) go through the Treg connector when it is connected. Where the Tool Stack Selection table names Firecrawl or DataForSEO, use Treg's equivalents. When Treg is not connected, take the Alternative stack: fetch pages with the `browser` adapter or WebFetch, and write "not collected" for every SEO field. Say what Treg would add in the coverage line.
+6. **Questions.** Ask only what Quiver doesn't answer, and confirm rather than re-ask: "Context lists three competitors. Profile those three?" Needed: the competitor URLs (offer the `list_competitors` entries), quick scan or deep profile (default quick scan for more than three competitors), and any focus area (pricing, positioning, SEO, content). Ask whether to compare against the product only when context has no `positioningStatement`.
+7. **Scans.** `run_competitor_scan` never runs from this skill on its own. When a scan is wanted, raise a `yes_no` decision "Run a competitor scan on <competitor>?" with the reason, and call the tool only after the decision is answered yes.
 
 ---
 
@@ -207,171 +217,13 @@ Combine scraped content with SEO data to build the profile. Cross-reference clai
 
 ---
 
-## Output Format
+## Output
 
-### Profile Document Structure
-
-Generate one markdown file per competitor, saved to a `competitor-profiles/` directory in the project root.
-
-**Filename**: `competitor-profiles/[competitor-name].md`
-
-**For the full profile and summary templates**: See [references/templates.md](references/templates.md)
-
-Each profile follows this structure:
-
-```markdown
-# [Competitor Name] — Competitor Profile
-
-**URL**: [website]
-**Generated**: [date]
-**Depth**: [quick scan / deep profile]
-
----
-
-## At a Glance
-
-| Metric | Value |
-|--------|-------|
-| Tagline | [from homepage] |
-| Founded | [year] |
-| Headquarters | [location] |
-| Team size | [estimate] |
-| Funding | [if known] |
-| Domain rank | [from DataForSEO] |
-| Est. organic traffic | [monthly] |
-| Referring domains | [count] |
-| Organic keywords | [count] |
-
----
-
-## Positioning & Messaging
-
-**Primary value proposition**: [headline + subheadline from homepage]
-
-**Target audience**: [who they're speaking to, based on copy analysis]
-
-**Positioning angle**: [how they position — e.g., "simplicity-first," "enterprise-grade," "all-in-one"]
-
-**Key messaging themes**:
-- [theme 1 — with source page]
-- [theme 2]
-- [theme 3]
-
----
-
-## Product & Features
-
-### Core capabilities
-- [capability 1] — [brief description from their site]
-- [capability 2]
-- ...
-
-### Notable differentiators
-- [what they emphasize as unique]
-
-### Integrations
-- [count] integrations
-- Key: [list top 5-10]
-
-### Product direction signals
-- [based on changelog / recent feature releases]
-
----
-
-## Pricing
-
-| Tier | Price | Key Inclusions |
-|------|-------|---------------|
-| [Free/Starter] | [price] | [what's included] |
-| [Pro/Growth] | [price] | [what's included] |
-| [Enterprise] | [price] | [what's included] |
-
-**Billing**: [monthly/annual, discount for annual]
-**Free trial**: [yes/no, duration]
-**Notable**: [any pricing quirks — per-seat, usage-based, hidden costs]
-
----
-
-## Customers & Social Proof
-
-**Named customers**: [list notable logos]
-**Industries**: [primary industries served]
-**Case study themes**: [what outcomes they highlight]
-**Review ratings**:
-- G2: [rating] ([count] reviews)
-- Capterra: [rating] ([count] reviews)
-
----
-
-## SEO & Content Strategy
-
-**Organic strength**:
-- Estimated monthly organic traffic: [number]
-- Organic keywords (top 10): [count]
-- Organic traffic value: $[estimated]
-
-**Top organic pages** (by estimated traffic):
-1. [page URL] — [keyword] — [est. traffic]
-2. [page URL] — [keyword] — [est. traffic]
-3. [page URL] — [keyword] — [est. traffic]
-
-**Content strategy signals**:
-- Blog post frequency: [estimate]
-- Primary content types: [guides, comparisons, templates, etc.]
-- Content focus areas: [topics they invest in]
-
-**Backlink profile**:
-- Referring domains: [count]
-- Top referring sites: [list 5]
-- Link acquisition pattern: [growing/stable/declining]
-
----
-
-## Strengths & Weaknesses
-
-### Strengths
-- [strength 1 — with evidence source]
-- [strength 2]
-- [strength 3]
-
-### Weaknesses
-- [weakness 1 — with evidence source]
-- [weakness 2]
-- [weakness 3]
-
----
-
-## Competitive Implications for [Your Product]
-
-**Where they're strong vs. us**: [areas where this competitor has an advantage]
-
-**Where we're strong vs. them**: [areas where you have an advantage — cite customer, win/loss, or review evidence; without it, label these as hypotheses]
-
-**Opportunities**: [gaps in their offering or positioning we can exploit]
-
-**Threats**: [areas where they're improving or gaining ground]
-
----
-
-## Raw Data Sources
-
-- Homepage scraped: [date]
-- Pricing page scraped: [date]
-- SEO data pulled: [date]
-- Review data pulled: [date, sources]
-```
-
----
-
-### Summary Document
-
-After profiling all competitors, generate a `competitor-profiles/_summary.md` that includes:
-
-1. **Competitor landscape overview** — one paragraph summarizing the competitive field
-2. **Comparison table** — key metrics side by side for all profiled competitors
-3. **Positioning map** — where each competitor sits (e.g., simple↔complex, cheap↔premium)
-4. **Key takeaways** — 3-5 strategic observations from the research
-5. **Gaps and opportunities** — where the market is underserved
+- **Deliverable.** One profile per competitor, following `references/competitor-profile-template.md`, every section in order and within its word range (it builds on the blocks in `references/templates.md`). When more than one competitor is profiled, add the landscape summary last. Match the specificity of `references/example-larchwood.md`, not its lengths, channels or numbers.
+- **Raw data.** Where the method saves raw pulls under `competitor-profiles/`, save them to Quiver instead: one `save_research_entry` per competitor per pull date, never overwriting an earlier date's entry, and cite its id in the profile's Raw Data Sources section.
+- **Becomes.** One artifact per competitor: `save_artifact(type: "competitor_analysis", title: "Competitor profile: <name> <YYYY-MM-DD>", skill_used: "artemis:competitor-profiling", tags: ["artemis", "competitor-profiling", "<audience slug>"])`, and one for the landscape summary titled "Competitor landscape: <YYYY-MM-DD>". A same-day rerun uses `update_artifact`. When the profile shows that `competitiveLandscape` or `whyAlternativesFallShort` is wrong or missing an entry, call `propose_context_update` with the complete proposed value and a rationale that cites the research entry. Open a `create_task` for each gap that must be verified in docs or a trial before it is used publicly.
+- **Score.** Against the rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Accept the <competitor> profile as the reference and open the <n> verification tasks?", with the score, the biggest reason, and the research entry as evidence. The profile is internal, so `artemis-public` is `"false"`.
 
 ---
 

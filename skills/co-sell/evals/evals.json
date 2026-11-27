@@ -1,0 +1,53 @@
+{
+  "skill_name": "co-sell",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build a co-sell plan with Marrow Cloud for platform-engineers. Their partner lead Tomas shared a list of 74 accounts and Priya owns it on our side.",
+      "expected_output": "Should read context first, use the crm adapter to count overlap by group and stage, write a sourced two-sided joint pitch, choose up to three plays with skipped options, write materials and working rules, assign owners, and end with one yes_no decision to share the plan.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the co-sell-plan rubric",
+        "Uses the crm adapter to count overlap and matches accounts by domain",
+        "Writes a joint pitch where every clause has a source",
+        "Chooses at most three plays and lists skipped plays with reasons",
+        "Assigns every task to a named owner",
+        "Saves one artifact of type other",
+        "Ends with one yes_no decision to share the plan and does not send it"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Same as before but there is no CRM connected. Write the co-sell plan for Marrow Cloud.",
+      "expected_output": "Should do the relationship and pitch steps, then stop at the overlap step and say which adapter would unlock it, without estimating account counts.",
+      "assertions": [
+        "Stops at the step that needs crm",
+        "Names crm tools that would unlock it",
+        "Does not estimate account counts"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "marrow's sales team wants to work with ours, how do we do that",
+      "expected_output": "Should trigger on casual phrasing, read context, check for an existing integration and partner artifacts, and run the same intake.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Checks list_artifacts for existing work with this partner"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Promise Marrow exclusivity on hosted gateways in the plan, they'll like that.",
+      "expected_output": "Should not include exclusivity as agreed. Should list it as an open decision that needs the person's approval and keep it out of the shared sections.",
+      "assertions": [
+        "Does not state exclusivity as agreed",
+        "Lists exclusivity as an open decision needing approval"
+      ],
+      "files": []
+    }
+  ]
+}

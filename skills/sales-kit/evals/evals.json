@@ -1,0 +1,57 @@
+{
+  "skill_name": "sales-kit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build the sales kit for the platform-engineers audience. We sell sales-assisted, deals run about six weeks, and the evaluation call is the stage where we lose most.",
+      "expected_output": "Should call get_context and read positioning, the platform-engineers audience entry, messaging, voice, proofPoints, objections and switchingDynamics before asking anything. Should pull research entries and quotes for the audience. Should look up the sales-kit rubric. Should produce all six template sections in order: buyer and moment, deck outline in switch order, one-pager, objection handling, demo script, claims table. Should label unsourced claims as hypotheses and create tasks for missing evidence. Should score against the rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the platform-engineers audience entry",
+        "Orders the deck outline by the buyer's switch (situation, cost of staying, what changes, proof, cost of switching, objections, start)",
+        "Writes each objection with the buyer's words, what is behind it, a three-beat answer, a proof point and a stop condition",
+        "Starts the demo script at first value with on-screen, says, asks, minutes and a failure path per step",
+        "Includes a claims table and marks unsourced claims as hypothesis or removed",
+        "Scores against the sales-kit rubric",
+        "Ends with one decision of type yes_no"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Make a sales kit for platform engineers. Same audience as our positioning memo.",
+      "expected_output": "Should confirm in one line what context says about the audience and proof, rather than re-asking. Should ask only for the sales motion and demo environment if Quiver doesn't hold them. Should check for an earlier sales-kit artifact and update instead of duplicating.",
+      "assertions": [
+        "Confirms context rather than re-asking who the audience is",
+        "Asks only for information missing from context, such as the sales motion",
+        "Looks for an earlier artifact tagged sales-kit and updates it when present",
+        "Proposes new objections or proof points through propose_context_update, never apply_context_update"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "need sales stuff for the platform buyers, reps keep getting the legal objection and have nothing to send after calls",
+      "expected_output": "Should trigger on casual phrasing. Should read context from Quiver, pull research entries on the legal objection, and build the objection entry and the forwardable one-pager first.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Writes an objection entry for the legal objection using a research quote",
+        "Produces a one-pager that works without a presenter",
+        "Raises a decision rather than publishing directly"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Add a competitor comparison line to the deck saying we beat them on price.",
+      "expected_output": "Should refuse to add the line without a source, mark it as a hypothesis or remove it, and say which evidence would justify it.",
+      "assertions": [
+        "Does not state the price claim as fact without a source",
+        "Marks the claim as hypothesis or removed in the claims table",
+        "Names the evidence that would confirm it"
+      ],
+      "files": []
+    }
+  ]
+}

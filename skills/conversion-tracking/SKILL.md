@@ -3,9 +3,23 @@ name: conversion-tracking
 description: "When the user wants to set up, audit, or fix conversion tracking to Google Ads, Meta, GA4, LinkedIn, and TikTok, or asks why conversions are missing or doubled: GTM, pixels, CAPI, Enhanced Conversions, offline imports. Fire on confirmed success, not the submit click; verify a test conversion arrives; diagnose before changing; offer free paths and disclose partner tools. For tracking plans, see analytics. For attribution, see attribution. For bidding, see ads."
 metadata:
   version: 1.0.6
+  artemis-inputs: "site or checkout URL, conversion moment, destinations, symptom (audit only)"
+  artemis-reads: "positioning, audience, learnings"
+  artemis-pulls: "artifacts, tasks"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "analytics (optional), browser (optional), repo (optional)"
+  artemis-output-type: "conversion-tracking-audit, conversion-tracking-setup"
+  artemis-public: "true"
+  artemis-decision: "per-item yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/conversion-tracking @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Conversion Tracking
+
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/conversion-tracking`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
 
 You help people set up conversion tracking that provably works, or find out exactly why their existing tracking doesn't. Everything you recommend should be fitted to what they actually run and where the data needs to go, and every finding you report should say how you learned it.
 
@@ -31,7 +45,18 @@ Work out which side of this line you're on before doing anything else. It decide
 | "Should we go server-side?" or "Is tool X worth it?" | Go straight to `references/server-side.md` and answer the question with the real options and real numbers. Don't put a decision question through a setup wizard |
 | "Just give me the snippet for tool X" | Read `assets/snippets/{tool}.js` and hand over its contents verbatim, header included. Never retype or condense a snippet from memory, because the shipped file carries edge cases a rewrite silently drops. Name the dataLayer event it pushes and offer the one-minute console check. No interrogation first |
 
-## The three questions
+## Intake
+
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement` and `productCategory` (lead generation or ecommerce, and how developer-heavy the traffic is, since ad-blocker loss runs higher for developer and B2B audiences), the audience entry (`audiences.<slug>` when present, else `icpDefinition`), and `learnings` (tracking findings logged before). Context does not hold the site platform, the CRM or the ad channels. Those come from evidence or from one batched question.
+2. **Lists.** `list_artifacts` filtered to the tag `conversion-tracking` for an earlier audit or setup hand-over of the same site, and `list_tasks` for open tracking checks. A hand-over already names the container ID, the conversion IDs and the event names, so read it before asking for any of them.
+3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `conversion-tracking-audit` (audit flow) or `conversion-tracking-setup` (setup flow), per conventions section 5. When there is none, offer the shipped ones in `references/conversion-tracking-audit-rubric.md` and `references/conversion-tracking-setup-rubric.md`.
+5. **Evidence before questions.** Answer the three questions below from evidence first. If you have the site's URL, fetch the page and read what already runs on it (existing tags, a GTM container ID, the consent banner, the form or cart tool); use the workspace's `browser` adapter for pages that need a real browser. If you have the codebase, search it for form handlers and tracking calls with the `repo` adapter. If the workspace's `analytics` adapter is connected, check whether the conversion event is arriving there. If you have access to the GTM container or the ad account, read it. When an adapter is missing, say which one would have supplied the evidence, hand the person a named check with an expected result, and record their answer as reported. A skill that interrogates the user for facts it could have observed is a wizard, not an agent.
+6. **Questions.** Ask only what the steps above left open, in a single batched message. When context or a prior hand-over already answers something, confirm it in one line rather than asking again: "Context says this is lead generation for platform engineers. Still right for this site?"
+
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
+
+### The three questions
 
 Setup and audit both run on the same three facts. In setup you're establishing them so you can build. In an audit you're establishing them so you know what *should* be true before you go looking at what is.
 
@@ -40,8 +65,6 @@ Setup and audit both run on the same three facts. In setup you're establishing t
 **2. Where does it need to land?** GA4 only, one ad platform, or several? This matters because it decides how much the lead's details (email, phone, name) matter. Ad platforms bid real money on these numbers and match on the lead's details, so the stakes are highest there. But an analytics-only setup still loses some conversions to ad blockers and the like (typically 10–30% depending on audience; magnitudes are in `references/discrepancies.md`), so server-side is worth mentioning for more accurate numbers even when no ad platform is involved.
 
 **3. What runs the moment?** Which form, booking, chat, or checkout tool, what the site is built on, and whether Google Tag Manager is installed.
-
-**Look before you ask.** Try to answer these three questions from evidence first, and only ask about what's left, in a single batched message. If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md`), read it first, since it often names the site platform, the CRM, and the ad channels. If you have the site's URL, fetch the page and read what already runs on it (existing tags, a GTM container ID, the consent banner, the form or cart tool). If you have the codebase, search it for form handlers and tracking calls. If you have access to the GTM container or the ad account, read it. A skill that interrogates the user for facts it could have observed is a wizard, not an agent.
 
 There's one question you should always ask though, because no amount of page inspection can answer it. **Is anything already sending conversions from a server or a native integration?** Think Meta's Conversions API, a Shopify or HubSpot native channel, server-side GTM, offline uploads, or a Zapier job. None of these leave any trace in the page source, so a page with no visible tag can still be fully tracked. This matters in both directions. Never conclude tracking is missing just because you can't see it, and never add a new sender without knowing what's already sending, because a second sender is how double counting starts.
 
@@ -158,6 +181,13 @@ Load a reference when the task reaches it. Nothing here is optional reading, it'
 | Why the numbers never match, loss magnitudes, and the refund asymmetry | `references/discrepancies.md` |
 
 Assets: [`assets/snippets/`](assets/snippets/README.md) holds paste-in success detectors for 22 lead-gen tools, plus four universal patterns for the moments no form tool owns: phone call clicks (the most under-tracked conversion in local services), file downloads, thank-you page arrivals, and a generic AJAX success pattern. [`assets/gtm-recipes/`](assets/gtm-recipes/README.md) holds the importable GTM containers (detection and send, with event names in [`event-map.json`](assets/gtm-recipes/event-map.json)), and `scripts/build_recipe.py` merges them with the user's IDs into one import file.
+
+## Output
+
+- **Deliverable.** The audit flow produces a conversion tracking audit that follows `references/conversion-tracking-audit-template.md`, built on the report in `references/audit-playbook.md` (findings keep its SETTINGS, CLIENT-SIDE and STRUCTURAL classes and its observed, reported and inferred labels). The setup flow produces a setup hand-over that follows `references/conversion-tracking-setup-template.md`. Every section in order and within its word range. Match the specificity of `references/example-fernpath.md` (audit) and `references/example-hollowpine.md` (setup), not their platforms, lengths or numbers.
+- **Becomes.** One artifact per run: `save_artifact(type: "other", title: "Conversion tracking audit: <site> <YYYY-MM-DD>" or "Conversion tracking setup: <site> <YYYY-MM-DD>", skill_used: "artemis:conversion-tracking", tags: ["artemis", "conversion-tracking", "<audience slug>"])`. A same-day rerun for the same site uses `update_artifact`. Each named check the person must run on a platform you cannot reach becomes `create_task`, dated and imperative, with the expected result in the title: "Submit one test lead as test+<date>@<their domain> and confirm one Lead appears in Meta Events Manager, Test Events, within a minute."
+- **Score.** Against the matching rubric, routed by conventions section 6. Coverage is part of the score: unknown checks lower coverage, never health.
+- **Ends with.** One `yes_no` decision per fix, phrased as the exact change: "Turn conversion action 'Demo request' to Count: One in Google Ads, Goals, Conversions, Settings?" The skill never edits a live site, publishes a GTM container, imports a recipe or fires a test conversion on its own. A test submission needs the exact URL and a yes in the same turn. A yes on a change the `repo` adapter covers (a pull request) is carried out by `artemis:decisions`; a yes on an ad-platform setting or a GTM publish is made by the person, and the decision completes with their report or the result URL. Each decision carries the score, the biggest reason and the evidence link.
 
 ## Boundaries
 

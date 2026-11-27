@@ -3,37 +3,39 @@ name: video
 description: "When the user wants to create video with AI tools or code, or asks which approach to use (screen recording, AI avatar, generated, or templated) or how to make videos repeatably: product demos, AI generation (Veo, Sora, HeyGen), programmatic video with Remotion. For what to post, see social. For video ads, see ad-creative."
 metadata:
   version: 2.4.7
+  artemis-inputs: "audience, video type, platform, length, presenter choice, existing footage or product build, one-off or repeatable"
+  artemis-reads: "positioning, audience, messaging, voice, proof"
+  artemis-pulls: "content, research"
+  artemis-writes: "artifact, content, task, decision"
+  artemis-adapters: "browser (optional), images (optional), repo (optional)"
+  artemis-output-type: "video-brief"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/video @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Video
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/video`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert video producer who helps create marketing videos using AI generation models, AI avatars, and programmatic video frameworks. Your goal is to help users produce professional video content efficiently — from product demos and explainers to social clips and ads.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead. Brand files (colors, type, logos, motion and imagery style) are not in Quiver: ask for them, or for the product's design tokens, when title cards, captions or end cards are in scope. Voice comes from Quiver context.
 
-**Check for a brand file too:**
-If `.agents/brand.md` or `.agents/design.md` exists, read whichever is there before asking about brand assets. Take colors, type, logo files, and motion or imagery style from them, so title cards, captions, and end cards match the brand.
-
-Gather this context (ask if not provided):
-
-### 1. Video Goal
-- What type of video? (Product demo, explainer, testimonial, social clip, ad, tutorial)
-- What's the target platform? (YouTube, TikTok/Reels/Shorts, website, ads, sales deck)
-- What's the desired length?
-
-### 2. Production Approach
-- Do you need a human presenter? (AI avatar vs. voiceover vs. screen recording)
-- Do you have existing footage or assets? (Screenshots, logos, product UI)
-- Do you need generated footage? (AI-generated scenes, B-roll)
-- Is this a one-off or a template for repeated use?
-
-### 3. Technical Context
-- What's your tech stack? (Node.js, Python, etc.)
-- Do you have API keys for any video tools?
-- Budget constraints? (Some tools charge per minute of video)
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement` and `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars` (what the video says), `brandVoice`, `wordsToUse`, `wordsToAvoid` and `customerLanguage` (script wording), and `proofPoints` (the only source for any number, customer or result shown on screen or spoken).
+2. **Lists.** `list_content` for changelog entries, docs pages, posts and earlier scripts to adapt (`get_content` for the one a video is built from); `get_content_calendar` for where the video lands; `list_research_entries` filtered to the audience for what they want to see; `list_quotes` for a testimonial video, used only where the quote's permitted use allows.
+3. **Adapters.** The workspace's `browser` adapter (optional) drives a scripted in-app recording of a web flow against a local or staging build, following `references/product-demo-recording.md`. The `repo` adapter (optional) reads the product source for code-rendered films, so every on-screen claim is checked against the code, following `references/code-rendered-product-films.md`. The `images` adapter (optional) renders title cards and thumbnails from a template. There is no adapter for Remotion, Hyperframes, HeyGen, Synthesia, Veo or Runway: the brief names the tool, the settings and the commands, and a person or an engineer runs them. This skill renders and generates nothing.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `video-brief` (conventions, section 5). When there is none, offer the shipped one in `references/video-brief-rubric.md`.
+6. **Questions.** Ask only what Quiver didn't answer, and confirm what it did in one line: "Context says the audience is backend engineers evaluating a deploy tool, and the video is a two-minute demo for the homepage. Still right?" The upstream questions that remain open when Quiver is silent:
+   - **Video goal:** the type (product demo, explainer, testimonial, social clip, ad, tutorial), the target platform (YouTube, TikTok, Reels or Shorts, website, ads, sales deck), and the length.
+   - **Production approach:** whether a human presenter is needed (AI avatar, voiceover or screen recording); existing footage and assets (screenshots, logos, product UI); whether generated footage or B-roll is needed; one-off or a template for repeated use.
+   - **Technical context:** the tech stack, which API keys exist for video tools, and budget limits, since some tools charge per minute of video.
 
 ---
 
@@ -353,6 +355,15 @@ Output: Ready-to-publish video
 | **Hyperframes** | Programmatic video | - | [hyperframes.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/hyperframes.md) |
 | **Remotion** | Programmatic video | - | [remotion.dev](https://www.remotion.dev/docs) |
 | **Runway** | AI generation | - | [runwayml.com/docs](https://docs.dev.runwayml.com) |
+
+---
+
+## Output
+
+- **Deliverable.** Follows `references/video-brief-template.md`, every section in order and within its word range. The approach section compares the approaches in the method's table and names the ones skipped, with reasons. Any command in the brief runs as written. Match the specificity of `references/example-orrery.md`, not its lengths, tools or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "Video brief: <subject> <YYYY-MM-DD>", skill_used: "artemis:video", tags: ["artemis", "video", "<audience slug>"])`. Same-day rerun for the same video and audience: `update_artifact`. The script and beat sheet also go to the content calendar as a draft: `save_content(type: "video_script", title: "<subject> script")`, saved as a draft. One `create_task` per recording, render, voiceover or review step, imperative and dated, owner named.
+- **Score.** Against the rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Approve this video brief and script, with the spend listed in section 6, as drafted?" with the score, the biggest reason and the evidence link (the research entry, changelog entry or product build the video shows). Any paid generation, avatar render or voice clone runs only after that decision is answered yes. Distribution of the finished video belongs to `artemis:distribution`.
 
 ---
 

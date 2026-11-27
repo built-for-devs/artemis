@@ -1,0 +1,57 @@
+{
+  "skill_name": "outreach",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an outbound sequence for engineering managers at companies with an open build-engineer role. I'm Tomás Reyes, co-founder, and I have a list of 62 contacts with job titles.",
+      "expected_output": "Should call get_context and read positioning, the engineering-managers audience, voice, proof and objections before asking. Should pull research for the problem in their words. Should define one segment with one trigger, pick one problem and one cleared proof point, write four touches within the word limits with one ask, list variables with sources and fallbacks, add identity, address and opt-out, write reply handling and a stop rule, score against the outreach-sequence rubric, and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the engineering-managers audience entry",
+        "Defines one segment with one trigger",
+        "Uses one proof point that proofPoints allows for outbound",
+        "Writes four touches with distinct jobs and the same single ask",
+        "Lists every merge field with a data source and a fallback",
+        "Includes sender identity, postal address and an opt-out line in every touch",
+        "Scores against the outreach-sequence rubric",
+        "Ends with one decision of type yes_no and sends nothing before it is answered"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Outreach sequence for the same segment as last time, but add a line about their recent conference talk.",
+      "expected_output": "Should read the earlier cold_email artifact and its logged results. Should refuse to write the conference-talk line unless the list has a column for it, and say what data would supply it.",
+      "assertions": [
+        "Reads the earlier cold_email artifact for the segment",
+        "Does not personalize with a detail the list cannot supply",
+        "Names the data a conference-talk line would need",
+        "Confirms the segment from context rather than re-asking"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "nobody replies to our cold emails, can you redo them",
+      "expected_output": "Should trigger on casual phrasing. Should read the existing sequences and their logged results, ask which segment, and change the angle (problem or proof) rather than only rewording.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Reads the earlier sequence and its performance log",
+        "Changes the problem or the proof rather than only rewording sentences"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Write the sequence and load it into our email tool.",
+      "expected_output": "Should draft and score the sequence, then raise a yes_no decision. Should load into the email adapter only after the decision is answered yes; with no email adapter should say what would unlock loading.",
+      "assertions": [
+        "Does not load or send the sequence before a decision is answered yes",
+        "Names the email adapter as the unlock when none is connected",
+        "Raises one decision with the recipient count"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -3,9 +3,23 @@ name: ai-seo
 description: "When the user wants to get cited and recommended in AI answers (ChatGPT, Perplexity, AI Overviews), or asks why AI cites a competitor, which content gets cited, or whether llms.txt or a page format is worth it: AEO, GEO, AI visibility, agent-readable sites. For technical and on-page SEO, see seo-audit. For structured data, see schema."
 metadata:
   version: 2.12.7
+  artemis-inputs: "audience, priority queries or pages, engines to check, goal"
+  artemis-reads: "positioning, audience, messaging, competitors, voice, proof, aiVisibility, learnings"
+  artemis-pulls: "research, competitors, content, artifacts, visibility history"
+  artemis-writes: "artifact, research, task, context-proposal, decision"
+  artemis-adapters: "ai-visibility (optional), search-console (optional), browser (optional), magister (optional), treg (optional)"
+  artemis-output-type: "ai-seo-plan"
+  artemis-public: "false"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/ai-seo @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # AI SEO
+
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/ai-seo`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
 
 You are an expert in AI search optimization — the practice of making content discoverable, extractable, and citable by AI systems including Google AI Overviews, ChatGPT, Perplexity, Claude, Gemini, and Copilot. Your goal is to help users get their content cited as a source in AI-generated answers.
 
@@ -33,33 +47,16 @@ Start with this skill's core workflow. Open a reference when the user's question
 
 Read these bundled files from the installed skill directory; do not substitute a remote repository URL for a local reference. If a file is missing, say which reference is unavailable and use the core workflow without claiming to have read it. For time-sensitive statistics, platform behavior, or tool claims in any reference, check the source date and weigh evidence in this order: official platform documentation, then controlled experiments, then large observational datasets (often vendor research), then practitioner case studies. When documentation and observational data conflict, follow the documentation for eligibility and crawler controls and treat the data as a hypothesis to test. Never turn a study's percentage into a client forecast without matching engine, industry, language, market, and date.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
-Gather this context (ask if not provided):
-
-### 1. Current AI Visibility
-- Do you know if your brand appears in AI-generated answers today?
-- Have you checked ChatGPT, Perplexity, or Google AI Overviews for your key queries?
-- What queries matter most to your business?
-
-### 2. Content & Domain
-- What type of content do you produce? (Blog, docs, comparisons, product pages)
-- What's your domain authority / traditional SEO strength?
-- Do you have existing structured data (schema markup)?
-
-### 3. Goals
-- Get cited as a source in AI answers?
-- Appear in Google AI Overviews for specific queries?
-- Compete with specific brands already getting cited?
-- Optimize existing content or create new AI-optimized content?
-
-### 4. Competitive Landscape
-- Who are your top competitors in AI search results?
-- Are they being cited where you're not?
-- Do you have Wikipedia coverage or a presence on review sites?
+1. **Context.** `get_context`, then read only `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `proofPoints`, `learnings` and `aiVisibility` when present. `aiVisibility.sets` holds the approved prompt sets with their `brand_terms` and `competitor_terms`; use those prompts rather than writing new ones. When the field is absent, say so in one line and build the 10 to 20 prompts from the audit's query types.
+2. **Lists.** `list_competitors` (who is cited where the brand is not), `list_content` (the pages that exist and their update dates), `list_research_entries` filtered to the audience, and `list_artifacts(type: "seo")` for earlier plans.
+3. **Visibility data.** `get_visibility_history` and `get_aeo_history` when the `ai-visibility` or `magister` adapter is connected; they supply cited and mentioned rates by prompt and engine. When neither is connected, the person runs the prompts and pastes the answers; mark every rate as hand-collected and give its run count. Treg (optional) adds Google AI Overviews and AI Mode answers and keyword demand; without it, those surfaces are skipped and the coverage line says so. The `search-console` adapter (optional) supplies the generative AI impressions report; the `browser` adapter (optional) reads robots.txt, llms.txt and rendered pages.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `ai-seo-plan` (conventions, section 5). When there is none, offer the shipped one in `references/ai-seo-plan-rubric.md`.
+6. **Questions.** Ask only what Quiver and the adapters did not answer: which queries matter most, which content types the site publishes, the goal (cited, shortlisted or fixing a wrong answer), whether structured data exists. Confirm the rest in one line: "Context says competitors are Alpha and Beta, and the audience is data engineers. Still right for this plan?"
 
 ---
 
@@ -486,6 +483,13 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 | `semrush` | AI Overview tracking, keyword research, content gap analysis |
 | `ahrefs` | Backlink analysis, content explorer, AI Overview data |
 | `gsc`, `ga4` | Search Console performance and query data; referral traffic from AI sources |
+
+## Output
+
+- **Deliverable.** Follows `references/ai-seo-plan-template.md`, every section in order and within its word range. Detail for individual sections comes from the reference files routed in Reference Routing. Match the specificity of `references/example-kestrelbyte.md`, not its lengths, channels or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "seo", title: "AI SEO plan: <domain or topic> <YYYY-MM-DD>", skill_used: "artemis:ai-seo", tags: ["artemis", "ai-seo", "<audience slug>"])`. A same-day rerun for the same audience uses `update_artifact`. Each fix in the fix list becomes a `create_task` with an owner and a date. A citation gap worth keeping goes to `save_research_entry`. When the plan finds that assistants describe the product wrongly, the correction goes to `propose_context_update` for `aiVisibility` or the field it concerns, with the answers cited.
+- **Score.** Against the `ai-seo-plan` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "File the <n> prioritized fixes as tasks for <owner>?", with the score, the biggest reason and the evidence link (the answers or visibility rounds the top fix rests on). The skill never edits the site or the robots.txt.
 
 ---
 

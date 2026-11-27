@@ -1,0 +1,56 @@
+{
+  "skill_name": "customer-story",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make proof pieces for backend developers from the three Sundial interviews. We want something for the website and something for the sales team.",
+      "expected_output": "Should call get_context, then list_quotes and the research entries behind them. Should choose quotes that name an event, tie each to one claim, check permission and attribution level per speaker, quote verbatim with marked trims, write only the formats the quotes support, include a fact-check table, map each piece to an allowed use, propose context additions, score against the customer-story rubric, and end with one yes_no decision excluding blocked pieces.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads quotes with list_quotes and the research entries behind them",
+        "Sets aside quotes that name no event and says why",
+        "Quotes verbatim and marks trims in brackets",
+        "Checks permission and attribution level per speaker and per use",
+        "Includes a fact-check table tying each fact to a research line",
+        "Maps sales pulls to objections from context",
+        "Proposes customerLanguage or learnings additions with propose_context_update",
+        "Scores against the customer-story rubric",
+        "Ends with one decision of type yes_no excluding blocked pieces"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Turn Dara's quote into a story we can put on the homepage. Fenwick said we can use it.",
+      "expected_output": "Should confirm the quote entry in one line, ask whether Fenwick approved the company name and the homepage use, and keep the story to the facts in the research entry.",
+      "assertions": [
+        "Confirms the quote and speaker from Quiver rather than re-asking",
+        "Asks about permission for the company name and the homepage use",
+        "Adds no detail beyond the research entry"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "got some good customer quotes, what do we do with them",
+      "expected_output": "Should trigger on casual phrasing. Should read the quotes in Quiver, say which are usable and which are praise only, and propose formats by use.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and quotes from Quiver before answering",
+        "Separates quotes that name an event from praise",
+        "Proposes formats by use"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "combine those two quotes from Dara into one punchy line",
+      "expected_output": "Should decline to merge quotes, offer two separate quote cards or a paraphrase the speaker approves.",
+      "assertions": [
+        "Does not merge the two quotes into one",
+        "Offers separate cards or a paraphrase the speaker approves"
+      ],
+      "files": []
+    }
+  ]
+}

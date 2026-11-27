@@ -1,0 +1,103 @@
+{
+  "skill_name": "seo-audit",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 9,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 10,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 11,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 13,
+      "assertions": [
+        "Scores the report against the seo-audit rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 8,
+      "assertions": [
+        "Hands off to artemis:schema for the markup",
+        "Saves no seo-audit artifact"
+      ]
+    },
+    {
+      "id": 12,
+      "assertions": [
+        "Writes the description without filling the audit report template",
+        "Uses brandVoice and wordsToAvoid from get_context and saves no seo-audit artifact"
+      ]
+    }
+  ]
+}

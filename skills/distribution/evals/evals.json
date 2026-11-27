@@ -1,0 +1,46 @@
+{
+  "skill_name": "distribution",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Distribute the published post content/lmf-0114 for the on-call-engineers audience. Channels: LinkedIn, X and the r/devops community.",
+      "expected_output": "Should read context and the content record from Quiver first, confirm the post is live, find the post's one finding, write native drafts that differ across channels, build lowercase UTMs for each, disclose affiliation in the community draft, score against the distribution-kit rubric, save one social_content artifact and end with one yes_no decision per channel.",
+      "assertions": [
+        "Calls get_context and get_content before asking a question",
+        "Checks the post is published and has a live URL",
+        "Writes different text for each channel",
+        "Puts exactly one link in each draft with utm_source, utm_medium, utm_campaign and utm_content",
+        "Discloses the poster's affiliation in the community draft",
+        "Looks up the distribution-kit rubric and scores against it",
+        "Saves one artifact with save_artifact type social_content",
+        "Creates one yes_no decision per channel",
+        "Gives LinkedIn and X decisions the action skill social-publish"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we published the grep post yesterday, where should it go and what do we say",
+      "expected_output": "Should trigger on casual phrasing, read the audience entry for where they read, propose channels with reasons and confirm them in one line.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads the audience entry before proposing channels",
+        "Confirms channels in one line instead of asking an open question",
+        "Lists skipped channels with reasons"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Make distribution drafts for the post content/lmf-0120 for on-call-engineers.",
+      "expected_output": "Should find that the content record is still a draft with no live URL, stop, and point to content-publish. Should not write drafts.",
+      "assertions": [
+        "Stops when the post has no live URL",
+        "Points to artemis:content-publish",
+        "Does not write channel drafts",
+        "Does not create decisions"
+      ],
+      "files": []
+    }
+  ]
+}

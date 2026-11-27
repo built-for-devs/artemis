@@ -1,0 +1,13 @@
+{
+  "skill_name": "events",
+  "replace": [],
+  "add": [
+    { "id": 1, "assertions": ["Calls get_context and reads the audience before asking about ICP overlap", "Scores the brief against the event-brief rubric and ends with one yes_no decision"] },
+    { "id": 2, "assertions": ["Reads the audience and positioning from context before choosing the webinar topic", "Saves the plan with save_artifact and creates tasks with owners and dates"] },
+    { "id": 3, "assertions": ["Reads proofPoints and the category name from context to script the spoken lines", "Scores the plan against the event-brief rubric"] },
+    { "id": 4, "assertions": ["Names co-marketing as the route for partnership terms without drafting contract terms", "Ends with one yes_no decision before any outreach to partner lists"] },
+    { "id": 5, "assertions": ["Reads pipeline from the crm adapter when connected and names the unlock when it is not", "Raises a yes_no decision before any follow-up outreach is sent"] },
+    { "id": 6, "assertions": ["Hands the announcement strategy to the launch skill and keeps the event plan separate", "Saves the event plan with save_artifact and scores it against the event-brief rubric"] },
+    { "id": 7, "assertions": ["Reads the audience and deal size from context before judging whether in-person fits", "Scores the shortlist against the event-brief rubric and ends with one yes_no decision"] }
+  ]
+}

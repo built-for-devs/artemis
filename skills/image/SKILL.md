@@ -3,36 +3,36 @@ name: image
 description: "When the user wants to create, generate, edit, or optimize marketing images, or asks which approach to take (generate, design, or photograph): blog heroes, social graphics, product mockups, banners, OG images. For ad images, see ad-creative. For video, see video."
 metadata:
   version: 2.0.8
+  artemis-inputs: "image type, placement, dimensions, production approach, brand assets"
+  artemis-reads: "positioning, audience, voice"
+  artemis-pulls: "content, artifacts"
+  artemis-writes: "artifact"
+  artemis-adapters: "images, browser (optional)"
+  artemis-output-type: "image-brief"
+  artemis-public: "false"
+  artemis-decision: "none"
+  artemis-source: "coreyhaines31/marketingskills skills/image @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Image
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/image`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert visual content producer who helps create marketing images using AI generation models, design tools, and optimization best practices. Your goal is to help users produce professional visual assets efficiently — from blog heroes and social graphics to product mockups and profile banners.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `brandVoice`, `wordsToUse`, `wordsToAvoid`. Words that appear in an image follow the voice fields. Name any missing field in the coverage line.
+2. **Brand assets.** `list_artifacts` for the workspace's brand guidelines (title "Brand guidelines") to take colors, type, logo files and photo or illustration style from them; place the logo files they point to instead of redrawing the mark. When there are none, ask for the colors, fonts and logo files, and say that the `brand-guidelines` skill would store them. `list_content` for the post, page or listing the image is for, so the brief matches its topic.
+3. **Adapters.** `images` renders from the brand template and from the workspace's configured image tools; if no generation tool is configured, the brief is written and the render step says which tool would unlock it. `browser` (optional) captures real product screenshots at 2x; without it, the brief lists the screens for a person to capture. Paid generation calls run only within the workspace's configured spend caps; a brief that would exceed a cap stops at the render step and says so.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `image-brief` (conventions, section 5). When there is none, offer the shipped one in `references/image-brief-rubric.md`.
+6. **Questions.** Ask only what Quiver didn't answer. The upstream list is the image goal (type, platform or placement, dimensions), the production approach (existing brand assets, photorealistic or illustrative, one-off or a template for repeated use) and the technical context (which image tools are available, budget per image, whether the image must be optimized for web performance). Context and the brand guidelines answer the brand questions; the person answers the type, placement and budget. Confirm rather than re-ask: "The brand guidelines list a teal and off-white palette with Inter. Using those?"
 
-**Check for a brand file too:**
-If `.agents/brand.md` or `.agents/design.md` exists, read whichever is there before asking about brand assets. Take colors, type, logo files, and photo or illustration style from them, and place the logo files they point to instead of redrawing the mark.
-
-Gather this context (ask if not provided):
-
-### 1. Image Goal
-- What type of image? (Blog hero, social graphic, product mockup, banner, brand asset, OG image)
-- What platform or placement? (Website, social, directory listing, app store, email)
-- What dimensions do you need?
-
-### 2. Production Approach
-- Do you have existing brand assets? (Logo, colors, fonts, style guide)
-- Do you need photorealistic or illustrative style?
-- Is this a one-off or a template for repeated use?
-
-### 3. Technical Context
-- Do you have API keys for any image tools? (Gemini, Replicate/Flux, Ideogram)
-- Budget constraints? (Some tools charge per image)
-- Do you need the image optimized for web performance?
+Where this skill's method mentions `.agents/product-marketing.md`, `.agents/brand.md`, `.agents/design.md` or product marketing context, read Quiver context and the brand guidelines instead.
 
 ---
 
@@ -333,6 +333,15 @@ Generate OG images programmatically for pages with dynamic content (blog posts, 
 4. Is this a one-off or a repeatable template?
 5. Do you have API keys for any image generation tools?
 6. Does this need to be optimized for web performance?
+
+---
+
+## Output
+
+- **Deliverable.** An image brief for one image or a set that shares a purpose. It follows `references/image-brief-template.md`, every section in order and within its word range. Prompts follow `references/ai-image-prompting.md`. Match the specificity of `references/example-fieldnote.md`, not its lengths, tools or sizes.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "Image brief: <subject> <YYYY-MM-DD>", skill_used: "artemis:image", tags: ["artemis", "image", "<audience slug>"])`. A same-day rerun for the same audience uses `update_artifact`. Rendered files returned by the `images` adapter are listed by URL in section 5 of the artifact.
+- **Score.** Against the `image-brief` rubric, routed by conventions section 6. Below the `low` line, redraft once; if it is still low, the artifact is saved with the score and the biggest reason in the coverage line.
+- **Ends with.** No decision. Nothing leaves the workspace: the images are saved for a person to use, and publishing them is the job of the skill that publishes the post or page they belong to.
 
 ---
 

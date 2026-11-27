@@ -1,0 +1,25 @@
+{
+  "skill_name": "product-marketing",
+  "replace": [
+    { "id": 1, "assertion": "Checks for existing product-marketing.md", "with": "Calls get_context to check for existing context" },
+    { "id": 1, "assertion": "Creates file at .agents/product-marketing.md", "with": "Calls propose_context_update for each field group and does not write a local file" },
+    { "id": 2, "assertion": "Reads existing product-marketing.md", "with": "Reads the current context with get_context" },
+    { "id": 3, "assertion": "Creates file at .agents/product-marketing.md", "with": "Calls propose_context_update for each field group and does not write a local file" },
+    { "id": 5, "assertion": "Checks both file locations", "with": "Calls get_context and get_context_history" },
+    { "id": 5, "assertion": "Reports whether context doc exists", "with": "Reports whether Quiver context exists and its current version" },
+    { "id": 6, "assertion": "May check for or suggest creating product-marketing.md", "with": "May call get_context and suggest running product-marketing when context is empty" },
+    { "id": 7, "assertion": "Reads the existing doc and surfaces its current version + recent changelog", "with": "Reads the current context and surfaces its version and recent entries from get_context_history" },
+    { "id": 7, "assertion": "Bumps the Document version and updates Last updated", "with": "Proposes the change through propose_context_update, which creates the next context version on approval" },
+    { "id": 7, "assertion": "Prepends a newest-first changelog entry naming what changed and why", "with": "Writes a rationale on each proposal that names the sections touched and the reason" },
+    { "id": 7, "assertion": "Preserves prior changelog entries unchanged", "with": "Does not alter earlier context history" }
+  ],
+  "add": [
+    { "id": 1, "assertions": ["Scores the draft against the product-marketing-context rubric", "Ends with one decision of type yes_no per proposal"] },
+    { "id": 2, "assertions": ["Repeats no list item already in context", "Ends with one decision of type yes_no per proposal"] },
+    { "id": 3, "assertions": ["Scores the draft against the product-marketing-context rubric", "Ends with one decision of type yes_no per proposal"] },
+    { "id": 4, "assertions": ["Never calls apply_context_update", "Ends with one decision of type yes_no per proposal"] },
+    { "id": 5, "assertions": ["Ends without a decision when nothing changed"] },
+    { "id": 6, "assertions": ["Does not raise a context proposal for a copywriting request"] },
+    { "id": 7, "assertions": ["Scores the draft against the product-marketing-context rubric", "Ends with one decision of type yes_no per proposal"] }
+  ]
+}

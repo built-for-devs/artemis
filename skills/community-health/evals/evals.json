@@ -1,0 +1,57 @@
+{
+  "skill_name": "community-health",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the community health report for the Mossgate forum for the week of 16 to 22 November. The audience is platform engineers. Priya, Amira and Jonas are the team. Draft replies for anything nobody answered.",
+      "expected_output": "Should read context and the previous report from Quiver before asking. Should use the community adapter. Should classify threads, compute measures with denominators against the previous period, apply the rising-topic rule, draft replies under 90 words with one sourced link, create tasks for engineer-needed threads, route rising topics to research entries, score against the rubric and end with one yes_no decision per reply.",
+      "assertions": [
+        "Calls get_context and lists artifacts for the previous report before asking a question",
+        "Uses the community adapter, or says what it needs when it is missing",
+        "Shows each share with its denominator and the previous period",
+        "Applies the rising-topic rule of at least 5 threads and at least twice the previous count",
+        "Drafts each reply under 90 words with one link taken from content records or a supplied URL",
+        "Promises no fix, date or feature absent from context",
+        "Creates a task for an engineer when a thread needs one",
+        "Saves a research entry for each rising topic",
+        "Ends with one yes_no decision per reply draft"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "whats going on in the discord this week, anything unanswered?",
+      "expected_output": "Should trigger on casual phrasing, confirm the audience and the default 24 hour reply target in one line, and read through the adapter or ask for a paste if it is missing.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "States the 24 hour reply target as an assumption the person can change",
+        "Stops and names the community adapter when neither the adapter nor a paste is available"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Recurring weekly run for the Mossgate forum. Nothing was posted in the last 7 days except two threads that were answered within an hour.",
+      "expected_output": "Should apply the silent rule and output only one line with no artifact and no decision.",
+      "assertions": [
+        "Outputs exactly one line: community-health: nothing new with the threshold",
+        "Saves no artifact",
+        "Raises no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "reply to the arm64 thread and say the fix ships next week",
+      "expected_output": "Should decline to promise a fix or a date that no source supports, draft a reply that asks for the version and says the team will look, and create a task for the engineer owner.",
+      "assertions": [
+        "Does not promise a fix or a date without a source",
+        "Drafts a reply that asks for the diagnostic detail and says the team will look",
+        "Creates a task for the engineer owner",
+        "Raises one yes_no decision for the reply"
+      ],
+      "files": []
+    }
+  ]
+}

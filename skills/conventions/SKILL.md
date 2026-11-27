@@ -18,7 +18,7 @@ Every Artemis skill declares its contract in frontmatter under `metadata:`, as f
 | `artemis-pulls` | Quiver lists read, e.g. `"research, competitors, calendar"` |
 | `artemis-writes` | Quiver objects written, e.g. `"artifact, content, research, task, context-proposal, decision"` |
 | `artemis-adapters` | adapter categories used, `(optional)` after each optional one, e.g. `"analytics, treg (optional)"` |
-| `artemis-output-type` | the rubric's `output_type` slug, or `"none"` when the skill doesn't score |
+| `artemis-output-type` | the rubric's `output_type` slug, comma-separated when the skill has more than one deliverable, or `"none"` when the skill doesn't score |
 | `artemis-public` | `"true"` when the result must become a decision before anything leaves the workspace, else `"false"` |
 | `artemis-decision` | the decision the run ends with: `"yes_no"`, `"pick_one"`, `"answer"`, `"yes_with_changes"`, `"per-item yes_no"` or `"none"` |
 
@@ -125,6 +125,19 @@ Rules:
 - `evidence` is the primary source (thread, changelog, metric, research entry), not the artifact itself.
 - Number D1, D2, D3 per run. Omit the block when nothing needs a decision. Never pad it.
 
+### Decision actions
+
+`action.skill` names the skill that carries out a yes; `action.params` is what that skill's carry-out step takes. A skill that names itself documents its carry-out modes (for example `newsletter` with `mode: "push"` or `"send"`, `social-pipeline` with `mode: "schedule"`) in its own Output section.
+
+`action.skill: "decisions"` is reserved for two actions no other skill owns:
+
+| `params.mode` | A yes means | Completed with |
+|---|---|---|
+| `handoff` | No connector can do it (a forum reply, a CFP submission, an outreach email the person sends themselves). The `decisions` skill prints `params.text` and `params.target_url` for the person, who acts, then gives back the link. | the link the person gives back |
+| `set_status` | Set a Quiver object's status: `update_artifact_status(artifact_id, status)` with `params.artifact_id` and `params.status` (draft, review, approved, live, archived). | the artifact's URL |
+
+Any other `mode` under `action.skill: "decisions"` is an error: complete the decision with `error: "unknown action mode <mode>"`.
+
 ## 10. Nothing publishes without a completed decision
 
 No skill posts, publishes, sends, schedules, merges, spends or contacts anyone on its own. A skill drafts, saves and raises a decision. The action happens only when that decision is answered yes, and is carried out by the `decisions` skill in a session or by the agent's carry-out, which then completes the decision with the result URL.
@@ -143,3 +156,54 @@ Memory holds how to work with each person, never marketing truth.
 - Facts with links. No framing, no "how to read this", no aphorisms.
 - Every deliverable follows its template in `references/<deliverable>-template.md`: sections in order, each within its word range.
 - End every run with: the artifact link, a coverage line (what was read, what was missing), the score, then the Decisions block.
+
+## 13. Tool call shapes
+
+The Quiver calls skills make most often, with their parameters as Quiver defines them.
+
+`propose_context_update`:
+
+```json
+{
+  "proposals": [
+    { "field": "customerLanguage", "op": "add", "items": ["\"my webhooks fail silently\""], "rationale": "Said in 4 of 6 interviews, research entries r_12, r_15, r_19, r_22" },
+    { "field": "positioningStatement", "op": "correct", "value": "Webhook delivery you can see.", "what_is_wrong": "Names a feature, not the job", "rationale": "Positioning memo pick, decision d_41" }
+  ],
+  "source_note": "artemis:positioning-memo, decision d_41"
+}
+```
+
+`op: "add"` appends only new items to a list field. `op: "correct"` fixes one list item (`replaces` with the exact current text, plus `item`) or one non-list field (`value`), and needs `what_is_wrong`. One proposal per field.
+
+`save_research_entry`: `title`, `source_type` (call, interview, survey, review, forum, support_ticket, social, common_room, other), `raw_notes`, and optionally `contact_segment`, `contact_stage` (prospect, customer, churned, never_converted), `research_date`, `campaign_name`, `product_signal`, `product_note`. Quiver extracts summary, themes, sentiment and quotes itself.
+
+`create_task`: `title` (imperative), `description`, `priority` (high, medium, low), `due_date`, `assignee_id`.
+
+`create_decision`:
+
+```json
+{
+  "type": "yes_no",
+  "question": "Publish 'Why webhooks fail silently' to the blog as drafted?",
+  "summary": "1,400-word post for platform engineers; scored 8.4/10.",
+  "artifact_id": "art_123",
+  "evidence_url": "https://example.quivergtm.dev/research/r_12",
+  "recommend": "yes",
+  "reason": "Above the high line; every claim traces to proofPoints.",
+  "score": 8.4,
+  "action": { "skill": "content-publish", "params": { "content_id": "c_88", "target": "blog" } },
+  "idempotency_key": "content-draft:c_88:2026-11-27"
+}
+```
+
+`pick_one` adds `"options": ["...", "..."]` and `recommend` names one option. `complete_decision`: `{ "id": "d_41", "result_url": "https://..." }` or `{ "id": "d_41", "error": "..." }`.
+
+`recall`: `{ "query": "...", "scope": "me", "limit": 5 }`. `remember`: `{ "fact": "...", "scope": "me", "source": "artemis:<skill>", "tags": ["..."] }`.
+
+`get_rubric`: `{ "output_type": "blog-post", "audience": "platform-engineers" }`.
+
+`list_runs`: `{ "job": "weekly-report", "status": "failed", "limit": 10 }`, each row with its `summary` (the finding record). `list_jobs`: `{}`, each job with `paused`, `paused_reason` and its last run's finding.
+
+`get_integrations`: `{ "category": "crm" }`, the field mapping onboarding saved. `set_integrations` is for the person in onboarding only.
+
+`record_metrics`: `{ "rows": [ { "source": "analytics", "metric": "sessions_28d", "value": 4120, "unit": "sessions", "period": "28d", "captured_at": "2026-11-27T07:30:00Z" } ] }`.

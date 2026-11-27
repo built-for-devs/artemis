@@ -1,0 +1,59 @@
+{
+  "skill_name": "audiences",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our platform-engineers audience feels like two groups. Look at the research and tell me whether to split it, and write up the new audience block for the security-minded group.",
+      "expected_output": "Should call get_context and read the audiences map, objections and switchingDynamics before asking anything. Should pull research entries and quotes, count independent people, grade each statement A, B or C, run the words, job and decider tests to justify the split, write the profile, anti-personas and validation table, and give a valid JSON block with the complete audiences map in the proposal. Should score against the audience-profile rubric and end with one yes_no decision to propose the block to context. Should not apply the update.",
+      "assertions": [
+        "Calls get_context and reads the audiences map before asking a question",
+        "Runs the words, job and decider tests before splitting",
+        "Grades each statement A, B or C and counts independent people, not documents",
+        "Keeps grade C claims out of the proposed block and gives each a validation task",
+        "Gives a proposal that is the complete audiences map in valid JSON",
+        "Scores against the audience-profile rubric",
+        "Ends with one decision of type yes_no",
+        "Does not call apply_context_update"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Update the devrel-leads audience with what we learned in the last five interviews.",
+      "expected_output": "Should confirm the current devrel-leads entry from context in one line and not ask for it again. Should treat the job as a revision, list_research_entries for the new interviews, and produce a field by field diff of current, proposed and evidence. Should not re-propose unchanged fields.",
+      "assertions": [
+        "Confirms the current devrel-leads entry from context",
+        "Treats the job as a revision",
+        "Produces a field by field diff with current, proposed and evidence",
+        "Does not re-propose unchanged fields"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "i think we have two audiences mixed together in our icp, can you check",
+      "expected_output": "Should trigger on casual phrasing. Should read icpDefinition and the audiences map from Quiver, ask whether the person means create, revise or split only if it cannot tell, and run the split tests on the research before drafting.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads icpDefinition or the audiences map from Quiver before drafting",
+        "Runs the split tests on research evidence",
+        "Does not split on job title alone"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Yes to propose the platform-security audience. Go ahead.",
+      "expected_output": "Should run only because the decision was answered yes. Should call get_context, then propose_context_update on audiences with the complete map and a rationale citing research entries, create one task per validation item, and call complete_decision with the proposal link.",
+      "assertions": [
+        "Acts only on an answered decision",
+        "Calls get_context before propose_context_update",
+        "Proposes the complete audiences map with a rationale that cites research entries",
+        "Creates the validation tasks",
+        "Calls complete_decision with a result URL",
+        "Does not call apply_context_update"
+      ],
+      "files": []
+    }
+  ]
+}

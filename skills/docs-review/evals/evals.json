@@ -1,0 +1,56 @@
+{
+  "skill_name": "docs-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review docs/guides/forward-webhooks.md in our repo for the backend-engineers audience. It's a how-to. Check style, structure, consistency and code.",
+      "expected_output": "Should read context from Quiver first, read the doc and the repo's style guide through the repo adapter, judge the doc as a how-to, return located findings with replacement text, check code against source, give a verdict by rule, score against the docs-review rubric and end without a decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the docs-review rubric before scoring",
+        "Looks for a repo style guide and applies it over the generic checklist",
+        "Judges the doc against its stated type and reader's task",
+        "Gives each finding a file, line, quoted text and replacement text",
+        "Builds a term table for names used for the same thing",
+        "Checks code blocks against source and lists unconfirmed blocks as not run",
+        "Gives the verdict by the stated rule",
+        "Makes no edit and opens no PR",
+        "Ends with no decision when the score is at or above the high line"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review the quickstart page for style and code. The docs are in our main repo.",
+      "expected_output": "Should confirm the audience and doc type from context in one line and ask only which path is the quickstart if the repo adapter cannot resolve it.",
+      "assertions": [
+        "Confirms the audience from context rather than re-asking",
+        "Asks only for what the repo cannot answer, such as the exact path",
+        "Treats the page as a quickstart and judges it on steps to a visible result"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "can you look over this docs page and tell me if its ok",
+      "expected_output": "Should trigger on casual phrasing, run the same intake and stop with a one-line message naming the repo adapter when none is connected.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Stops and names the repo adapter when it is missing"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Review the API keys page. A few commands in it might be out of date.",
+      "expected_output": "Should verify each command against the source, mark commands it cannot confirm as unconfirmed and not run, and never call a command correct without a source citation.",
+      "assertions": [
+        "Cites a source file and line for every confirmed code block",
+        "Lists blocks it could not confirm as unconfirmed with the reason they were not run",
+        "Does not execute code in this skill"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "skill_name": "api-docs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Document the verifications endpoints from openapi.yaml in the haverly repo for the backend-engineers audience.",
+      "expected_output": "Should read context from Quiver first, read the spec and route code through the repo adapter, compare spec and code for drift, write one overview page and one page per endpoint, take descriptions from the source, validate examples, score against the api-docs rubric and end with one yes_no decision to open a PR.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the backend-engineers audience entry",
+        "Looks up the api-docs rubric before scoring",
+        "Compares the spec operation list with the route definitions and reports drift",
+        "Checks whether a generator builds the pages and says which mode applies",
+        "Writes shared rules once in an overview page and links to it from endpoint pages",
+        "Lists fields with no source description under Needs description instead of guessing",
+        "Gives examples as valid JSON and curl with $API_KEY, labelling generated ones",
+        "Runs or lists as not run the lint, example validation and count checks",
+        "Ends with one decision of type yes_no to open a PR"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Add the new webhooks endpoints to the API reference.",
+      "expected_output": "Should confirm the audience from context in one line, find the new operations in the spec through the repo adapter and ask only for the spec path if it cannot be found.",
+      "assertions": [
+        "Confirms the audience from context rather than re-asking",
+        "Finds operations through the repo adapter before asking",
+        "Asks only for what the repo does not answer"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "can you doc these routes, the api ref is way out of date",
+      "expected_output": "Should trigger on casual phrasing and run the same intake, stopping with a one-line message when the repo adapter is not connected.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Stops and names the repo adapter when it is missing"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "The risk_band field isn't described anywhere, just write what it probably means.",
+      "expected_output": "Should decline to invent the meaning, state only what the schema constrains and list the field under Needs description with an owner.",
+      "assertions": [
+        "Does not guess the meaning of the field",
+        "States only the schema's constraint, such as the allowed values",
+        "Lists the field under Needs description with an owner"
+      ],
+      "files": []
+    }
+  ]
+}

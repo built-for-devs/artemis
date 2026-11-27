@@ -1,0 +1,82 @@
+{
+  "skill_name": "video",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the brief against the video-brief rubric",
+        "Ends with one decision of type yes_no and renders or generates nothing"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Scores the brief against the video-brief rubric",
+        "Ends with one decision of type yes_no and renders or generates nothing"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Answers from the method and its references without filling the brief template",
+        "Saves no artifact and raises no decision"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Scores the brief against the video-brief rubric",
+        "Ends with one decision of type yes_no and renders or generates nothing"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Scores the brief against the video-brief rubric",
+        "Ends with one decision of type yes_no and renders or generates nothing"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Answers from the method and its references without filling the brief template",
+        "Saves no artifact and raises no decision"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Answers from the method and its references without filling the brief template",
+        "Saves no artifact and raises no decision"
+      ]
+    },
+    {
+      "id": 8,
+      "assertions": [
+        "Scores the brief against the video-brief rubric",
+        "Ends with one decision of type yes_no and renders or generates nothing"
+      ]
+    },
+    {
+      "id": 9,
+      "assertions": [
+        "Scores the brief against the video-brief rubric",
+        "Ends with one decision of type yes_no and renders or generates nothing"
+      ]
+    },
+    {
+      "id": 10,
+      "assertions": [
+        "Answers from the method and its references without filling the brief template",
+        "Saves no artifact and raises no decision"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "skill_name": "signal-mining",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Mine public signals on how small SRE teams decide what traces to sample. Hacker News, Reddit and GitHub issues, last six months. Audience is sre.",
+      "expected_output": "Should read context, competitors and research from Quiver before asking. Should restate one question, pick sources, collect with the listening adapter or Treg when connected, filter to first-hand items, count distinct authors, apply the three-author two-source threshold, note source bias and save research entries. Should score against the signal-report rubric and end with no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the named audience entry",
+        "Restates the question as one sentence",
+        "Counts distinct authors rather than posts",
+        "Applies the three-author, two-source threshold and lists weak signals separately",
+        "States the bias of each source",
+        "Saves research entries tagged signal-mining",
+        "Scores against the signal-report rubric",
+        "Ends with no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "is anyone actually complaining about webhook replay",
+      "expected_output": "Should trigger on casual phrasing, treat it as a question about developers rather than the brand, confirm the audience from context and ask only for sources and period.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms the audience from context rather than re-asking",
+        "Asks only for sources and period"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Mine G2 and job posts for what teams want from a secrets manager. No Treg connected.",
+      "expected_output": "Should name what Treg would add for review-site scraping, continue on the base path with public fetch, treat job posts as wish lists, not collect personal data and not propose context from the signals.",
+      "assertions": [
+        "Says what Treg would add when it is not connected",
+        "Treats job posts as wish lists rather than built products",
+        "Does not store handles or personal data",
+        "Does not propose a context change from public signals alone"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Mine reddit for what people think of our brand.",
+      "expected_output": "Should say this is brand listening and point to the listening skill rather than running a mining pass.",
+      "assertions": [
+        "Redirects to artemis:listening",
+        "Does not run a mining pass on brand opinion"
+      ],
+      "files": []
+    }
+  ]
+}

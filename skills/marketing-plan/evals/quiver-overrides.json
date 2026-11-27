@@ -1,0 +1,128 @@
+{
+  "skill_name": "marketing-plan",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    },
+    {
+      "id": 4,
+      "assertion": "Reads ~/marketing-plans/acme-saas/progress.md",
+      "with": "Finds the saved plan artifact for acme-saas with list_artifacts and reads it"
+    },
+    {
+      "id": 4,
+      "assertion": "Saves each newly confirmed section to the progress file",
+      "with": "Saves each newly confirmed section to the plan artifact with update_artifact"
+    },
+    {
+      "id": 10,
+      "assertion": "Keeps final_plan.md local and asks for a private destination",
+      "with": "Keeps the plan in its Quiver artifact only and asks for a private destination"
+    },
+    {
+      "id": 11,
+      "assertion": "Keeps final_plan.md local and explains the visibility blocker",
+      "with": "Keeps the plan in its Quiver artifact only and explains the visibility blocker"
+    },
+    {
+      "id": 12,
+      "assertion": "Keeps final_plan.md local and explains the authorization blocker",
+      "with": "Keeps the plan in its Quiver artifact only and explains the authorization blocker"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the plan against the marketing-plan rubric",
+        "Ends with one decision of type yes_no to approve the plan"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Scores the plan against the marketing-plan rubric",
+        "Spends no budget on paid channels that does not exist and ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Reads the prior audit from Quiver or asks for it before building the plan",
+        "Scores the plan against the marketing-plan rubric"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Asks whether to revise, start fresh or re-open a section when the plan artifact is already approved",
+        "Does not overwrite an approved plan artifact"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Scores the plan against the marketing-plan rubric",
+        "Ends with one decision of type yes_no to approve the plan"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Reads context from Quiver before replying",
+        "Raises no decision and saves no plan artifact for a request it declines to shorten"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Reads context from Quiver before framing the plan",
+        "Lists the strategic framing as open decisions in Section 13 with recommended answers"
+      ]
+    },
+    {
+      "id": 8,
+      "assertions": [
+        "Reads positioning and audience from Quiver before sizing",
+        "Raises an answer decision for the highest-impact assumption"
+      ]
+    },
+    {
+      "id": 9,
+      "assertions": [
+        "Reads ARPC and CAC from Quiver metrics or context before asking for them",
+        "Raises an answer decision when blended CAC is unknown"
+      ]
+    },
+    {
+      "id": 10,
+      "assertions": [
+        "Raises no publish decision for a public repository",
+        "Raises no decision to publish before visibility is verified private"
+      ]
+    },
+    {
+      "id": 11,
+      "assertions": [
+        "Raises no publish decision while visibility is unknown",
+        "Does not call the publish adapter"
+      ]
+    },
+    {
+      "id": 12,
+      "assertions": [
+        "Raises no publish decision before the client authorizes this plan for that audience",
+        "Does not call the publish adapter"
+      ]
+    },
+    {
+      "id": 13,
+      "assertions": [
+        "Raises a yes_no decision whose action is the publish step and does not push before it is answered yes",
+        "Completes the decision with the result URL after the publish step"
+      ]
+    }
+  ]
+}

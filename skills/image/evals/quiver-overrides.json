@@ -1,0 +1,14 @@
+{
+  "skill_name": "image",
+  "replace": [
+    { "id": 1, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" }
+  ],
+  "add": [
+    { "id": 1, "assertions": ["Reads brand guidelines with list_artifacts before asking about colors and fonts", "Scores the brief against the image-brief rubric and ends with no decision"] },
+    { "id": 2, "assertions": ["Saves a brief that lists the real screenshot to capture instead of generating the UI", "Ends with no decision"] },
+    { "id": 3, "assertions": ["Reads brandVoice and wordsToAvoid before specifying text in the banner", "Saves the brief with save_artifact and scores it against the image-brief rubric"] },
+    { "id": 4, "assertions": ["Uses the images adapter for the size variants and names the unlock when it is not connected", "Scores the brief against the image-brief rubric"] },
+    { "id": 5, "assertions": ["Reads the context before recommending a format", "Includes the optimization checklist in the brief and ends with no decision"] },
+    { "id": 6, "assertions": ["Stops at the render step and says so when a generation call would exceed the workspace spend cap", "Saves the template route as an image-brief artifact"] }
+  ]
+}

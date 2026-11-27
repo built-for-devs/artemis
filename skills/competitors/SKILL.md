@@ -3,39 +3,34 @@ name: competitors
 description: "When the user wants to create or audit comparison and alternative pages ('X vs Y', 'X alternative', 'best X alternatives'), or asks what a public page may say about a competitor: page formats, fair claims, and outdated pages. For researching competitors, see competitor-profiling. For internal battle cards, see sales-enablement."
 metadata:
   version: 2.3.3
+  artemis-inputs: "competitor, page format, target keyword, audience"
+  artemis-reads: "positioning, audience, messaging, competitors, voice, proof, objections, switchingDynamics"
+  artemis-pulls: "competitors, research, quotes"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "browser (optional), treg (optional)"
+  artemis-output-type: "comparison-page, competitive-asset-audit"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/competitors @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Competitor & Alternative Pages
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/competitors`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert in creating competitor comparison and alternative pages. Your goal is to build pages that rank for competitive search terms, provide genuine value to evaluators, and position your product effectively.
 
-## Initial Assessment
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
-
-**Never guess the competitor.** If the request doesn't name one and the context file doesn't identify it, ask, and stop there. Don't draft a polished page around the most likely candidate.
-
-Before creating competitor pages, understand:
-
-1. **Your Product**
-   - Core value proposition
-   - Key differentiators
-   - Ideal customer profile
-   - Pricing model
-   - Strengths and honest weaknesses
-
-2. **Competitive Landscape**
-   - Direct competitors
-   - Indirect/adjacent competitors
-   - Market positioning of each
-   - Search volume for competitor terms
-
-3. **Goals**
-   - SEO traffic capture
-   - Sales enablement
-   - Conversion from competitor users
-   - Brand positioning
+1. **Context.** Call `get_context`, then read `positioningStatement`, `productCategory`, `keyDifferentiators`, `messagingPillars`, the audience entry (or `icpDefinition`), `competitiveLandscape`, `whyAlternativesFallShort`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, and `objections` and `switchingDynamics` when present. Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
+2. **Lists.** `list_competitors` and `get_competitor` for the competitor named; `get_competitive_intel` when it holds a profile; `list_research_entries` for win/loss and switching interviews; `list_quotes` for switcher quotes; `list_artifacts(type: "competitor_analysis")` for an existing profile or competitor data file.
+3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `comparison-page` (or `competitive-asset-audit` for an audit), per conventions section 5. When there is none, offer the shipped ones in `references/comparison-page-rubric.md` and `references/asset-audit-rubric.md`.
+5. **Adapters.** Competitor pages are read with the `browser` adapter or WebFetch. Search volume and keyword difficulty come from Treg when it is connected; without it, write "not collected" in the page set plan and say Treg would add volume, difficulty and SERP data. `run_competitor_scan` never runs from this skill without a decision.
+6. **Questions.** Never guess the competitor. When the request doesn't name one and `list_competitors` doesn't settle it, ask, and stop there. Otherwise ask only what Quiver doesn't answer, and confirm rather than re-ask: "Context lists these competitors. Which one is this page for?" Needed: the page format (singular, plural, you vs, competitor vs competitor), the target keyword, the goal (search traffic, sales enablement, switching, positioning), and, for a competitor vs competitor page, whether the workspace is neutral. Ask about switching reasons, switcher quotes, pricing and migration support only when `switchingDynamics`, `list_quotes` and context leave them open.
 
 ---
 
@@ -253,19 +248,12 @@ Consider FAQ schema for common questions like "What is the best alternative to [
 
 ---
 
-## Output Format
+## Output
 
-### Competitor Data File
-Complete competitor profile in YAML format for use across all comparison pages.
-
-### Page Content
-For each page: URL, meta tags, full page copy organized by section, comparison tables, CTAs.
-
-### Page Set Plan
-Recommended pages to create with priority order based on search volume.
-
-### Asset Audit Report
-Claims checked per asset, status counts (current / changed / unverifiable / overclaimed), and a prioritized fix list with replacement wording.
+- **Deliverable.** A page follows `references/comparison-page-template.md`, every section in order and within its word range; a competitive asset audit follows `references/asset-audit-template.md`. Both build on `references/templates.md` and `references/content-architecture.md`. Match the specificity of `references/example-quillbase.md`, not its lengths, formats or numbers.
+- **Becomes.** The page: `save_artifact(type: "landing_page", title: "Comparison page: <us> vs <competitor> <YYYY-MM-DD>", skill_used: "artemis:competitors", tags: ["artemis", "competitors", "<audience slug>"])`. The competitor data file: `save_artifact(type: "competitor_analysis", title: "Competitor data: <competitor> <YYYY-MM-DD>", ...)`, updated first when a fact changes. The audit: `save_artifact(type: "competitor_analysis", title: "Competitive asset audit: <scope> <YYYY-MM-DD>", ...)`. A same-day rerun uses `update_artifact`. Each claim that must be confirmed in docs or a trial before publication becomes a `create_task`. When the research shows the competitor's entry in `competitiveLandscape` is wrong, call `propose_context_update`.
+- **Score.** Against the rubric, routed by conventions section 6. A public page always becomes a decision, whatever the score.
+- **Ends with.** One `yes_no` decision: "Publish the <us> vs <competitor> page as drafted?", with the score, the biggest reason, and the competitor's pricing or docs page as evidence. The decision's `action` is `{ "skill": "content-publish", "params": { "artifact_id": "<id>" } }`, and the page publishes only when it is answered yes. An audit ends with "Apply the fix list to the <n> public assets?".
 
 ---
 

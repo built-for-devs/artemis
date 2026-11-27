@@ -1,0 +1,66 @@
+{
+  "skill_name": "onboarding",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    },
+    {
+      "id": 6,
+      "assertion": "References or defers to signup skill",
+      "with": "References or defers to the signup-cro skill"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the review against the onboarding-review rubric",
+        "Ends with one decision of type yes_no that approves the flow design"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads the audience and activation figures from Quiver before asking",
+        "Scores the checklist against the onboarding-review rubric's flow design dimension"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Reads research entries and metrics from Quiver before asking about the drop-off",
+        "Ends with one decision of type yes_no and sends no email"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Reads brandVoice from Quiver before writing empty state copy",
+        "Scores the review against the onboarding-review rubric"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Reads context from Quiver before comparing the approaches",
+        "Ends with one decision of type yes_no only if a design is drafted"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Saves no onboarding review artifact and hands the request to signup-cro",
+        "Reads context from Quiver before replying"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Scores the activation and flow design against the onboarding-review rubric",
+        "Ends with one decision of type yes_no that approves the design"
+      ]
+    }
+  ]
+}

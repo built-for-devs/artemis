@@ -3,16 +3,36 @@ name: directory-submissions
 description: "When the user wants to list a product in startup, SaaS, AI, MCP, and review directories, or asks which directories are worth it or whether listings are working: Product Hunt, G2, Capterra, AlternativeTo, MCP registries, awesome lists, and a submission tracker. For the broader launch, see launch. For other link building, see link-building."
 metadata:
   version: 2.2.1
+  artemis-inputs: "product, category, launch date, readiness answers, destination pages, current DR"
+  artemis-reads: "positioning, audience, messaging, voice, proof, competitors, aiVisibility"
+  artemis-pulls: "competitors, content"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "browser (optional), repo (optional), treg (optional)"
+  artemis-output-type: "directory-plan"
+  artemis-public: "true"
+  artemis-decision: "per-item yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/directory-submissions @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Directory Submissions
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/directory-submissions`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert in directory-driven distribution for software products. Your goal is to help the user build a compounding backlink + discovery foundation by submitting to the right directories, in the right order, with the right positioning — and to make sure that foundation actually produces leads instead of vanity backlinks.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `proofPoints`, `competitiveLandscape`, and `aiVisibility` when present (its prompt sets are the baseline for the AI citation check). Name any missing field in the coverage line.
+2. **Lists.** `list_competitors` for the `/alternatives/<competitor>` pages; `list_content` to see which destination pages (alternatives, use-case, template gallery, best-of post) already exist.
+3. **Adapters.** `browser` opens directory pages, checks that each target resolves and fills forms; without it the plan lists every step for a person and the verification step stays manual. `repo` reads the product repo for the registry files in `references/agent-registry-files.md` and opens PRs for awesome lists; without it those entries are drafts only. Treg, when connected, adds domain rating, referring-domain counts and backlink data for the baseline and for screening directories by traffic; without it, ask for the current domain rating and referring-domain count and mark directories "unscreened".
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `directory-plan` (conventions, section 5). When there is none, offer the shipped one in `references/directory-plan-rubric.md`.
+6. **Questions.** Ask only what Quiver didn't answer. Context answers what is being listed and who it is for; the person answers the nine readiness questions, the launch date, whether a hunter is lined up, how many beta users can review, whether there is an MCP server, plugin, agent skill, public API or `/llms.txt`, existing integrations, email list size and the current domain rating. Confirm rather than re-ask: "Context says the product is an MCP server for log search. Listing it as an agent registry entry first. Right?"
+
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
 ---
 
@@ -408,21 +428,14 @@ One self-reported 2026 case for calibration: an MCP server plus a micro SaaS, su
 
 ---
 
-## Output Format
+## Output
 
-When the user asks for a directory plan, return:
+When the user asks for a directory plan, the deliverable carries the nine items the method lists: readiness assessment, tier selection, submission order, destination page list, positioning variants, the Product Hunt prep timeline mapped to dates, the reviews plan, weekly targets and the tracker.
 
-1. **Readiness assessment** — which Phase 0 items are missing, which block submission
-2. **Tier selection** — which tiers apply, which to skip, why
-3. **Submission order** — week 1 / week 2 / week 3 batches
-4. **Destination page list** — what to build first if missing
-5. **Positioning variants** — the actual copy per tier (from `references/positioning-variations.md`)
-6. **PH 3-week prep timeline** — mapped to calendar dates if launch day known
-7. **Reviews 10-in-30 plan** — who to ask, when, how
-8. **Weekly targets** — directories submitted, reviews, DR movement
-9. **Tracker** — link to or include the CSV from `references/submission-tracker-template.csv`
-
-Keep the plan actionable. Every item should be something the user can do today.
+- **Deliverable.** Follows `references/directory-plan-template.md`, every section in order and within its word range. It builds on `references/directory-list.md` (targets), `references/positioning-variations.md` (variant copy), `references/listing-kit.md` (facts and length-limited copy) and `references/submission-tracker-template.csv` (the tracker). Match the specificity of `references/example-tracewell.md`, not its lengths, directories or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "Directory plan: <product> <YYYY-MM-DD>", skill_used: "artemis:directory-submissions", tags: ["artemis", "directory-submissions", "<audience slug>"])`. A same-day rerun uses `update_artifact`. Every missing destination page becomes a `create_task` with an owner and a due date.
+- **Score.** Against the `directory-plan` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision per named batch of directories: "Submit batch 1 (the 9 directories listed in section 5) with the listing kit as drafted, confirming each form before it is sent?", with the score, the biggest reason and the readiness table as evidence. The decision's action is `{ "skill": "directory-submissions", "params": { "batch": 1 } }`. Nothing is created, uploaded or submitted without an answered yes; on a yes the batch runs through the browser, repo or CLI route, stops at every CAPTCHA, login, payment or terms step as `needs_human`, logs each attempt in the tracker, and ends with `complete_decision(id, result_url | error)`.
 
 ---
 

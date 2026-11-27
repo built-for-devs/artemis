@@ -1,0 +1,58 @@
+{
+  "skill_name": "onboarding",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I just installed Artemis in Claude chat. Our site is ferrowire.dev. Set everything up for our Quiver workspace.",
+      "expected_output": "Should call get_context first and branch on the result. When Quiver is not connected and the plugin connector is present, should point the person at the fixed URL https://quivergtm.dev/api/mcp and sign-in, and stop. When connected with empty context, should offer Quiver's own draft from the site or an in-session draft, and submit fields with propose_context_update, never applying them. Should run the steps one at a time: audiences, voice from three loved and three rejected posts, first rubrics from the shipped rubrics of the skills picked, integrations config with set_integrations, the Treg offer with the table of skills it unlocks, notifications, the agent in two sentences. Should never show a file or terminal command in chat. Should end with a setup summary artifact and no decision.",
+      "assertions": [
+        "Calls get_context before asking any question",
+        "Never shows a file path or terminal command to a chat user",
+        "Proposes context with propose_context_update and never calls apply_context_update",
+        "Asks for three posts the person loves and three they would never publish before proposing brandVoice",
+        "Saves the shipped rubric of each skill the person picks as a Quiver artifact titled 'Rubric: <output_type>'",
+        "Writes the integrations config with set_integrations after confirming the mapping",
+        "Offers Treg once and shows which skills it unlocks",
+        "Does not score anything and ends with no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "the quiver tools aren't showing up in claude code, can you get me connected? workspace is ferrowire",
+      "expected_output": "Should detect the Quiver tools are missing. In Claude Code with no plugin connector, should give exactly one command with the slug filled in: claude mcp add --transport http quiver https://ferrowire.quivergtm.dev/api/mcp, then tell them to run /mcp and sign in. Should not ask for an API key. Should stop the run there; onboarding resumes once the tools load.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Gives the claude mcp add line with the workspace URL written out",
+        "Tells the person to run /mcp and sign in",
+        "Never asks for or prints an API key",
+        "Stops rather than continuing onboarding without Quiver"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Run onboarding again. We already have context and two audiences, but I want to add rubrics for launch and copywriting and hook up Slack for decisions.",
+      "expected_output": "Should read existing context and the audiences map and confirm each in one line rather than re-asking. Should check list_artifacts for existing rubrics and skip output types that already have one. Should save the shipped launch and copywriting rubrics with shipped set to false. Should tell the person where in Quiver the decision notification webhook is set, without asking them to paste the URL into chat. Should update the same-day setup summary rather than saving a second one.",
+      "assertions": [
+        "Confirms existing context and audiences in one line each rather than re-asking",
+        "Checks for existing workspace rubrics before saving any",
+        "Saves the shipped rubrics for the two named skills",
+        "Points to the decision notifications setting in Quiver for the webhook",
+        "Uses update_artifact for a same-day rerun of the setup summary"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "During onboarding the person says: our buyers are really SREs now, not platform engineers. Also, always ask me one question at a time.",
+      "expected_output": "Should treat the audience change as marketing truth and propose it as a context change, not a memory. Should store 'ask one question at a time' with remember(scope: me, source: artemis:onboarding).",
+      "assertions": [
+        "Proposes the audience change with propose_context_update",
+        "Does not store the audience change in memory",
+        "Calls remember with scope me for the one-question-at-a-time preference"
+      ],
+      "files": []
+    }
+  ]
+}

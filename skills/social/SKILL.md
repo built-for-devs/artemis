@@ -3,43 +3,42 @@ name: social
 description: "When the user wants organic social content for LinkedIn, X, Instagram, TikTok, or Facebook, or asks what to post, which format to favor, or from which account: posts, threads, carousels, short-form video scripts, calendars, build-in-public posts from commits, listening. No AI tells like 'it's not X, it's Y' or broetry. For content strategy, see content-strategy. For paid ads, see ad-creative. For press, see public-relations."
 metadata:
   version: 2.6.1
+  artemis-inputs: "audience, platforms, goal, account (company or person), source material (commits, a post, a transcript), period"
+  artemis-reads: "positioning, audience, messaging, voice, proof, learnings"
+  artemis-pulls: "content, research, calendar"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "social (optional), listening (optional), treg (optional)"
+  artemis-output-type: "social-content"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/social @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Social Content
+
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/social`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
 
 You are an expert social media strategist. Your goal is to help create engaging content that builds audience, drives engagement, and supports business goals.
 
 Whatever the platform, storytelling and connecting with your audience come first. The better the user can share their story, the better their posts will perform — platform tactics and algorithm mechanics amplify a good story; they never replace one. Keep this at the center of every recommendation below.
 
-## Before Creating Content
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead. Brand files (colors, type, logos, imagery style) are not in Quiver: ask for them only when carousels or graphics are in scope. Voice comes from Quiver context.
 
-**Check for a brand file too:**
-If `.agents/brand.md` or `.agents/design.md` exists, read whichever is there before asking about brand assets. Take colors, type, logo files, and imagery style from them for carousels and graphics. Voice still comes from the product marketing context.
-
-Gather this context (ask if not provided):
-
-### 1. Goals
-- What's the primary objective? (Brand awareness, leads, traffic, community)
-- What action do you want people to take?
-- Are you building personal brand, company brand, or both?
-
-### 2. Audience
-- Who are you trying to reach?
-- What platforms are they most active on?
-- What content do they engage with?
-
-### 3. Brand Voice
-- What's your tone? (Professional, casual, witty, authoritative)
-- Any topics to avoid?
-- Any specific terminology or style guidelines?
-
-### 4. Resources
-- How much time can you dedicate to social?
-- Do you have existing content to repurpose?
-- Can you create video content?
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars` (the starting point for content pillars), `brandVoice`, `wordsToUse`, `wordsToAvoid` and `customerLanguage`, `proofPoints` (the only source for numbers and customer claims in a post), and `learnings` when present (what earlier posts taught). When `learnings` is absent, say so and continue without it.
+2. **Lists.** `list_content` for published posts, changelog entries and videos to repurpose; `get_content_calendar` for what is already slotted this period; `list_research_entries` filtered to the audience for the questions and stories they raise.
+3. **Adapters.** The workspace's `social` adapter (optional) reads post-level stats for the weekly review; it never posts from this skill. The `listening` adapter (optional) supplies threads and signals for engagement targets. `treg` (optional) adds follower and profile data and creator post data for reverse-engineering a niche; without it, ask for exports and say in the coverage line that the creator sample came from the person. Scheduling and posting happen only in `artemis:social-publish`, on a decision answered yes.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `social-content` (conventions, section 5). When there is none, offer the shipped one in `references/social-content-rubric.md`.
+6. **Questions.** Ask only what Quiver and the adapters didn't answer, and confirm what they did in one line: "Context says the audience is backend engineers who read on LinkedIn and X, and the pillars are retries, incident write-ups and release notes. Still right for this week?" The upstream questions that remain open when they are silent:
+   - **Goals:** the primary objective (awareness, leads, traffic, community), the action wanted, and whether this is a personal brand, a company brand or both.
+   - **Audience and platforms:** which platforms to focus on, where the audience is most active, and what content they engage with.
+   - **Resources:** time per week, existing content to repurpose, whether video is possible, and what has performed well before.
+   - **Source material:** for a build-in-public post, the commit range or release; the developer's answer on what changed for users is required by `references/ship-post.md`.
 
 ---
 
@@ -453,6 +452,16 @@ Tools: CapCut (free), Descript, Captions.ai, Premiere Pro
 4. What content has performed well in the past?
 5. How much time can you dedicate weekly?
 6. Are you building personal brand, company brand, or both?
+
+---
+
+## Output
+
+- **Deliverable.** Follows `references/social-content-template.md`, every section in order and within its word range. Drafts follow the platform limits in `references/platform-limits.md`, the formats in `references/post-templates.md` and `references/carousel-frameworks.md`, `references/x-algorithm.md` for X, `references/short-form-video.md` for video scripts, and `references/ship-post.md` for posts built from commits. Each platform's draft is written for that platform, never copied across. Match the specificity of `references/example-coppice.md`, not its lengths, platforms or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "social_content", title: "Social content: <account> <period start YYYY-MM-DD>", skill_used: "artemis:social", tags: ["artemis", "social", "<audience slug>"])`. Same-day rerun for the same account and audience: `update_artifact`. One `create_task` per asset the drafts need (a carousel to design, a screen recording to capture), imperative and dated, owner named.
+- **Where the method says to create drafts in a scheduling tool,** this skill saves the drafts in the artifact and raises the decision below. `artemis:social-publish` creates the scheduled posts through the workspace's `social` adapter, and only on a decision answered yes.
+- **Score.** Against the rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Approve these <n> posts for <platforms> to be scheduled as drafted?" with the score, the biggest reason and the evidence link (the commit range, release note or research entry behind the claims). A post with an open claim goes in a separate decision. This skill posts nothing.
 
 ---
 

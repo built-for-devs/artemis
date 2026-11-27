@@ -1,0 +1,45 @@
+{
+  "skill_name": "rubric",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a rubric for launch-kit for our api-product-teams audience.",
+      "expected_output": "Should call get_context and read brandVoice, wordsToUse, wordsToAvoid, positioning and the api-product-teams entry before asking anything. Should check for an existing workspace rubric with get_rubric or list_artifacts(type: rubric). Should offer the launch skill's shipped rubric as the starting point. Should interview one question at a time, skipping what the starting point answers. Should write four to eight dimensions in the exact rubric file format, each with What's scored, a 0/2/4/5 score guide and Maps to, plus Total, Sure yes, Sure no with the two standard lines, and Shape. Should score the draft against the rubric rubric. Should end with one yes_no decision asking to save it, and on yes save it as an artifact of type rubric titled 'Rubric: launch-kit' with shipped false.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Checks for an existing workspace rubric before writing",
+        "Offers the skill's shipped rubric as the starting point",
+        "Writes the rubric in the exact format of skills/_template/references/deliverable-rubric.md",
+        "Keeps both standard sure-no lines",
+        "Scores the draft against references/rubric-rubric.md",
+        "Ends with one yes_no decision: save as the workspace's rubric for launch-kit",
+        "Saves with save_artifact type rubric and title 'Rubric: launch-kit'"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "our copywriting scores are way too generous, can you tighten the rubric",
+      "expected_output": "Should trigger on casual phrasing. Should find the existing workspace rubric for copywriting and confirm editing it rather than re-asking. Should ask what made over-scored drafts bad, rewrite the vaguest score-guide levels concretely, consider raising high to 9, and save with update_artifact so the old version stays in history.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms the existing workspace rubric in one line rather than re-asking",
+        "Makes score-guide levels more concrete rather than only changing thresholds",
+        "Saves with update_artifact, not a second save_artifact"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Make a rubric for our custom output type sdk-reference. No Artemis skill ships one.",
+      "expected_output": "Should say no shipped rubric exists for this output type and interview from nothing. Should derive each dimension from an interview answer, put binary properties into Sure yes or Sure no, map at least half the dimensions to a journey or AARRR stage, and use the default thresholds unless the person asks for stricter routing.",
+      "assertions": [
+        "States that no shipped rubric exists and interviews from nothing",
+        "Derives each dimension from an interview answer",
+        "Puts present-or-absent properties into Sure yes or Sure no, not dimensions",
+        "Uses high 8 and low 5 unless the person asks otherwise"
+      ],
+      "files": []
+    }
+  ]
+}

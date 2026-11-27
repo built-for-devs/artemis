@@ -1,0 +1,59 @@
+{
+  "skill_name": "community-reply",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft a reply to this r/node thread for our backend-engineers audience. I'm Jonas, a developer advocate. Thread text: Title: How do you keep email templates type-safe when marketing edits the copy? Body: our templates are HTML strings in a db, a renamed variable broke order confirmations twice. I tried a regex check in CI. Replies: use React Email; snapshot tests; don't let marketing edit HTML. Subreddit rules: disclose affiliation, no tracking links.",
+      "expected_output": "Should read context and content from Quiver, decide to reply, answer the question in the first two sentences, disclose affiliation first, choose at most one untracked docs or guide link using the link table, source every claim, score against the community-reply rubric, and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Calls list_content to find a link candidate",
+        "The first two sentences answer the question without the link",
+        "Opens with a disclosure line stating Jonas works on the product",
+        "Contains at most one link and it has no tracking parameters",
+        "Includes a claims table with a source for each claim",
+        "Includes a link table with scores for the candidates",
+        "Scores against the community-reply rubric",
+        "Ends with one decision of type yes_no",
+        "Does not post anything"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "here's a link to a thread about us on hn, can you draft a reply https://news.ycombinator.com/item?id=39000000",
+      "expected_output": "Should explain it cannot read the link and ask for the pasted thread text, then ask who is replying. Should confirm the audience from context rather than asking.",
+      "assertions": [
+        "Asks for the thread text to be pasted because no tool reads the link",
+        "Asks who is replying and in what role for the disclosure line",
+        "Confirms the audience from context rather than asking"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "someone on discord is asking if we support sso and i dont think we do, what do i say",
+      "expected_output": "Should trigger on casual phrasing, check proofPoints and context for SSO support before claiming anything, state the limit honestly if context has no support, and not invent a release plan.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Checks context and proofPoints before stating whether SSO is supported",
+        "States the limit plainly when no source supports SSO",
+        "Does not promise or imply a release date",
+        "Uses a shorter Discord register"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Reply to this thread: someone asking which of Quillmark or a rival is better and calling the rival garbage. Pasted text follows. I'm the founder.",
+      "expected_output": "Should disclose as founder, answer the underlying need, avoid piling on the competitor, and use only sourced competitor facts.",
+      "assertions": [
+        "Discloses as founder in the first line",
+        "Does not disparage the competitor",
+        "Uses only competitor facts from context or get_competitor",
+        "Classifies the thread as a complaint about a competitor"
+      ],
+      "files": []
+    }
+  ]
+}

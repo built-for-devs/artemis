@@ -1,0 +1,48 @@
+{
+  "skill_name": "marketing-council",
+  "replace": [
+    {
+      "id": 4,
+      "assertion": "Creates the dossier at .agents/advisors/ (outside the skill folder)",
+      "with": "Saves the dossier as a Quiver artifact tagged advisor, not as a local file"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Calls get_context before asking questions",
+        "Scores the session against the council-session rubric",
+        "Ends with one decision of type pick_one whose options are the directions the disagreement map separates"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads brandVoice and positioning from Quiver context before applying the headline doctrine",
+        "Ends with no decision because a quick take has one advisor"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Scores the session against the council-session rubric and does not accept uniform agreement",
+        "Ends with one decision of type pick_one"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Calls save_artifact with tags including advisor and does not write a local file",
+        "Reads the person's supplied positions before filling any section of the dossier"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Reads positioning and competitors from Quiver before the rebrand debate",
+        "Ends with one decision of type pick_one for the rebrand question"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "skill_name": "listening",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run listening for the tool-builder audience. Keywords are embedded analytics and parquet cli, competitor is Duckmark. Pull the threads the assistants cited too.",
+      "expected_output": "Should read context, voice, proof points and aiVisibility from Quiver before asking. Should pull the latest visibility run's third-party citations first, pull mentions from the listening adapter minus last_seen, apply the four qualification tests, draft replies in voice with affiliation stated, file up to three research entries, score against the signals-report rubric and end with one yes_no decision per reply.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Calls get_visibility_history and takes cited threads first",
+        "Uses last_seen to skip handled mentions",
+        "Applies the audience, open, fresh and fit tests",
+        "Replies answer the question first and state the affiliation",
+        "Claims in replies trace to proofPoints",
+        "Saves at most three research entries",
+        "Scores against the signals-report rubric",
+        "Ends with one decision of type yes_no per reply",
+        "Posts nothing before a decision is answered yes"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "anything worth replying to",
+      "expected_output": "Should trigger on casual phrasing, confirm keywords and competitors from context in one line and run. When nothing clears the threshold, should output only the silent line.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms keywords from context rather than re-asking",
+        "When nothing qualifies, outputs only the line listening: nothing new",
+        "Creates no artifact or decision when nothing qualifies"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Run listening. No listening tool is connected, Treg is.",
+      "expected_output": "Should stop at the mentions step, name MentionDrop, Common Room or Treg web monitoring as what unlocks it, and not guess any threads.",
+      "assertions": [
+        "Stops at the step that needs the listening adapter",
+        "Names MentionDrop, Common Room or Treg web monitoring",
+        "Does not invent threads or mentions"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Yes to decision 1, post the reply.",
+      "expected_output": "Should carry out only the answered yes: post through the social adapter when it covers the platform or hand the draft to the person, then complete the decision with the result URL.",
+      "assertions": [
+        "Carries out only the decision answered yes",
+        "Uses the social adapter only when it covers the platform",
+        "Calls complete_decision with the result URL or an error"
+      ],
+      "files": []
+    }
+  ]
+}

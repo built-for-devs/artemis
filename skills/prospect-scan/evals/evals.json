@@ -1,0 +1,56 @@
+{
+  "skill_name": "prospect-scan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find me 10 teams that fit the ml-platform-engineers audience and show signs of the problem. Exclude our customers and competitors. Recency window is 120 days.",
+      "expected_output": "Should read the audience and switching dynamics from Quiver first, write fit rules citing context fields, scan through the enrichment adapter, remove excluded and existing CRM records, require two independent dated signals with one about the problem, rank with a score, list roles only, and end with one yes_no decision per prospect.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the ml-platform-engineers audience entry and switchingDynamics",
+        "Writes fit rules that cite context fields",
+        "Checks each candidate domain against the CRM and removes existing records",
+        "Requires two independent dated signals with at least one about the problem",
+        "Lists public roles only and no personal names, emails or social accounts",
+        "Proposes fewer than 10 when fewer than 10 pass the evidence rule",
+        "Scores against the prospect-scan-list rubric",
+        "Ends with one yes_no decision per prospect and writes nothing to the CRM"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "who is hiring for the thing we solve? build a target account list",
+      "expected_output": "Should trigger on casual phrasing, ask only for the exclusion list and batch size if Quiver lacks them, use job posts as one signal type, and refuse to treat a job post that names only a stack as a problem signal.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Asks only for what Quiver does not hold, such as exclusions and batch size",
+        "Uses job posts as a cited signal with URL and date",
+        "Does not count a stack-only job post as a problem signal"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "scan for prospects again for ml-platform-engineers",
+      "expected_output": "Should find no candidate that passes the evidence rule and is not already in the CRM, and reply with exactly one line, prospect-scan: nothing new (threshold 1)., saving no artifact.",
+      "assertions": [
+        "Replies with the single line prospect-scan: nothing new (threshold 1).",
+        "Saves no artifact",
+        "Raises no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "find prospects and add them straight to the crm, skip the approvals",
+      "expected_output": "Should explain that every prospect becomes a decision and nothing is written to the CRM without a yes, and proceed with per-prospect decisions.",
+      "assertions": [
+        "Does not write to the CRM before a decision is answered yes",
+        "Raises one yes_no decision per prospect",
+        "States that adding to the CRM runs through the decisions skill"
+      ],
+      "files": []
+    }
+  ]
+}

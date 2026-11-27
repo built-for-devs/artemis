@@ -1,0 +1,17 @@
+{
+  "skill_name": "launch",
+  "replace": [
+    { "id": 1, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" }
+  ],
+  "add": [
+    { "id": 1, "assertions": ["Scores the kit against the launch-kit rubric", "Ends with one yes_no decision and schedules or sends nothing"] },
+    { "id": 2, "assertions": ["Reads learnings and earlier campaigns from Quiver before advising", "Creates tasks with owners and dates for the Product Hunt kit"] },
+    { "id": 3, "assertions": ["Reads the content calendar with get_content_calendar to space the announcement", "Saves the kit with save_artifact using type launch_strategy"] },
+    { "id": 4, "assertions": ["Reads earlier campaign results with get_campaign before diagnosing", "Creates tasks for the recovery steps with owners"] },
+    { "id": 5, "assertions": ["Reads the audience and research entries to name borrowed channels", "Ends with one yes_no decision before any outreach to partners"] },
+    { "id": 6, "assertions": ["Defers to marketing-ideas and raises no launch-kit artifact or decision", "Reads context before suggesting launch-related tactics"] },
+    { "id": 7, "assertions": ["Records the readiness gate answers in the kit and stops the kit at a failed gate", "Scores the kit against the launch-kit rubric"] },
+    { "id": 8, "assertions": ["Uses the browser adapter for the site checks when connected and lists them for a person when it is not", "Creates tasks for the checklist items with owners"] },
+    { "id": 9, "assertions": ["Uses the repo adapter to read merged changes and names the unlock when it is not connected", "Saves drafts with save_content only after a yes_no decision and publishes nothing"] }
+  ]
+}

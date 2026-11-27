@@ -1,0 +1,56 @@
+{
+  "skill_name": "content-publish",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Carry out decision D-2291: publish the approved post to the site repo.",
+      "expected_output": "Should fetch the decision, check it is answered yes with action skill content-publish and that the content is unchanged since the decision, check the publish adapter, open a PR with one file on branch artemis/<slug>, read it back, update the content record with the PR URL and complete the decision with the PR URL. Should not merge.",
+      "assertions": [
+        "Reads the decision and checks status answered and a plain yes before acting",
+        "Checks the content record was not changed after the decision was created",
+        "Refuses to overwrite an existing path",
+        "Opens a pull request on a branch named artemis/ followed by the slug",
+        "Does not merge the pull request",
+        "Reads the PR back and compares changed files with the plan",
+        "Calls update_content with the PR URL",
+        "Ends with complete_decision carrying the PR URL as result_url"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "publish the post from that decision",
+      "expected_output": "Should trigger on casual phrasing, list answered decisions whose action is content-publish and ask which one only if there are several. Should do nothing for a decision whose answer is yes_with_changes.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Lists answered decisions with action skill content-publish when no id is given",
+        "Does not publish when the answer is yes_with_changes",
+        "Points yes_with_changes at content-draft for the redraft"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Run decision D-2300 (answered yes). The workspace has no publish adapter connected.",
+      "expected_output": "Should stop at the adapter step, complete the decision with an error saying no publish adapter is connected, and name the tools that would unlock it.",
+      "assertions": [
+        "Stops at the adapter step",
+        "Calls complete_decision with an error and no result_url",
+        "Names GitHub repo, Quiver content API or Webflow as what would unlock it",
+        "Does not guess a PR or CMS URL"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Publish the content for decision D-2310. The decision is still pending.",
+      "expected_output": "Should refuse, say the decision is waiting for an answer, and take no action.",
+      "assertions": [
+        "Refuses to act on a pending decision",
+        "Takes no write action",
+        "Does not call complete_decision"
+      ],
+      "files": []
+    }
+  ]
+}

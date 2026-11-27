@@ -1,0 +1,61 @@
+{
+  "skill_name": "churn-prevention",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the churn-prevention-plan rubric and ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the churn-prevention-plan rubric and ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the churn-prevention-plan rubric and ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the churn-prevention-plan rubric and ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the churn-prevention-plan rubric and ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the churn-prevention-plan rubric and ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the churn-prevention-plan rubric and ends with one decision of type yes_no"
+      ]
+    }
+  ]
+}

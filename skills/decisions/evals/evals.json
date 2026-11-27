@@ -1,0 +1,55 @@
+{
+  "skill_name": "decisions",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Show me my pending decisions.",
+      "expected_output": "Should call get_context to confirm the connection, then list_decisions with status pending. Should show each decision numbered D1, D2 with type, question, recommendation and reason, score, evidence and artifact links, and options for pick_one. Should not answer or carry out anything before the person replies. Should not look up a rubric or score.",
+      "assertions": [
+        "Calls get_context, then list_decisions(status: pending), before asking anything",
+        "Numbers decisions D1, D2 in the order returned",
+        "Shows recommendation, reason, score, evidence and artifact for each",
+        "Does not call answer_decision before the person answers",
+        "Does not look up a rubric or score"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "yes to 1 and 3",
+      "expected_output": "Should read back 'D1 yes, D3 yes' and name every other item as staying pending. Should record both with answer_decision before carrying out either. Should carry out each yes one at a time through the skill named in its action, then call complete_decision with the result URL, or with the error plus a new answer decision on failure. Should leave D2 and any other item untouched.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads back the answers and names untouched items as staying pending",
+        "Records answers with answer_decision before any carry-out",
+        "Carries out each yes through the skill in the decision's action, one at a time",
+        "Calls complete_decision with the result URL or the error",
+        "Never answers or acts on an item the person did not name"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "All as recommended. (Fixture: D1 yes_no recommend yes with action social-publish, no social adapter connected; D2 yes_no recommend no; D3 pick_one recommend option a.)",
+      "expected_output": "Should apply each shown item's recommendation, including the no on D2. Should leave D1 answered but not completed, naming the social adapter that would unlock it and saying the agent's carry-out picks it up. Should complete D2 with no result. Should run the originating skill for D3 with option a and complete it with the produced URL.",
+      "assertions": [
+        "Applies the recommended no to D2 and completes it with no result",
+        "Leaves D1 answered, not completed, and names the missing social adapter",
+        "Runs the originating skill with option a for the pick_one",
+        "Applies 'all as recommended' only to the items shown"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "yes to 2 but cut the pricing paragraph",
+      "expected_output": "Should record D2 as yes_with_changes with the note, run the originating skill with the note to redraft, and complete D2 with the id of the new decision the redraft raises.",
+      "assertions": [
+        "Records the answer as yes_with_changes with the note",
+        "Runs the originating skill with the note",
+        "Completes the original decision with the new decision's id"
+      ],
+      "files": []
+    }
+  ]
+}

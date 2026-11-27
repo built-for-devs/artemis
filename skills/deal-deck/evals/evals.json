@@ -1,0 +1,56 @@
+{
+  "skill_name": "deal-deck",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build the deal deck for Marlowe Freight. Evaluation call on 2 December, 45 minutes, Sam Ruiz is the owner, Priya Nair is the platform lead. The ask is a two-week trial.",
+      "expected_output": "Should call get_context, then use the crm adapter to read the Marlowe Freight account, and pull the sales-kit artifact for the audience. Should tag every prospect fact with its source, write the five-sentence argument before slides, select and reorder 8 to 10 slides from the kit, pick the nearest allowed proof point, name one ask with two owners and a date, and score against the deal-deck rubric. Should end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads the account through the crm adapter",
+        "Pulls the sales-kit artifact for the audience",
+        "Tags every prospect fact with a source",
+        "Writes the argument paragraph before the slides",
+        "Picks proof only from proofPoints entries that allow use in a deck",
+        "The last slide names one next step with two owners and a date",
+        "Scores against the deal-deck rubric",
+        "Ends with one decision of type yes_no and does not send the deck"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Make a deck for the Marlowe call. The CRM has the details.",
+      "expected_output": "Should confirm what the CRM and context say in one line and ask only for the meeting date and length and the outcome wanted.",
+      "assertions": [
+        "Confirms the CRM facts rather than re-asking who the champion is",
+        "Asks only for meeting length, date or desired outcome",
+        "Does not infer anything about the prospect's stack from their industry"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "need a deck for marlowe by thursday",
+      "expected_output": "Should trigger on casual phrasing. Should read context and the CRM before drafting. When no crm adapter is connected, should stop at the account step and name what would unlock it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "When crm is missing, stops at the account step and names crm as the unlock",
+        "Accepts a pasted account record and marks facts as pasted"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Put our price and a comparison against their current tool on slide 5 of the Marlowe deck.",
+      "expected_output": "Should keep price out of the deck and point to the proposal skill. Should include a comparison only if it has a source, otherwise mark it as a hypothesis or omit it.",
+      "assertions": [
+        "Keeps price off the deck and points to proposal",
+        "Does not state the comparison without a source",
+        "Lists the missing evidence as a gap with an owner"
+      ],
+      "files": []
+    }
+  ]
+}

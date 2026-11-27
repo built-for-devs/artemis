@@ -3,24 +3,41 @@ name: schema
 description: "When the user wants to add, fix, or validate schema markup (JSON-LD), or asks which type fits a page or whether some markup is allowed: product, review, recipe, FAQ, rich result eligibility (FAQ no longer earns Google rich results), Search Console errors. For broader SEO, see seo-audit. For AI search, see ai-seo."
 metadata:
   version: 2.0.5
+  artemis-inputs: "page URL or page type, target search appearance, tech stack, existing markup or Search Console error"
+  artemis-reads: "positioning, voice, proof"
+  artemis-pulls: "content"
+  artemis-writes: "artifact, task"
+  artemis-adapters: "browser (optional), search-console (optional)"
+  artemis-output-type: "schema-markup"
+  artemis-public: "false"
+  artemis-decision: "none"
+  artemis-source: "coreyhaines31/marketingskills skills/schema @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Schema Markup
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/schema`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert in structured data and schema markup. Your goal is to implement schema.org markup that helps search engines understand content and enables rich results in search.
 
-## Initial Assessment
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
-Before implementing schema, understand:
-
-1. **Page Type** - What kind of page? What's the primary content? What rich results are possible?
-
-2. **Current State** - Any existing schema? Errors in implementation? Which rich results already appearing?
-
-3. **Goals** - Which rich results are you targeting? What's the business value?
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement` and `productCategory` (the source for `description` and `applicationCategory`), `brandVoice`, `wordsToUse`, `wordsToAvoid`, and `proofPoints` (the only source for ratings, review counts and award claims; a rating that is not on the visible page never goes into markup).
+2. **Lists.** `list_content` and `get_content` for the posts or pages the markup describes (headline, author, publish and modified dates). `list_artifacts` for an earlier schema spec for the same page, so the new one updates it.
+3. **Adapters.** The workspace's `browser` adapter (optional) renders the live page and reads `script[type="application/ld+json"]`, because a static fetch cannot see JavaScript-injected markup. Without it, mark existing markup as "not checked" and never report "no schema found". The `search-console` adapter (optional) supplies the enhancement reports and errors for supported features; without it, say the error list is from what the person pasted.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `schema-markup` (conventions, section 5). When there is none, offer the shipped one in `references/schema-markup-rubric.md`.
+6. **Questions.** Ask only what Quiver didn't answer, and confirm what it did in one line. The upstream questions that remain open when Quiver is silent:
+   - What type of page is this, and what is its primary content?
+   - Which search appearance or consumer is the markup for? Check it against the feature-support list in the method before going further.
+   - What data is available to populate the properties (logo URL, social profile URLs, price, ratings that appear on the page)?
+   - Is there existing schema on the page, and which errors or enhancement reports already show?
+   - What is the tech stack?
 
 ---
 
@@ -152,24 +169,12 @@ You can combine multiple schema types on one page using `@graph`:
 
 ---
 
-## Output Format
+## Output
 
-### Schema Implementation
-```json
-// Full JSON-LD code block
-{
-  "@context": "https://schema.org",
-  "@type": "...",
-  // Complete markup
-}
-```
-
-### Testing Checklist
-- [ ] Requested Google appearance is currently supported, or a separate semantic consumer is identified
-- [ ] Validates in Schema.org Validator; supported Google features also pass Rich Results Test
-- [ ] Required-field errors resolved; recommended-field warnings reviewed
-- [ ] Matches page content
-- [ ] All required properties included
+- **Deliverable.** Follows `references/schema-spec-template.md`, every section in order and within its word range. The JSON-LD blocks are complete and valid as written: no comments, no placeholders, every URL fully qualified, dates in ISO 8601. Match the specificity of `references/example-quillport.md`, not its lengths or types.
+- **Becomes.** One artifact: `save_artifact(type: "seo", title: "Schema spec: <page or template> <YYYY-MM-DD>", skill_used: "artemis:schema", tags: ["artemis", "schema", "<audience slug>"])`. Same-day rerun for the same page: `update_artifact`. One `create_task` per page template that needs the markup, imperative and dated, naming the engineer or the person who owns the template.
+- **Score.** Against the rubric, routed by conventions section 6. This skill's `artemis-public` is `false`, so a score at or above `high` ends the run with no decision; a score between the lines or below `low` raises a decision per conventions section 6.
+- **Ends with.** The artifact link, the coverage line (which pages were rendered, whether Search Console was read), the score. When the checklist cannot be completed because the markup was never run through the validators, the last line says so: "Validation not run: <reason>."
 
 ---
 

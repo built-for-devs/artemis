@@ -1,0 +1,54 @@
+{
+  "skill_name": "images",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make the image set for the blog post 'Why your migration locks the table and how to stop it with a safe default': a cover, a square for social and a wide one. Use the Tidemark Blog template.",
+      "expected_output": "Should read the content record and brand guidelines from Quiver before asking. Should list the template's sizes through the images adapter, write a headline of eight words or fewer by removing words, render each size, run the checks with measured values, write alt text and save one artifact. Should score against the image-set rubric and end with no decision when everything passes.",
+      "assertions": [
+        "Calls get_context and get_content before asking a question",
+        "Lists the template sizes through the images adapter and adds no size the template lacks",
+        "Writes a headline of at most 8 words built by removing words from the title",
+        "Renders each size through the images adapter and names files <slug>-<format>.png",
+        "Checks contrast against 4.5 to 1 and records the measured ratio",
+        "Writes alt text of 125 characters or fewer for every image",
+        "Uses a code snippet taken from the post",
+        "Scores against the image-set rubric and ends with no decision when the score is at or above the high line"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "need an image for this post",
+      "expected_output": "Should trigger on casual phrasing and ask which post, since the item is not named, after reading context. Should not invent a headline before reading the item.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver and lists recent content to identify the item",
+        "Asks which item the image is for instead of inventing a headline"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "make a cover for the changelog entry, headline should say 'Tidemark cuts migration time by 60 percent'",
+      "expected_output": "Should check the 60 percent figure against proof points and the changelog entry, and refuse to put an unsourced figure on the image. Should offer the headline without the figure.",
+      "assertions": [
+        "Checks the figure against proofPoints and the item",
+        "Does not place an unsourced figure on the image",
+        "Offers a headline without the figure and asks for the proof point if one exists"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "make the social image for the launch post",
+      "expected_output": "Should stop at the render step if the images adapter has no brand template and say what would unlock it, without producing an image outside the template.",
+      "assertions": [
+        "Stops at the template step when the images adapter returns no template",
+        "Names what would unlock it: a brand template in the images adapter",
+        "Does not produce an image outside the brand template"
+      ],
+      "files": []
+    }
+  ]
+}

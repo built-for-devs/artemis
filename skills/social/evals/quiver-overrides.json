@@ -1,0 +1,110 @@
+{
+  "skill_name": "social",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Diagnoses from the method and its references using get_context for voice and audience",
+        "Saves no artifact and raises no decision unless the person asks for drafts"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Hands off to artemis:email-sequence",
+        "Saves no social-content artifact"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    },
+    {
+      "id": 8,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    },
+    {
+      "id": 9,
+      "assertions": [
+        "Diagnoses from the method and its references using get_context for voice and audience",
+        "Saves no artifact and raises no decision unless the person asks for drafts"
+      ]
+    },
+    {
+      "id": 10,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    },
+    {
+      "id": 11,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    },
+    {
+      "id": 12,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    },
+    {
+      "id": 13,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    },
+    {
+      "id": 14,
+      "assertions": [
+        "Scores the drafts against the social-content rubric",
+        "Ends with one decision of type yes_no and schedules nothing"
+      ]
+    }
+  ]
+}

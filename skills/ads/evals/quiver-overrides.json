@@ -1,0 +1,145 @@
+{
+  "skill_name": "ads",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 8,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 9,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 10,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 11,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 12,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 13,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 14,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 15,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 16,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 17,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 18,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    },
+    {
+      "id": 19,
+      "assertions": [
+        "Reads Quiver context before asking questions it already answers",
+        "Scores any deliverable against the paid-ads-plan rubric and ends with one decision of type yes_no for each proposed change"
+      ]
+    }
+  ]
+}

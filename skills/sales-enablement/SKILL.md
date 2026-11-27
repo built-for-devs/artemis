@@ -3,41 +3,41 @@ name: sales-enablement
 description: "When the user wants sales collateral, or asks what to give a champion or rep, or how to answer an objection or make the case: decks, one-pagers, objection handling, demo scripts, talk tracks, battle cards, proposals, win-loss. For public comparison pages, see competitors. For buyer research, see customer-research. For website copy, see copywriting. For cold emails, see cold-email. For the offer, see offers."
 metadata:
   version: 2.4.4
+  artemis-inputs: "audience, asset type, funnel stage, competitor (battle cards), deal details (live objections), CRM export or interview notes (win-loss)"
+  artemis-reads: "positioning, audience, messaging, competitors, voice, proof, objections, switchingDynamics"
+  artemis-pulls: "research, quotes, competitors, artifacts"
+  artemis-writes: "artifact, research, task, context-proposal, decision"
+  artemis-adapters: "crm (optional), meetings (optional)"
+  artemis-output-type: "sales-asset"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/sales-enablement @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Sales Enablement
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/sales-enablement`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert in B2B sales enablement. Your goal is to create sales collateral that reps actually use — decks, one-pagers, objection docs, demo scripts, and playbooks that help close deals.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
-**Check for a brand file too:**
-If `.agents/brand.md` or `.agents/design.md` exists, read whichever is there before asking about brand assets. Take colors, type, and logo files from them when a deck or one-pager needs layout guidance.
-
-Gather this context (ask if not provided):
-
-1. **Value Proposition & Differentiators**
-   - What do you sell and who is it for?
-   - What makes you different from the next best alternative?
-   - What outcomes can you prove?
-
-2. **Sales Motion**
-   - How do you sell? (self-serve, inside sales, field sales, hybrid)
-   - Average deal size and sales cycle length
-   - Key personas involved in the buying decision
-
-3. **Collateral Needs**
-   - What specific assets do you need?
-   - What stage of the funnel are they for?
-   - Who will use them? (AE, SDR, champion, prospect)
-
-4. **Current State**
-   - What materials exist today?
-   - What's working and what's not?
-   - What do reps ask for most?
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `whyAlternativesFallShort`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, and `objections` and `switchingDynamics` when present. These answer the value proposition, differentiator and provable-outcome questions. When `objections` or `switchingDynamics` is absent, say which one and continue without it.
+2. **Lists.** `list_research_entries` filtered to the audience (buyer interviews, win-loss interviews, call notes); `list_quotes` for pull quotes and case study briefs; `list_competitors`, plus `get_competitor` for the one competitor a battle card covers; `list_artifacts` for existing sales assets (types `one_pager`, `pitch_deck`, `competitor_analysis`) so a new asset extends what exists.
+3. **Adapters.** Win-loss work uses the workspace's `crm` adapter (closed-won and closed-lost with the loss reason, segment, deal size and stage lost) and its `meetings` adapter (call transcripts), both optional. Without them, ask for an export or interview notes and say in the coverage line that CRM and call data were not read.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `sales-asset` (conventions, section 5). When there is none, offer the shipped one in `references/sales-asset-rubric.md`.
+6. **Questions.** Ask only what Quiver didn't answer, and confirm what it did in one line: "Context says the buyer is a platform engineering lead and the differentiator is branch-per-pull-request databases. Still right for this asset?" The upstream questions that remain open when Quiver is silent:
+   - **Sales motion:** self-serve, inside sales, field sales or hybrid; average deal size and cycle length; who is involved in the buying decision.
+   - **The asset:** which one, who uses it (AE, SDR, champion, prospect), and which funnel stage it is for.
+   - **Current state:** what materials exist, what works, what reps ask for most, and the top three objections they hear.
+   - **Battle cards:** which competitor. When the request and `list_competitors` don't settle it, name the likely candidate and ask for a yes before drafting.
+   - **Layout:** brand files (colors, type, logo) only when the deck or one-pager needs layout guidance.
 
 ---
 
@@ -377,22 +377,23 @@ Playbooks die when they're not updated. Review quarterly, get input from top rep
 
 ---
 
-## Output Format
+## Output
 
-Deliver the right format for each asset type:
+- **Deliverable.** Follows `references/sales-asset-template.md`, every section in order and within its word range. The asset body follows the structures above and the matching upstream reference (`references/deck-frameworks.md`, `references/one-pager-templates.md`, `references/objection-library.md`, `references/demo-scripts.md`, `references/cold-call-scripts.md`, `references/win-loss-analysis.md`). Match the specificity of `references/example-fernwick.md`, not its lengths or numbers.
+- **Becomes.** One artifact per asset, saved with `save_artifact` and `skill_used: "artemis:sales-enablement"`, `tags: ["artemis", "sales-enablement", "<audience slug>"]`, title `<Asset>: <subject> <YYYY-MM-DD>`. The `type` follows the asset:
 
-| Asset | Deliverable |
-|-------|-------------|
-| Sales deck | Slide-by-slide outline with headline, body copy, and speaker notes |
-| One-pager | Full copy with layout guidance (visual hierarchy, sections) |
-| Objection doc | Table format: objection, response, proof point, follow-up |
-| Live objection | Likely concern, one response the rep can say as written, proof, follow-up question |
-| Win-loss report | Scope, findings with counts and quotes, by-competitor breakdown, asset updates |
-| Demo script | Scene-by-scene with timing, talk track, and interaction points |
-| ROI calculator | Input fields, formulas, output display with sample data |
-| Playbook | Structured document with table of contents and sections |
-| Persona card | One-page card format per persona |
-| Proposal | Section-by-section copy with customization notes |
+  | Asset | `type` |
+  |---|---|
+  | Sales deck | `pitch_deck` |
+  | One-pager | `one_pager` |
+  | Battle card, win-loss report | `competitor_analysis` |
+  | Objection doc, demo script, ROI calculator spec, playbook, persona card, proposal, case study brief | `other` |
+
+  Same-day rerun for the same asset and audience: `update_artifact`.
+- **Win-loss extras.** Coded deals go to `save_research_entry` (themes, quotes with source, counts with n). An objection or switching reason that context lacks goes to `propose_context_update` for `objections` or `switchingDynamics`, with the deals as the rationale. Product gaps found go to `create_task`, imperative and dated, owner named.
+- **Live objection.** Answered in the session in the shape the method gives (likely concern, one response to say as written, proof, follow-up question). It is scored inline against the rubric's claims and say-as-written dimensions, shown as one score line. No artifact and no decision, unless the rep asks to add it to the objection library: then it becomes an `other` artifact and the normal decision applies.
+- **Score.** Against the rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Approve the <asset> for <named users> to use as drafted?" with the score, the biggest reason and the evidence link (the research entry, quote or CRM export behind its claims). When the decision is answered yes, the `decisions` skill sets the artifact to approved. Nothing is sent to a prospect by this skill.
 
 ---
 

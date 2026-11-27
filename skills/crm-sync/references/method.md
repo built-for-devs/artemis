@@ -1,0 +1,87 @@
+# Method detail
+
+## Stage rules
+
+Stages come from the milestones in the workspace's tracking plan. Names below are the stage names the skill writes; the CRM's own labels come from the mapping.
+
+| Stage | Applies to | Rule | Moves down to quiet when |
+|---|---|---|---|
+| signed_up | Person, account | Signup event present, First Value milestone absent | No activity in the quiet window |
+| activated | Person, account | First Value milestone present | No activity in the quiet window |
+| adopted | Account | Adoption milestone present | No activity in the quiet window |
+| expanding | Account | Expansion milestone present (teammate added or plan change) | No activity in the quiet window |
+| quiet | Person, account | Last activity older than the quiet window | A new milestone event moves the stage back to the stage that milestone defines |
+
+An account takes the highest stage reached by any member that is not quiet. A person's stage reads only that person's events.
+
+Not set by this skill: `customer` (billing) and `qualified` (`artemis:pql`).
+
+The quiet window is the person's input. If none is given and the tracking plan does not state one, ask.
+
+## Owned fields
+
+Fields the skill writes. Names are the workspace's, from the mapping.
+
+| Concept | Written when | Notes |
+|---|---|---|
+| Lifecycle stage | Stage changes | Never moved down except to quiet |
+| Source | Empty or equal to an earlier value written by this skill | From first-touch UTM source through the source mapping |
+| First campaign | Empty | From first-touch `utm_campaign`, kept only if it matches a Quiver campaign slug |
+| Signup date | Empty | From the signup event |
+| Activated date | Empty | From the First Value milestone |
+| Last active date | Each run | From the analytics read |
+| Usage, 28 days | Each run | A count of milestone events, not payloads |
+| Account id | Empty | Product account identifier used for matching |
+
+Any other field is untouched.
+
+## Matching
+
+1. Email, lowercased and trimmed. One match: use it. Several: ambiguous.
+2. Account id stored in the CRM. Use it when email has no match.
+3. Company by domain. Free-mail domains are on a fixed list (the common consumer mailbox providers); contacts on them have no company set.
+4. No match: create the contact, then match or create the company.
+
+An ambiguous record is listed with its record ids, not written.
+
+## Guards
+
+| Guard | Trigger | Behavior |
+|---|---|---|
+| Size | More than 25 percent of existing contacts, or more than 500 records, would change | Write nothing, report the size and a sample of 10 ids, stop |
+| Owned fields | Field not in the owned list | Skip |
+| Human-edited | A non-empty owned field whose value was not written by this skill | Skip and count |
+| Delete | Any delete | Never |
+| Batch failure | A batch fails twice | Record as an exception and continue |
+
+## Change-set format
+
+The skill builds its change set in this shape before writing, so the report can count it:
+
+```json
+{
+  "match": { "email_hash": "b1946ac92492d2347c6235b4d2611184", "account_id": "acct_41b7" },
+  "action": "update",
+  "set": {
+    "lifecycle_stage": "activated",
+    "source": "newsletter",
+    "first_campaign": "ci-cost-report",
+    "activated_date": "2026-11-26",
+    "last_active_date": "2026-11-27",
+    "usage_28d": 14
+  },
+  "skipped": [
+    { "field": "owner", "reason": "not in owned list" }
+  ]
+}
+```
+
+The report lists the record id from the CRM, not the hash or the email.
+
+## Reconciliation
+
+Records read = created + updated + unchanged + skipped + ambiguous + errors. If the equation does not hold, the report says so in its first line and the run counts as a failure.
+
+## Silent rule
+
+Threshold 1: at least one new signup or one stage change. Below it the output is `crm-sync: nothing new (threshold 1).` and nothing is saved.

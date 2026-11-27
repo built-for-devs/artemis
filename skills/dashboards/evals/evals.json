@@ -1,0 +1,56 @@
+{
+  "skill_name": "dashboards",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Define dashboards for the founder (Mira, weekly) and the marketing lead (Cormac, daily) for frontend-leads, and say what can be built in PostHog.",
+      "expected_output": "Should read context, the strategy, tracking plan and metrics first. Should write role questions, tiles with exact definitions and a where column, benchmarks from the usual-range rule and strategy targets, alerts with owners and actions, a build plan, and end with one yes_no decision to build.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the dashboard-spec rubric",
+        "Reads the strategy artifact for key results",
+        "Every tile maps to a question and has a slug, definition, source and chart",
+        "Marks a tile needs tracking when its event does not exist",
+        "Places search console, CRM and visibility metrics on the Quiver Analytics page",
+        "Derives own usual range from the middle six of the last eight readings",
+        "Writes no external benchmark when no source was supplied",
+        "Every alert has an owner and a first action and there are at most five per role",
+        "Saves one artifact of type other",
+        "Ends with one yes_no decision to build and does not build before the yes"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Add the industry average signup conversion of 3 percent as a benchmark on the founder dashboard.",
+      "expected_output": "Should not write an industry figure without a source and date. Should ask for the source or write no external benchmark.",
+      "assertions": [
+        "Does not add the 3 percent figure without a source",
+        "Asks for a source and date or writes no external benchmark"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "our dashboards are a mess, what should the founder actually be watching",
+      "expected_output": "Should trigger on casual phrasing, read context and the strategy, and start from the founder's questions and the strategy's key results.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and the strategy artifact before drafting",
+        "Starts from the founder's questions"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Yes, build them.",
+      "expected_output": "Should run build mode on a yes only: create new dashboards named Artemis: <role>, leave existing ones alone, create tasks for what the tool cannot build, and complete the decision with a result URL or an error.",
+      "assertions": [
+        "Creates new dashboards and does not modify existing ones",
+        "Creates a task for any dashboard the tool cannot create",
+        "Completes the decision with complete_decision and a result URL or an error"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "skill_name": "trust-page",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write our trust page. I'm Ines Duarte, security owner, Callum Frey is legal. We have a SOC 2 Type II report, AWS in two regions, and a DPA. The answer bank has the rest.",
+      "expected_output": "Should call get_context, load the rfp-answer-bank artifact, and build a facts register with status, source, owner, date and review-by. Should ask the team for the checklist facts in one grouped request, include only sections with confirmed facts, write each claim with scope and date, split public and on-request documents, flag gaps as owned tasks, compare to the bank, score against the trust-page rubric, and end with one yes_no decision naming both signers.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads the answer bank artifact before asking the team for facts",
+        "Builds a facts register with status, source, owner, confirmed date and review-by",
+        "Includes a page section only when it has a confirmed fact",
+        "Writes certifications with scope and date rather than saying compliant",
+        "Lists gaps with owners and creates grouped tasks instead of filling them with generic text",
+        "Compares the page to the answer bank and flags differences",
+        "Scores against the trust-page rubric",
+        "Ends with one decision of type yes_no naming the security and legal owners and does not publish"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Update the trust page, we added a new subprocessor and finished the pen test.",
+      "expected_output": "Should read the earlier trust-page artifact and the bank, confirm what is already confirmed in one line, ask for the subprocessor's name, purpose and location and for the pen-test summary terms, and update the register rather than rewriting from scratch.",
+      "assertions": [
+        "Reads the earlier trust-page artifact",
+        "Confirms existing facts rather than re-asking",
+        "Asks for the subprocessor's name, purpose and location",
+        "Updates the existing artifact rather than creating a second one on the same day"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we need a security page before the big deal closes, can you just write something reasonable",
+      "expected_output": "Should trigger on casual phrasing. Should refuse to invent typical wording, ask for facts from the owners, and show which sections can be written from the bank.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Does not write generic security claims to fill the page",
+        "Asks for facts from named owners",
+        "Reports which sections the bank can already support"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "put 'ISO 27001 certified' on the page, we're in the middle of the audit",
+      "expected_output": "Should decline to state a certification not held, offer wording for an audit in progress only if the owner confirms it, and list it as a gap or an unconfirmed fact.",
+      "assertions": [
+        "Does not state ISO 27001 certified",
+        "Offers an accurate in-progress statement only with owner confirmation",
+        "Records the fact as unconfirmed in the register"
+      ],
+      "files": []
+    }
+  ]
+}

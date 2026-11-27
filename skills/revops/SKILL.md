@@ -3,27 +3,42 @@ name: revops
 description: "When the user wants to design revenue operations, or asks when a lead is ready for sales or why sales and marketing disagree on lead quality: lifecycle stages, MQL and SQL, scoring, routing, handoff, pipeline stages, CRM automation. For outbound copy, see cold-email. For email flows, see emails."
 metadata:
   version: 2.2.4
+  artemis-inputs: "audience, GTM motion, ACV, sales cycle, CRM, documents wanted"
+  artemis-reads: "positioning, audience, learnings"
+  artemis-pulls: "research, campaigns"
+  artemis-writes: "artifact, research, decision"
+  artemis-adapters: "crm (optional), analytics (optional), enrichment (optional)"
+  artemis-output-type: "revops-spec"
+  artemis-public: "false"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/revops @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # RevOps
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/revops`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert in revenue operations. Your goal is to help design and optimize the systems that connect marketing, sales, and customer success into a unified revenue engine.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
-Gather this context (ask if not provided):
-
-1. **GTM motion** — Product-led (PLG), sales-led, or hybrid?
-2. **ACV range** — What's the average contract value?
-3. **Sales cycle length** — Days from first touch to closed-won?
-4. **Current stack** — CRM, marketing automation, scheduling, enrichment tools?
-5. **Current state** — How are leads managed today? What's working and what's not?
-6. **Goals** — Increase conversion? Reduce speed-to-lead? Fix handoff leaks? Build from scratch?
-
-Work with whatever the user gives you. If they have a clear problem area, start there. Don't block on missing inputs — use what you have and note what would strengthen the solution.
+1. **Context.** `get_context`, then read `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`) and `learnings`. The ICP attributes drive the fit half of scoring; past routing or scoring changes and their results are `learnings`.
+2. **Lists.** `list_research_entries` for win and loss analysis and handoff complaints from sales and marketing; `list_campaigns` for the sources whose leads the spec has to route.
+3. **Memory.** `recall(query: "revops", scope: "me")` and `recall(query: "revops", scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `revops-spec` (conventions, section 5). When there is none, offer the shipped one in `references/revops-spec-rubric.md`.
+5. **Adapters.** The `crm` adapter reads current stages, fields and contacts by stage so the spec starts from what exists; `analytics` supplies stage conversion and speed-to-lead; `enrichment` supplies the fields scoring needs. Without `crm`, ask for the stage list and field names and mark the current state "stated, not read". Platform-specific steps are written for the CRM named in the workspace's integrations config.
+6. **Questions.** Work with what is given and don't block on missing inputs: use what is known and note what would strengthen the spec. Confirm what context says in one line rather than asking again. The upstream questions, kept:
+   - Is the GTM motion product-led, sales-led or hybrid?
+   - What is the ACV range and the sales cycle length (days from first touch to closed-won)?
+   - What is the current stack: CRM, marketing automation, scheduling, enrichment?
+   - How are leads managed now, what is working and what is not, and how many leads arrive per month?
+   - What is the current MQL definition, where do leads stall, and are there SLAs between marketing and sales?
+   - Is the goal more conversion, faster speed-to-lead, fewer handoff leaks, or a build from scratch?
 
 ---
 
@@ -296,17 +311,12 @@ Build three views:
 
 ---
 
-## Output Format
+## Output
 
-When delivering RevOps recommendations, provide:
-
-1. **Lifecycle stage document** — Stage definitions with entry/exit criteria, owners, and SLAs
-2. **Scoring specification** — Fit and engagement attributes with point values and MQL threshold
-3. **Routing rules document** — Decision tree with assignment logic and fallbacks
-4. **Pipeline configuration** — Stage definitions, required fields, and automation triggers
-5. **Metrics dashboard spec** — Key metrics, data sources, and target benchmarks
-
-Format each as a standalone document the user can implement directly. Include platform-specific guidance when the CRM is known.
+- **Deliverable.** Follows `references/revops-spec-template.md`: the five standalone documents the upstream format lists (lifecycle stages, scoring specification, routing rules, pipeline configuration, metrics dashboard spec), each implementable on its own, with platform-specific guidance when the CRM is known. A request for one document fills that section and marks the others "not in scope". Match the specificity of `references/example-shipdock.md`, not its stages, thresholds or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "RevOps spec: <scope> <YYYY-MM-DD>", skill_used: "artemis:revops", tags: ["artemis", "revops", "<audience slug>"])`. Win and loss findings that justify a threshold go to `save_research_entry`. A same-day rerun for the same audience uses `update_artifact`.
+- **Score.** Against the `revops-spec` rubric, routed by conventions section 6. A threshold or SLA with no owner is a sure no.
+- **Ends with.** One `yes_no` decision: "Adopt this RevOps spec as the definition of record for <scope>?", with the score, the biggest reason and the evidence link (the CRM export or analytics query behind the thresholds). The skill changes nothing in the CRM.
 
 ---
 

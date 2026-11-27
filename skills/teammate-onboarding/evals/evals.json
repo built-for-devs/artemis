@@ -1,0 +1,43 @@
+{
+  "skill_name": "teammate-onboarding",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Priya Raman starts Monday December 7 as developer relations. She'll use Claude Code. Write her onboarding guide and create the starter tasks.",
+      "expected_output": "Should read context, the team reference, strategy and rubric titles from Quiver, build an access list with grantors before tasks, give install and connect steps without credentials, a reading order of at most seven items, three to five commands starting with brief and decisions, people from the team reference, and at most five starter tasks created in Quiver, then score against the rubric.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads the team-reference and strategy artifacts",
+        "Lists access with a named grantor for each tool before the starter tasks",
+        "Includes no credentials, invented links or invented install commands",
+        "Gives a reading order of at most seven items",
+        "Starts the commands with /artemis:brief then /artemis:decisions",
+        "Creates at most five starter tasks with create_task",
+        "Scores against the teammate-onboarding rubric"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Onboard a new community manager. We have no team reference page.",
+      "expected_output": "Should say that artemis:team-reference fills the people and tools sections, continue with what exists, list the missing sections under gaps and not invent people or tools.",
+      "assertions": [
+        "Names artemis:team-reference as the way to fill people and tools",
+        "Lists missing sections under gaps",
+        "Does not invent people, tools or links"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "someone's starting monday, what do they need",
+      "expected_output": "Should trigger on casual phrasing, read context first, and ask once for the name, role and tools if they are not in the message.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before asking",
+        "Asks for name, role and tools together in one message"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "skill_name": "asset-library",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Audit our brand assets. I pasted the Figma export below: wordmark-light (2026-02-03), screenshot-quickstart (2025-12-14, shows version 1.2), flow-diagram (2026-03-09), logo-northwind. Tell me which are stale and what is missing.",
+      "expected_output": "Should call get_context and get_context_history, list changelog content for release dates, and read artifacts that link images. Should build one inventory row per asset from the pasted export, use unknown for missing fields, link usage only where a link or file name matches, and judge status by the staleness rules with a reason and evidence. Should list gaps from page briefs and site copy, rank at most five tasks, score against the asset-inventory rubric, and end without a decision if the score is at or above high.",
+      "assertions": [
+        "Calls get_context and get_context_history",
+        "Reads changelog content for release dates before judging screenshots stale",
+        "Marks fields with no information as unknown and does not infer owners or dates",
+        "Gives each stale asset a reason and evidence",
+        "Marks undated assets undated and not stale",
+        "Flags the customer logo with no recorded permission",
+        "Creates at most five tasks",
+        "Scores against the asset-inventory rubric",
+        "Ends with no decision when the score is at or above high"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Update the asset inventory. Same sources as last time.",
+      "expected_output": "Should find the last inventory in Quiver, confirm its sources in one line rather than asking again, and ask only for new exports. Should compare with the last inventory in a changes section.",
+      "assertions": [
+        "Finds the earlier inventory artifact",
+        "Confirms the earlier sources in one line",
+        "Includes a changes since the last inventory section"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "where are all our logos and which ones are out of date",
+      "expected_output": "Should trigger on casual phrasing. Should say what it can read, read context and Quiver artifacts, ask the person where assets live because no sources are given, and not invent any asset.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "States what it can and cannot read",
+        "Asks where assets live",
+        "Does not invent assets"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "do an asset audit but I can't export anything right now, just use what Quiver has",
+      "expected_output": "Should proceed with Quiver artifacts and content only, list only assets whose links appear there, mark coverage as limited in the coverage line, score the inventory accordingly, and raise one answer decision asking for the missing sources if the score is below high.",
+      "assertions": [
+        "Proceeds using only Quiver artifacts and content",
+        "Lists only assets whose links appear in Quiver",
+        "States limited coverage in the coverage line",
+        "Raises one answer decision asking for sources when the score is below high"
+      ],
+      "files": []
+    }
+  ]
+}

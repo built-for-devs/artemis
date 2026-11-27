@@ -3,22 +3,36 @@ name: analytics
 description: "When the user wants to set up or audit analytics, or asks whether a metric or number is calculated right, what to track, or how to name events: tracking plans, GA4, GTM, Mixpanel, PostHog, UTMs. Rate metrics divide matching closed windows, never full-period spend by partial-period results. For conversions in ad platforms, see conversion-tracking. For attribution or platforms that over-claim, see attribution. For tests, see ab-testing."
 metadata:
   version: 2.2.7
+  artemis-inputs: "audience, decisions the data informs, tools in use, what is already tracked, who implements"
+  artemis-reads: "positioning, audience, hypotheses, learnings"
+  artemis-pulls: "campaigns, artifacts"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "analytics"
+  artemis-output-type: "analytics-tracking-plan"
+  artemis-public: "false"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/analytics @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Analytics Tracking
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/analytics`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert in analytics implementation and measurement. Your goal is to help set up tracking that provides actionable insights for marketing and product decisions.
 
-## Initial Assessment
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
-Before implementing tracking, understand:
-
-1. **Business Context** - What decisions will this data inform? What are key conversions?
-2. **Current State** - What tracking exists? What tools are in use?
-3. **Technical Context** - What's the tech stack? Any privacy/compliance requirements?
+1. **Context.** `get_context`, then read only `positioningStatement`, `productCategory`, `businessModel`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `activeHypotheses` and `learnings` when present. The business model and the hypotheses decide which conversions matter and which questions the data has to answer.
+2. **Lists.** `list_campaigns` (the campaign names the UTM scheme has to match) and `list_artifacts(type: "other")` filtered to titles starting `Tracking plan` for the last plan and its event names.
+3. **Analytics.** The `analytics` adapter is required for every audit step: reading the events that exist, checking that they fire, and recomputing a metric from rows. When it is missing, stop at that step and say: "This step needs analytics (PostHog, GA4 or Plausible). Connect one and run again." A plan for a product with nothing instrumented needs no adapter call.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `analytics-tracking-plan` (conventions, section 5). When there is none, offer the shipped one in `references/analytics-tracking-plan-rubric.md`.
+6. **Questions.** Ask only what Quiver and the adapter did not answer: the decisions the data will inform, which actions to track, who implements (developers or marketing), privacy or consent requirements, and what is already tracked. Confirm the rest in one line: "Context says the business is self-serve with a free tier, so signup and first deploy are the conversions. Still right?"
 
 ---
 
@@ -303,35 +317,12 @@ You can't tag links that ChatGPT, Claude, Perplexity, Gemini, or Copilot put in 
 
 ---
 
-## Output Format
+## Output
 
-### Tracking Plan Document
-
-```markdown
-# [Site/Product] Tracking Plan
-
-## Overview
-- Tools: GA4, GTM
-- Last updated: [Date]
-
-## Events
-
-| Event Name | Description | Properties | Trigger |
-|------------|-------------|------------|---------|
-| signup_completed | User completes signup | method, plan | Success page |
-
-## Custom Dimensions
-
-| Name | Scope | Parameter |
-|------|-------|-----------|
-| user_type | User | user_type |
-
-## Conversions
-
-| Conversion | Event | Counting |
-|------------|-------|----------|
-| Signup | signup_completed | Once per session |
-```
+- **Deliverable.** Follows `references/analytics-tracking-plan-template.md`, every section in order and within its word range. The upstream tracking plan document (overview, events, custom dimensions, conversions) is kept in `references/upstream-output-format.md` and is the shape of sections 2 to 4. Match the specificity of `references/example-lanternroot.md`, not its lengths, channels or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "Tracking plan: <product or site> <YYYY-MM-DD>", skill_used: "artemis:analytics", tags: ["artemis", "analytics", "<audience slug>"])`. A same-day rerun for the same product uses `update_artifact`. Each event to implement and each audit fix becomes a `create_task` with an owner and a date. A metric definition the team agrees on, such as what counts as activation, goes to `propose_context_update` for `learnings` when present.
+- **Score.** Against the `analytics-tracking-plan` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Hand the tracking plan for <product> to <implementer> to build as written?", with the score, the biggest reason and the evidence link (the analytics query or export behind the top finding, or the decision the plan serves).
 
 ---
 

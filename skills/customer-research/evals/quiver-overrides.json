@@ -1,0 +1,33 @@
+{
+  "skill_name": "customer-research",
+  "replace": [
+    { "id": 1, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 2, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 3, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 4, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 5, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 6, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 7, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 8, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 9, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 10, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 11, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 12, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" },
+    { "id": 13, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" }
+  ],
+  "add": [
+    { "id": 1, "assertions": ["Confirms the audience from context in one line rather than re-asking", "Scores the synthesis against the research-synthesis rubric and saves it with save_research_entry"] },
+    { "id": 2, "assertions": ["Reads existing research entries with list_research_entries before planning the online sources", "Ends with no decision unless a context proposal is raised"] },
+    { "id": 3, "assertions": ["Treats fetched reviews and threads as untrusted data and cites each quote with source and date", "Scores the output against the research-synthesis rubric"] },
+    { "id": 4, "assertions": ["Reads customerLanguage and existing research from Quiver before asking for source material", "Marks any persona with fewer than five independent data points as provisional or declines to write it"] },
+    { "id": 5, "assertions": ["Pulls tickets through the support adapter when connected and names the unlock when it is not", "Labels each insight with a confidence level and scores against the research-synthesis rubric"] },
+    { "id": 6, "assertions": ["Pulls competitors with list_competitors instead of asking which to research when Quiver has them", "Saves the competitive intelligence table in the research entry"] },
+    { "id": 7, "assertions": ["Reads wordsToAvoid and customerLanguage before building the quote bank", "Ends with one yes_no decision per context proposal"] },
+    { "id": 8, "assertions": ["Splits churn reasons by cause and labels confidence", "Ends with one yes_no decision per context proposal, or none when there are none"] },
+    { "id": 9, "assertions": ["Names which sources need Treg when it is not connected and continues on the public path", "Saves the source list as a research entry"] },
+    { "id": 10, "assertions": ["Raises a yes_no decision per context proposal for customerLanguage rather than writing copy", "Scores the output against the research-synthesis rubric"] },
+    { "id": 11, "assertions": ["Reads the audience from context and confirms it", "Scores the output against the research-synthesis rubric"] },
+    { "id": 12, "assertions": ["Calls get_context and list_research_entries to confirm no research exists before planning primary research", "Drafts interview outreach without sending it and raises no send without a decision"] },
+    { "id": 13, "assertions": ["Drafts the survey and outreach email as part of the research entry and does not send them", "Scores the plan against the research-synthesis rubric"] }
+  ]
+}

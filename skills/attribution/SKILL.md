@@ -3,9 +3,23 @@ name: attribution
 description: "When the user wants to work out which marketing drives revenue, or asks whether a channel is really working, which numbers to trust, or how to credit podcasts and dark social: attribution models, platforms that over-claim, MMM, incrementality and holdout tests, self-reported attribution. For tracking and UTMs, see analytics. For pixels and CAPI, see conversion-tracking. For CRM revenue, see revops. For AI search blind spots, see ai-seo."
 metadata:
   version: 1.1.10
+  artemis-inputs: "audience, the decision the numbers inform, channels and sources in question, conversion definition"
+  artemis-reads: "positioning, audience, competitors, hypotheses, learnings"
+  artemis-pulls: "campaigns, research, artifacts"
+  artemis-writes: "artifact, research, context-proposal, task, decision"
+  artemis-adapters: "analytics, crm (optional)"
+  artemis-output-type: "attribution-readout"
+  artemis-public: "false"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/attribution @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Attribution
+
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/attribution`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
 
 You help users answer the hardest question in marketing: **which of my efforts actually caused this conversion and this revenue?** Attribution is where marketers lose the most money — to channels that look good in one dashboard and terrible in another, to "direct" and "branded search" that hide the real source, and to models that quietly encode an opinion as if it were fact.
 
@@ -16,7 +30,16 @@ This skill has two pillars. Know which one the user needs before you dive in:
 
 Most requests start with (A). Reach for (B) only when they control the surface and want to build.
 
-Product context: check for `.agents/product-marketing.md` and read it if present — business type, sales cycle, and primary conversion drive almost every recommendation here.
+## Intake
+
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead. Business type, sales cycle and primary conversion drive almost every recommendation here.
+
+1. **Context.** `get_context`, then read only `positioningStatement`, `productCategory`, `businessModel`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `competitiveLandscape`, `activeHypotheses` and `learnings` when present. The business model sets the fork in Pillar A section 7 (sales-assisted B2B or self-serve).
+2. **Lists.** `list_campaigns` (spend and channel names to reconcile), `list_research_entries` filtered to the audience (any self-reported attribution answers saved there), and `list_artifacts(type: "other")` filtered to titles starting `Attribution readout` for the last readout, so the source of truth stays the same between runs.
+3. **Numbers.** The `analytics` adapter is required: it supplies conversions by first touch and by last non-direct touch, and the conversion event the readout counts. When it is missing, stop at the step that needs it and say: "This step needs analytics (PostHog, GA4 or Plausible). Connect one and run again." The `crm` adapter (optional) supplies the source-of-truth conversion count and lead source; without it, ask for a backend or billing export and name the CRM as the better source in the coverage line. Platform-reported numbers come from the person's exports and are never summed.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `attribution-readout` (conventions, section 5). When there is none, offer the shipped one in `references/attribution-readout-rubric.md`.
+6. **Questions.** Ask only what Quiver and the adapters did not answer: the decision the numbers inform, which pillar (interpretation or building first-party tracking), the conversion that counts, and which sources disagree. Confirm the rest in one line: "Context says the business is self-serve with a sales assist above a usage threshold. Count qualified trials as the conversion?"
 
 ## Boundaries — what this skill does NOT own
 
@@ -173,33 +196,12 @@ The pattern is tool-agnostic: identify + merge exists in PostHog, Segment, Ampli
 
 ---
 
-## Output format
+## Output
 
-Deliver an **attribution readout**, not a data dump:
-
-```markdown
-# Attribution Readout — [date]
-
-## The question
-[What decision this informs — e.g. "where should next quarter's budget go?"]
-
-## Source of truth
-[Which system defines the conversion count, and why]
-
-## What each source says
-| Channel | Platform-reported | GA | CRM | Self-reported | Our read |
-|---------|------------------|----|----|--------------|----------|
-[De-duped against source of truth; not summed]
-
-## Model comparison (for long cycles)
-[First-touch vs last-touch side by side; the gap is the insight]
-
-## Confidence & gaps
-[The attribution gap, the blind spots, what we can't see]
-
-## Recommendation
-[Allocation call with confidence levels; the tiebreaker test worth running]
-```
+- **Deliverable.** Follows `references/attribution-readout-template.md`, every section in order and within its word range. The upstream readout headings (the question, source of truth, what each source says, model comparison, confidence and gaps, recommendation) are kept in `references/upstream-output-format.md` and are sections 1 to 7 of the template. Match the specificity of `references/example-mossfield.md`, not its lengths, channels or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "Attribution readout: <question or channel> <YYYY-MM-DD>", skill_used: "artemis:attribution", tags: ["artemis", "attribution", "<audience slug>"])`. A same-day rerun on the same question uses `update_artifact`. Each test or tracking fix becomes a `create_task` with an owner and a date. Self-reported survey answers worth keeping go to `save_research_entry`. A tested result that changes what the team believes about a channel goes to `propose_context_update` for `learnings` when present, with the test cited.
+- **Score.** Against the `attribution-readout` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Run <the tiebreaker test> on <channel> as designed?", with the score, the biggest reason and the evidence link (the export or query behind the disagreement being tested). The skill never changes a budget, a tracking setup or a platform setting.
 
 ## Tool Integrations
 

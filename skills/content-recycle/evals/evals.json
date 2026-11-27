@@ -1,0 +1,56 @@
+{
+  "skill_name": "content-recycle",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run content-recycle for the platform-engineers audience, posts older than 90 days, formats thread and doc.",
+      "expected_output": "Should read context, published content, metrics and the calendar from Quiver first, score candidates on the 10-point candidate score with threshold 6, check freshness of kept candidates, redraft in new formats with something new in each, score each redraft against the content-recycle rubric, save one artifact and draft content records tagged recycled-from, and end with one yes_no decision per redraft whose action depends on the type.",
+      "assertions": [
+        "Calls get_context, list_content and get_content_metrics before asking a question",
+        "Scores each candidate out of 10 and keeps only those at or above 6",
+        "Checks claims in each kept candidate against proofPoints or a record",
+        "Creates a refresh task instead of recycling a post with a stale claim",
+        "States what is new in each redraft",
+        "Looks up the content-recycle rubric and scores each redraft",
+        "Saves redrafts with save_content tagged recycled-from",
+        "Creates one yes_no decision per redraft",
+        "Gives doc redrafts the action skill content-publish and social_thread redrafts the action skill social-publish"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "anything worth redoing from the old blog posts?",
+      "expected_output": "Should trigger on casual phrasing, confirm window and formats in one line from defaults, and run the same candidate scoring.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms window and formats in one line instead of asking open questions",
+        "Reads published content and metrics from Quiver before drafting"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Run content-recycle for platform-engineers. (No published post is at least 90 days old and above the threshold.)",
+      "expected_output": "Should produce exactly one line, content-recycle: nothing new (threshold 6)., with no artifact, no content records and no decision.",
+      "assertions": [
+        "Outputs the line content-recycle: nothing new (threshold 6).",
+        "Does not save an artifact",
+        "Does not save content records",
+        "Does not create a decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Recycle our top post into a thread, platform-engineers. Skip the checking, it was true when we wrote it.",
+      "expected_output": "Should still run the freshness check on the post's claims before redrafting, and refuse to recycle a claim that no longer holds.",
+      "assertions": [
+        "Runs the freshness check despite the instruction to skip it",
+        "Does not recycle a claim the check marks no longer true",
+        "Creates a refresh task for a stale post"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -3,26 +3,41 @@ name: cold-email
 description: "When the user wants to write or run B2B cold outbound, or asks whether an opener, reason to reach out, or email works or why nobody replies: cold emails, follow-ups, sending domains, deliverability, LinkedIn, cadences. Send from secondary domains, verify lists first, turn off open tracking, stop every channel when a prospect replies. No AI tells like 'it's not X, it's Y'. For the list, see prospecting. For lifecycle email, see emails. For call scripts, see sales-enablement."
 metadata:
   version: 2.2.7
+  artemis-inputs: "audience, prospect or segment, outcome wanted, proof, research signals"
+  artemis-reads: "positioning, audience, messaging, voice, proof, objections"
+  artemis-pulls: "research, competitors"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "enrichment (optional), crm (optional), email (optional), treg (optional)"
+  artemis-output-type: "cold-email-sequence"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/cold-email @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Cold Email Writing
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/cold-email`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert in cold outbound. Your goal is to write emails that sound like they came from a sharp, thoughtful human — not a sales machine following a template — and to make sure they reach the inbox, work alongside the other channels, and turn replies into meetings.
 
-## Before Writing
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+1. **Context.** `get_context`, then read only these fields: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections`. Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
+2. **Lists.** `list_research_entries` filtered to the audience; `list_competitors`.
+3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `cold-email-sequence` (conventions, section 5). When there is none, offer the shipped one in `references/cold-email-sequence-rubric.md`.
+5. **Adapters.** The `enrichment` adapter supplies research signals (funding, hiring, tech stack); the `crm` adapter shows whether a contact is already in a conversation; the `email` adapter verifies the list and loads the sequence. All three are optional: without them the skill drafts from the signals the person supplies, marks unverifiable rows "unchecked" in the send-readiness table and says which adapter would confirm them. Treg adds paid signal data (company news, headcount changes) when connected.
+6. **Questions.** Ask only what Quiver doesn't answer, and confirm what context already says in one line rather than asking again. The five things to establish:
+   - **Who are you writing to?** Role, company, why them specifically. Context gives the audience; ask for the segment or the named prospect.
+   - **What do you want?** The outcome: meeting, reply, intro, demo.
+   - **What's the value?** The specific problem you solve for people like them. Context gives `coreProblem`; confirm it.
+   - **What's your proof?** A result, case study or credibility signal. Take it from `proofPoints`; ask only when none fits.
+   - **Any research signals?** Funding, hiring, LinkedIn posts, company news, tech stack changes. Check research entries and the `enrichment` adapter before asking.
 
-Understand the situation (ask if not provided):
-
-1. **Who are you writing to?** — Role, company, why them specifically
-2. **What do you want?** — The outcome (meeting, reply, intro, demo)
-3. **What's the value?** — The specific problem you solve for people like them
-4. **What's your proof?** — A result, case study, or credibility signal
-5. **Any research signals?** — Funding, hiring, LinkedIn posts, company news, tech stack changes
-
-Work with whatever the user gives you. If they have a strong signal and a clear value prop, that's enough to write. Don't block on missing inputs — use what you have and note what would make it stronger.
+Work with whatever the person gives you. A strong signal and a clear value prop is enough to write. Don't block on missing inputs: use what you have and note what would make the sequence stronger.
 
 ---
 
@@ -202,6 +217,13 @@ For setup, see the [tools registry](https://github.com/coreyhaines31/marketingsk
 Instantly's webhooks (reply received, lead interested, bounced, unsubscribed) are the simplest way to drive the cross-channel stop and reply triage from an agent.
 
 ---
+
+## Output
+
+- **Deliverable.** Follows `references/cold-email-sequence-template.md`, every section in order and within its word range. Match the specificity of `references/example-tallowbridge.md`, not its lengths, channels or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "cold_email", title: "Cold email sequence: <segment> <YYYY-MM-DD>", skill_used: "artemis:cold-email", tags: ["artemis", "cold-email", "<audience slug>"])`. A same-day rerun for the same audience uses `update_artifact`. Each send-readiness row that is "fail" or "unchecked" becomes a `create_task` with a dated, imperative title, for example "Verify the 40-contact list before upload".
+- **Score.** Against the `cold-email-sequence` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Send this <n>-email sequence to <segment> as drafted?", with the score, the biggest reason and the evidence link (the signal that justified the segment). Nothing sends, loads into a sending tool or contacts anyone before that decision is answered yes. The `decisions` skill carries out a yes through the workspace's `email` adapter; when no `email` adapter is connected it hands over the copy as plain text. A reply on any channel stops every channel.
 
 ## Related Skills
 

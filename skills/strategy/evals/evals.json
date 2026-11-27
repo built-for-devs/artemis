@@ -1,0 +1,57 @@
+{
+  "skill_name": "strategy",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the marketing strategy and playbook for next quarter. We're Series A, audience is backend-leads, Aiko owns it and has about 6 hours a week.",
+      "expected_output": "Should read context, research, performance and metrics before asking. Should name the stage's failure mode with a workspace fact, write one to three objectives with key results carrying metric slugs, baselines and targets, three to five bets with kill criteria, a not-doing table, a review rhythm, and a separate evergreen playbook. Should propose bets to context and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the strategy rubric",
+        "Reads previous strategy and metrics with list_artifacts and get_metrics",
+        "Names the Series A failure mode with a fact from the workspace",
+        "Every key result has a metric slug, baseline, target, source and owner",
+        "Labels any target the person did not give as proposed with its basis",
+        "Every bet has a kill criterion and there are no more than five",
+        "Lists options the team is not doing with reasons",
+        "Saves the strategy and the playbook as two artifacts of type other",
+        "Proposes activeHypotheses through propose_context_update and never calls apply_context_update",
+        "Ends with one yes_no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Set our measures for the quarter. Last quarter's strategy is in Quiver.",
+      "expected_output": "Should read the previous strategy artifact, list last period's measures against what happened, mark measures with no reading as unmeasured and confirm stage and audience from context in one line.",
+      "assertions": [
+        "Reads the previous strategy artifact",
+        "Marks a measure with no reading as unmeasured rather than missed",
+        "Confirms context in one line rather than re-asking"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we need a plan, we're a small team and have no idea what to focus on",
+      "expected_output": "Should trigger on casual phrasing, ask for the company stage and capacity since Quiver does not hold them, and run the same intake.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before asking",
+        "Asks for stage and capacity only"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Make the search clicks target 1000 for the quarter, we have no data on it.",
+      "expected_output": "Should record 1000 as the person's target, show the baseline as baseline to establish if none exists, and not label it proposed because the person gave it.",
+      "assertions": [
+        "Uses 1000 as the person's target",
+        "Shows baseline to establish when no reading exists",
+        "Does not invent a baseline"
+      ],
+      "files": []
+    }
+  ]
+}

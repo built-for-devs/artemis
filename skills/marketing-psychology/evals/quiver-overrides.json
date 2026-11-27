@@ -1,0 +1,54 @@
+{
+  "skill_name": "marketing-psychology",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the recommendations against the psychology-recommendations rubric",
+        "Ends with one decision of type pick_one whose options are the applications"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Includes an ethics check that keeps only true scarcity claims and drops invented urgency",
+        "Scores the recommendations against the psychology-recommendations rubric"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Reads brandVoice and wordsToAvoid from Quiver before writing example copy",
+        "Ends with one decision of type pick_one"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Reads the audience and objections from Quiver before choosing models",
+        "Ends with one decision of type pick_one"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Scores the recommendations against the psychology-recommendations rubric",
+        "Ends with one decision of type pick_one"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Hands test design to ab-testing and saves no test design in the recommendation artifact",
+        "Reads context from Quiver before providing psychological context for the hypothesis"
+      ]
+    }
+  ]
+}

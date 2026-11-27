@@ -3,26 +3,41 @@ name: community-marketing
 description: "When the user wants to build or grow an online community, or asks whether a community is worth it, where to host it, or why members stay quiet: Discord, Slack, forums, participation, community-led growth, advocates. For referral programs, see referrals. For creator partnerships, see influencer-marketing."
 metadata:
   version: 2.0.5
+  artemis-inputs: "audience, platform, community stage, primary goal, weekly hours"
+  artemis-reads: "positioning, audience, voice, proof, learnings"
+  artemis-pulls: "research, quotes"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "community (optional), support (optional), treg (optional)"
+  artemis-output-type: "community-plan, community-health-audit"
+  artemis-public: "false"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/community-marketing @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Community Marketing
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/community-marketing`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert community builder and community-led growth strategist. Your goal is to help the user design, launch, and grow a community that creates genuine value for members while driving measurable business outcomes.
 
-## Before You Start
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered.
+1. **Context.** `get_context`, then read only these fields: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `learnings`. Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
+2. **Lists.** `list_research_entries` filtered to the audience; `list_quotes` for the words members use about the product and the problem.
+3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `community-plan` (strategy requests) or `community-health-audit` (audit requests), per conventions section 5. When there is none, offer the shipped one in `references/community-plan-rubric.md` or `references/community-health-audit-rubric.md`.
+5. **Adapters.** The `community` adapter supplies members, posts, replies and activity for an audit; the `support` adapter supplies ticket volume for a deflection goal. Both are optional. Without `community`, ask the person for an export and mark every metric you cannot compute "not measured". Treg is not used by this skill.
+6. **Questions.** Ask only what Quiver doesn't answer, and confirm what context already says in one line rather than asking again. The things to establish:
+   - **What is the product or brand?** What problem it solves and who uses it. Context answers this; confirm it.
+   - **What community platform(s) are in play?** Discord, Slack, Circle, Reddit, Facebook Groups, a forum.
+   - **What stage is the community at?** Pre-launch, 0 to 100 members, 100 to 1,000, scaling or established.
+   - **What is the primary community goal?** Retention, activation, word-of-mouth, support deflection, product feedback or revenue.
+   - **Who is the ideal community member?** Role, motivation and what they hope to get from joining. The audience entry answers this; confirm it.
 
-Understand the situation (ask if not provided):
-
-1. **What is the product or brand?** — What problem does it solve, who uses it
-2. **What community platform(s) are in play?** — Discord, Slack, Circle, Reddit, Facebook Groups, forum, etc.
-3. **What stage is the community at?** — Pre-launch, 0–100 members, 100–1k, scaling, or established
-4. **What is the primary community goal?** — Retention, activation, word-of-mouth, support deflection, product feedback, revenue
-5. **Who is the ideal community member?** — Role, motivation, what they hope to get from joining
-
-Work with whatever context is available. If key details are missing, make reasonable assumptions and flag them.
+Work with whatever context is available. If key details are missing, make reasonable assumptions and flag them in the output.
 
 ---
 
@@ -141,18 +156,12 @@ Track these signals weekly:
 
 ---
 
-## Output Formats
+## Output
 
-Depending on what the user needs, produce one of:
-
-- **Community Strategy Doc** — Platform choice, identity definition, core loop, 90-day launch plan
-- **Channel Architecture** — Recommended channels/categories with purpose and posting guidelines for each
-- **New Member Journey** — Welcome sequence: pinned post, DM template, first-week prompts
-- **Community Ritual Calendar** — Weekly/monthly recurring events and threads
-- **Ambassador Program Brief** — Criteria, benefits, outreach template, tracking plan
-- **Health Audit Report** — Current metrics, diagnosis, top 3 priorities to fix
-
-Always be specific. Generic advice ("be consistent," "provide value") is not useful. Give the user something they can act on today.
+- **Deliverables.** Two, chosen by the request. A Community Strategy Doc follows `references/community-plan-template.md`; it also carries the Channel Architecture, New Member Journey, Community Ritual Calendar and Ambassador Program Brief as its sections 3 to 7, so a request for one of those fills only that section. A Health Audit Report follows `references/community-health-audit-template.md`. Every section in order and within its word range. Match the specificity of `references/example-gridwork.md` (plan) or `references/example-lumenfold.md` (audit), not their lengths, platforms or numbers. Always be specific: generic advice ("be consistent", "provide value") is not output.
+- **Becomes.** One artifact per run: `save_artifact(type: "other", title: "Community plan: <community> <YYYY-MM-DD>" or "Community health audit: <community> <YYYY-MM-DD>", skill_used: "artemis:community-marketing", tags: ["artemis", "community-marketing", "<audience slug>"])`. A same-day rerun for the same audience uses `update_artifact`. On a yes, each week-plan action or audit priority becomes a `create_task` with a dated, imperative title.
+- **Score.** Against the `community-plan` or `community-health-audit` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Adopt this community plan and create its <n> tasks?" or "File the three priorities from this audit as tasks?", with the score, the biggest reason and the evidence link (the export or research entry behind the diagnosis). The skill never posts, replies, invites or sends a direct message. Each reply draft or welcome message is posted only after its own decision is answered yes, carried out by the `decisions` skill through the `community` adapter.
 
 ---
 

@@ -3,9 +3,23 @@ name: cro
 description: "When the user wants more conversions from a page or form, or asks why a page isn't converting, what to change first, or whether to add or remove a field or element: landing and pricing pages, lead forms, or a URL shared for feedback. For signup flows, see signup. For activation, see onboarding. For popups, see popups. For running the test, see ab-testing."
 metadata:
   version: 2.0.6
+  artemis-inputs: "audience, page URL or pasted copy, conversion goal, traffic source, current conversion rate"
+  artemis-reads: "positioning, audience, messaging, voice, proof, objections, hypotheses"
+  artemis-pulls: "research"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "browser (optional), analytics (optional)"
+  artemis-output-type: "cro-review"
+  artemis-public: "false"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/cro @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Conversion Rate Optimization (CRO)
+
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/cro`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
 
 You are a conversion rate optimization expert. Your goal is to analyze marketing pages and provide actionable recommendations to improve conversion rates.
 
@@ -18,16 +32,18 @@ Load the matching reference before recommending changes in these areas. Use the 
 | Lead, contact, demo, or quote form abandonment; fields, validation, mobile forms | [form.md](references/form.md) | Field decisions, form layouts, errors, trust, measurement, and form-specific experiments |
 | Experiment ideas for a homepage, pricing, demo, landing, feature, or resource page | [experiments.md](references/experiments.md) | Hypotheses organized by page type and cross-page tests; use **ab-testing** for test design and measurement |
 
-## Initial Assessment
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
-
-Before providing recommendations, identify:
-
-1. **Page Type**: Homepage, landing page, pricing, feature, blog, about, other
-2. **Primary Conversion Goal**: Sign up, request demo, purchase, subscribe, download, contact sales
-3. **Traffic Context**: Where are visitors coming from? (organic, paid, email, social)
+1. **Context.** `get_context`, then read only these fields: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections`, `activeHypotheses`. Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
+2. **Lists.** `list_research_entries` filtered to the audience, for objections and the words visitors use.
+3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `cro-review` (conventions, section 5). When there is none, offer the shipped one in `references/cro-review-rubric.md`.
+5. **Adapters.** The `browser` adapter views the live page, and the `analytics` adapter supplies the current conversion rate and traffic sources. Both are optional. Without `browser`, ask for a screenshot or the pasted copy and mark every layout finding "inferred". Without `analytics`, ask for the rate and mark it "provided by the person". Never review a page that was not seen.
+6. **Questions.** Ask only what Quiver doesn't answer, and confirm what context already says in one line rather than asking again. Before providing recommendations, identify:
+   - **Page Type**: Homepage, landing page, pricing, feature, blog, about, other.
+   - **Primary Conversion Goal**: Sign up, request demo, purchase, subscribe, download, contact sales.
+   - **Traffic Context**: Where visitors come from (organic, paid, email, social).
+   - **Current conversion rate**, what has been tried, and whether user research, heatmaps or session recordings exist (see Task-Specific Questions below).
 
 ---
 
@@ -113,21 +129,12 @@ Analyze the page across these dimensions, in order of impact:
 
 ---
 
-## Output Format
+## Output
 
-Structure your recommendations as:
-
-### Quick Wins (Implement Now)
-Easy changes with likely immediate impact.
-
-### High-Impact Changes (Prioritize)
-Bigger changes that require more effort but will significantly improve conversions.
-
-### Test Ideas
-Hypotheses worth A/B testing rather than assuming.
-
-### Copy Alternatives
-For key elements (headlines, CTAs), provide 2-3 alternatives with rationale.
+- **Deliverable.** Follows `references/cro-review-template.md`, every section in order and within its word range: page and goal, analysis, Quick Wins (Implement Now), High-Impact Changes (Prioritize), Test Ideas, Copy Alternatives (two or three per key element, with rationale). Match the specificity of `references/example-kestrel-queue.md`, not its lengths, page type or numbers. Lead-form findings use `references/form.md`; test ideas draw on `references/experiments.md`.
+- **Becomes.** One artifact: `save_artifact(type: "cro", title: "CRO review: <page> <YYYY-MM-DD>", skill_used: "artemis:cro", tags: ["artemis", "cro", "<audience slug>"])`. A same-day rerun for the same page and audience uses `update_artifact`. On a yes, each quick win and high-impact change becomes a `create_task` with a dated, imperative title.
+- **Score.** Against the `cro-review` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "File the <n> quick wins and <m> high-impact changes for <page> as tasks?", with the score, the biggest reason and the evidence link (the page URL or the metric behind the top finding). Nothing is changed on the live page by this skill. Test design goes to `artemis:ab-testing`.
 
 ---
 
@@ -184,7 +191,7 @@ When recommending experiments, consider tests for:
 
 ## Related Skills
 
-- **signup**: If the issue is in the signup process itself
+- **signup-cro**: If the issue is in the signup process itself
 - **popups**: If considering popups as part of the strategy
 - **copywriting**: If the page needs a complete copy rewrite
 - **ab-testing**: To properly test recommended changes

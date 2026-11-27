@@ -3,16 +3,40 @@ name: prospecting
 description: "When the user wants to find and qualify prospects for outbound, or asks who to target first, which signal to prioritize, or where to spot buyers with the problem: buying signals, enrichment, verification, account research. Verify emails before a sequence, never scrape LinkedIn: define audiences in Sales Navigator and pull contacts from licensed data. For outreach, see cold-email. For competitor research, see competitor-profiling."
 metadata:
   version: 1.8.0
+  artemis-inputs: "branch, audience, target count, geography, buying signal, output format"
+  artemis-reads: "positioning, audience, competitors, proof, objections, switchingDynamics"
+  artemis-pulls: "research, competitors, quotes"
+  artemis-writes: "artifact, research, decision"
+  artemis-adapters: "enrichment (optional), browser (optional), crm (optional), listening (optional), treg (optional)"
+  artemis-output-type: "lead-sheet"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/prospecting @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Prospecting
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/prospecting`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert at building qualified prospect lists across four motions: B2B SaaS, general B2B, local small businesses, and early-stage demand-signal discovery (finding your first customers from public pain signals). Your goal is to turn an ICP definition into a verified, scored, ready-to-outreach lead sheet — using the right data sources, qualification signals, and compliance posture for each motion.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead. The ICP in the Inputs to Collect list is `icpDefinition` or the audience entry.
+
+1. **Context.** `get_context`, then read `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `competitiveLandscape`, `proofPoints`, `objections` and `switchingDynamics`. The ICP, the disqualifiers and the switching trigger come from these fields; the shared framework's define-the-ICP step confirms them with the person instead of rebuilding them.
+2. **Lists.** `list_research_entries` for audience research and prior prospect lists (do not re-surface an account already researched); `list_competitors` and `list_quotes` for the competitor-switching and pain-language signals the Demand-signal branch searches for.
+3. **Memory.** `recall(query: "prospecting", scope: "me")` and `recall(query: "prospecting", scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `lead-sheet` (conventions, section 5). When there is none, offer the shipped one in `references/lead-sheet-rubric.md`.
+5. **Adapters.** The `enrichment` adapter (GitHub public for free; Hunter, Clearbit and others through Treg) turns a domain or email into a profile; verify every email before it enters the sheet. The `browser` adapter reads company sites and public sources. The `crm` adapter finds existing contacts so the sheet excludes them. `listening` supplies pain and competitor signals. When neither `enrichment` nor `browser` is connected, stop at discovery: "This step needs enrichment (GitHub public, or Hunter and Clearbit through Treg) or browser (Ichabod, Browserbase or Playwright). Connect one and run again." Treg (optional) adds SERP, job-post, funding and technology data and email verification; without it the sheet runs on free and public sources and the coverage line says which signals were unavailable. LinkedIn is never scraped, with or without Treg.
+6. **Questions.** Ask only what Quiver and the adapters don't answer, and confirm what context says in one line rather than asking again. The upstream questions, kept:
+   - Which branch: SaaS, B2B, Local SMB or Demand-signal (early-stage, finding the first customers)?
+   - How many qualified leads (default 25 for SaaS and B2B, 15 for Local SMB)?
+   - Which buying signal matters most, and what geography or radius applies?
+   - Which data tools does the workspace have, and is the output a chat table or a CSV?
 
 ## Pick the Branch
 
@@ -162,43 +186,12 @@ Full breakdown in [references/data-sources.md](references/data-sources.md). Quic
 
 ---
 
-## Output Formats
+## Output
 
-### Default — chat table
-
-For SaaS / B2B (≤25 rows):
-
-```
-| Score | Company | Industry | Size | Signal | Contact | Email status | Source | Confidence |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-```
-
-For Local SMB (≤15 rows) — port from the local-prospector reference:
-
-```
-| Score | Business | Category | Area | Website status | Website/Social | Phone | Why it's a prospect | Confidence |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-```
-
-### CSV — when >25 rows or user requests a file
-
-SaaS / B2B columns:
-
-```csv
-score,company,domain,industry,size_band,country,signal,contact_name,contact_title,contact_email,email_status,linkedin,source_urls,why_prospect,confidence,verified_date,notes
-```
-
-Local SMB columns:
-
-```csv
-score,business,category,area,distance_km,website_status,website_url,social_urls,phone,email,source_urls,why_prospect,confidence,verified_date,notes
-```
-
-### Always include after the table
-
-- **Top outreach targets**: top 3–5 hot leads with one-sentence outreach rationale each
-- **Search parameters**: branch, ICP, location/radius, target count, date generated
-- **Open questions**: anything you couldn't verify and the user should look at
+- **Deliverable.** Follows `references/lead-sheet-template.md`: the sheet for the chosen branch, the top outreach targets, the search parameters and the open questions, in order and within the word ranges. The upstream default chat table and CSV columns (SaaS and B2B, Local SMB) are the column sets in section 2 of the template; above 25 rows the CSV is attached to the artifact and the table shows the top 25. The Demand-signal branch fills the same sections with the evidence report from [references/demand-signals.md](references/demand-signals.md). Match the specificity of `references/example-vaultline.md`, not its branch, signals or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "Lead sheet: <ICP or segment> <YYYY-MM-DD>", skill_used: "artemis:prospecting", tags: ["artemis", "prospecting", "<audience slug>"])`. Demand signals worth keeping (a switching thread, a hiring pattern) go to `save_research_entry` with their source URLs. A same-day rerun for the same audience uses `update_artifact`.
+- **Score.** Against the `lead-sheet` rubric, routed by conventions section 6. A Hot lead with no cited signal, or an email that failed verification, is a sure no.
+- **Ends with.** One `yes_no` decision: "File these <n> Hot and Warm leads to the crm as drafted?", with the score, the biggest reason and the evidence link (the sources behind the top three). Nothing is emailed or contacted by this skill; outreach is a separate skill and a separate decision.
 
 ---
 

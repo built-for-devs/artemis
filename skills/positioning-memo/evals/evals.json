@@ -1,0 +1,59 @@
+{
+  "skill_name": "positioning-memo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a positioning memo for the platform-engineers audience. We lost four of the last seven deals to in-house scripts and I want to know whether to keep calling ourselves webhook delivery.",
+      "expected_output": "Should call get_context and read positioning, audience, proof, competitors and objections before asking anything. Should pull research entries and quotes for the platform-engineers audience. Should build the alternatives list from buyer behavior, including in-house builds, before the competitor list. Should write three options plus a keep-current baseline, score each on True, Different, Valued, Provable and Winnable with an evidence sentence per score, recommend one, list skipped options with reasons, and score the memo against the positioning-memo rubric. Should end with one pick_one decision listing the options.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the platform-engineers audience entry",
+        "Builds the alternatives list from research and quotes, including non-competitor alternatives, before the competitor list",
+        "Writes options that differ in category, audience slice or leading alternative",
+        "Scores every option on the same five criteria with one evidence sentence per score",
+        "Lists skipped options with reasons",
+        "Scores the memo against the positioning-memo rubric",
+        "Ends with one decision of type pick_one that lists the options",
+        "Does not call apply_context_update"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Positioning memo for the developer-advocates audience. The audience is the one in context, you have the competitors, I just want the options and a pick.",
+      "expected_output": "Should confirm the audience and current positioningStatement from context in one line rather than asking again. Should ask only for the trigger and for ruled-out categories, since context does not answer those. Should proceed to the method.",
+      "assertions": [
+        "Confirms the audience and current positioning from context in one line",
+        "Asks only for the trigger and ruled-out categories",
+        "Does not ask for competitors already in list_competitors"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we keep describing ourselves three different ways, can you help us pick one",
+      "expected_output": "Should trigger on casual phrasing. Should run the same intake as a full request: read context, research and competitors from Quiver, look up the rubric, then ask about audience and trigger only if context does not settle them.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Looks up the positioning-memo rubric before drafting",
+        "Treats the three current descriptions as candidate options and checks them against get_context_history"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "We picked option B in the positioning decision for platform-engineers. Carry it out.",
+      "expected_output": "Should run only because the decision was answered. Should call get_context, then propose_context_update with the complete positioningStatement and a rationale citing research entry ids and the memo link, propose additions to objections and switchingDynamics without repeating existing items, create one task per needs-proof claim, and complete the decision with the proposal link. Should not apply the update.",
+      "assertions": [
+        "Acts only on an answered decision",
+        "Calls get_context before propose_context_update",
+        "Proposes the complete positioningStatement with a rationale that cites research entries",
+        "Creates one task per needs-proof claim",
+        "Calls complete_decision with a result URL",
+        "Does not call apply_context_update"
+      ],
+      "files": []
+    }
+  ]
+}

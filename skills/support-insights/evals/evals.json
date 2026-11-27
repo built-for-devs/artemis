@@ -1,0 +1,46 @@
+{
+  "skill_name": "support-insights",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Go through last month's support tickets. I want tier recommendations, the product feedback hiding in them, and what docs or community should cover so we get fewer tickets.",
+      "expected_output": "Should read context, existing feedback records and docs content from Quiver before asking. Should use the support adapter, read tickets with a stated sample method, redact personal data and credentials, classify, propose tiers with targets beside observed medians, create feedback records matched against existing ones, apply the three deflection tests, report ceilings with bases, save one artifact, score it, and end with one yes_no decision to create the tasks. Should create no tasks before the yes.",
+      "assertions": [
+        "Calls get_context and list_research_entries before asking a question",
+        "Uses the support adapter and states the sample method and base",
+        "Copies no email, name, account id or credential into Quiver or the report",
+        "Puts each proposed response target beside its observed median",
+        "Matches ticket feedback against existing records before creating new ones",
+        "Applies volume, stable answer and not account-specific tests to deflection candidates",
+        "Reports each candidate's ceiling with its base and no invented deflection rate",
+        "Looks up the support-insights-report rubric and scores the report against it",
+        "Creates no tasks before the decision is answered yes",
+        "Ends with one decision of type yes_no"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "can you look at our zendesk tickets, we have no support adapter connected",
+      "expected_output": "Should stop at the step that needs the support adapter, name what would unlock it, and not work from memory or invent ticket data.",
+      "assertions": [
+        "Stops and says it needs a support adapter such as Zendesk, Intercom or Plain",
+        "Invents no ticket counts or clusters",
+        "Does not proceed with a full run from pasted text"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "decision D1 was answered yes, make the docs tasks from the support report",
+      "expected_output": "Should run only the on-a-yes step: create one task per drafted task with owners and dates from the artifact, then complete the decision with the artifact URL.",
+      "assertions": [
+        "Reads the saved artifact for the drafted tasks",
+        "Calls create_task once per drafted task with a named owner and a date",
+        "Ends with complete_decision with a result URL",
+        "Does not redo the ticket analysis"
+      ],
+      "files": []
+    }
+  ]
+}

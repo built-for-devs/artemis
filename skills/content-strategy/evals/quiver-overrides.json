@@ -1,0 +1,16 @@
+{
+  "skill_name": "content-strategy",
+  "replace": [
+    { "id": 1, "assertion": "Checks for product-marketing.md", "with": "Calls get_context and list_research_entries before asking questions" }
+  ],
+  "add": [
+    { "id": 1, "assertions": ["Scores the strategy against the content-strategy rubric", "Ends with one decision of type yes_no"] },
+    { "id": 2, "assertions": ["Reads list_content and get_content_metrics for the existing posts before asking", "Ends with one decision of type yes_no"] },
+    { "id": 3, "assertions": ["Confirms the developer audience from context rather than re-asking", "Scores the strategy against the content-strategy rubric"] },
+    { "id": 4, "assertions": ["Writes not collected for search potential when no keyword source is connected", "Ends with one decision of type yes_no"] },
+    { "id": 5, "assertions": ["Scores the cluster against the content-strategy rubric", "Says what treg would add for keyword research"] },
+    { "id": 6, "assertions": ["Offers copywriting or content-draft for the post and does not call save_content"] },
+    { "id": 7, "assertions": ["Ends with one decision of type yes_no"] },
+    { "id": 8, "assertions": ["Includes distribution in the calendar for each flagship", "Scores the strategy against the content-strategy rubric"] }
+  ]
+}

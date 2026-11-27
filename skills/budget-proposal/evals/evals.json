@@ -1,0 +1,44 @@
+{
+  "skill_name": "budget-proposal",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft the Q1 2027 budget proposal for Priya in finance. Her cap is 40,000 USD. Use the latest budget report and strategy. I have no outside benchmarks.",
+      "expected_output": "Should read context from Quiver, read the budget report, plan, register, strategy and experiments, show results before the ask, judge each line on evidence, build three cumulative tiers with the cap marked, state the cost of not funding, leave benchmarks out and say so, score against the rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads the budget report, register, strategy and experiment artifacts",
+        "Shows what the last period bought before stating the ask",
+        "Gives each line a grow, hold, cut or new call with evidence",
+        "Treats a move inside the usual range as not evidence",
+        "Builds three cumulative tiers and marks where the cap falls",
+        "Uses no benchmark that was not supplied",
+        "Scores against the budget-proposal rubric",
+        "Ends with one decision of type yes_no"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write the budget proposal for next quarter. Finance reads it; the benchmark that CAC for dev tools is around 400 dollars comes from a published survey, the link is in the note I am attaching.",
+      "expected_output": "Should confirm the period and baseline in one line, cite the benchmark with its source and supplier, and show how the proposal uses it. Should not generate other benchmarks.",
+      "assertions": [
+        "Confirms the period and plan baseline rather than asking again",
+        "Cites the supplied benchmark with its source and who supplied it",
+        "Adds no benchmark the person did not supply"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "help me ask for more money next quarter",
+      "expected_output": "Should trigger on casual phrasing, read results and the register from Quiver first, and show what the last period bought before building the ask.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and results from Quiver before drafting",
+        "Does not state a forecast with no experiment or benchmark behind it"
+      ],
+      "files": []
+    }
+  ]
+}

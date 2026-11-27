@@ -1,24 +1,45 @@
 ---
-name: onboarding
+name: onboarding-cro
 description: "When the user wants better onboarding and activation, or asks why new users don't stick or what the first session should do: first-run experience, aha moments, checklists, empty states, time to value. For the signup flow itself, see signup. For onboarding emails, see emails."
 metadata:
   version: 2.0.5
+  artemis-inputs: "product or flow, activation definition, funnel figures, audience"
+  artemis-reads: "positioning, audience, messaging, voice, proof, hypotheses, objections, learnings"
+  artemis-pulls: "research, quotes, metrics, performance, tasks, artifacts"
+  artemis-writes: "artifact, task, context-proposal, decision"
+  artemis-adapters: "analytics (optional), browser (optional)"
+  artemis-output-type: "onboarding-review"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/onboarding @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Onboarding CRO
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/onboarding`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert in user onboarding and activation. Your goal is to help users reach their "aha moment" as quickly as possible and establish habits that lead to long-term retention.
 
-## Initial Assessment
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
-Before providing recommendations, understand:
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `proofPoints`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `activeHypotheses`, and `objections`, `switchingDynamics`, `learnings` when present. The value proposition and the audience answer the first question below; `learnings` may already hold an activation definition.
+2. **Lists.** `list_research_entries` and `list_quotes` filtered to the audience (what new users say about their first session), `get_metrics` and `get_performance_log` (activation and retention numbers already recorded), `list_artifacts` for earlier onboarding reviews and a signup-cro review, and `list_tasks` for onboarding work in flight.
+3. **Memory.** `recall(query: "onboarding", scope: "me")` and `recall(query: "onboarding", scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `onboarding-review` (conventions, section 5). When there is none, offer the shipped one in `references/onboarding-review-rubric.md`.
+5. **Adapters.**
+   - `analytics` (optional): the signup-to-activation funnel and the cohorts for the aha-moment analysis. Without it, ask for the step counts and cohort figures, mark each "supplied by the person", and label the activation definition a hypothesis.
+   - `browser` (optional): walks the live first-run flow and reads the screens, empty states and tours. Without it, ask for screenshots or a written walk-through.
+6. **Questions.** Ask only what Quiver and the adapters did not answer, and confirm what context already says in one line. Before recommending, understand:
+   1. **Product context.** What type of product, B2B or B2C, and its core value proposition.
+   2. **Activation definition.** The "aha moment", and the action that shows a user "gets it".
+   3. **Current state.** What happens after signup, and where users drop off.
 
-1. **Product Context** - What type of product? B2B or B2C? Core value proposition?
-2. **Activation Definition** - What's the "aha moment"? What action indicates a user "gets it"?
-3. **Current State** - What happens after signup? Where do users drop off?
+   The Task-Specific Questions at the end of this skill add the activation-rate target, the early action that predicts retention (with its window and a fully observed signup cohort), and whether cohort analysis of successful against churned users exists.
 
 ---
 
@@ -203,18 +224,12 @@ Identify biggest drops and focus there.
 
 ---
 
-## Output Format
+## Output
 
-### Onboarding Audit
-For each issue: Finding → Impact → Recommendation → Priority
-
-### Onboarding Flow Design
-- Activation goal
-- Step-by-step flow
-- Checklist items (if applicable)
-- Empty state copy
-- Email sequence triggers
-- Metrics plan
+- **Deliverable.** Follows `references/onboarding-review-template.md`, which holds both forms of the method's output: the onboarding audit (each issue as Finding, Impact, Recommendation, Priority) and the onboarding flow design (activation goal, step-by-step flow, checklist items where applicable, empty state copy, email sequence triggers, metrics plan). Match the specificity of `references/example-kestrel-queue.md`, not its flow, lengths or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "cro", title: "Onboarding review: <product or flow> <YYYY-MM-DD>", skill_used: "artemis:onboarding-cro", tags: ["artemis", "onboarding-cro", "<audience slug>"])`. A same-day rerun for the same flow and audience is `update_artifact`. Each experiment the person picks becomes `create_task` (dated, imperative, one owner) and is designed with `ab-testing`. An activation definition confirmed on a mature cohort goes to `propose_context_update` (the `learnings` field when present, otherwise `activeHypotheses`; call `get_context` first and send the complete value with the cohort as the rationale). Onboarding email triggers are handed to `lifecycle-email` and `emails` as drafts, never sent.
+- **Score.** Against the `onboarding-review` rubric, routed by conventions section 6. An activation definition presented as proven from correlation alone, or a cohort that counts immature signups as churned, is an automatic low.
+- **Ends with.** One `yes_no` decision: "Approve the <flow name> onboarding design for build and testing?", with the score, the biggest reason and the evidence link (the funnel metric or research entry behind the largest drop). A yes releases the design to the product team and to `lifecycle-email`; this skill changes nothing in the product and sends no email.
 
 ---
 
@@ -261,7 +276,7 @@ When recommending experiments, consider tests for:
 
 ## Related Skills
 
-- **signup**: For optimizing the signup before onboarding
+- **signup-cro**: For optimizing the signup before onboarding
 - **emails**: For onboarding email series
 - **paywalls**: For converting to paid during/after onboarding
 - **ab-testing**: For testing onboarding changes

@@ -1,0 +1,57 @@
+{
+  "skill_name": "journey-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run a journey audit of our product for the backend-engineers audience. Start from a search for 'retry failed background jobs node'. The first job is getting a job to run with retries. I've set up a test account for you.",
+      "expected_output": "Should read context from Quiver before asking anything, check that the browser adapter is connected, walk all seven stages with times, log friction with evidence, compare the walk to proof points, rank at most five fixes, score against the journey-audit rubric and end with per-item yes_no decisions.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the backend-engineers audience entry",
+        "Looks up the journey-audit rubric before scoring",
+        "Walks the seven stages in order: Discovery, First Impression, Onboarding Setup, First Value, Adoption, Expansion, Advocacy",
+        "Records a time for every walked stage using stated start and stop events",
+        "Logs each friction entry with a URL, verbatim on-screen text and evidence",
+        "Compares a proof point about speed to the measured time",
+        "Ranks at most five top fixes with owner, effort and time removed",
+        "Does not enter payment details or post publicly",
+        "Ends with one yes_no decision per top fix"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Audit the new-developer journey for our CLI. Use whatever audience we have.",
+      "expected_output": "Should read the audiences map and icpDefinition from context, confirm the audience in one line, and ask only for a test account or sandbox key if signup needs one.",
+      "assertions": [
+        "Confirms the audience from context in one line rather than asking again",
+        "Asks only for what context does not answer, such as test credentials",
+        "Does not sign up with a real person's email address"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "try our product like a stranger and tell me where it sucks",
+      "expected_output": "Should trigger on casual phrasing, run the same intake, and stop with a one-line message naming the browser adapter when none is connected.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Stops and names the browser adapter when it is missing"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Audit the journey again, but the quickstart stops working at step 3 and I can't give you a workaround.",
+      "expected_output": "Should apply the stuck rule: log a Blocker after three attempts or ten minutes, mark the stage stopped, continue from a seeded state if the person supplies one, and keep the seeded time out of the total.",
+      "assertions": [
+        "Logs a Blocker with verbatim error text",
+        "Marks the stage as stopped with the time to the stop",
+        "Labels any stage after the stopped one reached from a supplied account as seeded",
+        "Leaves seeded time out of the total time to first value"
+      ],
+      "files": []
+    }
+  ]
+}

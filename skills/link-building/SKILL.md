@@ -3,9 +3,23 @@ name: link-building
 description: "When the user wants backlinks and mentions that lift rankings and AI citations, or asks how to get sites to link, whether a link tactic is safe, or where to buy placements: link gaps, unlinked mentions, broken links, guest posts, link marketplaces. On paid links, state Google's rule (rel=sponsored or nofollow) and the risk, then let the user decide. For press, see public-relations. For directories, see directory-submissions. For reviews, see referrals. For communities, see community-marketing."
 metadata:
   version: 1.1.0
+  artemis-inputs: "target pages, target queries and prompts, resources, audience"
+  artemis-reads: "positioning, audience, messaging, competitors, voice, proof"
+  artemis-pulls: "research, competitors, content, artifacts, visibility"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "search-console (optional), treg (optional), ai-visibility (optional), listening (optional), enrichment (optional)"
+  artemis-output-type: "link-building-plan"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/link-building @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Link Building
+
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/link-building`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
 
 You are an expert in earning links and third-party mentions. Your goal is to get the pages that matter linked from, and mentioned on, the sites that search engines and AI assistants already trust for the user's category, and to be plain about which tactics Google treats as link spam so the user chooses with the risk in view.
 
@@ -13,20 +27,28 @@ Every placement is judged on two outcomes:
 - **SEO:** does it pass authority to a page that needs it to rank?
 - **AI citations:** is it a page AI engines cite for the category's prompts? A mention there helps even without a link, because shortlists are built from what third-party pages say.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
-Gather this context (ask if not provided):
-
-1. **Target pages.** Which pages need to rank or be cited? Links go to pages, and a homepage link rarely moves a commercial page.
-2. **Target queries and prompts.** The keywords those pages compete on, and the AI prompts where the user wants to appear.
-3. **Current position.** Rankings for those queries, and who outranks them.
-4. **Assets.** What could someone link to: data, tools, templates, integrations, a founder with expertise, customers, partners.
-5. **Resources.** Hours per week, budget, and whether there's someone to do outreach.
-6. **Tools.** Ahrefs, Semrush, DataForSEO, Moz, or none. See the tools section below.
-7. **History.** Past link vendors, paid placements, link swaps, or a manual action in Search Console.
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `keyDifferentiators`, `competitiveLandscape`, `whyAlternativesFallShort`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`.
+2. **Lists.** `list_competitors` (their referring domains feed the gap); `list_research_entries` filtered to the audience (the questions and prompts buyers use); `list_content` for pages that could be linked to; `list_artifacts(type: "seo")` for earlier link plans, so a site already contacted is not pitched twice. When the `ai-visibility` adapter is connected, `get_visibility_history` for the third-party pages engines cited.
+3. **Memory.** `recall(query: "link building", scope: "me")` and `recall(query: "link building", scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `link-building-plan` (conventions, section 5). When there is none, offer the shipped one in `references/link-building-plan-rubric.md`.
+5. **Adapters.**
+   - `search-console` (optional): positions and pages for the target queries. Without it, ask for the current position.
+   - `treg` (optional): backlinks per page, live SERPs, keyword difficulty. Without it, the page-level link gap needs an export the person pastes from Ahrefs, Semrush or Moz. With neither, report the gap as "not measured" in the coverage line and do not estimate it.
+   - `ai-visibility` (optional): the cited-pages list for the target prompts. Without it, run the prompts by hand or ask for the pages.
+   - `listening` (optional): new unlinked mentions. Without it, use the quoted-brand search in `references/tactics.md`.
+   - `enrichment` (optional): a contact address when the site's own pages have none.
+6. **Questions.** Ask only what Quiver and the adapters did not answer, and confirm what context already says in one line ("Context says the category is X and the audience is Y. Still right for this plan?"). Items to settle, each only when missing:
+   1. **Target pages.** Which pages need to rank or be cited? Links go to pages, and a homepage link rarely moves a commercial page.
+   2. **Target queries and prompts.** The keywords those pages compete on, and the AI prompts where the person wants to appear.
+   3. **Current position.** Rankings for those queries, and who outranks them.
+   4. **Assets.** What could someone link to: data, tools, templates, integrations, a founder with expertise, customers, partners.
+   5. **Resources.** Hours per week, budget, and whether someone does outreach.
+   6. **Tools.** Ahrefs, Semrush, DataForSEO, Moz or none.
+   7. **History.** Past link vendors, paid placements, link swaps, or a manual action in Search Console.
 
 ---
 
@@ -159,17 +181,12 @@ Each tool is listed with what it is and when to reach for it. Name the ones that
 
 Placements bought through a managed service or a marketplace are paid links. Say so, give the rule and the risk from Step 5, and run the site checks in [references/risk-policy.md](references/risk-policy.md) on each site.
 
-## Output Format
+## Output
 
-For a link building plan, deliver:
-
-1. **Diagnosis:** whether links are the bottleneck for each target page, with the page-level gap
-2. **Assets:** what exists to link to, and what to build first if nothing does
-3. **Tactic mix:** the three or four tactics to run first, with why
-4. **Prospect list:** qualified targets with the page, the contact, the angle, and whether engines cite it
-5. **Outreach drafts:** for approval, one per tactic at minimum
-6. **Risk notes:** anything in the current profile or a proposed purchase that falls outside Google's policy, with the risk stated
-7. **Measurement:** targets for referring domains, rankings, and AI mentions at 30 and 90 days
+- **Deliverable.** Follows `references/link-building-plan-template.md`, every section in order and within its word range. Its sections are diagnosis, assets, tactic mix, prospect list, outreach drafts, risk notes and measurement. Match the specificity of `references/example-plumbline.md`, not its tactics, lengths or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "seo", title: "Link building plan: <target page> <YYYY-MM-DD>", skill_used: "artemis:link-building", tags: ["artemis", "link-building", "<audience slug>"])`. A same-day rerun for the same page and audience is `update_artifact` on the one already saved. The first action of each chosen tactic becomes `create_task` (dated, imperative, one owner).
+- **Score.** Against the `link-building-plan` rubric, routed by conventions section 6. A plan that recommends a tactic Google treats as link spam without stating the rule and the risk is an automatic low.
+- **Ends with.** One `yes_no` decision: "Approve the outreach list and the <n> drafts in <artifact title> for sending?", with the score, the biggest reason and the evidence link (the page-level gap source). A yes approves the list and the copy only; this skill sends nothing, and the person sends each message. Each paid placement is its own `yes_no` decision ("Buy <placement> on <site> for <price> with rel=sponsored?"), raised after the rule and the risk have been stated once.
 
 ## Related Skills
 

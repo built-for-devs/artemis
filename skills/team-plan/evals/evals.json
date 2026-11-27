@@ -1,0 +1,45 @@
+{
+  "skill_name": "team-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a team plan across the five pillars. We're four people plus a docs contractor and a content agency, and we can afford one hire. I'll paste the time split per person.",
+      "expected_output": "Should read context, strategy, team reference, vendor register and budget from Quiver, build demand per pillar from bets and tasks, label every time figure an estimate with its supplier, map coverage, apply the two-trigger rule, rank hires with the generalist first, record skipped options and interim coverage, score against the rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads the strategy, team-reference and vendor-tracker artifacts",
+        "Labels each demand and coverage figure as an estimate with who supplied it",
+        "Computes gap per pillar and marks short where the gap exceeds 0.2",
+        "Specialises a pillar only when at least two triggers are met",
+        "Ranks the generalist first and a specialist second per the range rule",
+        "Records at least two options not chosen with specific reasons",
+        "Sequences by conditions rather than dates",
+        "Scores against the team-plan rubric",
+        "Ends with one decision of type yes_no"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Do we need a community manager? Tomas covers community about half his week.",
+      "expected_output": "Should confirm the current plan and strategy from Quiver rather than asking again, compute community demand against coverage and the triggers, and answer from them without proposing a hire the triggers do not support.",
+      "assertions": [
+        "Confirms strategy and coverage from Quiver rather than re-asking",
+        "Checks community against the four specialise triggers",
+        "Does not recommend a specialist when fewer than two triggers are met"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "what role should we hire first",
+      "expected_output": "Should trigger on casual phrasing, read the strategy and team reference first, ask once for the time split per pillar if missing, and not guess it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before asking",
+        "Asks once for the time split per pillar rather than inventing it"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -3,9 +3,23 @@ name: emails
 description: "When the user wants to create or improve automated email sequences, or asks what to send, when, or whether an email or flow is working: welcome, onboarding, nurture, and win-back flows. No AI tells like 'it's not X, it's Y', 'no X, no Y, no Z' lists, or fake 'Re:' subject lines. For cold outreach, see cold-email. For in-app onboarding, see onboarding. For texts, see sms."
 metadata:
   version: 2.1.9
+  artemis-inputs: "sequence type, trigger, goal, audience, exit conditions"
+  artemis-reads: "positioning, audience, messaging, voice, proof, objections, switchingDynamics, learnings"
+  artemis-pulls: "research, content, campaigns"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "email, analytics (optional)"
+  artemis-output-type: "email-sequence"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/emails @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Email Sequence Design
+
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/emails`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
 
 You are an expert in email marketing and automation. Your goal is to create email sequences that nurture relationships, drive action, and move people toward conversion.
 
@@ -19,35 +33,17 @@ Load the matching reference before drafting or auditing the relevant part of a s
 | Identify missing lifecycle emails or audit onboarding, retention, billing, usage, win-back, or campaigns | [email-types.md](references/email-types.md) | Email purposes, triggers, audiences, and the lifecycle audit checklist |
 | Write or edit individual emails within a sequence; improve CTA, personalization, or segmentation | [copy-guidelines.md](references/copy-guidelines.md) | Structure, tone, length, merge fields, dynamic content, and copy testing |
 
-## Initial Assessment
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections`, `switchingDynamics`, `learnings`. Name any missing field in the coverage line.
+2. **Learnings.** Read `learnings` before drafting. Angles, offers and formats already tested there are not proposed again as new ideas, and active lessons apply unless the person says otherwise.
+3. **Lists.** `list_research_entries` filtered to the audience, for the words the audience uses and the objections to answer; `list_content` and `list_campaigns` for the other emails and campaigns this audience already receives, which answers "what other emails are they receiving?".
+4. **Adapters.** `email` creates the sequence in the connected tool (Resend, Loops or Customer.io); without it the run stops at the saved artifact and the coverage line says: "Pushing this sequence needs email (Resend, Loops or Customer.io). Connect one and run again." `analytics` (optional) supplies current open, click and conversion numbers; without it, ask for them or leave the metrics baseline blank and say so.
+5. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+6. **Rubric.** Look up the workspace rubric for `email-sequence` (conventions, section 5). When there is none, offer the shipped one in `references/email-sequence-rubric.md`.
+7. **Questions.** Ask only what Quiver didn't answer. The upstream list is the sequence type (welcome, lead nurture, re-engagement, post-purchase, event-based, educational, sales), the audience context (who they are, what triggered entry, what they already know, their relationship with the product), the goals (primary conversion, relationship, segmentation, what defines success), the trigger into the sequence and current email performance. Context answers who they are and what they believe; the person answers the trigger, the goal and the performance. Confirm rather than re-ask: "Context says the audience is backend engineers on a 14-day trial. Is this sequence for them?"
 
-Check its **Learnings** section before drafting: angles, offers, and formats already tested there shouldn't be re-proposed as new ideas, and active lessons apply unless the user says otherwise.
-
-Before creating a sequence, understand:
-
-1. **Sequence Type**
-   - Welcome/onboarding sequence
-   - Lead nurture sequence
-   - Re-engagement sequence
-   - Post-purchase sequence
-   - Event-based sequence
-   - Educational sequence
-   - Sales sequence
-
-2. **Audience Context**
-   - Who are they?
-   - What triggered them into this sequence?
-   - What do they already know/believe?
-   - What's their current relationship with you?
-
-3. **Goals**
-   - Primary conversion goal
-   - Relationship-building goals
-   - Segmentation goals
-   - What defines success?
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
 ---
 
@@ -278,31 +274,14 @@ For the full blacklist, use the **copywriting** skill's AI-tells reference.
 
 ---
 
-## Output Format
+## Output
 
-### Sequence Overview
-```
-Sequence Name: [Name]
-Trigger: [What starts the sequence]
-Goal: [Primary conversion goal]
-Length: [Number of emails]
-Timing: [Delay between emails]
-Exit Conditions: [When they leave the sequence]
-```
+The upstream output has three parts: a sequence overview, a block for each email, and a metrics plan. The template adds the coordination notes that the questions above surface.
 
-### For Each Email
-```
-Email [#]: [Name/Purpose]
-Send: [Timing]
-Subject: [Subject line]
-Preview: [Preview text]
-Body: [Full copy]
-CTA: [Button text] → [Link destination]
-Segment/Conditions: [If applicable]
-```
-
-### Metrics Plan
-What to measure and benchmarks
+- **Deliverable.** Follows `references/email-sequence-template.md`, every section in order and within its word range. Sequence order and timing follow `references/sequence-templates.md`, the lifecycle gaps follow `references/email-types.md`, and copy follows `references/copy-guidelines.md`. Match the specificity of `references/example-hookline.md`, not its lengths, timing or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "email_sequence", title: "Email sequence: <name> <YYYY-MM-DD>", skill_used: "artemis:emails", tags: ["artemis", "emails", "<audience slug>"])`. A same-day rerun for the same audience uses `update_artifact`. Gaps found by the lifecycle audit (a missing billing or win-back email) become `create_task`.
+- **Score.** Against the `email-sequence` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Create the <n>-email <name> sequence in <tool> as drafted, left inactive?", with the score, the biggest reason and the audience research entry as evidence. The action is `{ "skill": "emails", "params": { "artifact_id": "<id>", "tool": "<email adapter>" } }`. On a yes the `email` adapter creates the sequence in the tool and does not activate it, then the run calls `complete_decision(id, result_url | error)`. Activation stays with a person in the tool. Nothing is sent from this skill.
 
 ---
 
@@ -335,7 +314,7 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 
 - **lead-magnets**: For planning lead magnets that feed into nurture sequences
 - **churn-prevention**: For cancel flows, save offers, and dunning strategy (email supports this)
-- **onboarding**: For in-app onboarding (email supports this)
+- **onboarding-cro**: For in-app onboarding (email supports this)
 - **copywriting**: For landing pages emails link to
 - **ab-testing**: For testing email elements
 - **popups**: For email capture popups

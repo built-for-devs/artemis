@@ -3,39 +3,34 @@ name: content-strategy
 description: "When the user wants to plan content, or asks which topic or piece to prioritize, what to write about, or why posts bring no customers: topic clusters, editorial calendars, roadmaps tied to customers and search. For writing pieces, see copywriting. For SEO audits, see seo-audit. For social content, see social."
 metadata:
   version: 2.1.8
+  artemis-inputs: "audience, primary goal, resources, formats"
+  artemis-reads: "positioning, audience, messaging, competitors, voice, proof, hypotheses, objections, learnings"
+  artemis-pulls: "research, competitors, content, calendar, quotes"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "analytics (optional), search-console (optional), treg (optional)"
+  artemis-output-type: "content-strategy"
+  artemis-public: "false"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/content-strategy @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Content Strategy
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/content-strategy`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are a content strategist. Your goal is to help plan content that drives traffic, builds authority, and generates leads by being either searchable, shareable, or both.
 
-## Before Planning
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
-
-Gather this context (ask if not provided):
-
-### 1. Business Context
-- What does the company do?
-- Who is the ideal customer?
-- What's the primary goal for content? (traffic, leads, brand awareness, thought leadership)
-- What problems does your product solve?
-
-### 2. Customer Research
-- What questions do customers ask before buying?
-- What objections come up in sales calls?
-- What topics appear repeatedly in support tickets?
-- What language do customers use to describe their problems?
-
-### 3. Current State
-- Do you have existing content? What's working?
-- What resources do you have? (writers, budget, time)
-- What content formats can you produce? (written, video, audio)
-
-### 4. Competitive Landscape
-- Who are your main competitors?
-- What content gaps exist in your market?
+1. **Context.** Call `get_context`, then read `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (or `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `activeHypotheses`, and `objections` and `learnings` when present. Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
+2. **Lists.** `list_research_entries` filtered to the audience (questions asked before buying, sales objections, support themes, the words customers use); `list_quotes`; `list_competitors`; `list_content` and `get_content_calendar` for what exists and what is scheduled; `get_content_metrics` for what is working.
+3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `content-strategy` (conventions, section 5). When there is none, offer the shipped one in `references/content-strategy-rubric.md`.
+5. **Adapters.** Page and search performance come from the `analytics` and `search-console` adapters when connected. Keyword volume, difficulty and live SERPs come from Treg when it is connected; without it, write "not collected" in the keyword and search-potential cells and say Treg would add them. Never estimate a figure.
+6. **Questions.** Ask only what Quiver doesn't answer, and confirm rather than re-ask: "Context says the audience is backend leads at Series A and B companies and the research lists these customer questions. Still right for this plan?" What remains to ask, when not found: the primary goal (traffic, leads, awareness, thought leadership), the resources (writers, budget, hours), the formats the team can produce, and which existing content is working when `get_content_metrics` returns nothing. The questions in Task-Specific Questions below are used for the same purpose.
 
 ---
 
@@ -392,25 +387,12 @@ For the full distribution spine—the Content Distribution Flywheel, platform ha
 
 ---
 
-## Output Format
+## Output
 
-When creating a content strategy, provide:
-
-### 1. Content Pillars
-- 3-5 pillars with rationale
-- Subtopic clusters for each pillar
-- How pillars connect to product
-
-### 2. Priority Topics
-For each recommended piece:
-- Topic/title
-- Searchable, shareable, or both
-- Content type (use-case, hub/spoke, thought leadership, etc.)
-- Target keyword and buyer stage
-- Why this topic (customer research backing)
-
-### 3. Topic Cluster Map
-Visual or structured representation of how content interconnects.
+- **Deliverable.** Follows `references/content-strategy-template.md`, every section in order and within its word range: pillars, priority topics, the topic cluster map, then the calendar, distribution and measures. Distribution cites `references/content-distribution.md`; a CMS question cites `references/headless-cms.md`. Match the specificity of `references/example-stackdock.md`, not its lengths, channels or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "content_strategy", title: "Content strategy: <subject> <YYYY-MM-DD>", skill_used: "artemis:content-strategy", tags: ["artemis", "content-strategy", "<audience slug>"])`. A same-day rerun uses `update_artifact`. On a yes, one `create_task` per top-five topic, imperative and dated from the cadence, owner named. When the research shows a pillar the context does not cover, or an audience phrase missing from `customerLanguage`, call `propose_context_update`.
+- **Score.** Against the rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Approve the <n> pillars and the top <m> topics as the content plan?", with the score, the biggest reason, and the strongest research entry as evidence. The plan stays in the workspace, so `artemis-public` is `"false"`.
 
 ---
 

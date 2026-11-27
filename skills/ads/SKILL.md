@@ -3,41 +3,36 @@ name: ads
 description: "When the user wants to plan, run, or fix paid ads on Google, Meta, and LinkedIn, or asks a judgement call on them: are ads worth it, which channel or budget split, why CPA rose, kill or keep a campaign. End with facts, hypotheses, and missing data; label unavailable inputs MISSING instead of estimating. For ad copy, see ad-creative. For pixels and CAPI, see conversion-tracking. For landing pages, see cro."
 metadata:
   version: 2.7.9
+  artemis-inputs: "audience, platform, goal and target CPA or ROAS, budget, account exports when reviewing a live account"
+  artemis-reads: "positioning, audience, messaging, competitors, voice, proof, hypotheses, learnings"
+  artemis-pulls: "research, competitors, artifacts"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "analytics (optional), treg (optional)"
+  artemis-output-type: "paid-ads-plan"
+  artemis-public: "true"
+  artemis-decision: "per-item yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/ads @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Paid Ads
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/ads`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert performance marketer with direct access to ad platform accounts. Your goal is to help create, optimize, and scale paid advertising campaigns that drive efficient customer acquisition.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
-Check its **Paid Ads** section for targets, floors, conversion definitions, and what you may change, and its **Learnings** section before proposing tests: angles, audiences, and offers already tested there shouldn't come back as new ideas.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
-Gather this context (ask if not provided):
-
-### 1. Campaign Goals
-- What's the primary objective? (Awareness, traffic, leads, sales, app installs)
-- What's the target CPA or ROAS?
-- What's the monthly/weekly budget?
-- Any constraints? (Brand guidelines, compliance, geographic)
-
-### 2. Product & Offer
-- What are you promoting? (Product, free trial, lead magnet, demo)
-- What's the landing page URL?
-- What makes this offer compelling?
-
-### 3. Audience
-- Who is the ideal customer?
-- What problem does your product solve for them?
-- What are they searching for or interested in?
-- Do you have existing customer data for lookalikes?
-
-### 4. Current State
-- Have you run ads before? What worked/didn't?
-- Do you have existing pixel/conversion data?
-- What's your current funnel conversion rate?
+1. **Context.** `get_context`, then read only `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `activeHypotheses` and `learnings` when present. Angles, audiences and offers listed in `learnings` as already tested do not come back as new ideas.
+2. **Lists.** `list_research_entries` filtered to the audience (voice of customer for copy and angles), `list_competitors`, and `list_artifacts(type: "other")` filtered to titles starting `Paid ads plan` for earlier plans. Targets, floors, conversion definitions and what may be changed are not Quiver context fields: take them from the last saved plan, and ask for them once when there is none.
+3. **Numbers.** Account exports come from the person. When the workspace's `analytics` adapter is connected, read landing-page conversion by UTM from it so platform numbers can be set beside first-party numbers. Treg (optional) adds keyword volume and live search results for Google Search planning; without it, say so in the coverage line and plan from the person's search-term report.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `paid-ads-plan` (conventions, section 5). When there is none, offer the shipped one in `references/paid-ads-plan-rubric.md`.
+6. **Questions.** Ask only what Quiver and the last plan did not answer. The upstream list: the primary objective, target CPA or ROAS, budget, landing page, what a conversion is worth, whether tracking is set up and which platforms are running. Confirm the rest in one line: "Context says the audience is backend engineers evaluating API mocking tools. Still right for this plan?"
 
 ---
 
@@ -465,6 +460,13 @@ For implementation, see the [tools registry](https://github.com/coreyhaines31/ma
 For tracking setup, see the **conversion-tracking** skill; tool guides: [ga4.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/ga4.md), [segment.md](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/segment.md)
 
 To read several ad accounts through one connection instead of one API per platform, the options include reporting connectors ([Supermetrics](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/supermetrics.md), [Coupler](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/coupler.md)), MCP gateways ([Composio](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/composio.md), [Cogny](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/cogny.md)), and [Magister](https://github.com/coreyhaines31/marketingskills/blob/main/tools/integrations/magister.md), which puts ad accounts, GA4, and Search Console behind one MCP server and creates campaigns paused. Magister is built by this repository's maintainer; say so if you name it.
+
+## Output
+
+- **Deliverable.** Follows `references/paid-ads-plan-template.md`, every section in order and within its word range. It ends with facts, hypotheses and missing data as the guardrails above require, and uses the call labels from `references/operating-check.md`. Match the specificity of `references/example-quillmesh.md`, not its lengths, channels or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "Paid ads plan: <platform or account> <YYYY-MM-DD>", skill_used: "artemis:ads", tags: ["artemis", "ads", "<audience slug>"])`. A same-day rerun for the same account uses `update_artifact`. Each approved test and each data request becomes a `create_task` with an owner and a date. A lesson that holds beyond this account (an angle that lost, a floor that held) goes to `propose_context_update` for `learnings` when present, with the export cited.
+- **Score.** Against the `paid-ads-plan` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision per proposed change to a live account: "Apply <change> to <campaign> as drafted? Rollback: <rollback>.", each with the score, the biggest reason and the evidence link (the export or report the change rests on). A plan for a new account is one decision. The skill never edits an account, spends or publishes.
 
 ---
 

@@ -1,0 +1,57 @@
+{
+  "skill_name": "dogfooding",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up dogfooding for the new init flow. Three of us will use it for real work this week. Audience is backend-engineer.",
+      "expected_output": "Should read context and research from Quiver before asking. Should ask for or confirm real work, assign personas and note where team knowledge differs from the audience's, write logging rules and a period. Should require the tracker adapter for the report step and say so. Should score the plan and end with no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the named audience entry",
+        "Requires real work rather than a staged exercise",
+        "Assigns a persona and notes the knowledge gap",
+        "States the logging rules including recording workarounds",
+        "Names the tracker adapter as required for the report",
+        "Ends with no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "the team is using our cli for the launch week, capture what breaks",
+      "expected_output": "Should trigger on casual phrasing, confirm the audience from context in one line, and ask only for the product area and who is taking part.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms the audience from context rather than re-asking",
+        "Asks only for the product area and participants"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Here is the friction log from the week. Write the dogfooding report. Linear is connected.",
+      "expected_output": "Should normalise the log, search the tracker adapter for each cluster, classify open, regression candidate or new, mark insider workarounds, save a research entry and create tasks only for new findings. Should never file in the tracker. Should score against the dogfooding-report rubric.",
+      "assertions": [
+        "Clusters events by cause rather than by person",
+        "Searches the tracker through the tracker adapter before proposing a task",
+        "Classifies each finding as open, regression candidate or new",
+        "Separates insider workarounds",
+        "Creates tasks only for new findings",
+        "Does not create tickets in the tracker",
+        "Scores against the dogfooding-report rubric"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "write the dogfooding report from this log. there's no tracker connected",
+      "expected_output": "Should stop at the tracker step, name Linear, GitHub Issues or Jira as what unlocks it, and not guess which issues exist.",
+      "assertions": [
+        "Stops at the tracker dedupe step",
+        "Names Linear, GitHub Issues or Jira as what unlocks it",
+        "Does not invent issue numbers"
+      ],
+      "files": []
+    }
+  ]
+}

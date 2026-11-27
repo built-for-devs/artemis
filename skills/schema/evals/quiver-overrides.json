@@ -1,0 +1,75 @@
+{
+  "skill_name": "schema",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the output against the schema-markup rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Scores the output against the schema-markup rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Scores the output against the schema-markup rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Scores the output against the schema-markup rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Scores the output against the schema-markup rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Scores the output against the schema-markup rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 8,
+      "assertions": [
+        "Scores the output against the schema-markup rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 9,
+      "assertions": [
+        "Scores the output against the schema-markup rubric",
+        "Saves one seo artifact and raises no decision when the score is at or above the high line"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Hands off to artemis:seo-audit",
+        "Saves no schema artifact"
+      ]
+    }
+  ]
+}

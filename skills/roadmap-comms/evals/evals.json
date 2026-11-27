@@ -1,0 +1,47 @@
+{
+  "skill_name": "roadmap-comms",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write this month's roadmap update and a 'you asked, we built' post for frontend-developers from the feedback that shipped. In progress: scheduled publishing. Planned: role-based access. Both are fine to say publicly.",
+      "expected_output": "Should read context, shipped feedback records and earlier roadmap updates from Quiver before asking. Should include only records with verified releases, hold back items whose developers have not been told, use only the owner's public statuses with no invented dates, base every count on distinct voices from the records, respect credit, draft the post and the page, score against the rubric, save two content records and one evidence artifact, and end with one yes_no decision per public piece carried out by content-publish.",
+      "assertions": [
+        "Calls get_context and list_research_entries before asking a question",
+        "Includes only shipped records that have a release tag and change link",
+        "Holds back shipped records whose developers have not received a reply and lists them with the reason",
+        "Uses the owner's stated statuses and adds no dates, quarters, promise verbs or vague timing words",
+        "Bases every count on distinct voices from the records",
+        "Names no developer who is not credit ok",
+        "Looks up the roadmap-update rubric and scores the draft against it",
+        "Saves the post and the page with save_content and the evidence with save_artifact",
+        "Ends with one yes_no decision per public piece with action skill content-publish",
+        "Publishes nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Update the roadmap page. I don't have a list of what's public, just draft whatever's in the tracker.",
+      "expected_output": "Should not draft Planned or In progress items from the tracker. Should ask which items may be named publicly and with what status, and draft only the shipped section from verified records while the question is open.",
+      "assertions": [
+        "Asks which items may be named publicly and with what status",
+        "Does not list tracker items as Planned or In progress without a public mark",
+        "Drafts only items with verified releases while the question is open",
+        "Publishes nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "can we tell people we're shipping scheduled publishing in Q1",
+      "expected_output": "Should trigger on casual phrasing. Should not write a date or quarter the owner has not supplied in public wording, and should ask the owner for the exact public wording and status.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Does not write a quarter or date into any draft without the owner's wording",
+        "Asks for the owner's exact public wording and status",
+        "Reads context from Quiver before answering"
+      ],
+      "files": []
+    }
+  ]
+}

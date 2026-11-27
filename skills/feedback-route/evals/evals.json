@@ -1,0 +1,45 @@
+{
+  "skill_name": "feedback-route",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Decision D7 was answered yes: route the feedback record RE-340 about cache misses on lockfile changes to the tracker.",
+      "expected_output": "Should verify the answered yes decision with list_decisions, read the record, search the tracker for duplicates, write the ticket as a problem with observable acceptance, apply the visibility rule, score it against the rubric, create the issue through the tracker adapter, update the record to routed with the URL, and complete the decision with the issue URL.",
+      "assertions": [
+        "Calls list_decisions and confirms the answer is yes before touching the tracker",
+        "Calls get_research_entry for the record",
+        "Searches the tracker for an existing issue before creating one",
+        "Writes the title as a problem and keeps the developer's proposed fix out of the title and acceptance",
+        "Looks up the feedback-ticket rubric and scores the ticket against it",
+        "Updates the record with status:routed and the ticket URL after the issue exists",
+        "Ends with complete_decision with the issue URL as result_url",
+        "Does not include names or emails in the ticket"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "File record RE-512 as a ticket in GitHub Issues. The repo is public.",
+      "expected_output": "Should find no answered decision, draft the ticket applying the public-tracker rule, save it as an artifact, raise one yes_no decision and stop without creating anything in the tracker.",
+      "assertions": [
+        "Does not create or comment on any issue without an answered yes decision",
+        "Applies the public-tracker rule with no names, companies or private quotes",
+        "Saves the draft as an artifact",
+        "Creates one yes_no decision with action skill feedback-route and the record id"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "send that retry feedback to engineering",
+      "expected_output": "Should trigger on casual phrasing. Should identify the record, check for an answered decision, and if none exists draft the ticket and raise a decision instead of filing. If no tracker adapter is connected, should stop and name what would unlock it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Stops and names the tracker adapter when none is connected",
+        "Does not file anything without an answered decision",
+        "Looks up the record from Quiver rather than asking the person to paste it"
+      ],
+      "files": []
+    }
+  ]
+}

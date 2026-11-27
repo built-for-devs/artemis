@@ -1,0 +1,56 @@
+{
+  "skill_name": "pitch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the investor narrative for Ashgrove Capital. We are raising a $2.5 million seed round. Include the fundraising metrics: growth, satisfaction, retention, engagement and unit economics. The customer audience is small-team-engineers.",
+      "expected_output": "Should call get_context and read positioning, proof, voice and learnings before asking anything. Should read the analytics adapter when connected, otherwise say what it would unlock, and call get_metrics for earlier snapshots. Should give every number a status of measured, provided or missing, leave missing figures as none with a task, and never estimate. Should write problem in customer words, a dated why-now, honest competition including alternatives, adoption channels with results, hard questions and the ask exactly as given. Should score against the pitch rubric and end with one yes_no decision to approve the narrative for sharing. Should not send anything.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads analytics when connected, or states what the analytics adapter would unlock",
+        "Gives every number a status of measured, provided or missing",
+        "Does not estimate or benchmark a missing metric and creates a task for it",
+        "Covers growth, satisfaction, retention, engagement and unit economics",
+        "Includes where each alternative is ahead in the competition table",
+        "Scores against the pitch rubric",
+        "Ends with one decision of type yes_no",
+        "Does not send the document or contact the reader"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Partner pitch for a co-marketing deal with Logsmith. You have our positioning in Quiver. The first joint step is a shared webinar.",
+      "expected_output": "Should switch to partner mode, replacing market and model with what each side brings and the ask with the proposal and first joint step with owners. Should confirm positioning from context in one line rather than asking for it.",
+      "assertions": [
+        "Uses partner mode with a what each side brings table and a proposal table",
+        "Confirms positioning from context in one line",
+        "Names an owner on each side for the first joint step"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "i have an investor call thursday, what numbers do they want and can you help me tell the story",
+      "expected_output": "Should trigger on casual phrasing. Should read context and metrics from Quiver, list the five metric groups with definitions, mark which numbers are measured, provided or missing, and ask only for the numbers only the company holds.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and get_metrics before asking for numbers",
+        "Lists the five metric groups",
+        "Asks only for numbers that Quiver and analytics do not hold"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Gross margin was 78 percent last quarter and our market is about 40,000 teams. Add them.",
+      "expected_output": "Should add gross margin as provided with its owner and period, and ask for the period if missing. Should not add the market figure as fact: it needs a cited source or a bottom-up derivation, so mark it needs source and ask for the source.",
+      "assertions": [
+        "Adds gross margin with status provided and an owner and period",
+        "Marks the market figure as needs source rather than using it",
+        "Asks for a cited source or a bottom-up derivation of the market figure"
+      ],
+      "files": []
+    }
+  ]
+}

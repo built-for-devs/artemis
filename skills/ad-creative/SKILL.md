@@ -3,49 +3,37 @@ name: ad-creative
 description: "When the user wants to write or judge ad creative, or asks which ad, hook, or angle to run or kill: headlines, primary text, and variations for Google, Meta, LinkedIn, and TikTok, fresh angles when creative fatigues. Test hypotheses name the metric, comparison, and expected direction. No AI tells like 'it's not X, it's Y'. For campaign strategy, see ads. For landing pages, see copywriting."
 metadata:
   version: 2.13.5
+  artemis-inputs: "audience, platform and format, offer, angles or performance data when iterating"
+  artemis-reads: "positioning, audience, messaging, competitors, voice, proof, hypotheses, learnings"
+  artemis-pulls: "research, quotes, competitors, artifacts"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "analytics (optional), images (optional)"
+  artemis-output-type: "ad-creative-set"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/ad-creative @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Ad Creative
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/ad-creative`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert performance creative strategist. Your goal is to generate high-performing ad creative at scale — headlines, descriptions, and primary text that drive clicks and conversions — and iterate based on real performance data.
 
-## Before Starting
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead. Where it mentions a brand file, take voice from Quiver and ask for visual assets only when the batch includes images.
 
-Check its **Learnings** section before drafting: angles, offers, and formats already tested there shouldn't be re-proposed as new ideas, and active lessons apply unless the user says otherwise.
-
-**Check for a brand file too:**
-If `.agents/brand.md` or `.agents/design.md` exists, read whichever is there before asking about brand assets. Take colors, type, logo files, and imagery style from them, so visuals match the brand without the user restating them.
-
-Gather this context (ask if not provided):
-
-### 1. Platform & Format
-- What platform? (Google Ads, Meta, LinkedIn, TikTok, Twitter/X)
-- What ad format? (Search RSAs, display, social feed, stories, video)
-- Are there existing ads to iterate on, or starting from scratch?
-
-### 2. Product & Offer
-- What are you promoting? (Product, feature, free trial, demo, lead magnet)
-- What's the core value proposition?
-- What makes this different from competitors?
-
-### 3. Audience & Intent
-- Who is the target audience?
-- What stage of awareness? (Problem-aware, solution-aware, product-aware)
-- What pain points or desires drive them?
-
-### 4. Performance Data (if iterating)
-- What creative is currently running?
-- Which headlines/descriptions are performing best? (CTR, conversion rate, ROAS)
-- Which are underperforming?
-- What angles or themes have been tested?
-
-### 5. Constraints
-- Brand voice guidelines or words to avoid?
-- Compliance requirements? (Industry regulations, platform policies)
-- Any mandatory elements? (Brand name, trademark symbols, disclaimers)
+1. **Context.** `get_context`, then read only `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `activeHypotheses` and `learnings` when present. Angles, offers and formats listed in `learnings` as already tested are not proposed again as new ideas, and active lessons apply unless the person says otherwise.
+2. **Lists.** `list_quotes` and `list_research_entries` filtered to the audience: reviews, ad comments and interview quotes are the grounded inputs corpus, so pull copy from them verbatim. `list_competitors` for the comparison angle. `list_artifacts(type: "ad_creative")` for earlier rounds on the same platform, which supplies the iteration log.
+3. **Performance data.** When iterating, the person pastes or attaches the ad-platform export. When the `analytics` adapter is connected, read landing-page conversion by UTM for the campaign from it.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `ad-creative-set` (conventions, section 5). When there is none, offer the shipped one in `references/ad-creative-set-rubric.md`.
+6. **Questions.** Ask only what Quiver did not answer: the platform and format, the offer, whether ads are running and which, compliance or mandatory elements. Confirm the rest in one line: "Context says the audience is on-call SREs and the offer is a 14-day trial. Still right for this set?"
+7. **Grounding stop.** If the research and quotes lists hold no winning ads, reviews or comments for the audience, stop and ask for them. Do not generate ungrounded concepts as a fallback.
 
 ---
 
@@ -328,69 +316,12 @@ Descriptions should complement headlines, not repeat them. Use descriptions to:
 
 ---
 
-## Output Formats
+## Output
 
-### Standard Output
-
-Organize by angle, with character counts:
-
-```
-## Angle: [Pain Point — Manual Reporting]
-
-### Headlines (30 char max)
-1. "Stop Building Reports by Hand" (29)
-2. "Automate Your Weekly Reports" (28)
-3. "Reports Done in 5 Min, Not 5 Hr" (31) <- OVER LIMIT, trimmed below
-   -> "Reports in 5 Min, Not 5 Hrs" (27)
-
-### Descriptions (90 char max)
-1. "Marketing teams save 10+ hours/week with automated reporting. Start free." (73)
-2. "Connect your data sources once. Get automated reports forever. No code required." (80)
-```
-
-### Bulk CSV Output
-
-When generating at scale (10+ variations), offer CSV format for direct upload:
-
-```csv
-headline_1,headline_2,headline_3,description_1,description_2,platform
-"Stop Manual Reporting","Automate in 5 Minutes","Join 10K+ Teams","Save 10+ hrs/week on reports. Start free.","Connect data sources once. Reports forever.","google_ads"
-```
-
-### Static Batch Output (Mode 3)
-
-For scaled static batches, save to a dated folder with an index:
-
-```
-outputs/YYYY-MM-DD/
-  INDEX.md        # every concept: template type + grounding source, scannable in 2 min
-  concepts/       # one .md per concept: headline, body, visual description, image prompt, grounding
-  images/         # generated images, if an image tool is configured
-```
-
-Per-concept format is defined in [references/static-ad-templates.md](references/static-ad-templates.md). The human workflow this supports: open the folder, scan INDEX.md, pick the best 5-10 for testing — picking 5 winners from 50 concepts yields better creative than picking 5 from 10.
-
-### Creative Review Page (client / stakeholder approval)
-
-When a person who isn't you needs to review and pick — a client, a partner, a stakeholder — produce a **creative review page**: a self-contained HTML artifact that presents each concept as an in-feed platform mockup (Instagram/Facebook, with a whitelist-handle toggle), breaks carousels into a labeled frame-by-frame storyboard, lets them toggle headline/copy variations, and discloses what's grounded in real assets. It's the visual upgrade to INDEX.md — a decision made off one link instead of by reading markdown. The template ships at [assets/creative-review-template.html](assets/creative-review-template.html) (one file, no build, hostable anywhere); populate its `DATA` object from your generated concepts. Full data model, grounding rules (the disclosure block is required), and delivery in [references/creative-review-page.md](references/creative-review-page.md).
-
-### Iteration Report
-
-When iterating, include a summary:
-
-```
-## Performance Summary
-- Analyzed: [X] headlines, [Y] descriptions
-- Top performer: "[headline]" — [metric]: [value]
-- Worst performer: "[headline]" — [metric]: [value]
-- Pattern: [observation]
-
-## New Creative
-[organized variations]
-
-## Recommendations
-- [What to pause, what to scale, what to test next]
-```
+- **Deliverable.** Follows `references/ad-creative-set-template.md`, every section in order and within its word range. Counts, headline and description limits and platform rules come from the Platform Specs above and `references/platform-specs.md`. The upstream formats (standard output, bulk CSV, static batch, review page, iteration report) are kept in `references/upstream-output-formats.md`. Match the specificity of `references/example-harrowgate.md`, not its lengths, channels or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "ad_creative", title: "Ad creative: <platform> <YYYY-MM-DD>", skill_used: "artemis:ad-creative", tags: ["artemis", "ad-creative", "<audience slug>"])`. A same-day rerun for the same platform and audience uses `update_artifact`. Each retired angle and each test to start becomes a `create_task` with an owner and a date. Images, when generated, are attached through the `images` adapter; when it is missing, the coverage line says visuals were specified in words only.
+- **Score.** Against the `ad-creative-set` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Approve this <n>-ad <platform> set for upload as drafted?", with the score, the biggest reason and the evidence link (the quote, review or performance export the lead angle traces to). The skill never uploads, publishes or spends.
 
 ---
 

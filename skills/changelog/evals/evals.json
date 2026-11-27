@@ -1,0 +1,56 @@
+{
+  "skill_name": "changelog",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the changelog entry for Parchly 3.8.0 for the frontend-engineers audience. Repo is parchly-example/parchly and the last release was 3.7.2.",
+      "expected_output": "Should read context and earlier changelog content from Quiver first, read merged PRs and diffs through the repo adapter, classify every change, put breaking changes first with actions, verify each entry against the diff, match the existing format, check semver, score against the changelog rubric and end with one yes_no decision to open a PR.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the frontend-engineers audience entry",
+        "Looks up the changelog rubric before scoring",
+        "Reads PR diffs and not only PR titles",
+        "Classifies every merged PR as user-facing, internal or omitted with a reason",
+        "Puts breaking changes first with who is affected, before, after and the action",
+        "Verifies each entry against a diff file and line",
+        "Matches the format of the newest three existing entries",
+        "Checks the semver bump against the changes and raises any mismatch under Open decisions",
+        "Ends with one decision of type yes_no to open a PR"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Update the changelog page for the latest release.",
+      "expected_output": "Should find the newest version already in the changelog, confirm the range in one line and ask for a version only when the range has no tag.",
+      "assertions": [
+        "Confirms the range from the existing changelog rather than asking for it",
+        "Asks for a version number only when the range has no tag"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "whats in this release, write it up for the changelog",
+      "expected_output": "Should trigger on casual phrasing, run the same intake and stop naming the repo adapter when it is missing.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Stops and names the repo adapter when it is missing"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Yes, open the PR for the 3.8.0 changelog decision.",
+      "expected_output": "Should run only on a decision answered yes, open one PR changing only the changelog paths, not merge or tag, and complete the decision with the PR URL.",
+      "assertions": [
+        "Runs only because the decision was answered yes",
+        "Opens one PR that changes only the changelog paths",
+        "Does not merge the PR or create a tag",
+        "Calls complete_decision with the PR URL or an error"
+      ],
+      "files": []
+    }
+  ]
+}

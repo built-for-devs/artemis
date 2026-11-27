@@ -1,0 +1,57 @@
+{
+  "skill_name": "agent-readiness",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the AEO audit on corbelhook.dev for the platform-builders audience. The site repo is corbelhook/site.",
+      "expected_output": "Should call get_context and read aiVisibility and the competitor list before asking anything, and get_aeo_history for the last audit. Should fetch each key page both plain and rendered with the browser adapter and run all twenty checks, each with the URL, status and line as evidence, reporting check 1 per crawler. Should report 'passes N of M' with not-applicable checks out of M, fails first, compare with the last audit, draft an applicable fix per fail against the repo files, call record_aeo_audit and record_metrics, save one seo artifact, score it against the aeo-audit rubric, and end with one yes_no decision per fix.",
+      "assertions": [
+        "Calls get_context and get_aeo_history before asking a question",
+        "Runs all twenty checks as listed",
+        "Reports check 1 separately for GPTBot, ClaudeBot, Claude-Web, PerplexityBot, Google-Extended, Applebot-Extended, CCBot and Bytespider",
+        "Every check result has the URL fetched, the status and the line matched or missing",
+        "Reports the result as 'passes N of M', never as a score or percentage",
+        "Lists fails before passes",
+        "Drafts a fix for each non-deliberate fail using real values from the site",
+        "Calls record_aeo_audit and record_metrics",
+        "Scores the report against the aeo-audit rubric",
+        "Ends with one yes_no decision per fix"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Re-run the agent readiness check. We blocked Bytespider on purpose last month, that's in our learnings.",
+      "expected_output": "Should read learnings from context, mark the Bytespider block as a deliberate fail with no fix or decision, compare every check against the last audit from get_aeo_history and list newly passing and newly failing checks.",
+      "assertions": [
+        "Reads the learnings field before deciding check 1",
+        "Labels the Bytespider block 'deliberate' and raises no decision for it",
+        "Compares with the last audit and lists newly passing and newly failing checks"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "can the ai bots even read our site?",
+      "expected_output": "Should trigger on casual phrasing, read context first, take the site from context and confirm it in one line, and run the same twenty-check audit. When aiVisibility is absent, should mark check 12 as not run and name ai-visibility write-set as what unlocks it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before running checks",
+        "Confirms the site from context rather than asking for it",
+        "Marks check 12 not run when no prompt set exists and names what unlocks it"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Audit our site for AEO. We don't have the GitHub connector set up.",
+      "expected_output": "Should run all checks with the browser adapter, save the audit and record it, then stop at the fix-drafting step and say repo (GitHub or GitLab) is needed to turn fixes into pull requests. Should not open PRs or claim fixes are applied.",
+      "assertions": [
+        "Records the audit with record_aeo_audit",
+        "Stops at the step that needs the repo adapter and names GitHub or GitLab",
+        "Does not open a pull request or change the site"
+      ],
+      "files": []
+    }
+  ]
+}

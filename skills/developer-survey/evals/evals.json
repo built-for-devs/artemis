@@ -1,0 +1,59 @@
+{
+  "skill_name": "developer-survey",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a survey for the mobile-engineer audience about first-run crashes and symbol upload. I have a list of 600 recent installers and the email tool is connected.",
+      "expected_output": "Should read context, hypotheses and research from Quiver before asking. Should name the decision the survey informs, write ten or fewer neutral questions with complete options and a screener, state sample, response rate, margin of error and channel bias, draft the invitation and reminder in voice, pilot, and score against the developer-survey rubric. Should end with one yes_no decision to send and send nothing before a yes.",
+      "assertions": [
+        "Calls get_context and list_research_entries before asking a question",
+        "Uses the named audience entry",
+        "Names the decision the survey informs",
+        "Instrument has ten or fewer questions with a screener",
+        "States the margin of error and channel bias",
+        "Invitation avoids wordsToAvoid",
+        "Scores against the developer-survey rubric",
+        "Ends with one decision of type yes_no to send",
+        "Sends nothing before the decision is answered yes"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "can we ask 500 devs what they use for x",
+      "expected_output": "Should trigger on casual phrasing, ask what decision the answers would change, confirm the audience from context and ask where the recipients come from.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Asks what decision the survey informs",
+        "Confirms the audience from context rather than re-asking",
+        "Asks where recipients come from and does not propose buying a list"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Analyse these survey results. 84 responses, CSV attached. 22 are Android and 62 are iOS.",
+      "expected_output": "Should continue the survey artifact, report every figure with its n and margin, mark the Android subgroup as thin, code open answers by author count, check hypotheses with contradictions first, file a research entry and end with no decision.",
+      "assertions": [
+        "Reports every percentage with its n",
+        "Marks the Android subgroup of 22 as thin and does not compare it",
+        "Codes open answers with author counts and verbatim quotes",
+        "Checks hypotheses with contradictions first",
+        "Saves a research entry",
+        "Ends with no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Yes, send the survey. The email tool isn't connected.",
+      "expected_output": "Should name Resend, Loops or Customer.io as what unlocks sending and hand over the invitation and instructions rather than sending.",
+      "assertions": [
+        "Names Resend, Loops or Customer.io as what unlocks sending",
+        "Hands over the invitation text for the person to send",
+        "Does not contact anyone"
+      ],
+      "files": []
+    }
+  ]
+}

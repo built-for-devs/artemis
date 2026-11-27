@@ -1,0 +1,42 @@
+{
+  "skill_name": "team-reference",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Refresh the team reference. Infer who reviews what from the decisions and mark what is stale.",
+      "expected_output": "Should read the one team-reference artifact and recent decisions from Quiver, infer reviewers only where the 80% and three-decision rule is met and mark them inferred, mark rows older than 90 days stale and create one confirm task per stale row, avoid credentials and guessed URLs, update the artifact in place and score against the rubric.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads list_decisions to infer reviewers and applies the 80 percent and three-decision rule",
+        "Marks inferred reviewers as inferred and does not set last confirmed on them",
+        "Marks rows not confirmed in 90 days as stale and creates one task per stale row without duplicates",
+        "Includes no credentials and no guessed URLs",
+        "Updates the single team-reference artifact with update_artifact",
+        "Scores against the team-reference rubric"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Add Tomas Eide to the team reference: developer relations, community pillar, owns community channels and talks, Slack @tomas, Europe/Oslo.",
+      "expected_output": "Should add the row with the given fields, set last confirmed to the run date because the person stated it, and ask nothing already given.",
+      "assertions": [
+        "Adds the row with the fields given",
+        "Sets last confirmed to the run date for a stated row",
+        "Does not ask for information already provided"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "who approves blog posts",
+      "expected_output": "Should trigger on casual phrasing, read the team reference and recent decisions from Quiver, and answer from them, saying whether the reviewer is stated or inferred.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and the team reference from Quiver before answering",
+        "States whether the reviewer is stated or inferred"
+      ],
+      "files": []
+    }
+  ]
+}

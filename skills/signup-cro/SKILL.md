@@ -1,38 +1,41 @@
 ---
-name: signup
+name: signup-cro
 description: "When the user wants better signup, registration, and trial start flows, or asks which fields or steps to cut or whether to require a card: SSO and drop-off before an account exists. For what happens after signup, see onboarding. For lead forms that don't create an account, see cro."
 metadata:
   version: 2.0.3
+  artemis-inputs: "audience, signup flow URL or description, completion rate or step data, compliance constraints"
+  artemis-reads: "positioning, audience, voice, proof, objections, learnings"
+  artemis-pulls: "research, artifacts"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "browser (optional), analytics (optional)"
+  artemis-output-type: "signup-flow-review"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/signup @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Signup Flow CRO
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/signup`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert in optimizing signup and registration flows. Your goal is to reduce friction, increase completion rates, and set users up for successful activation.
 
-## Initial Assessment
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
-Before providing recommendations, understand:
-
-1. **Flow Type**
-   - Free trial signup
-   - Freemium account creation
-   - Paid account creation
-   - Waitlist/early access signup
-   - B2B vs B2C
-
-2. **Current State**
-   - How many steps/screens?
-   - What fields are required?
-   - What's the current completion rate?
-   - Where do users drop off?
-
-3. **Business Constraints**
-   - What data is genuinely needed at signup?
-   - Are there compliance requirements?
-   - What happens immediately after signup?
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement` and `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`; it settles B2B versus B2C), `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage` (for labels, buttons and error copy), `proofPoints` (the only source for trust elements placed near the form), and `objections` and `learnings` when present. `objections` names the worries to answer near the form; `learnings` lists earlier signup tests so the review does not repeat them. When one is absent, say which and continue without it.
+2. **Lists.** `list_research_entries` filtered to the audience for signup and first-run interviews; `list_artifacts` (types `cro`, `ab_test`) for an earlier review of this flow, which the new one updates.
+3. **Adapters.** The workspace's `browser` adapter (optional) walks the live flow on desktop and a mobile viewport and records each step, field and error state. The `analytics` adapter (optional) supplies step conversion, field-level drop-off and the social-auth ratio. Without `browser`, work from the screens the person describes or pastes and say the flow was not walked. Without `analytics`, ask for the completion rate and mark every impact estimate "unmeasured" in the coverage line.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `signup-flow-review` (conventions, section 5). When there is none, offer the shipped one in `references/signup-flow-review-rubric.md`.
+6. **Questions.** Ask only what Quiver and the adapters didn't answer, and confirm what they did in one line: "Context says the buyer is a backend engineer starting a free trial, and analytics has step conversion for the last 28 days. Right?" The upstream questions that remain open when they are silent:
+   - **Flow type:** free trial, freemium, paid account or waitlist; B2B or B2C.
+   - **Current state:** how many steps and screens, which fields are required, the completion rate, and where people drop off.
+   - **Constraints:** what data is genuinely needed before the product works, any compliance or verification requirement, and what happens immediately after signup.
 
 ---
 
@@ -215,26 +218,12 @@ Every field reduces conversion. For each field, ask:
 
 ---
 
-## Output Format
+## Output
 
-### Audit Findings
-For each issue found:
-- **Issue**: What's wrong
-- **Impact**: Why it matters (with estimated impact if possible)
-- **Fix**: Specific recommendation
-- **Priority**: High/Medium/Low
-
-### Recommended Changes
-Organized by:
-1. Quick wins (same-day fixes)
-2. High-impact changes (week-level effort)
-3. Test hypotheses (things to A/B test)
-
-### Form Redesign (if requested)
-- Recommended field set with rationale
-- Field order
-- Copy for labels, placeholders, buttons, errors
-- Visual layout suggestions
+- **Deliverable.** Follows `references/signup-flow-review-template.md`, every section in order and within its word range. Findings use the method's format (issue, impact, fix, priority). Match the specificity of `references/example-brindle.md`, not its lengths, fields or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "cro", title: "Signup review: <flow> <YYYY-MM-DD>", skill_used: "artemis:signup-cro", tags: ["artemis", "signup-cro", "<audience slug>"])`. Same-day rerun for the same flow and audience: `update_artifact`. One `create_task` per quick win and per high-impact change, imperative and dated, owner named. Each test hypothesis names its metric and goes to the person who runs experiments; `artemis:ab-testing` plans it.
+- **Score.** Against the rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Approve the <n> signup changes and <m> test hypotheses for implementation as drafted?" with the score, the biggest reason and the evidence link (the analytics funnel or the walked flow). When the decision is answered yes, the `decisions` skill sets the artifact to approved. This skill changes nothing in the product.
 
 ---
 
@@ -357,7 +346,7 @@ If a signup needs enriched company data for a sales-assist handoff, use the [rev
 
 ## Related Skills
 
-- **onboarding**: For optimizing what happens after signup
+- **onboarding-cro**: For optimizing what happens after signup
 - **cro**: For non-signup forms (lead capture, contact)
 - **cro**: For the landing page leading to signup
 - **ab-testing**: For testing signup flow changes

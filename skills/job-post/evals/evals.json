@@ -1,0 +1,44 @@
+{
+  "skill_name": "job-post",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the job post for a Developer Education Engineer. Remote in Europe, EUR 75,000 to 95,000, reports to Ines Varga. Use the strategy and the team plan.",
+      "expected_output": "Should read context, strategy, team plan and team reference from Quiver, find the gap, write three outcomes tied to measures with starting readings and reviewers, state what the role does not own, keep requirements to five and four, use only the supplied offer fields, run the language checks, score against the rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads the strategy, team-plan and team-reference artifacts",
+        "Writes three outcomes each tied to a Strategy measure or bet with a starting reading and reviewer",
+        "Does not invent targets that the strategy does not hold",
+        "Limits requirements to five you-have items and four helps items",
+        "States what the role does not own and who owns it",
+        "Uses the compensation range as supplied",
+        "Scores against the job-post rubric",
+        "Ends with one decision of type yes_no and does not post the job"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Draft a job post for a community manager. I haven't decided on pay or whether it's remote.",
+      "expected_output": "Should ask once for the compensation range, location policy and application path rather than inventing them or leaving them blank, and should not mark the post ready.",
+      "assertions": [
+        "Asks for compensation, location and application path in one message",
+        "Does not invent compensation or location",
+        "Does not present the post as ready while offer fields are missing"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "help me write up the new role",
+      "expected_output": "Should trigger on casual phrasing, read the team plan and strategy first, and confirm the pillar and gap in one line.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and the team plan from Quiver before asking",
+        "Confirms the pillar and gap in one line"
+      ],
+      "files": []
+    }
+  ]
+}

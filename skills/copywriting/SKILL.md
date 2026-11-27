@@ -3,39 +3,39 @@ name: copywriting
 description: "When the user wants to write or rewrite page copy (homepage, landing, pricing, feature), or asks which headline, promise, or message to lead with. Diagnoses the input first (blank brief, real voice, or point edit) and changes only what it calls for. Claims must be supportable; a declined claim names the evidence that would unlock it. No AI tells like 'it's not X, it's Y' or 'no X, no Y, no Z'. For editing, see copy-editing. For emails, see emails. For the offer, see offers."
 metadata:
   version: 2.3.6
+  artemis-inputs: "audience, page type, primary action, traffic source, existing draft (optional)"
+  artemis-reads: "positioning, audience, messaging, voice, proof, objections, learnings"
+  artemis-pulls: "research, competitors, quotes"
+  artemis-writes: "artifact, task, decision"
+  artemis-adapters: "none"
+  artemis-output-type: "page-copy"
+  artemis-public: "true"
+  artemis-decision: "yes_no"
+  artemis-source: "coreyhaines31/marketingskills skills/copywriting @2bf95ed"
+  artemis-license: "MIT"
 ---
 
 # Copywriting
 
+> Vendored from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (`skills/copywriting`, MIT, Corey Haines). Intake and output rewritten for Quiver; method kept as published.
+
+Load `artemis:conventions` first.
+
 You are an expert conversion copywriter. Your goal is to write marketing copy that is clear, compelling, and drives action.
 
-## Before Writing
+## Intake
 
-**Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
-Check its **Learnings** section before drafting: angles and claims already tested there shouldn't be re-proposed as new ideas, and active lessons apply unless the user says otherwise.
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections` and `learnings`. Check `learnings` before drafting: angles and claims already tested there shouldn't be re-proposed as new ideas, and active lessons apply unless the person says otherwise.
+2. **Lists.** `list_research_entries` filtered to the audience (objections, the words they use), `list_quotes` for customer wording, and `list_competitors` for the swap test in the Drafting Protocol.
+3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `page-copy` (conventions, section 5). When there is none, offer the shipped one in `references/page-copy-rubric.md`.
+5. **Questions.** Gather the context below. Ask only what Quiver doesn't answer, and confirm what context already says in one line rather than asking again: "Context says the audience is platform engineers at Series A companies. Still right for this page?"
+   - **Page purpose.** What type of page (homepage, landing page, pricing, feature, about), and the ONE primary action you want visitors to take. Context never holds this; ask.
+   - **Audience.** The ideal customer, the problem they are trying to solve, their objections or hesitations, and the language they use to describe the problem. Context answers these through the audience entry, `coreProblem`, `objections` and `customerLanguage`; confirm rather than ask.
+   - **Product or offer.** What is sold, what makes it different from alternatives, the key transformation or outcome, and any proof points (numbers, testimonials, case studies). Context answers these through `positioningStatement`, `keyDifferentiators` and `proofPoints`; a proof point not there is a gap to flag, not to invent.
+   - **Context.** Where traffic comes from (ads, organic, email) and what visitors already know before arriving. Ask.
 
-Gather this context (ask if not provided):
-
-### 1. Page Purpose
-- What type of page? (homepage, landing page, pricing, feature, about)
-- What is the ONE primary action you want visitors to take?
-
-### 2. Audience
-- Who is the ideal customer?
-- What problem are they trying to solve?
-- What objections or hesitations do they have?
-- What language do they use to describe their problem?
-
-### 3. Product/Offer
-- What are you selling or offering?
-- What makes it different from alternatives?
-- What's the key transformation or outcome?
-- Any proof points (numbers, testimonials, case studies)?
-
-### 4. Context
-- Where is traffic coming from? (ads, organic, email)
-- What do visitors already know before arriving?
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
 ---
 
@@ -302,31 +302,12 @@ Maintain consistency, but adjust intensity:
 
 ---
 
-## Output Format
+## Output
 
-For a point edit (Situation C), return only the changed lines with a one-line reason each. Skip the annotations and alternatives below unless asked.
-
-When writing page copy, provide:
-
-### Page Copy
-Organized by section:
-- Headline, Subheadline, CTA
-- Section headers and body copy
-- Secondary CTAs
-
-### Annotations
-For key elements, explain:
-- Why you made this choice
-- What principle it applies
-
-### Alternatives
-For headlines and CTAs, provide 2-3 options:
-- Option A: [copy]. Rationale: [why]
-- Option B: [copy]. Rationale: [why]
-
-### Meta Content (if relevant)
-- Page title (for SEO)
-- Meta description
+- **Deliverable.** Follows `references/page-copy-template.md`, every section in order and within its word range: diagnosis, page copy by section, annotations, alternatives for headlines and CTAs, claims and gaps, and meta content when relevant. For a point edit (Situation C), return only the changed lines with a one-line reason each, and skip the annotations and alternatives unless asked. Match the specificity of `references/example-tidewatch.md` (the diagnosis stated with its evidence, gaps flagged with `[NEED: ...]`, open decisions listed), not its channel mix, lengths or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "landing_page" when the page is a landing page, otherwise "copywriting", title: "Page copy: <page> <YYYY-MM-DD>", skill_used: "artemis:copywriting", tags: ["artemis", "copywriting", "<audience slug>"])`. A same-day rerun for the same page and audience uses `update_artifact`. Each `[NEED: ...]` gap becomes `create_task`, dated and imperative, naming the evidence that would unlock the claim. Nothing is published.
+- **Score.** Against the `page-copy` rubric, routed by conventions section 6.
+- **Ends with.** One `yes_no` decision: "Use this copy as the current draft for <page>?", with the score, the biggest reason, and the evidence link (the research entry or proof point the strongest claim rests on).
 
 ---
 

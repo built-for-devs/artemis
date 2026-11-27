@@ -1,0 +1,46 @@
+{
+  "skill_name": "credits-program",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a credits program for startups and open-source projects. Audience is sre-and-platform. Budget is 1,000 and a credit costs us 0.003.",
+      "expected_output": "Should read context, research and competitor intel from Quiver first, give each track a goal, compute maximum exposure from the stated cost and budget, write checkable eligibility, an application flow with messages, an expiry path, and end with a yes_no decision naming the maximum exposure.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the sre-and-platform audience entry",
+        "Reads competitor programs through get_competitive_intel and cites the source",
+        "Computes maximum exposure per track and in total from the given cost and budget",
+        "Every eligibility criterion has a way to check it",
+        "Includes an expiry and conversion path",
+        "Scores against the credits-program-plan rubric",
+        "Ends with a yes_no decision that names the maximum exposure"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "how many credits can we afford to give away? grant size is 5,000 credits",
+      "expected_output": "Should ask for the cost per credit and the number of approvals the team can review, not assume list price, and show the exposure formula once those are known.",
+      "assertions": [
+        "Asks for the cost per credit instead of using list price",
+        "Asks how many approvals the team can review",
+        "Shows the exposure formula",
+        "Does not supply a cost the person did not give"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "people are abusing our free credits. what should the criteria be?",
+      "expected_output": "Should trigger on casual phrasing, read context and research, write criteria with a check and a source for each, add an anti-duplicate rule and a risk table, and flag legal wording for counsel.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting criteria",
+        "Gives each criterion a verification method",
+        "Adds a risk table with checks and owners",
+        "Flags terms and tax wording for counsel without drafting it"
+      ],
+      "files": []
+    }
+  ]
+}

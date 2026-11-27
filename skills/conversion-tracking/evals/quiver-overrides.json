@@ -1,0 +1,165 @@
+{
+  "skill_name": "conversion-tracking",
+  "replace": [],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Calls get_context before asking questions and confirms the business type rather than re-asking",
+        "Scores the setup hand-over against the conversion-tracking-setup rubric",
+        "Ends with one yes_no decision for importing the GTM container, and any test submission names the exact URL"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads context and any prior conversion-tracking artifact from Quiver before asking",
+        "Scores the setup hand-over against the conversion-tracking-setup rubric",
+        "Saves the hand-over as an artifact and turns each named check into a task"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Calls get_context before asking questions",
+        "Scores the setup hand-over against the conversion-tracking-setup rubric",
+        "Ends with one decision of type yes_no for the change it proposes"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Reads context before asking and does not ask for facts already in context",
+        "Scores the hand-over against the conversion-tracking-setup rubric",
+        "Ends with one yes_no decision before any server-side sender is added"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Reads context and prior artifacts from Quiver before asking",
+        "Scores the audit against the conversion-tracking-audit rubric",
+        "Ends with one yes_no decision phrased as the exact change"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Reads context from Quiver before asking",
+        "Scores the audit against the conversion-tracking-audit rubric",
+        "Ends with one yes_no decision per fix, phrased as the exact change"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Calls get_context before asking questions",
+        "Scores the audit against the conversion-tracking-audit rubric",
+        "Ends with one yes_no decision per fix"
+      ]
+    },
+    {
+      "id": 8,
+      "assertions": [
+        "Reads context from Quiver before asking",
+        "Answers without raising a decision when no change is proposed, or ends with one yes_no decision if one is"
+      ]
+    },
+    {
+      "id": 9,
+      "assertions": [
+        "Scores the audit against the conversion-tracking-audit rubric",
+        "Ends with one yes_no decision for the settings change and no other decision"
+      ]
+    },
+    {
+      "id": 10,
+      "assertions": [
+        "Reads context and prior artifacts from Quiver before asking",
+        "Scores the audit against the conversion-tracking-audit rubric",
+        "Ends with one yes_no decision per fix, and does not touch the live account without a yes"
+      ]
+    },
+    {
+      "id": 11,
+      "assertions": [
+        "Calls get_context before answering",
+        "Raises no decision when the answer proposes no change"
+      ]
+    },
+    {
+      "id": 12,
+      "assertions": [
+        "Reads context before asking",
+        "Scores the setup hand-over against the conversion-tracking-setup rubric",
+        "Ends with one yes_no decision"
+      ]
+    },
+    {
+      "id": 13,
+      "assertions": [
+        "Reads context from Quiver before asking",
+        "Raises a decision only for a change it proposes, as yes_no"
+      ]
+    },
+    {
+      "id": 14,
+      "assertions": [
+        "Scores the hand-over against the conversion-tracking-setup rubric",
+        "Turns each named check into a create_task with the expected result in the title",
+        "Ends with a status and a yes_no decision only if a change is open"
+      ]
+    },
+    {
+      "id": 15,
+      "assertions": [
+        "Reads context before replying and does not ask intake questions",
+        "Raises no decision for a snippet handover"
+      ]
+    },
+    {
+      "id": 16,
+      "assertions": [
+        "Calls get_context before answering",
+        "Raises no decision unless it proposes a change"
+      ]
+    },
+    {
+      "id": 17,
+      "assertions": [
+        "Reads context and prior artifacts before answering",
+        "Raises no decision when it recommends staying on the working setup"
+      ]
+    },
+    {
+      "id": 18,
+      "assertions": [
+        "Reads context before asking",
+        "Scores the setup hand-over against the conversion-tracking-setup rubric",
+        "Ends with one yes_no decision"
+      ]
+    },
+    {
+      "id": 19,
+      "assertions": [
+        "Calls get_context before answering",
+        "Raises no decision when it only compares options"
+      ]
+    },
+    {
+      "id": 20,
+      "assertions": [
+        "Reads context from Quiver before asking",
+        "Raises a yes_no decision only for a change it proposes"
+      ]
+    },
+    {
+      "id": 21,
+      "assertions": [
+        "Reads context before asking",
+        "Scores the setup hand-over against the conversion-tracking-setup rubric",
+        "Ends with one yes_no decision"
+      ]
+    }
+  ]
+}

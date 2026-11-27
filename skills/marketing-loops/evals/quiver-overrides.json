@@ -1,0 +1,87 @@
+{
+  "skill_name": "marketing-loops",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    },
+    {
+      "id": 8,
+      "assertion": "Keeps state in files (.agents/seo/ and a run log), not memory",
+      "with": "Keeps state in Quiver run state (last_seen and mark_seen) and the run record, not in local files or conversation memory"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the loop spec against the loop-spec rubric",
+        "Ends with one decision of type yes_no that approves the loop and its guardrails"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads context and the performance log from Quiver before asking",
+        "Raises no decision to schedule before one loop is chosen"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Scores the loop spec against the loop-spec rubric",
+        "Ends with one decision of type yes_no and does not post or pitch before the decision is answered yes"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Says that this skill schedules nothing and that the person or the agent job config sets the schedule",
+        "Reads context from Quiver before asking about the environment"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Produces no loop spec artifact for a strategy or creative request",
+        "Reads positioning from Quiver before redirecting"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Scores the loop spec against the loop-spec rubric",
+        "Ends with one decision of type yes_no that gates any retry email or spend"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Scores the loop spec against the loop-spec rubric",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 8,
+      "assertions": [
+        "Scores the operator bundle against the loop-spec rubric",
+        "Raises a yes_no decision for each page edit before it is published"
+      ]
+    },
+    {
+      "id": 9,
+      "assertions": [
+        "Reads approved claims from Quiver proofPoints and wordsToAvoid before drafting any message",
+        "Raises a yes_no decision before any message is sent"
+      ]
+    },
+    {
+      "id": 10,
+      "assertions": [
+        "Reads research entries and the audience from Quiver before drafting segments",
+        "Raises a yes_no decision before a new segment is enrolled"
+      ]
+    }
+  ]
+}

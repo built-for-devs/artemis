@@ -1,0 +1,48 @@
+{
+  "skill_name": "jtbd-workshop",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Prepare a JTBD workshop for the backend-engineer audience. 90 minutes, four customers and three people from our team.",
+      "expected_output": "Should read context and the research list before asking. Should start the wall from existing research entries, pick one question, separate customers and team, write a 90-minute agenda with a 60-minute cut and facilitation notes. Should score sections 1 to 5 against the jtbd-workshop rubric and end with no decision.",
+      "assertions": [
+        "Calls get_context and list_research_entries before asking a question",
+        "Starts the wall from existing research with sources",
+        "Uses one workshop question",
+        "Separates customers from team in different rounds",
+        "Agenda minutes total 90 and include a 60-minute cut",
+        "Scores against the jtbd-workshop rubric",
+        "Ends prepare mode with no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we did a sticky note session, now what. notes are in the doc i pasted",
+      "expected_output": "Should trigger on casual phrasing, detect synthesise mode and continue the existing workshop artifact if one exists. Should cluster by job, write job statements, mark evidence status and propose context only from supported jobs.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Detects synthesise mode",
+        "Clusters notes by job rather than by topic",
+        "Writes job statements in when, I want, so I can form",
+        "Marks team-only jobs as team belief",
+        "Does not propose context from team beliefs"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Synthesise the workshop. Two jobs have support from three research entries each. One job only the team mentioned.",
+      "expected_output": "Should show frequency and importance separately, map forces for supported jobs, prepare propose_context_update payloads with complete values and cited evidence, and end with one yes_no decision.",
+      "assertions": [
+        "Shows frequency and importance as separate columns",
+        "Maps push, pull, anxiety and habit for supported jobs",
+        "Prepares complete proposed values and cites entries",
+        "Never calls apply_context_update",
+        "Ends with one decision of type yes_no asking to propose the updates",
+        "Creates a validation task for the team belief"
+      ],
+      "files": []
+    }
+  ]
+}

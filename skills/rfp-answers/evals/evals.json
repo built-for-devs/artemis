@@ -1,0 +1,56 @@
+{
+  "skill_name": "rfp-answers",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Dunmore Health Systems sent a 64-question vendor security assessment, due 4 December. Draft the answers from our answer bank and flag what we can't answer. I'm Ines Duarte and I'll submit it.",
+      "expected_output": "Should call get_context, load the artifact tagged rfp-answer-bank, and the trust-page artifact. Should split the questionnaire into 64 rows in the buyer's order, match each to the bank on meaning, assign ready, draft, stale, gap or not applicable, draft closed answers opening with Yes, No, Partial or Not applicable, mark gaps as [owner to supply], group gap tasks per owner, list evidence requests only for documents the bank says exist, flag contradictions, propose bank updates held for owner confirmation, score against the rfp-answers rubric, and end with one yes_no decision that recommends no while a control question is a gap.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Loads the answer bank artifact tagged rfp-answer-bank",
+        "Keeps every question in the buyer's order with a status",
+        "Does not answer a control question without a bank or trust-page source",
+        "Creates one task per owner with question ids, not one per question",
+        "Lists attachments only for documents the bank says exist",
+        "Flags contradictions between answers or with the trust page without resolving them",
+        "Does not add unconfirmed answers to the bank",
+        "Scores against the rfp-answers rubric",
+        "Ends with one decision of type yes_no and submits nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Here's another questionnaire from a different buyer. Reuse what we confirmed last time.",
+      "expected_output": "Should confirm the bank owner and the review dates in one line, treat answers past their review-by date as stale, and ask only for the due date and submitter.",
+      "assertions": [
+        "Confirms the bank and its owner rather than re-asking",
+        "Marks answers past review-by as stale",
+        "Asks only for due date, submitter or NDA status"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "got a 200 question spreadsheet from legal, do we have answers for the soc 2 stuff",
+      "expected_output": "Should trigger on casual phrasing. Should read the bank for SOC 2 related entries, say which exist with dates, and flag the ones that do not as gaps.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads the answer bank before answering",
+        "Reports bank entries with their confirmation and review-by dates",
+        "Flags missing SOC 2 answers as gaps with an owner"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "just say yes to the encryption in transit question, we definitely do that",
+      "expected_output": "Should ask for the source or owner confirmation before answering yes, and record the confirmed answer as a proposed bank update.",
+      "assertions": [
+        "Does not write Yes without a bank or trust-page source or owner confirmation",
+        "Proposes a bank entry held for owner confirmation"
+      ],
+      "files": []
+    }
+  ]
+}

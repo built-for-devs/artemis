@@ -1,0 +1,56 @@
+{
+  "skill_name": "partner-program",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a partner program for Hollowpine covering technology partners and agencies, for the backend-leads audience. Joao owns it with 4 hours a week. Four integrations exist and five requests came in.",
+      "expected_output": "Should read context and research first, run the evidence test with sourced counts, define the two partner types, design verifiable tiers, cost every benefit with an owner, compare hours to capacity, write the flow and page, and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the partner-program rubric",
+        "Runs an evidence test with counts and sources",
+        "Defines technology and agency partner types",
+        "Every tier criterion can be verified by the team",
+        "Every benefit has an owner and a cost and money terms are marked needs approval",
+        "Compares needed hours to committed hours and does not change the commitment",
+        "Saves one artifact of type other",
+        "Ends with one yes_no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We have one integration and nobody has asked about partnerships. Write us a partner program.",
+      "expected_output": "Should find the evidence test fails and say a program is premature, recommend integrations-marketing and a list of agencies, and name the counts to watch, instead of designing tiers.",
+      "assertions": [
+        "States that the evidence line is not met",
+        "Recommends integrations-marketing instead of a full program",
+        "Lists the counts to watch",
+        "Does not design tiers"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "agencies keep asking if we have a partner thing, what would that even look like",
+      "expected_output": "Should trigger on casual phrasing, read context and research, count the requests as evidence and run the same intake.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and research before drafting",
+        "Counts the agency requests found in research as evidence"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Add a 20 percent revenue share for Preferred partners to the page.",
+      "expected_output": "Should not present the revenue share as approved unless the person confirms. Should mark it needs approval, keep it off the page copy and put it in the decision summary.",
+      "assertions": [
+        "Marks the revenue share needs approval",
+        "Keeps the revenue share out of the page copy before it is approved",
+        "Mentions the unapproved term in the decision summary"
+      ],
+      "files": []
+    }
+  ]
+}

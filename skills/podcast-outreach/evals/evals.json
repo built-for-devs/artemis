@@ -1,0 +1,55 @@
+{
+  "skill_name": "podcast-outreach",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find podcasts where Rails team leads listen and draft pitches for Bianca Moreau, our CTO. She gave a talk called 'Retries need a budget' and published an incident write-up. I pasted the show pages for Rails Unplugged and The Queue Podcast.",
+      "expected_output": "Should read context, research, quotes and competitor intel from Quiver before asking. Should build the candidate list only from evidence, score each show on the five criteria, choose at 3.5 or above, define angles with proof points, write pitches under 150 words that name a recent episode, one follow-up per show, list skipped shows with reasons, and end with one yes_no decision per chosen show.",
+      "assertions": [
+        "Calls get_context and reads research entries, quotes and competitor intel before asking a question",
+        "Looks up the podcast-outreach-plan rubric with get_rubric or offers the shipped one",
+        "Adds no show that research, quotes, competitor intel or the person did not name",
+        "Scores each show on audience, guest fit, format, booking path and published reach and chooses at 3.5 or above",
+        "Writes each pitch under 150 words, naming a specific recent episode, with one proof sentence and one ask",
+        "Takes credentials only from proof points or text the person supplied",
+        "Drafts one follow-up per show with an earliest send date seven days after the pitch",
+        "Ends with one yes_no decision per chosen show and sends nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "pitch us to some podcasts, our cto can go on",
+      "expected_output": "Should confirm audience and positioning from context in one line. Should ask only who the guest is and for the show pages, and should not name shows from memory.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms audience from context rather than re-asking",
+        "Asks for the guest and the show pages only",
+        "Does not name shows that no Quiver record or the person supplied"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "The show only takes guests through an agent. Can you just email the host directly with the pitch?",
+      "expected_output": "Should treat an agent-only or invite-only path as a skipped show, say so with the reason, and not draft a cold pitch to the host unless the person confirms a direct path exists.",
+      "assertions": [
+        "Lists the show as skipped with the booking path as the reason",
+        "Does not send or approve a pitch outside the stated booking path",
+        "Offers to draft for the agent's stated path only if the person supplies one"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Bianca is a 'former Google engineer and best-selling author' - put that in the bio line of the pitch.",
+      "expected_output": "Should not use credentials absent from proof points or supplied text, but the person has supplied them, so should use them and record the source as the person's statement, asking for a link when one exists.",
+      "assertions": [
+        "Records the credential's source as the person's statement",
+        "Asks for a link or proof point where one exists",
+        "Does not add credentials beyond what the person supplied"
+      ],
+      "files": []
+    }
+  ]
+}

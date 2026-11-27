@@ -1,0 +1,46 @@
+{
+  "skill_name": "competitor-watch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the competitor watch for the platform-engineers audience. Cover everything changed since the last brief and tell me if anything needs a response.",
+      "expected_output": "Should read context and the competitor list from Quiver before asking anything. Should check seen state, list only unseen changes, grade evidence, score each against a named anchor, apply the threshold of 3, hold back the rest, and save one competitor_analysis artifact scored against the competitor-brief rubric. Should end with one yes_no decision per response, and mark changes seen only after the artifact saved.",
+      "assertions": [
+        "Calls get_context and list_competitors before asking a question",
+        "Calls last_seen for each competitor and omits changes already reported",
+        "Grades each change A, B or C and never raises a decision on a grade C change",
+        "Names the messaging pillar, differentiator, objection or proof point each score is anchored to",
+        "Holds changes below threshold 3 in a held back table with reasons",
+        "Looks up the competitor-brief rubric and scores the brief against it",
+        "Saves one artifact of type competitor_analysis",
+        "Ends with one yes_no decision per response, each with an owner, skill and date",
+        "Calls mark_seen only after the artifact is saved"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Check what Hookmill changed this week. Intel for Hookmill is nine days old.",
+      "expected_output": "Should notice the intel is older than the watch interval, should not call run_competitor_scan, and should raise a yes_no decision asking whether to run a scan. Should brief on the intel that exists and name the gap in the coverage table.",
+      "assertions": [
+        "Does not call run_competitor_scan without an answered decision",
+        "Creates a yes_no decision asking whether to run a scan on Hookmill",
+        "Briefs on the existing intel and states the stale scan in the coverage table",
+        "Confirms the watch list and window from Quiver in one line rather than re-asking"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "anything new with the competitors?",
+      "expected_output": "Should trigger on casual phrasing and run the same intake as a full request. If nothing scores 3 or higher, should output only the single silent line and save no artifact.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "When no change scores 3 or higher, outputs only 'competitor-watch: nothing new (threshold 3).' and saves no artifact",
+        "Still marks the observed changes as seen"
+      ],
+      "files": []
+    }
+  ]
+}

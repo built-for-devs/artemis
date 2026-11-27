@@ -1,0 +1,43 @@
+{
+  "skill_name": "budget",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Give me the Q4 budget report: spend by vendor and channel against plan, and what renews in the next 90 days. The vendor register is in Quiver; I'll paste the conference invoice: QueueConf sponsorship, 12,500 USD, paid October 3.",
+      "expected_output": "Should read context from Quiver, read the budget plan and vendor register artifacts, label each amount by source, compute pace for each category, list renewals with notice-by dates, create tasks for flagged renewals, record spend, follow the template and score against the rubric.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads the budget-plan and vendor-tracker artifacts",
+        "Labels each amount as register, pasted or model spend",
+        "Computes pace from days elapsed and marks one-off spend as lumpy",
+        "Lists renewals within 90 days with notice-by dates",
+        "Creates a task for each flagged renewal without duplicating an open one",
+        "Records spend with record_metrics",
+        "Scores against the budget-report rubric"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Check spend against plan for the quarter. We have no budget plan saved yet and one vendor, Typefully, has no amount.",
+      "expected_output": "Should ask for the plan lines once and record them as the plan baseline, list Typefully under no amount recorded rather than as zero, and confirm the period in one line.",
+      "assertions": [
+        "Asks for plan lines once rather than inventing a plan",
+        "Lists the vendor with no amount as 'no amount recorded', not zero",
+        "Confirms the period in one line"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "where's the money going",
+      "expected_output": "Should trigger on casual phrasing, read the register and plan from Quiver, and produce the same report without asking for what Quiver holds.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and the vendor register from Quiver before drafting",
+        "Does not ask for information already in Quiver"
+      ],
+      "files": []
+    }
+  ]
+}
