@@ -6,7 +6,7 @@
   "metrics+": [
     {
       "source": "analytics",
-      "metric": "signups_day",
+      "metric": "signups_1d",
       "value": 9,
       "unit": "count",
       "period": "day",
