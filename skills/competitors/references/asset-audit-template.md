@@ -20,14 +20,14 @@ The skeleton for the Competitive Asset Audit in `competitors`. Each section has 
 
 - **Purpose:** every claim, where it lives, and its status.
 - **Length:** one row per claim.
-- **Structure:** `| Asset | Line | Claim | Source checked | Checked on | Status |`.
-- **Voice notes:** public pages first, then call scripts, then internal documents.
+- **Structure:** `| Asset | Public? | Line | Claim | Source checked | Checked on | Status (current, changed, unverifiable, overclaimed) | Flag |`. Flag reads "unconfirmed absence" for a cross not confirmed in docs or a trial, and "unsupported why-we-win" for a win claim with no `proofPoints` entry or source.
+- **Voice notes:** public pages first, then call scripts, then internal documents. Every row has a check date.
 
 ## 3. Fix list
 
 - **Purpose:** the editor applies each fix without asking.
 - **Length:** one row per fix, replacement wording under 40 words.
-- **Structure:** `| Priority | Asset | Current wording | Replacement wording | Fix in competitor data first? |`.
+- **Structure:** `| Priority | Asset | Current wording | Replacement wording | Fix in competitor data first? | Task id |`. Public pages take the top priorities. Each row also becomes a `create_task`.
 - **Voice notes:** "not listed on <page> (as of <date>)" in place of an unconfirmed absence; no motive.
 
 ## Open decisions

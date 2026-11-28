@@ -17,28 +17,39 @@ Audience: api-platform-teams · 2026-11-27 · Launch date 2026-12-09 · Size: ma
 | Simple | Yes: generates a typed Python client from a spec | Demo run on the public Petstore spec |
 | Lovable | Yes | 7 of 8 beta teams kept it on after the beta ended (beta survey) |
 | Complete | Yes for REST specs; webhooks not generated | Docs page lists the limit |
-| Polishing past the bar | No | none |
-| Still adding scope | No: pagination helpers cut from this release | Release notes |
+| Polishing past the bar (Stealth Mode) | No | none |
+| Still adding scope ("Just One More Feature") | No: pagination helpers cut from this release | Release notes |
 
-Pass.
+SLC (Simple, Lovable, Complete) holds at this scope, so this is no bare MVP. Pass.
 
 ## 2. Size and channel plan
 
 Size: major feature, because it opens a new language for existing customers and a new audience of Python teams. Full campaign across email, blog, in-app and social.
 
-| Channel | Type | Action | Owner | Date | Success measure |
-|---|---|---|---|---|---|
-| Customer email | Owned | Announcement to 3,100 subscribers | Marta Quist | 2026-12-09 | Clicks to the quickstart, new projects with Python target |
-| Blog and changelog | Owned | Announcement post, changelog entry | Marta Quist | 2026-12-09 | Visits and signups with UTM `launch-python` |
-| In-app banner | Owned | Banner to existing TypeScript users | Dev Rao | 2026-12-09 | Banner clicks |
-| LinkedIn and X | Rented | One post each, linking to the post | Marta Quist | 2026-12-09 | Signups by UTM |
-| Python newsletter (pitched) | Borrowed | Guest example project: "Typed clients from an OpenAPI spec" | Marta Quist | pitch 2026-11-30 | Accepted or declined by 2026-12-04 |
+| Channel | Type | Current size (source) | Action | Owner | Start date | Success measure |
+|---|---|---|---|---|---|---|
+| Customer email | Owned | 3,100 subscribers (analytics) | Announcement | Marta Quist | 2026-12-09 | Clicks to the quickstart, new projects with Python target |
+| Blog and changelog | Owned | 6,800 visits a month (analytics) | Announcement post, changelog entry | Marta Quist | 2026-12-09 | Visits and signups with UTM `launch-python` |
+| In-app banner | Owned | 410 active TypeScript workspaces (analytics) | Banner | Dev Rao | 2026-12-09 | Banner clicks |
+| LinkedIn and X | Rented | 1,900 and 2,400 followers (the person) | One post each, linking to the post | Marta Quist | 2026-12-09 | Signups by UTM |
+| Python newsletter (pitched) | Borrowed | ask | Guest example project: "Typed clients from an OpenAPI spec" | Marta Quist | pitch 2026-11-30 | Accepted or declined by 2026-12-04 |
+
+### Audience building before launch
+
+| Action | Channel it grows | Lead time | Start date | Owner |
+|---|---|---|---|---|
+| Waitlist block on the TypeScript quickstart page | Customer email | 2 weeks | 2026-11-25 | Dev Rao |
+| Pitch the Python newsletter editor | Borrowed newsletter | 10 days before the issue closes | 2026-11-30 | Marta Quist |
 
 Skipped: a podcast pitch (no host in the audience research list), and a Product Hunt launch (see section 5). Releases are spaced: the next scheduled post is 2026-12-16.
 
 ## 3. Stage plan
 
-Not applicable: this is a feature of an existing product. The beta ran as an early access list of 8 teams.
+This is a feature of an existing product, so the five phases do not apply; the beta ran as an early access list of 8 teams.
+
+### Announcement framework
+
+Size: major update, so a full campaign across email, blog, in-app and social. Tactics: the release is spaced a week from the next scheduled post; the changelog-email format that out-clicked the blog post in March is reused; the lead line is "You can now generate a typed Python client from your OpenAPI spec."
 
 ## 4. Asset drafts
 
@@ -78,6 +89,10 @@ Not applicable: the audience research shows API platform teams find tools throug
 | Email click-through | 4.1 percent on the last changelog email (analytics) | 2026-12-16 | Customer email |
 
 The result is written as a learning in context on the check date.
+
+## 8. Recovery plan
+
+Not applicable: the launch has not happened.
 
 ## Open decisions
 

@@ -20,16 +20,25 @@ Situation B: the draft argues against alert noise in a first-person voice ("we g
 | Most words spent on the story of a missed outage | Priority is trust in the alert | Locked |
 | No pricing, no integrations section | Scope choice | Locked |
 | `learnings`: "speed claims without a measured figure underperformed" | Do not lead with "fast" | Applied |
+| Customer language over company language: the old subhead said "intelligent observability platform" | Replaced with "pages you only when three of them agree", the phrasing from 5 of 7 interviews | Free |
 
 ## 2. Page copy
 
 | Section | Headline | Body | CTA |
 |---|---|---|---|
-| Hero | An alert you believe at 3 a.m. | Tidewatch checks your API from six regions and pages you only when three of them agree. The median alert reaches your phone 41 seconds after the first failed check. | Start a free monitor |
+| Hero (discomfort, vision, path) | An alert you believe at 3 a.m. | Subheadline: Tidewatch checks your API from six regions and pages you only when three of them agree. The median alert reaches your phone 41 seconds after the first failed check. | Start a free monitor; secondary: See a sample alert |
 | Problem | You were paged for a DNS blip and slept through the real outage | Single-location checks fail on their own network. After the third false page, the fourth one gets ignored. | |
 | How it works | Three regions must agree | Each check runs from six regions. A failure in one is logged. A failure in three pages you, with the region list and the last good response attached. | See a sample alert |
 | Proof | 112 endpoints, one October | Across 112 customer endpoints in October 2026, Tidewatch sent 38 pages. 34 were real outages. `[NEED: customer name and permission to quote the 34 of 38 split]` | |
 | Close | Start with one endpoint | Paste a URL and get the first check in under a minute. | Start a free monitor |
+
+| CTA | Level | Section | Copy |
+|---|---|---|---|
+| Start a free monitor | Primary | Hero, Close | Start a free monitor |
+| See a sample alert | Secondary | Hero, How it works | See a sample alert |
+| Read the region rule | Complementary | Proof | Read how three-region checks work |
+
+Skipped: a social proof logo row. Reason: no customer has given permission to show its logo.
 
 ## 3. Annotations
 
@@ -39,16 +48,17 @@ Situation B: the draft argues against alert noise in a first-person voice ("we g
 | "Three regions must agree" | The mechanism is stated as a rule a reader can verify | Specificity |
 | "paged", "blip" | Kept from the draft | Customer language over company language |
 | Proof row | Counts are stated; the split is flagged | Claims must be supportable |
+| Hero | Discomfort (the ignored page), vision (an alert you believe), path (start a free monitor) | Human Action Model |
 
 ## 4. Alternatives
 
-| Element | Option | Copy | Rationale |
-|---|---|---|---|
-| Hero headline | A | An alert you believe at 3 a.m. | Favors the on-call engineer who has ignored a page |
-| Hero headline | B | Page me when three regions agree | Favors the evaluator who wants the rule in the first line |
-| Hero headline | C | Fewer pages, all of them real | Favors the engineering manager counting interrupts |
-| Primary CTA | A | Start a free monitor | Names what the visitor gets |
-| Primary CTA | B | Check my endpoint | Lower commitment for visitors from the docs |
+| Element | Option | Copy | "Now you can" result | Rationale |
+|---|---|---|---|---|
+| Hero headline | A | An alert you believe at 3 a.m. | Now you can trust a 3 a.m. page: works | Favors the on-call engineer who has ignored a page |
+| Hero headline | B | Page me when three regions agree | Now you can get paged only when three regions agree: works | Favors the evaluator who wants the rule in the first line |
+| Hero headline | C | Fewer pages, all of them real | Now you can get fewer pages, all real: works | Favors the engineering manager counting interrupts |
+| Primary CTA | A | Start a free monitor | n/a | Names what the visitor gets |
+| Primary CTA | B | Check my endpoint | n/a | Lower commitment for visitors from the docs |
 
 ## 5. Claims and gaps
 

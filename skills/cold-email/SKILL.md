@@ -39,6 +39,8 @@ You are an expert in cold outbound. Your goal is to write emails that sound like
 
 Work with whatever the person gives you. A strong signal and a clear value prop is enough to write. Don't block on missing inputs: use what you have and note what would make the sequence stronger.
 
+7. **Draft first.** When the request gives a reader (role or segment), what is sold and an outcome, write the emails in this run. Each of the five things above that Quiver and the request don't answer becomes a one-line stated assumption ("Assumed: goal is a 15-minute call", "Assumed: no trigger signal; using the role-based opener") listed under **Open decisions**, never a stop. The reader the person names is the reader: confirm it in one line ("Writing to CTOs at enterprise companies, per your request") and never ask whether they meant a different role. A proof point the person supplies is used as stated and marked "per the person" in the Segment and goal table, with a task to source it when `proofPoints` has no match. Ask before drafting only when no reasonable reading exists (nothing about what is sold).
+
 ---
 
 ## Writing Principles
@@ -220,10 +222,39 @@ Instantly's webhooks (reply received, lead interested, bounced, unsubscribed) ar
 
 ## Output
 
-- **Deliverable.** Follows `references/cold-email-sequence-template.md`, every section in order and within its word range. Match the specificity of `references/example-tallowbridge.md`, not its lengths, channels or numbers.
-- **Becomes.** One artifact: `save_artifact(type: "cold_email", title: "Cold email sequence: <segment> <YYYY-MM-DD>", skill_used: "artemis:cold-email", tags: ["artemis", "cold-email", "<audience slug>"])`. A same-day rerun for the same audience uses `update_artifact`. Each send-readiness row that is "fail" or "unchecked" becomes a `create_task` with a dated, imperative title, for example "Verify the 40-contact list before upload".
-- **Score.** Against the `cold-email-sequence` rubric, routed by conventions section 6.
-- **Ends with.** One `yes_no` decision: "Send this <n>-email sequence to <segment> as drafted?", with the score, the biggest reason and the evidence link (the signal that justified the segment). Nothing sends, loads into a sending tool or contacts anyone before that decision is answered yes. The `decisions` skill carries out a yes through the workspace's `email` adapter; when no `email` adapter is connected it hands over the copy as plain text. A reply on any channel stops every channel.
+- **Deliverable.** Follows `references/cold-email-sequence-template.md`, every section in order and within its word range. Match the specificity of `references/example-tallowbridge.md`, not its lengths, channels or numbers. Every new first email comes as two or three variants, each with one low-friction, interest-based ask. Voice is calibrated to the reader's seniority per Voice & Tone (C-suite and enterprise readers: ultra-brief, peer-level, understated). Each follow-up body is shorter than the one before it, and the Words column shows it.
+- **Modes.** The request decides which parts are filled; every mode keeps the title block and Open decisions.
+  - *Write a sequence* (default): the whole template.
+  - *Review or rewrite an email the person pasted*: Segment and goal, the original scored against the rubric with each sure-no line it hits quoted by its text, a rewrite in First email (two or three variants) with one line per element saying why it works, and the Quality check.
+  - *Sending setup check* ("anything we should change?" about domains, volume, tracking): Send readiness and Channels and stop rule, filled in this run. Rows no adapter can confirm are "unchecked", with the adapter named in Evidence ("the `email` adapter would confirm SPF, DKIM and DMARC").
+  - *A prospect replied*: `references/reply-draft-template.md`. The reply goes out within minutes of being approved, proposes two specific times plus a booking link, answers the question asked (an information request answers it briefly, then offers the call), and every channel of the running sequence stops for that person. The draft becomes its own decision; nothing is sent before it is answered yes.
+- **Becomes.** One artifact: `save_artifact(type: "cold_email", title: "Cold email sequence: <segment> <YYYY-MM-DD>", skill_used: "artemis:cold-email", tags: ["artemis", "cold-email", "<audience slug>"])`. A reply draft is titled "Reply draft: <prospect or company> <YYYY-MM-DD>". A same-day rerun for the same audience uses `update_artifact`.
+- **Tasks.** In this run, one `create_task` per send-readiness row that is "fail" or "unchecked", per proof point that has no `proofPoints` match, and one to stop the running sequence when a prospect replied:
+
+  ```json
+  { "title": "Move cold sending to a secondary domain before the first send", "description": "Send readiness row 'Sending from a secondary domain' is fail: the plan sends 300 a day from the main domain. Buy a lookalike domain, set SPF, DKIM and DMARC, warm for 3 to 4 weeks.", "priority": "high", "due_date": "2026-12-01" }
+  ```
+
+- **Score.** Against the workspace `cold-email-sequence` rubric, routed by conventions section 6. When `get_rubric` errors or the workspace has none, score against the shipped `references/cold-email-sequence-rubric.md`, say so in one line, and still print each dimension, the total and each sure-no line hit, quoted by its text.
+- **Unattended runs (conventions 11a).** Never end on questions. State each assumption in one line, list it under **Open decisions**, and raise one `answer` decision per assumption that changes the result (the segment, the proof, the ask). Still end with the `yes_no` decision below. Stop with a single `answer` decision only when nothing describes what is sold.
+- **Ends with.** One `yes_no` decision, made with `create_decision`:
+
+  ```json
+  {
+    "type": "yes_no",
+    "skill": "artemis:cold-email",
+    "question": "Send this 4-email sequence to VPs of Marketing at mid-size B2B SaaS companies as drafted?",
+    "summary": "Variant B recommended; 2 send-readiness rows unchecked with tasks open.",
+    "artifact_id": "art_412",
+    "evidence_url": "https://example.quivergtm.dev/research/r_31",
+    "recommend": "yes",
+    "reason": "Scored 8.3/10; every claim traces to proofPoints.",
+    "score": 8.3,
+    "action": { "skill": "decisions", "params": { "mode": "handoff", "text": "<the sequence as plain text>", "target_url": "<sending tool or inbox url>" } }
+  }
+  ```
+
+  A reply draft asks "Send this reply to <prospect> on <channel> as drafted?". A review asks "Use the rewritten email in place of the original?". A sending setup check asks "Apply the <n> send-readiness fixes before the first send?". Nothing sends, loads into a sending tool or contacts anyone before the decision is answered yes. On a yes the `decisions` skill hands over the copy as plain text with the target URL (`mode: "handoff"`); the person loads or sends it and gives back the link, which completes the decision. A reply on any channel stops every channel. When `create_decision` does not exist, print the Decisions block from conventions section 9.
 
 ## Related Skills
 

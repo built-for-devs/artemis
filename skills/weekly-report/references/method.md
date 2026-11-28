@@ -41,7 +41,7 @@ When Comparable is false, the report prints the two engine lists and says the ch
 | `range` | "usual", "outside usual" or "not established" |
 | `produced` | each artifact or decision written, as `{ "kind", "url" }` or `{ "kind", "id" }` |
 | `delivered` | channels the runner confirms; `[]` in a session |
-| `cost_usd` | the run's cost from `run_finished` |
+| `cost_usd` | the run's cost passed to `run_finished` in the agent; `0` in a session |
 | `failed_step` | null, or the name of the failing step |
 
 ## Signals

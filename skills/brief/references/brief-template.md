@@ -1,6 +1,6 @@
 # Brief template
 
-What the brief prints at session start. The whole brief is 60 to 300 words. Each section has **Purpose**, **Length**, **Structure** and **Voice notes**.
+What the brief prints at session start. The whole brief is 20 to 300 words. All five numbered sections print every run, in order; an empty section is its heading and the line `none.` (for Last agent runs, `No agent runs in this workspace.` when there is no run state). Each section has **Purpose**, **Length**, **Structure** and **Voice notes**.
 
 ## Title block
 

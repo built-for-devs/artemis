@@ -34,6 +34,7 @@ The classification rules and examples are in `references/method.md`.
 2. **Classify every candidate fact** before writing it:
    - **Working preference** (format, length, tone of interaction, schedule, review flow, tool habits): memory.
    - **Marketing truth** (product, pricing, market, audience, competitor, claim, voice of the brand): not memory. Route it to `artemis:context-proposal` with the person's words as evidence, and say so in one line: "That's about the product, so it goes to context as a proposal, not to memory."
+   - **Audience, positioning or category changes** ("our buyers are SREs now"): say in one line that this change needs evidence before it changes context (research entries, deal notes or quotes), name any evidence Quiver holds, and route it to `artemis:context-proposal`, which files a change with no evidence as an `activeHypotheses` item with `status: "untested"` rather than as the new audience.
    - **Mixed** ("our devs hate long intros, so keep drafts short"): split it. The audience fact goes to a proposal; "keep drafts short" goes to memory.
    - **Secrets and personal data** (keys, passwords, someone else's contact details or private circumstances): never stored. Say so.
 3. **Pick the scope.** `me` for the person's own preferences. `workspace` only when the person says it applies to the team ("we never post on Fridays", "everyone wants plain-text drafts"). When unclear, ask once.

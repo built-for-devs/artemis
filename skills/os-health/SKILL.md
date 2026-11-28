@@ -39,7 +39,7 @@ Load `references/method.md` for the thresholds and the checks.
 6. **Propose fixes.** One per finding, phrased as an action a person can approve without opening anything else. A yes creates a task; the skill never changes a threshold, job setting or rubric.
 7. **Write, score, save.** Fill `references/os-health-report-template.md`, score against the rubric, save the artifact.
 8. **Raise decisions.** One `yes_no` per proposed fix, created with `create_decision`. No decision for findings without a proposed fix.
-9. **Finish.** `run_finished` with the finding record when a run was opened.
+9. **Finish.** In the agent, `run_finished` with the finding record when a run was opened. A session never calls `run_started` or `run_finished`; it prints the finding record.
 
 ### Carrying out a yes
 

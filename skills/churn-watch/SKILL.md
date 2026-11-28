@@ -20,7 +20,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, and `learnings` when present (what earlier check-ins found).
 2. **Adapters.** The workspace's `crm` adapter supplies accounts: owner, plan, annual value, renewal date, contacts with titles, last contact and notes. The workspace's `analytics` adapter supplies usage by account. Both are required. When either is missing, stop at the step that needs it: "This step needs crm (Attio, HubSpot, Airtable, Folk or a Notion database) and analytics (PostHog, GA4 or Plausible). Connect them and run again."
-3. **Run state.** When the run-state tools exist: `run_started("churn-watch")` and keep the run id. `last_seen("churn-watch")` returns the account and signal pairs already raised.
+3. **Run state.** In the agent only: `run_started("churn-watch")` and keep the run id. In a session, never call `run_started` or `run_finished`; they are the agent's. `last_seen("churn-watch")` returns the account and signal pairs already raised.
 4. **Reasons on record.** `list_research_entries` and `list_quotes` mentioning the account, so a reason the account gave earlier is used and attributed.
 5. **Memory.** `recall(query: "churn watch", scope: "me")` and `recall(query: "churn watch", scope: "workspace")` when the memory tools exist.
 6. **Rubric.** Look up the workspace rubric for `churn-watch` (conventions, section 5). When there is none, offer the shipped one in `references/churn-watch-rubric.md`.
@@ -39,7 +39,7 @@ Load `references/method.md` for the signal definitions, the usual-range rule and
 7. **Write the draft.** A short note from the owner to the named contact. It notes the change in their terms, offers one specific help (a walk-through of the part they stopped using, a call with someone who knows their setup), and asks one question. It does not lead with renewal, discount or cancellation, and does not claim what the product will do for them.
 8. **Prioritize and create owner tasks.** Rank by annual value at risk, then days to renewal, then signals met. Cap at the number owners can work, default 10. Each flagged account gets a `create_task` for its owner ("Call Ansel Park at Corvid Health about the drop in teardown events, by 2 Dec") that applies whether or not the draft is sent.
 9. **Apply the silent rule.** When no account meets the threshold, print only `churn-watch: nothing new (threshold <n>).` and save nothing, raise nothing.
-10. **Record.** `record_metrics` with `accounts_flagged_churn` (source `crm`, period `point`). `mark_seen("churn-watch", [<account id>:<signal>])` for each account raised. `run_finished(run_id, status, cost, summary)`.
+10. **Record.** `record_metrics` with `accounts_flagged_churn` (source `crm`, period `point`). `mark_seen("churn-watch", [<account id>:<signal>])` for each account raised. In the agent, `run_finished(run_id, status, cost, summary)`; in a session, print the summary instead.
 
 ## Output
 

@@ -45,7 +45,7 @@ The skeleton every run of `cold-email` fills. Each section has four parts: **Pur
   | Variant | Subject (2 to 4 words, lowercase) | Framework | Word count | Ask |
   |---|---|---|---|---|
 
-- **Voice notes:** `brandVoice` calibrated to the reader's seniority. You and your outnumber I and we. One ask, interest-based. No links beyond one, no HTML.
+- **Voice notes:** `brandVoice` calibrated to the reader's seniority (C-suite and enterprise: ultra-brief, peer-level, understated). You and your outnumber I and we. One ask, interest-based. No links beyond one, no HTML.
 
 ## 4. Follow-up sequence
 
@@ -56,7 +56,7 @@ The skeleton every run of `cold-email` fills. Each section has four parts: **Pur
   | Step | Send on | New angle | Subject | Body | Words |
   |---|---|---|---|---|---|
 
-- **Voice notes:** each step stands alone and adds something the previous one lacked: a different angle, fresh proof, a useful resource. Bodies get shorter. Never "just checking in" or "just bumping".
+- **Voice notes:** each step stands alone and adds something the previous one lacked: a different angle, fresh proof, a useful resource. Each body is shorter than the one before it; the Words column shows the drop. Never "just checking in" or "just bumping".
 
 ## 5. Send readiness
 
@@ -74,7 +74,7 @@ The skeleton every run of `cold-email` fills. Each section has four parts: **Pur
   | Plain-text opt-out line and postal address | | |
   | EU and UK consent rules checked for this list | | |
 
-- **Voice notes:** "unchecked" is a valid status when no adapter can confirm it. Never mark pass without evidence. Threshold detail lives in `deliverability.md`.
+- **Voice notes:** "unchecked" is a valid status when no adapter can confirm it; the Evidence cell then names the adapter that would confirm it (the `email` adapter for domain, authentication, warm-up and tracking rows). Each fail or unchecked row becomes a `create_task`. Never mark pass without evidence. Threshold detail lives in `deliverability.md`.
 
 ## 6. Channels and stop rule
 
@@ -120,5 +120,5 @@ The skeleton every run of `cold-email` fills. Each section has four parts: **Pur
 
 - **Purpose:** what a person has to choose before the sequence goes out.
 - **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per line, each with the recommended answer.
+- **Structure:** a numbered list, one decision per line, each with the recommended answer. Every assumption the run made is listed here.
 - **Voice notes:** leave the section out when nothing is open. Never pad it.

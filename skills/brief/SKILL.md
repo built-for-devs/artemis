@@ -38,8 +38,8 @@ The brief is the first thing a person sees in a session. It reads five lists fro
 3. **Pending decisions.** Numbered D1, D2, in the order `list_decisions` returns them (oldest first). Each line: the question, the recommendation, the score when there is one. Then the count answered and waiting for the agent, when non-zero. The numbers here are the numbers `/artemis:decisions` uses in the same session.
 4. **In review.** Title, type, how long in review, link. Cap at five.
 5. **Context proposals.** Field, a one-line summary of the change, who proposed it (skill or person). Cap at five. Close with "Approve or reject them on the Context page in Quiver."
-6. **Last agent runs.** One line per job from its last finding: job name, `headline` exactly as written (a count or a pass ratio), and `line`. Failed runs first, with `failed_step`. Then the week's cost from `spend`. When there is no run state (no agent connected), print "No agent runs in this workspace." When a finding lists `noted` metrics outside their usual range, add them under the job, one per line, with value and delta.
-7. **Empty sections.** A section with nothing in it is one line: "Decisions: none pending." When every section is empty, the whole brief is the silent-rule line: `brief: nothing new (threshold 0).`
+6. **Last agent runs.** One line per job from its last finding: job name, `headline` exactly as written (a count or a pass ratio), and `line`. Failed runs first, with `failed_step`. Then the week's cost from `spend`. When there is no run state (no agent connected, `list_jobs` missing or returning no jobs, and no runs), print exactly "No agent runs in this workspace."; never "no failed runs" in its place. When a finding lists `noted` metrics outside their usual range, add them under the job, one per line, with value and delta.
+7. **Empty sections.** Always print all five sections, in order, every run, including a session-start run where everything is empty. A section with nothing in it is its heading and one line saying "none": "Due: none.", "Pending decisions: none.", "In review: none.", "Context proposals: none.", and for runs either the last findings or "No agent runs in this workspace." The silent rule (conventions section 7) does not apply to the brief: it is not a recurring skill with a threshold, and an empty brief is still five lines a person reads.
 8. **Close.** One line naming the next command: `/artemis:decisions` when anything is pending, otherwise nothing. No suggestions beyond that.
 
 ## Output
@@ -47,11 +47,13 @@ The brief is the first thing a person sees in a session. It reads five lists fro
 - **Deliverable.** The brief, printed in the session, following `references/brief-template.md`, every section in order and within its word range. Match the specificity of `references/example-lintwell.md`, not its counts.
 - **Becomes.** Nothing. The brief writes no Quiver object.
 - **Score.** None. `artemis-output-type` is `none`.
+- **Shape when empty.** Five headed sections, each with one "none" line, then no closing line.
 - **Ends with.** No decision. It ends with the closing line from step 8. Answering decisions happens in `/artemis:decisions`.
 
 ## Pitfalls
 
 - Reordering the sections. The order is fixed: due, pending decisions, in review, context proposals, last agent runs.
+- Printing `brief: nothing new (threshold 0).` or any one-line silent output. The brief always prints its five sections, each saying "none" when empty.
 - Answering or acting on a decision from the brief. The brief only shows them.
 - Treating an `unavailable` list from `get_this_week` as nothing due.
 - Summarising the agent's findings into a verdict. Quote `headline` and `line` as the agent wrote them.

@@ -36,6 +36,7 @@ Context health reads the three places a workspace keeps what it knows (context, 
 
 The checks, their thresholds and the severity table are in `references/method.md`.
 
+0. **Read every store before any conclusion.** Every call in Intake step 2 for each store in scope runs before a single check, and the coverage section lists each call with its count. Memory is read with `list_memories` for both scopes, never with `recall` alone (recall searches; it does not list). Context history is read with `get_context_history`. Feedback sessions are read with `list_sessions(mode: "feedback")`. A tool that is missing or fails twice is named in coverage as not read, and any check that depends on it is reported as "not run", never as "no finding". "Nothing new" is a conclusion only after all sixteen checks in `references/method.md` ran against stores that were read.
 1. **Contradictions.** Two statements that can't both be true, within a store or across stores: `positioningStatement` against `icpDefinition` or the `audiences` map; a word in both `wordsToUse` and `wordsToAvoid`; `competitiveLandscape` against `list_competitors`; a live artifact claiming what `proofPoints` doesn't support or using a word in `wordsToAvoid`; a memory stating a product or audience fact that context contradicts; two memories saying opposite things; a workspace rubric's sure-no line banning a word in `wordsToUse`. Judgment: a difference in emphasis between two artifacts is not a contradiction; flag only statements a skill would act on differently.
 2. **Stale facts.** A `proofPoints` item whose evidence is dated more than twelve months back; an `activeHypotheses` item at `testing` with no change in 90 days; a competitor in `competitiveLandscape` with no record in `list_competitors`; a live artifact written before the last change to the context field it quotes (by `get_context_history` date). Judgment: age alone is not staleness for `positioningStatement` or `brandVoice`; flag them only when newer research contradicts them.
 3. **Duplicates.** List items in one field with the same meaning in different words; two live or approved artifacts of the same type with the same subject; two memories with the same meaning; two research entries from the same source and date. Keep the newer or the more complete; name which and why.
@@ -47,14 +48,15 @@ The checks, their thresholds and the severity table are in `references/method.md
    - **Duplicate artifacts.** A `yes_no` decision: "Archive '<title>' as a duplicate of '<title>'?", with `action: { "skill": "context-health", "params": { "op": "archive_artifact", "artifact_id": "<id>" } }`.
    - **Unfiled research.** A `yes_no` decision: "File the quote from <source> as a research entry?", with `action: { "skill": "context-health", "params": { "op": "save_research_entry", "title": "<title>", "source_type": "<type>", "raw_notes": "<the quote and where it appears>" } }`.
    - **Live artifact contradicting context.** `create_task`: "Revise '<title>' to match <field> (changed <date>)", dated within seven days, with the artifact link.
-7. **Carry-out.** When `artemis:decisions` runs this skill with a decision answered yes, perform exactly the `op` in `action.params` (`archive_artifact(artifact_id)` or `save_research_entry(...)`), then `complete_decision(id, result_url)`, or `complete_decision(id, error)` on failure. Nothing runs for a decision not answered yes.
-8. **Silent rule.** When no finding reaches severity 2, the whole output is `context-health: nothing new (threshold 2).` and no artifact is saved. Severity 1 findings are listed only when a severity 2 or 3 finding exists, or when the person ran the skill by hand.
+7. **Carry-out.** When `artemis:decisions` runs this skill with a decision answered yes, or the person names a decision answered yes, perform exactly the `op` in `action.params` (`archive_artifact(artifact_id)` or `save_research_entry(...)`), then always call `complete_decision`: `complete_decision({ "id": "<decision id>", "result_url": "<artifact or research entry URL>" })` on success, or `complete_decision({ "id": "<decision id>", "error": "<the error the op returned>" })` when the op fails or the decision or artifact can't be found. Reporting a failure only in the session text is not enough; the decision stays open until `complete_decision` records it. Nothing runs for a decision not answered yes.
+8. **Silent rule, scheduled runs only.** In a scheduled agent run, when no finding reaches severity 2 after every check ran, the whole output is `context-health: nothing new (threshold 2).` and no artifact is saved. When the person runs the skill by hand, the silent rule does not apply: save the report with every section, the Counts table showing 0 where a check found nothing, the coverage section listing every store read, and the score, even when there are no findings. Severity 1 findings are listed in a scheduled run only when a severity 2 or 3 finding exists.
 
 ## Output
 
 - **Deliverable.** A report following `references/context-health-report-template.md`, every section in order and within its word range. Match the specificity of `references/example-vanecrest.md`, not its findings or counts.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Context health: <YYYY-MM-DD>", content: <report>, skill_used: "artemis:context-health", tags: ["artemis", "context-health"])`; a same-day rerun uses `update_artifact`. Plus the context proposals, the per-item decisions via `create_decision` and the tasks via `create_task`.
-- **Score.** Against the rubric, routed by conventions section 6.
+- **Score.** Against the rubric, routed by conventions section 6. When the workspace has no `context-health-report` rubric (`get_rubric` errors or returns nothing), score against the shipped `references/context-health-report-rubric.md`, say so in the score line, and still print every dimension and the total.
+- **Unattended runs (conventions 11a).** Never stop to ask which stores to check: check all four, state that as the assumption, and finish the report.
 - **Ends with.** One `yes_no` decision per non-context fix (`per-item yes_no`), each phrased as above with the finding's evidence link. Context fixes end as pending proposals on the Context page in Quiver.
 
 ## Pitfalls
@@ -64,6 +66,7 @@ The checks, their thresholds and the severity table are in `references/method.md
 - Proposing a correction where an add is right, or re-proposing something rejected without new evidence.
 - Treating the team's own copy as customer language.
 - Reading every artifact in full. List first; open only what a check needs.
+- Concluding "nothing new" from `get_context` and a `recall` search. Every listed store is read with its list call first.
 - Flagging age alone on positioning or voice.
 
 ## Related

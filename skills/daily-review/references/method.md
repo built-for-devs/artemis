@@ -71,7 +71,7 @@ Rows are unique on workspace, source, metric and date; a rerun the same day repl
 
 ## The finding
 
-Every run, including a failed or silent one, ends with this record, written to `run_finished` as the summary and posted to the notification webhook by the agent:
+Every run, including a failed or silent one, ends with this record. In the agent it is written to `run_finished` as the summary and posted to the notification webhook. In a session it is printed only; a session never calls `run_started` or `run_finished`.
 
 ```json
 {
@@ -94,3 +94,4 @@ Every run, including a failed or silent one, ends with this record, written to `
 - `noted` carries every number read, with its delta since the previous snapshot and its range: `usual`, `unusual` or `not established`.
 - `failed_step` names the step and error when the run failed ("read analytics: 401"), else `null`.
 - A silent run has `produced: []` and still a headline: "0 unusual moves".
+- A run that stopped before reading any number has the headline "0 measures read".

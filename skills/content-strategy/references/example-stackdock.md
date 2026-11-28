@@ -20,6 +20,16 @@ Goal: demo requests from engineers searching for preview environments.
 | Formats | written, short video | person |
 | CMS | Markdown in the docs repo | context |
 
+## 1a. Diagnosis
+
+Not applicable: the blog starts from zero (`list_content` returned no posts).
+
+## 1b. Audience notes
+
+- Backend leads expect working configuration and real numbers: a seeded database script, a teardown rule with its cost effect.
+- Substance over marketing language: no feature tours; the product appears where it does the job.
+- Found in: Hacker News, r/devops, Stack Overflow answers on preview databases, the CNCF Slack.
+
 ## 2. Content pillars
 
 | Pillar | Why (customer evidence) | Subtopic clusters | Connection to the product | Buyer stages covered |
@@ -29,6 +39,24 @@ Goal: demo requests from engineers searching for preview environments.
 | Environment cost | quote from list_quotes (Q-14) | idle teardown, sizing | pricing model | decision |
 
 Skipped: a "platform engineering" pillar. Reason: no interview names it, and the keyword source is not connected.
+
+## 2a. Keyword research by buyer stage
+
+| Stage | Keyword or question | Modifier | Volume | Type | Pillar |
+|---|---|---|---|---|---|
+| Awareness | why does staging keep breaking | why | not collected | thought leadership | Preview environments |
+| Consideration | preview environments vs shared staging | vs | not collected | comparison | Preview environments |
+| Decision | preview environment pricing | pricing | not collected | use case | Environment cost |
+| Implementation | seed preview database | how to | not collected | how-to | Review workflow |
+
+## 2b. Ideation sources
+
+| Source | What it gave | Ideas |
+|---|---|---|
+| Call transcripts | 9 backend-lead interviews | 3 |
+| Sales and support input | 14 support tickets on seeding | 1 |
+| Forum research | r/devops threads on staging drift | 1 |
+| Keyword data | not used: no Treg | 0 |
 
 ## 3. Priority topics
 
@@ -44,11 +72,13 @@ Score uses 40, 30, 20, 10 weights; search potential is n/a because no keyword so
 
 | Pillar | Hub page | Spokes | Internal links |
 |---|---|---|---|
-| Preview environments | "Preview environments guide" | 8 listed in the artifact | each spoke to hub; hub to demo page |
+| Preview environments | "Preview environments guide" | 8: why staging breaks (thought leadership), seed a preview database (how-to), preview vs shared staging (comparison), and 5 more listed in the artifact | each spoke to hub; hub to every spoke; seeding to teardown; hub to demo page |
+
+All under `/blog`; the hub is written first, in week 1.
 
 ## 5. Calendar and owners
 
-Split: 60 searchable, 30 shareable, 10 experimental. Kept as the starting ratio; the blog is new.
+Cadence: one piece a week, from the writer's hours. Split: 60 searchable, 30 shareable, 10 experimental. Kept as the starting ratio; the blog is new.
 
 | Week | Piece | Format | Owner | Distribution cuts planned |
 |---|---|---|---|---|
@@ -56,6 +86,8 @@ Split: 60 searchable, 30 shareable, 10 experimental. Kept as the starting ratio;
 | 3 | Seed a preview database | how-to | Tomas Reyes (engineer) | docs link, forum answer |
 
 ## 6. Distribution
+
+Each piece is brand surface area and its own launch. The failure mode to avoid here is spray-and-pray: the team planned one native post per platform with no flagship. Every route below ends on the newsletter signup (owned). ORB playbook: `artemis:launch`; cuts: `artemis:social`.
 
 | Flagship | Owned | Rented | Borrowed | Cuts |
 |---|---|---|---|---|

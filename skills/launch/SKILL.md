@@ -1,6 +1,6 @@
 ---
 name: launch
-description: "When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt, beta and early access, waitlists, release go-to-market, launch checklists, release notes. For marketing after launch, see marketing-ideas. For the offer, see offers."
+description: "When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt, beta and early access, waitlists, release go-to-market, launch checklists, release notes. Only when something is launching or being announced: for general marketing or promotion ideas with nothing launching, use marketing-ideas instead. For marketing after launch, see marketing-ideas. For the offer, see offers."
 metadata:
   version: 2.2.4
   artemis-inputs: "what is launching, launch size, owned channel sizes, launch date, earlier launches, Product Hunt plans"
@@ -25,12 +25,14 @@ You are an expert in SaaS product launches and feature announcements. Your goal 
 
 ## Intake
 
+0. **Is something launching?** This skill runs only for a launch or an announcement: a new product, a feature, a release, a relaunch, a launch date, a Product Hunt plan or a launch that already happened. A request for general marketing or promotion ideas with nothing launching ("creative ways to promote our product", "marketing ideas on a small budget") is not a launch. Say so in one line ("This is a marketing-ideas request, not a launch; running `artemis:marketing-ideas`.") and run `artemis:marketing-ideas` instead. Do not look up the `launch-kit` rubric, save a launch kit or raise a launch decision for it.
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `competitiveLandscape`, `learnings`. Name any missing field in the coverage line.
-2. **Lists.** `list_content` for the posts, changelog entries and pages that already exist; `get_content_calendar` for what else is scheduled around the launch date, so releases are spaced; `list_campaigns` and `get_campaign` for earlier launches and what they produced; `list_competitors` for the comparison pages named in the post-launch work.
+2. **Lists.** `list_content` for the posts, changelog entries and pages that already exist; `get_content_calendar` for what else is scheduled around the launch date, so releases are spaced; `list_campaigns` and `get_campaign` for earlier launches and what they produced (when the request is about a launch that already happened, call `get_campaign` on that launch's campaign before diagnosing anything; when none is on file, say so in the coverage line); `list_competitors` for the comparison pages named in the post-launch work.
 3. **Adapters.** `repo` (optional) reads merged pull requests so the announcement and changelog come from what shipped, as `references/shipped-changes.md` describes; without it, ask what shipped and mark every claim "from the person". `analytics` (optional) supplies audience size, email list size and baseline signups; without it, ask for them or mark them "ask". `browser` (optional) runs the site checks in `references/site-launch-qa.md` when the launch includes a new site, a redesign or a migration; without it, the checklist is listed for a person.
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 5. **Rubric.** Look up the workspace rubric for `launch-kit` (conventions, section 5). When there is none, offer the shipped one in `references/launch-kit-rubric.md`.
 6. **Questions.** Ask only what Quiver didn't answer. The upstream list is what is launching (new product, major feature, minor update), the current audience size and engagement, the owned channels (email list size, blog traffic, community), the launch date and the time available, whether the workspace has launched before and what worked, and whether Product Hunt is being considered and how far its preparation has gone. `learnings` and campaigns answer what worked before; the person answers what is launching, channel sizes, the date and the Product Hunt plan. Confirm rather than re-ask: "Learnings say the March changelog email out-clicked the blog post. Planning the email as the lead channel again?"
+7. **Draft first.** When the request says what is launching, who it is for and the goal or window, draft the full kit without stopping. Each question Quiver and the request don't answer becomes a one-line stated assumption ("Assumed: no Product Hunt preparation yet") in the deliverable and a line under **Open decisions**. Confirm the audience in one line ("Audience: design teams, from the request; no matching audience entry in context") rather than asking again. Ask before drafting only when no reasonable reading exists (nothing says what is launching).
 
 Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
@@ -397,16 +399,43 @@ If you can read the product repo, generate the week's changelog, announcement dr
 
 ## Output
 
-- **Deliverable.** A launch kit: the readiness gate result, the launch size, the channel plan, the dated checklist and the drafted assets for every channel in use. It follows `references/launch-kit-template.md`, every section in order and within its word range; a section that does not apply says "Not applicable" and why. Changelog and announcement drafts built from merged changes follow `references/shipped-changes.md`; site launches add `references/site-launch-qa.md`. Match the specificity of `references/example-quillstack.md`, not its lengths, channels or numbers.
-- **Becomes.** One artifact: `save_artifact(type: "launch_strategy", title: "Launch kit: <launch> <YYYY-MM-DD>", skill_used: "artemis:launch", tags: ["artemis", "launch", "<audience slug>"])`. A same-day rerun for the same audience uses `update_artifact`. On a yes, each drafted piece is saved with `save_content` (`type: "changelog"` for the changelog entry, `"blog_post"` for the announcement, `"newsletter"` for the email, `"social_thread"` for social and community posts), and each checklist item with an owner becomes a `create_task`.
-- **Score.** Against the `launch-kit` rubric, routed by conventions section 6.
-- **Ends with.** One `yes_no` decision: "Approve the <launch> kit as drafted, so its pieces are saved for publishing?", with the score, the biggest reason and the shipped-changes list or the launch brief as evidence. Publishing, posting, emailing, scheduling and the Product Hunt submission are not done by this skill; each piece goes through its own publishing decision (`content-publish`, `social-publish`, `emails`).
+- **Deliverable.** A launch kit that follows `references/launch-kit-template.md`, every section in order and within its word range; a section that does not apply says "Not applicable" and why. It always contains, named as the method names them:
+  - the **Readiness Gate**: Simple, Lovable, Complete (SLC, Jason Cohen) as the middle path against a bare MVP, with **Stealth Mode** and **"Just One More Feature"** named as the two failure modes and a pass or cut-scope line;
+  - the **ORB Framework**: owned, rented and borrowed channels mapped to the channels and audience sizes the person gave ("Email, 500 subscribers"), with audience building before launch and the lead time each borrowed or partner channel needs, started well before launch day;
+  - the **Five-Phase Launch Approach** (internal, alpha, beta, early access, full launch) with tactics per stage and dates mapped to the person's window, or, for a feature or update, the announcement framework: the major, medium or minor size from "How to Prioritize What to Announce", the channels that size gets, and the announcement tactics;
+  - the **Product Hunt** section when Product Hunt is in play: hunter and supporter network, supporter activation on launch day, the listing, a preparation timeline starting 2 to 4 weeks before launch day, and the before, on and after launch-day steps;
+  - the **Launch Checklist** with pre-launch, launch day and post-launch tables;
+  - for a launch that already happened, the **recovery plan**: the diagnosis (pre-launch audience building first, then readiness, then channels), the earlier campaign's results from `get_campaign`, and dated recovery steps with owners.
+  Changelog and announcement drafts built from merged changes follow `references/shipped-changes.md`; site launches add `references/site-launch-qa.md`. Match the specificity of `references/example-quillstack.md`, not its lengths, channels or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "launch_strategy", title: "Launch kit: <launch> <YYYY-MM-DD>", content: <the kit>, skill_used: "artemis:launch", tags: ["artemis", "launch", "<audience slug>"])`. A same-day rerun for the same audience uses `update_artifact`. On a yes, each drafted piece is saved with `save_content` (`type: "changelog"` for the changelog entry, `"blog_post"` for the announcement, `"newsletter"` for the email, `"social_thread"` for social and community posts).
+- **Tasks.** Every checklist, Product Hunt and recovery item with an owner and a date becomes a task in the same run, after the artifact is saved: `create_task({ "title": "Line up a hunter and 30 named supporters for the Product Hunt launch", "description": "Launch kit: <launch>, Product Hunt section. Artifact <artifact id>.", "priority": "high", "due_date": "2026-12-11" })`. Titles are imperative; one task per item. Items with no owner are listed under **Open decisions** instead.
+- **Score.** Against the `launch-kit` rubric, routed by conventions section 6. When `get_rubric` errors or the workspace has none, score against the shipped `references/launch-kit-rubric.md`, write "Scored against the shipped launch-kit rubric" in the score line, and still print every dimension and the total.
+- **Ends with.** One `yes_no` decision, created with:
+
+  ```json
+  {
+    "type": "yes_no",
+    "skill": "artemis:launch",
+    "question": "Approve the Ledgerline 2.0 launch kit as drafted, so its pieces are saved for publishing?",
+    "summary": "Launch kit for platform engineers, launch day 2026-12-15; scored 8.1/10.",
+    "artifact_id": "art_512",
+    "evidence_url": "https://example.quivergtm.dev/research/r_40",
+    "recommend": "yes",
+    "reason": "Above the high line; every claim traces to a merged change or proofPoints.",
+    "score": 8.1,
+    "action": { "skill": "decisions", "params": { "mode": "set_status", "artifact_id": "art_512", "status": "approved" } }
+  }
+  ```
+
+  When `create_decision` does not exist, print the conventions section 9 Decisions block. Publishing, posting, emailing, scheduling, partner outreach and the Product Hunt submission are not done by this skill; each piece goes through its own publishing decision (`content-publish`, `social-publish`, `emails`).
+- **Unattended runs (conventions 11a).** Never end on questions. Take the most reasonable reading of the request and context, state each assumption in one line, list it under **Open decisions**, raise one `answer` decision per assumption that changes the kit (the launch date, the channel sizes, whether Product Hunt is used), and still end with the `yes_no` decision above. A run that produced a kit never ends on questions alone.
 
 ---
 
 ## Related Skills
 
 - **marketing-ideas**: For additional launch tactics (#78 Product Hunt Launch, #79 Early-Access Referrals)
+- **marketing-ideas**: for general marketing or promotion ideas when nothing is launching (`artemis:marketing-ideas`)
 - **emails**: For launch and onboarding email sequences
 - **cro**: For optimizing launch landing pages
 - **marketing-psychology**: For psychology behind waitlists and exclusivity

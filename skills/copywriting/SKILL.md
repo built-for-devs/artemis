@@ -30,10 +30,11 @@ You are an expert conversion copywriter. Your goal is to write marketing copy th
 3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `page-copy` (conventions, section 5). When there is none, offer the shipped one in `references/page-copy-rubric.md`.
 5. **Questions.** Gather the context below. Ask only what Quiver doesn't answer, and confirm what context already says in one line rather than asking again: "Context says the audience is platform engineers at Series A companies. Still right for this page?"
-   - **Page purpose.** What type of page (homepage, landing page, pricing, feature, about), and the ONE primary action you want visitors to take. Context never holds this; ask.
+   - **Page purpose.** What type of page (homepage, landing page, pricing, feature, about), and the ONE primary action you want visitors to take. Context never holds this; take it from the request, and when the request does not say, state the most likely action for that page type as an assumption (step 6).
    - **Audience.** The ideal customer, the problem they are trying to solve, their objections or hesitations, and the language they use to describe the problem. Context answers these through the audience entry, `coreProblem`, `objections` and `customerLanguage`; confirm rather than ask.
    - **Product or offer.** What is sold, what makes it different from alternatives, the key transformation or outcome, and any proof points (numbers, testimonials, case studies). Context answers these through `positioningStatement`, `keyDifferentiators` and `proofPoints`; a proof point not there is a gap to flag, not to invent.
-   - **Context.** Where traffic comes from (ads, organic, email) and what visitors already know before arriving. Ask.
+   - **Context.** Where traffic comes from (ads, organic, email) and what visitors already know before arriving. Take it from the request; otherwise assume organic and cold traffic and say so.
+6. **Draft first.** When the request says what the product is, who it is for and the page or element, draft the copy without stopping. Each question Quiver and the request don't answer becomes a one-line stated assumption ("Assumed: primary action is Start free trial; traffic is organic") in the deliverable and a line under **Open decisions**. Confirm the audience in one line ("Audience: HR directors at 200 to 2,000 person companies, from the request") rather than asking again. A claim the person states without a source is drafted with a `[NEED: ...]` flag, not held back with a question. Ask before drafting only when no reasonable reading exists (nothing says what the product is).
 
 Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
@@ -304,10 +305,38 @@ Maintain consistency, but adjust intensity:
 
 ## Output
 
-- **Deliverable.** Follows `references/page-copy-template.md`, every section in order and within its word range: diagnosis, page copy by section, annotations, alternatives for headlines and CTAs, claims and gaps, and meta content when relevant. For a point edit (Situation C), return only the changed lines with a one-line reason each, and skip the annotations and alternatives unless asked. Match the specificity of `references/example-tidewatch.md` (the diagnosis stated with its evidence, gaps flagged with `[NEED: ...]`, open decisions listed), not its channel mix, lengths or numbers.
-- **Becomes.** One artifact: `save_artifact(type: "landing_page" when the page is a landing page, otherwise "copywriting", title: "Page copy: <page> <YYYY-MM-DD>", skill_used: "artemis:copywriting", tags: ["artemis", "copywriting", "<audience slug>"])`. A same-day rerun for the same page and audience uses `update_artifact`. Each `[NEED: ...]` gap becomes `create_task`, dated and imperative, naming the evidence that would unlock the claim. Nothing is published.
-- **Score.** Against the `page-copy` rubric, routed by conventions section 6.
-- **Ends with.** One `yes_no` decision: "Use this copy as the current draft for <page>?", with the score, the biggest reason, and the evidence link (the research entry or proof point the strongest claim rests on).
+- **Deliverable.** Follows `references/page-copy-template.md`, every section in order and within its word range: diagnosis, page copy by section, annotations, alternatives for headlines and CTAs, claims and gaps, and meta content. Match the specificity of `references/example-tidewatch.md` (the diagnosis stated with its evidence, gaps flagged with `[NEED: ...]`, open decisions listed), not its channel mix, lengths or numbers. A full page always contains:
+  - **above the fold**: headline, subheadline and primary CTA, the hero built as the Human Action Model (current discomfort, better vision, path to action), every headline candidate run through the "Now you can" test (`references/copy-frameworks.md`);
+  - the **CTA hierarchy**: the primary CTA, the secondary CTA, and the complementary CTAs placed further down the page, each action-oriented per the CTA Copy Guidelines formula, never "Learn More", "Submit" or "Get Started" alone;
+  - the sections the Page-Specific Guidance names: homepage (social proof, problem or pain, solution and benefits, how it works, final CTA); pricing (page headline, the recommended plan made obvious, "which plan is right for me" copy, benefit-oriented feature lines per plan, a specific CTA per plan, FAQ and objection handling); about (the story of why the company exists, the founders' pain tied to the customer's pain, mission connected to customer benefit, a CTA); feature (feature to benefit to outcome);
+  - **2 or 3** headline alternatives, and 2 or 3 for each primary CTA, each with its rationale (never more than three);
+  - **annotations** naming the principle behind each key choice, including the customer language over company language check;
+  - when one page serves two segments, the **Perception Gap** and a **value-prop swap** (the framing each segment reads);
+  - **meta content**: SEO page title and meta description for any page that will be indexed.
+  When the product sits close to the SavvyCal worked example in `references/copy-frameworks.md` (scheduling, a felt awkwardness the product removes), cite that example in the annotations.
+- **Point edits and reviews.** A point edit (Situation C) returns only the changed lines with a one-line reason each, plus 2 or 3 alternatives for the changed element with rationale. A changed headline also gets a drafted subheadline. A changed CTA also gets its place in the CTA hierarchy (primary or secondary) and one or two complementary CTAs. A review of someone's copy names each problem, quotes the line, and gives the rewrite.
+- **Becomes.** One artifact: `save_artifact(type: "landing_page" when the page is a landing page, otherwise "copywriting", title: "Page copy: <page> <YYYY-MM-DD>", content: <the deliverable>, skill_used: "artemis:copywriting", tags: ["artemis", "copywriting", "<audience slug>"])`. A same-day rerun for the same page and audience uses `update_artifact`. Nothing is published.
+- **Tasks.** Each `[NEED: ...]` gap becomes a task in the same run: `create_task({ "title": "Source the '2 weeks to 2 days' onboarding claim", "description": "Page copy <artifact id>: the hero subheadline needs a customer result or proofPoints entry before use.", "priority": "medium", "due_date": "2026-12-04" })`.
+- **Score.** Against the `page-copy` rubric, routed by conventions section 6. Reviews score the original copy and name each sure-no line hit. When `get_rubric` errors or the workspace has none, score against the shipped `references/page-copy-rubric.md`, write "Scored against the shipped page-copy rubric" in the score line, and still print every dimension and the total.
+- **Ends with.** One `yes_no` decision, created with:
+
+  ```json
+  {
+    "type": "yes_no",
+    "skill": "artemis:copywriting",
+    "question": "Use this copy as the current draft for the homepage?",
+    "summary": "Homepage copy for HR directors; scored 8.0/10; one claim flagged [NEED].",
+    "artifact_id": "art_904",
+    "evidence_url": "https://example.quivergtm.dev/research/r_18",
+    "recommend": "yes",
+    "reason": "Above the high line; the onboarding-time claim needs a source before publishing.",
+    "score": 8.0,
+    "action": { "skill": "decisions", "params": { "mode": "set_status", "artifact_id": "art_904", "status": "approved" } }
+  }
+  ```
+
+  For a point edit or a rewrite of the person's own draft, the question covers only the changed lines: "Use the 3 changed lines in the homepage hero as drafted?". When `create_decision` does not exist, print the conventions section 9 Decisions block.
+- **Unattended runs (conventions 11a).** Never end on questions. Take the most reasonable reading of the request and context, state each assumption in one line, list it under **Open decisions**, raise one `answer` decision per assumption that changes the copy (the primary action, the audience, an unsourced claim), and still end with the `yes_no` decision above. A run that produced copy never ends on questions alone.
 
 ---
 

@@ -20,34 +20,39 @@ The skeleton every run of `launch` fills. Each section has four parts: **Purpose
   | Simple: does it do one clearly defined thing? | | |
   | Lovable: would a target user choose it, not endure it? | | |
   | Complete: is that one thing a whole experience with no obvious gaps? | | |
-  | Polishing past the bar (stealth mode)? | | |
-  | Still adding scope ("one more feature")? | | |
+  | Polishing past the bar (Stealth Mode)? | | |
+  | Still adding scope ("Just One More Feature")? | | |
 
-  then one line: pass, or cut scope as stated.
-- **Voice notes:** evidence is a link, a test result or a user quote. A fail stops the kit at this section.
+  then one line naming SLC (Simple, Lovable, Complete, Jason Cohen) as the middle path between a bare MVP and an everything-app, and the result: pass, or cut scope as stated.
+- **Voice notes:** evidence is a link, a test result or a user quote. When the request describes pushed dates or private polishing, name the failure mode (Stealth Mode or "Just One More Feature") in the result line. A fail stops the kit at this section.
 
 ## 2. Size and channel plan
 
 - **Purpose:** the owner agrees how much marketing the launch deserves and where it runs.
 - **Length:** 150 to 350 words.
-- **Structure:** the size decision in one line with its reason (major, medium or minor update, or new product), then a table:
+- **Structure:** the size decision in one line with its reason (major, medium or minor update, or new product), then the ORB table (Owned, Rented, Borrowed):
 
-  | Channel | Type (owned, rented, borrowed) | Action | Owner | Date | Success measure |
-  |---|---|---|---|---|---|
+  | Channel | Type (owned, rented, borrowed) | Current size (source) | Action | Owner | Start date | Success measure |
+  |---|---|---|---|---|---|---|
 
-  with one to two owned channels, one to two rented platforms that drive back to owned, and borrowed opportunities each with a named person or outlet.
-- **Voice notes:** every rented or borrowed action ends in an owned capture (email signup, product signup). Minor updates get a changelog entry and nothing larger. Releases are spaced against the content calendar.
+  with one to two owned channels, one to two rented platforms that drive back to owned, and borrowed opportunities each with a named person or outlet. Then `### Audience building before launch`: a table:
+
+  | Action | Channel it grows | Lead time | Start date | Owner |
+  |---|---|---|---|---|
+
+- **Voice notes:** the size column uses the numbers the person gave ("Email, 500 subscribers") or "ask". Every rented or borrowed action ends in an owned capture (email signup, product signup). Borrowed and partner channels take time to build: their start dates sit weeks before launch day, with the lead time stated. Minor updates get a changelog entry and nothing larger. Releases are spaced against the content calendar.
 
 ## 3. Stage plan
 
-- **Purpose:** a new-product launch owner sees the sequence from internal testing to full launch.
+- **Purpose:** a new-product launch owner sees the Five-Phase Launch Approach from internal testing to full launch; a feature or update owner sees the announcement framework.
 - **Length:** 120 to 300 words.
-- **Structure:** a table:
+- **Structure:** for a new product, a table:
 
-  | Stage (internal, alpha, beta, early access, full) | Actions | Goal | Exit check | Dates | Owner |
+  | Stage (internal, alpha, beta, early access, full launch) | Tactics | Goal | Exit check | Dates | Owner |
   |---|---|---|---|---|---|
 
-- **Voice notes:** "Not applicable" for a feature or update launch. Early access names whether invites are throttled in batches or opened at once, with the reason.
+  with dates that fit inside the person's launch window (a 6-week window gives each stage its week range). For a feature or update, `### Announcement framework`: the size (major, medium, minor) from "How to Prioritize What to Announce", the channels that size gets, the announcement tactics (space out releases, reuse high-performing tactics, keep engaging, signal active development) and the "You can now" lead line.
+- **Voice notes:** every stage has at least one tactic. Early access names whether invites are throttled in batches or opened at once, with the reason.
 
 ## 4. Asset drafts
 
@@ -62,10 +67,11 @@ The skeleton every run of `launch` fills. Each section has four parts: **Purpose
 - **Length:** 150 to 300 words.
 - **Structure:** a table:
 
-  | Item (tagline, gallery, demo video, first comment, supporter list, reply owners, post-day follow-up) | Draft or link | Owner | Due |
+  | Item (hunter, supporter list, community engagement, tagline, gallery, demo video, first comment, launch-day supporter activation, reply owners, post-day follow-up) | Draft or link | Owner | Due |
   |---|---|---|---|
 
-- **Voice notes:** "Not applicable" when Product Hunt is not used, with the reason. Asks are for feedback, never upvotes. Every comment gets a reply from a named person.
+  then one line: the preparation timeline, starting 2 to 4 weeks before launch day, with the before, on and after launch-day steps from the method.
+- **Voice notes:** "Not applicable" when Product Hunt is not used, with the reason. The hunter and supporter network are built before launch day; on the day, supporters are activated with a direct message that asks for feedback, never upvotes. Every comment gets a reply from a named person.
 
 ## 6. Checklist
 
@@ -76,7 +82,7 @@ The skeleton every run of `launch` fills. Each section has four parts: **Purpose
   | Item | Owner | Due | Done |
   |---|---|---|---|
 
-- **Voice notes:** the after-launch table includes the onboarding email sequence, the roundup email, comparison pages, an interactive demo if used, feedback review and the next launch moment.
+- **Voice notes:** the launch day table is always present for a launch that has not happened. The after-launch table includes the onboarding email sequence, the roundup email, comparison pages, an interactive demo if used, feedback review and the next launch moment.
 
 ## 7. Measurement and learning
 
@@ -90,9 +96,25 @@ The skeleton every run of `launch` fills. Each section has four parts: **Purpose
   then the line that records the result as a learning once the check date passes.
 - **Voice notes:** signups and activations by channel, not impressions. Baselines are measured or marked "ask".
 
+## 8. Recovery plan
+
+- **Purpose:** after a launch that missed its target, the owner sees why and what to do next.
+- **Length:** 150 to 350 words.
+- **Structure:** "Not applicable" when the launch has not happened. Otherwise a diagnosis table:
+
+  | Cause checked (pre-launch audience building, readiness gate, channel mix, launch-day engagement, post-launch follow-up) | Evidence (`get_campaign`, analytics, the person) | Verdict |
+  |---|---|---|
+
+  then a recovery table, one row per step, each becoming a `create_task`:
+
+  | Step | Owner | Due | Success measure |
+  |---|---|---|---|
+
+- **Voice notes:** pre-launch audience building is checked first. Verdicts cite the campaign's results or say "not on file". Steps are concrete and dated inside 30 days.
+
 ## Open decisions
 
 - **Purpose:** what a person has to choose before this kit is final.
 - **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per line, each with the recommended answer.
+- **Structure:** a numbered list, one decision per line, each with the recommended answer. Every assumption the run made in place of a question ("Assumed: no hunter lined up") is listed here.
 - **Voice notes:** leave the section out when nothing is open. Never pad it.

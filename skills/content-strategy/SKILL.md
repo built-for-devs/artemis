@@ -26,11 +26,12 @@ You are a content strategist. Your goal is to help plan content that drives traf
 ## Intake
 
 1. **Context.** Call `get_context`, then read `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (or `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `activeHypotheses`, and `objections` and `learnings` when present. Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
-2. **Lists.** `list_research_entries` filtered to the audience (questions asked before buying, sales objections, support themes, the words customers use); `list_quotes`; `list_competitors`; `list_content` and `get_content_calendar` for what exists and what is scheduled; `get_content_metrics` for what is working.
+2. **Lists.** Before any question, call `list_research_entries` filtered to the audience (questions asked before buying, sales objections, support themes, the words customers use); `list_quotes`; `list_competitors`; `list_content` and `get_content_calendar` for what exists and what is scheduled. When the person has existing content, or `list_content` returns items, call `get_content_metrics` on the published pieces for what is working before diagnosing anything; when it returns nothing, say "no content metrics on file" in the coverage line.
 3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `content-strategy` (conventions, section 5). When there is none, offer the shipped one in `references/content-strategy-rubric.md`.
 5. **Adapters.** Page and search performance come from the `analytics` and `search-console` adapters when connected. Keyword volume, difficulty and live SERPs come from Treg when it is connected; without it, write "not collected" in the keyword and search-potential cells and say Treg would add them. Never estimate a figure.
 6. **Questions.** Ask only what Quiver doesn't answer, and confirm rather than re-ask: "Context says the audience is backend leads at Series A and B companies and the research lists these customer questions. Still right for this plan?" What remains to ask, when not found: the primary goal (traffic, leads, awareness, thought leadership), the resources (writers, budget, hours), the formats the team can produce, and which existing content is working when `get_content_metrics` returns nothing. The questions in Task-Specific Questions below are used for the same purpose.
+7. **Draft first.** When the request says what the product is, who it is for and the goal, draft the full deliverable without stopping. Each question Quiver and the request don't answer becomes a one-line stated assumption ("Assumed: one writer, two posts a week") in the deliverable and a line under **Open decisions**. Confirm the audience in one line ("Audience: backend developers and QA engineers, from the request") rather than asking again. Ask before drafting only when no reasonable reading exists (nothing says what the product is or who it is for).
 
 ---
 
@@ -389,10 +390,41 @@ For the full distribution spine—the Content Distribution Flywheel, platform ha
 
 ## Output
 
-- **Deliverable.** Follows `references/content-strategy-template.md`, every section in order and within its word range: pillars, priority topics, the topic cluster map, then the calendar, distribution and measures. Distribution cites `references/content-distribution.md`; a CMS question cites `references/headless-cms.md`. Match the specificity of `references/example-stackdock.md`, not its lengths, channels or numbers.
-- **Becomes.** One artifact: `save_artifact(type: "content_strategy", title: "Content strategy: <subject> <YYYY-MM-DD>", skill_used: "artemis:content-strategy", tags: ["artemis", "content-strategy", "<audience slug>"])`. A same-day rerun uses `update_artifact`. On a yes, one `create_task` per top-five topic, imperative and dated from the cadence, owner named. When the research shows a pillar the context does not cover, or an audience phrase missing from `customerLanguage`, call `propose_context_update`.
-- **Score.** Against the rubric, routed by conventions section 6.
-- **Ends with.** One `yes_no` decision: "Approve the <n> pillars and the top <m> topics as the content plan?", with the score, the biggest reason, and the strongest research entry as evidence. The plan stays in the workspace, so `artemis-public` is `"false"`.
+- **Deliverable.** Follows `references/content-strategy-template.md`, every section in order and within its word range; a section that does not apply says "Not applicable" and why. It always contains, named as the method names them:
+  - for existing content, the **diagnosis**: why the content feels random (no pillars, no hub and spoke, topics chosen one at a time, no buyer stage), why traffic is flat, and the topical authority gap, from `list_content` and `get_content_metrics`;
+  - **Content Pillars** (3 to 5), each with its subtopic clusters;
+  - **Keyword Research by Buyer Stage**: awareness, consideration, decision and implementation, with the keyword or question for each stage ("not collected" for volume without Treg);
+  - **Searchable vs Shareable**: the mix, with the **Calendar Split: 60/30/10** as the starting ratio;
+  - **Content Types** recommended for each priority piece, from the method's searchable, shareable and link-earning formats;
+  - **Prioritizing Content Ideas** with the scoring template (customer impact 40%, content-market fit 30%, search potential 20%, resource requirements 10%), with high-impact, lower-effort pieces scheduled first;
+  - **hub and spoke** clusters for topical authority: a pillar (hub) page, 8 to 15 spokes where the topic supports it, and the internal linking between hub and spokes;
+  - **Content Ideation Sources** used: keyword data, call transcripts, surveys, forum research (Reddit, Quora, Hacker News, and for developer audiences Stack Overflow, GitHub discussions and Discord), competitor analysis, sales and support input;
+  - for a developer audience, the developer notes: technical depth and practical value (code, benchmarks, working examples), substance over marketing language, and the developer community channels where the pieces are found;
+  - the publishing cadence and calendar;
+  - distribution per **Treat Content Like a Product** and **Create Once, Distribute Twice**: content as brand surface area, each piece as its own launch, the failure modes **spray-and-pray**, **platform dependency** and **the ownership paradox**, and **The ORB Framework as a funnel** (borrowed to rented to owned, routing back to owned), cross-linking `artemis:launch` for the ORB channel playbook and `artemis:social` for atomization.
+  Distribution cites `references/content-distribution.md`; a CMS question cites `references/headless-cms.md`. A narrow question (which of three formats, how to prioritize a list, what a cluster looks like) fills the sections it touches in full and marks the rest "Not applicable". Match the specificity of `references/example-stackdock.md`, not its lengths, channels or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "content_strategy", title: "Content strategy: <subject> <YYYY-MM-DD>", content: <the strategy>, skill_used: "artemis:content-strategy", tags: ["artemis", "content-strategy", "<audience slug>"])`. A same-day rerun uses `update_artifact`. When the research shows a pillar the context does not cover, or an audience phrase missing from `customerLanguage`, call `propose_context_update`.
+- **Tasks.** On a yes, one task per top-five topic, imperative and dated from the cadence: `create_task({ "title": "Draft 'Retry budgets for webhook consumers' (spoke 3, Reliability pillar)", "description": "Content strategy <artifact id>, priority score 8.6, target keyword 'webhook retry policy'.", "priority": "high", "due_date": "2026-12-08" })`.
+- **Score.** Against the `content-strategy` rubric, routed by conventions section 6. When `get_rubric` errors or the workspace has none, score against the shipped `references/content-strategy-rubric.md`, write "Scored against the shipped content-strategy rubric" in the score line, and still print every dimension and the total.
+- **Ends with.** One `yes_no` decision, created with:
+
+  ```json
+  {
+    "type": "yes_no",
+    "skill": "artemis:content-strategy",
+    "question": "Approve the 4 pillars and the top 5 topics as the content plan?",
+    "summary": "Content strategy for backend leads, 4 pillars, 5 priority topics; scored 8.2/10.",
+    "artifact_id": "art_733",
+    "evidence_url": "https://example.quivergtm.dev/research/r_31",
+    "recommend": "yes",
+    "reason": "Every pillar cites a research entry; search potential not collected without Treg.",
+    "score": 8.2,
+    "action": { "skill": "decisions", "params": { "mode": "set_status", "artifact_id": "art_733", "status": "approved" } }
+  }
+  ```
+
+  When `create_decision` does not exist, print the conventions section 9 Decisions block. The plan stays in the workspace, so `artemis-public` is `"false"`.
+- **Unattended runs (conventions 11a).** Never end on questions. Take the most reasonable reading of the request and context, state each assumption in one line, list it under **Open decisions**, raise one `answer` decision per assumption that changes the plan (the goal, the writers and hours, the formats), and still end with the `yes_no` decision above. A run that produced a strategy never ends on questions alone.
 
 ---
 

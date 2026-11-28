@@ -24,6 +24,15 @@ Flagpost has the larger SDK list and a mature dashboard for non-engineers. Its p
 | Flagpost | non-engineers manage rollouts | its dashboard has approval flows | Flagpost docs, 2026-11-22 |
 | Quillbase | engineers own flags and need local evaluation | SDKs evaluate in process; no network call per check | Quillbase docs |
 
+## 2b. Why Quillbase
+
+| Differentiator | What it means for this audience | Proof | Source |
+|---|---|---|---|
+| Local evaluation in every SDK | no network call on a hot path | p99 evaluation under 1 ms in the Go SDK benchmark | proofPoints, benchmark repo README |
+| Audit log on every plan | change history without an Enterprise contract | listed on the Free and Team plans | Quillbase pricing page |
+
+Flagpost is the better choice when a release manager approves every flag change.
+
 ## 3. Paragraph comparisons
 
 **Evaluation.** Flagpost's docs describe a server round trip per evaluation with an optional cache. Quillbase SDKs hold rules in memory. For a service with strict latency limits this removes a network dependency. Bottom line: local evaluation matters when flags sit on a hot path.
@@ -78,6 +87,10 @@ Flagpost: positioning "flags for every team"; audience product and engineering; 
 ## 10. FAQ and CTA
 
 Does Quillbase import Flagpost flags? Yes, through the CLI export import described in section 6. Does Quillbase have approval flows? No. CTA: "Import your Flagpost flags".
+
+## 10b. Monetization
+
+Not applicable: Quillbase publishes this page about its own product, so it carries no affiliate links.
 
 ## Open decisions
 

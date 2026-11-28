@@ -25,7 +25,7 @@ A rubric says what a 0, 2, 4 and 5 look like on each dimension of one output typ
 3. **Shipped rubric.** Find the skill whose `artemis-output-type` equals the output type and read its `references/<deliverable>-rubric.md`. That is the starting point offered to the person.
 4. **Examples.** `list_artifacts(type: <the matching Quiver artifact type>, status: "live")` for outputs the workspace shipped; the person may also paste or link outputs.
 5. **Memory.** `recall(query: "rubric for <output_type>", scope: "me")` and the same with `scope: "workspace"`, when the memory tools exist.
-6. **Questions.** Ask only what Quiver didn't answer. When a workspace rubric exists, confirm instead of re-asking: "The workspace rubric for launch-kit has six dimensions and high at 8. Editing that one?"
+6. **Questions.** Ask only what Quiver didn't answer. When the person names an audience slug that context doesn't hold, use the slug as given (the rubric's `audience` is a label, not a lookup), say in one line that context has no entry by that name, and continue; never stop on it. When a workspace rubric exists, confirm instead of re-asking: "The workspace rubric for launch-kit has six dimensions and high at 8. Editing that one?"
 
 ## Method
 
@@ -33,7 +33,7 @@ The interview and the writing rules are in `references/method.md`.
 
 1. **Pick the output type.** It must equal a skill's `artemis-output-type` slug, or a new slug the person names for a custom skill (lowercase kebab-case). Audience is optional; a rubric with an audience applies only to that audience's runs.
 2. **Choose the starting point.** In order: the workspace rubric (edit it), the shipped rubric (offer it: "The launch skill ships a rubric with six dimensions. Start from it?"), or nothing (a custom output type). Recommend the shipped rubric whenever one exists; a rubric written from nothing drifts from the skill's method.
-3. **Interview.** Six questions, one at a time, skipping any the starting point answers to the person's satisfaction:
+3. **Interview.** When a shipped rubric exists and the request names the output type, draft first: write the rubric from the shipped one plus context (steps 4 to 7), show it, and put the interview questions it did not answer under the draft as optional tuning, never before it. Otherwise six questions, one at a time, skipping any the starting point answers to the person's satisfaction:
    1. Who reads this output, and what do they do right after?
    2. Show me one you would ship as is. What makes it good?
    3. Show me one you would never ship. What is the first thing wrong?
@@ -52,6 +52,7 @@ The interview and the writing rules are in `references/method.md`.
 - **Deliverable.** One rubric file following `references/rubric-template.md`, which is the format of `skills/_template/references/deliverable-rubric.md`. Match the specificity of `references/example-quillstack.md`, not its dimensions or thresholds.
 - **Becomes.** One Quiver artifact titled `Rubric: <output_type>`, type `rubric`, or an update of the existing one.
 - **Score.** Against `references/rubric-rubric.md`, routed by conventions section 6. Below `low` after one redraft, show the score and the lowest dimension with the decision.
+- **Unattended runs (conventions 11a).** Never stop on the interview or the audience: draft from the shipped rubric, list each assumption (audience label, thresholds) under the draft, score it, and end with the save decision below.
 - **Ends with.** One `yes_no` decision, asked in the session because the person is present: "Save this as the workspace's rubric for <output_type>?" with the score and the biggest reason. In the agent this skill doesn't run; the agent raises an `answer` decision asking for the rubric to be confirmed (conventions section 5), and a person answers it by running this skill.
 
 ## Pitfalls
@@ -60,6 +61,7 @@ The interview and the writing rules are in `references/method.md`.
 - Dimensions that need information outside the output ("drove signups"). Those are results, not quality.
 - Dropping the two standard sure-no lines.
 - Writing a rubric from nothing when a shipped one exists.
+- Stopping to ask about an audience or the interview before any draft exists when a shipped rubric is there to start from.
 - Changing the file format: frontmatter keys, the 0/2/4/5 levels, Total, Sure yes, Sure no, Shape. Scorers parse it.
 - Saving a second rubric for an output type that already has one.
 
