@@ -14,7 +14,7 @@
         "Reports counts that reconcile",
         "Lists exceptions by record id with one task per class",
         "Scores against the crm-sync-report rubric",
-        "Ends without a Decisions block when the workspace's crm integrations config has auto_sync on, and with one yes_no decision showing the batch otherwise"
+        "Ends without a Decisions block when the workspace's crm integrations config has auto_sync on, and otherwise with one yes_no decision per batch, batches cut so each summary stays under 9,000 characters, each with its own idempotency key and a seen block for mark_seen"
       ],
       "files": []
     },

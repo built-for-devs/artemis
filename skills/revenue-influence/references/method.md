@@ -32,9 +32,9 @@ For each shipped problem (a problem slug whose feedback records read `status: cl
 
 | Field | Source |
 |---|---|
-| Records | feedback records from `list_research_entries(product_signal: true)` with that slug in `product_note` |
+| Records | feedback records from `list_research_entries(product_signal: true, limit: 200)`, paged per conventions section 13, with that slug in `productNote` |
 | Ship date | the release date in the `feedback-close` artifact |
-| Accounts that asked | records' `contact_company` matched to CRM companies; records with none are counted as "no account on record" |
+| Accounts that asked | records' `contactCompany` matched to CRM companies; records with none are counted as "no account on record" |
 | Open opportunities at ship date | CRM opportunities for those accounts with stage open on the ship date |
 | Since ship | won, lost, still open, with amounts |
 

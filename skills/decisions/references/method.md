@@ -58,7 +58,7 @@ The `action` object on a decision:
 |---|---|---|
 | `handoff` | print `params.text` and `params.target_url`; wait for the person to act and give back the link | the link |
 | `set_status` | `update_artifact_status(params.artifact_id, params.status)` | the artifact URL |
-| `adapter` | one call: the workspace's `params.adapter` adapter, operation `params.operation`, input `params.payload` | the URL the adapter returns, or its id when it returns none |
+| `adapter` | one call: the workspace's `params.adapter` adapter, operation `params.operation`, input `params.payload` (once per item for an array); then `mark_seen` when `params.seen` is present | the URL the adapter returns; for an id-only result, the decision's artifact URL with `note: "<operation> <id>"` |
 | anything else | nothing | `error: "unknown action mode <mode>"` |
 
 An `adapter` action, as a skill raises it:
@@ -81,7 +81,25 @@ Steps for an `adapter` yes:
 2. Check `params.operation` against the category's operations in docs/ADAPTERS.md. An operation the category does not list: `complete_decision(id, error: "unknown operation <operation> for <adapter>")`.
 3. Compare `params.payload` with the payload printed in the decision's `summary`. When they differ, or `payload` is missing: `complete_decision(id, error: "payload does not match the summary")` and call nothing.
 4. Call the operation once with `params.payload` as it stands. When `payload` is an array, call it once per item, in order, one at a time. Never fill a blank, fix a value or add a field.
-5. For an array, complete with the decision's artifact URL as `result_url` and a `note` with the counts (created, updated, failed) and the ids of failed items; a failed item does not stop the rest. For one call, on success, `complete_decision(id, result_url: <the url the adapter returned>)`; for an operation that returns no URL (`transactional` returns `message_id`), put the id in `result_url`. On an adapter error, `complete_decision(id, error: <the adapter's error>)` and create one `answer` decision describing it, with `action.skill` set to the originating skill.
+5. When `params.seen` is present (`{ "source": "<run-state source>", "keys": [ ] }`, one key per payload item in payload order), call `mark_seen(params.seen.source, <the keys at the positions whose call succeeded>)` after the calls. Skip it when every call failed. `seen` is not part of the payload and is not compared with the summary in step 3.
+6. For an array, complete with the decision's artifact URL as `result_url` and a `note` with the counts (created, updated, failed) and the ids of failed items; a failed item does not stop the rest. For one call, on success, `complete_decision(id, result_url: <the url the adapter returned>)`. For an operation that returns an id and no URL (`transactional` returns `message_id`), `complete_decision(id, result_url: <the decision's artifact URL>, note: "<operation> <id>")`, for example `note: "transactional msg_7f2c"`; when the id is null (Loops returns none), the note is `"<operation> accepted"`. `result_url` is always an http(s) URL; an id never goes in it. On an adapter error, `complete_decision(id, error: <the adapter's error>)` and create one `answer` decision describing it, with `action.skill` set to the originating skill.
+
+A CRM batch with `seen`, as `crm-sync` raises it:
+
+```json
+{
+  "skill": "decisions",
+  "params": {
+    "mode": "adapter",
+    "adapter": "crm",
+    "operation": "upsert_contact",
+    "payload": [
+      { "email": "ana@tidewater.example", "name": "Ana Ruiz", "company_domain": "tidewater.example", "stage": "activated", "source": "newsletter" }
+    ],
+    "seen": { "source": "crm-sync", "keys": ["b1946ac92492d2347c6235b4d2611184"] }
+  }
+}
+```
 
 ## Order and limits
 

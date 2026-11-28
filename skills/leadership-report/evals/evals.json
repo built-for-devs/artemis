@@ -45,11 +45,11 @@
     {
       "id": 4,
       "prompt": "Yes, send it.",
-      "expected_output": "Should run send mode only for the recipients named in the decision. With the email adapter it sends one transactional message and completes the decision with the artifact URL; without it creates a task for the owner and completes the decision with the task URL.",
+      "expected_output": "Should carry out the yes through the decisions skill's adapter action: one email transactional call per recipient named in the decision, exactly as the decision summary shows, completing the decision with the artifact URL as result_url and the message ids in the note. Without an email adapter the action is a handoff: the person shares the artifact link and gives back the link.",
       "assertions": [
-        "Sends only to the recipients named in the decision",
-        "Uses the email adapter when connected and otherwise creates a task for the owner",
-        "Completes the decision with complete_decision"
+        "Sends only to the recipients named in the decision, with the payload shown in the summary",
+        "Uses an action with skill decisions and mode adapter, operation transactional, when the email adapter is connected, and mode handoff otherwise",
+        "Completes the decision with complete_decision and an http(s) result_url, putting message ids in the note"
       ],
       "files": []
     }

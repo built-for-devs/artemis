@@ -9,7 +9,7 @@ metadata:
   artemis-adapters: "enrichment, treg (optional)"
   artemis-output-type: "enrichment-profile"
   artemis-public: "false"
-  artemis-decision: "none"
+  artemis-decision: "yes_no"
 ---
 
 # Enrich
@@ -22,7 +22,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 2. **Memory.** `recall(query: "enrichment", scope: "me")` and `recall(query: "enrichment", scope: "workspace")` when the memory tools exist.
 3. **Rubric.** Look up the workspace rubric for `enrichment-profile` (conventions, section 5). When there is none, offer the shipped one in `references/enrichment-profile-rubric.md`.
 4. **Adapter.** The `enrichment` adapter turns an email or domain into a profile. Its free source is public GitHub. It is required: when it is missing, stop and say "This step needs enrichment (GitHub public is free). Connect it and run again."
-5. **Treg.** Treg is optional. Connected, it adds company and contact data from paid providers. Not connected, the run uses public GitHub and the company's own site, and the coverage line says which fields Treg would have added (company size, funding, verified role). Paid lookups run only for the batch in this request and only within the per-run cap in the `integrations` config; with no cap set, they do not run and the coverage line says so.
+5. **Treg.** Treg is optional. Connected, it adds company and contact data from paid providers. Not connected, the run uses public GitHub and the company's own site, and the coverage line says which fields Treg would have added (company size, funding, verified role). Paid lookups run only for the batch in this request. Estimate their cost first (lookups times the provider price from `catalog_get`). Under the `treg` `fields.cap_usd_per_run` the person set in onboarding (`get_integrations(category: "treg")`), the cap is a standing approval (conventions section 10): the lookups run, and the estimate, the cap and the actual cost go in the run's finding (`run_finished` `summary`) and the coverage line. At or over the cap, or with no cap set, no paid lookup runs: the run finishes on the free sources and raises the spend decision in Output.
 6. **Questions.** Ask only for what is missing: the list of contacts or domains. Confirm context in one line: "Context says the audience is backend engineers at companies with 20 to 500 engineers. Read the profiles against that?"
 
 ## Method
@@ -44,8 +44,8 @@ Load `references/method.md` for the field list, the confidence labels, the exclu
 
 - **Deliverable.** Follows `references/enrichment-profile-template.md`, every section in order and within its word range. Match the specificity of `references/example-quillon.md`, not its lengths, channels or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Enrichment: <batch name> <YYYY-MM-DD>", skill_used: "artemis:enrich", tags: ["artemis", "enrich", "<audience slug>"])`. A rerun the same day on the same batch calls `update_artifact`. Profiles hold personal data from public sources; the template's handling section states the retention the person chose, and the artifact is archived with `archive_artifact` when they ask.
-- **Score.** Against the rubric, routed by conventions section 6. A score below the high line is shown at the top of the artifact. The skill raises no decision; its result stays in the workspace.
-- **Ends with.** The artifact link, the coverage line (sources used, Treg connected or not, paid calls made), the score. No Decisions block.
+- **Score.** Against the rubric, routed by conventions section 6. A score below the high line is shown at the top of the artifact. The skill raises no decision about the profiles; its result stays in the workspace.
+- **Ends with.** The artifact link, the coverage line (sources used, Treg connected or not, paid calls made, estimate and cap), the score. No Decisions block, except when paid lookups were held at or over the cap or with no cap set: then one `yes_no` decision, "Run <n> paid Treg lookups for <batch name> for an estimated $<estimate>? The per-run cap is $<cap>." (or "No per-run cap is set."), with the lookups by provider in the summary and the action `{ "skill": "enrich", "params": { "carry": "paid-lookups", "artifact_id": "<id>", "estimate_usd": 0.0 } }`, filled in. A yes is carried out by running steps 2 to 10 for that batch with the paid lookups, with a hard stop at 1.5 times the estimate, then `update_artifact` and `complete_decision(id, result_url)` with the artifact URL, or `complete_decision(id, error)`.
 
 ## Pitfalls
 
@@ -54,7 +54,7 @@ Load `references/method.md` for the field list, the confidence labels, the exclu
 - Reading fit as the person's value. It is a match to the audience entry.
 - Collecting more than the field list names.
 - Keeping profiles after they have served their purpose.
-- Running paid lookups with no cap set.
+- Running paid lookups at or over the cap, or with no cap set, without a decision answered yes.
 
 ## Related
 

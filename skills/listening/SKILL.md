@@ -6,7 +6,7 @@ metadata:
   artemis-reads: "positioning, audience, competitors, voice, proof, aiVisibility"
   artemis-pulls: "research, competitors"
   artemis-writes: "artifact, research, decision"
-  artemis-adapters: "listening, ai-visibility, treg (optional)"
+  artemis-adapters: "listening, ai-visibility, treg (optional), social (optional)"
   artemis-output-type: "signals-report"
   artemis-public: "true"
   artemis-decision: "per-item yes_no"
@@ -46,7 +46,7 @@ Load `references/method.md` for the qualification test, the reply rules and the 
 - **Deliverable.** Follows `references/signals-report-template.md`, every section in order and within its word range. Match the specificity of `references/example-basaltdb.md`, not its lengths or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "social_content", title: "Signals: <keywords or theme> <YYYY-MM-DD>", skill_used: "artemis:listening", tags: ["artemis", "listening", "<audience slug>"])`, up to three research entries, and one decision per reply.
 - **Score.** Against the rubric, routed by conventions section 6. Public results always become decisions, whatever the score.
-- **Ends with.** One `yes_no` decision per reply, created with `create_decision` (or the Decisions block when the tool does not exist): "Post this reply to <thread title> on <platform>?", with `recommend`, a reason that names whether the thread was cited by an assistant, the score, the thread URL as evidence, and `action: { "skill": "listening", "params": { "decision_for": "reply", "thread": "<url>" } }`. A yes is carried out only on that answered decision: through the `social` adapter when it covers the platform, otherwise the person posts the draft. The run then calls `complete_decision(id, result_url | error)` with the URL of the posted reply. Nothing is posted, sent or contacted without the yes.
+- **Ends with.** One `yes_no` decision per reply, created with `create_decision` (or the Decisions block when the tool does not exist): "Post this reply to <thread title> on <platform>?", with `recommend`, a reason that names whether the thread was cited by an assistant, the score and the thread URL as evidence. For a platform the `social` adapter covers (LinkedIn, X), the action is `{ "skill": "decisions", "params": { "mode": "adapter", "adapter": "social", "operation": "post", "payload": { "account_id": "<the workspace's account id from the integrations config>", "text": "<the reply as drafted>", "reply_to": "<the thread's post id>" } } }`, and the decision's `summary` shows that payload in full: the account, the post replied to and the whole reply text (conventions section 9). A yes posts exactly that reply and the decision completes with the post URL the adapter returns. For a forum, Hacker News, Reddit or any platform no adapter can post to, the action is `{ "skill": "decisions", "params": { "mode": "handoff", "text": "<the reply as drafted>", "target_url": "<thread url>" } }`: the person posts it and gives back the link, which completes the decision. Nothing is posted, sent or contacted without the yes.
 
 ## Pitfalls
 

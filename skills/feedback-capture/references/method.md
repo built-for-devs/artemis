@@ -16,12 +16,12 @@ feedback; status: new; ticket: none; theme: retries-ignore-retry-after
 
 | Part | Values |
 |---|---|
-| `feedback` | Literal. An entry whose `product_note` does not start with `feedback;` is not a feedback record |
+| `feedback` | Literal. A row whose `productNote` does not start with `feedback;` is not a feedback record |
 | `status` | `new` (captured, no ticket), `routed` (a ticket exists), `closed` (the ticket was resolved, shipped or declined, and the reply step is done or was declined by the person) |
 | `ticket` | The tracker issue URL, or `none` |
 | `theme` | The problem slug: lowercase kebab-case, three to six words naming the cause, e.g. `retries-ignore-retry-after` |
 
-Reading: `list_research_entries(product_signal: true, limit: 100)`, then parse each entry's `product_note` by splitting on `; ` and then on the first `: `. "Already routed" means any record with the same `theme` has `status: routed` or `status: closed` and a ticket URL. An entry with `product_signal: true` and a note in another shape is product signal from another skill: leave it alone.
+Reading: `list_research_entries(product_signal: true, limit: 200)`. It returns a JSON array of rows, newest first (by `createdAt`), with camelCase keys: `id`, `title`, `sourceType`, `contactName`, `contactCompany`, `contactSegment`, `contactStage`, `researchDate`, `rawNotes`, `summary`, `themes`, `sentiment`, `productSignal`, `productNote`, `createdAt`. `limit` defaults to 20 and there is no offset or cursor, so when a call returns exactly `limit` rows, call again with `limit` doubled, and repeat while a call returns exactly `limit` rows; a dedupe or "already routed" check on a partial list misses older voices. Parse each row's `productNote` by splitting on `; ` and then on the first `: `. "Already routed" means any record with the same `theme` has `status: routed` or `status: closed` and a ticket URL. A row with `productSignal: true` and a note in another shape is product signal from another skill: leave it alone. Parameters you send are snake_case (`product_signal`, `product_note`, `contact_company`); keys you read back are camelCase (`productSignal`, `productNote`, `contactCompany`, `rawNotes`).
 
 Writing state: `update_research_entry` with `id` and `product_note` only, always the whole line. Never send `raw_notes` in an update: Quiver replaces the notes wholesale, so the record body would be lost. The record body is written once, at `save_research_entry`, and never edited.
 

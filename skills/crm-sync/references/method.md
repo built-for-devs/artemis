@@ -49,7 +49,7 @@ An ambiguous record is listed with its record ids, not written.
 | Guard | Trigger | Behavior |
 |---|---|---|
 | Size | More than 25 percent of existing contacts, or more than 500 records, would change | Write nothing, report the size and a sample of 10 ids, raise the batch decisions |
-| First sync | `last_seen("crm-sync")` is empty | Write nothing, raise the batch decisions |
+| First sync | `last_seen("crm-sync")` has no `last_key` and no earlier `CRM sync:` artifact exists | Write nothing, raise the batch decisions |
 | Auto-sync off | `fields.auto_sync` in the `crm` integrations entry is not `"true"` | Write nothing, raise the batch decisions |
 | Owned fields | Field not in the owned list | Skip |
 | Human-edited | A non-empty owned field whose value was not written by this skill | Skip and count |
@@ -82,12 +82,14 @@ The report lists the record id from the CRM, not the hash or the email.
 
 ## Batch decision payload
 
+Batches are cut by serialized size, never by count: a batch's `summary` stays under 9,000 characters, its `action.params` under 14 KB and its whole serialized `action` under 9,000 characters (Quiver rejects 10,000 characters of `summary` or `action`, and 16 KB of `action.params`). In practice that is 20 to 25 records. A change set of 60 records becomes three decisions, keys `crm-sync:<artifact id>:batch-1` to `batch-3`. Each batch carries `seen` with one `email_hash` per record, in payload order, so the `decisions` skill can `mark_seen` what it wrote.
+
 ```json
 {
   "type": "yes_no",
   "skill": "artemis:crm-sync",
-  "question": "Write these 2 contacts to Attio? CRM automations on stage or source changes may email them.",
-  "summary": "First sync for this workspace. 2 records: 1 new contact, 1 stage change to activated. Payload: upsert_contact for ana@tidewater.example (stage activated, source newsletter) and raj@quayline.example (stage signed up, source docs).",
+  "question": "Write these 2 contacts to Attio (batch 1 of 1)? CRM automations on stage or source changes may email them.",
+  "summary": "First sync for this workspace. 2 records: 1 new contact, 1 stage change to activated. Payload: upsert_contact for ana@tidewater.example (stage activated, source newsletter) and raj@quayline.example (stage signed up, source docs). On a yes, marks 2 keys seen for crm-sync.",
   "artifact_id": "art_crm_0712",
   "evidence_url": "https://example.quivergtm.dev/artifacts/art_trk_0642",
   "recommend": "yes",
@@ -102,7 +104,8 @@ The report lists the record id from the CRM, not the hash or the email.
       "payload": [
         { "email": "ana@tidewater.example", "name": "Ana Ruiz", "company_domain": "tidewater.example", "stage": "activated", "source": "newsletter" },
         { "email": "raj@quayline.example", "name": "Raj Patel", "company_domain": "quayline.example", "stage": "signed up", "source": "docs" }
-      ]
+      ],
+      "seen": { "source": "crm-sync", "keys": ["b1946ac92492d2347c6235b4d2611184", "591785b794601e212b260e25925636fd"] }
     }
   },
   "idempotency_key": "crm-sync:art_crm_0712:batch-1"

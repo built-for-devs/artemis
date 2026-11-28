@@ -16,7 +16,7 @@ Because 7 of 11 interview notes in the "ci-evaluation" research tag say engineer
 
 | Evidence | Source | Link |
 |---|---|---|
-| 7 of 11 interviews: "I copied the command and tried it locally" | Research entry, ci-evaluation tag | quiver research link |
+| 7 of 11 interviews: "I copied the command and tried it locally" | Research entries, contact segment ci-evaluation | quiver research link |
 | Quickstart-to-signup rate 3.1% over 28 days | analytics adapter, funnel query | query link |
 | Scroll depth: 62% of views never reach the signup block | analytics adapter, scroll event | query link |
 

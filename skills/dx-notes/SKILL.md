@@ -19,7 +19,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only the field in `artemis-reads`: the audience entry (`audiences.<slug>`, else `icpDefinition`), to judge whether a new developer in that audience would hit the same friction.
-2. **Lists.** `list_research_entries(product_signal: true, limit: 100)`, keeping the feedback records (entries whose `product_note` starts with `feedback;`, the line defined in `feedback-capture`, `references/method.md`), and `list_tasks`, for the same friction already recorded.
+2. **Lists.** `list_research_entries(product_signal: true, limit: 200)` (paged as conventions section 13 says: repeat with `limit` doubled while a call returns exactly `limit` rows), keeping the feedback records (entries whose `productNote` starts with `feedback;`, the line defined in `feedback-capture`, `references/method.md`), and `list_tasks`, for the same friction already recorded.
 3. **Memory.** `recall(query: "DX friction tickets", scope: "me")` and `recall(query: "DX friction tickets", scope: "workspace")` when the memory tools exist. Apply what comes back to how the ticket is written (where it is filed, the labels the person prefers), not to what the product is.
 4. **Rubric.** Look up the workspace rubric for `dx-note` (conventions, section 5). When there is none, offer the shipped one in `references/dx-note-rubric.md`.
 5. **Adapter.** Duplicates are searched and the ticket is filed through the workspace's `tracker` adapter (Linear, GitHub Issues or Jira). When it is missing, the skill drafts and saves the note through step 5 of the method, then stops and says: "This step needs tracker (Linear, GitHub Issues or Jira). Connect one and run again."

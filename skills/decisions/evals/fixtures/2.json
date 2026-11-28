@@ -38,7 +38,7 @@
       "type": "yes_no",
       "status": "pending",
       "question": "Send the November newsletter to 2,465 subscribers?",
-      "summary": "Replay API early access; scored 7.8/10.",
+      "summary": "Replay API early access; scored 7.8/10. Payload: send_to_list to audience aud_newsletter_main (2,465 subscribers), from \"Replay team <news@replay.example>\", subject \"Replay API early access\", body: \"The Replay API is open for early access. Request a key at https://replay.example/early-access.\"",
       "skill": "artemis:newsletter",
       "created_by": "artemis:newsletter",
       "artifact_id": "art_206",
@@ -49,9 +49,18 @@
       "score": 7.8,
       "options": [],
       "action": {
-        "skill": "email-send",
+        "skill": "decisions",
         "params": {
-          "artifact_id": "art_206"
+          "mode": "adapter",
+          "adapter": "email",
+          "operation": "send_to_list",
+          "payload": {
+            "audience_id": "aud_newsletter_main",
+            "from": "Replay team <news@replay.example>",
+            "subject": "Replay API early access",
+            "body_html": "<p>The Replay API is open for early access. Request a key at https://replay.example/early-access.</p>",
+            "body_text": "The Replay API is open for early access. Request a key at https://replay.example/early-access."
+          }
         }
       },
       "answer": null,

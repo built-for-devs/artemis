@@ -135,15 +135,23 @@ Rules:
 |---|---|---|
 | `handoff` | No connector can do it (a forum reply, a CFP submission, an outreach email the person sends themselves). The `decisions` skill prints `params.text` and `params.target_url` for the person, who acts, then gives back the link. | the link the person gives back |
 | `set_status` | Set a Quiver object's status: `update_artifact_status(artifact_id, status)` with `params.artifact_id` and `params.status` (draft, review, approved, live, archived). | the artifact's URL |
-| `adapter` | Run one adapter operation. Params: `{ "mode": "adapter", "adapter": "<category>", "operation": "<an operation that category's adapters implement, per docs/ADAPTERS.md>", "payload": { } }`, with the payload filled in. The `decisions` skill calls the workspace's adapter for `params.adapter` with `params.operation` and `params.payload` exactly as shown in the decision's summary, and nothing else. | the URL the adapter returns (the record, sequence, send or pull request); for an operation that returns no URL (`transactional` returns `message_id`), the returned id |
+| `adapter` | Run one adapter operation. Params: `{ "mode": "adapter", "adapter": "<category>", "operation": "<an operation that category's adapters implement, per docs/ADAPTERS.md>", "payload": { } }`, with the payload filled in. The `decisions` skill calls the workspace's adapter for `params.adapter` with `params.operation` and `params.payload` exactly as shown in the decision's summary, and nothing else. | the URL the adapter returns (the record, sequence, send or pull request); for an operation that returns an id and no URL (`transactional` returns `message_id`), the decision's artifact URL with `note: "<operation> <id>"` |
 
 For `adapter`, the decision's `summary` shows the payload in full (every contact, field, recipient list or file the call touches), so a yes approves exactly that call. The skill raising it builds the payload completely before raising the decision; the carry-out never adds, drops or rewrites a field. `payload` is one input object for the operation, or an array of input objects for a batch of the same operation (a CRM sync, a list of upserts): a batch is called once per item, in order, and completes with the decision's artifact URL as `result_url` and a `note` with the counts (created, updated, failed) and the ids of failed items. A payload too large to show in the summary is split into several decisions.
+
+`result_url` is always an http(s) URL; Quiver rejects anything else. An id is never a `result_url`: it goes in `note`.
+
+An `adapter` action may also carry `"seen": { "source": "<run-state source>", "keys": ["<one key per payload item, in payload order>"] }`. After the calls, the `decisions` skill runs `mark_seen(params.seen.source, <the keys of the items whose call succeeded>)`, so the raising skill's next `last_seen` starts after what was written. `seen` is bookkeeping, not part of the payload: the summary names the source and the key count, and the payload comparison ignores it.
+
+Size limits. Quiver rejects a decision whose `summary` is over 10,000 characters, whose serialized `action` is over 10,000 characters, or whose `action.params` is over 16 KB serialized. Build each decision to stay under 9,000 characters of `summary`, 9,000 characters of serialized `action` and 14 KB of `action.params`. Measure the serialized size before `create_decision`. A batch that would go over is split into several decisions, each with its own `idempotency_key` (`<skill>:<artifact id>:batch-<n>`) and each showing only its own items. For CRM upserts that is about 20 to 25 records per decision.
 
 Any other `mode` under `action.skill: "decisions"` is an error: complete the decision with `error: "unknown action mode <mode>"`.
 
 ## 10. Nothing publishes without a completed decision
 
 No skill posts, publishes, sends, schedules, merges, spends or contacts anyone on its own. A skill drafts, saves and raises a decision. The action happens only when that decision is answered yes, and is carried out by the `decisions` skill in a session or by the agent's carry-out, which then completes the decision with the result URL.
+
+Spending under a cap the person set is the one standing approval. In onboarding the person may set a per-run cap in USD in the integrations config (`treg` `fields.cap_usd_per_run` for paid data through Treg, `ai-visibility` `fields.cap_usd_per_run` for runs on the workspace's model keys or paid Magister checks). A paid call whose estimate for the run is under that cap runs without a decision; the estimate, the cap and the actual cost go in the run's finding (`run_finished` `summary`) and in the output's coverage line. An estimate at or over the cap, or any paid call with no cap set, raises a `yes_no` decision first, naming the estimate, the calls and the cap (or "No per-run cap is set."), and the paid calls run only on its yes. A skill never sets or raises a cap.
 
 ## 11. Memory
 
@@ -203,7 +211,7 @@ Research entries have no tags, status or ticket fields. A feedback record is a r
 feedback; status: new; ticket: none; theme: webhook-retries
 ```
 
-`status` is `new`, `routed` or `closed`; `ticket` is the tracker issue URL or `none`; `theme` is a lowercase slug. Find feedback records with `list_research_entries(product_signal: true)` and parse `product_note`; a record whose note does not start with `feedback;` is not a feedback record. Change routing state with `update_research_entry(id, product_note: "<the whole new line>")` only. Never send `raw_notes` in an update: it replaces the notes wholesale.
+`status` is `new`, `routed` or `closed`; `ticket` is the tracker issue URL or `none`; `theme` is a lowercase slug. Find feedback records with `list_research_entries(product_signal: true, limit: 200)`. It returns a JSON array of rows, newest first (by `createdAt`), with camelCase keys: `id`, `title`, `sourceType`, `contactName`, `contactCompany`, `contactSegment`, `contactStage`, `researchDate`, `rawNotes`, `summary`, `themes`, `sentiment`, `productSignal`, `productNote`, `campaignId`, `createdAt`, `updatedAt`, plus `campaign` and `_count.quotes`. Parse `productNote`; a row whose `productNote` does not start with `feedback;` is not a feedback record. `limit` defaults to 20 and there is no offset or cursor: when a call returns exactly `limit` rows, call again with `limit` doubled, and repeat while a call returns exactly `limit` rows, before any dedupe or "already routed" check. Parameters are snake_case (`product_signal`, `product_note`); returned keys are camelCase. Change routing state with `update_research_entry(id, product_note: "<the whole new line>")` only. Never send `raw_notes` in an update: it replaces the notes wholesale.
 
 `create_task`: `title` (imperative), `description`, `priority` (high, medium, low), `due_date`, `assignee_id`.
 
@@ -225,7 +233,7 @@ feedback; status: new; ticket: none; theme: webhook-retries
 }
 ```
 
-`score` is the rubric score out of 10. `pick_one` adds `"options": [{ "key": "delivery-you-can-see", "label": "Delivery you can see" }, { "key": "the-webhook-layer", "label": "The webhook layer" }]` (keys are lowercase slugs) and `recommend` names one key. An answered `pick_one` comes back as `"answer": { "choice": "pick", "text": "<key>" }`; an `answer` decision as `{ "choice": "text", "text": "..." }`; `yes_with_changes` as `{ "choice": "yes_with_changes", "note": "..." }`. `complete_decision`: `{ "id": "d_41", "result_url": "https://..." }` or `{ "id": "d_41", "error": "..." }`.
+`score` is the rubric score out of 10. `pick_one` adds `"options": [{ "key": "delivery-you-can-see", "label": "Delivery you can see" }, { "key": "the-webhook-layer", "label": "The webhook layer" }]` (keys are lowercase slugs) and `recommend` names one key. An answered `pick_one` comes back as `"answer": { "choice": "pick", "text": "<key>" }`; an `answer` decision as `{ "choice": "text", "text": "..." }`; `yes_with_changes` as `{ "choice": "yes_with_changes", "note": "..." }`. `complete_decision`: `{ "id": "d_41", "result_url": "https://..." }` or `{ "id": "d_41", "error": "..." }`, with an optional `note`. `result_url` must start with `http://` or `https://`. An operation that returns an id and no URL completes as `{ "id": "d_41", "result_url": "<the decision's artifact URL>", "note": "transactional msg_7f2c" }`.
 
 `recall`: `{ "query": "...", "scope": "me", "limit": 5 }`. `remember`: `{ "fact": "...", "scope": "me", "source": "artemis:<skill>", "tags": ["..."] }`.
 
