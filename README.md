@@ -31,10 +31,17 @@ It works in Claude chat, Cowork and Claude Code. The [Artemis agent](https://git
 
 **1. Install the plugin.**
 
-In Claude Code:
+In Claude Code 2.1.275 or later:
 
 ```
 /plugin install artemis --marketplace tessak22/artemis
+```
+
+On older versions, add the marketplace first:
+
+```
+/plugin marketplace add tessak22/artemis
+/plugin install artemis@artemis
 ```
 
 In Claude chat or Cowork, add `https://github.com/tessak22/artemis` as a plugin marketplace in the plugin settings, then install `artemis`.
@@ -56,7 +63,7 @@ To use your workspace's own URL instead, add `https://<your-workspace>.quivergtm
 
 It checks the connection, drafts your context from your website if the workspace is empty, sets up your audiences, writes your voice from posts you love and posts you'd never publish, saves your first rubrics, maps the tools you've connected, and turns on decision notifications for Slack or email.
 
-From then on, each Cowork and Claude Code session opens with a short brief: what's due, decisions waiting for you, artifacts in review, context proposals, and what the agent did last. In chat, type `/artemis:brief`.
+From then on, when a Cowork or Claude Code session starts, a hook asks Claude to run the brief: what's due, decisions waiting for you, artifacts in review, context proposals, and what the agent did last. In chat, where hooks don't run, type `/artemis:brief`.
 
 ## What a run looks like
 
