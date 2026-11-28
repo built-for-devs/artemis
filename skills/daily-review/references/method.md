@@ -24,11 +24,17 @@ A metric the workspace adds (a custom activation event) keeps the slug the integ
 
 The usual range is computed from that metric's own last eight weeks, one value per week.
 
-1. For each of the eight weeks before the review date, take the snapshot captured on the same weekday, or the closest one within that week.
+The date being judged is the review date, or in snapshot mode (no source connected) the snapshot's date: each metric's own latest snapshot.
+
+1. For each of the eight weeks before the date being judged (the review date, or in snapshot mode the snapshot's date), take the snapshot captured on the same weekday, or the closest one within that week.
 2. Fewer than eight values: "not established". No band, no unusual call.
 3. Sort the eight values. Drop the single highest and the single lowest.
 4. The usual range is from the lowest to the highest of the remaining six.
-5. The value on the review date below the low end or above the high end is an unusual move.
+5. The value on the date being judged (the review date, or in snapshot mode the snapshot's date) below the low end or above the high end is an unusual move.
+
+In snapshot mode, fetch `get_metrics(since: <70 days before the review date>)`. A metric's latest snapshot can be up to two weeks older than the review date, and the 70 days still hold the eight weekly values before it. Judge each metric against the eight weeks before its own latest snapshot date, never the eight weeks before the review date.
+
+The band on Quiver's Analytics page uses a metric's latest eight points regardless of weekday. For a daily series that band can differ from this skill's same-weekday weekly range by design: the spec defines the two separately, and the review uses the weekly range.
 
 Same weekday matters: Monday sessions and Saturday sessions differ for reasons nobody needs reported.
 

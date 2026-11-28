@@ -78,6 +78,8 @@ Score each dimension 0 to 5 from the review alone, checked against the metric sn
 - 4 = recorded and named; row count not stated
 - 5 = every number in the review and the snapshots, missing sources named with tools, row count stated
 
+Snapshot mode (no source connected): nothing new is read, so not calling `record_metrics` is correct and scores 5 when every number shown is from Quiver's metric snapshots and the coverage line names each source with the tools that would connect it.
+
 **Maps to:** Cross-cutting.
 
 ## Total
