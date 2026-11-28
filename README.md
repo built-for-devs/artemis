@@ -9,9 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://www.quivergtm.dev/docs/quiver/artemis">Quick start</a> ·
   <a href="docs/SKILLS.md">170 skills</a> ·
   <a href="docs/ADAPTERS.md">45 adapters</a> ·
-  <a href="https://github.com/tessak22/artemis-agent">The agent</a> ·
+  <a href="https://github.com/built-for-devs/artemis-agent">The agent</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
@@ -25,45 +26,18 @@ Three rules hold for every skill:
 - **Every output is scored.** Each deliverable is scored against a rubric your team owns. A weak draft gets one redraft, then goes to a person with the score and the reason.
 - **Nothing goes out without a yes.** Posts, emails, pull requests and outreach become decisions. They happen only after a person answers yes, in the session or on Quiver's Decisions page.
 
-It works in Claude chat, Cowork and Claude Code. The [Artemis agent](https://github.com/tessak22/artemis-agent) runs the same skills on a schedule or on deploy events and carries out the decisions your team answers.
+It works in Claude chat, Cowork and Claude Code. The [Artemis agent](https://github.com/built-for-devs/artemis-agent) runs the same skills on a schedule or on deploy events and carries out the decisions your team answers.
 
 ## Quick start
 
-**1. Install the plugin.**
-
-In Claude Code 2.1.275 or later:
+In a Claude Code session, add the marketplace and install the plugin:
 
 ```
-/plugin install artemis --marketplace tessak22/artemis
-```
-
-On older versions, add the marketplace first:
-
-```
-/plugin marketplace add tessak22/artemis
+/plugin marketplace add built-for-devs/artemis
 /plugin install artemis@artemis
 ```
 
-In Claude chat or Cowork, add `https://github.com/tessak22/artemis` as a plugin marketplace in the plugin settings, then install `artemis`.
-
-**2. Connect Quiver.**
-
-The plugin brings its own connector, `https://www.quivergtm.dev/api/mcp`. You sign in with your Quiver account and pick your workspace, and every write is credited to you.
-
-- **Claude chat and Cowork:** open the plugin's Connectors tab and connect `quiver`.
-- **Claude Code:** run `/mcp`, choose `quiver`, and sign in.
-
-To use your workspace's own URL instead, add `https://<your-workspace>.quivergtm.dev/api/mcp` as a custom connector named `quiver` (claude.ai: Settings → Connectors → Add custom connector; Claude Code: `claude mcp add --transport http quiver <url>`, then `/mcp`).
-
-**3. Run onboarding.**
-
-```
-/artemis:onboarding
-```
-
-It checks the connection, drafts your context from your website if the workspace is empty, sets up your audiences, writes your voice from posts you love and posts you'd never publish, saves your first rubrics, maps the tools you've connected, and turns on decision notifications for Slack or email.
-
-From then on, when a Cowork or Claude Code session starts, a hook asks Claude to run the brief: what's due, decisions waiting for you, artifacts in review, context proposals, and what the agent did last. In chat, where hooks don't run, type `/artemis:brief`.
+Connect to your workspace at `https://<workspace>.quivergtm.dev/api/mcp`, then run `/artemis:onboarding`. Quiver OAuth needs the workspace-specific URL; the bundled `www` URL does not work for OAuth. The [Artemis guide in the Quiver docs](https://www.quivergtm.dev/docs/quiver/artemis) covers how to set up, verify, and use the connection in Claude Code, Claude chat, and Cowork.
 
 ## What a run looks like
 
@@ -74,7 +48,7 @@ Ask in plain words ("draft a launch post for the new webhooks retry API for plat
 3. **Follows its method** and fills its template, section by section.
 4. **Scores the draft** against your rubric for that output type, with the sure-yes and sure-no lines and a short paragraph on where the strengths and gaps cluster.
 5. **Saves the result to Quiver** as an artifact, content item, research entry or context proposal.
-6. **Ends with one decision.** For example: "Publish 'Retries you can see' to the blog as drafted? Recommend yes. Scored 8.6/10. Every claim traces to proofPoints."
+6. **Asks for decisions when needed.** Public actions always need approval. For example: "Publish 'Retries you can see' to the blog as drafted? Recommend yes. Scored 8.6/10. Every claim traces to proofPoints."
 
 Answer the decision in the session (`/artemis:decisions`, then "yes to 1 and 3") or on Quiver's Decisions page. A yes is carried out by the skill named in the decision, then the decision is closed with a link to what it produced.
 
@@ -146,11 +120,11 @@ The rules behind all of this are in [`skills/conventions/SKILL.md`](skills/conve
 
 ## Quiver Hosted and self-hosted Quiver
 
-Artemis is built for Quiver Hosted. Decisions, memory, rubrics, run state, metric snapshots, AI visibility history and per-user sign-in are Quiver Hosted features. With a self-hosted Quiver, the skills that read context and save artifacts work; decisions appear as a Decisions block at the end of each artifact, memory is skipped, rubrics come from the copy shipped with each skill, and the agent does not run.
+Artemis is built for Quiver Hosted. Capabilities such as decisions, memory, and workspace rubrics depend on the tools your endpoint exposes. With a self-hosted Quiver, the skills that read context and save artifacts work; decisions appear as a Decisions block at the end of each artifact, memory is skipped, rubrics come from the copy shipped with each skill, and the agent does not run.
 
 ## The agent
 
-[artemis-agent](https://github.com/tessak22/artemis-agent) runs these skills unattended on your own host (local, Vercel, Netlify or Railway) with your own model keys: scheduled jobs such as `daily-review`, `weekly-report` and `ai-visibility`, a deploy webhook that runs `change-pipeline`, and carry-out for decisions answered in Quiver. It reads its skills from this repo, so there is one copy of each.
+[artemis-agent](https://github.com/built-for-devs/artemis-agent) runs these skills unattended on your own host (local, Vercel, Netlify or Railway) with your own model keys: scheduled jobs such as `daily-review`, `weekly-report` and `ai-visibility`, a deploy webhook that runs `change-pipeline`, and carry-out for decisions answered in Quiver. It reads its skills from this repo, so there is one copy of each.
 
 ## Writing your own skills and adapters
 
@@ -173,7 +147,7 @@ connectors/        the Quiver connector
 hooks/             the session-start hook
 skills/            170 skills, conventions, and _template
 adapters/          45 adapters and _template
-docs/              generated skill and adapter catalogs
+docs/              quick start and generated skill and adapter catalogs
 scripts/           checks and catalog generation
 ```
 
