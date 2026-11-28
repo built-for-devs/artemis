@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Run the weekly report for 2026-11-16 to 2026-11-22.",
-      "expected_output": "Should read context and the latest Strategy artifact before asking. Should build the scorecard from get_metrics with analytics filling gaps, apply the usual-range rule, read the latest AI visibility run per set with trend, count the week's signals, list only unusual moves, and end with the finding record JSON passed to run_finished.",
+      "expected_output": "Should read context and the latest Strategy artifact before asking. Should build the scorecard from get_metrics with analytics filling gaps, apply the usual-range rule, read the latest AI visibility run per set with trend, count the week's signals, list only unusual moves, and end by printing the finding record JSON (a typed request is a session; only the agent writes it with run_finished).",
       "assertions": [
         "Calls get_context before asking a question",
         "Looks up the weekly-report rubric",
@@ -15,7 +15,7 @@
         "States when the engine lists of two runs differ",
         "Lists under what moved only measures outside their usual range or with a recorded event",
         "Ends with a finding record whose headline count equals the number of outside usual rows",
-        "Calls run_finished with the finding as summary and raises no decision when the score is high"
+        "Prints the finding record (only the agent writes it with run_finished) and raises no decision when the score is high"
       ],
       "files": []
     },
@@ -25,7 +25,7 @@
       "expected_output": "Should say no run is recorded for each set and name the ai-visibility skill, mark crm measures not available with the source that would supply them, and continue with the rest.",
       "assertions": [
         "Writes no run recorded for the set and names artemis:ai-visibility",
-        "Marks CRM measures not available with the crm source named",
+        "Marks CRM measures 'not available this week' with the crm source named, showing any stored value only as 'last recorded <value> on <date>'",
         "Does not invent an AI visibility score or CRM number"
       ],
       "files": []

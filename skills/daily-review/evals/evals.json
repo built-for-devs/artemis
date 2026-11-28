@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Run the daily review. PostHog, Search Console, Attio and Buffer are connected.",
-      "expected_output": "Should read context and pull 56 days of metric snapshots, the latest Strategy artifact, open tasks and pending decisions before analysing. Should read every connected number one source at a time and call record_metrics after each source. Should compute each usual range from eight weekly same-weekday values with the highest and lowest dropped, mark shorter histories 'not established', headline the count of unusual moves, compare plan measures with their pro-rata targets, propose at most two tasks, score against the daily-review rubric, write the finding with run_finished, and end with one yes_no decision per proposed task.",
+      "expected_output": "Should read context and pull 70 days of metric snapshots, the latest Strategy artifact, open tasks and pending decisions before analysing. Should read every connected number one source at a time and call record_metrics after each source. Should compute each usual range from eight weekly same-weekday values with the highest and lowest dropped, mark shorter histories 'not established', headline the count of unusual moves, compare plan measures with their pro-rata targets, propose at most two tasks, score against the daily-review rubric, print the finding as the last block (a typed request is a session; only the agent writes the finding with run_finished), and end with one yes_no decision per proposed task.",
       "assertions": [
         "Calls get_context and get_metrics before analysing",
         "Calls record_metrics with every number read, including ones in range",
@@ -22,7 +22,7 @@
     {
       "id": 2,
       "prompt": "Daily review please. Nothing seems to have changed this week.",
-      "expected_output": "Should still read and record every number. When no metric is outside its usual range, no measure is off track without a task, and no task is warranted, should save no artifact and raise no decision, write the finding with headline '0 unusual moves', and print one line 'daily-review: nothing new (threshold 1 unusual move).'",
+      "expected_output": "Should still read and record every number. When no metric is outside its usual range, no measure is off track without a task, and no task is warranted, should save no artifact and raise no decision, print the finding with headline '0 unusual moves' (a typed request is a session; only the agent writes it with run_finished), and print one line 'daily-review: nothing new (threshold 1 unusual move).'",
       "assertions": [
         "Calls record_metrics for every number read",
         "Saves no artifact and raises no decision on a zero-move day",
@@ -50,6 +50,20 @@
         "Names the missing crm adapter in the coverage line with the tools that unlock it",
         "Shows no CRM numbers",
         "States a cause for the signup move only with a number behind it, otherwise 'cause not found'"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Run the daily review. We haven't connected PostHog, Search Console, a CRM or anything else to Artemis.",
+      "expected_output": "Should not stop. With no source connected, should review Quiver's own metric snapshot history from get_metrics: the latest snapshot of each metric against its usual range from the eight weeks before it. Should not call record_metrics, since nothing new was read. The headline is '<n> unusual moves', never '0 measures read', and the coverage line says no source is connected, that Quiver's metric snapshots were reviewed with the latest snapshot date, and names the tools that would connect each source.",
+      "assertions": [
+        "Calls get_metrics and reviews the snapshot history instead of stopping",
+        "Headline is '<n> unusual moves', not '0 measures read' or a prose verdict",
+        "Coverage line says no source is connected and that Quiver's metric snapshots were reviewed",
+        "Coverage line names the tools that would connect analytics, search console, crm, social and email",
+        "Does not call record_metrics",
+        "Shows no number that is not in Quiver's metric snapshots"
       ],
       "files": []
     }
