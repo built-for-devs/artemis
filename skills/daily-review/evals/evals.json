@@ -52,6 +52,20 @@
         "States a cause for the signup move only with a number behind it, otherwise 'cause not found'"
       ],
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Run the daily review. We haven't connected PostHog, Search Console, a CRM or anything else to Artemis.",
+      "expected_output": "Should not stop. With no source connected, should review Quiver's own metric snapshot history from get_metrics: the latest snapshot of each metric against its usual range from the eight weeks before it. Should not call record_metrics, since nothing new was read. The headline is '<n> unusual moves', never '0 measures read', and the coverage line says no source is connected, that Quiver's metric snapshots were reviewed with the latest snapshot date, and names the tools that would connect each source.",
+      "assertions": [
+        "Calls get_metrics and reviews the snapshot history instead of stopping",
+        "Headline is '<n> unusual moves', not '0 measures read' or a prose verdict",
+        "Coverage line says no source is connected and that Quiver's metric snapshots were reviewed",
+        "Coverage line names the tools that would connect analytics, search console, crm, social and email",
+        "Does not call record_metrics",
+        "Shows no number that is not in Quiver's metric snapshots"
+      ],
+      "files": []
     }
   ]
 }

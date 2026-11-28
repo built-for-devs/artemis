@@ -1,0 +1,15 @@
+{
+  "_note": "No source is connected: no analytics, search console, CRM or social mapping, and no AI visibility set. Quiver still holds ten weeks of metric snapshots.",
+  "_analytics": false,
+  "_search_console": false,
+  "integrations": {
+    "analytics": null,
+    "search_console": null,
+    "crm": null,
+    "social": null
+  },
+  "context": {
+    "aiVisibility": null
+  },
+  "visibilityRuns": []
+}

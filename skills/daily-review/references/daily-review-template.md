@@ -73,7 +73,7 @@ The skeleton for a daily review that has something to report. A silent day produ
 
 - **Purpose:** the reader sees what was read and what was missing.
 - **Length:** 15 to 80 words.
-- **Structure:** one paragraph: sources read with metric counts, sources not connected with the tool that would unlock each, the number of rows written with `record_metrics`.
+- **Structure:** one paragraph: sources read with metric counts, sources not connected with the tool that would unlock each, the number of rows written with `record_metrics`. With no source connected, it opens "No source connected: reviewed Quiver's metric snapshots, latest <YYYY-MM-DD>." (see `method.md`, "Coverage").
 - **Voice notes:** one sentence per missing source.
 
 ## Open decisions

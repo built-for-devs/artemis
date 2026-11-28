@@ -94,4 +94,23 @@ Every run, including a failed or silent one, ends with this record. In the agent
 - `noted` carries every number read, with its delta since the previous snapshot and its range: `usual`, `unusual` or `not established`.
 - `failed_step` names the step and error when the run failed ("read analytics: 401"), else `null`.
 - A silent run has `produced: []` and still a headline: "0 unusual moves".
-- A run that stopped before reading any number has the headline "0 measures read".
+- A missing or failed source never changes the headline. It is named in the coverage line, and a failed call is also named in `failed_step`.
+- A run with no source connected reviews Quiver's metric snapshots and still has a count headline, for example "1 unusual move".
+
+## Coverage
+
+One line, every run. Sources read with their metric counts, each source not read with what would connect it, and the number of rows written with `record_metrics`.
+
+| Source | Not read: connect |
+|---|---|
+| analytics | PostHog, GA4 or Plausible |
+| search-console | Google Search Console |
+| ai-visibility | a prompt set: run `artemis:ai-visibility` (or connect Magister) |
+| crm | Attio, HubSpot, Folk, Airtable or Notion |
+| social | Buffer, LinkedIn, X or Typefully |
+| email | Resend, Loops or Customer.io |
+
+Examples:
+
+- Some sources: "Read: analytics (4 metrics), search console (3), visibility (1). CRM not read: connect Attio, HubSpot, Folk, Airtable or Notion. Social not read: connect Buffer, LinkedIn, X or Typefully. Email not read: connect Resend, Loops or Customer.io. `record_metrics` wrote 8 rows."
+- No source: "No source connected: reviewed Quiver's metric snapshots, latest 2026-11-23 (11 metrics). Connect PostHog, GA4 or Plausible for analytics, Google Search Console for search, Attio or HubSpot for CRM, Buffer for social and Resend for email to read fresh numbers. `record_metrics` wrote 0 rows."
