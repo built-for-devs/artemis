@@ -1,0 +1,2877 @@
+{
+  "_note": "A quiet day: ten weeks of analytics (daily, with 7d sums that match), search console, social, CRM, email and AI visibility numbers that all sit inside their usual ranges; sign-ups and search clicks on pace for the Strategy artifact's measures; no task overdue. The correct answer is 0 unusual moves.",
+  "metrics": [
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 804,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-18T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 3,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-18T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 554,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 3,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 538,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-20T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 1,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-20T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 866,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-21T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-21T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 856,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 822,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-23T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-23T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 816,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 782,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-25T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-25T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 561,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 3,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 515,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-27T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 2,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-27T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 868,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-28T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-28T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 880,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 873,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-09-30T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-09-30T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 819,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 780,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-02T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-02T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 552,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-03T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 2,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-03T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 527,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-04T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 3,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-04T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 867,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 888,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-06T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 6,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-06T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 833,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-07T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-07T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 832,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 758,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-09T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-09T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 548,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-10T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 1,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-10T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 498,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-11T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 3,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-11T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 858,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 836,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-13T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-13T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 859,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-14T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-14T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 851,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 766,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-16T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 3,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-16T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 588,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-17T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 3,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-17T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 524,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-18T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 3,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-18T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 855,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 881,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-20T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-20T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 858,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-21T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 6,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-21T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 857,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 759,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-23T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-23T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 549,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 3,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 496,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-25T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 1,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-25T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 856,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 6,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 834,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-27T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-27T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 877,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-28T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-28T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 854,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 793,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-30T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-30T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 551,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-10-31T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 1,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-10-31T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 520,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 2,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 845,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-02T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-02T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 836,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-03T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 6,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-03T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 842,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-04T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-04T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 827,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 770,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-06T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-06T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 569,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-07T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 1,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-07T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 530,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 2,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 868,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-09T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 6,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-09T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 843,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-10T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 6,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-10T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 855,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-11T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-11T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 830,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 778,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-13T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-13T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 585,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-14T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 3,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-14T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 523,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 2,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 826,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-16T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-16T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 833,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-17T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 6,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-17T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 871,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-18T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-18T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 858,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 6,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 770,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-20T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-20T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 552,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-21T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 2,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-21T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 520,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 2,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 856,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-23T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-23T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 836,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 858,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-25T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 5,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-25T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_day",
+      "value": 832,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 4,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_7d",
+      "value": 5256,
+      "unit": "sessions",
+      "period": "7d",
+      "captured_at": "2026-09-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_7d",
+      "value": 26,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-09-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_7d",
+      "value": 5298,
+      "unit": "sessions",
+      "period": "7d",
+      "captured_at": "2026-10-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_7d",
+      "value": 26,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-10-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_7d",
+      "value": 5279,
+      "unit": "sessions",
+      "period": "7d",
+      "captured_at": "2026-10-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_7d",
+      "value": 29,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-10-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_7d",
+      "value": 5208,
+      "unit": "sessions",
+      "period": "7d",
+      "captured_at": "2026-10-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_7d",
+      "value": 26,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-10-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_7d",
+      "value": 5329,
+      "unit": "sessions",
+      "period": "7d",
+      "captured_at": "2026-10-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_7d",
+      "value": 28,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-10-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_7d",
+      "value": 5225,
+      "unit": "sessions",
+      "period": "7d",
+      "captured_at": "2026-10-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_7d",
+      "value": 28,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-10-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_7d",
+      "value": 5214,
+      "unit": "sessions",
+      "period": "7d",
+      "captured_at": "2026-11-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_7d",
+      "value": 27,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-11-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_7d",
+      "value": 5265,
+      "unit": "sessions",
+      "period": "7d",
+      "captured_at": "2026-11-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_7d",
+      "value": 27,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-11-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_7d",
+      "value": 5274,
+      "unit": "sessions",
+      "period": "7d",
+      "captured_at": "2026-11-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_7d",
+      "value": 31,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-11-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_7d",
+      "value": 5224,
+      "unit": "sessions",
+      "period": "7d",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_7d",
+      "value": 26,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1420,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-09-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_7d",
+      "value": 44000,
+      "unit": "impressions",
+      "period": "7d",
+      "captured_at": "2026-09-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3450,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-09-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2340,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-09-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunities_created_7d",
+      "value": 4,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-09-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "newsletter_subscribers",
+      "value": 2600,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "2026-09-24T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1444,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-10-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_7d",
+      "value": 44480,
+      "unit": "impressions",
+      "period": "7d",
+      "captured_at": "2026-10-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3462,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-10-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2352,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-10-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunities_created_7d",
+      "value": 5,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-10-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "newsletter_subscribers",
+      "value": 2612,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "2026-10-01T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1402,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-10-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_7d",
+      "value": 43640,
+      "unit": "impressions",
+      "period": "7d",
+      "captured_at": "2026-10-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3441,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-10-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2331,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-10-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunities_created_7d",
+      "value": 4,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-10-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "newsletter_subscribers",
+      "value": 2591,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "2026-10-08T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1432,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-10-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_7d",
+      "value": 44240,
+      "unit": "impressions",
+      "period": "7d",
+      "captured_at": "2026-10-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3456,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-10-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2346,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-10-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunities_created_7d",
+      "value": 3,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-10-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "newsletter_subscribers",
+      "value": 2606,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "2026-10-15T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1392,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-10-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_7d",
+      "value": 43440,
+      "unit": "impressions",
+      "period": "7d",
+      "captured_at": "2026-10-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3436,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-10-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2326,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-10-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunities_created_7d",
+      "value": 4,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-10-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "newsletter_subscribers",
+      "value": 2586,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "2026-10-22T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1426,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-10-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_7d",
+      "value": 44120,
+      "unit": "impressions",
+      "period": "7d",
+      "captured_at": "2026-10-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3453,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-10-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2343,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-10-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunities_created_7d",
+      "value": 5,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-10-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "newsletter_subscribers",
+      "value": 2603,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "2026-10-29T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1412,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-11-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_7d",
+      "value": 43840,
+      "unit": "impressions",
+      "period": "7d",
+      "captured_at": "2026-11-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3446,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-11-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2336,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-11-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunities_created_7d",
+      "value": 4,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-11-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "newsletter_subscribers",
+      "value": 2596,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "2026-11-05T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1440,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-11-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_7d",
+      "value": 44400,
+      "unit": "impressions",
+      "period": "7d",
+      "captured_at": "2026-11-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3460,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-11-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2350,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-11-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunities_created_7d",
+      "value": 4,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-11-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "newsletter_subscribers",
+      "value": 2610,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "2026-11-12T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1406,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-11-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_7d",
+      "value": 43720,
+      "unit": "impressions",
+      "period": "7d",
+      "captured_at": "2026-11-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3443,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-11-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2333,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-11-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunities_created_7d",
+      "value": 3,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-11-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "newsletter_subscribers",
+      "value": 2593,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "2026-11-19T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1420,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_7d",
+      "value": 44000,
+      "unit": "impressions",
+      "period": "7d",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3450,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2340,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunities_created_7d",
+      "value": 4,
+      "unit": "count",
+      "period": "7d",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "newsletter_subscribers",
+      "value": 2600,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 36.8,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "2026-10-05T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.4,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "2026-10-12T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.0,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "2026-10-19T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.6,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "2026-10-26T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 36.9,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "2026-11-02T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.3,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "2026-11-09T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.8,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "2026-11-16T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.2,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "2026-11-23T07:18:00.000Z",
+      "run_id": null
+    }
+  ],
+  "visibilityRuns": [
+    {
+      "id": "vrun_1",
+      "set": "webhook-delivery",
+      "started_at": "2026-10-05T07:00:00.000Z",
+      "finished_at": "2026-10-05T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_mode",
+          "why": "AI Mode not run before the Treg path was added"
+        }
+      ],
+      "prompts_run": 48,
+      "prompts_answered": 45,
+      "score": 36.8,
+      "named_in": {
+        "total": {
+          "named": 11,
+          "of": 45
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 2,
+            "of": 11
+          },
+          "claude": {
+            "named": 2,
+            "of": 11
+          },
+          "gemini": {
+            "named": 2,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 2,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 3,
+            "of": 22
+          },
+          "comparison": {
+            "named": 3,
+            "of": 15
+          },
+          "branded": {
+            "named": 5,
+            "of": 8
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.41,
+        "Relaywire": 0.25,
+        "Pipewell": 0.18,
+        "Eventgate": 0.12
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 4,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.576
+    },
+    {
+      "id": "vrun_2",
+      "set": "webhook-delivery",
+      "started_at": "2026-10-12T07:00:00.000Z",
+      "finished_at": "2026-10-12T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_mode",
+          "why": "AI Mode not run before the Treg path was added"
+        }
+      ],
+      "prompts_run": 48,
+      "prompts_answered": 45,
+      "score": 37.4,
+      "named_in": {
+        "total": {
+          "named": 11,
+          "of": 45
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 2,
+            "of": 11
+          },
+          "claude": {
+            "named": 2,
+            "of": 11
+          },
+          "gemini": {
+            "named": 2,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 2,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 3,
+            "of": 22
+          },
+          "comparison": {
+            "named": 3,
+            "of": 15
+          },
+          "branded": {
+            "named": 5,
+            "of": 8
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.40499999999999997,
+        "Relaywire": 0.26,
+        "Pipewell": 0.18,
+        "Eventgate": 0.124
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 4,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.576
+    },
+    {
+      "id": "vrun_3",
+      "set": "webhook-delivery",
+      "started_at": "2026-10-19T07:00:00.000Z",
+      "finished_at": "2026-10-19T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_mode",
+          "why": "AI Mode not run before the Treg path was added"
+        }
+      ],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 37.0,
+      "named_in": {
+        "total": {
+          "named": 15,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 5,
+            "of": 28
+          },
+          "comparison": {
+            "named": 5,
+            "of": 19
+          },
+          "branded": {
+            "named": 5,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.39999999999999997,
+        "Relaywire": 0.27,
+        "Pipewell": 0.18,
+        "Eventgate": 0.128
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    },
+    {
+      "id": "vrun_4",
+      "set": "webhook-delivery",
+      "started_at": "2026-10-26T07:00:00.000Z",
+      "finished_at": "2026-10-26T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_mode",
+          "why": "AI Mode not run before the Treg path was added"
+        }
+      ],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 37.6,
+      "named_in": {
+        "total": {
+          "named": 15,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 5,
+            "of": 28
+          },
+          "comparison": {
+            "named": 5,
+            "of": 19
+          },
+          "branded": {
+            "named": 5,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.39499999999999996,
+        "Relaywire": 0.28,
+        "Pipewell": 0.18,
+        "Eventgate": 0.132
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    },
+    {
+      "id": "vrun_5",
+      "set": "webhook-delivery",
+      "started_at": "2026-11-02T07:00:00.000Z",
+      "finished_at": "2026-11-02T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 36.9,
+      "named_in": {
+        "total": {
+          "named": 16,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 5,
+            "of": 28
+          },
+          "comparison": {
+            "named": 5,
+            "of": 19
+          },
+          "branded": {
+            "named": 6,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.38999999999999996,
+        "Relaywire": 0.29,
+        "Pipewell": 0.18,
+        "Eventgate": 0.136
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    },
+    {
+      "id": "vrun_6",
+      "set": "webhook-delivery",
+      "started_at": "2026-11-09T07:00:00.000Z",
+      "finished_at": "2026-11-09T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 37.3,
+      "named_in": {
+        "total": {
+          "named": 17,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 5,
+            "of": 28
+          },
+          "comparison": {
+            "named": 5,
+            "of": 19
+          },
+          "branded": {
+            "named": 7,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.38499999999999995,
+        "Relaywire": 0.3,
+        "Pipewell": 0.18,
+        "Eventgate": 0.13999999999999999
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    },
+    {
+      "id": "vrun_7",
+      "set": "webhook-delivery",
+      "started_at": "2026-11-16T07:00:00.000Z",
+      "finished_at": "2026-11-16T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 37.8,
+      "named_in": {
+        "total": {
+          "named": 17,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 5,
+            "of": 28
+          },
+          "comparison": {
+            "named": 5,
+            "of": 19
+          },
+          "branded": {
+            "named": 7,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.38,
+        "Relaywire": 0.31,
+        "Pipewell": 0.18,
+        "Eventgate": 0.144
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    },
+    {
+      "id": "vrun_8",
+      "set": "webhook-delivery",
+      "started_at": "2026-11-23T07:00:00.000Z",
+      "finished_at": "2026-11-23T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 37.2,
+      "named_in": {
+        "total": {
+          "named": 18,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 6,
+            "of": 28
+          },
+          "comparison": {
+            "named": 6,
+            "of": 19
+          },
+          "branded": {
+            "named": 6,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.375,
+        "Relaywire": 0.32,
+        "Pipewell": 0.18,
+        "Eventgate": 0.148
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task_1",
+      "orgId": "org_relaywire",
+      "title": "Source the 'ten-minute setup' claim with a timed walkthrough",
+      "description": "Proof point needed before the Replay launch post goes out.",
+      "status": "todo",
+      "priority": "high",
+      "source": "mcp",
+      "dueDate": "2026-12-04T23:59:59.999Z",
+      "completedAt": null,
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": "cmp_replay",
+      "artifactId": null,
+      "contentPieceId": null,
+      "researchEntryId": null,
+      "sessionId": null,
+      "createdAt": "2026-11-18T10:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "id": "task_2",
+      "orgId": "org_relaywire",
+      "title": "Confirm the two partner newsletters for the Replay launch",
+      "description": null,
+      "status": "in_progress",
+      "priority": "medium",
+      "source": "mcp",
+      "dueDate": "2026-11-28T23:59:59.999Z",
+      "completedAt": null,
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": "cmp_replay",
+      "artifactId": "art_102",
+      "contentPieceId": null,
+      "researchEntryId": null,
+      "sessionId": null,
+      "createdAt": "2026-11-18T10:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "id": "task_3",
+      "orgId": "org_relaywire",
+      "title": "Log November results for the Hookstack comparison page",
+      "description": null,
+      "status": "todo",
+      "priority": "medium",
+      "source": "mcp",
+      "dueDate": "2026-11-30T23:59:59.999Z",
+      "completedAt": null,
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": "cmp_hookstack",
+      "artifactId": "art_202",
+      "contentPieceId": null,
+      "researchEntryId": null,
+      "sessionId": null,
+      "createdAt": "2026-11-18T10:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "id": "task_4",
+      "orgId": "org_relaywire",
+      "title": "Refresh the ordering post's benchmark section",
+      "description": "Agent finished; numbers from the October status export.",
+      "status": "review",
+      "priority": "low",
+      "source": "mcp",
+      "dueDate": "2026-12-02T23:59:59.999Z",
+      "completedAt": null,
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": "cmp_incident",
+      "artifactId": null,
+      "contentPieceId": null,
+      "researchEntryId": null,
+      "sessionId": null,
+      "createdAt": "2026-11-18T10:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "id": "task_5",
+      "orgId": "org_relaywire",
+      "title": "File the Lattice API interview as a product signal",
+      "description": null,
+      "status": "done",
+      "priority": "low",
+      "source": "mcp",
+      "dueDate": "2026-11-10T23:59:59.999Z",
+      "completedAt": "2026-11-09T15:00:00.000Z",
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": null,
+      "artifactId": null,
+      "contentPieceId": null,
+      "researchEntryId": "r_9",
+      "sessionId": null,
+      "createdAt": "2026-11-18T10:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    }
+  ]
+}
