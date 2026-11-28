@@ -38,7 +38,7 @@ Load `references/method.md` for the qualification test, the reply rules and the 
 6. **Draft replies.** For each reply-worthy thread, draft a reply in `brandVoice`: answer the question first, say who is writing and the affiliation, mention the product only when it answers what was asked, and link only when asked or when the page is the answer. Claims come from `proofPoints`. Drafts for platforms the `social` adapter covers (LinkedIn, X) name the adapter; for the rest the draft is for the person to post.
 7. **Collect signals.** Across all items kept or dropped, note themes: repeated pains, competitor complaints, new vocabulary. Count distinct authors. The top three themes become research entries; others stay in the artifact.
 8. **Apply the silent rule.** If there are no reply-worthy threads and no theme with three or more distinct authors, the whole output is `listening: nothing new (threshold 1 reply-worthy thread or 3 authors on a theme).` No artifact, no decision. Still call `mark_seen` for what was read, and, in the agent, `run_finished`.
-9. **Save.** `save_research_entry` for up to three top signals, tagged `listening`. `save_artifact` for the Signals artifact.
+9. **Save.** `save_research_entry` for up to three top signals, `source_type: "social"` (or `"forum"` for forum threads), titled `Listening signal: <one line>`. Research entries have no tags; the title prefix finds it. `save_artifact` for the Signals artifact.
 10. **Decisions.** One decision per reply draft (below). Then `mark_seen("listening", [<mention ids>])` and, in the agent, `run_finished(run_id, status, cost, summary)`.
 
 ## Output

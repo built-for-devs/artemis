@@ -47,7 +47,7 @@ Load `references/method.md` for question rules, sample size and the analysis rul
 11. **Code the open answers.** Read all, cluster by theme, count authors per theme, keep verbatim quotes with the respondent's stated role.
 12. **Check hypotheses.** Supported, contradicted or silent, with the figure. Contradictions first.
 13. **Compare.** With the previous survey when one exists, only on questions asked the same way.
-14. **File.** `save_research_entry` with the themes, figures and quotes, tagged `developer-survey`. `create_task` for follow-ups. Context changes follow `research-ingest`'s threshold; propose via `propose_context_update` only when two independent sources support it, and the survey counts as one.
+14. **File.** `save_research_entry` with the themes, figures and quotes, `source_type: "survey"`, titled `Developer survey: <survey name> <YYYY-MM-DD>`. Research entries have no tags; the title prefix finds it. `create_task` for follow-ups. Context changes follow `research-ingest`'s threshold; propose via `propose_context_update` only when two independent sources support it, and the survey counts as one.
 
 ## Output
 

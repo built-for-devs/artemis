@@ -20,7 +20,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry, `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`.
 2. **Research and quotes.** `list_research_entries` for the client (interview transcripts, call notes) and `get_research_entry` on each. `list_quotes` for the client. The story is built from what the client said, with its source link.
-3. **Existing content.** `list_content(type: "case_study")` to avoid repeating a story and to match the workspace's structure. `list_artifacts(type: "social_content")` for earlier post sets in the same voice.
+3. **Existing content.** `list_content(content_type: "case_study")` to avoid repeating a story and to match the workspace's structure. `list_artifacts(type: "social_content")` for earlier post sets in the same voice.
 4. **Results.** Ask for the numbers unless a research entry holds them: each with its baseline, period, who measured it and whether the client has approved it.
 5. **Memory.** `recall(query: "case study", scope: "me")` and `recall(query: "case study", scope: "workspace")` when the memory tools exist.
 6. **Rubric.** Look up the workspace rubric for `case-study` (conventions, section 5). When there is none, offer the shipped one in `references/case-study-rubric.md`.
@@ -42,7 +42,7 @@ Load `references/method.md` for the results rules, the structure and the post-se
 ## Output
 
 - **Deliverable.** Follows `references/case-study-template.md`, every section in order and within its word range. Match the specificity of `references/example-plover.md`, not its lengths, channels or numbers.
-- **Becomes.** Two Quiver objects: the case study as `save_content(type: "case_study", title: "<Client>: <headline result>")`, and the three post sets as one artifact, `save_artifact(type: "social_content", title: "Case study posts: <client> <YYYY-MM-DD>", skill_used: "artemis:case-study", tags: ["artemis", "case-study", "<audience slug>"])`. A same-day rerun uses `update_content` and `update_artifact`.
+- **Becomes.** Two Quiver objects: the case study as `save_content(content_type: "case_study", title: "<Client>: <headline result>", body, tags: ["artemis", "case-study", "<audience slug>"])` (a draft), and the three post sets as one artifact, `save_artifact(type: "social_content", title: "Case study posts: <client> <YYYY-MM-DD>", skill_used: "artemis:case-study", tags: ["artemis", "case-study", "<audience slug>"])`. A same-day rerun uses `update_content` and `update_artifact`.
 - **Score.** Against the rubric, routed by conventions section 6.
 - **Ends with.** One `yes_no` decision: "Publish the <client> case study and its three post sets as drafted?", with the score, the biggest reason, and the evidence link (the research entry holding the client's approval or the interview). The decision is `no` while any named person, quote or number is pending approval.
 

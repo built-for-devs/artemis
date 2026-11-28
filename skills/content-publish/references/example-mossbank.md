@@ -56,7 +56,7 @@ Read back through the adapter:
 | Body equals the content record | yes | yes, after trimming trailing whitespace |
 | Branch | `artemis/pin-docs-to-release` | `artemis/pin-docs-to-release` |
 
-Decision D-2291 completed with the PR URL.
+Decision D-2291 completed with the PR URL. Content record not updated: the PR is open, so there is no live URL for `canonical_url` or `published_at`. When the PR is merged and the page is live, mark 'Pin your docs to a release' published in Quiver; no tool can set a piece's status.
 
 ## Open decisions
 

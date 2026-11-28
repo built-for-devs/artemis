@@ -44,7 +44,7 @@ Load `references/method.md` for the significance scale, the evidence grades and 
 ## Output
 
 - **Deliverable.** Follows `references/competitor-brief-template.md`, every section in order and within its word range. Match the specificity of `references/example-tallyhook.md`, not its lengths, competitors or numbers.
-- **Becomes.** One artifact: `save_artifact(type: "competitor_analysis", title: "Competitor brief: <competitor names or 'all watched'> <YYYY-MM-DD>", skill_used: "artemis:competitor-watch", tags: ["artemis", "competitor-watch", "<audience slug>"])`. A same-day rerun updates it with `update_artifact`. Changes worth keeping as evidence also become one `save_research_entry` each, tagged `competitor:<slug>` and `competitor-watch`.
+- **Becomes.** One artifact: `save_artifact(type: "competitor_analysis", title: "Competitor brief: <competitor names or 'all watched'> <YYYY-MM-DD>", skill_used: "artemis:competitor-watch", tags: ["artemis", "competitor-watch", "<audience slug>"])`. A same-day rerun updates it with `update_artifact`. Changes worth keeping as evidence also become one `save_research_entry` each, titled `Competitor change: <competitor name>: <one line> <YYYY-MM-DD>` (research entries have no tags; the title prefix finds it).
 - **Score.** Against the rubric, routed by conventions section 6. A brief that scores low is redrafted once; if it is still low, raise a decision with the score and the biggest reason.
 - **Ends with.** One `yes_no` decision per response: "Respond to Relaybox's move to per-event pricing by redrafting the pricing comparison page?", with the score, the recommendation, the reason and the evidence link (the competitor's own page). When there are no responses, end with the coverage line and no Decisions block.
 

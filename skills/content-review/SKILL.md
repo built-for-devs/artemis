@@ -19,7 +19,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only: `positioningStatement`, `productCategory`, the audience entry, `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`.
-2. **The piece.** A content id: `get_content`. Pasted text or a URL: use it as given and say it is not a Quiver record. When the piece is in Quiver, `list_content` for the same audience gives two or three published pieces to compare voice against.
+2. **The piece.** A content id: `get_content`. Pasted text or a URL: use it as given and say it is not a Quiver record. When the piece is in Quiver, `list_content(status: "published")`, then `get_content` on rows tagged with the same audience, gives two or three published pieces to compare voice against.
 3. **Memory.** `recall(query: "editorial review", scope: "me")` and `scope: "workspace"` when the memory tools exist: what this person always cuts or always keeps.
 4. **Rubric.** Look up the workspace rubric for `content-review` (conventions, section 5); otherwise offer the shipped one in `references/content-review-rubric.md`.
 5. **Questions.** Confirm the audience in one line. Ask only when the piece names no audience and context has several: "Which audience is this for?"

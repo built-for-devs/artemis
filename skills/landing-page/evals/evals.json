@@ -15,7 +15,7 @@
         "Calls create_task for each proof gap",
         "Provides title tag, meta description, slug, standalone sentence and events",
         "Scores against the landing-page rubric",
-        "Calls save_artifact with type landing_page and save_content with type landing_page",
+        "Calls save_artifact with type landing_page and save_content with content_type landing_page",
         "Ends with one decision of type yes_no whose action skill is content-publish"
       ],
       "files": []

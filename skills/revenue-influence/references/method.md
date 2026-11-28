@@ -28,16 +28,17 @@ Worked example: Opportunity O-1 (USD 40,000, won). Contact A read post P on 3 Ma
 
 ## Feedback join
 
-For each shipped item:
+For each shipped problem (a problem slug whose feedback records read `status: closed` with a ticket, and whose ticket a `feedback-close` artifact records as shipped):
 
 | Field | Source |
 |---|---|
-| Records | feedback records in the close-the-loop queue |
-| Accounts that asked | records matched to CRM companies by domain or email |
+| Records | feedback records from `list_research_entries(product_signal: true)` with that slug in `product_note` |
+| Ship date | the release date in the `feedback-close` artifact |
+| Accounts that asked | records' `contact_company` matched to CRM companies; records with none are counted as "no account on record" |
 | Open opportunities at ship date | CRM opportunities for those accounts with stage open on the ship date |
 | Since ship | won, lost, still open, with amounts |
 
-Only opportunities open on the ship date count. A deal won before the ship date is not associated with the item.
+`get_close_the_loop_queue` is not a feedback source: it lists live artifacts whose results are not logged, reported under the limits as missing content results. Only opportunities open on the ship date count. A deal won before the ship date is not associated with the item.
 
 ## Recorded readings
 

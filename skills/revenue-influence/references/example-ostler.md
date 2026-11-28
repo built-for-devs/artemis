@@ -52,7 +52,7 @@ Rows sum to 58 opportunities.
 | SCIM provisioning | 2026-09-30 | 6 | 5 | 5 | 2 | $180,000 | 1 ($64,000) | 1 |
 | Audit log export | 2026-10-21 | 4 | 4 | 3 | 1 | $72,000 | 0 | 0 |
 
-Lost deals in research tagged `win-loss` that name SCIM: 2 (research entries 31 and 38). Figures show association with the accounts that asked, not cause.
+Lost deals in `Win-loss: lost` research entries that name SCIM: 2 (research entries 31 and 38). Figures show association with the accounts that asked, not cause.
 
 ## 5. Gaps and limits
 

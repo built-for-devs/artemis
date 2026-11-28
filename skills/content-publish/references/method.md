@@ -26,6 +26,16 @@ Branch name: `artemis/<slug>`. Commit message: `docs: add <title>`, for every co
 
 The integrations config names the collection and the field for each of title, slug, description, body, tags. Create the entry with those fields. Entries are drafts unless `action.params.live` is `true`.
 
+## Recording a live piece
+
+Only a piece live at a public URL is recorded on the content record:
+
+```json
+{ "content_id": "cnt_91", "canonical_url": "https://mossbank.dev/blog/pin-docs-to-release", "published_at": "2026-11-27T15:04:00Z" }
+```
+
+That is the whole `update_content` call. It never carries a status; the person marks the piece published in the Quiver app.
+
 ## Reading back
 
 For a PR: list the changed files and compare their count and paths with the plan. For a CMS entry: fetch the entry and compare title, slug and body with the content record, character for character after trimming trailing whitespace.

@@ -65,7 +65,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 - 0 = Silent on exceptions.
 - 2 = Exceptions counted without cause.
 - 4 = Exceptions with class and reason; no task, or the guard result absent.
-- 5 = Exceptions by record id with class, reason and one task per class; every guard result shown; a tripped guard stops the write.
+- 5 = Exceptions by record id with class, reason and one task per class; every guard result shown; a tripped guard, a first sync or `auto_sync` off stops the write and raises the batch decisions.
 
 **Maps to:** Cross-cutting.
 
@@ -99,7 +99,7 @@ Any one of these present means the output is an automatic low:
 - States a figure, customer or quote not in context, research or a cited source.
 - Writes to a CRM field the mapping does not name.
 - Includes an email address or event payload in the report.
-- Writes after the size guard tripped without the confirmation input.
+- Writes on a first sync, after the size guard tripped, or with `auto_sync` off, without a decision answered yes.
 
 ## Shape
 

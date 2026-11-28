@@ -35,23 +35,24 @@ Load `references/method.md` for the checks, the PR and CMS mappings and the fail
    - The answer is a plain yes. `yes_with_changes` is not a yes: say the redraft belongs to `artemis:content-draft` and stop. A no does nothing.
    - `action.skill` is `content-publish`.
    - The content record has not changed since the decision was created. If it has, call `complete_decision(id, error: "content changed after the decision was created; redraft or re-raise the decision")` and stop.
-2. **Check the content.** The record has a title, a slug, a body and an audience. A record already carrying a published URL stops the run: `complete_decision(id, error: "content already published at <url>")`.
+2. **Check the content.** The record has a title, a slug and a body, and its tags name the audience. A record whose status is `published` or that already carries `published_at` stops the run: `complete_decision(id, error: "content already published at <canonical_url>")`.
 3. **Check the adapter.** Without a connected `publish` adapter, stop at this step and call `complete_decision(id, error: "no publish adapter connected")`. Say what unlocks it: a GitHub repo, the Quiver content API or Webflow, connected in the plugin settings.
 4. **Map the content.** For `pr`: the file path from the integrations config plus the slug (`<blog path>/<slug>.md`), front matter built from the content's front-matter fields, body unchanged. For `cms`: the collection and field mapping from the integrations config. Map text as it is. Never edit, shorten or "fix" the body at this step.
 5. **Refuse overwrites.** If the file path or the CMS entry slug already exists, stop with `complete_decision(id, error: "<path or slug> already exists")`. Updating an existing page is a different job and needs its own decision.
 6. **Publish.** For `pr`: a branch named `artemis/<slug>`, one commit, one pull request against the default branch. Open it; never merge it, never force-push. For `cms`: create the entry as a draft, and set it live only when `action.params.live` is `true`.
 7. **Verify.** Read back through the adapter: the PR's changed files are exactly the one content file (and any assets the content record lists), or the CMS entry's title, slug and body equal the record's. A mismatch is an error: report it in `complete_decision`, leave the PR or entry in place and name it.
-8. **Record.** `update_content` on the record with the PR or entry URL. Use the status values the record already uses; for a PR leave the status at its approved value, because an open PR is not published. For a live CMS entry set the published status. Never invent a status.
-9. **Complete.** `complete_decision(id, result_url: "<PR or entry URL>")`. A failure at any step above: `complete_decision(id, error: "<step>: <message>")`. Retry a failing adapter call at most twice before that.
+8. **Record.** Only when the piece is live at a public URL (a CMS entry set live, or a PR the adapter reads back as merged and deployed), call `update_content(content_id: "<id>", canonical_url: "<live url>", published_at: "<ISO 8601 time it went live>")`. An open PR or a draft CMS entry is not live: write nothing to the content record. Never send a status: `update_content` has no status parameter, and a piece's status moves only in the Quiver app.
+9. **Complete.** `complete_decision(id, result_url: "<live URL>")` for a live piece; `complete_decision(id, result_url: "<PR or draft entry URL>")` when the result is an open PR or a draft entry. A failure at any step above: `complete_decision(id, error: "<step>: <message>")`. Retry a failing adapter call at most twice before that.
+10. **Tell the person.** One line: "Mark '<title>' published in Quiver: no tool can set a piece's status." For an open PR or a draft entry, the line says the piece goes live when the PR is merged or the entry is set live, and that the person then marks it published in Quiver.
 
 When the agent runs this skill, `run_started("content-publish")` opens the run and `run_finished` closes it with the decision id in the summary.
 
 ## Output
 
 - **Deliverable.** A publish record, following `references/publish-record-template.md`: it is the PR description, or the CMS entry's notes, and it is printed in the session. Match the specificity of `references/example-mossbank.md`, not its paths or fields.
-- **Becomes.** No Quiver artifact. The writes are `update_content` on the content record and `complete_decision` on the decision.
+- **Becomes.** No Quiver artifact. The writes are `update_content(content_id, canonical_url, published_at)` on the content record when the piece is live, and `complete_decision` on the decision.
 - **Score.** None. The score was set by the skill that raised the decision; this skill copies it into the record.
-- **Ends with.** `complete_decision(id, result_url)` or `complete_decision(id, error)`, then one line: the result link or the error, and the coverage line (adapter used, checks passed).
+- **Ends with.** `complete_decision(id, result_url)` or `complete_decision(id, error)`, then one line: the result link or the error, the line asking the person to mark the piece published in Quiver, and the coverage line (adapter used, checks passed).
 
 ## Pitfalls
 
@@ -61,6 +62,7 @@ When the agent runs this skill, `run_started("content-publish")` opens the run a
 - Overwriting an existing page because the slug matched.
 - Setting a CMS entry live because the question said "publish". Live needs `params.live: true`.
 - Completing the decision with a link that was not read back.
+- Trying to set the piece's status through `update_content`. Status moves only in the Quiver app; the person marks it published there.
 - Running on a decision whose action names another skill.
 
 ## Related

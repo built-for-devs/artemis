@@ -42,7 +42,7 @@ Load `references/method.md` for the quote rules, the four formats and the attrib
 ## Output
 
 - **Deliverable.** Follows `references/customer-story-template.md`, every section in order and within its word range. Match the specificity of `references/example-sundial.md`, not its lengths, channels or numbers.
-- **Becomes.** One content record: `save_content(type: "other", title: "Customer stories: <audience slug> <YYYY-MM-DD>")`, tagged `artemis`, `customer-story` and the audience slug where the tool accepts tags. A same-day rerun uses `update_content`.
+- **Becomes.** One content record: `save_content(content_type: "other", title: "Customer stories: <audience slug> <YYYY-MM-DD>", body, tags: ["artemis", "customer-story", "<audience slug>"])`, which saves a draft. A same-day rerun uses `update_content`.
 - **Score.** Against the rubric, routed by conventions section 6.
 - **Ends with.** One `yes_no` decision: "Publish these <n> proof pieces for <uses> as drafted?", with the score, the biggest reason, and the evidence link (the research entry with the most-used quote). Pieces whose permission is `pending` are excluded from the decision and listed as blocked.
 

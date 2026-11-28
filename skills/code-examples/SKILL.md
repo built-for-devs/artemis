@@ -19,7 +19,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: the audience entry (`audiences.<slug>`, else `icpDefinition`) with its `customerLanguage` and stack, `brandVoice`, `wordsToUse` and `wordsToAvoid`.
-2. **Lists.** `list_content` filtered to type `changelog`, for the features and renames since the examples were last verified.
+2. **Lists.** `list_content(content_type: "changelog")`, for the features and renames since the examples were last verified.
 3. **Memory.** `recall(query: "code examples", scope: "me")` and `recall(query: "code examples", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `code-examples` (conventions, section 5). When there is none, offer the shipped one in `references/code-examples-rubric.md`.
 5. **Adapters.** Examples and source are read, and fixes are delivered as a PR, through the workspace's `repo` adapter. When it is missing, stop here and say: "This step needs repo (GitHub or GitLab). Connect one and run again." The `browser` adapter is optional; without it, examples rendered in a web playground or docs page are listed as "rendered page not checked", and the coverage line says what a browser adapter would add.

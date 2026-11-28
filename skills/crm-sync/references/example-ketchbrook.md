@@ -73,6 +73,8 @@ The 3 human-edited skips are Source fields a salesperson set by hand.
 | Guard | Limit | Observed | Result |
 |---|---|---|---|
 | Size | 25 percent of contacts or 500 records | 187 of 2,960 contacts (6 percent) | Pass |
+| First sync | `last_seen` has records | 41 earlier runs | Pass |
+| Auto-sync | `auto_sync: "true"` in the crm integrations entry | Set by Wen Zhao in onboarding | Pass, written without a decision |
 | Owned fields | Only the owned list | 0 outside | Pass |
 | Human-edited | Never overwritten | 3 skipped | Pass |
 | Delete | Never | 0 | Pass |

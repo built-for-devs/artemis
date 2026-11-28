@@ -55,7 +55,7 @@ Impact: builds after a formatting-only lockfile change take about 4 times as lon
 | Related issues | RUN-418 (cache key includes OS version), related not duplicate | duplicate search |
 | Decision | D7, answered yes by Soo-jin Park on 27 Nov 2026 | Quiver |
 
-Filed as RUN-642 (linear.example/harbrook/issue/RUN-642). The record RE-340 carries `status:routed` and that URL; decision D7 is complete with the issue URL as its result.
+Filed as RUN-642 (linear.example/harbrook/issue/RUN-642). Each record on the slug `cache-skipped-on-lockfile-whitespace`, starting with RE-340, has the `product_note` line `feedback; status: routed; ticket: https://linear.example/harbrook/issue/RUN-642; theme: cache-skipped-on-lockfile-whitespace`; decision D7 is complete with the issue URL as its result.
 
 ## Open decisions
 

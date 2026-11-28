@@ -82,12 +82,29 @@ If the trigger or exit event is not fired by the product, a task goes to the tra
 {
   "type": "yes_no",
   "question": "Create and start the 'first preview' sequence in the email tool as drafted? It sends to everyone who signs up and has not created a preview.",
-  "summary": "Four emails over nine days, ending when the first preview environment is ready.",
+  "summary": "Four emails over nine days to segment seg_first_preview, ending when the first preview environment is ready. Payload: create_sequence 'first-preview', steps at day 0, 2, 5 and 9, subjects and bodies as in the artifact's sections 3 to 6.",
   "artifact_id": "art_lce_0278",
   "evidence_url": "https://example.com/research/setup-interviews",
   "recommend": "yes",
   "reason": "The goal event is already fired and every email links to an existing page.",
   "score": "26/30",
-  "action": { "skill": "decisions", "params": { "adapter": "email", "artifact_id": "art_lce_0278", "sequence": "first-preview" } }
+  "action": {
+    "skill": "decisions",
+    "params": {
+      "mode": "adapter",
+      "adapter": "email",
+      "operation": "create_sequence",
+      "payload": {
+        "name": "first-preview",
+        "audience_id": "seg_first_preview",
+        "steps": [
+          { "subject": "Your first preview is one command away", "body_html": "<p>Run <code>tidepool preview</code> in your repo.</p>", "body_text": "Run tidepool preview in your repo.", "delay_days": 0 },
+          { "subject": "What a preview checks before it builds", "body_html": "<p>Three checks run first.</p>", "body_text": "Three checks run first.", "delay_days": 2 },
+          { "subject": "When a preview fails to start", "body_html": "<p>The two causes we see most.</p>", "body_text": "The two causes we see most.", "delay_days": 5 },
+          { "subject": "Previews for every pull request", "body_html": "<p>Turn on the GitHub check.</p>", "body_text": "Turn on the GitHub check.", "delay_days": 9 }
+        ]
+      }
+    }
+  }
 }
 ```

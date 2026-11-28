@@ -4,7 +4,7 @@ Loaded by `feedback-trends` when a step needs the theme rules, the weight formul
 
 ## What a theme is
 
-A theme is a problem area with one owner who could act on it, made of records that share a cause or a fix. It has a slug, a name in the audience's words, an owner and a journey stage.
+A theme is a problem area with one owner who could act on it, made of problems that share a cause or a fix. It has a slug, a name in the audience's words, an owner and a journey stage. A record's `theme` in its `product_note` line (defined in `feedback-capture`, `references/method.md`) is its problem slug; a report theme groups one or more problem slugs. The mapping from report theme to problem slugs lives in this report's artifact, carried forward run to run, because research entries have no tags.
 
 | Good theme | Why | Not a theme |
 |---|---|---|
@@ -12,20 +12,20 @@ A theme is a problem area with one owner who could act on it, made of records th
 | First request fails in the Node quickstart | One stage, one doc | "SDK" (a module) |
 | Pricing at high volume | One owner; one question | "Misc" |
 
-A new theme needs three records with one cause. A record that fits no theme stays untagged and counts under "Unthemed" in the coverage line; do not create a theme for a singleton.
+A new theme needs three records with one cause. A problem slug that fits no theme stays unmapped and its records count under "Unthemed" in the coverage line; do not create a theme for a singleton.
 
-Merge two themes when their records would all be resolved by one fix. Split a theme when its records have two causes with different owners.
+Merge two themes when their records would all be resolved by one fix. When two problem slugs turn out to be one cause, move the smaller slug's records to the larger with `update_research_entry(id, product_note: <the line with the larger slug and that slug's status and ticket>)`, `product_note` only. Split a theme when its records have two causes with different owners.
 
 ## Counting
 
 | Measure | Definition |
 |---|---|
-| Records | Feedback research entries tagged with the theme |
+| Records | Feedback records whose `product_note` problem slug maps to the theme |
 | Voices | Distinct developers across the theme's records. A developer in two records of the theme counts once |
-| Companies | Distinct company bands, counted from the Voices tables, never named |
+| Companies | Distinct company bands, counted from the records' Who fields, never named |
 | New voices | Voices whose first seen date is in the period |
 | Severity mix | Count of voices at blocks, slows and annoys, taking each voice's highest severity in the theme |
-| Status mix | Count of records by new, routed, shipped, declined, closed |
+| Status mix | Count of records by `status` in `product_note`: new, routed, closed. Shipped and declined counts come from `feedback-close` artifacts |
 
 ## Weight
 
@@ -75,4 +75,4 @@ One question per top-five theme. A good question can be answered by looking at t
 
 ## Worked example
 
-Period 30 Oct to 27 Nov, previous period 2 Oct to 29 Oct. The theme "Retries and rate limits": 9 voices this period, 4 previous; 4 of 9 block. Rising (4 to 9, up 125 percent and 5 voices). Weight 20.0. Records: 5, of which 2 routed, 1 shipped. Loop health for the theme: 3 qualifying records, 2 routed, 1 shipped, 0 replied. Question for the owner: "Does the Retry-After fix cover the CI cases, where 4 of 9 voices hit it?"
+Period 30 Oct to 27 Nov, previous period 2 Oct to 29 Oct. The theme "Retries and rate limits": 9 voices this period, 4 previous; 4 of 9 block. Rising (4 to 9, up 125 percent and 5 voices). Weight 20.0. Records: 5, of which 2 routed, 1 closed (shipped, per the feedback-close artifact). Loop health for the theme: 3 qualifying records, 2 routed, 1 shipped, 0 replied. Question for the owner: "Does the Retry-After fix cover the CI cases, where 4 of 9 voices hit it?"

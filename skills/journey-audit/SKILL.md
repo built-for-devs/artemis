@@ -19,7 +19,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`) with its `customerLanguage`, `proofPoints`, and `learnings` when present. The proof points that state a speed or an ease ("first job in five minutes") are the claims this audit measures.
-2. **Lists.** `list_research_entries` filtered to the audience and to the tag `feedback`, to see friction already known. `list_tasks` for open tasks, so a fix already queued is cited rather than raised again.
+2. **Lists.** `list_research_entries(product_signal: true, limit: 100)`, keeping the feedback records (entries whose `product_note` starts with `feedback;`, the line defined in `feedback-capture`, `references/method.md`), kept to the audience by `contact_segment`, to see friction already known. `list_tasks` for open tasks, so a fix already queued is cited rather than raised again.
 3. **Memory.** `recall(query: "developer journey audit", scope: "me")` and `recall(query: "developer journey audit", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `journey-audit` (conventions, section 5). When there is none, offer the shipped one in `references/journey-audit-rubric.md`.
 5. **Adapter.** The walk needs the workspace's `browser` adapter. When it is missing, stop here and say: "This step needs browser (Browserbase or Playwright local). Connect one and run again."
@@ -38,7 +38,7 @@ Load `references/method.md` for the stage table, the severity scale and the rank
 7. **Compare the walk to the claims.** For each `proofPoints` or positioning claim about speed or ease, state the measured number from the same start and stop events. A mismatch is a finding and a candidate context proposal (step 10).
 8. **Cluster and rank.** Group entries that share a cause. Rank: Blockers first; within a severity, the earliest stage first, because everything after an early blocker is lost; then by time cost. Keep at most five top fixes. Entries outside the five stay in the friction log.
 9. **Draft each fix.** What to change, on which page or screen, who owns it (docs, product, marketing site, API), effort (S under a day, M under a week, L longer), and which measured time it removes. A fix without an owner or a time is not a fix.
-10. **Write to Quiver.** One research entry for the audit (themes by stage, verbatim error messages as quotes, tags `feedback`, `journey-audit`). When a measured time contradicts a proof point, call `get_context` again and `propose_context_update` for `proofPoints` with the complete proposed value and the measured evidence as the rationale.
+10. **Write to Quiver.** One research entry for the audit: `save_research_entry(title: "Journey audit: <product> <YYYY-MM-DD>", source_type: "other", raw_notes: <themes by stage, verbatim error messages as quotes>, contact_segment: <audience slug>)`. Research entries have no tags; the title prefix finds it. When a measured time contradicts a proof point, call `get_context` again and `propose_context_update` for `proofPoints` with the complete proposed value and the measured evidence as the rationale.
 11. **Score and draft.** Fill `references/journey-audit-template.md`, then score against the rubric.
 
 ## Output

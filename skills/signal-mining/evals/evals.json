@@ -12,7 +12,7 @@
         "Counts distinct authors rather than posts",
         "Applies the three-author, two-source threshold and lists weak signals separately",
         "States the bias of each source",
-        "Saves research entries tagged signal-mining",
+        "Saves research entries titled with the Signal: prefix (research entries have no tags)",
         "Scores against the signal-report rubric",
         "Ends with no decision"
       ],

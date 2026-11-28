@@ -41,7 +41,7 @@ When the mapping is missing, stop and say: "Quiver is connected but not mapped. 
 
 ### Auth
 
-No header or environment variable. The calls are MCP tool calls on the Quiver connector, which the plugin settings connect with the workspace URL. When the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Add it in the plugin's settings with your workspace URL, then run `/artemis:onboarding`."
+No header or environment variable. The calls are MCP tool calls on the Quiver connector: the plugin's own `quiver` connector (https://www.quivergtm.dev/api/mcp, OAuth sign-in) or a workspace URL (https://<slug>.quivergtm.dev/api/mcp) added as a custom connector. When the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Sign in to the plugin's own `quiver` connector (https://www.quivergtm.dev/api/mcp, OAuth sign-in with your Quiver account), or add your workspace URL as a custom connector, then run `/artemis:onboarding`."
 
 Docs: the tool definitions the Quiver connector lists for `save_content`, `update_content` and `add_distribution`. Quiver publishes no separate REST reference for these tools that this adapter relies on.
 
@@ -66,7 +66,7 @@ Mapping:
 
 To change an entry already saved, the calling skill uses `update_content` (parameters `content_id` or `slug` to locate the piece, plus any field to change). It cannot change the piece's status, and `new_slug` on a published piece changes its public URL.
 
-After a person has published the piece and the live URL is known, the calling skill may record it with `add_distribution`: required `channel` and `url`; optional `content_id` or `slug`, `status` (default `planned`) and `notes`. Distribution is a record of where the content went live; it publishes nothing.
+This adapter never makes a piece live, so a `live: true` request still returns a draft, and the calling skill completes its decision with the draft's URL and tells the person to mark the piece published in the Quiver app (no tool can). Once the piece is live and its URL is known, the calling skill records it with `update_content(content_id, canonical_url: <live url>, published_at: <ISO 8601 time>)`, and may add a distribution record with `add_distribution`: required `channel` and `url`; optional `content_id` or `slug`, `status` (default `planned`) and `notes`. Distribution is a record of where the content went live; it publishes nothing.
 
 Docs: the tool definitions the Quiver connector lists for `save_content`, `update_content` and `add_distribution`.
 

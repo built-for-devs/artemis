@@ -21,7 +21,7 @@ A page brief tells a designer what the page is for, what goes on it in what orde
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections`.
-2. **Page inputs.** `list_artifacts(type: "landing_page")` for site copy on this page ("Site copy: <path>") and earlier briefs ("Page brief: <path>"). `list_artifacts(type: "other")` for the site architecture, the brand guidelines ("Brand guidelines") and the asset inventory ("Asset library"). `list_content(type: "landing_page")` for the page's current text.
+2. **Page inputs.** `list_artifacts(type: "landing_page")` for site copy on this page ("Site copy: <path>") and earlier briefs ("Page brief: <path>"). `list_artifacts(type: "other")` for the site architecture, the brand guidelines ("Brand guidelines") and the asset inventory ("Asset library"). `list_content(content_type: "landing_page")` for the page's current text.
 3. **Audience evidence.** `list_research_entries` and `list_quotes` for the audience, for the visitor's question and the doubts the page must settle.
 4. **Memory.** `recall(query: "page brief", scope: "me")` and `recall(query: "page brief", scope: "workspace")` when the memory tools exist. A designer's preferred format ("Figma comments, not a doc") is a good thing to remember.
 5. **Rubric.** `get_rubric(output_type: "page-brief", audience)`. When there is none, offer the shipped one in `references/page-brief-rubric.md`.

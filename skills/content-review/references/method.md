@@ -23,7 +23,7 @@ Number the findings in reading order. A finding that spans several places lists 
 
 ## Comparing voice
 
-Take two or three published pieces for the same audience from `list_content`. Compare, in this order: sentence length (count words in the first ten sentences), person (we, you, they), use of questions, use of lists, how the piece opens and ends. Report a mismatch only when it is consistent across the piece, and name the published piece compared.
+Take two or three published pieces for the same audience: `list_content(status: "published")`, then `get_content` for their tags. Compare, in this order: sentence length (count words in the first ten sentences), person (we, you, they), use of questions, use of lists, how the piece opens and ends. Report a mismatch only when it is consistent across the piece, and name the published piece compared.
 
 ## Verdict mapping
 

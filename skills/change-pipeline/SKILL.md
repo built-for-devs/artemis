@@ -21,7 +21,7 @@ Runs in the agent on the deploy webhook (`/api/hooks/deploy`, GitHub merge event
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory` and `coreProblem` (what the product is for decides what a user would notice), the `audiences` map or `icpDefinition` (which audience a change serves), and `messagingPillars` and `keyDifferentiators` (a change that lands on a pillar is a launch candidate).
-2. **Lists.** `list_artifacts` filtered to the tags `launch` and `change-pipeline`, and `list_content` filtered to changelog entries, so a change already announced is not handed to launch twice.
+2. **Lists.** `list_artifacts` filtered to the tags `launch` and `change-pipeline`, and `list_content(content_type: "changelog")`, so a change already announced is not handed to launch twice.
 3. **Run state.** `last_seen("change-pipeline:<owner>/<repo>")` for the SHAs already classified. In the agent, `run_started("change-pipeline")`.
 4. **Memory.** `recall(query: "change pipeline classification", scope: "me")` and `recall(query: "change pipeline classification", scope: "workspace")` when the memory tools exist. Apply working preferences (labels the team uses, paths that are always internal), never facts about the product.
 5. **Rubric.** Look up the workspace rubric for `change-classification` (conventions, section 5). When there is none, offer the shipped one in `references/change-classification-rubric.md`; in the agent, raise the `answer` decision conventions section 5 asks for and stop.

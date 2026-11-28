@@ -27,9 +27,10 @@ The skeleton every run of `feedback-close` fills. Each section has four parts: *
 - **Length:** 30 to 150 words across the table.
 - **Structure:** a table:
 
-  | Record | Status before | Status after | Fields written | Verified on |
+  | Record | Status before | Status after | Outcome and release | Verified on |
   |---|---|---|---|---|
 
+  The status columns are the `status` part of each record's `product_note` line.
 - **Voice notes:** nothing in "Status after" reads `closed` unless a reply is already posted.
 
 ## 3. Replies
@@ -69,7 +70,7 @@ The skeleton every run of `feedback-close` fills. Each section has four parts: *
   | Source | Read | Not read |
   |---|---|---|
 
-  Rows for the tracker, the repo, the close-the-loop queue and the threads.
+  Rows for the tracker, the repo, the feedback records and the threads.
 - **Voice notes:** must name any adapter that was missing and what stopped.
 
 ## Open decisions

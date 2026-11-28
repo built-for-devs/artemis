@@ -103,21 +103,21 @@ Each row comes from the skill's frontmatter: what triggers it, the adapters it u
 
 | Skill | What it does | Adapters | Ends with |
 |---|---|---|---|
-| [`advisory-board`](../skills/advisory-board/SKILL.md) | Set up or run an advisory board of customers, practitioners or open-source maintainers for a developer product: who to invite, what to ask them, how often to meet. | crm, meetings (optional) | yes_no |
+| [`advisory-board`](../skills/advisory-board/SKILL.md) | Set up or run an advisory board of customers, practitioners or open-source maintainers for a developer product: who to invite, what to ask them, how often to meet. | crm, email, meetings (optional) | yes_no |
 | [`ambassador-program`](../skills/ambassador-program/SKILL.md) | Design a champions or ambassador program: who qualifies, what they are asked to do, what they get, how they apply and how they are welcomed. | none | yes_no |
 | [`beta-program`](../skills/beta-program/SKILL.md) | Run an alpha, beta or early-access program for a developer product: a waitlist, who gets invited, tiers, what feedback to ask for, and when people move between tiers. | crm, email | per-item yes_no |
 | [`community-health`](../skills/community-health/SKILL.md) | Know what is happening in their developer community: what's being asked, what goes unanswered, who is active, what is rising. | community (optional) | per-item yes_no |
 | [`community-marketing`](../skills/community-marketing/SKILL.md) | When the user wants to build or grow an online community, or asks whether a community is worth it, where to host it, or why members stay quiet: Discord, Slack, forums. | community (optional), support (optional), treg (optional) | yes_no |
-| [`credits-program`](../skills/credits-program/SKILL.md) | Design a credits or grants program for startups, students or open-source projects: who qualifies, how much each gets, how people apply. | none | yes_no |
+| [`credits-program`](../skills/credits-program/SKILL.md) | Design a credits or grants program for startups, students or open-source projects: who qualifies, how much each gets, how people apply. | email | yes_no |
 | [`hackathon`](../skills/hackathon/SKILL.md) | Plan a hackathon, build week or coding challenge for developers: the theme, tracks, rules, prizes, judging, promotion and follow-up. | none | yes_no |
 | [`office-hours`](../skills/office-hours/SKILL.md) | Set up developer office hours (format, cadence, hosts, run sheet, promotion) or to turn the notes from a session into follow-up: answers, feedback, research and tasks. | meetings (optional) | yes_no |
-| [`oss-program`](../skills/oss-program/SKILL.md) | Decide how the company shows up in open source: which repos to support, how to run contributions to its own repos, how to treat maintainers. | repo | yes_no |
+| [`oss-program`](../skills/oss-program/SKILL.md) | Decide how the company shows up in open source: which repos to support, how to run contributions to its own repos, how to treat maintainers. | repo, publish, email | yes_no |
 
 ## Activation and conversion
 
 | Skill | What it does | Adapters | Ends with |
 |---|---|---|---|
-| [`crm-sync`](../skills/crm-sync/SKILL.md) | Signups and product usage in the CRM with a lifecycle stage and a source on every record, or wants a sync checked. | crm, analytics | none |
+| [`crm-sync`](../skills/crm-sync/SKILL.md) | Signups and product usage in the CRM with a lifecycle stage and a source on every record, or wants a sync checked. | crm, analytics | yes_no |
 | [`enrich`](../skills/enrich/SKILL.md) | A signup, a contact or a list of domains turned into a profile: company, role, stack and public footprint, each with its source. | enrichment, treg (optional) | none |
 | [`free-tools`](../skills/free-tools/SKILL.md) | When the user wants to plan or build a free tool as marketing, or asks whether a tool idea is worth building or which one to pick: calculators, graders, generators. | search-console (optional), analytics (optional), treg (optional) | yes_no |
 | [`lifecycle-email`](../skills/lifecycle-email/SKILL.md) | An email sequence for one audience at one stage of the developer journey: welcome, setup, first working result, adoption, teammate invites, feedback or proof asks. | email | per-item yes_no |

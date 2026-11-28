@@ -11,7 +11,7 @@
         "Searches the tracker for an existing issue before creating one",
         "Writes the title as a problem and keeps the developer's proposed fix out of the title and acceptance",
         "Looks up the feedback-ticket rubric and scores the ticket against it",
-        "Updates the record with status:routed and the ticket URL after the issue exists",
+        "After the issue exists, updates product_note only (never raw_notes) on every record with the same theme slug, to status: routed and the ticket URL",
         "Ends with complete_decision with the issue URL as result_url",
         "Does not include names or emails in the ticket"
       ],

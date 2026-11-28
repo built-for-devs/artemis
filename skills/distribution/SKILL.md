@@ -20,7 +20,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 1. **Context.** `get_context`, then read only: the audience entry (where they read, what they follow, how they describe the problem), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`.
 2. **The post.** `get_content` for the content id, or the live URL when the post is not in Quiver. The record must be published and carry its live URL. A draft, or a published record with no URL, stops the run: "This post isn't live yet. Publish it first with `artemis:content-publish`, then run this again."
-3. **Lists.** `list_campaigns`: a campaign the post belongs to supplies the `utm_campaign` value. `list_content` for the same audience: earlier kits' channels and wording, so drafts don't repeat them.
+3. **Lists.** `list_campaigns`: a campaign the post belongs to supplies the `utm_campaign` value. `list_content`, then `get_content` on the rows whose tags name the same audience: earlier kits' channels and wording, so drafts don't repeat them.
 4. **Memory.** `recall(query: "distribution <audience>", scope: "me")` and `scope: "workspace"` when the memory tools exist: which channels this person skips, who posts from which account.
 5. **Rubric.** Look up the workspace rubric for `distribution-kit` (conventions, section 5); otherwise offer the shipped one in `references/distribution-kit-rubric.md`.
 6. **Questions.** Confirm the channels in one line from the audience entry and memory: "Context says this audience reads LinkedIn, X and the r/devops thread. Draft those three?" Ask who posts each draft only when memory doesn't say.

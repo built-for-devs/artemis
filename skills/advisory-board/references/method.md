@@ -68,12 +68,26 @@ Worked example. Decision: "Should the free tier cap at 3 projects or 10?" Member
 {
   "type": "yes_no",
   "question": "Send the pre-read to the 7 advisory board members as drafted?",
-  "summary": "Two pages covering the free-tier cap and the self-hosting license question, with the exact questions.",
+  "summary": "Two pages covering the free-tier cap and the self-hosting license question, with the exact questions. Payload: send_to_list to aud_advisory_board (7 members) from Ravi Anand, subject and body as shown in the action.",
   "artifact_id": "art_456",
   "evidence_url": "https://example.com/board-notes",
   "recommend": "yes",
   "reason": "Both questions are ones the team has not decided.",
   "score": "26/30",
-  "action": { "skill": "decisions", "params": { "adapter": "email", "artifact_id": "art_456" } }
+  "action": {
+    "skill": "decisions",
+    "params": {
+      "mode": "adapter",
+      "adapter": "email",
+      "operation": "send_to_list",
+      "payload": {
+        "audience_id": "aud_advisory_board",
+        "from": "Ravi Anand <ravi@example.com>",
+        "subject": "Pre-read for Thursday: the free-tier cap and the self-hosting license",
+        "body_html": "<p>Two questions for Thursday, with what we know so far.</p>",
+        "body_text": "Two questions for Thursday, with what we know so far."
+      }
+    }
+  }
 }
 ```

@@ -20,11 +20,11 @@ Releases checked: v2.8.0, v2.8.1 · Records checked: 7 · Verified shipped: 2 ·
 
 ## 2. Record updates
 
-| Record | Status before | Status after | Fields written | Verified on |
+| Record | Status before | Status after | Outcome and release | Verified on |
 |---|---|---|---|---|
-| RE-301 | routed | shipped | Shipped: v2.8.0, PR 884, 17 Nov | 27 Nov |
-| RE-318 | routed | routed | Note: dashes fixed in v2.8.1, leading digits not covered | 27 Nov |
-| RE-322 | routed | declined | Declined: reason from SW-236, 25 Nov | 27 Nov |
+| RE-301 | routed | routed, closed after D1 posts | Shipped: v2.8.0, PR 884, 17 Nov | 27 Nov |
+| RE-318 | routed | routed | Partial: dashes fixed in v2.8.1, leading digits not covered | 27 Nov |
+| RE-322 | routed | routed, closed after D3 posts | Declined: reason from SW-236, 25 Nov | 27 Nov |
 
 ## 3. Replies
 
@@ -63,7 +63,7 @@ Who: staff engineer, `credit: anonymous`.
 |---|---|---|
 | Tracker (Linear) | 7 tickets | none |
 | Repo (GitHub) | releases v2.8.0, v2.8.1, 3 merged PRs | private repo `stackwren/gen-internal` |
-| Close-the-loop queue | 7 records | none |
+| Feedback records (`product_signal: true`, `status: routed`) | 7 records | none |
 | Threads | 3 public threads | 1 email thread, no adapter can post |
 
 ## Open decisions

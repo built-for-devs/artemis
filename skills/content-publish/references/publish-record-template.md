@@ -42,7 +42,7 @@ The skeleton every run of `content-publish` fills. It is the PR description or t
 
 - **Purpose:** the reader finds the live output and its status in one place.
 - **Length:** 20 to 80 words.
-- **Structure:** the result URL; what was read back (files changed, fields compared); the decision's final state (`done` with the URL, or `failed` with the error).
+- **Structure:** the result URL; what was read back (files changed, fields compared); the decision's final state (`done` with the URL, or `failed` with the error); whether `update_content` recorded `canonical_url` and `published_at` (live pieces only); the line asking the person to mark the piece published in Quiver.
 - **Voice notes:** state that a PR is open and unmerged, or that an entry is a draft, in those words.
 
 ## Open decisions

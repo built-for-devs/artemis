@@ -52,6 +52,37 @@ The `action` object on a decision:
 { "skill": "content-publish", "params": { "content_id": "cnt_91", "target": "changelog" } }
 ```
 
+## Reserved actions (`action.skill: "decisions"`)
+
+| `params.mode` | Carry-out | Complete with |
+|---|---|---|
+| `handoff` | print `params.text` and `params.target_url`; wait for the person to act and give back the link | the link |
+| `set_status` | `update_artifact_status(params.artifact_id, params.status)` | the artifact URL |
+| `adapter` | one call: the workspace's `params.adapter` adapter, operation `params.operation`, input `params.payload` | the URL the adapter returns, or its id when it returns none |
+| anything else | nothing | `error: "unknown action mode <mode>"` |
+
+An `adapter` action, as a skill raises it:
+
+```json
+{
+  "skill": "decisions",
+  "params": {
+    "mode": "adapter",
+    "adapter": "crm",
+    "operation": "upsert_company",
+    "payload": { "domain": "northfield-freight.example", "name": "Northfield Freight Systems", "stage": "prospect", "source": "artemis:prospect-scan" }
+  }
+}
+```
+
+Steps for an `adapter` yes:
+
+1. `get_integrations(category: params.adapter)`. When it returns `configured: false` or the session has no adapter for that tool, leave the decision `answered` and say which adapter would carry it out (method step 6).
+2. Check `params.operation` against the category's operations in docs/ADAPTERS.md. An operation the category does not list: `complete_decision(id, error: "unknown operation <operation> for <adapter>")`.
+3. Compare `params.payload` with the payload printed in the decision's `summary`. When they differ, or `payload` is missing: `complete_decision(id, error: "payload does not match the summary")` and call nothing.
+4. Call the operation once with `params.payload` as it stands. When `payload` is an array, call it once per item, in order, one at a time. Never fill a blank, fix a value or add a field.
+5. For an array, complete with the decision's artifact URL as `result_url` and a `note` with the counts (created, updated, failed) and the ids of failed items; a failed item does not stop the rest. For one call, on success, `complete_decision(id, result_url: <the url the adapter returned>)`; for an operation that returns no URL (`transactional` returns `message_id`), put the id in `result_url`. On an adapter error, `complete_decision(id, error: <the adapter's error>)` and create one `answer` decision describing it, with `action.skill` set to the originating skill.
+
 ## Order and limits
 
 Carry-outs run in list order, one at a time. Within a connector, one call at a time. On a 429 or a documented limit: stop that connector's carry-outs, leave its remaining decisions `answered`, and continue with decisions on other connectors. Report the reset time when the tool returns one.

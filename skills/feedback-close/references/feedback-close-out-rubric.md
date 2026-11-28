@@ -74,9 +74,9 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 
 **Score guide:**
 - 0 = records not updated, or marked closed before a reply
-- 2 = status updated without the release and date
-- 4 = status, release, change link and verified date written
-- 5 = the record updates table matches what was written, and closed appears only after a posted reply
+- 2 = outcome stated without the release and date, or written into `raw_notes`
+- 4 = outcome, release, change link and verified date in the artifact; records changed through `product_note` only
+- 5 = the record updates table matches what was written, and `status: closed` appears only after a posted reply
 
 **Maps to:** Cross-cutting.
 

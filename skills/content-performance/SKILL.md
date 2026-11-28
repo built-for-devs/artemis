@@ -21,7 +21,7 @@ This skill records what each published piece did on each channel, compares it wi
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `brandVoice`, `wordsToAvoid`.
-2. **Lists.** `list_content` with status published in the period; `get_content` for each piece to read its distributions (the channels and URLs recorded with `add_distribution`); `get_content_metrics` for each piece to see what is already logged; `get_content_calendar` for planned dates; `list_campaigns` for campaign names; `get_metrics(source, metric, since)` for the same metrics over the last eight periods.
+2. **Lists.** `list_content(status: "published")`, keeping rows whose `published_at` falls in the period; `get_content` for each piece to read its distributions (the channels and URLs recorded with `add_distribution`); `get_content_metrics` for each piece to see what is already logged; `get_content_calendar` for planned dates; `list_campaigns` for campaign names; `get_metrics(source, metric, since)` for the same metrics over the last eight periods.
 3. **Adapters.** The workspace's `analytics` adapter supplies page results by UTM, events and funnels. If it is not connected, stop at step 3 of the method with: "This step needs analytics (PostHog, GA4 or Plausible). Connect one and run again." Nothing below that step can be filled without it.
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 5. **Rubric.** `get_rubric(output_type: "content-performance")`; else offer `references/content-performance-rubric.md` (conventions, section 5).

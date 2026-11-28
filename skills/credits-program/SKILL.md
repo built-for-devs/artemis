@@ -6,7 +6,7 @@ metadata:
   artemis-reads: "positioning, audience, voice, proof, objections, competitors"
   artemis-pulls: "research, competitors"
   artemis-writes: "artifact, task, decision"
-  artemis-adapters: "none"
+  artemis-adapters: "email"
   artemis-output-type: "credits-program-plan"
   artemis-public: "true"
   artemis-decision: "yes_no"
@@ -44,7 +44,7 @@ Load `references/method.md` for the exposure formula, the eligibility table and 
 - **Deliverable.** Follows `references/credits-program-template.md`, every section in order and within its word range. Match the specificity of `references/example-mossgate.md`, not its lengths, channels or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Credits program: <program name> <YYYY-MM-DD>", skill_used: "artemis:credits-program", tags: ["artemis", "credits-program", "<audience slug>"])`. A rerun the same day on the same audience calls `update_artifact`. Setup items (build the form, name the reviewer, set the credit-application process, counsel review) become `create_task` with an owner and a date.
 - **Score.** Against the rubric, routed by conventions section 6. The program spends money and is public, so the plan always becomes a decision.
-- **Ends with.** D1, a `yes_no`: "Launch this credits program as planned, with a maximum exposure of <amount>?" with the score, the biggest reason and the evidence link. Partner messages each get a `yes_no` ("Contact <partner> with this message?") that runs only on a yes through `decisions`.
+- **Ends with.** D1, a `yes_no`: "Launch this credits program as planned, with a maximum exposure of <amount>?" with the score, the biggest reason and the evidence link. Partner messages each get a `yes_no` ("Contact <partner> with this message?") with `action: { "skill": "decisions", "params": { "mode": "adapter", "adapter": "email", "operation": "transactional", "payload": { "to": "<partner contact email>", "subject": "<subject>", "body_html": "<html>", "body_text": "<text>", "idempotency_key": "credits-program:<artifact id>:<partner slug>" } } }`, which runs only on a yes through `decisions`. The decision's `summary` shows the payload in full, per conventions section 9. Without an `email` adapter, the message becomes a `handoff` action the person sends.
 
 ## Pitfalls
 

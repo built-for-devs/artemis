@@ -40,7 +40,7 @@ Load `references/method.md` for the surface list, the walk script, the pricing m
 9. **Score the competitor, not the workspace.** Per stage, score the competitor 0 to 5 using the guide in `references/method.md`. Score the workspace's own product at the same stages only from an existing `journey-audit`; when none exists, leave that column "not scored" and name `journey-audit` as the way to fill it.
 10. **Write the implications.** Each implication names the claim or page it affects, the owner and the output. An implication with no owner is a note, not an implication.
 11. **Propose context changes.** When two independent facts show `competitiveLandscape` or `whyAlternativesFallShort` is wrong, `get_context`, then `propose_context_update` with the complete proposed value and a rationale citing both facts.
-12. **Save evidence.** One `save_research_entry` for the teardown's evidence (tags `competitor:<slug>`, `teardown`), so `competitor-watch` and `battlecards` can cite it.
+12. **Save evidence.** One `save_research_entry` for the teardown's evidence, `source_type: "other"`, titled `Teardown: <competitor name> <YYYY-MM-DD>` (research entries have no tags; the title prefix finds it), so `competitor-watch` and `battlecards` can cite it.
 
 ## Output
 

@@ -24,7 +24,7 @@ This skill writes the brief and the copy. It never publishes a page. A yes on th
 2. **Lists.**
    - `get_campaign` for the campaign named in `traffic_source` (the ad, post, email or event that sends people here), or `list_campaigns` when only a name is given.
    - `list_research_entries` and `list_quotes` filtered to the audience, for the words and the objections.
-   - `list_content` for docs, guides and a changelog entry about the subject, and for existing landing pages (`type: landing_page`).
+   - `list_content` for docs, guides and a changelog entry about the subject, and `list_content(content_type: "landing_page")` for existing landing pages.
    - `list_competitors` when the page answers "why not X".
    - `get_content_metrics` for earlier landing pages, to take a baseline.
 3. **Memory.** `recall(query: "landing pages", scope: "me")` and `recall(query: "landing pages", scope: "workspace")` when the memory tools exist.
@@ -52,7 +52,7 @@ Load `references/method.md` for page length, section order and the proof slot ru
 - **Deliverable.** Follows `references/landing-page-template.md`, every section in order and within its word range. Match the specificity of `references/example-pagerline.md`, not its lengths, channels or numbers.
 - **Becomes.**
   - One artifact: `save_artifact(type: "landing_page", title: "Landing page: <subject> <YYYY-MM-DD>", skill_used: "artemis:landing-page", tags: ["artemis", "landing-page", "<audience slug>"])` holding the whole brief and copy. A same-day rerun for the same subject and audience calls `update_artifact`.
-  - One content record: `save_content(type: "landing_page", title: "<subject>")` holding only the page copy, so `content-publish` can open the PR or CMS entry on a yes.
+  - One content record: `save_content(content_type: "landing_page", title: "<subject>", body: <the page copy>, tags: ["artemis", "landing-page", "<audience slug>"])` holding only the page copy, saved as a draft, so `content-publish` can open the PR or CMS entry on a yes.
   - One `create_task` per proof gap: dated, imperative, with the owner when context names one.
 - **Score.** Against the rubric, routed by conventions section 6.
 - **Ends with.** One `yes_no` decision: "Publish the <subject> landing page as drafted, with <n> proof gaps open?" with the score, the biggest reason, and the campaign or research entry as evidence. Its action:

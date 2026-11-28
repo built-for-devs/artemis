@@ -19,9 +19,9 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only: `positioningStatement`, the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`.
-2. **Period and number.** `list_content(type: "newsletter")`: the latest issue gives the number and the end of the last period. The new period runs from that date to the issue date. With no earlier issue, ask for the period and the number.
+2. **Period and number.** `list_content(content_type: "newsletter")`: the latest issue gives the number and the end of the last period. The new period runs from that date to the issue date. With no earlier issue, ask for the period and the number.
 3. **Lists for the period.**
-   - `list_content` published in the period for the audience: posts, guides, changelog entries.
+   - `list_content(status: "published")` rows with `published_at` in the period, then `get_content` to keep those tagged with the audience: posts, guides, changelog entries.
    - `list_artifacts` tagged `launch` in the period: announcements and release material.
    - `get_content_calendar` for the period: what was planned and published.
    - `list_research_entries` and `list_quotes` for the audience in the period: the signals (questions customers asked, problems they named).
@@ -49,7 +49,7 @@ Load `references/method.md` for item selection, subject lines and the carry-out 
 - **Deliverable.** Follows `references/newsletter-template.md`, every section in order and within its word range. Match the specificity of `references/example-ostrander.md`, not its section mix, lengths or numbers.
 - **Becomes.**
   - One artifact with the whole deliverable (plan, subject options, issue, links, sources): `save_artifact(type: "social_content", title: "Newsletter: issue <n> <YYYY-MM-DD>", skill_used: "artemis:newsletter", tags: ["artemis", "newsletter", "<audience slug>"])`.
-  - One content record holding what is sent, the recommended subject, the preview text and the issue body: `save_content(type: "newsletter")`, status draft, tags `artemis`, `newsletter`, the audience slug and `issue-<number>`.
+  - One content record holding what is sent, the recommended subject, the preview text and the issue body: `save_content(content_type: "newsletter", title, body, tags: ["artemis", "newsletter", "<audience slug>", "issue-<number>"])`, which saves a draft.
   - Same-day rerun for the same issue and audience: `update_artifact` and `update_content`.
 - **Score.** Against the rubric, routed by conventions section 6.
 - **Ends with.** With an `email` adapter connected: one `yes_no` decision through `create_decision`: "Push issue <n> to <email tool> as a draft for <list name>?", with `recommend`, `reason`, `score`, `artifact_id` (the artifact), `evidence_url` (the lead item's source) and `action: { "skill": "newsletter", "params": { "mode": "push", "content_id": "<id>" } }`. The decision's `summary` links the content record. Without an `email` adapter: save and print the issue, raise no decision, and say: "This step needs email (Resend, Loops or Customer.io). Connect one and run `artemis:newsletter` again to push issue <n>." Without `create_decision`, end with the Decisions block from conventions section 9.

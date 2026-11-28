@@ -61,12 +61,26 @@ Each message uses `brandVoice`, one link and no urgency the team has not stated.
 {
   "type": "yes_no",
   "question": "Contact the accelerator program lead with this message?",
-  "summary": "Offers the startup track to their cohort and asks for a verification list of members.",
+  "summary": "Offers the startup track to their cohort and asks for a verification list of members. Payload: one transactional email to programs@accelerator.example, subject and body as shown in the action.",
   "artifact_id": "art_321",
   "evidence_url": "https://example.com/accelerator-cohorts",
   "recommend": "yes",
   "reason": "The accelerator's cohort matches the startup criteria and gives a checkable list.",
   "score": "25/30",
-  "action": { "skill": "decisions", "params": { "adapter": "email", "artifact_id": "art_321" } }
+  "action": {
+    "skill": "decisions",
+    "params": {
+      "mode": "adapter",
+      "adapter": "email",
+      "operation": "transactional",
+      "payload": {
+        "to": "programs@accelerator.example",
+        "subject": "Credits for your current cohort",
+        "body_html": "<p>We would like to offer our startup track to your cohort. Could you send a list of member companies we can verify against?</p>",
+        "body_text": "We would like to offer our startup track to your cohort. Could you send a list of member companies we can verify against?",
+        "idempotency_key": "credits-program:art_321:accelerator"
+      }
+    }
+  }
 }
 ```

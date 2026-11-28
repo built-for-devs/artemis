@@ -62,13 +62,27 @@ No personal names, emails or social accounts.
 {
   "type": "yes_no",
   "question": "Add Northfield Freight Systems to the CRM as a prospect?",
-  "summary": "Platform team of 20 to 50 engineers; postmortem on deploy pipeline failures and a job post for a staff platform engineer.",
+  "summary": "Platform team of 20 to 50 engineers; postmortem on deploy pipeline failures and a job post for a staff platform engineer. Payload: upsert_company northfield-freight.example, name Northfield Freight Systems, stage prospect, source artemis:prospect-scan, notes the two signal links.",
   "artifact_id": "art_psc_0455",
   "evidence_url": "https://northfield-freight.example/engineering/deploy-postmortem",
   "recommend": "yes",
   "reason": "Two independent signals, one naming the problem, both inside the window.",
   "score": "7/7",
-  "action": { "skill": "decisions", "params": { "adapter": "crm", "artifact_id": "art_psc_0455", "prospect": "northfield-freight.example" } }
+  "action": {
+    "skill": "decisions",
+    "params": {
+      "mode": "adapter",
+      "adapter": "crm",
+      "operation": "upsert_company",
+      "payload": {
+        "domain": "northfield-freight.example",
+        "name": "Northfield Freight Systems",
+        "stage": "prospect",
+        "source": "artemis:prospect-scan",
+        "notes": "https://northfield-freight.example/engineering/deploy-postmortem https://northfield-freight.example/careers/staff-platform-engineer"
+      }
+    }
+  }
 }
 ```
 

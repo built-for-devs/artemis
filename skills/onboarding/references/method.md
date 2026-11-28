@@ -49,20 +49,31 @@ Rubric edits: one sure-yes line and one sure-no line per rubric, at most, and on
 
 ## Step 5: integrations config
 
-`set_integrations` takes the whole mapping for one category and tool. Example for a CRM:
+`set_integrations` takes the whole mapping for one category and tool, every value a string. Example for a CRM whose person said yes to auto-sync:
 
 ```json
 {
-  "crm": {
-    "attio": {
-      "contact.email": "email_addresses",
-      "contact.name": "name",
-      "company.domain": "domains",
-      "company.stage": "lifecycle_stage"
-    }
+  "category": "crm",
+  "tool": "attio",
+  "fields": {
+    "contact.email": "email_addresses",
+    "contact.name": "name",
+    "company.domain": "domains",
+    "company.stage": "lifecycle_stage",
+    "auto_sync": "true"
   }
 }
 ```
+
+Settings stored in `fields` alongside the mapping, each set only from the person's own answer:
+
+| Category | Key | Value | Read by |
+|---|---|---|---|
+| crm | `auto_sync` | `"true"` lets routine syncs write without a decision; absent means every sync ends in a decision | crm-sync |
+| treg | `cap_usd_per_run` | USD, e.g. `"2.00"`; a Treg-backed run estimated under it runs without a decision | ai-visibility |
+| ai-visibility | `cap_usd_per_run` | USD, e.g. `"1.50"`; a run on model keys or a paid Magister check estimated under it runs without a decision | ai-visibility |
+
+The first CRM sync and any sync past the size guard raise a decision whatever `auto_sync` says. A run with no cap set always raises a decision with its estimate.
 
 The keys on the left are the adapter interface's fields (from the adapter's own SKILL.md). The values are the tool's field names, read from the tool. Show the person the table (interface field, tool field, example value) before writing. A field with no match is left out and named.
 

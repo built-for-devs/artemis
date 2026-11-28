@@ -22,10 +22,10 @@ Starts 2026-12-07 · manager Ines Varga · buddy Tomas Eide · Quiver: artifact 
 ## 2. Install and connect
 
 1. Install the Artemis plugin from the source Ines Varga shares. Success: `/artemis:brief` is listed as a command.
-2. Add the Quiver connector in the plugin's settings with the workspace URL and the key Ines Varga issues. Success: the connector shows connected.
+2. Sign in to the plugin's own `quiver` connector (https://www.quivergtm.dev/api/mcp) with your Quiver account and pick the Marlowe Works workspace on the consent screen, or add https://marlowe-works.quivergtm.dev/api/mcp as a custom connector. Sign-in is OAuth; Ines Varga sends the workspace invite. Success: the connector shows connected.
 3. Run `/artemis:brief`. Success: it lists pending decisions, due tasks and the last runs, with no error.
 
-In chat or Cowork, add the same connector in the connector settings.
+In chat or Cowork, the same connector is under Settings, then Connectors.
 
 ## 3. Read, in this order
 

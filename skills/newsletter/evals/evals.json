@@ -12,7 +12,7 @@
         "Writes three subject options and recommends one under 50 characters",
         "Gives each item one link with all four UTM parameters",
         "Looks up the newsletter rubric and scores against it",
-        "Saves with save_content type newsletter",
+        "Saves with save_content content_type newsletter",
         "Ends with one yes_no decision whose action skill is newsletter with mode push",
         "Does not send the issue",
         "Saves the full deliverable as an artifact and the sendable text as the content record"

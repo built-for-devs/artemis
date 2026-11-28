@@ -19,7 +19,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`) so friction is judged as the audience would meet it, and `activeHypotheses`.
-2. **Lists.** `list_research_entries` for earlier dogfooding entries and for audience complaints that overlap. `list_artifacts` for a "Dogfooding report" on the same product area.
+2. **Lists.** `list_research_entries(source_type: "other", limit: 100)` filtered to titles starting `Dogfooding:` for earlier dogfooding entries, and `list_research_entries(product_signal: true, limit: 100)`, keeping the feedback records (entries whose `product_note` starts with `feedback;`, the line defined in `feedback-capture`, `references/method.md`) for audience complaints that overlap. `list_artifacts` for a "Dogfooding report" on the same product area.
 3. **Memory.** `recall(query: "dogfooding", scope: "me")` and `recall(query: "dogfooding", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `dogfooding-report` (conventions, section 5). When there is none, offer the shipped one in `references/dogfooding-report-rubric.md`.
 5. **Tracker.** This skill needs the workspace's `tracker` adapter (Linear, GitHub Issues or Jira) to find issues that already exist and their status. When none is connected, stop at the step that needs it: "This step needs tracker (Linear, GitHub Issues or Jira). Connect one and run again." The plan and the friction log can still be written; the report cannot be finished.
@@ -44,7 +44,7 @@ Load `references/method.md` for the friction log format, the severity scale and 
 7. **Cluster by cause.** Group events by cause, not by who logged them. Two people hitting the same cause is one finding with two occurrences.
 8. **Severity and stage.** Blocked, slowed, annoyed; journey stage per finding. Order by severity, then occurrences, then time lost.
 9. **Mark insider knowledge.** Any finding where the person used knowledge the audience wouldn't have is reported as `insider workaround`; these are usually the most important documentation gaps.
-10. **Turn into feedback.** `save_research_entry` with the findings, tagged `dogfooding` and `feedback`. `create_task` for each new finding, with the evidence and the tracker match, ready for `feedback-route`. This skill never files in the tracker; it reads it.
+10. **Turn into feedback.** `save_research_entry(title: "Dogfooding: <area> <YYYY-MM-DD>", source_type: "other", raw_notes: <the findings>, product_signal: true, product_note: "dogfooding; <n> new findings; area: <area slug>")`. Research entries have no tags; the title prefix finds it. The `product_note` does not start with `feedback;`, so feedback skills do not count the team's own use as developer voices. `create_task` for each new finding, with the evidence and the tracker match, ready for `feedback-route`. This skill never files in the tracker; it reads it.
 11. **Check hypotheses.** Mark any `activeHypotheses` touched by the findings.
 
 ## Output

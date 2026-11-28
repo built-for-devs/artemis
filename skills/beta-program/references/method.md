@@ -68,12 +68,26 @@ No countdowns, no scarcity claims the team has not made, no "exclusive".
 {
   "type": "yes_no",
   "question": "Send the 12 alpha invites as drafted?",
-  "summary": "12 contacts at the waitlist stage, selected by fit score 5 or higher, spread across 4 stacks.",
+  "summary": "12 contacts at the waitlist stage, selected by fit score 5 or higher, spread across 4 stacks, in list aud_beta_alpha. Payload: send_to_list to aud_beta_alpha from Mira Holt, subject and body as shown in the action.",
   "artifact_id": "art_123",
   "evidence_url": "https://example.com/waitlist-export",
   "recommend": "yes",
   "reason": "All 12 named a concrete project in their signup text.",
   "score": "27/30",
-  "action": { "skill": "decisions", "params": { "adapter": "email", "artifact_id": "art_123", "batch": "alpha" } }
+  "action": {
+    "skill": "decisions",
+    "params": {
+      "mode": "adapter",
+      "adapter": "email",
+      "operation": "send_to_list",
+      "payload": {
+        "audience_id": "aud_beta_alpha",
+        "from": "Mira Holt <mira@example.com>",
+        "subject": "You're in the alpha: what we need from you",
+        "body_html": "<p>You signed up to try branch databases on a real project. Here is the access link and the one thing we ask.</p>",
+        "body_text": "You signed up to try branch databases on a real project. Here is the access link and the one thing we ask."
+      }
+    }
+  }
 }
 ```

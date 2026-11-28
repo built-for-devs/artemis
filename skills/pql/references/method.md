@@ -87,13 +87,27 @@ Report with counts. A rule is flagged for revision when precision falls below th
 {
   "type": "yes_no",
   "question": "Hand Orchard Freight to Dana Whitlock as a product-qualified account?",
-  "summary": "4 users deployed 12 times in 9 days and reached 86 percent of the free quota.",
+  "summary": "4 users deployed 12 times in 9 days and reached 86 percent of the free quota. Payload: upsert_company orchard-freight.example, stage Product qualified, source artemis:pql, notes the brief link.",
   "artifact_id": "art_pql_0310",
   "evidence_url": "https://crm.example.com/accounts/orchard-freight",
   "recommend": "yes",
   "reason": "Meets fit, value, breadth and depth; no open deal and no contact in 30 days.",
   "score": "4/4",
-  "action": { "skill": "decisions", "params": { "adapter": "crm", "artifact_id": "art_pql_0310", "account": "acct_9021" } }
+  "action": {
+    "skill": "decisions",
+    "params": {
+      "mode": "adapter",
+      "adapter": "crm",
+      "operation": "upsert_company",
+      "payload": {
+        "domain": "orchard-freight.example",
+        "name": "Orchard Freight",
+        "stage": "Product qualified",
+        "source": "artemis:pql",
+        "notes": "PQL brief, owner Dana Whitlock: https://example.quivergtm.dev/artifacts/art_pql_0310"
+      }
+    }
+  }
 }
 ```
 

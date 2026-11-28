@@ -48,7 +48,9 @@ An ambiguous record is listed with its record ids, not written.
 
 | Guard | Trigger | Behavior |
 |---|---|---|
-| Size | More than 25 percent of existing contacts, or more than 500 records, would change | Write nothing, report the size and a sample of 10 ids, stop |
+| Size | More than 25 percent of existing contacts, or more than 500 records, would change | Write nothing, report the size and a sample of 10 ids, raise the batch decisions |
+| First sync | `last_seen("crm-sync")` is empty | Write nothing, raise the batch decisions |
+| Auto-sync off | `fields.auto_sync` in the `crm` integrations entry is not `"true"` | Write nothing, raise the batch decisions |
 | Owned fields | Field not in the owned list | Skip |
 | Human-edited | A non-empty owned field whose value was not written by this skill | Skip and count |
 | Delete | Any delete | Never |
@@ -77,6 +79,35 @@ The skill builds its change set in this shape before writing, so the report can 
 ```
 
 The report lists the record id from the CRM, not the hash or the email.
+
+## Batch decision payload
+
+```json
+{
+  "type": "yes_no",
+  "skill": "artemis:crm-sync",
+  "question": "Write these 2 contacts to Attio? CRM automations on stage or source changes may email them.",
+  "summary": "First sync for this workspace. 2 records: 1 new contact, 1 stage change to activated. Payload: upsert_contact for ana@tidewater.example (stage activated, source newsletter) and raj@quayline.example (stage signed up, source docs).",
+  "artifact_id": "art_crm_0712",
+  "evidence_url": "https://example.quivergtm.dev/artifacts/art_trk_0642",
+  "recommend": "yes",
+  "reason": "Both records match by email; only owned fields are set.",
+  "score": 8.5,
+  "action": {
+    "skill": "decisions",
+    "params": {
+      "mode": "adapter",
+      "adapter": "crm",
+      "operation": "upsert_contact",
+      "payload": [
+        { "email": "ana@tidewater.example", "name": "Ana Ruiz", "company_domain": "tidewater.example", "stage": "activated", "source": "newsletter" },
+        { "email": "raj@quayline.example", "name": "Raj Patel", "company_domain": "quayline.example", "stage": "signed up", "source": "docs" }
+      ]
+    }
+  },
+  "idempotency_key": "crm-sync:art_crm_0712:batch-1"
+}
+```
 
 ## Reconciliation
 

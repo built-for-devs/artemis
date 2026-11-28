@@ -43,7 +43,7 @@ Method detail, including the answer grammar and carry-out by type, is in `refere
 5. **Carry out, one at a time, in list order.** Never in parallel.
    - `yes_no` yes: load the skill named in `action.skill` and run its carry-out step with `action.params` and the decision id. That skill checks the decision is answered yes before it publishes, posts, sends, merges or contacts anyone. On success, `complete_decision(id, result_url)`. On failure, `complete_decision(id, error)` and create one `answer` decision describing the failure, with `action.skill` set to the same skill.
    - `yes_no` no: `complete_decision(id)` with no result.
-   - `yes_no` yes whose `action.skill` is `decisions`: carry it out here per conventions section 9, "Decision actions". `handoff`: print `params.text` and `params.target_url`, wait for the person to say it's done and give the link, then `complete_decision(id, result_url)`. `set_status`: `update_artifact_status(params.artifact_id, params.status)`, then complete with the artifact URL. Any other mode: `complete_decision(id, error: "unknown action mode <mode>")`.
+   - `yes_no` yes whose `action.skill` is `decisions`: carry it out here per conventions section 9, "Decision actions". `handoff`: print `params.text` and `params.target_url`, wait for the person to say it's done and give the link, then `complete_decision(id, result_url)`. `set_status`: `update_artifact_status(params.artifact_id, params.status)`, then complete with the artifact URL. `adapter`: check that the workspace has an adapter for `params.adapter` (`get_integrations(category: params.adapter)`) and that `params.operation` is one that category implements in docs/ADAPTERS.md; then call that one operation with `params.payload` (once per item when it is an array) exactly as the decision's summary shows it, never adding, dropping or rewriting a field, and complete with the URL the adapter returns (or the returned id when the operation returns no URL). A payload that differs from the summary, an unknown operation or a missing `payload`: `complete_decision(id, error: "<what is wrong>")` and call nothing. Any other mode: `complete_decision(id, error: "unknown action mode <mode>")`.
    - `pick_one`: run the originating skill (`action.skill`) with the chosen option as input. Complete with the URL of what it produced.
    - `answer`: run the originating skill with the text as input. Complete with the URL of what it produced, or with no result when the skill's next run is scheduled in the agent.
    - `yes_with_changes`: run the originating skill with the note. It redrafts and raises a new decision. Complete the original with the new decision's id in the result.
@@ -66,6 +66,7 @@ Working preferences the person states while answering ("always show me the diff 
 - Carrying out an action before recording the answer.
 - Running carry-outs in parallel, or retrying past a rate limit.
 - Publishing directly instead of through the skill in `action.skill`.
+- Changing an `adapter` payload at carry-out: filling a blank, fixing a typo, adding a recipient. The yes covers the payload shown and nothing else.
 - Completing a decision whose carry-out didn't happen because an adapter is missing.
 - Treating a comment or question about a decision as an answer. A question gets an answer; the decision stays pending.
 

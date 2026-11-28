@@ -19,7 +19,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `whyAlternativesFallShort`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections`, `switchingDynamics`. When `objections`, `switchingDynamics` or `proofPoints` is empty, say which one and continue; the kit marks every claim that lacks a source.
-2. **Lists.** `list_research_entries` filtered to the audience, with the objection, lost-deal and call tags first. `list_quotes` for the audience. `list_competitors`.
+2. **Lists.** `list_research_entries(segment: <audience slug>)`, with `source_type: "call"` entries and those titled `Win-loss: lost` first. `list_quotes` for the audience. `list_competitors`.
 3. **Prior kit.** `list_artifacts` and look for an earlier artifact tagged `sales-kit` and the audience slug. If one exists, `get_artifact` it and treat this run as an update: keep what still holds, change what the evidence changed.
 4. **Memory.** `recall(query: "sales kit", scope: "me")` and `recall(query: "sales kit", scope: "workspace")` when the memory tools exist.
 5. **Rubric.** Look up the workspace rubric for `sales-kit` (conventions, section 5). When there is none, offer the shipped one in `references/sales-kit-rubric.md`.
@@ -44,7 +44,7 @@ Load `references/method.md` for the slide-order logic, the objection answer form
 - **Deliverable.** Follows `references/sales-kit-template.md`, every section in order and within its word range. Match the specificity of `references/example-quillbase.md`, not its lengths, channels or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Sales kit: <audience> <YYYY-MM-DD>", skill_used: "artemis:sales-kit", tags: ["artemis", "sales-kit", "<audience slug>"])`. A same-day rerun for the same audience uses `update_artifact`.
 - **Score.** Against the rubric, routed by conventions section 6.
-- **Ends with.** One `yes_no` decision: "Publish the <audience> sales kit to the sales team as drafted?", with the score, the biggest reason, and the evidence link (the research entry behind the heaviest objection). Action: `{ "skill": "decisions", "params": { "artifact_id": "<id>" } }`.
+- **Ends with.** One `yes_no` decision: "Publish the <audience> sales kit to the sales team as drafted?", with the score, the biggest reason, and the evidence link (the research entry behind the heaviest objection). Action: `{ "skill": "decisions", "params": { "mode": "set_status", "artifact_id": "<id>", "status": "live" } }`.
 
 ## Pitfalls
 

@@ -12,7 +12,7 @@
         "Includes a table of what does not carry over",
         "Includes rollback steps with commands",
         "Looks up the migration-guide rubric and scores against it",
-        "Saves with save_content type doc",
+        "Saves with save_content content_type doc",
         "Does not call run_competitor_scan",
         "Ends with one yes_no decision whose action skill is content-publish",
         "Saves the full deliverable as an artifact and the publishable guide as the content record"

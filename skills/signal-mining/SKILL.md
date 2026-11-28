@@ -38,7 +38,7 @@ Load `references/method.md` for the source list, the query patterns and the weig
 7. **Weight.** First-hand over second-hand; recent over old; items with replies or reactions confirming the experience over solitary ones. Record the weight rule, not a blended number.
 8. **Bias note.** Say which sources skew the sample (review sites skew negative or incentivised; aggregators skew senior and opinionated; job posts show wish lists). Say what the sample cannot tell.
 9. **Check hypotheses and context.** Mark `activeHypotheses` as supported, contradicted or silent. A context change is not proposed from public signals alone; the signal report names the research that would confirm it, and `research-ingest` applies the threshold.
-10. **File.** `save_research_entry` per pattern, up to five, tagged `signal-mining`, each with quotes and URLs. `create_task` for each question the signals raise that calls for a conversation ("ask three Fastify users whether they replay at all"). `mark_seen("signal-mining", [<item urls>])` after the entries save.
+10. **File.** `save_research_entry` per pattern, up to five, titled `Signal: <pattern>`, each with quotes and URLs. Research entries have no tags; the title prefix finds it. `create_task` for each question the signals raise that calls for a conversation ("ask three Fastify users whether they replay at all"). `mark_seen("signal-mining", [<item urls>])` after the entries save.
 
 When a step needs an adapter that is missing, stop at that step and name what unlocks it, per conventions section 3.
 

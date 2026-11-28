@@ -19,7 +19,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `activeHypotheses`, `objections`, `switchingDynamics`, `customerLanguage`.
-2. **Lists.** `list_research_entries` for the audience, and `list_quotes`. Prep reads these; the workshop does not start from a blank wall.
+2. **Lists.** `list_research_entries(segment: <audience slug>)`, and `list_quotes`. Prep reads these; the workshop does not start from a blank wall.
 3. **Memory.** `recall(query: "jtbd workshop", scope: "me")` and `recall(query: "jtbd workshop", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `jtbd-workshop` (conventions, section 5). When there is none, offer the shipped one in `references/jtbd-workshop-rubric.md`.
 5. **Mode.** Prepare (no workshop yet) or synthesise (notes exist). If an artifact titled "JTBD workshop: <audience>" already exists, `get_artifact` it and continue it in synthesise mode.
@@ -45,7 +45,7 @@ Load `references/method.md` for the job statement format, the clustering rules a
 9. **Map forces.** For each supported job, write push, pull, anxiety and habit from the notes and `switchingDynamics`.
 10. **Rank.** By frequency (how many participants named it) and importance (the participant vote). Show both, never a single blended number.
 11. **Propose context.** For jobs that clear the threshold (two independent sources), compare with `coreProblem`, `icpDefinition` or the audience entry, call `get_context`, and prepare `propose_context_update` payloads with complete values and cited evidence. Team beliefs never become proposals.
-12. **File the workshop.** `save_research_entry` for the synthesis, tagged `jtbd-workshop`, so later skills can pull it. `create_task` for each gap ("validate job 3 with five developers who stopped using the product").
+12. **File the workshop.** `save_research_entry(title: "JTBD workshop: <audience> <YYYY-MM-DD>", source_type: "other", raw_notes: <the synthesis>, contact_segment: <audience slug>)` for the synthesis, so other skills can pull it by that title prefix. Research entries have no tags. `create_task` for each gap ("validate job 3 with five developers who stopped using the product").
 
 ## Output
 

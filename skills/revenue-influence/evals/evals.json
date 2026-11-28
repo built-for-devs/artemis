@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Which content and which shipped feedback touched pipeline in the last 90 days? CRM is connected and so is PostHog. Amounts are in the CRM's amount field, USD.",
-      "expected_output": "Should read context, content and the close-the-loop queue before asking. Should report coverage first, show first, last and any touch separately with an overlap note, include a channel table with a no source recorded row, join shipped feedback to opportunities open on the ship date, state limits as counts, record readings, and use association language.",
+      "expected_output": "Should read context, content, closed feedback records (list_research_entries with product_signal true) and the close-the-loop queue (as live artifacts with no results logged) before asking. Should report coverage first, show first, last and any touch separately with an overlap note, include a channel table with a no source recorded row, join shipped feedback to opportunities open on the ship date, state limits as counts, record readings, and use association language.",
       "assertions": [
         "Calls get_context before asking a question",
         "Looks up the revenue-influence rubric",

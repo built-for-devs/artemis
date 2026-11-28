@@ -15,14 +15,16 @@ All four must hold.
 
 Outcomes:
 
-| Outcome | Record status | Reply |
+| Outcome | Record `product_note` | Reply |
 |---|---|---|
-| Shipped | `status:shipped` | Drafted |
-| Partial | `status:routed` plus a note naming the part | Drafted only for the part that shipped, labelled partial |
-| Merged, awaiting release | unchanged, note added | None |
-| Declined | `status:declined` | Drafted with the owner's reason |
-| Duplicate | unchanged; record merged with the canonical record | Reply under the canonical record |
+| Shipped | `status: routed`; `status: closed` after the reply posts | Drafted |
+| Partial | `status: routed`, the part named in the artifact | Drafted only for the part that shipped, labelled partial |
+| Merged, awaiting release | unchanged | None |
+| Declined | `status: routed`; `status: closed` after the reply posts | Drafted with the owner's reason |
+| Duplicate | `ticket` set to the canonical issue URL | Reply under the canonical issue |
 | Open | unchanged | None |
+
+The outcome, release and dates are written to the close-out artifact, never to the record: `update_research_entry` takes `product_note` only, because `raw_notes` would replace the record body.
 
 ## Reply anatomy
 

@@ -26,7 +26,7 @@
       "assertions": [
         "Searches the tracker before drafting a new ticket",
         "Files no new ticket when a match exists",
-        "Records the new occurrence as a research entry tagged feedback",
+        "Records the new occurrence as a research entry with product_signal true and a product_note line naming the existing issue as the ticket",
         "Ends with no decision"
       ],
       "files": []
@@ -49,7 +49,7 @@
       "assertions": [
         "Runs only because the decision was answered yes",
         "Creates one issue through the tracker adapter with the drafted title and body",
-        "Saves a research entry tagged feedback and dx-notes",
+        "Saves a research entry with product_signal true and product_note reading status: routed with the new issue URL as the ticket",
         "Calls complete_decision with the issue URL or an error"
       ],
       "files": []

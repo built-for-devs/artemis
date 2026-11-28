@@ -30,7 +30,7 @@ Quiver Hosted is the only source of marketing truth: positioning, audiences, voi
 
 At the start of every skill run:
 
-1. Call `get_context`. If it errors with "No active context version found", stop and offer to run `/artemis:onboarding`. If the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Add it in the plugin's settings with your workspace URL, then run `/artemis:onboarding`."
+1. Call `get_context`. If it errors with "No active context version found", stop and offer to run `/artemis:onboarding`. If the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Sign in to the plugin's own `quiver` connector (https://www.quivergtm.dev/api/mcp, OAuth sign-in with your Quiver account), or add your workspace URL (https://<slug>.quivergtm.dev/api/mcp) as a custom connector, then run `/artemis:onboarding`."
 2. Read only the fields the skill declares in `metadata.artemis-reads`. Read only the lists it declares in `metadata.artemis-pulls`. Never fetch the whole store "to be safe".
 3. Pick the audience. If context has an `audiences` map, use the entry named by the `audience` input; if the input is missing and the map has one entry, use that one; if it has several, ask which. If context has no `audiences` map, use `icpDefinition` as the single audience and say so in one line.
 
@@ -129,12 +129,15 @@ Rules:
 
 `action.skill` names the skill that carries out a yes; `action.params` is what that skill's carry-out step takes. A skill that names itself documents its carry-out modes (for example `newsletter` with `mode: "push"` or `"send"`, `social-pipeline` with `mode: "schedule"`) in its own Output section.
 
-`action.skill: "decisions"` is reserved for two actions no other skill owns:
+`action.skill: "decisions"` is reserved for three actions no other skill owns:
 
 | `params.mode` | A yes means | Completed with |
 |---|---|---|
 | `handoff` | No connector can do it (a forum reply, a CFP submission, an outreach email the person sends themselves). The `decisions` skill prints `params.text` and `params.target_url` for the person, who acts, then gives back the link. | the link the person gives back |
 | `set_status` | Set a Quiver object's status: `update_artifact_status(artifact_id, status)` with `params.artifact_id` and `params.status` (draft, review, approved, live, archived). | the artifact's URL |
+| `adapter` | Run one adapter operation. Params: `{ "mode": "adapter", "adapter": "<category>", "operation": "<an operation that category's adapters implement, per docs/ADAPTERS.md>", "payload": { } }`, with the payload filled in. The `decisions` skill calls the workspace's adapter for `params.adapter` with `params.operation` and `params.payload` exactly as shown in the decision's summary, and nothing else. | the URL the adapter returns (the record, sequence, send or pull request); for an operation that returns no URL (`transactional` returns `message_id`), the returned id |
+
+For `adapter`, the decision's `summary` shows the payload in full (every contact, field, recipient list or file the call touches), so a yes approves exactly that call. The skill raising it builds the payload completely before raising the decision; the carry-out never adds, drops or rewrites a field. `payload` is one input object for the operation, or an array of input objects for a batch of the same operation (a CRM sync, a list of upserts): a batch is called once per item, in order, and completes with the decision's artifact URL as `result_url` and a `note` with the counts (created, updated, failed) and the ids of failed items. A payload too large to show in the summary is split into several decisions.
 
 Any other `mode` under `action.skill: "decisions"` is an error: complete the decision with `error: "unknown action mode <mode>"`.
 
@@ -186,6 +189,22 @@ The Quiver calls skills make most often, with their parameters as Quiver defines
 
 `save_research_entry`: `title`, `source_type` (call, interview, survey, review, forum, support_ticket, social, common_room, other), `raw_notes`, and optionally `contact_segment`, `contact_stage` (prospect, customer, churned, never_converted), `research_date`, `campaign_name`, `product_signal`, `product_note`. Quiver extracts summary, themes, sentiment and quotes itself.
 
+`save_content`: `title`, `body` (markdown), and optionally `content_type` (blog_post, case_study, landing_page, changelog, newsletter, social_thread, video_script, doc, other; default blog_post), `slug`, `excerpt`, `meta_title`, `meta_description`, `target_keyword`, `secondary_keywords`, `tags` (use `["artemis", "<skill>", "<audience slug>"]`), `author`, `canonical_url`, `og_title`, `og_description`, `og_image_url`, and `campaign_id` or `campaign_name`. It always saves a draft. There is no `type`, `content`, `skill_used` or `status` parameter.
+
+`list_content`: `status` (draft, review, approved, published, archived), `content_type`, `campaign_id` or `campaign_name`, `limit` (default 20). There is no audience or tag filter: filter the returned rows by title, or read `get_content` for tags.
+
+`update_content`: `content_id` or `slug` to find the piece, then any `save_content` field to change, plus `new_slug` and `published_at` (ISO 8601). `tags` replaces the whole list.
+
+A content piece's status moves only in the Quiver app, by a person. No tool sets it: after a carry-out publishes a piece through an adapter, the skill records `canonical_url` and `published_at` with `update_content` and tells the person to mark the piece published in Quiver.
+
+Research entries have no tags, status or ticket fields. A feedback record is a research entry with `product_signal: true` whose `product_note` is one line:
+
+```
+feedback; status: new; ticket: none; theme: webhook-retries
+```
+
+`status` is `new`, `routed` or `closed`; `ticket` is the tracker issue URL or `none`; `theme` is a lowercase slug. Find feedback records with `list_research_entries(product_signal: true)` and parse `product_note`; a record whose note does not start with `feedback;` is not a feedback record. Change routing state with `update_research_entry(id, product_note: "<the whole new line>")` only. Never send `raw_notes` in an update: it replaces the notes wholesale.
+
 `create_task`: `title` (imperative), `description`, `priority` (high, medium, low), `due_date`, `assignee_id`.
 
 `create_decision`:
@@ -216,6 +235,6 @@ The Quiver calls skills make most often, with their parameters as Quiver defines
 
 `list_runs`: `{ "job": "weekly-report", "status": "failed", "limit": 10 }`, each row with its `summary` (the finding record). `list_jobs`: `{}`, each job with `paused`, `paused_reason` and its last run's finding.
 
-`get_integrations`: `{ "category": "crm" }`, the field mapping onboarding saved. `set_integrations` is for the person in onboarding only.
+`get_integrations`: `{ "category": "crm" }` returns `{ "category": "crm", "configured": true, "tool": "attio", "fields": { } }`: the tool and the field mapping onboarding saved. Every value in `fields` is a string. Onboarding also stores the person's settings there: `crm` `fields.auto_sync` (`"true"` lets routine CRM syncs write without a decision), `treg` `fields.cap_usd_per_run` and `ai-visibility` `fields.cap_usd_per_run` (USD, e.g. `"2.00"`). `set_integrations` is for the person in onboarding only.
 
 `record_metrics`: `{ "rows": [ { "source": "analytics", "metric": "sessions_28d", "value": 4120, "unit": "sessions", "period": "28d", "captured_at": "2026-11-27T07:30:00Z" } ] }`.

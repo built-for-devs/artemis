@@ -6,7 +6,7 @@ metadata:
   artemis-reads: "positioning, audience, voice, proof, hypotheses, objections"
   artemis-pulls: "research, quotes"
   artemis-writes: "artifact, research, task, context-proposal, decision"
-  artemis-adapters: "crm, meetings (optional)"
+  artemis-adapters: "crm, email, meetings (optional)"
   artemis-output-type: "advisory-board-plan"
   artemis-public: "true"
   artemis-decision: "yes_no"
@@ -45,7 +45,7 @@ Load `references/method.md` for the seat mix, the conflict check, the charter wo
 - **Deliverable.** Follows `references/advisory-board-template.md`, every section in order and within its word range. Match the specificity of `references/example-fennick.md`, not its lengths, channels or numbers.
 - **Becomes.** One artifact per board: `save_artifact(type: "other", title: "Advisory board: <board name> <YYYY-MM-DD>", skill_used: "artemis:advisory-board", tags: ["artemis", "advisory-board", "<audience slug>"])`. Runs on an existing board call `update_artifact` on it: prep replaces section 6, follow-up appends rows to section 7. Research from meetings goes to `save_research_entry`; commitments become `create_task`; advice that changes product or audience truth becomes `propose_context_update`.
 - **Score.** Against the rubric, routed by conventions section 6. The result contacts outside people, so it always becomes a decision.
-- **Ends with.** D1, a `yes_no`: "Adopt this advisory board plan as drafted?" with the score, the biggest reason and the evidence link. In prep mode: "Send the pre-read to the 7 members as drafted?" In setup mode, one `yes_no` for the invitation batch: "Send the 8 invitations as drafted?" In follow-up mode: "Send the 'you said, we did' note to the 7 members as drafted?" Each carries `action: { "skill": "decisions", "params": { "adapter": "email", "artifact_id": "<id>" } }` and runs only on a yes, then `complete_decision(id, result_url | error)`.
+- **Ends with.** D1, a `yes_no`: "Adopt this advisory board plan as drafted?" with the score, the biggest reason and the evidence link. In prep mode: "Send the pre-read to the 7 members as drafted?" In setup mode, one `yes_no` for the invitation batch: "Send the 8 invitations as drafted?" In follow-up mode: "Send the 'you said, we did' note to the 7 members as drafted?" Each carries `action: { "skill": "decisions", "params": { "mode": "adapter", "adapter": "email", "operation": "send_to_list", "payload": { "audience_id": "<the board's list in the email tool>", "from": "<sender>", "subject": "<subject>", "body_html": "<html>", "body_text": "<text>" } } }`. When the board has no list in the email tool, raise one decision per member with `"operation": "transactional"` and `"payload": { "to": "<email>", "subject": "<subject>", "body_html": "<html>", "body_text": "<text>", "idempotency_key": "advisory-board:<artifact id>:<email>" }`. The decision's `summary` shows the payload in full, per conventions section 9. Each runs only on a yes, then `complete_decision(id, result_url | error)`.
 
 ## Pitfalls
 

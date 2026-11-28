@@ -62,14 +62,31 @@ No logos, no quotes requested, no "partnership".
 ```json
 {
   "type": "yes_no",
-  "question": "Open the pull request adding CONTRIBUTING.md and issue templates to the hollowpool repository?",
-  "summary": "Adds three files proposed from the inventory: CONTRIBUTING.md, bug and feature issue templates.",
+  "question": "Open the pull request adding CONTRIBUTING.md to the hollowpool repository?",
+  "summary": "Adds CONTRIBUTING.md, proposed from the inventory, on branch artemis/contributing against main. Payload as shown in the action, file content in the artifact's section 4.",
   "artifact_id": "art_654",
   "evidence_url": "https://example.com/hollowpool",
   "recommend": "yes",
   "reason": "The repository has no contribution guide and 14 open pull requests older than 30 days.",
   "score": "26/30",
-  "action": { "skill": "decisions", "params": { "adapter": "repo", "artifact_id": "art_654" } }
+  "action": {
+    "skill": "decisions",
+    "params": {
+      "mode": "adapter",
+      "adapter": "publish",
+      "operation": "open_pr_to_repo_path",
+      "payload": {
+        "repo": "hollowpool/hollowpool",
+        "base_branch": "main",
+        "branch": "artemis/contributing",
+        "path": "CONTRIBUTING.md",
+        "content": "# Contributing to hollowpool\n\nOpen an issue before a large change. We reply within five working days.\n",
+        "title": "Add CONTRIBUTING.md",
+        "body": "Adds a contribution guide: how to open an issue, how triage works, and the five-day reply commitment.",
+        "draft": false
+      }
+    }
+  }
 }
 ```
 
@@ -77,12 +94,26 @@ No logos, no quotes requested, no "partnership".
 {
   "type": "yes_no",
   "question": "Send this first message to the maintainer of pgframe?",
-  "summary": "Offers a fixed monthly sponsorship, with no conditions and no reply expected.",
+  "summary": "Offers a fixed monthly sponsorship, with no conditions and no reply expected. Payload: one transactional email to the address in pgframe's FUNDING file, subject and body as shown in the action.",
   "artifact_id": "art_654",
   "evidence_url": "https://example.com/pgframe/FUNDING",
   "recommend": "yes",
   "reason": "Direct dependency, one maintainer, funding file invites sponsorship.",
   "score": "26/30",
-  "action": { "skill": "decisions", "params": { "adapter": "email", "artifact_id": "art_654" } }
+  "action": {
+    "skill": "decisions",
+    "params": {
+      "mode": "adapter",
+      "adapter": "email",
+      "operation": "transactional",
+      "payload": {
+        "to": "maintainer@pgframe.example",
+        "subject": "Sponsoring pgframe, no strings",
+        "body_html": "<p>We depend on pgframe and would like to sponsor it monthly. No conditions, no reply needed.</p>",
+        "body_text": "We depend on pgframe and would like to sponsor it monthly. No conditions, no reply needed.",
+        "idempotency_key": "oss-program:art_654:pgframe"
+      }
+    }
+  }
 }
 ```

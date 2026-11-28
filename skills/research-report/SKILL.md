@@ -50,7 +50,7 @@ Load `references/method.md` for the sample checks, the interval formula (runnabl
 - **Deliverable.** Follows `references/research-report-template.md`, every section in order and within its word range. Match the specificity of `references/example-tallowmark.md`, not its channel mix, lengths or numbers.
 - **Becomes.**
   - One artifact with the whole deliverable: `save_artifact(type: "other", title: "Research report: <title> <YYYY-MM-DD>", skill_used: "artemis:research-report", tags: ["artemis", "research-report", "<audience slug>"])`. Same-day rerun: `update_artifact`.
-  - One content record with the publishable body (the summary, findings, the "cuts against us" section, method and limits): `save_content(type: "doc")`, status draft.
+  - One content record with the publishable body (the summary, findings, the "cuts against us" section, method and limits): `save_content(content_type: "doc", title, body, tags: ["artemis", "research-report"])`, which saves a draft.
   - One research entry for the underlying findings: `save_research_entry` with the source type, n, field dates and the findings as claims, so other skills can cite it.
   - Context proposals from step 5: `propose_context_update` with the complete proposed value and the evidence.
   - Tasks: render each chart from its spec; build the landing page from section 6; get written consent for any quote not marked publishable.

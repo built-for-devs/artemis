@@ -44,7 +44,7 @@ Load `references/method.md` for the evidence test, the tier table and the capaci
 ## Output
 
 - **Deliverable.** Follows `references/partner-program-template.md`, every section in order and within its word range. Match the specificity of `references/example-hollowpine.md`, not its lengths, tiers or numbers.
-- **Becomes.** One artifact: `save_artifact(type: "other", title: "Partner program: <subject> <YYYY-MM-DD>", skill_used: "artemis:partner-program", tags: ["artemis", "partner-program", "<audience slug>"])`. A same-day rerun uses `update_artifact`. When the page copy is approved to publish, it is saved with `save_content(type: "landing_page", title: "Partner program")` as a draft for `content-publish`.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "Partner program: <subject> <YYYY-MM-DD>", skill_used: "artemis:partner-program", tags: ["artemis", "partner-program", "<audience slug>"])`. A same-day rerun uses `update_artifact`. When the page copy is approved to publish, it is saved with `save_content(content_type: "landing_page", title: "Partner program", body: <the page copy>, tags: ["artemis", "partner-program"])`, which saves a draft, for `content-publish`.
 - **Score.** Against the rubric, routed by conventions section 6.
 - **Ends with.** One `yes_no` decision: "Adopt this partner program as drafted and publish the program page?", with the score, the biggest reason and the evidence link (the research entries that show demand). Money terms the person has not approved appear in the decision's summary.
 

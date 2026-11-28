@@ -89,7 +89,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 Any one of these present means the output is good enough to move on whatever the total:
 
 - The record states the problem separately from the ask, lists two or more distinct voices with sources, and meets a routing test with a basis.
-- A singleton record has no decision raised and is saved as `status:new`.
+- A singleton record has no decision raised and is saved with `status: new` in its `product_note` line.
 
 ## Sure no
 

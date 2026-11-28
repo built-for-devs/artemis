@@ -45,7 +45,7 @@ Load `references/method.md` for the screener, the task design and the session pr
 9. **Score each task per session.** Completed without a hint, with a hint, or failed, and the time.
 10. **Cluster friction.** Group observations by cause, not by session. A finding needs at least two sessions (or one session with a failure on the success condition) to be reported as a finding; one-session observations are `watch` items.
 11. **Rank findings.** By how many sessions hit it, how severe (blocked, slowed, annoyed) and which journey stage. Keep the three columns; do not blend.
-12. **File.** `save_research_entry` with findings and quotes, tagged `developer-evaluation`. Each finding the product team can act on becomes a feedback item: `create_task` with the finding, the evidence and the quote, ready for `feedback-route`. Propose context changes only through `research-ingest`'s threshold.
+12. **File.** `save_research_entry` with findings and quotes, `source_type: "interview"`, titled `Developer evaluation: <product area> <YYYY-MM-DD>`. Research entries have no tags; the title prefix finds it. Each finding the product team can act on becomes a feedback item: `create_task` with the finding, the evidence and the quote, ready for `feedback-route`. Propose context changes only through `research-ingest`'s threshold.
 
 ## Output
 

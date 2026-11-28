@@ -20,8 +20,8 @@ Promise verbs and vague timing words are not used unless the owner wrote them. D
 
 | Claim in the update | Evidence |
 |---|---|
-| "Shipped: X" | Release tag, change link, record id with `status:shipped` |
-| "Asked for by N developers" | N = distinct voices in the record, or the sum across merged records, never above the record count |
+| "Shipped: X" | Release tag, change link and date from the `feedback-close` artifact, and a record id whose `product_note` reads `status: closed` |
+| "Asked for by N developers" | N = distinct voices across the records with that problem slug in `product_note` |
 | A developer's words | A public thread where `credit: ok`, linked |
 | "In progress" or "Planned" | The owner's public mark, recorded in the evidence artifact with the owner's name and date |
 | "Not planned" | The owner's public mark and a reason from the tracker or the owner |

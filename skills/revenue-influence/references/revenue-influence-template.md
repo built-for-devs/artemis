@@ -54,7 +54,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Shipped item | Ship date | Records | Accounts asked | Matched in CRM | Open opportunities at ship | Pipeline at ship | Won since | Lost since |
   |---|---|---|---|---|---|---|---|---|
 
-  Then lost deals in `win-loss` research that name the same theme, as counts with links.
+  Then lost deals in `Win-loss: lost` research entries that name the same problem, as counts with links.
 - **Voice notes:** only opportunities open on the ship date; association stated once in a line under the table.
 
 ## 5. Gaps and limits

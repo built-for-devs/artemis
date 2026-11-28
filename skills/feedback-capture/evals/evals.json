@@ -39,7 +39,7 @@
         "Triggers on casual phrasing",
         "Classifies the statement as a docs gap",
         "Creates a docs task with a named owner instead of a route decision",
-        "Saves the record with status:new"
+        "Saves the record with product_signal true and a product_note line reading status: new and ticket: none"
       ],
       "files": []
     }

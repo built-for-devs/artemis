@@ -82,7 +82,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Guard | Limit | Observed | Result |
   |---|---|---|---|
 
-- **Voice notes:** when the size guard trips, this is the first section a reader sees and the report states the confirmation input.
+- **Voice notes:** rows for Size, First sync and Auto-sync as well as the field guards. When any of the first three stops the write, this is the first section a reader sees and the report names the batch decisions raised.
 
 ## 7. Coverage
 

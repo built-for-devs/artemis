@@ -44,7 +44,7 @@ Load `references/method.md` for the measures, their score guides and the samplin
 ## Output
 
 - **Deliverable.** Follows `references/docs-audit-template.md`, every section in order and within its word range. Match the specificity of `references/example-lumenstack.md`, not its lengths, product or numbers.
-- **Becomes.** One artifact: `save_artifact(type: "other", title: "Docs audit: <product> <YYYY-MM-DD>", skill_used: "artemis:docs-audit", tags: ["artemis", "docs-audit", "<audience slug>"])`. A same-day rerun for the same audience updates the saved artifact. Wrong claims found with a source citation also go to `save_research_entry`, tagged `feedback` and `docs-audit`.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "Docs audit: <product> <YYYY-MM-DD>", skill_used: "artemis:docs-audit", tags: ["artemis", "docs-audit", "<audience slug>"])`. A same-day rerun for the same audience updates the saved artifact. Wrong claims found with a source citation also become feedback records, one `save_research_entry` each in the shape defined in `feedback-capture` (`references/method.md`): titled `Feedback: <the wrong claim>`, type docs gap, "Source: docs-audit" in the body, `product_signal: true`, `product_note: "feedback; status: new; ticket: none; theme: <slug>"`.
 - **Score.** The docs get a score per measure (the method file). The audit itself is scored against the rubric and routed by conventions section 6.
 - **Ends with.** One `yes_no` decision: "Create tasks for the <n> gaps ranked P1 and P2?", with the score, the biggest reason, and the evidence link (the source line behind the worst wrong claim or the page missing for the worst gap).
 
