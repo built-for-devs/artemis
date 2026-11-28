@@ -30,7 +30,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 Load `references/method.md` for how each check is run, what passes, and the evidence each one records.
 
 1. **Magister first.** When the `magister` adapter is connected, read its latest AEO audit (`/v1/audits/aeo`) and map its checks to the twenty below; run only the checks it does not cover.
-2. **Fetch as the crawlers do.** Use the `browser` adapter twice per key page: once as a plain HTTP fetch with no JavaScript (what most AI crawlers see), once rendered. Without the browser adapter, stop: "This audit needs browser (Ichabod, Browserbase or Playwright local). Connect one and run again."
+2. **Fetch as the crawlers do.** Use the `browser` adapter twice per key page: once as a plain HTTP fetch with no JavaScript (what most AI crawlers see), once rendered. Without the browser adapter, stop: "This audit needs browser (Browserbase or Playwright local). Connect one and run again."
 3. **Run the twenty checks.** Each one is pass, fail, not applicable, or not run, and every result carries evidence: the URL fetched, the status code, and the line matched or missing.
 
    | # | Check |

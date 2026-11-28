@@ -103,7 +103,7 @@ client.delete_index("batch-demo")
 | Item | Reason | What would unlock it |
 |---|---|---|
 | examples/ts/delete.ts | Deletes data | A sandbox project the run may delete from |
-| docs/quickstart.md rendered page | No browser adapter connected | Connect a browser adapter (Ichabod, Browserbase or Playwright local) |
+| docs/quickstart.md rendered page | No browser adapter connected | Connect a browser adapter (Browserbase or Playwright local) |
 
 ## Open decisions
 

@@ -22,7 +22,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 2. **Lists.** `list_research_entries` filtered to the audience and to the tag `feedback`, to see friction already known. `list_tasks` for open tasks, so a fix already queued is cited rather than raised again.
 3. **Memory.** `recall(query: "developer journey audit", scope: "me")` and `recall(query: "developer journey audit", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `journey-audit` (conventions, section 5). When there is none, offer the shipped one in `references/journey-audit-rubric.md`.
-5. **Adapter.** The walk needs the workspace's `browser` adapter. When it is missing, stop here and say: "This step needs browser (Ichabod, Browserbase or Playwright local). Connect one and run again."
+5. **Adapter.** The walk needs the workspace's `browser` adapter. When it is missing, stop here and say: "This step needs browser (Browserbase or Playwright local). Connect one and run again."
 6. **Questions.** Ask only what Quiver didn't answer. Confirm in one line what context says: "Context says the audience is backend engineers at seed-stage startups, and the first job is getting a background job to run. Still right?" Then ask for what only the person has: the start URL if it is not the public site, and a test account or sandbox credentials if signup needs an inbox the walker cannot read. Never sign up with a real person's email address.
 
 ## Method
