@@ -16,10 +16,12 @@ In Claude chat or Cowork, add `https://github.com/tessak22/artemis` as a plugin 
 
 ## Connect Quiver
 
-Artemis needs your Quiver Hosted workspace. Your workspace's connector URL is `https://<your-workspace>.quivergtm.dev/api/mcp`.
+The plugin brings its own Quiver connector, `https://www.quivergtm.dev/api/mcp`. You sign in with your Quiver account and pick your workspace; every write is credited to you.
 
-- **Claude chat and Cowork:** Settings → Connectors → Add custom connector, paste the URL, name it `quiver`, and sign in with your Quiver account.
-- **Claude Code:** `claude mcp add --transport http quiver https://<your-workspace>.quivergtm.dev/api/mcp`, then run `/mcp` and sign in.
+- **Claude chat and Cowork:** open the plugin's Connectors tab and connect `quiver`.
+- **Claude Code:** run `/mcp`, pick `quiver`, and sign in.
+
+If you'd rather connect your workspace's own URL, add `https://<your-workspace>.quivergtm.dev/api/mcp` as a custom connector named `quiver` (claude.ai: Settings → Connectors → Add custom connector; Claude Code: `claude mcp add --transport http quiver <url>`).
 
 Then run `/artemis:onboarding`. It checks the connection, drafts context from your site if the workspace is empty, sets up your audiences, writes your voice and first rubrics, and turns on decision notifications.
 
@@ -43,6 +45,7 @@ skills/conventions/    rules every skill follows
 skills/<skill>/        SKILL.md, references/ (method, template, rubric, example), evals/evals.json
 skills/_template/      copy this to write a skill
 adapters/_template/    copy this to support a new tool
+connectors/            the Quiver connector
 hooks/                 the session-start hook
 ```
 

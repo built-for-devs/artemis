@@ -47,12 +47,14 @@ Daily, weekly or monthly from the set's `cadence`; weekly by default, on the sam
 Pick the path in this order and record which one the run took.
 
 1. **Magister** (`magister` adapter connected). Read the set's latest round from Magister (`/v1/projects/{id}/ai-visibility/sets`) instead of running prompts. Map its rows (mentioned, cited, position, sentiment) to the answer fields below; framing evidence is quoted from the stored answer text. Then roll up and record in Quiver the same way.
-2. **Treg** (`treg` connector connected). Every prompt runs through Treg's AI-search tools: ChatGPT, Claude, Gemini, Copilot and Perplexity, each returning the answer with its citations, priced per call from the team's Treg credits or their own registered provider keys. No workspace model keys are needed for the run. In a session, find the current tool for each engine with Treg's `catalog_search`; the agent's adapter ships with the paths written in.
+2. **Treg** (`treg` connector connected). Every prompt runs through Treg's AI-search tools: ChatGPT, Claude, Gemini and Perplexity, each returning the answer with its citations, priced per call from the team's Treg credits or their own registered provider keys. No workspace model keys are needed for the run. In a session, find the current tool for each engine with Treg's `catalog_search`; the agent's adapter ships with the paths written in.
 3. **The workspace's model keys.** One engine per key: OpenAI, Anthropic, Google, Perplexity, xAI, Mistral, DeepSeek, through their APIs, with web grounding or search turned on where the API offers it. An engine without a key is skipped and listed in the coverage line.
+
+Microsoft Copilot has no public answer API and no Treg tool, so no path measures it; the report doesn't list it.
 
 ### Google AI Overviews and AI Mode
 
-Google has no API for either. Both come through Treg's passthrough to DataForSEO, and only when Treg is connected. Without Treg, both are skipped and the report says "Google AI Overviews and AI Mode skipped: Treg not connected."
+Google has no API for either. Both are Treg catalog entries that route to DataForSEO (`dataforseo.x.serp-google-organic-live-advanced` for AI Overviews, $0.004 per call, and `dataforseo.x.serp-google-ai-mode-live-advanced` for AI Mode, $0.004 per call), and run only when Treg is connected. Without Treg, both are skipped and the report says "Google AI Overviews and AI Mode skipped: Treg not connected."
 
 AI Overviews, one call per prompt:
 
@@ -80,7 +82,7 @@ curl -s -X POST "https://treg.to/call/dataforseo/serp/google/ai_mode/live/advanc
   > ai-mode.json
 ```
 
-The scorer reads `references[]` as the citations for both. `X-Treg-Org` is needed only when the token is a personal sign-in. AI Mode relies on Treg's provider-path passthrough rather than its listed catalog; when the call returns an error, record the engine as failed for the run and continue. No browser scraping for Google.
+The scorer reads `references[]` as the citations for both. `X-Treg-Org` is needed only when the token is a personal sign-in. AI Mode is the listed catalog entry `dataforseo.x.serp-google-ai-mode-live-advanced`, and Google's AI Mode is not available in every country; when the call returns an error, record the engine as failed for the run and continue. No browser scraping for Google.
 
 ## Scoring an answer
 

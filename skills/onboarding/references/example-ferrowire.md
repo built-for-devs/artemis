@@ -12,7 +12,7 @@ Ferrowire is an invented company: an open-source schema migration tool for Postg
 
 ## 1. Connection
 
-Connector path: the plugin's quiver connector, fixed URL https://quivergtm.dev/api/mcp. Workspace picked on the consent screen: Ferrowire. Signed in as dana@ferrowire.dev.
+Connector path: the plugin's quiver connector, fixed URL https://www.quivergtm.dev/api/mcp. Workspace picked on the consent screen: Ferrowire. Signed in as dana@ferrowire.dev.
 
 ## 2. Context
 

@@ -1,0 +1,6 @@
+{
+  "quiver": {
+    "type": "http",
+    "url": "https://www.quivergtm.dev/api/mcp"
+  }
+}

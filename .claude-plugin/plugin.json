@@ -20,5 +20,6 @@
     "./skills",
     "./adapters"
   ],
-  "hooks": "./hooks/session-start.json"
+  "hooks": "./hooks/session-start.json",
+  "mcpServers": "./connectors/quiver.json"
 }

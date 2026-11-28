@@ -5,7 +5,7 @@
 | What the session shows | Path | What to tell the person |
 |---|---|---|
 | `get_context` returns context or "No active context version found" | Connected | "Quiver is connected to <workspace name>." |
-| Quiver tools missing, the plugin's `quiver` connector listed but not signed in | Fixed URL `https://quivergtm.dev/api/mcp` | Open the quiver connector in Claude's connector settings, sign in, pick the workspace on the consent screen. |
+| Quiver tools missing, the plugin's `quiver` connector listed but not signed in | Fixed URL `https://www.quivergtm.dev/api/mcp` | Open the quiver connector in Claude's connector settings, sign in, pick the workspace on the consent screen. |
 | Quiver tools missing, no plugin connector, chat or Cowork | Custom connector | Settings, then Connectors, then Add custom connector. Name `quiver`. URL `https://<slug>.quivergtm.dev/api/mcp` with their slug written in. Sign in. |
 | Quiver tools missing, no plugin connector, Claude Code | Custom connector by command | The one command below with their slug, then `/mcp` and sign in. |
 | Tools present, every call returns 401 | Expired sign-in | Sign in again on the quiver connector. |
