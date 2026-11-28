@@ -6,8 +6,8 @@
     "name": "Tessa Kriesel",
     "url": "https://github.com/tessak22"
   },
-  "homepage": "https://github.com/tessak22/artemis",
-  "repository": "https://github.com/tessak22/artemis",
+  "homepage": "https://github.com/built-for-devs/artemis",
+  "repository": "https://github.com/built-for-devs/artemis",
   "license": "MIT",
   "keywords": [
     "marketing",
@@ -22,5 +22,5 @@
   ],
   "hooks": "./hooks/session-start.json",
   "mcpServers": "./connectors/quiver.json",
-  "privacyPolicyUrl": "https://github.com/tessak22/artemis/blob/main/PRIVACY.md"
+  "privacyPolicyUrl": "https://github.com/built-for-devs/artemis/blob/main/PRIVACY.md"
 }

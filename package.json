@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Artemis plugin skills and adapters, packaged so the Artemis agent reads the same copy of each skill.",
   "license": "MIT",
-  "repository": "github:tessak22/artemis",
+  "repository": "github:built-for-devs/artemis",
   "files": [
     ".claude-plugin",
     "LICENSE",

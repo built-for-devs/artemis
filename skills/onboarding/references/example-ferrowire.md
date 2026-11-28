@@ -83,7 +83,7 @@ Slack, to #marketing-decisions. Set by Dana in Quiver's workspace settings under
 
 ## 8. The agent
 
-The Artemis agent runs these skills on a schedule or on deploy events and carries out decisions answered on Quiver's Decisions page. Its repo is https://github.com/tessak22/artemis-agent; Ferrowire's platform lead, Sam Reyes, owns setting it up.
+The Artemis agent runs these skills on a schedule or on deploy events and carries out decisions answered on Quiver's Decisions page. Its repo is https://github.com/built-for-devs/artemis-agent; Ferrowire's platform lead, Sam Reyes, owns setting it up.
 
 ## Open decisions
 
