@@ -34,7 +34,7 @@ npm run catalog     # regenerate docs/SKILLS.md and docs/ADAPTERS.md after chang
 npm run validate    # claude plugin validate . (needs Claude Code)
 ```
 
-To run a skill's evals, use the [artemis-agent](https://github.com/tessak22/artemis-agent) repo: `artemis eval <skill>` with a model key, or `node scripts/claude-code-eval/run.ts <skill>` with your Claude Code login.
+To run a skill's evals, use the [artemis-agent](https://github.com/built-for-devs/artemis-agent) repo: `artemis eval <skill>` with a model key, or `node scripts/claude-code-eval/run.ts <skill>` with your Claude Code login.
 
 ## Pull requests
 

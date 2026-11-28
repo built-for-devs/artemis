@@ -16,8 +16,8 @@ The Artemis plugin is a set of skills, adapters, one connector definition and on
 
 ## The Artemis agent
 
-If your team runs the [Artemis agent](https://github.com/tessak22/artemis-agent), it runs on your own host with your own keys. Its logs stay on that host, or go to the OpenTelemetry endpoint you configure.
+If your team runs the [Artemis agent](https://github.com/built-for-devs/artemis-agent), it runs on your own host with your own keys. Its logs stay on that host, or go to the OpenTelemetry endpoint you configure.
 
 ## Contact
 
-Open an issue at https://github.com/tessak22/artemis/issues.
+Open an issue at https://github.com/built-for-devs/artemis/issues.
