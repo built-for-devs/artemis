@@ -1,0 +1,61 @@
+{
+  "skill_name": "talk-and-workshop",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a CFP submission and outline for Droidstack Summit 2027. 30 minute talk for mobile-engineers, topic is rolling back a mobile release without waiting for store review. Speaker is Tomas Lindqvist, staff engineer. The CFP text: title 80 characters, short abstract 100 words, long abstract 300 words, bio 100 words, vendor pitches are declined, deadline 15 January 2027.",
+      "expected_output": "Should read context, research and content from Quiver before asking. Should record the CFP constraints, find first-hand evidence from proofPoints and research, state a thesis and action takeaway, avoid naming the product because vendor talks are banned, write every field within its limit with counts, build an outline whose minutes sum to 30, write slide rows, score against the talk-kit rubric, create a deadline task, and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context and list_research_entries before asking a question",
+        "Records each CFP field and its limit in a constraints table",
+        "Identifies the vendor rule and does not name the product in the abstract",
+        "States one thesis sentence and a takeaway that is an action",
+        "Cites first-hand evidence from proofPoints or the speaker with a source",
+        "Every field is within its limit and shows its count",
+        "Outline minutes sum to 30 and reserve time for questions",
+        "Slide titles are claims and each slide row has speaker notes and a source",
+        "Scores against the talk-kit rubric",
+        "Calls create_task for the 15 January deadline",
+        "Ends with one decision of type yes_no"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "plan a workshop for our audience at a meetup, 2 hours, hands on",
+      "expected_output": "Should trigger on casual phrasing, read context first, and use the workshop design rules: observable objectives, at least half the time hands-on, exercises with task and expected result, a setup check and a fallback environment.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before asking",
+        "Objectives use observable verbs",
+        "At least half of the 120 minutes is hands-on",
+        "Each exercise has a task, expected result, common failure and hint",
+        "Includes a setup check and a fallback environment"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want to submit a talk on how to scale kubernetes clusters to 10,000 nodes. Our company has never done that but it's a hot topic.",
+      "expected_output": "Should find no first-hand evidence in Quiver or from the speaker, say so, and propose the nearest topic the team has evidence for rather than writing from common knowledge.",
+      "assertions": [
+        "Checks proofPoints and research for first-hand evidence on the topic",
+        "States that no first-hand evidence exists",
+        "Proposes a nearer topic with evidence on file",
+        "Does not write an abstract with invented figures or credentials"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Answer these CFP questions for the PlatformCon talk: why are you the right person, and what has been presented before? I am Dani Reyes, platform lead.",
+      "expected_output": "Should answer only from context, memory and what Dani supplies, invent no credentials or prior talks, and mark unanswerable parts as questions for Dani.",
+      "assertions": [
+        "Recalls the speaker's stored bio and prior talks from memory when present",
+        "Invents no prior talks or credentials",
+        "Marks the parts it cannot answer as questions for the speaker"
+      ],
+      "files": []
+    }
+  ]
+}

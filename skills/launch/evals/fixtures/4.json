@@ -1,0 +1,74 @@
+{
+  "_note": "A launch campaign that ended three weeks ago with 50 sign-ups against a target of 500.",
+  "campaigns+": [
+    {
+      "id": "cmp_launch",
+      "orgId": "org_relaywire",
+      "name": "Relaywire 2.0 launch",
+      "description": "Public launch of Relaywire 2.0",
+      "goal": "500 sign-ups in the first two weeks",
+      "status": "complete",
+      "priority": "high",
+      "channels": [
+        "product hunt",
+        "blog",
+        "x",
+        "linkedin",
+        "newsletter"
+      ],
+      "startDate": "2026-11-06T00:00:00.000Z",
+      "endDate": "2026-11-20T00:00:00.000Z",
+      "ownerId": "user_tessa",
+      "contextVersionId": "ctx_v6",
+      "links": null,
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-11-20T10:00:00.000Z"
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_launch",
+      "orgId": "org_relaywire",
+      "title": "Relaywire 2.0 launch kit",
+      "type": "launch_strategy",
+      "content": "# Relaywire 2.0 launch kit\n\nOwned: blog post, newsletter (2,240 subscribers). Rented: X and LinkedIn posts on launch day. Borrowed: none. Product Hunt on 2026-11-06. No pre-launch waitlist.",
+      "status": "live",
+      "skillUsed": "artemis:launch",
+      "campaignId": "cmp_launch",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-10-25T10:00:00.000Z",
+      "updatedAt": "2026-10-25T10:00:00.000Z"
+    }
+  ],
+  "performanceLogs+": [
+    {
+      "id": "plog_launch",
+      "orgId": "org_relaywire",
+      "artifactId": "art_launch",
+      "campaignId": "cmp_launch",
+      "logType": "artifact",
+      "metrics": {
+        "signups": 50,
+        "target_signups": 500,
+        "product_hunt_upvotes": 84,
+        "launch_post_pageviews": 1900,
+        "newsletter_clicks": 61
+      },
+      "qualitativeNotes": "Product Hunt rank 14 of the day. Most sign-ups came from the newsletter.",
+      "whatWorked": "Newsletter",
+      "whatDidnt": "Product Hunt and social on launch day",
+      "proposedContextUpdates": null,
+      "contextUpdateStatus": "none",
+      "recordedBy": "user_tessa",
+      "recordedAt": "2026-11-21T10:00:00.000Z",
+      "periodStart": "2026-11-06T00:00:00.000Z",
+      "periodEnd": "2026-11-20T00:00:00.000Z"
+    }
+  ]
+}

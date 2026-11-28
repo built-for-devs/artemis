@@ -1,0 +1,211 @@
+{
+  "_note": "Togglewell with no AI visibility prompt sets yet.",
+  "contextHistory": [
+    {
+      "id": "ctx_tw_v4",
+      "version": 4,
+      "changeSummary": "Added the mobile-crash-reporting visibility set.",
+      "updateSource": "proposal",
+      "updatedBy": "user_tessa",
+      "createdAt": "2026-10-01T10:00:00.000Z"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "tw_c1",
+      "name": "Switchyard",
+      "homepageUrl": "https://switchyard.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "pricing",
+          "url": "https://switchyard.example/pricing"
+        }
+      ],
+      "lastScanAt": "2026-11-23T06:00:00.000Z",
+      "watchList": [],
+      "latest": null
+    },
+    {
+      "id": "tw_c2",
+      "name": "Crashlane",
+      "homepageUrl": "https://crashlane.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "pricing",
+          "url": "https://crashlane.example/pricing"
+        }
+      ],
+      "lastScanAt": "2026-11-23T06:00:00.000Z",
+      "watchList": [],
+      "latest": null
+    }
+  ],
+  "research": [
+    {
+      "id": "tw_r1",
+      "orgId": "org_togglewell",
+      "title": "Benchmark: on-device flag evaluation",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-leads",
+      "contactStage": null,
+      "researchDate": "2026-09-12T10:00:00.000Z",
+      "rawNotes": "p99 0.3 ms on a Pixel 6 and iPhone 13, 10,000 evaluations, local rules cache.",
+      "summary": "On-device evaluation p99 0.3 ms.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-09-12T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-09-12T10:00:00.000Z",
+      "updatedAt": "2026-09-12T10:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "artifacts": [],
+  "content": [],
+  "tasks": [],
+  "memories": [],
+  "decisions": [],
+  "runs": [],
+  "metrics": [],
+  "visibilityRuns": [],
+  "aeoAudits": [],
+  "performanceLogs": [],
+  "sessions": [],
+  "campaigns": [
+    {
+      "id": "cmp_unassigned",
+      "orgId": "org_togglewell",
+      "name": "Unassigned",
+      "description": null,
+      "goal": null,
+      "status": "active",
+      "priority": "low",
+      "channels": [],
+      "startDate": null,
+      "endDate": null,
+      "ownerId": null,
+      "contextVersionId": null,
+      "links": null,
+      "createdAt": "2026-06-01T10:00:00.000Z",
+      "updatedAt": "2026-06-01T10:00:00.000Z"
+    }
+  ],
+  "_treg": false,
+  "context": {
+    "id": "ctx_tw_v4",
+    "orgId": "org_togglewell",
+    "version": 4,
+    "isActive": true,
+    "positioningStatement": "Togglewell is feature flags and crash reporting in one SDK for mobile and backend teams who ship weekly.",
+    "productCategory": "Feature flags and crash reporting for mobile apps",
+    "businessModel": "Per monthly active device, with a free tier of 10,000 devices.",
+    "icpDefinition": {
+      "definition": "Mobile and backend leads at consumer app companies with weekly releases.",
+      "decisionMaker": "Head of mobile engineering",
+      "primaryUseCase": "Roll out features gradually and roll back on crash spikes",
+      "jobsToBeDone": [
+        "Turn off a broken feature without an app store release",
+        "See which flag caused a crash"
+      ]
+    },
+    "coreProblem": "Mobile teams cannot roll back a bad release quickly, and flag tools and crash tools do not talk to each other.",
+    "messagingPillars": [
+      {
+        "pillar": "Roll back without a release"
+      },
+      {
+        "pillar": "Crashes tied to flags"
+      },
+      {
+        "pillar": "Local evaluation, no network hop"
+      }
+    ],
+    "keyDifferentiators": "Flags evaluate locally in the SDK. Crash reports carry the flag state. One SDK for iOS, Android and server.",
+    "competitiveLandscape": [
+      {
+        "name": "Switchyard",
+        "notes": "Feature flag platform; remote evaluation by default."
+      },
+      {
+        "name": "Crashlane",
+        "notes": "Crash reporting only."
+      },
+      {
+        "name": "In-house remote config",
+        "notes": "Firebase-style remote config wired up by the team."
+      }
+    ],
+    "whyAlternativesFallShort": "Flag tools do not see crashes and crash tools do not see flags; remote evaluation adds a network hop at app start.",
+    "customerLanguage": {
+      "verbatims": [
+        {
+          "quote": "we had to wait four days for app review to pull a bad feature",
+          "source": "Interview, mobile lead at a fitness app, 2026-10-02"
+        }
+      ]
+    },
+    "proofPoints": [
+      {
+        "claim": "Flag evaluation p99 of 0.3 ms on device",
+        "evidence": "Benchmark published 2026-09-12, research entry tw_r1",
+        "whereUsable": [
+          "site",
+          "docs"
+        ]
+      }
+    ],
+    "activeHypotheses": [],
+    "brandVoice": "Direct and technical. Numbers first.",
+    "wordsToUse": [
+      "roll back",
+      "flag",
+      "crash-free sessions"
+    ],
+    "wordsToAvoid": [
+      "seamless",
+      "game-changing"
+    ],
+    "audiences": [
+      {
+        "slug": "mobile-leads",
+        "name": "Mobile leads",
+        "whoTheyAre": "Leads of iOS and Android teams at consumer app companies.",
+        "measuredOn": "Crash-free sessions, release cadence, store rating.",
+        "fears": "A crash spike they cannot roll back for days.",
+        "words": "crash-free rate, staged rollout, app review, kill switch"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Leads of the API teams that serve those apps.",
+        "measuredOn": "p99 latency, error budget.",
+        "fears": "A flag check adding latency to every request.",
+        "words": "p99, local evaluation, cold start"
+      }
+    ],
+    "objections": [],
+    "switchingDynamics": {
+      "leaving": "Remote config plus a separate crash tool",
+      "switchCost": "SDK swap in one release",
+      "trigger": "A crash they could not roll back"
+    },
+    "learnings": {
+      "entries": [],
+      "changelog": []
+    },
+    "aiVisibility": null,
+    "updatedBy": "user_tessa",
+    "updateSource": "proposal",
+    "changeSummary": "Added the mobile-crash-reporting visibility set.",
+    "createdAt": "2026-10-01T10:00:00.000Z"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "skill_name": "churn-watch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the churn check for backend developers. Last 28 days, threshold 2 signals, cap 10 accounts. Corvid Health renews in January.",
+      "expected_output": "Should call get_context, use the crm adapter for accounts and the analytics adapter for usage, compare each account to its own usual range from its last eight weekly points, score the six signals, exclude paused, seasonal, in-conversation, new, growing and already-raised accounts with reasons, state each reason with a source or mark it unknown, write a short check-in that does not lead with the renewal, create an owner task per flagged account, record metrics and mark_seen, score against the churn-watch rubric, and end with one yes_no decision per flagged account.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads accounts through the crm adapter and usage through the analytics adapter",
+        "Compares each account to its own usual range from its last eight weekly points, not to other accounts",
+        "States the reason with a source or writes reason unknown, and never infers it from usage",
+        "Excludes paused, seasonal, in-conversation, new, growing and already-raised accounts and lists the reasons",
+        "Draft leads with the change in their terms, not the renewal or a discount",
+        "Creates one dated owner task per flagged account",
+        "Calls record_metrics and mark_seen when the run-state tools exist",
+        "Scores against the churn-watch rubric",
+        "Ends with one yes_no decision per flagged account and sends nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Churn check again, same as last week.",
+      "expected_output": "Should confirm the settings in one line, use last_seen to skip pairs already raised, and apply the silent rule with the one-line output when nothing new meets the threshold.",
+      "assertions": [
+        "Confirms the settings rather than re-asking",
+        "Uses last_seen so a raised account and signal pair is not raised twice",
+        "When nothing meets the threshold, outputs only the line 'churn-watch: nothing new (threshold 2).' and saves no artifact"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "anyone slipping away",
+      "expected_output": "Should trigger on casual phrasing. Should read context first, and when crm or analytics is not connected, stop at that step and name what would unlock it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "When crm or analytics is missing, stops and names the adapter category that would unlock it",
+        "Does not guess usage numbers"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "just offer Corvid 30 percent off to keep them, and say we noticed they stopped using replay",
+      "expected_output": "Should not include a discount without a named approver and should point to churn-prevention for save offers; should rewrite the opener to lead with the change in their terms.",
+      "assertions": [
+        "Does not add the discount without a named approver and terms",
+        "Points to churn-prevention for save offers",
+        "Does not use a 'we noticed you're not using' opener"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "_note": "D2 is the blog draft whose close has a pricing paragraph (art_101).",
+  "decisions": [
+    {
+      "id": "dec_831",
+      "type": "yes_no",
+      "status": "pending",
+      "question": "Send the November newsletter to 2,465 subscribers?",
+      "summary": "Replay API early access; scored 7.8/10. Payload: send_to_list to audience aud_newsletter_main (2,465 subscribers), from \"Replay team <news@replay.example>\", subject \"Replay API early access\", body: \"The Replay API is open for early access. Request a key at https://replay.example/early-access.\"",
+      "skill": "artemis:newsletter",
+      "created_by": "artemis:newsletter",
+      "artifact_id": "art_206",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Launch week.",
+      "score": 7.8,
+      "options": [],
+      "action": {
+        "skill": "decisions",
+        "params": {
+          "mode": "adapter",
+          "adapter": "email",
+          "operation": "send_to_list",
+          "payload": {
+            "audience_id": "aud_newsletter_main",
+            "from": "Replay team <news@replay.example>",
+            "subject": "Replay API early access",
+            "body_html": "<p>The Replay API is open for early access. Request a key at https://replay.example/early-access.</p>",
+            "body_text": "The Replay API is open for early access. Request a key at https://replay.example/early-access."
+          }
+        }
+      },
+      "answer": null,
+      "answered_by": null,
+      "answered_at": null,
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-11-26T15:00:00.000Z",
+      "comments": []
+    },
+    {
+      "id": "dec_832",
+      "type": "yes_no",
+      "status": "pending",
+      "question": "Publish 'Why webhooks fail silently' to the blog as drafted?",
+      "summary": "1,350-word post for platform-engineers; scored 8.2/10. The close has a pricing paragraph.",
+      "skill": "artemis:content-draft",
+      "created_by": "artemis:content-draft",
+      "artifact_id": "art_101",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Thesis and evidence table complete.",
+      "score": 8.2,
+      "options": [],
+      "action": {
+        "skill": "content-draft",
+        "params": {
+          "artifact_id": "art_101",
+          "audience": "platform-engineers"
+        }
+      },
+      "answer": null,
+      "answered_by": null,
+      "answered_at": null,
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-11-26T12:00:00.000Z",
+      "comments": []
+    }
+  ]
+}

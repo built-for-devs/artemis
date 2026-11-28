@@ -1,0 +1,57 @@
+{
+  "skill_name": "tracking-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a tracking plan for our CI product covering all seven journey stages. Audience is devops-engineers. Surfaces are the web app, CLI, API and docs. Activation is the first green pipeline run.",
+      "expected_output": "Should read context, hypotheses and learnings from Quiver first, write a question per stage, define milestones with First Value as a green run, audit live events through the analytics adapter, specify events with server-side milestones, set UTMs matching Quiver campaign slugs, create implementation tasks with verification, and end with a yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the devops-engineers audience entry",
+        "Writes a question and a decision for each of the seven stages",
+        "Defines First Value as the first green pipeline run",
+        "Audits live events through the analytics adapter and states the period",
+        "Puts milestone events on the server",
+        "Matches utm_campaign to Quiver campaign slugs from list_campaigns",
+        "Scores against the tracking-plan rubric",
+        "Ends with a yes_no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "what should we track? we track like 80 events and nobody uses them",
+      "expected_output": "Should trigger on casual phrasing, start from questions rather than events, audit the live events, mark events that answer no question as retire candidates and ask the person for the activation definition if context lacks it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Starts from questions before listing events",
+        "Marks live events that answer no question as retire candidates",
+        "Asks for the activation definition only if Quiver does not hold it"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Set up a UTM naming convention for our campaigns.",
+      "expected_output": "Should read campaigns from Quiver and base utm_campaign on their slugs, fix source and medium to lists, require lowercase and no personal data, and store first-touch values on the user.",
+      "assertions": [
+        "Reads campaigns with list_campaigns",
+        "Bases utm_campaign on Quiver campaign slugs",
+        "Fixes utm_source and utm_medium to allowed lists",
+        "Stores first-touch UTMs on the user"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "audit our events and write the plan. no analytics tool is connected.",
+      "expected_output": "Should write the questions and milestones, then stop at the audit and name the analytics adapter that would unlock it, without inventing live event names or volumes.",
+      "assertions": [
+        "Writes the questions and milestones without an adapter",
+        "Stops at the audit step and names analytics as what would unlock it",
+        "Does not invent live event names or volumes"
+      ],
+      "files": []
+    }
+  ]
+}

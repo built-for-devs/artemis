@@ -1,0 +1,46 @@
+{
+  "skill_name": "hackathon",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a one-week online hackathon for full-stack-developers. Budget for prizes is 6,000. Priya runs it, Callum and Mei will judge.",
+      "expected_output": "Should read context and research for the full-stack-developers audience from Quiver before asking, pick one primary outcome, write tracks tied to product surfaces, set weighted judging with the named judges, spread prizes inside the budget, flag legal items for counsel and end with a yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the full-stack-developers audience entry",
+        "Picks one primary outcome and sets measures",
+        "Ties each track to a product surface and a job from research",
+        "Judging weights add to 100 and only the named judges appear",
+        "Prizes stay within the stated budget",
+        "Flags eligibility, ownership and prize tax for counsel without drafting legal terms",
+        "Scores against the hackathon-plan rubric",
+        "Ends with a yes_no decision and posts nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we want a hackathon for the new api, what theme should we do?",
+      "expected_output": "Should read context and research first, propose tracks drawn from what the audience builds rather than a generic theme, and ask only for what Quiver does not hold: the goal, budget and dates.",
+      "assertions": [
+        "Reads context and research before proposing a theme",
+        "Proposes tracks tied to product surfaces",
+        "Rejects an open-ended theme with a reason",
+        "Asks only for goal, budget and dates"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "last hackathon got 400 signups and nothing came of it. fix the plan for the next one",
+      "expected_output": "Should trigger on casual phrasing, move measures from registrations to working submissions and repeat builders, check the participant path for a tested quickstart, and add follow-up actions with outputs.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Replaces registrations with submissions that run and repeat builders as measures",
+        "Includes a participant-path check on the quickstart",
+        "Lists follow-up actions with named outputs"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "_note": "The positioning pick_one decision for platform-engineers is answered B; the memo is art_memo_1.",
+  "artifacts+": [
+    {
+      "id": "art_memo_1",
+      "orgId": "org_relaywire",
+      "title": "Positioning memo: platform-engineers (Nov)",
+      "type": "positioning",
+      "content": "# Positioning memo: platform-engineers (2026-11-24)\n\nOptions\n- A. Webhook infrastructure (keep current category)\n- B. The delivery log your support team lives in: Relaywire is the webhook delivery layer that proves every event arrived, with replay when one did not.\n- C. Reliability layer for outbound events\n\nRecommended: B. Evidence: r_1, r_6, r_4.\n\nNeeds-proof claims in B\n1. \"proves every event arrived\": needs a delivery-log export example.\n2. \"support teams stop escalating\": one customer said it (ses_1); needs a second source.\n",
+      "status": "review",
+      "skillUsed": "artemis:positioning-memo",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-24T10:00:00.000Z",
+      "updatedAt": "2026-11-24T10:00:00.000Z"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec_841",
+      "type": "pick_one",
+      "status": "answered",
+      "question": "Which positioning should platform-engineers see?",
+      "summary": "Three options plus keep-current, scored on five criteria.",
+      "skill": "artemis:positioning-memo",
+      "created_by": "artemis:positioning-memo",
+      "artifact_id": "art_memo_1",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "b",
+      "reason": "Highest on Valued and Provable.",
+      "score": 8.4,
+      "options": [
+        {
+          "key": "a",
+          "label": "Webhook infrastructure"
+        },
+        {
+          "key": "b",
+          "label": "The delivery log your support team lives in"
+        },
+        {
+          "key": "c",
+          "label": "Reliability layer for outbound events"
+        },
+        {
+          "key": "keep",
+          "label": "Keep current"
+        }
+      ],
+      "action": {
+        "skill": "positioning-memo",
+        "params": {
+          "artifact_id": "art_memo_1",
+          "audience": "platform-engineers"
+        }
+      },
+      "answer": {
+        "choice": "pick",
+        "text": "b"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "2026-11-26T17:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-11-24T10:05:00.000Z",
+      "comments": []
+    }
+  ]
+}

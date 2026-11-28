@@ -1,0 +1,43 @@
+{
+  "skill_name": "plan-30-60-90",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a 30/60/90/365 plan for Priya Raman, our new developer relations lead, starting December 7. She reports to Ines Varga. Use the Q4 strategy and the team plan.",
+      "expected_output": "Should read context, strategy, team plan, team reference, budget and register from Quiver, state the situation with linked readings, list inherited work staged by mark, give day 30 as learning with no targets, day 60 as one change per pillar with measure, hypothesis and reviewer, day 90 as one owned measure, a 365-day view with strategy targets, check-ins and risks from records, score against the rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads the strategy, team-plan, team-reference and vendor-tracker artifacts",
+        "Sets no targets in the first 30 days",
+        "Gives each day 60 change a measure, hypothesis, reviewer and done-when",
+        "Uses targets only from the Strategy artifact or marks them unset with a named setter and day",
+        "Places no more than three inherited items by day 30",
+        "Scores against the plan-30-60-90 rubric",
+        "Ends with one decision of type yes_no"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Plan for our new content marketer, individual contributor. The strategy has no targets for blog traffic.",
+      "expected_output": "Should confirm the pillar from the team plan in one line, omit direct-report items, and mark the blog traffic target as unset with the manager and a day named rather than inventing one.",
+      "assertions": [
+        "Confirms the pillar in one line rather than asking again",
+        "Omits direct-report items for an individual contributor",
+        "Marks the missing target as unset with a named setter and day"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "make a plan for the new person",
+      "expected_output": "Should trigger on casual phrasing, read the strategy and team plan first, and ask once for the person, scope and manager if not in Quiver.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and strategy from Quiver before asking",
+        "Asks for person, scope and manager together in one message"
+      ],
+      "files": []
+    }
+  ]
+}

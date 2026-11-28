@@ -1,0 +1,14 @@
+{
+  "skill_name": "influencer-marketing",
+  "replace": [],
+  "add": [
+    { "id": 1, "assertions": ["Reads the audience and budget context from Quiver before recommending a deal", "Scores the plan against the creator-program-plan rubric"] },
+    { "id": 2, "assertions": ["Reads results of earlier placements with list_campaigns and get_metrics before advising", "Creates tasks for the tracking setup"] },
+    { "id": 3, "assertions": ["Puts the disclosure requirement into the plan's tracking and compliance section with a named verifier", "Ends with one yes_no decision per creator to contact"] },
+    { "id": 4, "assertions": ["Reads existing advocates from research entries and quotes before recruiting", "Saves the program as a creator-program-plan artifact"] },
+    { "id": 5, "assertions": ["Uses published numbers only and marks the fake-follower check not done when Treg is not connected", "Ends with one yes_no decision per creator"] },
+    { "id": 6, "assertions": ["Reads proofPoints from context to ground the talking points", "Scores the brief against the creator-program-plan rubric"] },
+    { "id": 7, "assertions": ["Sends no outreach and raises a yes_no decision before any creator is contacted", "Scores the plan against the creator-program-plan rubric"] },
+    { "id": 8, "assertions": ["Uses published view counts only and does not call the deal good or bad without them", "Records the placement in the plan with its tracked link and disclosure"] }
+  ]
+}

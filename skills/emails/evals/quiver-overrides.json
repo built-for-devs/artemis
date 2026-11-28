@@ -1,0 +1,66 @@
+{
+  "skill_name": "emails",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    },
+    {
+      "id": 6,
+      "assertion": "References or defers to onboarding skill",
+      "with": "References or defers to onboarding-cro skill"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Reads learnings from context before drafting and does not repeat tested angles",
+        "Scores the sequence against the email-sequence rubric and ends with one yes_no decision to create it in the email tool"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads objections and switchingDynamics from context to order the sequence",
+        "Saves the sequence with save_artifact using type email_sequence"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Reads performance from the analytics adapter when connected and asks otherwise",
+        "Creates tasks for lifecycle gaps rather than sending anything"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Scores the sequence against the email-sequence rubric",
+        "Ends with one yes_no decision and sends nothing"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Reads existing campaigns with list_campaigns to check overlap before advising on timing",
+        "Does not raise a decision when no sequence is drafted"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Hands in-app onboarding to onboarding-cro and offers only the email component",
+        "Ends with no decision when no sequence is drafted"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Reads brandVoice, wordsToUse and wordsToAvoid from context before drafting",
+        "Scores the draft against the email-sequence rubric, including the No AI tells dimension"
+      ]
+    }
+  ]
+}

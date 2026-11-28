@@ -1,0 +1,15 @@
+{
+  "skill_name": "community-marketing",
+  "replace": [
+    { "id": 1, "assertion": "Checks for product-marketing.md", "with": "Calls get_context and reads positioning and the audience entry before asking questions" }
+  ],
+  "add": [
+    { "id": 1, "assertions": ["Produces a community plan that follows the community-plan template and scores it against the community-plan rubric", "Ends with one decision of type yes_no"] },
+    { "id": 2, "assertions": ["Reads context and the audience before asking about the community", "Scores the output against the community-plan rubric"] },
+    { "id": 3, "assertions": ["Fills the culture and guidelines section of the community-plan template", "Reads brandVoice and customerLanguage from Quiver context"] },
+    { "id": 4, "assertions": ["Fills the ambassador section of the community-plan template and scores it against the community-plan rubric", "Does not contact any member without a completed decision"] },
+    { "id": 5, "assertions": ["Follows the community-health-audit template and scores it against the community-health-audit rubric", "Marks metrics it cannot compute as not measured and ends with one decision of type yes_no"] },
+    { "id": 6, "assertions": ["Scores the plan against the community-plan rubric", "Reads the support adapter or states which adapter would supply ticket data"] },
+    { "id": 7, "assertions": ["Reads context and the audience before recommending a model", "Scores the plan against the community-plan rubric and ends with one decision of type yes_no"] }
+  ]
+}

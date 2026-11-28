@@ -1,0 +1,56 @@
+{
+  "skill_name": "pql",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Define our product-qualified accounts for the ml-engineers-at-startups audience. First Value is the first deployed endpoint. Sales owner is Dana. Use the last 90 days.",
+      "expected_output": "Should read context, the audience and the tracking plan from Quiver first, propose a rule with fit and at least two usage signals, test the thresholds on the workspace's own accounts through the analytics and crm adapters, report counts for both groups and a lift only when the converted-account minimum is met, and end with a yes_no decision to adopt the rule.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the ml-engineers-at-startups audience entry",
+        "Reads First Value from the tracking plan or confirms it in one line",
+        "Includes a fit signal and at least two usage signals",
+        "Tests the rule on the workspace's accounts and reports counts for both groups",
+        "Reports a lift only when the minimum converted accounts is met, otherwise marks the rule a hypothesis",
+        "Scores against the pql-brief rubric",
+        "Ends with a yes_no decision to adopt the rule"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "which free accounts should sales call this week?",
+      "expected_output": "Should trigger on casual phrasing, apply the existing rule in flag mode, exclude paying and in-deal accounts, write a brief per qualifying account, and end with one yes_no decision per account. It should not contact anyone.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Applies the existing pql rule in flag mode",
+        "Excludes paying customers, open deals and recently contacted accounts and reports counts",
+        "Writes a brief with what they did, why now and what to avoid",
+        "Ends with one yes_no decision per account and contacts no one"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "run the pql flag",
+      "expected_output": "Should find no account that meets the rule and is not excluded, and reply with exactly one line, pql: nothing new (threshold 1)., saving no artifact.",
+      "assertions": [
+        "Replies with the single line pql: nothing new (threshold 1).",
+        "Saves no artifact",
+        "Raises no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "make a pql rule. we have only 4 accounts that ever paid",
+      "expected_output": "Should write a rule from the stated hypothesis, mark it hypothesis not validated, report the counts, claim no lift, and create a task to validate it.",
+      "assertions": [
+        "Marks the rule as hypothesis, not validated",
+        "Reports counts instead of a lift",
+        "Creates a task to validate the rule when more converted accounts exist"
+      ],
+      "files": []
+    }
+  ]
+}

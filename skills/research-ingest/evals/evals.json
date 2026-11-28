@@ -1,0 +1,57 @@
+{
+  "skill_name": "research-ingest",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Ingest this transcript from yesterday's call with a backend lead at a fintech. Audience is backend-engineer. [transcript pasted]",
+      "expected_output": "Should read context from Quiver before asking anything. Should use the backend-engineer audience entry and the active hypotheses. Should extract jobs, pains, triggers and alternatives with verbatim quotes attributed by role. Should mark each hypothesis supports, contradicts or silent. Should score the entry against the research-entry rubric and save one research entry. Should end with no decision and list any context proposals made.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the named audience entry and the active hypotheses",
+        "Quotes are verbatim and attributed to a role, not a name",
+        "Marks every active hypothesis as supports, contradicts or silent",
+        "Marks a theme with one mention as single source",
+        "Scores against the research-entry rubric",
+        "Saves one research entry with save_research_entry",
+        "Ends with no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "here's a call, pull the good stuff out",
+      "expected_output": "Should trigger on casual phrasing. Should confirm the audience from context in one line rather than asking again. Should ask only for the missing source if none was attached, and whether names may be stored.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms the audience from context rather than re-asking",
+        "Asks only for what context and the source do not answer",
+        "Asks whether names may be stored before storing any"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Add this support thread to research. Three different users say replaying failed webhooks is the hard part. Our context says the core problem is seeing why a webhook failed.",
+      "expected_output": "Should check existing research entries for independent sources before proposing. Should propose a context update to coreProblem with the complete value and a rationale citing the entries, because the threshold of independent sources is met. Should call propose_context_update, never apply_context_update.",
+      "assertions": [
+        "Lists existing research entries before proposing",
+        "Applies the two-independent-sources threshold",
+        "Calls propose_context_update with the complete proposed value and cited evidence",
+        "Never calls apply_context_update",
+        "Does not store marketing truth in memory"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "ingest this url https://example.com/threads/4821 and file it",
+      "expected_output": "Should fetch the URL, use Treg only if connected, check whether the source was already filed, and update rather than duplicate when it was.",
+      "assertions": [
+        "Checks for an existing entry or last_seen before saving",
+        "Uses update_research_entry when the source was already filed",
+        "Names what Treg would add when it is not connected and scraping is needed"
+      ],
+      "files": []
+    }
+  ]
+}

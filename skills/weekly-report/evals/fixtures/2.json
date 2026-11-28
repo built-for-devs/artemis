@@ -1,0 +1,7 @@
+{
+  "_note": "No AI visibility run is recorded for the webhook-delivery set, and no CRM is connected.",
+  "visibilityRuns": [],
+  "integrations": {
+    "crm": null
+  }
+}

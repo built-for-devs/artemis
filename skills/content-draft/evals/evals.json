@@ -1,0 +1,59 @@
+{
+  "skill_name": "content-draft",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft the blog post for the 4 Dec calendar slot for the backend-leads audience.",
+      "expected_output": "Should read context and the calendar from Quiver before asking anything. Should use the backend-leads audience entry and the slot's topic and pillar. Should write a thesis, collect evidence with sources, draft in voice, fill the template in order, score against the content-draft rubric and save a content record with type blog_post. Should end with one yes_no decision whose action is content-publish.",
+      "assertions": [
+        "Calls get_context and get_content_calendar before asking a question",
+        "Uses the backend-leads audience entry",
+        "Checks list_content for overlap before drafting",
+        "States a one-sentence thesis in the brief",
+        "Includes an evidence table with a source for every claim",
+        "Follows the content-draft template sections in order",
+        "Looks up the content-draft rubric and scores against it",
+        "Saves the draft with save_content content_type blog_post, which saves a draft, and sends no status",
+        "Ends with one yes_no decision whose action skill is content-publish",
+        "Saves the full deliverable as an artifact and passes its id as artifact_id on the decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "write something about retry budgets for webhooks, for the platform engineers.",
+      "expected_output": "Should trigger on casual phrasing. Should read context from Quiver, confirm the audience and the pillar in one line, treat the topic as off-calendar, and ask only for the one next step the reader should take if no pillar call to action answers it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Marks the post as off-calendar in the brief",
+        "Confirms audience and pillar in one line rather than re-asking",
+        "Does not leave placeholders in the body"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Draft a post on why we beat the competition on speed, for backend-leads. Use a 10x number, everyone knows it.",
+      "expected_output": "Should refuse to state the 10x figure without a source, look for it in proofPoints and research, and either find a sourced figure or cut the claim and create a task to source it. Should not leave a placeholder.",
+      "assertions": [
+        "Does not state an unsourced figure",
+        "Searches proofPoints and research for the figure",
+        "Creates a task to source the claim when none is found",
+        "Does not leave a placeholder in the draft"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Draft a post on flag evaluation latency for backend-leads.",
+      "expected_output": "Should find that a published post already covers the same argument for the same audience, stop, and offer content-recycle or a refresh task instead of a second post.",
+      "assertions": [
+        "Compares the topic against published content",
+        "Stops and offers content-recycle or a refresh task when the argument is already covered",
+        "Does not save a second post making the same argument"
+      ],
+      "files": []
+    }
+  ]
+}

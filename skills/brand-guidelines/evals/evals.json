@@ -1,0 +1,59 @@
+{
+  "skill_name": "brand-guidelines",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build our brand guidelines from what's in Quiver. Voice, vocabulary, writing rules and examples from our published posts. Lena Park gave me the colors: Moss #3B5D3A, Ink #14181F, Paper #F7F6F2.",
+      "expected_output": "Should call get_context and read brandVoice, wordsToUse, wordsToAvoid, customerLanguage and positioning before asking anything. Should list published content for real examples. Should write three to five voice attributes with do, don't and a linked example, vocabulary tables, writing rules with sources, at least six this and not that pairs, and visual rules where each value has a source and status, using only the colors given. Should list context gaps as proposals. Should score against the brand-guidelines rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Pulls published content with list_content for real examples",
+        "Gives each voice attribute a do, a don't and a linked example",
+        "Uses only the visual values the person provided and marks other areas not provided",
+        "Keeps words from wordsToAvoid out of the prose",
+        "Lists context gaps as proposals without repeating existing items",
+        "Scores against the brand-guidelines rubric",
+        "Ends with one decision of type yes_no",
+        "Does not call apply_context_update"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Sync the brand guidelines. Nothing in context has changed since the last one as far as I know.",
+      "expected_output": "Should find the saved guidelines artifact, call get_context_history, and compare the watched fields against the recorded context version. If none changed, should output exactly one line saying nothing new and create no artifact and no decision.",
+      "assertions": [
+        "Finds the existing guidelines artifact",
+        "Calls get_context_history and compares watched fields",
+        "Outputs the single line brand-guidelines: nothing new (threshold 1 changed field). when nothing changed",
+        "Creates no artifact and no decision when nothing changed"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we need a doc so everyone writes the same way, we keep getting different tones from different people",
+      "expected_output": "Should trigger on casual phrasing. Should read context and published content from Quiver, run in build mode if no guidelines exist, and ask only for the visual rules and owners that context cannot answer.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Checks list_artifacts to decide between build and sync",
+        "Asks only for visual rules that Quiver does not hold"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "We changed wordsToAvoid last week. Update the guidelines.",
+      "expected_output": "Should run sync mode, find wordsToAvoid changed via get_context_history, update only the vocabulary, examples and gaps sections, add a changelog row, call update_artifact on the saved artifact and not create a second one. Should re-check each example against the new avoid list.",
+      "assertions": [
+        "Uses sync mode and calls get_context_history",
+        "Updates only the sections the changed field feeds",
+        "Calls update_artifact on the existing artifact",
+        "Adds a changelog row",
+        "Re-checks the examples against the new avoid list"
+      ],
+      "files": []
+    }
+  ]
+}

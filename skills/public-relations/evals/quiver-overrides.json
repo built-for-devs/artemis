@@ -1,0 +1,9 @@
+{
+  "skill_name": "public-relations",
+  "replace": [],
+  "add": [
+    { "id": 1, "assertions": ["Calls get_context before asking questions", "Scores the pack against the press-pitch-pack rubric", "Ends with a yes_no decision per outgoing item"] },
+    { "id": 2, "assertions": ["Calls get_context before asking questions", "Raises a yes_no decision before any statement is posted", "Scores the pack against the press-pitch-pack rubric"] },
+    { "id": 3, "assertions": ["Calls get_context before asking questions", "Scores the pack against the press-pitch-pack rubric", "Raises a yes_no decision before publishing the release or sending any pitch"] }
+  ]
+}

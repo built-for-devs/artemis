@@ -1,0 +1,46 @@
+{
+  "skill_name": "feedback-close",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Check which of our routed feedback has shipped since the 14th, write it back to the records and draft replies to the developers.",
+      "expected_output": "Should read context and the routed feedback records (list_research_entries with product_signal true) from Quiver before asking. Should verify each fix against the tracker, the merge and a tagged release, treat merged-but-untagged as awaiting release, record outcomes in the artifact, draft one reply per thread respecting credit, score the close-out, save one artifact and raise one yes_no decision per reply.",
+      "assertions": [
+        "Calls get_context and list_research_entries with product_signal true, keeping records whose product_note reads status: routed, before asking a question",
+        "Confirms ticket status, merge and tagged release before marking a record shipped",
+        "Treats a merged change with no release as awaiting release and drafts no reply for it",
+        "Writes the outcome and release details to the close-out artifact and never sends raw_notes to update_research_entry",
+        "Drafts one reply per thread, between 40 and 90 words, without promises",
+        "Does not name or imply a voice marked credit no",
+        "Looks up the feedback-close-out rubric and scores the close-out against it",
+        "Ends with one yes_no decision per reply and posts nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Decision D3 was answered yes, post the reply on the forum thread about the declined retry button.",
+      "expected_output": "Should run only the on-a-yes steps: re-read the thread, post through the adapter that can write there, update the record to closed with the reply link, and complete the decision. If no adapter can post to the forum, should complete the decision with an error that hands the text to the owner.",
+      "assertions": [
+        "Re-reads the thread before posting",
+        "Posts only because the decision is answered yes",
+        "After posting, updates product_note only to status: closed with the ticket URL, and records the reply link in the artifact",
+        "Ends with complete_decision with the posted reply URL or an error",
+        "When no adapter can post to the channel, completes the decision with an error that names the artifact holding the reply text"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "did that webhook retry thing ship? tell the guy who asked",
+      "expected_output": "Should trigger on casual phrasing. Should find the record in Quiver, verify the release through the repo adapter, and draft a reply as a decision rather than posting. If the repo adapter is missing, should stop at the verify step and name what would unlock it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Finds the record in Quiver instead of asking for it",
+        "Stops and names the repo adapter when it is not connected",
+        "Does not post or send anything to the developer without a decision"
+      ],
+      "files": []
+    }
+  ]
+}

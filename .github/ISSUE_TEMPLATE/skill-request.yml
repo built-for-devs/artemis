@@ -1,0 +1,21 @@
+name: Skill or adapter request
+description: Ask for a new skill, or an adapter for a tool Artemis doesn't support.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [Skill, Adapter]
+    validations:
+      required: true
+  - type: textarea
+    id: job
+    attributes:
+      label: The job it does, and who runs it
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What it produces, and the decision it should end with

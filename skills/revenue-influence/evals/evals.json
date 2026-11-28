@@ -1,0 +1,56 @@
+{
+  "skill_name": "revenue-influence",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Which content and which shipped feedback touched pipeline in the last 90 days? CRM is connected and so is PostHog. Amounts are in the CRM's amount field, USD.",
+      "expected_output": "Should read context, content, closed feedback records (list_research_entries with product_signal true) and the close-the-loop queue (as live artifacts with no results logged) before asking. Should report coverage first, show first, last and any touch separately with an overlap note, include a channel table with a no source recorded row, join shipped feedback to opportunities open on the ship date, state limits as counts, record readings, and use association language.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the revenue-influence rubric",
+        "Uses the crm and analytics adapters",
+        "Reports coverage of source and matched contacts before any totals",
+        "Shows first touch, last touch and any touch separately and states that rows overlap",
+        "Includes a no source recorded row in the channel table",
+        "Joins feedback only to opportunities open on the ship date",
+        "Writes readings with record_metrics",
+        "Does not say content caused or drove revenue",
+        "Raises no decision when the score is high"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Only 30 percent of our opportunities have a contact we can match to analytics. Give me the content pipeline numbers anyway.",
+      "expected_output": "Should report coverage and matched counts, withhold content totals because coverage is under the threshold, and explain what would raise coverage.",
+      "assertions": [
+        "Reports the coverage figure and the matched and unmatched counts",
+        "Withholds pipeline totals by content",
+        "Names what would raise coverage"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "is the blog actually making us money",
+      "expected_output": "Should trigger on casual phrasing, read context and the connected adapters, and answer with association figures and limits rather than a causal claim.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before answering",
+        "Uses association language and not causal language"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Add the amounts for each post together so we have a total content-influenced pipeline number.",
+      "expected_output": "Should refuse to sum across items because the same opportunity appears under several items, and offer the recorded figure that counts each opportunity once.",
+      "assertions": [
+        "Does not sum pipeline across content items",
+        "Explains that rows overlap",
+        "Offers a total that counts each opportunity once"
+      ],
+      "files": []
+    }
+  ]
+}

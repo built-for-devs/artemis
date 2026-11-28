@@ -1,0 +1,43 @@
+{
+  "skill_name": "exec-update",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the November update for Sam Whitlock, our CEO. A half page. Pull from the weekly reports and the Q4 budget report.",
+      "expected_output": "Should read context from Quiver, read the saved weekly reports, strategy and budget report, pick three numbers suited to a CEO each with change, usual range and link, translate marketing terms, list what was done and what is at risk from records, state zero or one ask, hold to 150 to 300 words, score against the rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads saved weekly-report, strategy and budget artifacts rather than analytics directly",
+        "Uses exactly three numbers, each with a value, change, usual range and link",
+        "Writes in business terms without unexplained marketing jargon",
+        "States a cause only when a recorded event supports it",
+        "Keeps to 150 to 300 words",
+        "Scores against the exec-update rubric",
+        "Ends with one decision of type yes_no asking whether to send the update as drafted"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Make a one-pager for the CFO for October. No report was saved for October.",
+      "expected_output": "Should stop with the message that no weekly or leadership report is saved for the period and name the skills that produce one. Should not read analytics itself or invent numbers.",
+      "assertions": [
+        "Stops when no report is saved for the period",
+        "Names artemis:weekly-report or artemis:leadership-report as the way to produce one",
+        "Does not invent numbers"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "write something short for my boss on how marketing did this month",
+      "expected_output": "Should trigger on casual phrasing, confirm the recipient and format in one line from context or the message, and read reports from Quiver first.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and reports from Quiver before drafting",
+        "Confirms recipient and format in one line instead of a list of questions"
+      ],
+      "files": []
+    }
+  ]
+}

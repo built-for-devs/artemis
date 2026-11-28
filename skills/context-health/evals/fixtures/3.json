@@ -1,0 +1,70 @@
+{
+  "_note": "An agent run (agent key). The only finding is two severity 1 duplicate artifacts: everything else is consistent.",
+  "settings": {
+    "agentKey": true
+  },
+  "artifacts": [
+    {
+      "id": "art_301",
+      "orgId": "org_relaywire",
+      "title": "Weekly report: 2026-11-16",
+      "type": "other",
+      "content": "# Weekly report 2026-11-16\n\nSearch clicks 1,140.",
+      "status": "approved",
+      "skillUsed": "artemis:weekly-report",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-23T08:10:00.000Z",
+      "updatedAt": "2026-11-23T08:10:00.000Z"
+    },
+    {
+      "id": "art_302",
+      "orgId": "org_relaywire",
+      "title": "Weekly report: 2026-11-16 (copy)",
+      "type": "other",
+      "content": "# Weekly report 2026-11-16\n\nSearch clicks 1,140.",
+      "status": "draft",
+      "skillUsed": "artemis:weekly-report",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-23T08:11:00.000Z",
+      "updatedAt": "2026-11-23T08:11:00.000Z"
+    }
+  ],
+  "memories": [
+    {
+      "id": "mem_5",
+      "userId": null,
+      "fact": "Weekly report goes to #marketing on Monday at 09:00 UTC.",
+      "source": "artemis:weekly-report",
+      "tags": [
+        "reporting"
+      ],
+      "status": "active",
+      "contradictsId": null,
+      "mergedIntoId": null,
+      "createdBy": "user_tessa",
+      "createdAt": "2026-09-01T10:00:00.000Z",
+      "lastRecalledAt": "2026-11-23T08:00:00.000Z",
+      "recallCount": 10,
+      "recalls": []
+    }
+  ],
+  "research": [],
+  "sessions": [],
+  "performanceLogs": [],
+  "tasks": [],
+  "decisions": []
+}

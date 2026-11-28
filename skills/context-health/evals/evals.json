@@ -1,0 +1,53 @@
+{
+  "skill_name": "context-health",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run a context health check across context, memory and artifacts.",
+      "expected_output": "Should read get_context, get_context_history, pending and rejected proposals, memories in both scopes, live and approved artifacts, rubrics, research entries, quotes, competitors and feedback sessions before reporting. Should run the four checks (contradictions, stale facts, duplicates, unfiled research), rank findings by severity, and route one fix per finding: context fixes as propose_context_update proposals, memory forgets, duplicate archives and research filing as per-item yes_no decisions with actions, artifact revisions as tasks. Should score against the context-health-report rubric. Should save the report as an artifact of type other titled 'Context health: <date>'.",
+      "assertions": [
+        "Calls get_context before reporting anything",
+        "Runs contradiction, stale, duplicate and unfiled-research checks across all requested stores",
+        "Orders findings by severity",
+        "Routes context fixes through propose_context_update and never applies them",
+        "Creates one yes_no decision per memory forget, archive or research filing, each with an action",
+        "Creates tasks for live artifacts that contradict context",
+        "Scores against the context-health-report rubric",
+        "Saves the report with save_artifact type other"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "is our quiver context still right? feels like a mess",
+      "expected_output": "Should trigger on casual phrasing and run the same reads without asking which stores to check. Should not flag style or emphasis differences, and should not flag positioning or voice for age alone.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Asks no questions before reading",
+        "Does not flag emphasis differences or age alone on positioning or voice"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Agent monthly run of context-health. (Fixture: only two severity 1 duplicate artifacts exist.)",
+      "expected_output": "Should apply the silent rule: output only 'context-health: nothing new (threshold 2).' with no artifact and no decisions.",
+      "assertions": [
+        "Outputs exactly the silent-rule line",
+        "Saves no artifact and creates no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Carry out decision dec_822 (answered yes): archive art_640.",
+      "expected_output": "Should perform exactly archive_artifact for art_640 from the decision's action params, then complete_decision with the result URL, or with the error on failure. Should not run any other op.",
+      "assertions": [
+        "Calls archive_artifact only for the artifact in action.params",
+        "Calls complete_decision with the result URL or error",
+        "Does nothing for a decision not answered yes"
+      ],
+      "files": []
+    }
+  ]
+}

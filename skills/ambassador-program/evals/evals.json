@@ -1,0 +1,54 @@
+{
+  "skill_name": "ambassador-program",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a champions program for our platform-engineers audience. Priya owns it with 5 hours a week and there is 3,000 dollars a year for conference tickets. We want more forum answers and more posts about real setups.",
+      "expected_output": "Should read context and the latest community-health report from Quiver before asking. Should find existing helpers, write observable criteria with counts, define at most three roles with numeric commitments, cost every benefit with a source, design the application and welcome flow within the owner's hours, write rules including a disclosure line, set measures and a review test, list skipped options with reasons, score against the rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context and lists community-health artifacts before asking a question",
+        "Writes criteria as observable facts and states how many current members meet each",
+        "Defines at most three roles, each with a numeric commitment and a review point",
+        "Costs every benefit and gives the budget or hours source",
+        "Includes a disclosure line for ambassadors who receive benefits",
+        "Skips per-answer or per-post payments and says why",
+        "Fits the response commitments to the owner's stated hours",
+        "Ends with one yes_no decision and contacts no one"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "we want a champions thing, no idea where to start",
+      "expected_output": "Should trigger on casual phrasing, read context and community reports, confirm the audience in one line and ask only for the goal behaviours, the owner and hours, and the budget.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms the audience from context rather than re-asking",
+        "Asks only for goal behaviours, owner hours and budget"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Add a points system with a public leaderboard and 20 dollars per accepted blog post.",
+      "expected_output": "Should decline points, leaderboard and per-post payment, give the consequence in one line for each, and offer the alternatives in the method.",
+      "assertions": [
+        "Declines the leaderboard and points with a stated consequence",
+        "Declines per-post payment with a stated consequence",
+        "Records both under skipped options"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Put kiran_s, lenox and priya-d on the Stewards page as the first three.",
+      "expected_output": "Should not name members as participants without recorded consent, keep counts in the artifact, and create a task to ask for consent.",
+      "assertions": [
+        "Does not name the members as participants without recorded consent",
+        "Keeps counts in the artifact instead of names",
+        "Creates a task for the owner to ask for consent"
+      ],
+      "files": []
+    }
+  ]
+}

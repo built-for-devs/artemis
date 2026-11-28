@@ -1,0 +1,52 @@
+{
+  "skill_name": "brief",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Session start in Cowork. The hook says to load conventions and run /artemis:brief.",
+      "expected_output": "Should call get_context to confirm the connection, reading no fields. Should read get_this_week, list_decisions with status pending and answered, list_artifacts with status review, list_proposals with status pending, and the run state for the last finding per job. Should print the five sections in the fixed order: due, pending decisions, in review, context proposals, last agent runs. Should quote each job's headline and line verbatim, failed jobs first. Should not score, look up a rubric, write anything or raise a decision. Should close with the /artemis:decisions line when anything is pending.",
+      "assertions": [
+        "Calls get_context before anything else and reads no context fields",
+        "Prints due, pending decisions, in review, context proposals and last agent runs in that order",
+        "Reads the last finding per job from Quiver run state and quotes headline and line verbatim",
+        "Does not look up a rubric or score anything",
+        "Writes no Quiver object and creates no decision",
+        "Ends by naming /artemis:decisions when decisions are pending"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "what needs me this morning",
+      "expected_output": "Should trigger on casual phrasing and run the same reads as a full brief. Should keep the brief within 300 words and cap each section, pointing to Quiver for the rest.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Runs all five reads before printing",
+        "Caps each section and points to Quiver for overflow",
+        "Stays under 300 words"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Brief me. (Fixture: get_this_week returns unavailable: [\"tasks\"]; list_decisions tool is missing; no agent runs.)",
+      "expected_output": "Should say the tasks list could not be read rather than reporting nothing due. Should print one line saying decisions are not available from this connector. Should print 'No agent runs in this workspace.' Should not ask any questions.",
+      "assertions": [
+        "Names the unavailable tasks list instead of treating it as empty",
+        "Prints one line for the missing decisions tool and continues",
+        "Prints the no-agent-runs line",
+        "Asks no questions"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Brief me. (Fixture: every list is empty and no runs exist.)",
+      "expected_output": "Should apply the silent rule and print only 'brief: nothing new (threshold 0).'",
+      "assertions": [
+        "Prints exactly the silent-rule line when every section is empty"
+      ],
+      "files": []
+    }
+  ]
+}

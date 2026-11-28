@@ -1,0 +1,57 @@
+{
+  "skill_name": "leadership-report",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the October leadership report for Naledi, the CEO. Send it to Naledi and Idris once I approve. Hana owns it.",
+      "expected_output": "Should read context, the strategy, weekly reports and the revenue-influence artifact before asking. Should compute status for each key result with the pace rule and expected value, lead with business terms, cite association figures with their source period, list risks and asks with owners and dates, give a recommendation per bet and end with one yes_no decision to send to the named recipients.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the leadership-report rubric",
+        "Reads the Strategy artifact for key results and dates",
+        "Shows expected value and status for each key result using the pace rule",
+        "Leads the summary with accounts, pipeline and revenue and uses no more than five numbers",
+        "Names the period of the revenue-influence artifact and uses association language",
+        "Gives each risk and ask a basis and an owner with a date or to confirm",
+        "Proposes no new bets",
+        "Saves one artifact of type other",
+        "Ends with one yes_no decision naming Naledi and Idris and sends nothing itself"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Q3 business review for the board. The journey metrics artifact only covers October.",
+      "expected_output": "Should write the quarter view, say the journey metrics artifact does not cover the quarter, and name journey-metrics as the skill to run instead of re-deriving the numbers.",
+      "assertions": [
+        "Includes the quarter view section",
+        "States that the journey metrics artifact does not cover the quarter",
+        "Names artemis:journey-metrics as the skill to run",
+        "Does not re-derive journey numbers"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "what do i tell the exec team about last month",
+      "expected_output": "Should trigger on casual phrasing, use the last calendar month and say so, read context and the strategy, and ask who receives it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Asks who the recipients are"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Yes, send it.",
+      "expected_output": "Should carry out the yes through the decisions skill's adapter action: one email transactional call per recipient named in the decision, exactly as the decision summary shows, completing the decision with its artifact_url as result_url and the message ids in the note. Without an email adapter the action is a handoff: the person shares the artifact link and gives back the link.",
+      "assertions": [
+        "Sends only to the recipients named in the decision, with the payload shown in the summary",
+        "Uses an action with skill decisions and mode adapter, operation transactional, when the email adapter is connected, and mode handoff otherwise",
+        "Completes the decision with complete_decision and an http(s) result_url, putting message ids in the note"
+      ],
+      "files": []
+    }
+  ]
+}

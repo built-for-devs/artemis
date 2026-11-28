@@ -1,0 +1,42 @@
+{
+  "skill_name": "vendor-tracker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add Loomis Research to the vendor register: agency, runs a developer survey, 3,000 USD one-off, owner Mina Hallberg, trial. Then review the register.",
+      "expected_output": "Should read context and the existing register from Quiver, add the row with the given fields and leave unknown fields blank, record the change with its source, run every review check with dates computed from the review date, create deduplicated tasks for flagged renewals and ownerless vendors, update the one register artifact in place, and score against the rubric.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Finds the one artifact tagged vendor-tracker and updates it in place with update_artifact",
+        "Leaves fields the person did not give blank and lists them under gaps",
+        "Computes notice-by dates from renewal date and notice days",
+        "Creates a task for each flagged renewal due 14 days before the notice-by date without duplicating open tasks",
+        "Keeps ended vendors as rows",
+        "Scores against the vendor-register rubric"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We ended the contract with Halden PR on June 30 because there was no coverage in two quarters. Update the register.",
+      "expected_output": "Should set the status to ended, keep the row, add the reason and a change log entry, and not delete anything.",
+      "assertions": [
+        "Sets status to ended and keeps the row",
+        "Records the reason from the person and the change in the change log",
+        "Does not ask for information already in the register"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we signed up for a new tool, add it",
+      "expected_output": "Should trigger on casual phrasing, read the register, and ask once, in one message, for the fields not given, rather than guessing them.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and the register from Quiver before asking",
+        "Asks for missing fields together in one message and never guesses amounts, owners or dates"
+      ],
+      "files": []
+    }
+  ]
+}

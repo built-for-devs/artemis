@@ -1,0 +1,85 @@
+{
+  "skill_name": "copywriting",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the output against the page-copy rubric",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads brandVoice, customerLanguage and wordsToAvoid from Quiver context before drafting",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Confirms the audience from context rather than re-asking",
+        "Scores the output against the page-copy rubric",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Reads context and research from Quiver before asking about the founder story",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Reads context before asking",
+        "Scores the output against the page-copy rubric",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Raises no decision and writes no artifact, since the request is email sequence work handed to emails"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Scores the output against the page-copy rubric",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 8,
+      "assertions": [
+        "Reads positioning and audience from Quiver before drafting",
+        "Scores the output against the page-copy rubric",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 9,
+      "assertions": [
+        "Reads brandVoice and wordsToAvoid from Quiver context before drafting",
+        "Scores the output against the page-copy rubric",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 10,
+      "assertions": [
+        "Reads context before drafting and keeps the author's voice",
+        "Ends with one decision of type yes_no that covers only the changed lines"
+      ]
+    }
+  ]
+}

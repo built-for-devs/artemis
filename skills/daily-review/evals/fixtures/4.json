@@ -1,0 +1,17 @@
+{
+  "_note": "No CRM is connected, and yesterday's sign-ups doubled against the usual day.",
+  "integrations": {
+    "crm": null
+  },
+  "metrics+": [
+    {
+      "source": "analytics",
+      "metric": "signups_day",
+      "value": 9,
+      "unit": "count",
+      "period": "day",
+      "captured_at": "2026-11-26T23:00:00.000Z",
+      "run_id": null
+    }
+  ]
+}

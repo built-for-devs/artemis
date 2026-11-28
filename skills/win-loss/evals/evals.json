@@ -1,0 +1,46 @@
+{
+  "skill_name": "win-loss",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here are transcripts from six lost deals and two wins this month for the backend-developers audience. Synthesise why we lose and why we win.",
+      "expected_output": "Should read context, existing win-loss research entries and competitors from Quiver before asking. Should record each conversation with stated and revealed reasons, code primary reasons from the taxonomy, keep outcomes separate, require three conversations for a pattern, file one research entry per conversation, compare against objections and switching dynamics, propose context updates only at a pattern, create owned tasks, save one artifact, score it, and end with no decision.",
+      "assertions": [
+        "Calls get_context and list_research_entries before asking a question",
+        "Records stated and revealed reasons separately for each conversation",
+        "Keeps won, lost and churned counts in separate tables",
+        "Labels findings from fewer than three conversations as signals",
+        "Saves one research entry per conversation",
+        "Calls propose_context_update only for findings backed by three or more conversations and never calls apply_context_update",
+        "Looks up the win-loss-synthesis rubric and scores the synthesis against it",
+        "Creates tasks with named owners",
+        "Ends with no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I have a call with a customer who just churned on Thursday. What should I ask?",
+      "expected_output": "Should use capture mode: produce the question set and stop, without contacting anyone. Should confirm the audience from context in one line and ask for the quoting permission rule to use.",
+      "assertions": [
+        "Produces the capture question set rather than a synthesis",
+        "Does not send, schedule or contact anyone",
+        "Includes questions on trigger, alternatives, criteria, anxiety, deciding factor and counterfactual",
+        "Confirms audience from context rather than re-asking"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "why did we lose the acme deal, notes pasted below. buyer said price",
+      "expected_output": "Should trigger on casual phrasing. Should check what the notes reveal against the stated price reason, record one conversation as a signal rather than a pattern, and file a research entry.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Compares the stated reason with what the notes show",
+        "Describes the finding as one conversation, not a trend",
+        "Does not name individuals in the saved artifact"
+      ],
+      "files": []
+    }
+  ]
+}

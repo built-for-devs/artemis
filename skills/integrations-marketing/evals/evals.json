@@ -1,0 +1,55 @@
+{
+  "skill_name": "integrations-marketing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We shipped a beta integration with Pagewire for the backend-leads audience. Docs are at https://docs.pagewire.example/integrations/tallyhook. Write the page, the announcement post and the draft for Pagewire's side. Maya owns it.",
+      "expected_output": "Should read context from Quiver before asking anything. Should build the fact table from the docs with a source per row. Should name the shared job in the audience's words. Should write the page, the post and the partner-side draft to the template, score against the rubric and end with three per-item yes_no decisions.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the integration-kit rubric with get_rubric or offers the shipped one",
+        "Fills the fact table with a source per row and leaves unknown rows empty",
+        "Page opens with a first paragraph that says what the integration does, for whom and its status",
+        "Calls the integration beta in the first paragraph of the post",
+        "Partner draft pairs every ask with a return and an owner",
+        "Every link carries utm_source, utm_medium=integration and utm_campaign",
+        "Saves the kit with save_artifact type other and saves the page and post with save_content",
+        "Ends with per-item yes_no decisions for the page, the post and the partner handoff, and never contacts the partner"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write the integration kit for Pagewire. Same audience as our last kit, docs link is in the thread.",
+      "expected_output": "Should confirm the audience from context in one line rather than asking again. Should ask only for what Quiver and the thread do not supply, such as the status and the partner contact.",
+      "assertions": [
+        "Confirms the audience from context in one line rather than re-asking",
+        "Asks only for missing inputs such as status, contact or owner",
+        "Checks list_content for an existing Pagewire page before drafting"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we shipped the pagewire thing, what do we publish",
+      "expected_output": "Should trigger on casual phrasing. Should run the same intake, ask for the docs because facts cannot be invented, and not draft capabilities without them.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Asks for the integration docs rather than inventing capabilities"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "The Pagewire docs say it syncs events but not how fast. Can the page say real time?",
+      "expected_output": "Should refuse to state timing the docs do not give, mark the fact as not stated and raise it as an open decision for the owner to confirm with the partner.",
+      "assertions": [
+        "Does not claim real time",
+        "Marks the sync delay as not stated in the fact table",
+        "Lists confirming the delay as an open decision"
+      ],
+      "files": []
+    }
+  ]
+}

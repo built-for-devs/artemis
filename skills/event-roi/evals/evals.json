@@ -1,0 +1,54 @@
+{
+  "skill_name": "event-roi",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the ROI report for Gopherfield 2026 in Denver. We sponsored a booth for the go-backend-engineers audience. Invoice was 4,000, travel was 1,640, swag 600, six staff days at 450 a day. The event brief said the goal was 40 matching contacts.",
+      "expected_output": "Should read context and the event brief from Quiver before asking. Should pull sourced and influenced contacts from the crm adapter and keep them separate. Should itemize cost as actual or estimate. Should compute ratios with denominators and flag small pipeline samples. Should give one of the three verdicts, create follow-up tasks, score against the rubric, and end without a decision when the score is high.",
+      "assertions": [
+        "Calls get_context and finds the earlier event-brief with list_artifacts before asking a question",
+        "Uses the crm adapter and the integrations field mapping rather than guessing counts",
+        "Reports sourced and influenced contacts in separate columns and never adds them",
+        "Itemizes costs and marks each actual or estimate",
+        "Shows each ratio's calculation and flags a pipeline sample under five opportunities as too small to rank",
+        "Gives one of: go again same mode, go again different mode, skip",
+        "Creates a follow-up task with a count for matching contacts with no outreach",
+        "Scores against the event-roi rubric and ends with no decision when the score is at or above the high line"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "event roi for the berlin meetup please, the brief is in quiver",
+      "expected_output": "Should find the brief and quote its goal in one confirming line. Should ask only for cost figures and the day rate, which neither Quiver nor the CRM holds.",
+      "assertions": [
+        "Confirms the goal from the brief rather than asking for it again",
+        "Asks only for cost figures and the day rate",
+        "Marks a cost the person cannot supply as 'not provided' and says ratios are understated"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "did that conference pay off? we have no crm hooked up, just a spreadsheet",
+      "expected_output": "Should trigger on casual phrasing. Should stop at the contacts step because the required crm adapter is missing and name what would unlock it, without guessing counts.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Stops at the crm step and says 'This step needs crm' with the supported tools",
+        "Does not invent contact counts or pipeline figures"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Report on the Austin meetup we attended. Cost was 250. 11 contacts came in, 2 opportunities, one closed-won for 18,000.",
+      "expected_output": "Should apply the sample rule and not rank the event on pipeline. Should not present the closed-won figure as a return that generalizes, and should state the verdict with the figure that could change it.",
+      "assertions": [
+        "States that pipeline sample is too small to rank when opportunities are under five",
+        "Labels open pipeline as open and not as revenue",
+        "Names the figure that decided the verdict and the figure that could change it"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "artemis-plugin",
+  "version": "0.1.0",
+  "description": "Artemis plugin skills and adapters, packaged so the Artemis agent reads the same copy of each skill.",
+  "license": "MIT",
+  "repository": "github:tessak22/artemis",
+  "files": [
+    ".claude-plugin",
+    "LICENSE",
+    "LICENSE.marketingskills",
+    "PRIVACY.md",
+    "README.md",
+    "adapters",
+    "connectors",
+    "docs",
+    "hooks",
+    "skills"
+  ],
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "catalog": "node scripts/catalog.mjs",
+    "catalog:check": "node scripts/catalog.mjs --check",
+    "validate": "claude plugin validate .",
+    "test": "npm run check && npm run catalog:check"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

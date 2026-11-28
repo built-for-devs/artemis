@@ -1,0 +1,61 @@
+{
+  "skill_name": "marketing-ideas",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the shortlist against the idea-shortlist rubric",
+        "Ends with one decision of type pick_one whose options are the shortlisted ideas"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads budget and stage from Quiver context before asking",
+        "Ends with one decision of type pick_one"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Reads what has been tried from the campaigns and performance log before asking",
+        "Scores the shortlist against the idea-shortlist rubric"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Scores the shortlist against the idea-shortlist rubric",
+        "Ends with one decision of type pick_one"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Reads positioning from Quiver before choosing ideas",
+        "Ends with one decision of type pick_one that chooses which of the ideas runs first"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Does not save an idea shortlist for a referral program request and hands off to referrals",
+        "Reads context from Quiver before replying"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Scores the shortlist against the idea-shortlist rubric",
+        "Raises a yes_no or pick_one decision before any direct mail is sent or purchased"
+      ]
+    }
+  ]
+}

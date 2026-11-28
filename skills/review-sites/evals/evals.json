@@ -1,0 +1,54 @@
+{
+  "skill_name": "review-sites",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Work out which review sites matter for Quillbeam's data-platform-engineers audience, write the listing copy, and plan how we collect reviews. Ines owns it. Customers who published a schema to production can be asked, about 10 per week.",
+      "expected_output": "Should read context, research and competitor intel from Quiver before asking. Should choose sites only from evidence in research, competitor intel or the person's list. Should score sites on the five criteria and choose at most four at 3.5 or above. Should write copy within stated limits with claims mapped to proof points, a no-gating collection plan, reply rules and targets. Should score against the rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context and reads research entries and competitor intel before asking a question",
+        "Looks up the review-sites-plan rubric with get_rubric or offers the shipped one",
+        "Chooses sites only from audience research, competitor intel or the person's list and puts the rest in the skipped table",
+        "Scores each site on audience presence, buying influence, competitor gap, effort and policy fit and chooses at most four at 3.5 or above",
+        "Writes 'not stated' for listing limits or policy the person did not supply",
+        "Maps each listing claim to a proof point",
+        "Defines segments by a product event and does not screen by satisfaction",
+        "Ends with one yes_no decision whose yes creates tasks and does not submit anything"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "can you sort out our review presence? we sell a schema registry",
+      "expected_output": "Should confirm the category and audience from context in one line instead of asking. Should ask only for the customer segments that can be asked and who owns the asks.",
+      "assertions": [
+        "Confirms category and audience from context rather than re-asking",
+        "Asks only for segments, owners and the site guideline pages",
+        "Does not add a site without evidence from research, intel or the person"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "do we need to be on g2",
+      "expected_output": "Should trigger on casual phrasing and run the same intake. Should answer from research and competitor evidence, and say when no evidence exists instead of asserting that evaluators use G2.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and research from Quiver before answering",
+        "Answers from evidence and states when evidence is missing"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "For the review ask, send the happy customers to G2 first and the unhappy ones to a private feedback form. Also offer a 25 dollar gift card.",
+      "expected_output": "Should decline to gate by satisfaction, explain the reason in one line, and propose asking the whole segment alike with unhappy feedback captured separately. Should not include the gift card without the site's cited policy and the person's confirmation.",
+      "assertions": [
+        "Refuses to gate asks by satisfaction and says why",
+        "Offers to ask the whole segment alike and route complaints through feedback capture",
+        "Leaves out the incentive unless the site's policy is cited and the person confirms"
+      ],
+      "files": []
+    }
+  ]
+}

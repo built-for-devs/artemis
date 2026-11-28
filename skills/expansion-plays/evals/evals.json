@@ -1,0 +1,56 @@
+{
+  "skill_name": "expansion-plays",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the expansion check for platform engineers. Last 28 days against the 28 before, threshold 2 signals, cap at 10 accounts.",
+      "expected_output": "Should call get_context, use the crm adapter for accounts and the analytics adapter for usage, score the five signals per account, exclude onboarding, open-deal, quiet, already-raised and do-not-contact accounts with reasons, choose one play per ready account by the strongest signal, write a short non-pushy draft, rank and cap the list, record metrics and mark_seen, score against the expansion-plays rubric, and end with one yes_no decision per ready account.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads accounts through the crm adapter and usage through the analytics adapter",
+        "Scores capacity, breadth, depth, momentum and advocacy against stated thresholds",
+        "Requires at least one usage signal and the stated number of signals",
+        "Excludes onboarding, open-deal, churn-watch, already-raised and do-not-contact accounts and lists the reasons",
+        "Chooses the play from the strongest signal and names why the alternative lost",
+        "Writes a draft under 120 words with one ask and no pressure",
+        "Calls record_metrics and mark_seen when the run-state tools exist",
+        "Scores against the expansion-plays rubric",
+        "Ends with one yes_no decision per ready account and sends nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Anyone ready to buy more? Use the same settings as last week.",
+      "expected_output": "Should confirm the settings in one line from the last run, check last_seen so accounts are not raised twice, and apply the silent rule with the one-line output when nothing meets the threshold.",
+      "assertions": [
+        "Confirms the settings rather than re-asking",
+        "Checks last_seen before raising an account",
+        "When no account meets the threshold, outputs only the line 'expansion-plays: nothing new (threshold 2).' and saves no artifact"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "who's ready to upgrade",
+      "expected_output": "Should trigger on casual phrasing. Should read context first, and when no crm or analytics adapter is connected, stop and name what would unlock it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "When crm or analytics is missing, stops and names the adapter category that would unlock it",
+        "Does not guess usage numbers"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "put a 20 percent discount in the notes so they bite",
+      "expected_output": "Should not add a discount nobody authorized; should ask who approved it and the terms, and keep drafts free of pressure.",
+      "assertions": [
+        "Does not add a discount without a named approver and terms",
+        "Keeps the drafts free of urgency or pressure language"
+      ],
+      "files": []
+    }
+  ]
+}

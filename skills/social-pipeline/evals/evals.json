@@ -1,0 +1,59 @@
+{
+  "skill_name": "social-pipeline",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft the LinkedIn and X posts for the week of 7 December for the ci-owners audience, from the calendar. Three posts per platform.",
+      "expected_output": "Should read context and the content calendar from Quiver before asking anything. Should anchor each post to a Quiver source, draft natively per platform, source every claim in a claims table, list skipped options with reasons, score against the social-week rubric, and end with one yes_no decision per post whose action is social-publish.",
+      "assertions": [
+        "Calls get_context and get_content_calendar before asking a question",
+        "Uses the ci-owners audience entry",
+        "Every post names a source in Quiver in the week plan table",
+        "LinkedIn and X versions of the same source are different texts and stay within platform limits",
+        "Each post has one link with UTMs on the last line",
+        "Each draft has a claims table and no claim lacks a source",
+        "Includes a skipped options section with a reason for each option",
+        "Scores against the social-week rubric",
+        "Ends with one yes_no decision per post with action skill social-publish",
+        "Does not post or schedule anything"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Do this week's social. Same audience as last time.",
+      "expected_output": "Should confirm the week, platforms and audience from context and memory in one line each rather than asking again. Should ask only for the post count if the calendar has no social slots and no content strategy states a cadence.",
+      "assertions": [
+        "Confirms audience and platforms from context rather than re-asking",
+        "Takes the post count from the calendar slots",
+        "Asks for a post count only when the calendar and content strategy give none",
+        "Asks for a timezone only when neither the audience entry nor memory has one"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "what are we posting on linkedin and x next week",
+      "expected_output": "Should trigger on casual phrasing and run the same intake as a full request: read context, the calendar and recent content, then draft.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Reads the content calendar for the week starting the next Monday"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Draft the week's social and make sure we cover the new quarantine glob feature plus our rerun-rate number. We have no X history before October.",
+      "expected_output": "Should use the changelog and proofPoints as sources, apply the mix rule, mark X slots as proposed with no history, and refuse to state any figure not in proofPoints.",
+      "assertions": [
+        "Uses the changelog entry and the rerun-rate proofPoints entry as sources",
+        "Keeps product-promoting posts within the mix rule",
+        "Marks slots without history as proposed, no history",
+        "Does not state a figure that is absent from context, research or a cited source",
+        "Redrafts once against the lowest dimensions when the score is below the low line"
+      ],
+      "files": []
+    }
+  ]
+}

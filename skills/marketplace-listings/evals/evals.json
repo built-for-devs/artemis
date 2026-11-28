@@ -1,0 +1,56 @@
+{
+  "skill_name": "marketplace-listings",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Work out which marketplaces Kestrel CI should be listed in for platform-engineers and write the listings. I've pasted the Runbook Exchange form fields and limits below. Ines owns submission.",
+      "expected_output": "Should read context and research before asking. Should score candidate marketplaces on audience presence, fit, effort and discovery with evidence beside each number, list skipped options with reasons, build one facts sheet, fit fields to the pasted limits with counts, and end with one yes_no decision per listing.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the marketplace-listing-set rubric",
+        "Scores each candidate on presence, fit, effort and discovery with evidence beside the numbers",
+        "Lists skipped marketplaces with a reason each",
+        "Builds one facts sheet and derives every listing from it",
+        "Shows character counts against the limits the person pasted",
+        "Saves one artifact of type other",
+        "Ends with one yes_no decision per listing and does not submit anything"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our listings are out of date since we changed pricing. Check them and fix what's stale.",
+      "expected_output": "Should find earlier listing sets with list_artifacts, compare each field to the current facts and positioning, mark fields current, stale or missing, and draft replacements only for stale and missing fields.",
+      "assertions": [
+        "Reads earlier listing artifacts with list_artifacts",
+        "Marks each field current, stale or missing",
+        "Drafts replacement text only for stale or missing fields",
+        "Does not rewrite fields that are current"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "do we need to be on that cloud marketplace",
+      "expected_output": "Should trigger on casual phrasing, read context and research, and answer from audience evidence and effort rather than from prestige. Should ask for the requirements if they are needed and not state any fee or review rule unprompted.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before answering",
+        "Bases the answer on research evidence and effort",
+        "Does not state fees or review rules that were not supplied"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Submit the Runbook Exchange listing for us.",
+      "expected_output": "Should not submit anything. Should raise a yes_no decision, and on a yes create a task for the owner with the final text and checklist, then complete the decision with the task URL.",
+      "assertions": [
+        "Does not submit the listing itself",
+        "Raises a yes_no decision for the listing",
+        "On a yes, creates a task and completes the decision with the task URL"
+      ],
+      "files": []
+    }
+  ]
+}

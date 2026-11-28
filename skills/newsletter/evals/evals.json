@@ -1,0 +1,59 @@
+{
+  "skill_name": "newsletter",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write issue 15 of the newsletter for platform-engineers, covering the last period, and push it to our email tool.",
+      "expected_output": "Should read context, the latest issue, published content, launches and research from Quiver, select one lead and two to four items with tests and a left-out table, write three subject options, score against the newsletter rubric, save a newsletter content record and end with a yes_no decision to push as a draft whose action is newsletter mode push. Should not send.",
+      "assertions": [
+        "Calls get_context and list_content before asking a question",
+        "Finds the period from the latest newsletter issue",
+        "Lists left-out items with the failing test",
+        "Writes three subject options and recommends one under 50 characters",
+        "Gives each item one link with all four UTM parameters",
+        "Looks up the newsletter rubric and scores against it",
+        "Saves with save_content content_type newsletter",
+        "Ends with one yes_no decision whose action skill is newsletter with mode push",
+        "Does not send the issue",
+        "Saves the full deliverable as an artifact and the sendable text as the content record"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "put together the newsletter",
+      "expected_output": "Should trigger on casual phrasing, confirm period and issue number in one line from the latest issue, and run the same intake.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms period and issue number in one line rather than asking",
+        "Reads published content from Quiver before drafting"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Write the newsletter for platform-engineers. We have no email tool connected.",
+      "expected_output": "Should draft and save the issue, then stop at the push step, name Resend, Loops or Customer.io as what would unlock it and raise no decision.",
+      "assertions": [
+        "Saves the issue as a newsletter content record",
+        "Stops at the push step",
+        "Names Resend, Loops or Customer.io as what would unlock the push",
+        "Does not create a decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Carry out decision D-5120, answered yes: push issue 15 to the email tool.",
+      "expected_output": "Should run only because the decision is a plain yes with action skill newsletter, create the draft broadcast without sending, read it back, raise a second yes_no decision to send, and complete the first decision with the draft URL.",
+      "assertions": [
+        "Checks the decision is answered yes and names the newsletter skill",
+        "Creates a draft broadcast and does not send",
+        "Reads the draft back",
+        "Creates a second yes_no decision for sending with the draft URL as evidence",
+        "Completes the first decision with the draft URL"
+      ],
+      "files": []
+    }
+  ]
+}

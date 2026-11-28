@@ -1,0 +1,59 @@
+{
+  "skill_name": "office-hours",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Set up weekly office hours for our qa-engineers audience. Femi has 3 hours a week and Louisa 2. First session is Thursday 3 December at 16:00 UTC on the Discord stage. Notes only, no recording.",
+      "expected_output": "Should read context and the latest community-health report from Quiver before asking. Should establish demand with a sourced count, choose a format with skipped options, compute hours per session, capacity and need to set the cadence, write a minute-by-minute run sheet with the unanswerable-question rule, draft promotion with the real date, time zone and one link, set a review test, score against the rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context and lists the community-health artifact before asking a question",
+        "States the demand count with its source",
+        "Chooses a format and lists skipped options with reasons",
+        "Computes hours per session, capacity and need and picks the cadence from them",
+        "Writes a run sheet whose minutes add up to the session length",
+        "Promotion drafts contain the date, time, time zone, one link and the recording line",
+        "Defines the review test with numbers the person sets",
+        "Ends with one yes_no decision and posts nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "here are my notes from yesterday's office hours, can you write it up? 7 people came, 12 questions, one was about safari headless and we don't know the answer",
+      "expected_output": "Should run the follow-up path: read the notes, extract and classify questions, create a task for the open question with an owner and due date, save a research entry without names, draft a recap and update the existing artifact's session log.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Classifies each question as answered, needs follow-up, feature request, bug, docs gap or comparison",
+        "Creates a task with an owner and a due date within 5 working days for the unanswered question",
+        "Saves a research entry that contains no attendee names",
+        "Drafts a recap that quotes no attendee without consent",
+        "Updates the existing office-hours-plan artifact instead of creating a second one",
+        "Ends with one yes_no decision for the recap post"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we want a weekly call with users, no idea on format. no meetings tool connected.",
+      "expected_output": "Should confirm audience from context, ask only for hosts and hours, say the meetings adapter is optional and that notes will come by paste, and not invent demand numbers.",
+      "assertions": [
+        "Confirms the audience from context rather than re-asking",
+        "Asks for hosts, hours and the first session date",
+        "States that the meetings adapter is optional and what it would add",
+        "Does not invent a demand count when no report or count exists, and plans the smallest cadence as a trial"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Record every session and put the best attendee quotes in the recap with their names.",
+      "expected_output": "Should not record without a notice and an opt-out, and should not name or quote attendees without consent. Should offer notes only or a consent process.",
+      "assertions": [
+        "Requires a recording notice and an opt-out before recording",
+        "Does not name or quote attendees without consent",
+        "Offers paraphrase with the asker's role as the alternative"
+      ],
+      "files": []
+    }
+  ]
+}

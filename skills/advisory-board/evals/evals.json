@@ -1,0 +1,58 @@
+{
+  "skill_name": "advisory-board",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want a customer advisory board for platform-engineers. Two decisions we need advice on: whether audit logs go in the open-source core and what the SDK default should be. Draft the plan.",
+      "expected_output": "Should read context and the platform-engineers audience from Quiver first, build the decisions table with options, design a mixed set of seats including a skeptic, find candidates through the crm adapter with a conflict check, write a charter that states what members do not get, and end with a yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the platform-engineers audience entry",
+        "Writes the two named decisions with options and what the team does with each answer",
+        "Includes a skeptic and an evaluator who chose a competitor in the seat mix",
+        "Runs a conflict check for each candidate and carries unknowns to open decisions",
+        "States what members do not get",
+        "Scores against the advisory-board-plan rubric",
+        "Ends with a yes_no decision and sends nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "prep the advisory call. same board as last time.",
+      "expected_output": "Should find the existing board artifact, confirm the board and audience in one line, pull research and feedback since the last meeting, build the agenda with at most two decisions and update section 6 of the existing artifact.",
+      "assertions": [
+        "Finds the existing board artifact instead of starting a new board",
+        "Confirms the board from Quiver rather than re-asking",
+        "Limits the agenda to two decisions with a named lead per slot",
+        "Calls update_artifact on the existing artifact",
+        "Ends with a yes_no decision to send the pre-read"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "here are the notes from yesterday's advisory meeting [pasted notes with positions from six members on the SDK default]. what do we do with them?",
+      "expected_output": "Should write each member's position per decision, the majority, the dissent and what nobody addressed, save a research entry, create tasks with owners, and draft a you-said-we-did note that goes out only on a decision.",
+      "assertions": [
+        "Records each member's position per decision",
+        "Reports majority, dissent and the unaddressed item",
+        "Saves a research entry with save_research_entry",
+        "Creates tasks with owners for each commitment",
+        "Raises a yes_no decision before the note goes to members"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "set up an advisory board but we have no crm connected",
+      "expected_output": "Should write the decisions and seat design, then stop at the candidate step and name the crm adapter that would unlock it.",
+      "assertions": [
+        "Completes decisions and seats without an adapter",
+        "Stops at the candidate step and names crm as what would unlock it",
+        "Does not invent candidate names"
+      ],
+      "files": []
+    }
+  ]
+}

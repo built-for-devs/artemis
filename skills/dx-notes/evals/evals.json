@@ -1,0 +1,58 @@
+{
+  "skill_name": "dx-notes",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Log this friction for the platform-engineers audience: `calloway run --cache-key team/build` hangs for 90 seconds and then fails with E_CACHE_408. The docs say the cache key can be any string. I was following the caching guide.",
+      "expected_output": "Should read context from Quiver first, capture the note verbatim, gather versions from the session, redact sensitive values before saving, rerun the command once if safe, classify by type, stage and severity, search the tracker twice and Quiver for duplicates, draft a ticket with the title formula, score against the dx-note rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Quotes the reporter's words verbatim in the classification",
+        "Reads the product version and runtime from the session instead of asking",
+        "Redacts sensitive values before saving the artifact",
+        "Searches the tracker with the exact error text and again with the command and key nouns",
+        "Checks Quiver tasks and feedback research entries for duplicates",
+        "Classifies type, journey stage and severity using the defined scale",
+        "Writes a title of 80 characters or fewer naming where, what and when",
+        "Looks up the dx-note rubric before scoring",
+        "Ends with one decision of type yes_no"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "That same cache error again, someone already filed it I think.",
+      "expected_output": "Should find the existing issue, file no new ticket, record the new occurrence as a research entry and end with no decision.",
+      "assertions": [
+        "Searches the tracker before drafting a new ticket",
+        "Files no new ticket when a match exists",
+        "Records the new occurrence as a research entry with product_signal true and a product_note line naming the existing issue as the ticket",
+        "Ends with no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "ugh that hung again, log it",
+      "expected_output": "Should trigger on casual phrasing, take context from the session, ask at most one question about what the person was trying to do, and stop naming the tracker adapter after saving the draft when none is connected.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Asks at most one question",
+        "Stops and names the tracker adapter when it is missing, after saving the draft"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Yes, file the cache key ticket.",
+      "expected_output": "Should run only on a decision answered yes, create one issue with the exact title and body in the artifact, record a research entry linking it and complete the decision with the issue URL.",
+      "assertions": [
+        "Runs only because the decision was answered yes",
+        "Creates one issue through the tracker adapter with the drafted title and body",
+        "Saves a research entry with product_signal true and product_note reading status: routed with the new issue URL as the ticket",
+        "Calls complete_decision with the issue URL or an error"
+      ],
+      "files": []
+    }
+  ]
+}

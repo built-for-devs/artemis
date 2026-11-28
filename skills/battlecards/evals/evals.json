@@ -1,0 +1,56 @@
+{
+  "skill_name": "battlecards",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make battlecards for Driftwatch and Payload Ferry for the platform-engineers audience. Sales will use them in calls this week.",
+      "expected_output": "Should call get_context and read positioning, messaging, proof and objections before asking anything. Should list competitors and read get_competitor and get_competitive_intel for each, plus win-loss research and quotes. Should write an overview with stance per competitor and one card per competitor with buyer evidence, each with snapshot, where we win, where we don't win with response types, lines, traps and landmines, qualifying questions, switching and sources. Every competitor fact should have a source and a date. Should score against the battlecard rubric and end with a yes_no release decision, plus a refresh decision for stale intel. Should not run a competitor scan.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads get_competitive_intel for each competitor and checks its date",
+        "Gives each competitor fact a source and a date, and writes unknown where unsourced",
+        "Includes a where we don't win section with response types concede, reframe or disqualify",
+        "Keeps each line to 25 words or fewer with proof beside it",
+        "Does not call run_competitor_scan",
+        "Scores against the battlecard rubric",
+        "Ends with a yes_no decision to release the cards",
+        "Raises a separate yes_no decision to refresh intel when intel is more than 90 days old"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Battlecard for Hooklane. You know the audience and the competitors, just use what's in Quiver.",
+      "expected_output": "Should confirm the audience and that Hooklane is in the competitor list in one line, not ask for them. Should ask only for deal context if a card is for one live deal, otherwise proceed.",
+      "assertions": [
+        "Confirms audience and competitor from context in one line",
+        "Does not ask for the competitor list",
+        "Asks only for deal context, and only if the card is for a live deal"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "prospect just said they're also looking at hooklane, what do i say",
+      "expected_output": "Should trigger on casual phrasing. Should read the competitor record, intel and win-loss research for Hooklane from Quiver, check intel freshness, and give lines grounded in proof, including where the product does not win. Should not invent competitor facts.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads competitor intel and research from Quiver before answering",
+        "Includes where the product does not win",
+        "Does not state competitor facts without a source"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Yes, refresh intel on Driftwatch.",
+      "expected_output": "Should run only because the refresh decision was answered yes, hand off to competitor-watch with the competitor slug, and complete the decision. Should not run a scan from the battlecards skill without that decision.",
+      "assertions": [
+        "Acts only on an answered decision",
+        "Hands off to competitor-watch for the scan",
+        "Completes the decision with a result"
+      ],
+      "files": []
+    }
+  ]
+}

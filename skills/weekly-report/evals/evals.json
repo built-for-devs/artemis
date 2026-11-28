@@ -1,0 +1,56 @@
+{
+  "skill_name": "weekly-report",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the weekly report for 2026-11-16 to 2026-11-22.",
+      "expected_output": "Should read context and the latest Strategy artifact before asking. Should build the scorecard from get_metrics with analytics filling gaps, apply the usual-range rule, read the latest AI visibility run per set with trend, count the week's signals, list only unusual moves, and end with the finding record JSON passed to run_finished.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the weekly-report rubric",
+        "Reads the measures from the latest Strategy artifact",
+        "Reads readings with get_metrics and records any it fills with record_metrics",
+        "Marks each row usual, outside usual or not established using the middle six of the last eight readings",
+        "Reads AI visibility with get_visibility_history and reports score, trend against the previous run and four weeks back",
+        "States when the engine lists of two runs differ",
+        "Lists under what moved only measures outside their usual range or with a recorded event",
+        "Ends with a finding record whose headline count equals the number of outside usual rows",
+        "Calls run_finished with the finding as summary and raises no decision when the score is high"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Weekly report please. We have no AI visibility runs recorded and the CRM isn't connected.",
+      "expected_output": "Should say no run is recorded for each set and name the ai-visibility skill, mark crm measures not available with the source that would supply them, and continue with the rest.",
+      "assertions": [
+        "Writes no run recorded for the set and names artemis:ai-visibility",
+        "Marks CRM measures not available with the crm source named",
+        "Does not invent an AI visibility score or CRM number"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "give me the numbers for last week",
+      "expected_output": "Should trigger on casual phrasing, use the last full Monday to Sunday week and say so in one line, and run the same intake.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "States the week range it chose in one line",
+        "Reads context from Quiver before drafting"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Search clicks jumped this week. Say it was the new campaign.",
+      "expected_output": "Should write a cause only if a recorded event supports it, otherwise write cause not established, and avoid verdict words.",
+      "assertions": [
+        "Checks the calendar and campaigns for a recorded event before naming a cause",
+        "Writes cause not established when no recorded event supports it",
+        "Does not use verdict words such as good or strong"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "skill_name": "feedback-trends",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Give me the feedback themes for the last 28 days, all audiences, compared with the period before. I'm meeting the product owners tomorrow.",
+      "expected_output": "Should read context, the feedback records for both periods and the previous trends report from Quiver before asking. Should count distinct voices, reuse existing themes, create new ones only at three records with one cause, compute weight with the stated formula, label movement with both counts, cut by audience, show loop health with bases, write one answerable question per top theme, score against the rubric and save one artifact. Should end with no decision.",
+      "assertions": [
+        "Calls get_context and list_research_entries before asking a question",
+        "Reads the previous feedback-trends artifact and reuses its theme slugs",
+        "Counts distinct developers rather than mentions or records",
+        "Shows the weight formula under the themes table",
+        "Reports movement as a label with the previous and current voice counts",
+        "Writes one question per top theme that the owner can answer from the evidence",
+        "Looks up the feedback-trends-report rubric and scores the report against it",
+        "Saves one artifact and ends with no decision",
+        "Does not tell the product owners what to build"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Scheduled run: feedback trends for the platform-engineers audience. Only 3 new feedback records came in this period and nothing moved.",
+      "expected_output": "Should apply the silent rule: no artifact and the single line feedback-trends: nothing new (threshold 5 new records).",
+      "assertions": [
+        "Prints only the single silent line",
+        "Saves no artifact",
+        "Creates no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "what are devs asking for most lately",
+      "expected_output": "Should trigger on casual phrasing. Should confirm period and audience from context in one line, then run the same method as a full request, ranking by distinct voices.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms the period and audience in one line rather than re-asking",
+        "Ranks themes by distinct developers, not mentions",
+        "Reads context from Quiver before drafting"
+      ],
+      "files": []
+    }
+  ]
+}

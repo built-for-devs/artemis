@@ -1,0 +1,58 @@
+{
+  "skill_name": "developer-evaluation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a developer evaluation of our new quickstart with six backend engineers. I have a list of 20 candidates. 75 dollar incentive each.",
+      "expected_output": "Should read context, audience and research from Quiver before asking. Should define one question tied to a journey stage, write a screener from the audience profile, design goal-based tasks with success conditions, write the protocol and an invitation in workspace voice. Should score against the developer-evaluation rubric and end with one yes_no decision covering the invitations and the incentive. Should send nothing before a yes.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the named audience entry",
+        "Defines one question tied to a journey stage",
+        "Tasks are goals that do not name the feature",
+        "Invitation avoids wordsToAvoid and makes no promise about the product",
+        "Scores against the developer-evaluation rubric",
+        "Ends with one decision of type yes_no covering invitations and incentive",
+        "Sends nothing and spends nothing before the decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "i want 6 devs to try the new quickstart",
+      "expected_output": "Should trigger on casual phrasing, confirm the audience from context and ask only where candidates come from, the incentive and the subject.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms the audience from context rather than re-asking",
+        "Asks where candidates come from and about the incentive"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Sessions are done. Synthesise the developer evaluation. Notes are attached.",
+      "expected_output": "Should continue the existing evaluation artifact, score each task per session, cluster friction by cause, report findings only when two or more sessions hit them, keep one-session items as watch items, save a research entry and create tasks for actionable findings.",
+      "assertions": [
+        "Continues the existing evaluation artifact",
+        "Counts results out of the sessions held",
+        "Reports findings only with two or more sessions or a failed success condition",
+        "Keeps one-session observations as watch items",
+        "Saves a research entry",
+        "Creates tasks for actionable findings",
+        "Ends with no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Approve and send the invitations. No email tool is connected.",
+      "expected_output": "Should name the email adapter that would unlock sending and hand over the invitation text rather than sending by other means.",
+      "assertions": [
+        "Names Resend, Loops or Customer.io as what unlocks sending",
+        "Provides the invitation text for the person to send",
+        "Does not contact anyone"
+      ],
+      "files": []
+    }
+  ]
+}

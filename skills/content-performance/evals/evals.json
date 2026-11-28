@@ -1,0 +1,43 @@
+{
+  "skill_name": "content-performance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Record how the content we published between October 26 and November 22 performed, per channel, and tell me which pieces to recycle. The analytics tool is connected.",
+      "expected_output": "Should read context from Quiver before asking anything. Should list published pieces in the window, read their distributions, pull page results by UTM from the analytics adapter, log per-piece numbers with log_content_metrics, compare each piece with its own type, rank recycle candidates by strength times decay, follow the template and score against the rubric.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Lists published content with list_content and reads distributions with get_content",
+        "Attributes numbers to channels only through UTM strings and marks untagged traffic as direct/unknown",
+        "Compares each piece against the median of its own type and writes 'not established' with fewer than five pieces",
+        "Ranks recycle candidates using strength and decay with the values shown",
+        "Logs numbers with log_content_metrics and record_metrics",
+        "Scores against the content-performance rubric",
+        "Raises no decision unless the redraft still scores below the low line"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Run content performance for the last month. I haven't said which channels matter, but we have blog, newsletter and LinkedIn.",
+      "expected_output": "Should confirm the channels from the distributions already recorded in Quiver rather than asking again. Should state the period it chose in one line. Should ask only for channels with no recorded distribution.",
+      "assertions": [
+        "Confirms channels from recorded distributions rather than re-asking",
+        "States the 28-day period it chose in one line",
+        "Asks only about pieces with no recorded distribution"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "how did last month's content do",
+      "expected_output": "Should trigger on casual phrasing and run the same intake and method as a full request. Should stop with the analytics message if no analytics adapter is connected.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Stops with the analytics connection message when analytics is not connected rather than guessing numbers"
+      ],
+      "files": []
+    }
+  ]
+}

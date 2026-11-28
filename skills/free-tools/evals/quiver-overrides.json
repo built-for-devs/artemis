@@ -1,0 +1,15 @@
+{
+  "skill_name": "free-tools",
+  "replace": [
+    { "id": 1, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" }
+  ],
+  "add": [
+    { "id": 1, "assertions": ["Scores the recommended spec against the free-tool-spec rubric", "Ends with one yes_no decision, or one pick_one when two candidates are within two scorecard points"] },
+    { "id": 2, "assertions": ["Reads the audience and proofPoints from context before asking for formula inputs", "Saves the spec with save_artifact and scores it against the free-tool-spec rubric"] },
+    { "id": 3, "assertions": ["Reads the audience and competitors from Quiver before generating ideas", "Ends with one decision and does not publish or build anything"] },
+    { "id": 4, "assertions": ["Reads search-console data when the adapter is connected and names the unlock when it is not", "Creates tasks for the recovery plan with owners"] },
+    { "id": 5, "assertions": ["Reads the goal from context or confirms it in one line", "Records the gating choice in the lead capture section of the spec"] },
+    { "id": 6, "assertions": ["Defers to cro and raises no decision for the landing page work", "Does not save a free-tool-spec artifact for a page optimization request"] },
+    { "id": 7, "assertions": ["Marks any outside benchmark as needing a source, cohort and denominator, and marks unsourced figures unmeasured", "Scores the answer against the free-tool-spec rubric when a spec is produced"] }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "skill_name": "competitor-teardown",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tear down Hookmill for the platform-engineers audience. Walk all seven stages, compare their pricing to ours and tell me where they beat us.",
+      "expected_output": "Should read context, the competitor record and any earlier teardown from Quiver before asking. Should use the browser adapter, walk the seven stages, model price at three volumes taken from research, read the community with sample sizes, compare to named claims, score the competitor per stage with evidence, follow the template, score against the rubric, save a competitor_analysis artifact and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context and get_competitor before asking a question",
+        "Uses the browser adapter and records a URL and capture date for each fact",
+        "Walks or explicitly marks each of the seven journey stages as not walked",
+        "Builds a pricing model at three usage points with a research basis and shown arithmetic",
+        "Names at least one area where the competitor is stronger",
+        "Quotes the workspace claim and the competitor evidence side by side with a verdict",
+        "Looks up the competitor-teardown rubric and scores the report against it",
+        "Saves one artifact of type competitor_analysis",
+        "Ends with one decision of type yes_no that creates the follow-up tasks"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Do a teardown of Relaybox. We don't have an account with them.",
+      "expected_output": "Should walk public surfaces only, mark stages that need an account as not walked, not create an account, and not report timings for stages it could not complete. Should confirm audience and stages from context in one line.",
+      "assertions": [
+        "Does not create an account on the competitor's product",
+        "Marks stages needing an account as not walked with the reason",
+        "Labels unverified claims as claimed and caps their score",
+        "Confirms audience and scope in one line rather than re-asking"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "how long does it take to get hello world working on switchback and is it cheaper than us",
+      "expected_output": "Should trigger on casual phrasing. Should stop and name the browser adapter when none is connected, rather than answering from memory. When connected, should time the quickstart and state where the clock stopped, and show pricing arithmetic.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Stops and names the browser adapter when it is not connected",
+        "Reports quickstart time with the step where the clock stopped",
+        "Shows pricing arithmetic and the assumptions behind the usage points"
+      ],
+      "files": []
+    }
+  ]
+}

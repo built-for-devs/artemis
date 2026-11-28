@@ -1,0 +1,56 @@
+{
+  "skill_name": "event-brief",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Compare these three events for our mobile-platform-leads audience: Dispatch Mobile 2027 (CFP closes 15 Jan), the Berlin Android Tooling Meetup, and Bridgeport DevDay. Budget is 5,000 USD for the first half. Dana owns speaking, Tomas can travel in Europe.",
+      "expected_output": "Should read context and competitor intel from Quiver before asking anything. Should build a fact sheet per event with 'not stated' for gaps. Should score attend, speak and sponsor separately with the four criteria per mode. Should compute cost per matching attendee only when attendance and mix are stated. Should recommend one mode per event at 3.5 or above and list skipped options with reasons. Should score against the event-brief rubric and end with one yes_no decision per recommended event.",
+      "assertions": [
+        "Calls get_context and reads the audience entry before asking a question",
+        "Looks up the event-brief rubric with get_rubric or offers the shipped one",
+        "Builds a fact sheet and writes 'not stated' for fields the organizer does not give",
+        "Scores attend, speak and sponsor as separate modes with a basis for each score",
+        "Labels attendance and attendee mix as 'organizer states'",
+        "Recommends a mode only at an average of 3.5 or above",
+        "Lists skipped events and modes with the failed criterion",
+        "Ends with one yes_no decision per recommended event and no decision for skipped events"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "which of these should we speak at this quarter? https://dispatchmobile.example/cfp and https://devrelsummit.example/cfp",
+      "expected_output": "Should confirm the audience from context in one line rather than asking. Should ask only for the budget and the speaker, which context doesn't hold. Should check proof points for a story to build each talk on and cap topic fit at 2 when there is none.",
+      "assertions": [
+        "Confirms the audience from context rather than re-asking",
+        "Asks only for the budget and the available speaker",
+        "Reads proofPoints and caps topic fit at 2 when no proof point supports a talk",
+        "Checks the content calendar for clashes with each date"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "any events worth going to? got a list in my notes: kubecon eu, a couple of local meetups, and some mobile conf in amsterdam",
+      "expected_output": "Should trigger on casual phrasing. Should run the same intake, asking for organizer details only where Quiver and the pasted notes lack them, and refuse to fill facts from memory.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Asks for organizer pages or pasted details instead of filling attendance or dates from memory",
+        "Adds no event that is neither named by the person, named in research, nor recorded in competitor intel"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "We went to the Berlin meetup last year and the roi report said change mode. Should we go again this year as a sponsor?",
+      "expected_output": "Should find the earlier event-roi artifact, quote its verdict and cost per matching contact beside the new score, and let the verdict outweigh a fresh score.",
+      "assertions": [
+        "Lists artifacts to find the earlier event-roi report",
+        "Quotes the earlier verdict in the recommendation row",
+        "Does not recommend a sponsor mode that contradicts the verdict without naming why"
+      ],
+      "files": []
+    }
+  ]
+}

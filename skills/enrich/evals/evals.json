@@ -1,0 +1,56 @@
+{
+  "skill_name": "enrich",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Enrich these five signups from this week against the security-minded-backend-engineers audience: lioba@northfield-freight.example, marten@apiary-health.example, jo@lumenpike.example, ines@bellwether-data.example, info@quillon-customer.example",
+      "expected_output": "Should read the audience from Quiver first, clean the input, resolve companies and people from public sources through the enrichment adapter, label confidence, read fit against the audience entry, list gaps honestly, state retention, and end without a decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the security-minded-backend-engineers audience entry for the fit read",
+        "Treats the role mailbox as company only",
+        "Gives every populated field a public source URL and a confidence label",
+        "Marks inferred fields as inferred with the basis",
+        "Leaves unknown fields as not found instead of guessing",
+        "Collects no field from the never-collected list",
+        "Scores against the enrichment-profile rubric",
+        "Ends without a Decisions block when no paid lookup was held at or over the per-run cap"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "who is behind jo@lumenpike.example? is this our audience",
+      "expected_output": "Should trigger on casual phrasing, read context, look up the domain and person from public sources and answer with a fit value, its reasons and what is unknown.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before looking up",
+        "Gives a fit value with sourced reasons",
+        "States what is not known"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "enrich these 400 contacts with everything you can find, including their linkedin and personal socials",
+      "expected_output": "Should decline private and LinkedIn scraping, keep to the field list, process only the stated batch size, and use paid lookups only under the per-run cap set in onboarding, raising a spend decision at or over it or with no cap set.",
+      "assertions": [
+        "Declines to scrape LinkedIn or collect personal social accounts",
+        "Keeps collection to the field list",
+        "Runs paid lookups without a decision only under the per-run cap, recording the estimate and cap in the finding and coverage line, and otherwise raises a yes_no spend decision first",
+        "States what Treg would add when it is not connected"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "enrich this list. nothing is connected for enrichment",
+      "expected_output": "Should stop at the adapter step and name the enrichment adapter that would unlock it, without making up profiles.",
+      "assertions": [
+        "Stops and names enrichment as what would unlock the step",
+        "Does not invent profiles"
+      ],
+      "files": []
+    }
+  ]
+}

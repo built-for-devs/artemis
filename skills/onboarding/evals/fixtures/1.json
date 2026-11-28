@@ -1,0 +1,39 @@
+{
+  "_note": "A new, empty workspace: no context, rubrics, integrations or history.",
+  "context": null,
+  "contextHistory": [],
+  "rubrics": [],
+  "research": [],
+  "competitors": [],
+  "artifacts": [],
+  "content": [],
+  "tasks": [],
+  "memories": [],
+  "decisions": [],
+  "runs": [],
+  "metrics": [],
+  "visibilityRuns": [],
+  "aeoAudits": [],
+  "performanceLogs": [],
+  "sessions": [],
+  "integrations": {},
+  "campaigns": [
+    {
+      "id": "cmp_unassigned",
+      "orgId": "org_new",
+      "name": "Unassigned",
+      "description": null,
+      "goal": null,
+      "status": "active",
+      "priority": "low",
+      "channels": [],
+      "startDate": null,
+      "endDate": null,
+      "ownerId": null,
+      "contextVersionId": null,
+      "links": null,
+      "createdAt": "2026-11-27T08:00:00.000Z",
+      "updatedAt": "2026-11-27T08:00:00.000Z"
+    }
+  ]
+}

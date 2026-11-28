@@ -1,0 +1,59 @@
+{
+  "skill_name": "lifecycle-email",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the first-value email sequence for web-developers-on-small-teams. The goal is a first preview environment, and the event is preview_environment_ready.",
+      "expected_output": "Should read context, research and content from Quiver first, set a trigger, an entry condition and an exit on the goal event, branch by behavior, write each email with one link to an existing page and one ask, set measures led by goal-event rate, flag compliance without drafting it, and end with a yes_no decision that says who will receive email.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the web-developers-on-small-teams audience entry",
+        "Reads list_content so every link points to an existing page",
+        "Exits the sequence on the goal event rather than at the end of a schedule",
+        "Branches by behavior and gives each email a skip condition",
+        "Copies any command from the linked docs page and names the page",
+        "Leads the measures with goal-event rate and does not use opens alone",
+        "Flags unsubscribe and consent wording for counsel without drafting it",
+        "Saves the artifact with type email_sequence and scores against the lifecycle-email-sequence rubric",
+        "Ends with a yes_no decision and sends nothing"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "write the welcome emails. same audience as the last sequence",
+      "expected_output": "Should find the earlier sequence artifact, confirm the audience in one line, check that no existing sequence for this stage collides, and ask only for the stage's goal behavior and event if Quiver does not hold them.",
+      "assertions": [
+        "Lists existing email_sequence artifacts for the audience",
+        "Confirms the audience from context rather than re-asking",
+        "Asks only for the goal behavior and event if missing",
+        "States which sequence has priority if two would run at once"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "people sign up and never come back. what should we send?",
+      "expected_output": "Should trigger on casual phrasing, ask which stage they stall at if the tracking plan does not show it, and recommend one sequence with one goal behavior instead of a general drip.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and the tracking plan before asking",
+        "Recommends one sequence with one goal behavior",
+        "Does not propose a calendar-only drip"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "draft the quiet-accounts sequence and push it. no email tool is connected",
+      "expected_output": "Should draft and score the sequence, then stop at the push step and name the email adapter that would unlock it, with the drafts kept in the artifact.",
+      "assertions": [
+        "Drafts the full sequence without an adapter",
+        "Stops at the push step and names email as what would unlock it",
+        "Keeps the drafts in the artifact",
+        "Sends nothing"
+      ],
+      "files": []
+    }
+  ]
+}

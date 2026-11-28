@@ -1,0 +1,57 @@
+{
+  "skill_name": "readme-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rewrite the README for the sablewick-cli repo for the backend-engineers audience. First success should be a working diff as fast as possible.",
+      "expected_output": "Should read context from Quiver first, read the manifest, CI and source through the repo adapter, compare first-success options, verify every command against the repo, write a 50-word opening, show expected output, check claims against proof points, score against the readme rubric and end with one yes_no decision to open a PR.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Uses the backend-engineers audience entry",
+        "Looks up the readme rubric before scoring",
+        "Reads the manifest, CI workflows and source through the repo adapter",
+        "Compares at least two first-success options and records why others were skipped",
+        "Confirms every command and flag against a repo file and line",
+        "Leaves out any command it cannot confirm and raises it under Open decisions",
+        "Opens the README with what it is and who it is for in about 50 words, in customer language",
+        "Shows the expected output of the first success",
+        "Ends with one decision of type yes_no to open a PR"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write a quickstart page for the docs from our README. Same audience as before.",
+      "expected_output": "Should confirm the audience from context in one line, use the quickstart variant with one path and common errors, and not re-ask for information in context.",
+      "assertions": [
+        "Confirms the audience from context rather than re-asking",
+        "Uses the quickstart variant rather than the repo README layout",
+        "Includes the most common errors from research with their fixes"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "our readme is bad, nobody can get the thing running",
+      "expected_output": "Should trigger on casual phrasing and run the same intake, stopping with a one-line message when the repo adapter is not connected.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Stops and names the repo adapter when it is missing"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Yes, open the PR for the README decision.",
+      "expected_output": "Should run only on a decision answered yes, open one PR changing only the README path, not merge it, and complete the decision with the PR URL.",
+      "assertions": [
+        "Runs only because the decision was answered yes",
+        "Opens one PR that changes only the README path",
+        "Does not merge the PR",
+        "Calls complete_decision with the PR URL or an error"
+      ],
+      "files": []
+    }
+  ]
+}

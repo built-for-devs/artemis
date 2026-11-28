@@ -1,0 +1,56 @@
+{
+  "skill_name": "journey-metrics",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run journey metrics for backend-leads over the default period, accounts as the unit, 28 day window.",
+      "expected_output": "Should read context and the tracking plan before asking. Should map the seven stages to events, include only cohorts that had the full window, compute stage conversion, time in stage and time to value from analytics, label rows under 30, find the largest drop with a source split and no stated cause, record readings and list gaps.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Looks up the journey-metrics rubric",
+        "Reads the tracking plan artifact for milestone events",
+        "Maps all seven stages and shows no event where none exists",
+        "Includes only cohorts that had the full conversion window and lists excluded cohorts",
+        "Reports conversion with entered and reached counts and the change in percentage points",
+        "Labels rows with n under 30 and does not compare them",
+        "Splits the largest drop by source with counts and cohort shares and states no cause",
+        "Writes readings with record_metrics using source analytics",
+        "Raises no decision when the score is high"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Journey metrics please. Analytics isn't connected.",
+      "expected_output": "Should stop at the step that needs analytics and name PostHog, GA4 and Plausible, without estimating any conversion.",
+      "assertions": [
+        "Stops at the step that needs analytics",
+        "Names PostHog, GA4 or Plausible as what would unlock it",
+        "Does not estimate conversions"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "how long does it take people to get value from plumbline",
+      "expected_output": "Should trigger on casual phrasing, read context and the tracking plan, and compute time to value from First Impression to First Value with n, using the same intake.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Reports median and 75th percentile time to value with n"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "There is no event for the Expansion stage. Just estimate it from Adoption.",
+      "expected_output": "Should not interpolate. Should show Expansion as no event and list it under data gaps with the tracking-plan skill as the fix.",
+      "assertions": [
+        "Does not estimate Expansion from another stage",
+        "Shows no event for Expansion",
+        "Names tracking-plan as the fix in data gaps"
+      ],
+      "files": []
+    }
+  ]
+}

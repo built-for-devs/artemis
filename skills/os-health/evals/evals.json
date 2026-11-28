@@ -1,0 +1,43 @@
+{
+  "skill_name": "os-health",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run an OS health check for the last 28 days. I want failed jobs, noisy decision sources and skills we never use.",
+      "expected_output": "Should read decisions, the performance log and artifacts from Quiver, list failed and paused jobs with recorded errors, apply the noise rule with at least five decisions, check unused skills against artifacts, decisions, tasks and runs over 90 days, follow the template, score against the rubric and end with per-item yes_no decisions.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads list_decisions, get_performance_log and list_artifacts",
+        "Quotes the recorded error and failed step for each failing job",
+        "Does not flag a nothing-new run as a failure",
+        "Computes noise rate with rejected and unanswered shown apart and ignores sources with fewer than five decisions",
+        "Checks unused skills against artifacts, decisions, tasks and performance entries and excludes platform skills",
+        "Scores against the os-health-report rubric",
+        "Ends with one yes_no decision per proposed fix"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Check os health. Nothing is in the performance log for this window because the agent was switched off.",
+      "expected_output": "Should stop with the message that no runs or decisions are recorded and name checking that the agent is running. Should not produce findings from nothing.",
+      "assertions": [
+        "Stops when no runs or decisions are recorded in the window",
+        "Says to check that the agent is running",
+        "Produces no invented findings"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "is the agent doing anything useful",
+      "expected_output": "Should trigger on casual phrasing, read run state and decisions from Quiver, and report using the same method.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and run records from Quiver before drafting",
+        "Confirms the window in one line instead of asking"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "_note": "Context with two audiences, no launch-kit or page-copy rubric, no decision webhook, and a setup summary written earlier today.",
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who own the outbound webhook system at a Series A to C SaaS company.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      },
+      {
+        "slug": "engineering-leaders",
+        "name": "Engineering leaders",
+        "whoTheyAre": "VPs and directors of engineering deciding build versus buy for integrations.",
+        "measuredOn": "Delivery dates, headcount spent on infrastructure, customer escalations.",
+        "fears": "A platform team stuck maintaining plumbing instead of shipping.",
+        "words": "build versus buy, undifferentiated work, escalation"
+      }
+    ]
+  },
+  "settings": {
+    "removeRubrics": [
+      "launch-kit",
+      "page-copy"
+    ],
+    "notifications": {
+      "configured": false,
+      "mode": null,
+      "hint": null
+    }
+  },
+  "artifacts+": [
+    {
+      "id": "art_setup_today",
+      "orgId": "org_relaywire",
+      "title": "Artemis setup summary",
+      "type": "other",
+      "content": "# Artemis setup (2026-11-27)\n\n- Context: 6 versions, 2 audiences.\n- Rubrics: content-draft, content-strategy.\n- Decisions: no notification webhook.",
+      "status": "approved",
+      "skillUsed": "artemis:onboarding",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-27T08:30:00.000Z",
+      "updatedAt": "2026-11-27T08:30:00.000Z"
+    }
+  ]
+}

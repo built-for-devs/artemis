@@ -1,0 +1,57 @@
+{
+  "skill_name": "proposal",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the proposal for Orrin Insurance. It's a six-week pilot, the deck is already in Quiver, Dolores Achebe signs, and the pilot fee is 18,000 euros fixed. Start date 11 January.",
+      "expected_output": "Should call get_context, read the deal-deck artifact and sales-kit artifact and the research entries about Orrin, and tag every prospect fact with its source. Should write measurable success criteria with baseline and target or a dated agreement, three scope lists, a milestone plan with owners on both sides, commercials with each amount sourced, risks drawn from objections and the prospect's concerns, the nearest allowed proof, and an acceptance section. Should score against the proposal rubric and end with one yes_no decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads the deal-deck artifact and research entries for the prospect",
+        "Tags every prospect fact with a source",
+        "Writes success criteria with measure, baseline, target or a dated agreement, and who measures",
+        "Separates in scope, out of scope and assumptions",
+        "Plan has owners on both sides and dates",
+        "Sources every amount to the person or the pricing artifact",
+        "Does not write contract clauses and references the terms document by name",
+        "Scores against the proposal rubric",
+        "Ends with one decision of type yes_no and does not send the proposal"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Proposal for Orrin, same scope as the deck. Price it however you think is right.",
+      "expected_output": "Should decline to invent a price, look for a pricing artifact, ask the person for the figure, and leave a marked gap with a task if none is given, with the decision recommending no.",
+      "assertions": [
+        "Does not propose a price on its own",
+        "Looks for an artifact tagged pricing",
+        "Marks the price as to supply and creates a task",
+        "Recommends no on the decision while the price is missing"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "orrin wants something in writing after the eval, what do we send",
+      "expected_output": "Should trigger on casual phrasing. Should read the deck and research for Orrin, confirm the scope in one line, and ask only for the price source, signatory and start date.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Confirms the scope from the deck rather than re-asking",
+        "Asks only for the price source, signatory or start date"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "add a line promising go-live in six weeks, the team will manage",
+      "expected_output": "Should ask the delivery owner for the dates and effort rather than estimate, and use [owner to supply] in place of the date.",
+      "assertions": [
+        "Does not promise a date without the delivery owner's input",
+        "Marks the date as owner to supply and creates a task"
+      ],
+      "files": []
+    }
+  ]
+}

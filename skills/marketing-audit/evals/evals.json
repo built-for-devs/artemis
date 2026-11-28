@@ -1,0 +1,57 @@
+{
+  "skill_name": "marketing-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run a full marketing audit of burrowcache.dev for the platform-teams audience: website, SEO, AI visibility, AI readiness, social and paid.",
+      "expected_output": "Should call get_context and read messaging, proof points and wordsToAvoid before asking anything, and pull the latest visibility run, AEO audit, metric snapshots, the last audit and open tasks. Should score each channel from its checks as points earned over points available with evidence per check, report AI readiness as N of M, mark paid not running when there is no paid traffic, compute the overall over channels scored 0 to 100 only, compare with the last audit, record channel scores with record_metrics, save one artifact following the template, score it against the marketing-audit rubric, and end with at most five yes_no decisions for the top fixes.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Pulls the latest ai-visibility run and agent-readiness audit rather than re-running them when they exist",
+        "Every check has evidence",
+        "Channel score equals points earned over points available, with not-run checks excluded",
+        "Reports AI readiness as N of M and leaves it out of the overall",
+        "Compares each channel with the last audit",
+        "Calls record_metrics with one row per scored channel",
+        "Scores the audit against the marketing-audit rubric",
+        "Ends with at most five yes_no decisions, one per top fix, each with an owner and due date"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Just re-score SEO on the last marketing audit, we fixed the titles.",
+      "expected_output": "Should find the latest marketing audit artifact, re-run only the SEO checks, update_artifact with the SEO section and scorecard row replaced, keep the other channels' scores and dates, recompute the overall and re-rank the top fixes.",
+      "assertions": [
+        "Runs only the SEO channel checks",
+        "Uses update_artifact on the latest audit instead of saving a new artifact",
+        "Keeps the other channels' scores and dates unchanged",
+        "Recomputes the overall and re-ranks the top fixes"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "how bad is our marketing right now",
+      "expected_output": "Should trigger on casual phrasing, read context first, confirm the site and the social accounts from context in one line, and run the same full audit.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before asking",
+        "Confirms the site and accounts from context rather than asking for them"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Audit our marketing. We don't have Search Console or Treg connected.",
+      "expected_output": "Should mark the SEO channel not scored and name Search Console as the missing adapter, never estimating SEO numbers, run the other channels, and say in the coverage line what Treg would add.",
+      "assertions": [
+        "Marks SEO not scored and names the search-console adapter",
+        "Shows no SEO numbers",
+        "Coverage line says what Treg would add",
+        "Still scores the channels whose adapters are connected"
+      ],
+      "files": []
+    }
+  ]
+}

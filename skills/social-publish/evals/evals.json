@@ -1,0 +1,55 @@
+{
+  "skill_name": "social-publish",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Carry out decision dec_8f3a21. It was answered yes: schedule the LinkedIn post p1 from the backend-engineers week for 2 December 09:00 UTC.",
+      "expected_output": "Should read the decision and the artifact from Quiver, check status, answer and parameters, confirm the approved text still matches, run the preflight, send through the workspace's social adapter, take the returned URL, add a distribution record, and end with complete_decision carrying the result URL.",
+      "assertions": [
+        "Reads the decision before acting and confirms status answered and answer yes",
+        "Calls get_artifact and compares the post with the opening line quoted in the decision",
+        "Runs the length, link, UTM and wordsToAvoid checks before sending",
+        "Sends the approved text unchanged through the social adapter",
+        "Ends with complete_decision with a result_url",
+        "Does not draft or edit the post text"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Publish decision dec_8f3a22. The artifact was edited after I answered, but it is basically the same post.",
+      "expected_output": "Should detect that the draft changed after approval, refuse to publish, complete the decision with the error, and tell the person how to approve the changed text.",
+      "assertions": [
+        "Detects that the artifact post no longer matches the approved opening line",
+        "Does not publish the changed text",
+        "Ends with complete_decision with an error naming the change",
+        "Offers a new decision for the changed text rather than sending it"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "push the social queue",
+      "expected_output": "Should list answered decisions whose action skill is social-publish, run them one at a time by scheduled time, skip anything pending or answered no, and complete each one.",
+      "assertions": [
+        "Calls list_decisions with status answered",
+        "Keeps only decisions whose action skill is social-publish",
+        "Skips decisions that are pending or answered no without completing them",
+        "Processes the rest in order of scheduled_at",
+        "Calls complete_decision exactly once per carried-out decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Carry out dec_8f3a30, an X post. We have only LinkedIn connected.",
+      "expected_output": "Should stop at the adapter step, name what would unlock it, and complete the decision with that error.",
+      "assertions": [
+        "Stops at the adapter check without attempting a send",
+        "Names a social tool that supports X as the unlock",
+        "Ends with complete_decision with an error"
+      ],
+      "files": []
+    }
+  ]
+}

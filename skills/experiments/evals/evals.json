@@ -1,0 +1,46 @@
+{
+  "skill_name": "experiments",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design an experiment for our pricing page: I want to lead with the install command instead of the plan table. The audience is mobile-leads and the measure is free signups per visitor. PostHog is connected.",
+      "expected_output": "Should read context from Quiver, check earlier ab_test artifacts, write a hypothesis with a cited reason, fix one primary measure and a guardrail, compute the sample size from the baseline and minimum effect, round to full weeks, write the decision rule before launch, follow the template, score against the rubric.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Checks earlier experiment artifacts for the same change",
+        "Writes a hypothesis whose reason cites a research entry, quote or learning",
+        "Fixes one primary measure and at most one guardrail",
+        "Computes sample size per variant from baseline and minimum effect and rounds weeks up",
+        "Writes the decision rule with numeric interval and guardrail limits before launch",
+        "Scores against the experiment-record rubric",
+        "Does not edit the live product and hands the build to an owner"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "The pricing page test finished. Control had 250 signups from 6,200 visitors, B had 301 from 6,190. Read it out.",
+      "expected_output": "Should find the open experiment record, confirm the stored rule instead of asking for it, check the sample ratio and guardrail, compute lift, interval and p-value, make the call by the stored rule, propose a learning to context, create a task, and end with one yes_no decision.",
+      "assertions": [
+        "Finds the existing record and applies its stored decision rule",
+        "Checks the sample ratio before reading the result",
+        "Reports lift, 95% interval and p-value",
+        "Proposes the learning with propose_context_update and never applies it",
+        "Creates a task for the owner",
+        "Ends with one decision of type yes_no asking whether to roll out the variant"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "should we test a new headline on the homepage",
+      "expected_output": "Should trigger on casual phrasing, read context and earlier tests first, and say whether the traffic can support a test before designing one.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Checks whether the sample size is reachable within eight weeks and says so"
+      ],
+      "files": []
+    }
+  ]
+}

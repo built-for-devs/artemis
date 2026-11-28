@@ -1,0 +1,28 @@
+name: Bug
+description: A skill or adapter did the wrong thing.
+labels: [bug]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or adapter
+      placeholder: content-draft
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: Where you ran it
+      options: [Claude Code, Cowork, Claude chat, Artemis agent]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: The prompt you used and any output (remove workspace data you don't want public)

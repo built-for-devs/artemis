@@ -1,0 +1,37 @@
+{
+  "skill_name": "offers",
+  "replace": [],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Calls get_context and reads objections and switching dynamics before asking questions",
+        "Scores the offer design against the offer-design rubric",
+        "Ends with one decision of type yes_no that approves the drafted offer"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Scores the explanation against the offer-design rubric's lift projection dimension",
+        "Hands test design to ab-testing and raises a yes_no decision only for an offer change, not for the arithmetic"
+      ]
+    }
+  ],
+  "new": [
+    {
+      "id": 3,
+      "prompt": "our free trial converts badly, can you make the paid plan offer more compelling? we're a CI tool for small teams",
+      "expected_output": "Should trigger on casual phrasing. Should read context from Quiver (positioning, audience, objections, proofPoints) before asking. Should diagnose the offer with the skill's offer anatomy (value, risk reversal, urgency without fake scarcity) and propose a concrete offer change. Should score it against the offer-design rubric and end with one yes_no decision.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Calls get_context before asking questions",
+        "Proposes a concrete offer change using the skill's offer anatomy",
+        "Uses no fake scarcity or invented urgency",
+        "Scores against the offer-design rubric",
+        "Ends with one decision of type yes_no"
+      ],
+      "files": []
+    }
+  ]
+}

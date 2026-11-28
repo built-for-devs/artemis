@@ -1,0 +1,16 @@
+{
+  "description": "When a new session starts, print an instruction telling the model to load the Artemis conventions and run the brief. A hook cannot run a skill itself.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.sh\""
+          }
+        ],
+        "matcher": "startup"
+      }
+    ]
+  }
+}

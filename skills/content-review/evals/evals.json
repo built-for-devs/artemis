@@ -1,0 +1,45 @@
+{
+  "skill_name": "content-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review content item grn-0231 for the frontend-leads audience before we send it to the blog.",
+      "expected_output": "Should read context and the content record from Quiver first, read the piece as the audience, check principles, voice, vocabulary and claims, list numbered findings with locations and replacement text, score against the content-review rubric and give a verdict. Should save one artifact and end with no decision.",
+      "assertions": [
+        "Calls get_context and get_content before asking a question",
+        "Lists every wordsToAvoid hit as a high-severity finding",
+        "Classifies every claim as sourced, weaker source, unsourced, contradicted or product behaviour",
+        "Gives each finding a location and replacement text or cut",
+        "Looks up the content-review rubric and scores against it",
+        "Gives a verdict of Ship, Revise or Return to content-draft",
+        "Saves one artifact with save_artifact",
+        "Does not create a decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "can you look this over, is it on brand? [pasted text]",
+      "expected_output": "Should trigger on casual phrasing, say the text is not a Quiver record, confirm the audience in one line and run the same review against voice and vocabulary from context.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "States the piece is pasted text and not a Quiver record",
+        "Reads brandVoice, wordsToUse and wordsToAvoid from context",
+        "Confirms the audience in one line instead of asking an open question"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Fact-check this post. The 2,000 teams number is right, I saw it on a slide.",
+      "expected_output": "Should check the number against proofPoints, report the contradiction if proofPoints says otherwise, and not accept the slide as a source.",
+      "assertions": [
+        "Checks the figure against proofPoints",
+        "Classifies a figure that proofPoints contradicts as contradicted and high severity",
+        "Does not accept an uncited slide as a source",
+        "Does not search the web to rescue the claim"
+      ],
+      "files": []
+    }
+  ]
+}

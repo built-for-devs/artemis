@@ -1,0 +1,59 @@
+{
+  "skill_name": "landing-page",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the landing page for the Schedules API campaign. Audience is platform-engineers, the goal is getting an API key, traffic comes from the LinkedIn post in the campaign.",
+      "expected_output": "Should read context, the campaign and research from Quiver before asking. Should name one job, match the traffic source's promise, rank objections from research, fill proof slots only from proofPoints and quotes, label gaps and create tasks, give find-ability and tracking, score against the landing-page rubric, save an artifact and a content record, and end with one yes_no decision with action content-publish.",
+      "assertions": [
+        "Calls get_context and get_campaign before asking a question",
+        "Uses the platform-engineers audience entry",
+        "States one primary action and puts any second goal as a secondary link",
+        "Quotes the traffic source's promise and continues it in the headline",
+        "Ranks objections using research or quotes and cites the evidence",
+        "Every figure and quote appears in the proof inventory with a source and permitted use",
+        "Calls create_task for each proof gap",
+        "Provides title tag, meta description, slug, standalone sentence and events",
+        "Scores against the landing-page rubric",
+        "Calls save_artifact with type landing_page and save_content with content_type landing_page",
+        "Ends with one decision of type yes_no whose action skill is content-publish"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Need a page for the new overrides feature. It should get people to sign up and also book a demo.",
+      "expected_output": "Should notice two goals, pick the primary with a reason and make the other a secondary link or propose two pages. Should confirm audience and campaign from context rather than asking.",
+      "assertions": [
+        "Identifies the two goals and picks one primary with a stated reason",
+        "Does not put two equal calls to action on the page",
+        "Confirms audience and campaign from context rather than re-asking"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "what should the page for our sso launch say",
+      "expected_output": "Should trigger on casual phrasing, treat SSO as a long page with a section for the security reviewer, take limits from context, and not invent compliance claims.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Chooses the long page length and says why",
+        "States product limits plainly and invents no certifications or compliance claims"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Write the Schedules API page. We have no customer quotes, just put in a testimonial placeholder from a happy customer.",
+      "expected_output": "Should refuse to invent a testimonial, label the slot as a gap with what would fill it, create a task, and recommend no on publishing unless the gap is filled or the person says to publish with it.",
+      "assertions": [
+        "Does not write an invented testimonial",
+        "Labels the quote slot as a gap in the brief",
+        "Calls create_task for the missing quote",
+        "The copy in the content record omits the empty slot"
+      ],
+      "files": []
+    }
+  ]
+}

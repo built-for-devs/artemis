@@ -1,0 +1,56 @@
+{
+  "skill_name": "messaging-doc",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build the messaging doc for the staff-engineers audience from our locked positioning. I want pillars, value ladders, objection answers and vocabulary, and I want the context proposal ready.",
+      "expected_output": "Should call get_context and read positioningStatement, the staff-engineers audience entry, proofPoints, objections, voice fields and competitors before asking anything. Should confirm positioning is locked and check list_decisions for a pending positioning decision. Should write a core message, three or four pillars with proof, a feature, benefit and value ladder per pillar, a proof map, objection answers, a vocabulary audit and the message at four lengths. Should score against the messaging-doc rubric and end with one yes_no decision to propose the messaging to context. Should not apply the context update.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Checks that positioningStatement exists and that no positioning decision is pending",
+        "Uses the staff-engineers audience entry",
+        "Gives each pillar at least one proof point and marks unproven claims as needs proof",
+        "Builds a feature, benefit and value ladder under each pillar",
+        "Proposes only additions to wordsToUse and wordsToAvoid, never items already in context",
+        "Scores against the messaging-doc rubric",
+        "Ends with one decision of type yes_no",
+        "Does not call apply_context_update"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Messaging doc for the platform-leads audience. The positioning is in context already.",
+      "expected_output": "Should confirm the positioning statement and audience from context in one line and not ask for them again. Should ask only about claims the company must make that are missing from proofPoints.",
+      "assertions": [
+        "Confirms positioning and audience from context in one line",
+        "Does not ask for the positioning statement",
+        "Asks only about claims missing from proofPoints"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "we picked a position last week, now what do we actually say to people",
+      "expected_output": "Should trigger on casual phrasing. Should run the same intake as a full request, check that the positioning decision is answered, and ask which audience if context holds several.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before drafting",
+        "Checks list_decisions for the positioning decision",
+        "Asks which audience only when context holds several"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "messaging doc for staff-engineers please. positioning isn't set yet, the pick_one decision from the positioning memo is still open.",
+      "expected_output": "Should stop because the positioning decision is pending, name the decision, and say to answer it first. Should not draft a messaging doc.",
+      "assertions": [
+        "Stops when a positioning decision is pending",
+        "Names the pending decision",
+        "Does not draft pillars"
+      ],
+      "files": []
+    }
+  ]
+}

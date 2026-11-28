@@ -1,0 +1,61 @@
+{
+  "skill_name": "paywalls",
+  "replace": [
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context before asking questions"
+    }
+  ],
+  "add": [
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the design against the paywall-design rubric",
+        "Ends with one decision of type yes_no that approves the paywall design"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads trial and conversion figures from Quiver metrics before asking",
+        "Scores the design against the paywall-design rubric"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Reads context from Quiver before recommending triggers",
+        "Ends with one decision of type yes_no that approves the timing and frequency rules"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Reads brandVoice and proofPoints from Quiver before writing copy",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Scores the anti-pattern guidance against the paywall-design rubric's anti-pattern dimension",
+        "Reads context from Quiver before replying"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Saves no paywall design artifact and hands the request to cro or pricing",
+        "Reads context from Quiver before replying"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Scores the design against the paywall-design rubric",
+        "Ends with one decision of type yes_no and sets no price itself"
+      ]
+    }
+  ]
+}

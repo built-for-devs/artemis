@@ -1,0 +1,17 @@
+{
+  "skill_name": "directory-submissions",
+  "replace": [
+    { "id": 1, "assertion": "Checks for product-marketing.md", "with": "Calls get_context before asking questions" }
+  ],
+  "add": [
+    { "id": 1, "assertions": ["Scores the plan against the directory-plan rubric", "Ends with one yes_no decision per named batch of directories"] },
+    { "id": 2, "assertions": ["Reads positioning and wordsToAvoid from context before drafting variants", "Produces variants as part of a directory-plan artifact saved with save_artifact"] },
+    { "id": 3, "assertions": ["Declines paid services without raising a decision to spend", "Reads the competitors list from Quiver rather than asking for it"] },
+    { "id": 4, "assertions": ["Dates the Product Hunt timeline against the launch date asked for", "Ends with one yes_no decision before any outward-facing step"] },
+    { "id": 5, "assertions": ["Creates tasks for the missing review users and owners", "Scores the plan against the directory-plan rubric"] },
+    { "id": 6, "assertions": ["Uses the aiVisibility prompt sets from context for the AI citation check when present", "Creates tasks for missing destination pages"] },
+    { "id": 7, "assertions": ["Names the repo adapter as the unlock for the registry files when it is not connected", "Ends with one yes_no decision per named batch"] },
+    { "id": 8, "assertions": ["Records the verification result in the tracker notes of the plan", "Runs no submission without a completed decision"] },
+    { "id": 9, "assertions": ["Reads context for the product category before listing requirements", "Scores the plan against the directory-plan rubric"] }
+  ]
+}

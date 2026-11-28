@@ -1,0 +1,59 @@
+{
+  "skill_name": "page-brief",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the page brief for /get-started for the backend-engineers audience. The site copy is saved and approved. Ravi is the designer and works in Figma.",
+      "expected_output": "Should call get_context and read positioning, audience, messaging and proof before asking anything. Should read the site copy artifact, site architecture, brand guidelines and the asset inventory from Quiver. Should write a purpose table with one job and a countable success measure, a content hierarchy with purpose, priority, component and copy status per section, the hero copy quoted verbatim, assets with specification, source, owner and verified status, only the states that apply, interactions with keyboard behavior, sourced constraints and tracking events. Should score against the page-brief rubric and end with one yes_no decision to approve the brief.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Reads the site copy, site architecture, brand guidelines and asset inventory from Quiver",
+        "States one job, one primary call to action and a countable success measure",
+        "Gives every section a purpose, priority, component and copy status",
+        "Quotes the hero copy from the approved site copy artifact",
+        "Marks asset status exists only when the inventory or the person confirms it",
+        "Lists only the states that apply to the page",
+        "Does not invent a performance budget or a color",
+        "Scores against the page-brief rubric",
+        "Ends with one decision of type yes_no"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Page brief for the pricing page. The page job and the audience are in the site architecture already.",
+      "expected_output": "Should confirm the page job and audience from the site architecture and context in one line rather than asking again. Should ask only for engineering constraints and the designer's format.",
+      "assertions": [
+        "Confirms the page job from the site architecture in one line",
+        "Does not ask for the audience",
+        "Asks only for engineering constraints and the designer's format"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "can you write up what the designer needs for the homepage, there is no site copy yet",
+      "expected_output": "Should trigger on casual phrasing. Should read context and messaging from Quiver, mark the hierarchy as proposed and every section's copy status as missing or working, avoid writing final copy in the brief, and create tasks for missing copy.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context and messaging from Quiver before drafting",
+        "Marks the hierarchy as proposed",
+        "Does not write final copy inside the brief",
+        "Creates tasks for missing copy"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "There's no asset inventory in the workspace. Brief the install page anyway.",
+      "expected_output": "Should proceed, mark every asset status as unverified, say so in the coverage line, and suggest asset-library as the skill that would verify them. Should not mark any asset as existing.",
+      "assertions": [
+        "Proceeds without an asset inventory",
+        "Marks every asset status unverified",
+        "Says in the coverage line that no inventory was found",
+        "Does not mark any asset as existing"
+      ],
+      "files": []
+    }
+  ]
+}
