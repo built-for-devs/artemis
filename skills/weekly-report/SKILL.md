@@ -71,6 +71,7 @@ Load `references/method.md` for the usual-range rule, the delta rules and the fi
 ## Pitfalls
 
 - Calling `run_started` or `run_finished` in a session. They are agent-only.
+- Presenting a stored snapshot as this week's number. When a source isn't connected or returned nothing for the week, its measures read "not available this week (<source> not connected)"; a value from `get_metrics` captured before the week may appear only as "last recorded <value> on <date>".
 - Stopping the whole report because AI visibility or the CRM has nothing. Those sections say so and the report goes on.
 - Calling a change good or bad. The report states the number, the change and whether it is inside the usual range.
 - Comparing AI visibility scores from runs with different engine lists as if they matched.
