@@ -59,6 +59,10 @@ Your company's own skills (a CRM importer with your fields, your SDK reference, 
 
 The 53 skills from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) by Corey Haines are vendored into `skills/` under the MIT License. Each carries its upstream source and license in its frontmatter. Their intake and output sections are rewritten to read and write Quiver. Their methods, references and evals are kept as published, with templates, rubrics and examples added where the upstream skill had none.
 
+## Privacy
+
+The plugin collects nothing. See [PRIVACY.md](PRIVACY.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

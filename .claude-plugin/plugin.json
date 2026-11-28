@@ -21,5 +21,6 @@
     "./adapters"
   ],
   "hooks": "./hooks/session-start.json",
-  "mcpServers": "./connectors/quiver.json"
+  "mcpServers": "./connectors/quiver.json",
+  "privacyPolicyUrl": "https://github.com/tessak22/artemis/blob/main/PRIVACY.md"
 }
