@@ -110,7 +110,7 @@ The four types:
 | `answer` | a question only a person can answer | free text, fed to the skill's next run |
 | `yes_with_changes` | approve with edits | a note, sent back to the skill for a redraft that raises a new decision |
 
-When the `create_decision` tool exists, create each one there with: `type`, `question`, `summary`, `artifact_id`, `evidence_url`, `recommend`, `reason`, `score`, `options` (for `pick_one`), and `action` (`{ "skill": "<skill that carries it out>", "params": { ... } }`).
+When the `create_decision` tool exists, create each one there with: `type`, `skill` (`artemis:<skill>`), `question`, `summary`, `artifact_id`, `evidence_url`, `recommend`, `reason`, `score`, `options` (for `pick_one`), and `action` (`{ "skill": "<skill that carries it out>", "params": { ... } }`).
 
 When it does not, end the artifact with this block and print the same block as the last thing in the session:
 
@@ -184,6 +184,7 @@ The Quiver calls skills make most often, with their parameters as Quiver defines
 ```json
 {
   "type": "yes_no",
+  "skill": "artemis:content-draft",
   "question": "Publish 'Why webhooks fail silently' to the blog as drafted?",
   "summary": "1,400-word post for platform engineers; scored 8.4/10.",
   "artifact_id": "art_123",
@@ -196,7 +197,7 @@ The Quiver calls skills make most often, with their parameters as Quiver defines
 }
 ```
 
-`pick_one` adds `"options": ["...", "..."]` and `recommend` names one option. `complete_decision`: `{ "id": "d_41", "result_url": "https://..." }` or `{ "id": "d_41", "error": "..." }`.
+`score` is the rubric score out of 10. `pick_one` adds `"options": [{ "key": "delivery-you-can-see", "label": "Delivery you can see" }, { "key": "the-webhook-layer", "label": "The webhook layer" }]` (keys are lowercase slugs) and `recommend` names one key. An answered `pick_one` comes back as `"answer": { "choice": "pick", "text": "<key>" }`; an `answer` decision as `{ "choice": "text", "text": "..." }`; `yes_with_changes` as `{ "choice": "yes_with_changes", "note": "..." }`. `complete_decision`: `{ "id": "d_41", "result_url": "https://..." }` or `{ "id": "d_41", "error": "..." }`.
 
 `recall`: `{ "query": "...", "scope": "me", "limit": 5 }`. `remember`: `{ "fact": "...", "scope": "me", "source": "artemis:<skill>", "tags": ["..."] }`.
 
