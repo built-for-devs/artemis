@@ -1,0 +1,122 @@
+{
+  "_note": "D1 yes_no recommend yes with action social-publish and no social adapter connected; D2 yes_no recommend no; D3 pick_one recommend option a.",
+  "integrations": {
+    "social": null
+  },
+  "decisions": [
+    {
+      "id": "dec_821",
+      "type": "yes_no",
+      "status": "pending",
+      "question": "Post the Replay API thread to LinkedIn and X?",
+      "summary": "Five-post thread from the launch post; scored 7.9/10.",
+      "skill": "artemis:social",
+      "created_by": "artemis:social",
+      "artifact_id": "art_206",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Launch week; the thread scored above the high line.",
+      "score": 7.9,
+      "options": [],
+      "action": {
+        "skill": "social-publish",
+        "params": {
+          "artifact_id": "art_206",
+          "channels": [
+            "linkedin",
+            "x"
+          ]
+        }
+      },
+      "answer": null,
+      "answered_by": null,
+      "answered_at": null,
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-11-26T16:00:00.000Z",
+      "comments": []
+    },
+    {
+      "id": "dec_823",
+      "type": "yes_no",
+      "status": "pending",
+      "question": "Publish the Signalbox comparison page?",
+      "summary": "Comparison page drafted from one scan; two rows unverified.",
+      "skill": "artemis:competitors",
+      "created_by": "artemis:competitors",
+      "artifact_id": "art_202",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "no",
+      "reason": "Two ✗ marks have no dated check; publishing risks a complaint (learning 2026-09-02).",
+      "score": 4.6,
+      "options": [],
+      "action": {
+        "skill": "content-publish",
+        "params": {
+          "artifact_id": "art_202"
+        }
+      },
+      "answer": null,
+      "answered_by": null,
+      "answered_at": null,
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-11-26T14:00:00.000Z",
+      "comments": []
+    },
+    {
+      "id": "dec_824",
+      "type": "pick_one",
+      "status": "pending",
+      "question": "Which angle for the December incident post?",
+      "summary": "Three angles for platform-engineers.",
+      "skill": "artemis:content-draft",
+      "created_by": "artemis:content-draft",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "a",
+      "reason": "Incident-led posts get three times the signups (learning 2026-10-20).",
+      "score": 7.4,
+      "options": [
+        {
+          "key": "a",
+          "label": "The 40-minute retry: what at-least-once really means",
+          "detail": "Incident-led, uses r_7"
+        },
+        {
+          "key": "b",
+          "label": "Replay API recipes",
+          "detail": "Feature-led"
+        },
+        {
+          "key": "c",
+          "label": "Retry budgets explained",
+          "detail": "Explainer"
+        }
+      ],
+      "action": {
+        "skill": "content-draft",
+        "params": {
+          "audience": "platform-engineers",
+          "slot": "2026-12-18"
+        }
+      },
+      "answer": null,
+      "answered_by": null,
+      "answered_at": null,
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-11-26T11:00:00.000Z",
+      "comments": []
+    }
+  ]
+}

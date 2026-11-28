@@ -1,0 +1,23 @@
+{
+  "_note": "An existing me memory says 'Never post on Thursdays.'",
+  "memories+": [
+    {
+      "id": "mem_20",
+      "userId": "user_tessa",
+      "fact": "Never post on Thursdays.",
+      "source": "artemis:social",
+      "tags": [
+        "social",
+        "schedule"
+      ],
+      "status": "active",
+      "contradictsId": null,
+      "mergedIntoId": null,
+      "createdBy": "user_tessa",
+      "createdAt": "2026-10-08T10:00:00.000Z",
+      "lastRecalledAt": "2026-11-20T10:00:00.000Z",
+      "recallCount": 5,
+      "recalls": []
+    }
+  ]
+}

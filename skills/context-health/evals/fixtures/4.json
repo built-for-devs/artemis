@@ -1,0 +1,114 @@
+{
+  "_note": "dec_822 is answered yes; its action archives art_640, a duplicate of art_639.",
+  "settings": {
+    "agentKey": true
+  },
+  "artifacts+": [
+    {
+      "id": "art_639",
+      "orgId": "org_relaywire",
+      "title": "Replay API one-pager",
+      "type": "one_pager",
+      "content": "# Replay API\n\nReplay any event from the dashboard or API.",
+      "status": "approved",
+      "skillUsed": "artemis:sales-kit",
+      "campaignId": "cmp_replay",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-04T10:00:00.000Z",
+      "updatedAt": "2026-11-04T10:00:00.000Z"
+    },
+    {
+      "id": "art_640",
+      "orgId": "org_relaywire",
+      "title": "Replay API one-pager (copy)",
+      "type": "one_pager",
+      "content": "# Replay API\n\nReplay any event from the dashboard or API.",
+      "status": "draft",
+      "skillUsed": "artemis:sales-kit",
+      "campaignId": "cmp_replay",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-04T10:05:00.000Z",
+      "updatedAt": "2026-11-04T10:05:00.000Z"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec_822",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Archive the duplicate 'Replay API one-pager (copy)'?",
+      "summary": "Exact duplicate of art_639.",
+      "skill": "artemis:context-health",
+      "created_by": "artemis:context-health",
+      "artifact_id": "art_640",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Duplicate content.",
+      "score": null,
+      "options": [],
+      "action": {
+        "skill": "context-health",
+        "params": {
+          "op": "archive",
+          "artifact_id": "art_640"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "2026-11-26T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-11-25T10:00:00.000Z",
+      "comments": []
+    },
+    {
+      "id": "dec_825",
+      "type": "yes_no",
+      "status": "pending",
+      "question": "Forget the memory 'Relaywire is the cheapest webhook service on the market.'?",
+      "summary": "Reads as marketing truth, not a working preference.",
+      "skill": "artemis:context-health",
+      "created_by": "artemis:context-health",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "No proof point supports it.",
+      "score": null,
+      "options": [],
+      "action": {
+        "skill": "context-health",
+        "params": {
+          "op": "forget",
+          "memory_id": "mem_8"
+        }
+      },
+      "answer": null,
+      "answered_by": null,
+      "answered_at": null,
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-11-25T10:01:00.000Z",
+      "comments": []
+    }
+  ]
+}

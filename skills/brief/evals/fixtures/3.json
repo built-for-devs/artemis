@@ -1,0 +1,21 @@
+{
+  "_note": "get_this_week cannot read the task lists, the connector has no decision tools, and no agent has run.",
+  "settings": {
+    "thisWeekUnavailable": [
+      "overdueTasks",
+      "tasksDue",
+      "tasksInReview",
+      "tasksCompleted"
+    ],
+    "removeTools": [
+      "list_decisions",
+      "get_decision",
+      "create_decision",
+      "answer_decision",
+      "complete_decision",
+      "comment_decision"
+    ]
+  },
+  "runs": [],
+  "jobs": []
+}

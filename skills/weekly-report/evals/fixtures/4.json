@@ -1,0 +1,14 @@
+{
+  "_note": "Search clicks for the week jumped to 1,620 (usual range about 1,020 to 1,150); no campaign started this week.",
+  "metrics+": [
+    {
+      "source": "search_console",
+      "metric": "search_clicks_7d",
+      "value": 1620,
+      "unit": "clicks",
+      "period": "7d",
+      "captured_at": "2026-11-27T08:00:00.000Z",
+      "run_id": null
+    }
+  ]
+}

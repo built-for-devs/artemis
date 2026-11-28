@@ -1,0 +1,31 @@
+{
+  "_note": "Every list the brief reads is empty and no agent has run.",
+  "tasks": [],
+  "decisions": [],
+  "runs": [],
+  "jobs": [],
+  "research": [],
+  "content": [],
+  "performanceLogs": [],
+  "artifacts": [
+    {
+      "id": "art_strategy",
+      "orgId": "org_relaywire",
+      "title": "Strategy: H2 2026",
+      "type": "other",
+      "content": "# Strategy: H2 2026",
+      "status": "approved",
+      "skillUsed": "artemis:strategy",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-10-01T10:00:00.000Z",
+      "updatedAt": "2026-10-01T10:00:00.000Z"
+    }
+  ]
+}

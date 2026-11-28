@@ -1,0 +1,51 @@
+{
+  "_note": "res_80 is the Haldane Freight call transcript with two customer-language quotes.",
+  "research+": [
+    {
+      "id": "res_80",
+      "orgId": "org_relaywire",
+      "title": "Call: Haldane Freight, head of platform",
+      "sourceType": "call",
+      "contactName": "Maya Lindqvist",
+      "contactCompany": "Haldane Freight",
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "2026-11-18T15:00:00.000Z",
+      "rawNotes": "Transcript excerpt.\nMaya: Before Relaywire, every carrier outage meant a weekend of replaying events by hand.\nMaya: Honestly the delivery log is what our support team lives in now.\nMaya: \"We stopped arguing with customers about whether we sent the webhook.\"\nMaya: \"Replay turned a two-day cleanup into one API call.\"\nWe also discussed the Terraform provider.",
+      "summary": "Delivery log ended disputes with customers; replay replaced manual cleanup.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-19T09:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-18T15:00:00.000Z",
+      "updatedAt": "2026-11-18T15:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_80",
+          "researchEntryId": "res_80",
+          "quote": "We stopped arguing with customers about whether we sent the webhook.",
+          "context": "On the delivery log",
+          "theme": "messaging",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "2026-11-18T15:00:00.000Z"
+        },
+        {
+          "id": "q_81",
+          "researchEntryId": "res_80",
+          "quote": "Replay turned a two-day cleanup into one API call.",
+          "context": "On replay after a carrier outage",
+          "theme": "messaging",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "2026-11-18T15:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}
