@@ -5,13 +5,29 @@
   "license": "MIT",
   "repository": "github:tessak22/artemis",
   "files": [
-    "skills",
-    "adapters",
     ".claude-plugin",
-    "hooks",
     "LICENSE",
     "LICENSE.marketingskills",
+    "PRIVACY.md",
     "README.md",
-    "PRIVACY.md"
-  ]
+    "adapters",
+    "connectors",
+    "docs",
+    "hooks",
+    "skills"
+  ],
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "catalog": "node scripts/catalog.mjs",
+    "catalog:check": "node scripts/catalog.mjs --check",
+    "validate": "claude plugin validate .",
+    "test": "npm run check && npm run catalog:check"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }
