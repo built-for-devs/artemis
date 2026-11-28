@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/QUICKSTART.md">Quick start</a> ·
+  <a href="https://www.quivergtm.dev/docs/quiver/artemis">Quick start</a> ·
   <a href="docs/SKILLS.md">170 skills</a> ·
   <a href="docs/ADAPTERS.md">45 adapters</a> ·
   <a href="https://github.com/built-for-devs/artemis-agent">The agent</a> ·
@@ -37,7 +37,7 @@ In a Claude Code session, add the marketplace and install the plugin:
 /plugin install artemis@artemis
 ```
 
-Run `/mcp` to connect Quiver Hosted, then `/artemis:onboarding`. The [quick-start guide](docs/QUICKSTART.md) covers Claude chat and Cowork setup too, plus how to check the connection and run a draft without publishing it.
+Connect to your workspace at `https://<workspace>.quivergtm.dev/api/mcp`, then run `/artemis:onboarding`. Quiver OAuth needs the workspace-specific URL; the bundled `www` URL does not work for OAuth. The [Artemis guide in the Quiver docs](https://www.quivergtm.dev/docs/quiver/artemis) covers how to set up, verify, and use the connection in Claude Code, Claude chat, and Cowork.
 
 ## What a run looks like
 
@@ -120,7 +120,7 @@ The rules behind all of this are in [`skills/conventions/SKILL.md`](skills/conve
 
 ## Quiver Hosted and self-hosted Quiver
 
-Artemis is built for Quiver Hosted. Decisions, memory, rubrics, run state, metric snapshots, AI visibility history and per-user sign-in are Quiver Hosted features. With a self-hosted Quiver, the skills that read context and save artifacts work; decisions appear as a Decisions block at the end of each artifact, memory is skipped, rubrics come from the copy shipped with each skill, and the agent does not run.
+Artemis is built for Quiver Hosted. Capabilities such as decisions, memory, and workspace rubrics depend on the tools your endpoint exposes. With a self-hosted Quiver, the skills that read context and save artifacts work; decisions appear as a Decisions block at the end of each artifact, memory is skipped, rubrics come from the copy shipped with each skill, and the agent does not run.
 
 ## The agent
 
