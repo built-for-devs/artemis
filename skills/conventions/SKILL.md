@@ -151,6 +151,15 @@ Memory holds how to work with each person, never marketing truth.
 - When a correction is about the product, the market or an audience, raise a context proposal instead (section 2).
 - When the memory tools do not exist, skip this section silently.
 
+## 11a. Unattended runs
+
+A run is unattended when it runs in the agent, or when the session says no person will answer (an eval, a scheduled routine). In an unattended run:
+
+- Never stop to ask. Where the skill would ask a question Quiver doesn't answer, take the most reasonable reading of the inputs and context, state it as an assumption in one line, and continue.
+- List every assumption under the deliverable's **Open decisions**, and raise one `answer` decision per assumption that changes the result, so a person can correct it.
+- Still end with the decision the skill declares in `artemis-decision`. A run that produced a deliverable never ends on questions alone.
+- When a required input is missing and no reasonable reading exists (no audience at all, no product described), stop with one `answer` decision naming exactly what is needed, not a list of questions.
+
 ## 12. Output shape
 
 - Facts with links. No framing, no "how to read this", no aphorisms.
@@ -202,6 +211,8 @@ The Quiver calls skills make most often, with their parameters as Quiver defines
 `recall`: `{ "query": "...", "scope": "me", "limit": 5 }`. `remember`: `{ "fact": "...", "scope": "me", "source": "artemis:<skill>", "tags": ["..."] }`.
 
 `get_rubric`: `{ "output_type": "blog-post", "audience": "platform-engineers" }`.
+
+`spend`: `{ "period": "today" | "7d" | "30d" | "month" }`, in USD, total and by job.
 
 `list_runs`: `{ "job": "weekly-report", "status": "failed", "limit": 10 }`, each row with its `summary` (the finding record). `list_jobs`: `{}`, each job with `paused`, `paused_reason` and its last run's finding.
 

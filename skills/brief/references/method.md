@@ -8,7 +8,7 @@
 | Pending decisions | `list_decisions(status: "pending")`, `list_decisions(status: "answered")` | id, question, recommend, score, created_at | "Decisions: not available from this Quiver connector." |
 | In review | `list_artifacts(status: "review")` | title, type, updated date, link | none needed; the tool exists in every workspace |
 | Context proposals | `list_proposals(status: "pending")` | field, proposed change, source | none needed |
-| Last agent runs | `spend(period: "week")` and the per-job finding | job, `headline`, `line`, `noted`, `failed_step`, cost | "No agent runs in this workspace." |
+| Last agent runs | `spend(period: "7d")` and the per-job finding | job, `headline`, `line`, `noted`, `failed_step`, cost | "No agent runs in this workspace." |
 
 ## The finding record
 

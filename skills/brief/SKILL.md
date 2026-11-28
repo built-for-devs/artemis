@@ -26,7 +26,7 @@ The brief is the first thing a person sees in a session. It reads five lists fro
    - **Pending decisions.** `list_decisions(status: "pending")`. Also `list_decisions(status: "answered")` for the count waiting on the agent.
    - **In review.** `list_artifacts(status: "review")`.
    - **Context proposals.** `list_proposals(status: "pending")`.
-   - **Last agent runs.** The run state: `list_jobs()` for each job, its paused state and its last run's finding record, `list_runs(status: "failed", limit: 10)` for recent failures, and `spend(period: "week")` for the week's cost. The finding record (the `summary` the agent writes with `run_finished`: `headline`, `line`, `noted`, `produced`, `failed_step`).
+   - **Last agent runs.** The run state: `list_jobs()` for each job, its paused state and its last run's finding record, `list_runs(status: "failed", limit: 10)` for recent failures, and `spend(period: "7d")` for the week's cost. The finding record (the `summary` the agent writes with `run_finished`: `headline`, `line`, `noted`, `produced`, `failed_step`).
 3. **Memory.** `recall(query: "session brief", scope: "me")` and `recall(query: "session brief", scope: "workspace")` when the memory tools exist. Apply what comes back to the brief's shape (for example "only show my tasks", "skip the runs section"), never to its facts.
 4. **Rubric.** None. The brief doesn't score.
 5. **Questions.** None. The brief asks nothing. It ends by naming the one command that acts on what it showed.
