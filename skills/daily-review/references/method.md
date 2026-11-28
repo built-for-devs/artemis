@@ -32,7 +32,7 @@ The date being judged is the review date, or in snapshot mode (no source connect
 4. The usual range is from the lowest to the highest of the remaining six.
 5. The value on the date being judged (the review date, or in snapshot mode the snapshot's date) below the low end or above the high end is an unusual move.
 
-In snapshot mode, fetch `get_metrics(since: <70 days before the review date>)`. A metric's latest snapshot can be up to two weeks older than the review date, and the 70 days still hold the eight weekly values before it. Judge each metric against the eight weeks before its own latest snapshot date, never the eight weeks before the review date.
+In snapshot mode, fetch `get_metrics()` with no `since`. A metric's latest snapshot can be any age, and the eight weekly values before it must be in the result; Quiver caps a call at 5,000 rows, which holds years of daily snapshots for the dozen metrics this skill reads. In normal mode, fetch `get_metrics(since: <70 days before the review date>)`, so the eighth week's closest snapshot is included even when it falls a few days before the matching weekday.
 
 The band on Quiver's Analytics page uses a metric's latest eight points regardless of weekday. For a daily series that band can differ from this skill's same-weekday weekly range by design: the spec defines the two separately, and the review uses the weekly range.
 

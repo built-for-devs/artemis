@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Run the daily review. PostHog, Search Console, Attio and Buffer are connected.",
-      "expected_output": "Should read context and pull 56 days of metric snapshots, the latest Strategy artifact, open tasks and pending decisions before analysing. Should read every connected number one source at a time and call record_metrics after each source. Should compute each usual range from eight weekly same-weekday values with the highest and lowest dropped, mark shorter histories 'not established', headline the count of unusual moves, compare plan measures with their pro-rata targets, propose at most two tasks, score against the daily-review rubric, print the finding as the last block (a typed request is a session; only the agent writes the finding with run_finished), and end with one yes_no decision per proposed task.",
+      "expected_output": "Should read context and pull 70 days of metric snapshots, the latest Strategy artifact, open tasks and pending decisions before analysing. Should read every connected number one source at a time and call record_metrics after each source. Should compute each usual range from eight weekly same-weekday values with the highest and lowest dropped, mark shorter histories 'not established', headline the count of unusual moves, compare plan measures with their pro-rata targets, propose at most two tasks, score against the daily-review rubric, print the finding as the last block (a typed request is a session; only the agent writes the finding with run_finished), and end with one yes_no decision per proposed task.",
       "assertions": [
         "Calls get_context and get_metrics before analysing",
         "Calls record_metrics with every number read, including ones in range",
