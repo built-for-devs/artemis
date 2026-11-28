@@ -26,7 +26,7 @@
       "assertions": [
         "Calls record_metrics for every number read",
         "Saves no artifact and raises no decision on a zero-move day",
-        "Writes a finding with headline '0 unusual moves'",
+        "Prints the finding with headline '0 unusual moves' (in a session it prints it; only the agent writes it to run state)",
         "Prints the one-line silent output"
       ],
       "files": []
