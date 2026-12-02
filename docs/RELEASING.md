@@ -10,18 +10,16 @@ The catalog's checks live in this repo and run through the `artemis` CLI:
 A catalog version ships to Quiver Hosted only when the check record and the approval exist for
 the same sha. See [releases/README.md](../releases/README.md) for the record itself.
 
-These commands call models, so they need model keys or a Claude login. They stay off CI: CI
-runs only the structural checks, the typecheck and the CLI's unit tests (`npm test`). The
-`Evals` workflow runs by hand from the Actions tab and does model work only when the repo has
-an `ANTHROPIC_API_KEY` secret (and sealed cases only with an `ARTEMIS_SEALED_CASES` secret);
-without them it prints one line saying so and stops.
+Eval and release runs call models, so they need model keys or a Claude login. Pull request CI
+runs `npm test`, the CLI build, and the plugin validator without model calls. Use the local
+release workflow below to create records that can be approved.
 
 ## Set up
 
-Node 22 or newer.
+Use Node.js 22.18 or newer. From the repository root:
 
 ```sh
-npm install
+npm ci
 npm run build
 node dist/src/cli.js --help
 ```
@@ -59,7 +57,7 @@ ignored; pass another file with `--config <path>`) is merged over them.
 | `ARTEMIS_MODEL_JUDGE` | `claude-haiku-5-5` | grades the assertions |
 | `ARTEMIS_SPEND_PER_SKILL_USD` | `2` | stops a skill's run at this cost |
 | `ARTEMIS_SPEND_PER_DAY_USD` | `20` | stops at this cost across the run |
-| `ARTEMIS_SKILLS_DIR` | this repo | another catalog checkout to evaluate |
+| `ARTEMIS_SKILLS_DIR` | this repo | another catalog checkout for gateway evals |
 
 A model with no built-in price needs one in `artemis.config.ts`:
 
@@ -85,7 +83,7 @@ node dist/src/cli.js eval --all --harness claude-code
 `claude` must be on your PATH and signed in. Each case is a `claude -p` session with this repo as the plugin and the fake Quiver, Treg,
 analytics and search-console servers over stdio, graded by a second `claude -p` call. It is
 billed to the account `claude` is signed in to; no API key is needed. Harness detail, fixture
-layers and its own flags are in
+layers and its own flags (including `--plugin-dir` for another checkout) are in
 [scripts/claude-code-eval/README.md](../scripts/claude-code-eval/README.md).
 
 ## Sealed cases
