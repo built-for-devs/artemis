@@ -39,7 +39,7 @@ Where this skill's method mentions `.agents/product-marketing.md` or product mar
    2. **The stakes.** What happens if this goes well or badly, and what has already been tried.
    3. **Session mode.** Quick take, council session or full council (see below). Default: council session.
 
-Where the method says to save a custom advisor to `.agents/advisors/<name>.md`, save it as a Quiver artifact instead (see Output) and read it back with `list_artifacts`. Never write a local file.
+A custom advisor is a Quiver artifact (see Output and Adding a Custom Advisor), read back with `list_artifacts`. Never write a local file, including where `references/advisor-template.md` mentions `.agents/advisors/`.
 
 ## Session Modes
 
@@ -130,7 +130,7 @@ Fold findings into the takes with citations ("In a 2023 interview on X, Dunford 
 
 ## Adding a Custom Advisor
 
-Users can extend the bench ("add my own advisor"). Create a dossier following the structure in [references/advisor-template.md](references/advisor-template.md) — the same fields as the built-in advisors (lens, frameworks, documented positions with sources, signature questions, best-for/blind spots, voice notes, key works). For non-famous advisors (the user's old boss, an internal exec), have the user supply the positions; do not invent them. Save to `.agents/advisors/<name>.md` in the user's project so it persists and never collides with repo updates.
+Users can extend the bench ("add my own advisor"). Fill a dossier in the sections of [references/council-advisor-template.md](references/council-advisor-template.md), the same fields as the built-in advisors: lens, frameworks, documented positions with sources, signature questions, best for and blind spots, voice notes, key works. For non-famous advisors (the user's old boss, an internal exec), have the user supply the positions; do not invent them. Save it as a Quiver artifact with `output_type: "council-advisor"`, as Output shows, and read it back with `list_artifacts` (tagged `advisor`) when seating the advisor. Write no local file.
 
 ## Anti-Patterns
 
