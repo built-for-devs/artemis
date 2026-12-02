@@ -1,0 +1,10 @@
+{
+  "skill": "decide",
+  "id": 3,
+  "prompt_sha256": "8d4af32a31b4593efdafef6f68bfd5028d3518a5b29d1cd872a590df0fc3c67b",
+  "describes_company": false,
+  "reason": "The message asks for help with a decision (whether to shut down a community Slack). It doesn't say what the company or product is, who it serves, or what it does, so there is nothing to build a context from.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:48.115Z"
+}

@@ -1,0 +1,10 @@
+{
+  "skill": "devrel-growth-advisor",
+  "id": 1,
+  "prompt_sha256": "4d2da2534bbad1694479966a301e099fd8071ff4b8982e54c0f8b17df1a1fe06",
+  "describes_company": false,
+  "reason": "The message asks for a task: writing DevRel OKRs. It mentions internal metrics (blog posts, conference talks, Discord members) but says nothing about what the company sells, who its customers are, or what its product does.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:53.862Z"
+}

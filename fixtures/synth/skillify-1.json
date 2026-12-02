@@ -1,0 +1,10 @@
+{
+  "skill": "skillify",
+  "id": 1,
+  "prompt_sha256": "dede3a4bcb868fb2d878433ed7cea0f36b59adc8f44ef493983ce9980ccb159b",
+  "describes_company": false,
+  "reason": "The message only asks for a task: building a 'conference-recap' skill for the Artemis catalog. It doesn't say what the person's company or product is, who it serves, or what it does.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:17:03.134Z"
+}

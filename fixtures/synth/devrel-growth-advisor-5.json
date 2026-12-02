@@ -1,0 +1,10 @@
+{
+  "skill": "devrel-growth-advisor",
+  "id": 5,
+  "prompt_sha256": "0414dac3e2a43feccee282a4145bc5736056e0a5728e9644cabe6be2e2e6e992",
+  "describes_company": false,
+  "reason": "The message asks for hiring advice (what profile to hire for a first DevRel role and how to measure it). It does not say what the company or product is, who it serves or what it does, so there's no product marketing context to pull from it.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:57.204Z"
+}

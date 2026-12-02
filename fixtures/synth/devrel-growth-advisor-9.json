@@ -1,0 +1,10 @@
+{
+  "skill": "devrel-growth-advisor",
+  "id": 9,
+  "prompt_sha256": "a794fa74a9b73ada1ed21c29409c215f265b4c324e7d961126695889b560fc36",
+  "describes_company": false,
+  "reason": "The message asks for advice on getting devrel taken seriously inside the person's company. It never says what the company is, who it serves or what it sells, so there's no product to describe.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:17:01.472Z"
+}

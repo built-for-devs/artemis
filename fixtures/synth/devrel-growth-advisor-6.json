@@ -1,0 +1,10 @@
+{
+  "skill": "devrel-growth-advisor",
+  "id": 6,
+  "prompt_sha256": "f907ec981fe2988f3100dbf41d850710f0dae18b87d2c412e66986dba0c1eb80",
+  "describes_company": false,
+  "reason": "The message asks for strategic advice: whether and how DevRel should respond to a competitor's free tier. It doesn't say what the company sells, who it sells to, or what the product does. The competitor isn't named either. Having a DevRel function hints at a developer-facing product, but that's too thin to count as a description of the company.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:58.741Z"
+}

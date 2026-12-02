@@ -1,0 +1,10 @@
+{
+  "skill": "deep-research",
+  "id": 2,
+  "prompt_sha256": "ca41cc32475d55405868ebc0c68f9953da74d6144e9221805864385d436ac573",
+  "describes_company": false,
+  "reason": "The message asks for a task: due diligence on a third-party podcast host. It says nothing about what the person's own company or product is, who it serves, or what it does.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:51.048Z"
+}

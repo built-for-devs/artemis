@@ -1,0 +1,10 @@
+{
+  "skill": "skillify",
+  "id": 2,
+  "prompt_sha256": "6b78b8483a7ddd2c21aa6fdf462d91cf3c49cd19daea84253ffd73d14288d761",
+  "describes_company": false,
+  "reason": "The message only names a task: porting a GPL-3.0 skill from an external repo into Artemis. It doesn't say what the person's company or product is, who it's for, or what it does.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:17:04.342Z"
+}

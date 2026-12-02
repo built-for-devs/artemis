@@ -1,0 +1,10 @@
+{
+  "skill": "devrel-growth-advisor",
+  "id": 8,
+  "prompt_sha256": "0ce6d20d56ee725e2efcbcaa0a8f364dd8c2d479b0cd3683b1b28e8b10e1709a",
+  "describes_company": false,
+  "reason": "The message only names a task (writing the DevRel section of a quarterly board update). It doesn't say what the company or product is, who it's for, or what it does.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:17:01.423Z"
+}

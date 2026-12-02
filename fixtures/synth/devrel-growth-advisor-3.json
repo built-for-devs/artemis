@@ -1,0 +1,10 @@
+{
+  "skill": "devrel-growth-advisor",
+  "id": 3,
+  "prompt_sha256": "168f89f4eab6c606d8cc3288f396964f4eea10aef866e71874c009a2c92f01f9",
+  "describes_company": false,
+  "reason": "The message asks for a task: set up a feedback program. It names the channels where the person gets feedback (Discord, GitHub issues, support tickets), but it doesn't say what their company or product is, who it's for, or what it does.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:54.745Z"
+}

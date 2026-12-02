@@ -1,0 +1,10 @@
+{
+  "skill": "decide",
+  "id": 4,
+  "prompt_sha256": "fbff5bbc4c2cb2c913f26ce626548bec2f0c3b26fcd17d26e1e1421d4d19f773",
+  "describes_company": false,
+  "reason": "The message asks to revisit an internal decision about a support hire and mentions setup ticket volume. It does not say what the company or product is, who it serves, or what it does. It names a task and gives an operational metric, so it does not describe the company.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:48.219Z"
+}

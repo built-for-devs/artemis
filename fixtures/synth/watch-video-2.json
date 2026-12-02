@@ -1,0 +1,10 @@
+{
+  "skill": "watch-video",
+  "id": 2,
+  "prompt_sha256": "60e25e98696014045550a2854056c2f589dd0592ad2231d48584a137c1a809b2",
+  "describes_company": false,
+  "reason": "The message only asks for a task: a visual analysis of a competitor's webinar video. It says nothing about the person's own company or product, such as what it is, who it's for or what it does. The competitor isn't named, so no competitors are listed.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:17:06.995Z"
+}

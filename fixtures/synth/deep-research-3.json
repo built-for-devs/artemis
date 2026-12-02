@@ -1,0 +1,10 @@
+{
+  "skill": "deep-research",
+  "id": 3,
+  "prompt_sha256": "f9b43a8daa84a66ef0ea481672b478cf7fd884c4d18612e8a24789db17d87d4f",
+  "describes_company": false,
+  "reason": "The message asks for research on how developers feel about edge runtimes, which is a task. It doesn't say what the person's own company or product is, who it serves or what it does, and the edge runtimes it mentions are third-party technology the person isn't described as selling.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:53.842Z"
+}
