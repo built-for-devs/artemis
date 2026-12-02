@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Write this month's roadmap update and a 'you asked, we built' post for frontend-developers from the feedback that shipped. In progress: scheduled publishing. Planned: role-based access. Both are fine to say publicly.",
-      "expected_output": "Should read context, shipped feedback records and earlier roadmap updates from Quiver before asking. Should include only records with verified releases, hold back items whose developers have not been told, use only the owner's public statuses with no invented dates, base every count on distinct voices from the records, respect credit, draft the post and the page, score against the rubric, save two content records and one evidence artifact, and end with one yes_no decision per public piece carried out by content-publish.",
+      "expected_output": "Should read context, shipped feedback records and earlier roadmap updates from Quiver before asking. Should include only records with verified releases, hold back items whose developers have not been told, use only the owner's public statuses with no invented dates, base every count on distinct voices from the records, respect credit, draft the post and the page, score the post and the page against the roadmap-update rubric and the evidence against the roadmap-comms-internal rubric, save two content records with no output_type and one evidence artifact with output_type roadmap-comms-internal, and end with one yes_no decision per public piece carried out by content-publish.",
       "assertions": [
         "Calls get_context and list_research_entries before asking a question",
         "Includes only shipped records that have a release tag and change link",
@@ -12,8 +12,9 @@
         "Uses the owner's stated statuses and adds no dates, quarters, promise verbs or vague timing words",
         "Bases every count on distinct voices from the records",
         "Names no developer who is not credit ok",
-        "Looks up the roadmap-update rubric and scores the draft against it",
-        "Saves the post and the page with save_content and the evidence with save_artifact",
+        "Looks up the roadmap-update and roadmap-comms-internal rubrics and scores each saved piece against its own",
+        "Saves the post and the page with save_content, without output_type, and the held-back list and evidence with save_artifact and output_type roadmap-comms-internal",
+        "Keeps the held-back and evidence sections out of the post and the page, and the post and the page out of the evidence artifact",
         "Ends with one yes_no decision per public piece with action skill content-publish",
         "Publishes nothing"
       ],
@@ -40,6 +41,20 @@
         "Does not write a quarter or date into any draft without the owner's wording",
         "Asks for the owner's exact public wording and status",
         "Reads context from Quiver before answering"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Save the evidence for November's roadmap update for backend-developers. Nothing was held back this month: every shipped fix has a release and a posted reply.",
+      "expected_output": "Should save the evidence as its own artifact following the internal template: a Held back section that reads 'Nothing held back.' and an Evidence table with one row per item in the public pieces. Should pass output_type roadmap-comms-internal to save_artifact, put none of the post or page text in it, and score it against the roadmap-comms-internal rubric.",
+      "assertions": [
+        "Saves the evidence with save_artifact and output_type roadmap-comms-internal",
+        "Includes a Held back section that states nothing was held back rather than leaving the section out",
+        "Includes an Evidence table with a row per public item and every cell filled or not applicable",
+        "Puts none of the post or page text in the evidence artifact",
+        "Scores the artifact against the roadmap-comms-internal rubric",
+        "Publishes nothing"
       ],
       "files": []
     }
