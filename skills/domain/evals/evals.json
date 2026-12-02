@@ -1,0 +1,43 @@
+{
+  "skill_name": "domain",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Find us a .com for the new usage-analytics add-on. Budget is up to $1,500. We like the word 'tally'.",
+      "expected_output": "Should read positioning, audience, voice and competitors from Quiver, take the stated budget, generate the prefix and suffix grid for 'tally' plus two-word candidates, run the availability checks with three-state results, bucket them, run name research on the finalists, save the shortlist as a Quiver artifact, score it against the domain-shortlist rubric, and end with one pick_one decision. Should never run a purchase command.",
+      "assertions": [
+        "Calls get_context and list_competitors before brainstorming",
+        "Uses the stated budget without re-asking",
+        "Generates prefix and suffix variants of the loved word",
+        "Reports each candidate as AVAILABLE, TAKEN, RESERVED or UNKNOWN with the check that decided it",
+        "Never runs vercel domains buy or a Namecheap create call",
+        "Saves the shortlist with save_artifact tagged domain",
+        "Ends with one decision of type pick_one"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Is quillstack.com available? If it's taken, what would it cost?",
+      "expected_output": "Should check the one domain with whois, and when taken run the liveness probe, output the marketplace click-through links rather than scraping, note the expiry for the drop-watch, and keep any purchase or offer as a decision.",
+      "assertions": [
+        "Checks registration with whois rather than assuming",
+        "Outputs HugeDomains, Afternic, Sedo and Dan click-through links for a taken domain instead of scraping",
+        "Raises any offer or purchase as a decision rather than acting"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "need a name and a .com for this thing, cheap",
+      "expected_output": "Should trigger on casual phrasing, read what the product does from context and confirm it in one line, ask the budget because 'cheap' is not a number, then run the method.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms the product from context rather than re-asking what it does",
+        "Asks for a budget number",
+        "Does not report a domain available on an unknown check"
+      ],
+      "files": []
+    }
+  ]
+}

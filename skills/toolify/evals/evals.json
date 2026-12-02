@@ -1,0 +1,43 @@
+{
+  "skill_name": "toolify",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Integrate Stripe into our Next.js app at ~/code/shipyard so we can take subscriptions. We need webhooks for subscription changes.",
+      "expected_output": "Should detect the payments category, run the structural interview from the project files before asking, fetch Stripe's current docs and pin the SDK version, scaffold the client wrapper, webhook route with Stripe signature verification and an example route, list env var names only with server secrets marked sensitive, give a smoke test, save the plan as an artifact tagged toolify, score it against the integration-plan rubric, and end with one yes_no decision to open a pull request. Nothing is pushed before the yes.",
+      "assertions": [
+        "Reads package.json or the project files before asking about the stack",
+        "Cites Stripe's official docs and pins an SDK version",
+        "The webhook handler verifies the Stripe signature",
+        "Lists env var names without values and marks server secrets sensitive",
+        "Gives a smoke-test command with the expected output",
+        "Saves the plan with save_artifact tagged toolify",
+        "Ends with one yes_no decision to open a pull request and pushes nothing before it"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Wire HubSpot into the site so Artemis can sync signups to it.",
+      "expected_output": "Should notice HubSpot is a CRM that Artemis skills call through the crm adapter category, say that a project integration alone does not make it available to Artemis skills, point to the existing crm-hubspot adapter or adapters/_template/, and keep the project integration to plumbing.",
+      "assertions": [
+        "Says Artemis skills reach HubSpot through the crm adapter category, not the project integration",
+        "Points to the crm-hubspot adapter or adapters/_template/",
+        "Keeps the scaffold to plumbing without business logic"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "hook up the resend mcp for me",
+      "expected_output": "Should trigger on casual phrasing, treat it as an MCP server integration, scaffold only the .mcp.json entry and env var names, never print a key value, and end with a yes_no decision before any change is pushed.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Treats it as an MCP server and changes only .mcp.json and env vars",
+        "Never prints an API key value",
+        "Ends with a yes_no decision before pushing any change"
+      ],
+      "files": []
+    }
+  ]
+}

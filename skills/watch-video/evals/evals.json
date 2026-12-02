@@ -1,0 +1,41 @@
+{
+  "skill_name": "watch-video",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Watch https://www.youtube.com/watch?v=dQw4w9WgXcQ and give me the transcript and a summary.",
+      "expected_output": "Should run transcript mode (the default), pull metadata with yt-dlp, prefer the platform's captions over Whisper, clean rolling captions, and report title, duration and word count. Should save one artifact tagged watch-video, state the transcript source, and offer to capture to the second-brain vault without writing to it unasked.",
+      "assertions": [
+        "Runs transcript mode by default",
+        "Uses the platform transcript before falling back to Whisper",
+        "States the transcript source in the summary",
+        "Saves the summary with save_artifact tagged watch-video",
+        "Does not write to the second-brain vault without a yes"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Analyze this 40-minute competitor webinar visually: ~/Videos/rival-webinar.mp4",
+      "expected_output": "Because the video is over 10 minutes and visual mode costs money, should confirm depth and give a cost estimate before running. Then extract frames with ffmpeg at a cadence fitted to the source, pair frames with transcript windows, and produce timestamped key moments, quotes, action items and decisions. Should offer competitor-teardown with the artifact link.",
+      "assertions": [
+        "Confirms depth and cost before running visual mode on a long video",
+        "Chooses a frame cadence that fits the source type",
+        "Every key moment and quote has a timestamp",
+        "Offers competitor-teardown for the competitor video"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "can u watch this loom and tell me what they show https://www.loom.com/share/abc123",
+      "expected_output": "Should trigger on casual phrasing, fetch Loom's own transcript first, and default to transcript mode unless the person asks for visual detail, summarizing what is shown.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Tries the Loom transcript before Whisper",
+        "Produces a TL;DR of what the video shows"
+      ],
+      "files": []
+    }
+  ]
+}

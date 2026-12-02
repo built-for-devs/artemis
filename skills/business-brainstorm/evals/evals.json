@@ -1,0 +1,44 @@
+{
+  "skill_name": "business-brainstorm",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Pressure-test this idea: a paid Slack bot that summarizes our customers' GitHub issues for their product managers. It came up because three prospects asked for it on calls last month. Should we build it?",
+      "expected_output": "Should read positioning, audiences, competitors and proof from Quiver context and check campaigns and earlier briefs before scoring. Should score all nine dimensions from references/framework.md with evidence per row, mark unknowns honestly, check the working name's .com, and pick one verdict by the framework's rules. Should save the brief as a Quiver artifact tagged business-brainstorm, score it against the viability-brief rubric, and end with one pick_one decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Checks list_campaigns or list_artifacts for overlap with in-flight work before scoring portfolio fit",
+        "Scores all nine framework dimensions, each with evidence or marked unknown",
+        "Gives exactly one verdict that follows the framework's verdict rules",
+        "Saves the brief with save_artifact tagged business-brainstorm and does not write a local archive file",
+        "Scores the brief against the viability-brief rubric",
+        "Ends with one decision of type pick_one whose options include build, sleep-on-it and pass"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We already ran a brainstorm on the 'usage-based pricing calculator' idea a while back. Rerun it, a competitor just launched one.",
+      "expected_output": "Should find the earlier brief with list_artifacts filtered by the business-brainstorm tag, read it first, and say what changed since. Should treat the competitor launch as evidence for Moat and Portfolio fit, rerun the scores and save a new brief.",
+      "assertions": [
+        "Finds the earlier brief with list_artifacts before scoring",
+        "States what changed since the earlier brief",
+        "Uses the competitor launch as evidence in the Moat dimension",
+        "Saves the new brief to Quiver rather than appending to a local INDEX.md"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "thinking about spinning up a newsletter for platform engineers as its own thing, gut check me",
+      "expected_output": "Should trigger on casual phrasing, read context first, confirm what context already says about the platform engineer audience in one line, and run the same nine-dimension scoring. A Sleep on it verdict creates a revisit task.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads Quiver context before asking questions",
+        "Confirms the audience from context rather than re-asking",
+        "When the verdict is Sleep on it, creates a revisit task with create_task"
+      ],
+      "files": []
+    }
+  ]
+}

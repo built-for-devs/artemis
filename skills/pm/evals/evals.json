@@ -1,0 +1,44 @@
+{
+  "skill_name": "pm",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/pm weekly",
+      "expected_output": "Should read the board from Quiver with list_tasks (closed included) and the tracker through the adapter when get_integrations shows one configured. Should map tasks to the five columns, list shipped, in progress with the WIP limit, Review/Blocked with each blocker named, up next ranked Q1 then Q2, the cross-board read, a plan of three to five Q2 items within the WIP limit and one bolded open question addressed to a person. Should save the snapshot as an artifact tagged pm, score it against the pm-snapshot rubric, and apply no task moves before the person confirms them.",
+      "assertions": [
+        "Calls list_tasks before writing the snapshot",
+        "Names the blocker on every Review/Blocked card",
+        "Ranks Up next with Q1 before Q2",
+        "Keeps the weekly plan within the WIP limit",
+        "Ends the snapshot with one open question addressed to a named person",
+        "Saves the snapshot with save_artifact tagged pm",
+        "Does not call update_task before the person confirms the moves"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Triage our backlog. Anything that isn't worth doing, kill it.",
+      "expected_output": "Should pull Backlog (todo tasks with no due date), sort each into Q1 to Q4 and show the matrix, then list numbered moves: Q1 and Q2 to Ready with a due date, Q3 with a delegate, Q4 listed for the person to cancel in Quiver because an agent cannot set canceled. Should apply update_task moves only after confirmation, and should never set done or canceled.",
+      "assertions": [
+        "Shows an Eisenhower matrix of the backlog",
+        "Proposes setting a due_date to move a card to Ready",
+        "Lists Q4 cards for the person to cancel rather than canceling them",
+        "Never sets a task status to done or canceled",
+        "Waits for confirmation before applying moves"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "ugh what do i even do next",
+      "expected_output": "Should trigger on casual phrasing and run next mode: read In Progress and Ready from Quiver, check the WIP limit, and if it is exceeded recommend finishing or moving something first; otherwise recommend the top one to three Ready cards by quadrant.",
+      "assertions": [
+        "Triggers on casual phrasing and runs next mode",
+        "Checks the WIP limit before recommending a new card",
+        "Recommends at most three cards, ranked by Eisenhower quadrant"
+      ],
+      "files": []
+    }
+  ]
+}

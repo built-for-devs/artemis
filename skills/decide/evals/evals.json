@@ -1,0 +1,57 @@
+{
+  "skill_name": "decide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need to decide whether to raise our Pro plan from $49 to $79 a month. It's high stakes, easy to reverse for new customers but hard for existing ones, and we want to decide by the end of the month. Walk me through it.",
+      "expected_output": "Should read positioning, hypotheses and learnings from Quiver and look for earlier decision records tagged decide before asking. Should state the five captured fields back, pick six to eight questions (the default five plus money questions Q38, Q36 or Q39) and say why. Should ask for the first instinct before analysis. Should reach one clear call with no hedging, set a revisit date with what to look for, save the record to Quiver as an artifact, create a revisit task, score against the decision-record rubric, and end with one pick_one decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Checks earlier decision records with list_artifacts",
+        "Picks between six and eight questions, including at least one of Q36, Q38 or Q39, and says why",
+        "Asks for or records the first instinct before the analysis",
+        "States one call without hedging words",
+        "Saves the record with save_artifact tagged decide and writes no local file",
+        "Creates a revisit task with a due date",
+        "Scores the record against the decision-record rubric",
+        "Ends with one decision of type pick_one"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Should we sponsor the RustConf booth this year or put the money into a docs contractor? I can't decide.",
+      "expected_output": "Should treat this as a decision between named options. Should ask only for what is missing (stakes, reversibility, deadline), confirming context it already has in one line. Should include an opportunity-cost question (Q39) and a return-on-effort question (Q36). In an unattended run it states its assumptions, leaves the first instinct marked as not captured, and still ends with a pick_one decision whose options are the two choices and the method's other calls.",
+      "assertions": [
+        "Frames the decision as sponsor the booth versus a docs contractor",
+        "Asks only for the capture fields the message did not supply",
+        "Applies an opportunity-cost question",
+        "Ends with one decision of type pick_one whose options include both named choices"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "ugh help me decide if we kill the community slack",
+      "expected_output": "Should trigger on casual phrasing. Should run the same intake: read Quiver context, look for earlier records, capture the decision fields. Should consider whether a decision is needed at all (Q1, Q10) since the person sounds stuck, and reach a clear call or a clear wait with what would change it.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before asking",
+        "Applies Q1 or Q10 about whether the decision needs to be made",
+        "Reaches one clear call of the five kinds the method allows"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Revisit the decision we made about the support hire. Setup tickets are down to 60 a week.",
+      "expected_output": "Should find the earlier decision record in Quiver with list_artifacts, compare the reported number with the expected outcome, and update the same artifact with an Outcome section rather than creating a new one.",
+      "assertions": [
+        "Finds the earlier decision record with list_artifacts",
+        "Compares the result with the record's expected outcome",
+        "Updates the existing artifact with update_artifact instead of saving a new one"
+      ],
+      "files": []
+    }
+  ]
+}

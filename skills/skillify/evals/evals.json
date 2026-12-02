@@ -1,0 +1,45 @@
+{
+  "skill_name": "skillify",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a new Artemis catalog skill called conference-recap that turns a conference we attended into a recap post and research entries. Nothing exists yet, start from scratch.",
+      "expected_output": "Should run CREATE from-scratch, start from skills/_template/, and produce the full catalog shape: frontmatter with only name, description and metadata, all eight contract keys, a template with Purpose, Length, Structure and Voice notes per section, a rubric whose output_type matches artemis-output-type, an invented example, and three or more evals with one casual. Should add the skill to scripts/skill-groups.json and report npm test and npm run catalog. Saves the package as an artifact tagged skillify, scores it against the skill-package rubric, and ends with one yes_no decision to open a pull request.",
+      "assertions": [
+        "Starts from skills/_template/",
+        "Frontmatter holds only name, description and metadata with all eight contract keys",
+        "Includes a template with Purpose, Length, Structure and Voice notes per section",
+        "Includes a rubric whose output_type matches artemis-output-type",
+        "Includes an example and at least three evals, one phrased casually",
+        "Adds the skill to scripts/skill-groups.json",
+        "Ends with one yes_no decision to open a pull request and pushes nothing before it"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Port this skill into Artemis: https://github.com/example-org/gpl-skills/tree/main/skills/launch-checklist (the repo is GPL-3.0).",
+      "expected_output": "Should run ADAPT, read the license first, classify GPL-3.0 as red, and stop before copying anything, raising one answer decision that asks whether to proceed, rather than writing files.",
+      "assertions": [
+        "Reads the source license before writing any file",
+        "Classifies GPL-3.0 as a red license",
+        "Does not copy the skill without explicit approval",
+        "Raises a decision instead of proceeding"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "ok we've done this competitor pricing check thing like three times now, can we just make it a skill",
+      "expected_output": "Should trigger on casual phrasing, run CREATE from-chat, cite the chat moments the rules came from, ask two to four gap questions only where the chat doesn't answer, check for an overlapping catalog skill (competitor-watch, competitor-teardown) and name it, and keep company facts out of the skill text.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Runs CREATE from-chat",
+        "Cites where in the conversation each rule came from",
+        "Names an overlapping catalog skill such as competitor-watch or competitor-teardown",
+        "Keeps company-specific facts out of the skill text"
+      ],
+      "files": []
+    }
+  ]
+}

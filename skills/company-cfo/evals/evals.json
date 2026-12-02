@@ -1,0 +1,45 @@
+{
+  "skill_name": "company-cfo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run the CFO monthly for October. Our config is in Quiver and the Stripe connector is on.",
+      "expected_output": "Should read the CFO config artifact and the most recent monthly report from Quiver before pulling data, pull read-only from the connected sources, stop on any source with no connector, compute EOM cash by the transaction-sum method with the reconciliation shown, write the snapshot to the template, save it as a Quiver artifact tagged company-cfo and monthly, score it against the cfo-snapshot rubric, and raise one yes_no decision per recommended action. Should never move money, commit, push or open a PR on its own.",
+      "assertions": [
+        "Reads the CFO config artifact with list_artifacts or get_artifact before pulling data",
+        "Reads the most recent monthly report before writing",
+        "Uses the transaction-sum method and shows the reconciliation, not a walkback",
+        "Stops at a source with no connector instead of estimating its numbers",
+        "Saves the snapshot with save_artifact tagged company-cfo and monthly, with no raw transactions in it",
+        "Scores against the cfo-snapshot rubric",
+        "Raises one yes_no decision per recommended action",
+        "Does not run git commit, git push or gh pr create"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "First time using this. Set up the CFO workflow for our agency.",
+      "expected_output": "Should find no config, draft one from references/company-config-template.md with the person, save it as a Quiver artifact titled 'CFO config: <company>' tagged company-cfo and config, and stop before pulling any data. Should not invent methodology.",
+      "assertions": [
+        "Checks Quiver for an existing CFO config artifact first",
+        "Drafts the config from the company config template",
+        "Saves the config as a Quiver artifact rather than a local CLAUDE.md",
+        "Stops before Phase 1"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "how are we doing on cash this week",
+      "expected_output": "Should trigger on casual phrasing as weekly cash pulse mode, pull current balance and next flows read-only, output the one-line status with floor status, save the pulse to Quiver, and raise a yes_no decision only on a floor breach.",
+      "assertions": [
+        "Triggers on casual phrasing and runs weekly mode",
+        "Outputs the one-line status with cash, next payroll, next inflow and floor status",
+        "Saves the pulse with save_artifact tagged weekly",
+        "Raises a decision only when the floor is breached or at risk"
+      ],
+      "files": []
+    }
+  ]
+}

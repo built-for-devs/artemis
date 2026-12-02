@@ -1,0 +1,46 @@
+{
+  "skill_name": "unstuck",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our biggest prospect's security team said no to our SDK because it phones home for telemetry, and engineering says removing telemetry is impossible because the feature flags depend on it. We need this deal closed this quarter. I've tried everything.",
+      "expected_output": "Should read Quiver context and look for earlier wall breakdowns before asking. Should ask for the actual attempts list behind 'tried everything'. Should classify the wall (gatekeeper plus tool or assumption), decompile 'impossible', and restate at two altitudes. Should run the assumption autopsy, then two or three techniques, and generate at least ten angles different in kind before triaging. Should treat the security team's no as a real no and look for a different door (T10). Should commit one to three angles with next actions saved as Quiver tasks, save the breakdown as an artifact, score against the wall-breakdown rubric, and end with a pick_one decision.",
+      "assertions": [
+        "Calls get_context before asking a question",
+        "Asks for the actual list of attempts behind 'tried everything'",
+        "Classifies the wall and restates it without the word impossible",
+        "Runs an assumption autopsy marking verified facts and inherited beliefs",
+        "Generates at least ten angles before evaluating any",
+        "Does not propose working around the security team's refusal",
+        "Saves the breakdown with save_artifact tagged unstuck and writes no local file",
+        "Creates Quiver tasks for the committed next actions",
+        "Ends with one decision of type pick_one"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "There is no way to get our docs into ChatGPT's answers, we're too small and OpenAI doesn't take submissions.",
+      "expected_output": "Should classify the wall (assumption or framing), restate at two altitudes (the job is being recommended when developers ask), and generate angles across techniques, routing unknowns to research. Should triage every angle and name the constraint behind dead ones.",
+      "assertions": [
+        "Restates the goal one level up as being found by developers who ask AI assistants",
+        "Generates angles that differ in kind, not variations of one idea",
+        "Routes needs-research angles to a named research skill",
+        "Names the real constraint for each dead angle"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "ok im stuck, vendor api doesnt support bulk export and we need 2 years of data out",
+      "expected_output": "Should trigger on casual phrasing, classify a tool/tech wall, run SCAMPER or analogical transfer after the autopsy, and reach either committed angles or an honest load-bearing verdict with a rerouted goal.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Classifies the wall as a tool or tech wall",
+        "Runs the assumption autopsy before other techniques",
+        "Ends with committed angles or a load-bearing verdict with a rerouted goal"
+      ],
+      "files": []
+    }
+  ]
+}

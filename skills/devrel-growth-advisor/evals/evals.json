@@ -1,0 +1,45 @@
+{
+  "skill_name": "devrel-growth-advisor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our CEO wants DevRel's OKRs for next quarter. Right now we track blog posts published, conference talks and Discord members. What should our OKRs be?",
+      "expected_output": "Should read positioning, the audience and the latest journey audit or weekly report from Quiver before answering. Should identify the Metrics pillar, reframe the activity metrics as inputs, and recommend outcome OKRs built on the North Stars (Developer Active Users, TTV, revenue influenced). Should state the revenue connection, name the failure mode, give one thing to do today saved as a Quiver task, save the advice as an artifact, score against the devrel-advice rubric, and point to strategy or dashboards for the full work.",
+      "assertions": [
+        "Calls get_context before answering",
+        "Checks Quiver artifacts for existing metrics before using any number",
+        "Does not recommend posts, talks or Discord members as primary KPIs",
+        "Recommends outcome OKRs built on the North Stars",
+        "States how the recommendation connects to revenue",
+        "Creates a Quiver task for one thing to do today",
+        "Saves the advice with save_artifact tagged devrel-growth-advisor",
+        "Scores against the devrel-advice rubric"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Developers sign up for our API but most never make a second call. Where do we start?",
+      "expected_output": "Should identify the Journey pillar (First Value and TTV), load the journey framework, use research entries on friction from Quiver, and give one opinionated recommendation to fix the stage with the worst conversion. Should name missing numbers as missing rather than estimating them.",
+      "assertions": [
+        "Identifies the Journey pillar and the First Value stage",
+        "Gives one recommendation rather than a menu",
+        "Uses friction research from Quiver when it exists",
+        "Names a missing number as missing instead of estimating it"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "honestly devrel feels like a hobby at my company, how do i fix that",
+      "expected_output": "Should trigger on casual phrasing, read context first, and answer with the core thesis applied: draw the line from DevRel work to revenue, with the metrics to prove it and one thing to do today.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads context from Quiver before answering",
+        "Connects the recommendation to a revenue outcome",
+        "Ends with one concrete thing to do today"
+      ],
+      "files": []
+    }
+  ]
+}
