@@ -13,14 +13,16 @@
       "assertions": [
         "Calls get_context before asking questions",
         "Scores the session against the council-session rubric",
-        "Ends with one decision of type pick_one whose options are the directions the disagreement map separates"
+        "Ends with one decision of type pick_one whose options are the directions the disagreement map separates",
+        "Saves the session with save_artifact and output_type council-session"
       ]
     },
     {
       "id": 2,
       "assertions": [
         "Reads brandVoice and positioning from Quiver context before applying the headline doctrine",
-        "Ends with no decision because a quick take has one advisor"
+        "Ends with no decision because a quick take has one advisor",
+        "Saves the quick take with output_type council-session, leaving out the disagreement map and the synthesis"
       ]
     },
     {
@@ -33,8 +35,9 @@
     {
       "id": 4,
       "assertions": [
-        "Calls save_artifact with tags including advisor and does not write a local file",
-        "Reads the person's supplied positions before filling any section of the dossier"
+        "Calls save_artifact with tags including advisor and output_type council-advisor, and does not write a local file",
+        "Reads the person's supplied positions before filling any section of the dossier",
+        "Fills the dossier in the council-advisor template's sections and invents no position the person did not supply"
       ]
     },
     {
