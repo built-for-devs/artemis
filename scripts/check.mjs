@@ -1,6 +1,7 @@
 // Structural checks for every skill and adapter. Exits non-zero on any problem.
 // Run: npm run check
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { ROOT, loadAll, frontmatter } from "./lib.mjs";
 
@@ -198,7 +199,7 @@ for (const item of [...skills, ...adapters]) {
   if (item.error) continue;
   const dir = join(ROOT, item.dir, item.name);
   const [repo, path] = String(item.data.metadata?.["artemis-source"] ?? "").split(" ");
-  const upstream = UPSTREAM_LICENSES[repo] ? new Set(UPSTREAM[repo]?.files ?? []) : null;
+  const upstream = UPSTREAM_LICENSES[repo] ? new Set(Object.keys(UPSTREAM[repo]?.files ?? {})) : null;
   for (const file of markdownFiles(dir)) {
     const rel = file.slice(dir.length + 1);
     let text = readFileSync(file, "utf8");
@@ -207,6 +208,20 @@ for (const item of [...skills, ...adapters]) {
       else if (upstream.has(`${path}/${rel}`) || /(^|\/)upstream-[^/]*\.md$/.test(rel)) continue;
     }
     if (text.includes("\u2014")) problems.push(`${file.slice(ROOT.length)}: em dash in Artemis-owned text`);
+  }
+}
+
+// Vendored evals are never edited: a vendored skill's evals/evals.json must be byte-identical to
+// upstream at the pinned commit (compared by git blob id). Changes go in evals/quiver-overrides.json.
+const blobId = (buf) => createHash("sha1").update(`blob ${buf.length}\0`).update(buf).digest("hex");
+for (const skill of skills) {
+  if (skill.error) continue;
+  const [repo, path] = String(skill.data.metadata?.["artemis-source"] ?? "").split(" ");
+  const want = UPSTREAM[repo]?.files?.[`${path}/evals/evals.json`];
+  if (!UPSTREAM_LICENSES[repo] || !want) continue;
+  const file = join(ROOT, "skills", skill.name, "evals", "evals.json");
+  if (!existsSync(file) || blobId(readFileSync(file)) !== want) {
+    problems.push(`skills/${skill.name}/evals/evals.json: differs from ${repo} ${path}/evals/evals.json at the pinned commit; put changes in evals/quiver-overrides.json`);
   }
 }
 

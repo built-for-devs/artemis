@@ -230,7 +230,9 @@ export function runArgs(opts: Options, prep: Pick<Prepared, "treg" | "sources">,
     "--tools", RUN_TOOLS,
     "--disallowedTools", "Bash",
     // Only what is allowed here runs: Read is confined to the catalog and the fixture workspace,
-    // so a skill under test cannot read a sealed-cases file or anything else on the host.
+    // so a skill under test cannot read a sealed-cases file or anything else on the host. Claude
+    // Code also allows Read inside its working folder, which is why runEval runs in a fresh,
+    // empty temp folder.
     "--allowedTools", ...allowedTools(opts, prep),
     "--output-format", "stream-json",
     "--verbose",

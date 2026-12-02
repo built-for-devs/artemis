@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 
-const calls: { args: string[]; stdin?: string; env?: Record<string, string | undefined> }[] = [];
+const calls: { args: string[]; stdin?: string; cwd?: string; env?: Record<string, string | undefined> }[] = [];
 vi.mock("../scripts/claude-code-eval/claude-cli.ts", async (orig) => ({
   ...(await orig<object>()),
-  runClaude: vi.fn(async (o: { args: string[]; stdin?: string; env?: Record<string, string | undefined> }) => {
+  runClaude: vi.fn(async (o: { args: string[]; stdin?: string; cwd?: string; env?: Record<string, string | undefined> }) => {
     calls.push(o);
     return { stdout: "", stderr: "", code: 1, timedOut: false };
   }),
@@ -52,5 +52,7 @@ describe("Claude Code harness process boundary", () => {
     expect(calls).toHaveLength(1);
     expect(calls[0]!.stdin).toBe(PROMPT);
     expect(calls[0]!.args.join(" ")).not.toContain("SECRET");
+    // Claude Code lets Read into its working folder without a rule, so that folder is a fresh, empty temp folder.
+    expect(calls[0]!.cwd).toMatch(/artemis-cc-eval-demo-post-1-[^/]+\/cwd$/);
   });
 });
