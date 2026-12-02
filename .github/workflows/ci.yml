@@ -18,6 +18,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Structural checks, catalog freshness, typecheck and the CLI's unit tests. No model calls.
       - run: npm test
+      - run: npm run build
       - name: Validate the plugin
         run: npx --yes @anthropic-ai/claude-code plugin validate .

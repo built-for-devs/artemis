@@ -1,0 +1,96 @@
+// `artemis release`: on a clean tree, runs every skill's evals k times and the sealed cases k
+// times, then writes releases/<sha>.json for the exact commit. A case passes only when every
+// one of its k runs passes. Sealed cases print one line each: number and runs passed.
+import { ConfigError } from "../errors.ts";
+import { addReceipts, casePassed, emptyReceipt, type Receipt } from "../eval/index.ts";
+import type { Harness, HarnessName } from "../harness.ts";
+import type { Git } from "./git.ts";
+import { writeRecord, type ReleaseRecord } from "./record.ts";
+import { asEvalCases, SEALED_ID_BASE, sealedLine, type SealedCase } from "./sealed.ts";
+
+export interface ReleaseOptions {
+  git: Git;
+  harness: Harness;
+  harnessName: HarnessName;
+  /** Skills to run; `scope` says whether that is the whole catalog. */
+  skills: string[];
+  scope: "all" | string[];
+  sealed: SealedCase[];
+  k: number;
+  recordsDir: string;
+  out: (line: string) => void;
+  now?: () => Date;
+}
+
+/** Runs the harness k times over the given cases and counts, per case id, the runs that passed. */
+async function runK(harness: Harness, skill: string, k: number, cases: Parameters<Harness>[1]): Promise<{ counts: Map<number, number>; receipt: Receipt; failed: boolean }> {
+  const counts = new Map<number, number>();
+  let receipt = emptyReceipt();
+  let failed = false;
+  for (let i = 0; i < k; i += 1) {
+    try {
+      const run = await harness(skill, cases);
+      receipt = addReceipts(receipt, run.receipt);
+      for (const c of run.cases) counts.set(c.id, (counts.get(c.id) ?? 0) + (casePassed(c) ? 1 : 0));
+    } catch {
+      // A run that could not start counts as zero passes for every case; the reason is not printed
+      // here because for sealed cases it may carry case content.
+      failed = true;
+    }
+  }
+  for (const c of cases ?? []) if (!counts.has(c.id)) counts.set(c.id, 0);
+  return { counts, receipt, failed };
+}
+
+export async function release(opts: ReleaseOptions): Promise<ReleaseRecord> {
+  if (!Number.isInteger(opts.k) || opts.k < 1) throw new ConfigError("--k must be a positive integer");
+  const dirty = opts.git.dirty();
+  if (dirty.length) throw new ConfigError(`the working tree has uncommitted changes (${dirty.slice(0, 5).join(", ")}${dirty.length > 5 ? ", ..." : ""}); commit or stash them so the record matches the commit`);
+  if (opts.sealed.length === 0) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
+  const sha = opts.git.head();
+  let receipt = emptyReceipt();
+
+  const skills: ReleaseRecord["skills"] = {};
+  for (const skill of opts.skills) {
+    const res = await runK(opts.harness, skill, opts.k, undefined);
+    receipt = addReceipts(receipt, res.receipt);
+    const cases = Object.fromEntries([...res.counts].sort(([a], [b]) => a - b).map(([id, n]) => [String(id), n]));
+    const passed = !res.failed && res.counts.size > 0 && [...res.counts.values()].every((n) => n === opts.k);
+    skills[skill] = { passed, cases };
+    opts.out(`eval ${skill}: ${passed ? "pass" : "FAIL"} (${Object.entries(cases).map(([id, n]) => `${id} ${n}/${opts.k}`).join(", ") || "no cases ran"})`);
+  }
+
+  const sealedCounts = new Map<number, number>();
+  const bySkill = new Map<string, SealedCase[]>();
+  for (const c of opts.sealed) bySkill.set(c.skill, [...(bySkill.get(c.skill) ?? []), c]);
+  for (const [skill, cases] of bySkill) {
+    const res = await runK(opts.harness, skill, opts.k, asEvalCases(cases));
+    receipt = addReceipts(receipt, res.receipt);
+    for (const [id, n] of res.counts) sealedCounts.set(id - SEALED_ID_BASE, n);
+  }
+  const sealedCases: Record<string, number> = {};
+  for (const c of [...opts.sealed].sort((a, b) => a.number - b.number)) {
+    const n = sealedCounts.get(c.number) ?? 0;
+    sealedCases[String(c.number)] = n;
+    opts.out(sealedLine(c.number, n, opts.k));
+  }
+  const sealedPassed = Object.values(sealedCases).every((n) => n === opts.k);
+  const evalsPassed = Object.values(skills).every((s) => s.passed);
+
+  const record = writeRecord(opts.recordsDir, {
+    sha,
+    created_at: (opts.now ?? (() => new Date()))().toISOString(),
+    k: opts.k,
+    harness: opts.harnessName,
+    scope: opts.scope,
+    models: receipt.models,
+    tokens: { input: receipt.inputTokens, output: receipt.outputTokens },
+    cost_usd: Number(receipt.costUsd.toFixed(6)),
+    skills,
+    sealed: { count: opts.sealed.length, cases: sealedCases, passed: sealedPassed },
+    passed: evalsPassed && sealedPassed,
+    approval: null,
+  });
+  opts.out(`release ${sha}: ${record.passed ? "passed" : "failed"}; ${receipt.inputTokens} in / ${receipt.outputTokens} out tokens, $${receipt.costUsd.toFixed(4)}; record releases/${sha}.json`);
+  return record;
+}
