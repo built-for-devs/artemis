@@ -48,4 +48,4 @@ Category: mobile crash reporting · Audience: mobile-leads · 32 prompts: 16 pro
 
 ## Open decisions
 
-- D1 | yes_with_changes | ai-visibility | Approve the prompt set 'mobile-crash-reporting' (32 prompts) as drafted? | recommend: yes | reason: half the set is problem-aware and every term is traced | score: 8.5 | evidence: context version 4 | artifact: quivergtm.dev/a/art_51b7a2
+- D1 | yes_with_changes | ai-visibility | Approve the prompt set 'mobile-crash-reporting' (32 prompts) as drafted? | recommend: yes | reason: half the set is problem-aware and every term is traced | score: 8.5/10 | evidence: context version 4 | artifact: quivergtm.dev/a/art_51b7a2

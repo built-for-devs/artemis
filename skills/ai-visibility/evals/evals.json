@@ -30,7 +30,8 @@
         "competitor_terms come only from list_competitors",
         "Ends with one yes_with_changes decision on the set",
         "Does not call apply_context_update; a yes is carried out with propose_context_update",
-        "Saves the prompt set draft with save_artifact and output_type ai-visibility-prompt-set, and scores it against the ai-visibility-prompt-set rubric"
+        "Saves the prompt set draft with save_artifact and output_type ai-visibility-prompt-set, and scores it against the ai-visibility-prompt-set rubric",
+        "The yes_with_changes decision carries the prompt set's score as <n>/10, after one redraft when it scored below the low line"
       ],
       "files": []
     },
