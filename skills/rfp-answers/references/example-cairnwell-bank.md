@@ -29,3 +29,5 @@ Owner: Ines Duarte · 84 confirmed answers, 11 past review-by · Last changed 20
 | 2026-11-28 | AB-85 | added, awaiting confirmation | not yet | RFP answers: Dunmore Health Systems 2026-11-27, Q14 |
 | 2026-10-01 | AB-44 | changed: review moved from half-yearly to quarterly | Ines Duarte | the person |
 | 2026-09-02 | AB-12 | changed: key service named | Ines Duarte | RFP answers: Halden Labs 2026-08-30 |
+| 2026-08-12 | AB-52 | confirmed | Ines Duarte | the person |
+| 2026-08-05 | AB-52 | added, awaiting confirmation | not yet | RFP answers: Orrin Bank 2026-08-05, Q31 |

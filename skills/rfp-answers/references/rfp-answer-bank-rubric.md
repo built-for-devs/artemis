@@ -42,7 +42,7 @@ Score each dimension 0 to 5 from the bank alone. Add up the total. For routing, 
 **Score guide:**
 - 0 = no change log
 - 2 = changes listed without who confirmed them
-- 4 = every change has date, id, confirmer and origin; rows awaiting confirmation read "not yet" and their entries are drafts
+- 4 = every change has date, id, confirmer and origin; rows awaiting confirmation read "not yet" and their entries are drafts; each confirmation is its own "confirmed" row naming the owner
 - 5 = as 4, plus retired ids listed so they are never reused
 
 **Maps to:** Cross-cutting.
