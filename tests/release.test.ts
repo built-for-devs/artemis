@@ -85,6 +85,9 @@ describe("release records", () => {
     writeRecord(dir, baseRecord({ sha: partial, scope: ["brief"] }));
     expect(() => approve(dir, partial, { by: "Tessa" })).toThrow(/covers only brief/);
     expect(() => approve(dir, "e".repeat(40), { by: "Tessa" })).toThrow(ConfigError);
+    const short = "d".repeat(40);
+    writeRecord(dir, baseRecord({ sha: short, k: 2, skills: { brief: { passed: true, cases: { "1": 2 } } }, sealed: { count: 1, cases: { "1": 2 }, passed: true } }));
+    expect(() => approve(dir, short, { by: "Tessa" })).toThrow(/k >= 3/);
   });
 
   it("isApproved needs the check and the approval for the same sha", () => {
@@ -119,6 +122,8 @@ describe("release records", () => {
     expect(formatStatus(r, SHA)).toMatch(/checked .*passed.*not approved; does not ship$/);
     expect(formatStatus({ ...r, approval: { sha: SHA, by: "T", at: "now" } }, SHA)).toMatch(/approved by T at now; ships$/);
     expect(formatStatus({ ...r, scope: ["brief"] }, SHA)).toContain("only brief");
+    // A record the rules reject never says "ships", even when approved.
+    expect(formatStatus({ ...r, k: 2, approval: { sha: SHA, by: "T", at: "now" } }, SHA)).toMatch(/does not ship/);
   });
 });
 
@@ -195,7 +200,7 @@ function fakeHarness(rule: (skill: string, c: EvalCase, run: number) => boolean 
   return { harness, calls };
 }
 
-const git = (over: Partial<Git> = {}): Git => ({ head: () => SHA, dirty: () => [], changedIn: () => [], root: () => "/repo", tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null, ...over });
+const git = (over: Partial<Git> = {}): Git => ({ head: () => SHA, dirty: () => [], changedIn: () => [], root: () => "/repo", tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null, files: () => [], ...over });
 
 function sealedCases(n: number) {
   const repo = tmp();

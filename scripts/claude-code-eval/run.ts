@@ -211,6 +211,12 @@ export async function prepare(skill: string, c: EvalCase, opts: Options, base: W
 /** Built-in tools an eval run may use: Skill to load the skill, Read for its references. No Bash, no writes. */
 export const RUN_TOOLS = "Skill,Read";
 
+/** The allow-list for an eval run: Skill, Read under the plugin and fixture folders, and the run's MCP servers. */
+export function allowedTools(opts: Options, prep: Pick<Prepared, "treg" | "sources">): string[] {
+  const readUnder = (dir: string): string => `Read(/${resolve(dir)}/**)`;
+  return ["Skill", readUnder(opts.pluginDir), readUnder(opts.fixtureDir), "mcp__quiver", ...(prep.treg ? ["mcp__treg"] : []), ...prep.sources.map((k) => `mcp__${k}`)];
+}
+
 /** Flags for one eval run. The prompt goes on stdin, never here. */
 export function runArgs(opts: Options, prep: Pick<Prepared, "treg" | "sources">, skill: string, mcpConfig: string): string[] {
   return [
@@ -223,9 +229,12 @@ export function runArgs(opts: Options, prep: Pick<Prepared, "treg" | "sources">,
     ...(opts.hooks ? [] : ["--settings", JSON.stringify({ disableAllHooks: true })]),
     "--tools", RUN_TOOLS,
     "--disallowedTools", "Bash",
+    // Only what is allowed here runs: Read is confined to the catalog and the fixture workspace,
+    // so a skill under test cannot read a sealed-cases file or anything else on the host.
+    "--allowedTools", ...allowedTools(opts, prep),
     "--output-format", "stream-json",
     "--verbose",
-    "--permission-mode", "bypassPermissions",
+    "--permission-mode", "dontAsk",
     "--max-turns", String(opts.maxTurns),
     "--no-session-persistence",
     "--append-system-prompt", runSystemPrompt(skill, prep.treg, prep.sources),

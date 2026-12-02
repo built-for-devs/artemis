@@ -183,6 +183,33 @@ for (const top of ["skills", "adapters"]) {
   }
 }
 
+// No em dashes in Artemis-owned text. Owned: every skill and adapter without a third-party
+// artemis-source, and, inside a vendored skill, every file that is not upstream at the pinned
+// commit (scripts/upstream-files.json) plus SKILL.md's Intake and Output sections, which Artemis
+// rewrote. Upstream method text stays as published.
+const UPSTREAM = json(join(ROOT, "scripts/upstream-files.json")) ?? {};
+function ownedSections(body) {
+  const heads = [...body.matchAll(/^## (.+)$/gm)];
+  return heads
+    .map((h, i) => (/^(Intake|Output)\b/.test(h[1]) ? body.slice(h.index, heads[i + 1]?.index ?? body.length) : ""))
+    .join("\n");
+}
+for (const item of [...skills, ...adapters]) {
+  if (item.error) continue;
+  const dir = join(ROOT, item.dir, item.name);
+  const [repo, path] = String(item.data.metadata?.["artemis-source"] ?? "").split(" ");
+  const upstream = UPSTREAM_LICENSES[repo] ? new Set(UPSTREAM[repo]?.files ?? []) : null;
+  for (const file of markdownFiles(dir)) {
+    const rel = file.slice(dir.length + 1);
+    let text = readFileSync(file, "utf8");
+    if (upstream) {
+      if (rel === "SKILL.md") text = ownedSections(text);
+      else if (upstream.has(`${path}/${rel}`) || /(^|\/)upstream-[^/]*\.md$/.test(rel)) continue;
+    }
+    if (text.includes("\u2014")) problems.push(`${file.slice(ROOT.length)}: em dash in Artemis-owned text`);
+  }
+}
+
 // Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md). Every
 // record must meet the release rules (src/release/rules.ts); an approved record must also pass
 // `artemis verify`: approval for the same sha, and tree ids matching that commit in this clone.

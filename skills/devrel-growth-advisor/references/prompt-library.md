@@ -1,6 +1,6 @@
 # Prompt Library
 
-*Ready-to-use prompts from DevRel as a Growth Function — copy-paste into any AI assistant*
+*Ready-to-use prompts from DevRel as a Growth Function: copy-paste into any AI assistant*
 
 ---
 
@@ -15,7 +15,7 @@ I just completed a Developer Journey Audit for [product name]. Here are my findi
 DISCOVERY: [paste findings / failed checklist items]
 FIRST IMPRESSION: [paste findings]
 ONBOARDING SETUP: [paste findings]
-FIRST VALUE: [paste findings — include TTV number if you have it]
+FIRST VALUE: [paste findings, include TTV number if you have it]
 ADOPTION: [paste findings]
 EXPANSION: [paste findings]
 ADVOCACY: [paste findings]
@@ -63,9 +63,9 @@ Constraints:
 - Content/docs I can change myself without engineering: [yes/no]
 - Community channels active: [list]
 
-1. The 3 quick wins I should ship in the next 2 weeks — ranked by developer impact, not engineering effort
+1. The 3 quick wins I should ship in the next 2 weeks: ranked by developer impact, not engineering effort
 2. For each: what exactly to change, how to measure before/after, how to communicate the change
-3. The one thing that looks like a quick win but actually isn't — and why I should avoid it
+3. The one thing that looks like a quick win but actually isn't: and why I should avoid it
 4. The "worth doing even though it takes 60 days" fix I should start planning now
 ```
 
@@ -77,7 +77,7 @@ Constraints:
 Use to translate raw data into a leadership narrative.
 
 ```
-I need to build a DevRel metrics narrative for [audience — e.g., board meeting / quarterly review / budget conversation].
+I need to build a DevRel metrics narrative for [audience, e.g., board meeting / quarterly review / budget conversation].
 
 Three North Stars:
 - Developer active users: [current] vs [prior] (target: [target])
@@ -104,7 +104,7 @@ Key changes shipped: [list 2-3]
 1. Write the 3-sentence executive summary that leads the report
 2. Identify the single most compelling trend
 3. Identify the single biggest risk or concern
-4. Write the revenue influence paragraph — language a CFO would understand
+4. Write the revenue influence paragraph: language a CFO would understand
 5. Suggest 2 things to double down on and 1 thing to stop based on this data
 ```
 
@@ -153,7 +153,7 @@ My ICP developer: [describe]
 2. For each theme, assess severity: High (developer drops off) / Medium (friction) / Low (polish)
 3. Classify each by category: Bug / Docs / Feature Request / Onboarding Friction / Integration / Pricing
 4. Identify which developer journey stage each theme affects
-5. Write a one-paragraph brief for the product team for the #1 theme — framed as a developer problem, not a feature request
+5. Write a one-paragraph brief for the product team for the #1 theme: framed as a developer problem, not a feature request
 6. Suggest the "you asked, we built" communication I should send once the top issue is fixed
 ```
 
@@ -220,9 +220,9 @@ About our product:
 
 1. Title and meta description for maximum SEO intent capture
 2. Complete outline (section by section)
-3. Intro paragraph — honest, helpful, zero pitch energy
+3. Intro paragraph: honest, helpful, zero pitch energy
 4. The 3 most common migration gotchas I need to document thoroughly
-5. The "who should choose each" section — the trust-building section
+5. The "who should choose each" section: the trust-building section
 6. The CTA that earns the click rather than demanding it
 ```
 
@@ -268,10 +268,10 @@ Context:
 
 1. A prioritized week-by-week audit plan for Days 1-30
 2. The 10 most important people to talk to (by role) and the key question for each
-3. The 3 metrics I should establish as baselines in Week 1 — before I change anything
-4. How I should walk the developer journey myself — what to do, in what order, what to document
+3. The 3 metrics I should establish as baselines in Week 1: before I change anything
+4. How I should walk the developer journey myself: what to do, in what order, what to document
 5. The outline for the "State of DevRel" report I'll deliver at Day 30
-6. The most common trap new DevRel leaders fall into in their first 30 days — and how to avoid it
+6. The most common trap new DevRel leaders fall into in their first 30 days: and how to avoid it
 ```
 
 ---

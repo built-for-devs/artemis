@@ -36,6 +36,7 @@ const git = (over: Partial<Git> = {}): Git => ({
   changedIn: () => [],
   root: () => "/repo",
   tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null,
+  files: (_rev, path) => (path === "skills" ? ["skills/brief/SKILL.md", "skills/brief/evals/evals.json", "skills/conventions/SKILL.md", "skills/_template/README.md"] : []),
   ...over,
 });
 
@@ -92,6 +93,13 @@ describe("artemis verify", () => {
     writeRecord(d2, full());
     expect(verify(d2, SHA, git({ tree: (_r, p) => (p === "skills" ? "9".repeat(40) : TREES[p as keyof typeof TREES] ?? null) })).problems.join()).toMatch(/skills/);
     expect(verify(d2, SHA, git({ tree: () => null })).problems.join()).toMatch(/not found/);
+  });
+
+  it("fails when the record does not cover every skill at that commit", () => {
+    const dir = tmp();
+    writeRecord(dir, full());
+    const more = git({ files: () => ["skills/brief/SKILL.md", "skills/decisions/SKILL.md"] });
+    expect(verify(dir, SHA, more).problems.join()).toMatch(/decisions/);
   });
 });
 

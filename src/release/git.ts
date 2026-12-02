@@ -14,6 +14,8 @@ export interface Git {
   changedIn(paths: readonly string[]): string[];
   /** The tree object id of `<rev>:<path>`, or null when that commit or path does not exist. */
   tree(rev: string, path: string): string | null;
+  /** Every file path under `path` at `rev`, or null when that commit does not exist. */
+  files(rev: string, path: string): string[] | null;
   root(): string;
 }
 
@@ -51,6 +53,15 @@ export function realGit(cwd: string): Git {
     tree: (rev, path) => {
       try {
         return execFileSync("git", ["rev-parse", "--verify", "--quiet", `${rev}:${path}`], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null;
+      } catch {
+        return null;
+      }
+    },
+    files: (rev, path) => {
+      try {
+        return execFileSync("git", ["ls-tree", "-r", "-z", "--name-only", rev, "--", path], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+          .split("\0")
+          .filter(Boolean);
       } catch {
         return null;
       }

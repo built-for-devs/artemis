@@ -35,7 +35,7 @@ Dev Trace is a command-line tool, so this adapter needs a shell: Claude Code, Co
 
 The mapping between the interface's fields and this tool's fields lives in Quiver, in the workspace's integrations config under `integrations.enrichment.dev-trace`, filled in by `/artemis:onboarding`. Read it before the first call. Never hard-code a workspace's field names here.
 
-When the mapping is missing, stop and say: "Dev Trace is connected but not mapped. Run `/artemis:onboarding` to map its fields."
+The free layers need no config: when the mapping is missing, run them from the checkout the host has (or the pinned clone under "Install, pinned") and treat `paid_layers` as empty. Only the paid layers read the config.
 
 | Config key | Holds | Used by |
 |---|---|---|
@@ -92,7 +92,7 @@ It runs depth 0 (syntax, MX record, disposable list), depth 1 (Gravatar, and the
 A paid layer runs only when all of these hold:
 
 1. The layer is in `paid_layers` and its key is in the host's environment.
-2. The calling skill's spend rule allows it (conventions section 10). Estimate before the run: credits per address times addresses times `usd_per_credit_<vendor>`. Under the per-run cap the person set, the cap is a standing approval and the layer runs, with the estimate, the cap and the actual credits in the run's finding and the coverage line. At or over the cap, or with no cap set or no price per credit in the config, the paid layer does not run; return the free result and report the estimate, so the calling skill raises its `yes_no` spend decision.
+2. The enrichment cap allows it (conventions section 10): `get_integrations(category: "enrichment")`, `fields.cap_usd_per_run`. Estimate before the run: credits per address times addresses times `usd_per_credit_<vendor>`. Under that cap, the cap is a standing approval and the layer runs, with the estimate, the cap and the actual credits in the run's finding and the coverage line. At or over the cap, or with no cap set or no price per credit in the config, the paid layer does not run; return the free result and report the estimate, so the calling skill raises its `yes_no` spend decision. That decision's action is `{ "skill": "enrich", "params": { "carry": "paid-lookups", "artifact_id": "<id>", "layers": ["hunter"], "estimate_usd": 0.0 } }`; on a yes this adapter runs exactly the named layers for that batch, with a hard stop at 1.5 times the estimate.
 
 Pass only the approved keys. Hunter only: add `HUNTER_API_KEY` and use `--max-depth 4 --no-bio` (depth 3 needs Tabstack and is skipped without its key). Tabstack: add `TABSTACK_API_KEY`; leave `--no-bio` on unless the bio's 250 credits were in the estimate. Never raise `--bio-mode` above `fast`.
 

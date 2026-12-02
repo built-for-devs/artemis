@@ -72,6 +72,8 @@ export function approve(dir: string, ref: string, opts: ApproveOptions): Release
   if (!record) throw new ConfigError(`no release record for ${sha}`);
   if (!record.passed) throw new ConfigError(`the checks for ${sha} did not pass; a failed check cannot be approved`);
   if (record.scope !== "all") throw new ConfigError(`the record for ${sha} covers only ${record.scope.join(", ")}; run artemis release without --skills`);
+  const broken = recordProblems({ ...record, approval: null }, sha);
+  if (broken.length) throw new ConfigError(`the record for ${sha} breaks the release rules: ${broken.join("; ")}`);
   if (record.approval && !opts.force) {
     throw new ConfigError(`${sha} is already approved by ${record.approval.by} at ${record.approval.at}; pass --force to replace it`);
   }
@@ -98,6 +100,6 @@ export function formatStatus(record: ReleaseRecord | null, sha: string): string 
   if (!record) return `${sha}: not checked, not approved`;
   const checked = `checked ${record.created_at} (${record.passed ? "passed" : "failed"}, k=${record.k}, ${record.harness}${record.scope === "all" ? "" : `, only ${record.scope.join(", ")}`})`;
   const approved = record.approval ? `approved by ${record.approval.by} at ${record.approval.at}` : "not approved";
-  const ships = record.passed && record.scope === "all" && record.approval ? "ships" : "does not ship";
+  const ships = record.approval && recordProblems(record, sha).length === 0 ? "ships" : "does not ship";
   return `${sha}: ${checked}; ${approved}; ${ships}`;
 }

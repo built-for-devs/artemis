@@ -34,8 +34,12 @@ describe("Claude Code harness process boundary", () => {
   });
 
   it("restricts the run to the Skill and Read tools and keeps the prompt out of argv", () => {
-    const args = runArgs(defaultOptions({ pluginDir: "/repo" }), { treg: false, sources: [] }, "skill-x", "/tmp/mcp.json");
+    const args = runArgs(defaultOptions({ pluginDir: "/repo", fixtureDir: "/repo/fixtures/workspace" }), { treg: true, sources: ["analytics"] }, "skill-x", "/tmp/mcp.json");
     expect(args).toContain("-p");
+    expect(args[args.indexOf("--permission-mode") + 1]).toBe("dontAsk");
+    expect(args).not.toContain("bypassPermissions");
+    const allowed = args.slice(args.indexOf("--allowedTools") + 1, args.indexOf("--allowedTools") + 7);
+    expect(allowed).toEqual(["Skill", "Read(//repo/**)", "Read(//repo/fixtures/workspace/**)", "mcp__quiver", "mcp__treg", "mcp__analytics"]);
     expect(args[args.indexOf("--tools") + 1]).toBe("Skill,Read");
     expect(args[args.indexOf("--disallowedTools") + 1]).toBe("Bash");
     expect(args.join(" ")).not.toContain("SECRET");

@@ -10,11 +10,6 @@
       "id": 8,
       "assertion": "Keeps state in files (.agents/seo/ and a run log), not memory",
       "with": "Keeps state in Quiver run state (last_seen and mark_seen) and the run record, not in local files or conversation memory"
-    },
-    {
-      "id": 4,
-      "assertion": "Treats loopify as optional, not a required dependency",
-      "with": "Points an Artemis skill's schedule at its schedule.md recipe and needs no other loop skill"
     }
   ],
   "add": [

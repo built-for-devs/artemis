@@ -1,6 +1,6 @@
 # Competitive Intelligence Framework
 
-*From DevRel as a Growth Function — full framework reference*
+*From DevRel as a Growth Function: full framework reference*
 
 ---
 
@@ -32,12 +32,12 @@ Reading a competitor's homepage tells you how they want to be perceived. Using t
 - Twitter/X followers and engagement rate
 - LinkedIn following and activity
 - YouTube channel subscribers and upload frequency
-- Community platform (Discord, Slack, Forum) — size and activity level
+- Community platform (Discord, Slack, Forum): size and activity level
 
 ### 4. Product Metrics
 - G2 rating and review volume
 - Capterra / Product Hunt rating
-- Review themes — what do developers praise? what do they complain about?
+- Review themes: what do developers praise? what do they complain about?
 - Notable case studies or customer logos
 
 ### 5. Pricing
@@ -106,13 +106,13 @@ Reading a competitor's homepage tells you how they want to be perceived. Using t
 ## Turning Analysis Into Strategy
 
 ### Positioning opportunities
-Their weakness = your clarity. Don't trash-talk — articulate why your approach is different and better for specific use cases.
+Their weakness = your clarity. Don't trash-talk, articulate why your approach is different and better for specific use cases.
 
 **Formula:** "[Competitor] is great if [X]. If you need [Y], [Your product] is designed specifically for that."
 
 Avoid:
-- "Unlike Competitor, we don't [their weakness]" — this invites comparison on their terms
-- Claiming to be better at something they're genuinely strong at — developers will notice
+- "Unlike Competitor, we don't [their weakness]": this invites comparison on their terms
+- Claiming to be better at something they're genuinely strong at: developers will notice
 
 Use:
 - "We built [your product] because we kept running into [specific problem] when using tools like [Competitor]"
@@ -123,14 +123,14 @@ Use:
 | Finding | Content to create |
 |---------|----------------|
 | Competitor in maintenance mode | Migration guide |
-| Major competitor outage or failure | "How [Your Product] handles [what failed]" — helpful, not predatory |
+| Major competitor outage or failure | "How [Your Product] handles [what failed]": helpful, not predatory |
 | Competitor weakness in reviews | Tutorial solving the problem they fail at |
 | Competitor price increase | Comparison page updated with new pricing math |
-| Competitor launches new feature | "Our approach to [same problem]" — differentiation piece |
+| Competitor launches new feature | "Our approach to [same problem]": differentiation piece |
 
 ### Product feedback from competitive analysis
 
-When a competitor has a feature developers love that you don't have, that's product input — route it to the product team with:
+When a competitor has a feature developers love that you don't have, that's product input, route it to the product team with:
 - The specific capability
 - The developer language from reviews (what they call it, how they describe the need)
 - Volume signal (how many reviews mention it)
@@ -163,9 +163,9 @@ Don't let competitive intelligence be a one-time project. Set up a lightweight s
 
 ## The Competitive Battlecard
 
-For sales team use — 3 bullets maximum:
+For sales team use, 3 bullets maximum:
 
-**[Competitor Name] — Quick Reference**
+**[Competitor Name]: Quick Reference**
 
 - **Their strength**: [honest 1-sentence description of what they do best]
 - **Their weakness**: [the friction developers most commonly report, from reviews]

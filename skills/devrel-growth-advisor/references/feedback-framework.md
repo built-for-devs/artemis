@@ -1,6 +1,6 @@
 # Feedback Loop Framework
 
-*From DevRel as a Growth Function — full framework reference*
+*From DevRel as a Growth Function: full framework reference*
 
 ---
 
@@ -33,9 +33,9 @@ Every step matters. The one most teams skip: closing the loop.
 **Prioritize themes over individual items.** 47 developers reporting the same friction is a product crisis. One developer reporting it is a data point.
 
 **Priority levels:**
-- **P1** — Developer cannot make progress. Same-day escalation. Don't wait for the weekly routing meeting.
-- **P2** — Notable friction, slows but doesn't block. Route to next sprint planning.
-- **P3** — Polish, minor rough edge. Batch with quarterly improvements.
+- **P1**: Developer cannot make progress. Same-day escalation. Don't wait for the weekly routing meeting.
+- **P2**: Notable friction, slows but doesn't block. Route to next sprint planning.
+- **P3**: Polish, minor rough edge. Batch with quarterly improvements.
 
 **How to route effectively:**
 - Don't forward raw feedback. Translate it: "15 developers reported [specific friction] in the [specific stage]. Developers said [specific language]. Impact: estimated X% of developers hit this during onboarding. Recommended fix: [specific ask]."
@@ -72,7 +72,7 @@ Set these up from day one. If you don't have channels, you don't have a loop.
 **How to close the loop:**
 
 1. When a product change ships that originated from developer feedback, identify who submitted the original feedback
-2. Send a personal response to the developers who reported it — by name, referencing their specific report
+2. Send a personal response to the developers who reported it: by name, referencing their specific report
 3. Post a public "you asked, we built" announcement in the community channel
 4. Add to changelog
 
@@ -116,10 +116,10 @@ Healthy community is a leading indicator for developer adoption. Track these mon
 |--------|---------|---------|
 | Active members (monthly) | Growing month-over-month | Declining or plateau |
 | Questions answered within 24h | 80%+ | Below 70% |
-| Community-answered % | 50%+ | Below 40% — team is a crutch |
-| Support tickets deflected | Growing | Declining — docs/community gap |
+| Community-answered % | 50%+ | Below 40%: team is a crutch |
+| Support tickets deflected | Growing | Declining: docs/community gap |
 | Member retention rate | 80%+ | Below 75% |
-| Community member AND active product user | 50%+ | Below 40% — engagement mirage risk |
+| Community member AND active product user | 50%+ | Below 40%: engagement mirage risk |
 
 **Engagement mirage warning:** If 30%+ of community members are not active product users, the community is drifting from the product. Community health metrics will look fine while product adoption suffers. Watch this ratio.
 
@@ -133,11 +133,11 @@ Healthy community is a leading indicator for developer adoption. Track these mon
 - Define the 7 categories and assign owners
 
 **Week 2-3:**
-- Start routing weekly to product — even if it's just a shared doc with the top 3 themes
+- Start routing weekly to product: even if it's just a shared doc with the top 3 themes
 - Establish a P1 escalation path (who to ping when a developer is completely blocked)
 
 **Month 2:**
-- Close your first loop — pick the item that shipped and send the "you asked, we built" message
+- Close your first loop: pick the item that shipped and send the "you asked, we built" message
 - Document the process so it survives you leaving
 
 **Month 3:**

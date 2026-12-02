@@ -1,6 +1,6 @@
 # Developer Journey Framework
 
-*From DevRel as a Growth Function — full framework reference*
+*From DevRel as a Growth Function: full framework reference*
 
 ---
 
@@ -11,7 +11,7 @@ Every developer interaction maps to one of these stages. Friction at any stage i
 | Stage | What's happening | What DevRel owns |
 |-------|-----------------|-----------------|
 | **1. Discovery** | Developer first becomes aware of the product | SEO, content reach, conference presence, community visibility |
-| **2. First Impression** | Homepage, docs landing, GitHub — do they give you 5 more minutes? | Value prop clarity, messaging, page experience |
+| **2. First Impression** | Homepage, docs landing, GitHub: do they give you 5 more minutes? | Value prop clarity, messaging, page experience |
 | **3. Onboarding Setup** | Evaluation: reading docs, pricing, sandbox exploration | Quickstart quality, pricing transparency, sandbox/free tier |
 | **4. First Value** | The moment they get something working (TTV clock stops here) | Tutorial quality, error messages, time-to-first-success |
 | **5. Adoption** | Using the product for real work | Docs depth, integration guides, community support |
@@ -24,7 +24,7 @@ Every developer interaction maps to one of these stages. Friction at any stage i
 
 **Definition**: The time from first Discovery touchpoint to First Value moment.
 
-**Why it's the most important metric**: TTV is the conversion rate of developer attention into activated users. Every minute you add to this path is a developer you lose. TTV improvements compound — a 30% TTV reduction typically produces more than a 30% lift in activation.
+**Why it's the most important metric**: TTV is the conversion rate of developer attention into activated users. Every minute you add to this path is a developer you lose. TTV improvements compound: a 30% TTV reduction typically produces more than a 30% lift in activation.
 
 ### TTV milestones to track
 
@@ -57,7 +57,7 @@ Every developer interaction maps to one of these stages. Friction at any stage i
 
 1. Map your current conversion at each stage
 2. Find the stage with the largest absolute number of drop-offs
-3. That stage is your highest-leverage fix — not the worst conversion rate, the biggest drop in volume
+3. That stage is your highest-leverage fix: not the worst conversion rate, the biggest drop in volume
 4. Distinguish: is this a **DevRel fix** (content, docs, community) or a **product fix** (UX, API design, error messages)?
 
 ---
@@ -66,9 +66,9 @@ Every developer interaction maps to one of these stages. Friction at any stage i
 
 | Severity | Definition | Priority |
 |----------|-----------|---------|
-| **High** | Developer cannot make progress — they drop off | Fix this sprint |
-| **Medium** | Notable friction — takes longer than it should | Fix next sprint |
-| **Low** | Polish — slightly rough but functional | Batch quarterly |
+| **High** | Developer cannot make progress: they drop off | Fix this sprint |
+| **Medium** | Notable friction: takes longer than it should | Fix next sprint |
+| **Low** | Polish: slightly rough but functional | Batch quarterly |
 
 ---
 
@@ -117,7 +117,7 @@ Every developer interaction maps to one of these stages. Friction at any stage i
 
 **If TTV is too high at Signup → First API call:**
 - Simplify auth (reduce steps, add pre-built components)
-- Check whether the quickstart starts with authentication — if yes, that's the problem
+- Check whether the quickstart starts with authentication: if yes, that's the problem
 - Add a "zero-config" path that works without any setup
 
 **If TTV is too high at First API call → Quickstart completion:**
@@ -139,7 +139,7 @@ Every developer interaction maps to one of these stages. Friction at any stage i
 
 ## Company stage guidance
 
-**Pre-PMF / Seed**: Don't scale content — you don't know who your developers are yet. Find 10 developers who can't live without the product. Instrument TTV. Everything else waits.
+**Pre-PMF / Seed**: Don't scale content: you don't know who your developers are yet. Find 10 developers who can't live without the product. Instrument TTV. Everything else waits.
 
 **Post-PMF / Series A**: Build the engine. Launch early adopter program. Start the content cadence. Get metrics dashboard running. One or two people doing focused, measurable work beats a team of five doing unfocused work.
 

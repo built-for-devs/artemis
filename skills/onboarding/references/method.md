@@ -72,6 +72,11 @@ Settings stored in `fields` alongside the mapping, each set only from the person
 | crm | `auto_sync` | `"true"` lets routine syncs write without a decision; absent means every sync ends in a decision | crm-sync |
 | treg | `cap_usd_per_run` | USD, e.g. `"2.00"`; a Treg-backed run estimated under it runs without a decision | ai-visibility |
 | ai-visibility | `cap_usd_per_run` | USD, e.g. `"1.50"`; a run on model keys or a paid Magister check estimated under it runs without a decision | ai-visibility |
+| enrichment | `cap_usd_per_run` | USD, e.g. `"1.00"`; paid enrichment layers outside Treg (Dev Trace's Hunter and Tabstack) estimated under it run without a decision | enrich, enrichment-dev-trace |
+| enrichment (dev-trace) | `checkout` | the Dev Trace checkout path on the host, or empty to clone it pinned as the adapter's "Install, pinned" step shows | enrichment-dev-trace |
+| enrichment (dev-trace) | `paid_layers` | comma-separated `hunter`, `tabstack`, `sixtyfour`, or empty for free layers only; SixtyFour still needs a decision per lookup | enrichment-dev-trace |
+
+Dev Trace questions, asked only when the person works where a shell exists (Claude Code or artemis-agent), one at a time: the checkout path or a pinned clone, which paid layers to allow, and the enrichment cap when any paid layer is allowed. With no answers, Dev Trace's free layers still run.
 
 The first CRM sync and any sync past the size guard raise a decision whatever `auto_sync` says. A run with no cap set always raises a decision with its estimate.
 

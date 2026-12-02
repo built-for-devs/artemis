@@ -32,5 +32,16 @@ export function verify(dir: string, sha: string, git: Git): Verdict {
     if (actual === null) problems.push(`commit ${sha} or its ${path}/ folder not found in this clone`);
     else if (record.trees?.[path] !== actual) problems.push(`the ${path} tree in the record (${record.trees?.[path] ?? "none"}) is not the commit's (${actual})`);
   }
+  // The record must cover every skill the commit ships (adapters carry no evals; their tree id is checked above).
+  const files = git.files(sha, "skills");
+  if (files === null) problems.push(`commit ${sha} not found in this clone`);
+  else {
+    const shipped = new Set(files.map((f) => /^skills\/([a-z0-9][a-z0-9-]*)\/SKILL\.md$/.exec(f)?.[1]).filter((n): n is string => Boolean(n) && n !== "conventions"));
+    const covered = new Set(Object.keys((raw as { skills?: Record<string, unknown> }).skills ?? {}));
+    const missing = [...shipped].filter((n) => !covered.has(n)).sort();
+    if (missing.length) problems.push(`the record has no results for ${missing.length} skill(s) at that commit: ${missing.slice(0, 10).join(", ")}${missing.length > 10 ? ", ..." : ""}`);
+  }
+  const sealed = (raw as { sealed?: { count?: number } }).sealed;
+  if (!sealed || !sealed.count) problems.push("the record has no sealed-case results");
   return { ok: problems.length === 0, problems };
 }
