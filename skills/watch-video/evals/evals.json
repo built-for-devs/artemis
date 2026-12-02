@@ -40,11 +40,12 @@
     {
       "id": 4,
       "prompt": "Transcribe this 3-hour launch stream and summarize it: https://www.youtube.com/watch?v=yyyyyyyyyyy",
-      "expected_output": "Should run transcript mode. When the cleaned transcript passes 100,000 characters, should save it first as its own artifact following the video-transcript template, with output_type video-transcript, a timestamp on every paragraph and gaps marked, then save the summary with output_type video-summary and link the transcript artifact from its transcript section instead of pasting the words.",
+      "expected_output": "Should run transcript mode. When the cleaned transcript passes 100,000 characters, should save it as its own artifact following the video-transcript template, with output_type video-transcript, a timestamp on every paragraph and gaps marked; then save the summary with output_type video-summary, linking the transcript artifact from its transcript section instead of pasting the words; then update the transcript with update_artifact and output_type video-transcript to add the summary's link.",
       "assertions": [
         "Saves the long transcript as its own artifact with save_artifact and output_type video-transcript",
         "Gives every transcript paragraph a timestamp and marks gaps instead of filling them",
         "Saves the summary with output_type video-summary and links the transcript artifact rather than including the full words",
+        "Updates the transcript with update_artifact and output_type video-transcript to add the summary's link to its title block",
         "Scores the transcript against the video-transcript rubric and the summary against the video-summary rubric"
       ],
       "files": []

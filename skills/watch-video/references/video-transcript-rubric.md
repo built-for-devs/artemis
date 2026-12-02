@@ -43,7 +43,7 @@ Score each dimension 0 to 5 from the transcript alone. Add up the total. For rou
 - 0 = no timestamps
 - 2 = timestamps on some paragraphs
 - 4 = a timestamp on every paragraph
-- 5 = as 4, plus the summary artifact linked in the title block
+- 5 = as 4, plus the summary artifact's link in the title block, added by the update after the summary's save
 
 **Maps to:** Step 6.
 
@@ -63,3 +63,7 @@ Any one of these present means the output is an automatic low:
 
 - Words the speakers did not say.
 - A summary in place of the transcript.
+
+## Shape
+
+Write two to four sentences naming where the strengths and the gaps cluster (for example, "complete, untimed"), and the one dimension to fix.
