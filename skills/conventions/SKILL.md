@@ -173,6 +173,14 @@ A run is unattended when it runs in the agent, or when the session says no perso
 - Still end with the decision the skill declares in `artemis-decision`. A run that produced a deliverable never ends on questions alone.
 - When a required input is missing and no reasonable reading exists (no audience at all, no product described), stop with one `answer` decision naming exactly what is needed, not a list of questions.
 
+## 11b. Run records
+
+`get_skill` opens the run. When it returns a `run_id`, the skill finishes that run with `run_finished(run_id, status, summary)`, whatever the host: `claude-app` (a person in Claude), `scheduled` (a Claude scheduled task) or `runner` (artemis-agent). `summary` is the skill's finding record when it has one, else one line saying what was produced. A failed or silent run is still finished, with its status.
+
+- A skill never calls `run_started`. Opening the run is `get_skill`'s job.
+- When there is no `run_id` (an older Quiver, or a catalog loaded from local files), skip run records: call neither tool, and print the finding record when the skill has one.
+- `save_artifact` and `save_content` take the `run_id` when there is one, so the deliverable carries it.
+
 ## 12. Output shape
 
 - Facts with links. No framing, no "how to read this", no aphorisms.

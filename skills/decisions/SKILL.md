@@ -60,7 +60,7 @@ A scheduled run (`get_skill` with `host: "scheduled"`, see `schedule.md`) or any
 1. `list_decisions(status: "pending")` and `list_decisions(status: "answered")`. Answered decisions are the ones a person said yes or no to that no carry-out has completed.
 2. Build two lists in the template's list format: **Waiting on you** (pending, at most ten, then "and <n> more") and **Answered, waiting for carry-out** (at most ten, then "and <n> more"), each line with the question, the recommendation, the score and the link Quiver returned.
 3. When both lists are empty, the whole output is `decisions: nothing new (threshold 1 decision waiting).`
-4. Otherwise print both lists and finish with `run_finished(run_id, "ok", summary)`, the two lists as the summary, so the run record and the notification webhook carry them. End with one line: "Answer these on Quiver's Decisions page, or say \"carry out my decisions\" in a Claude conversation."
+4. Otherwise print both lists and finish with `run_finished(run_id, "ok", summary)` when there is a `run_id` (conventions section 11b), the two lists as the summary, so the run record and the notification webhook carry them. End with one line: "Answer these on Quiver's Decisions page, or say \"carry out my decisions\" in a Claude conversation."
 
 ## Output
 

@@ -31,7 +31,7 @@ The weekly report is a scorecard, not a story. It shows each measure from the cu
 
 Load `references/method.md` for the usual-range rule, the delta rules and the finding record fields.
 
-1. **Run state, agent only.** `run_started` and `run_finished` belong to the agent's scheduled jobs. In the agent, the run id is passed in (or call `run_started(job: "weekly-report")` when it is not); if it refuses, print its reason as one line and stop. In a session (a person asked for the report), never call `run_started` or `run_finished`; the finding record is printed, not written to run state.
+1. **Run state.** Keep the `run_id` `get_skill` returned, if any. Never call `run_started` (conventions section 11b).
 2. **Fix the week.** Monday to Sunday, in the workspace's timezone, against the week before. State both ranges in the title block.
 3. **Get the measures.** From the latest Strategy artifact's table: each key result's metric slug and source. With no Strategy artifact, use every metric `get_metrics` holds for the last nine weeks and say "no strategy measures" in the coverage line.
 4. **Read the values.** For each measure: the reading at the end of this week, at the end of last week, and the weekly readings for the eight weeks before this one. Fill a missing reading from the connected adapter, and write what was read: `record_metrics(rows)`, one row per reading with `source`, `metric`, `value`, `unit`, `period` and `captured_at`. Never overwrite a reading `get_metrics` already holds.
@@ -41,14 +41,14 @@ Load `references/method.md` for the usual-range rule, the delta rules and the fi
 8. **Say what moved.** Only measures whose range is "outside usual", plus any measure with a recorded event in the week that explains it (a publish, a launch, a send). A cause appears only when a recorded event supports it; otherwise write "cause not established".
 9. **List open work.** Open decisions and the three oldest overdue tasks, with links.
 10. **Write the artifact and log it.** Read `get_performance_log` first to see its shape, then `log_performance` with the scorecard rows in that shape.
-11. **Score and finish.** Score against the rubric. Build the finding record. In the agent, call `run_finished(run_id, status, cost, summary)` with it as `summary`. In a session, only print it, as the last thing in the session.
+11. **Score and finish.** Score against the rubric. Build the finding record. Print it as the last thing in the run, and when there is a `run_id`, call `run_finished(run_id, status, summary)` with it as `summary`, whatever the host.
 
 ## Output
 
 - **Deliverable.** Follows `references/weekly-report-template.md`, every section in order and within its word range. Match the specificity of `references/example-quillmark.md`, not its lengths, measures or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Weekly report: <week start> to <week end>", skill_used: "artemis:weekly-report", tags: ["artemis", "weekly-report"])`. A same-day rerun uses `update_artifact`.
 - **Score.** Against the rubric, routed by conventions section 6. This skill raises no decision of its own. Only when the redraft still scores below the low line does it raise one `answer` decision with the score and the biggest reason.
-- **Ends with.** The finding record, as JSON, printed last and passed to `run_finished`:
+- **Ends with.** The finding record, as JSON, printed last and passed to `run_finished` when there is a `run_id`:
 
 ```json
 {
@@ -66,11 +66,11 @@ Load `references/method.md` for the usual-range rule, the delta rules and the fi
 }
 ```
 
-`headline` is a count, never a verdict: "<n> unusual moves" where n is the number of `noted` rows with `range` "outside usual". `line` is one sentence with one number from `noted`. `delivered` lists the channels the runner confirms; in a session it is `[]`. In a session the record is printed only (no `run_finished`). On failure the record still ends the run: `failed_step` names the step and `produced` lists what was written before it.
+`headline` is a count, never a verdict: "<n> unusual moves" where n is the number of `noted` rows with `range` "outside usual". `line` is one sentence with one number from `noted`. `delivered` lists the channels the runner confirms; in a session it is `[]`. With no `run_id` the record is printed only. On failure the record still ends the run: `failed_step` names the step and `produced` lists what was written before it.
 
 ## Pitfalls
 
-- Calling `run_started` or `run_finished` in a session. They are agent-only.
+- Calling `run_started`. `get_skill` opens the run; the skill only finishes it, and only when it has a `run_id`.
 - Presenting a stored snapshot as this week's number. When a source isn't connected or returned nothing for the week, its measures read "not available this week (<source> not connected)"; a value from `get_metrics` captured before the week may appear only as "last recorded <value> on <date>".
 - Stopping the whole report because AI visibility or the CRM has nothing. Those sections say so and the report goes on.
 - Calling a change good or bad. The report states the number, the change and whether it is inside the usual range.

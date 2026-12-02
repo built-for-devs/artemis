@@ -23,9 +23,9 @@ Run the Artemis skill weekly-report on my Quiver workspace.
 1. Call get_skill(name: "weekly-report", host: "scheduled") on the Quiver connector. Follow the conventions and the method it returns, with these inputs: week range: the last full Monday to Sunday week; audience: "<audience slug, or leave out to use the workspace default>".
 2. This is a scheduled run and no person will answer. Never stop to ask. State each assumption in one line, continue, and list the assumptions under Open decisions.
 3. Create decisions for anything that needs a person. Carry nothing out: do not publish, post, send, schedule, merge, open a pull request, spend over a cap set in onboarding, or contact anyone.
-4. Use the run_id that get_skill returned for every write that takes one. Do not call run_started.
+4. get_skill opens the run. Do not call run_started. Use the run_id it returned for every write that takes one.
 5. When the skill's silent rule applies, save nothing and end with its one "nothing new" line.
-6. Finish with run_finished(run_id, status, summary), with the skill's finding record as the summary.
+6. Finish with run_finished(run_id, status, summary), with the skill's finding record as the summary, even when the run failed or was silent. If get_skill returned no run_id, skip run records.
 ```
 
 ## What a run does
