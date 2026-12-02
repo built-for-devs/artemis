@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { artifactCalls, outputSection, outputTypeProblems, templateTitlePrefix, titlePrefixesFor } from "../scripts/output-type-rule.ts";
+import { parse } from "yaml";
+import { artifactCalls, EXTRA_TITLE_PREFIXES, outputSection, outputTypeProblems, templateTitlePrefix, titlePrefixesFor } from "../scripts/output-type-rule.ts";
 
 const TWO = ["page", "audit"] as const;
 
@@ -141,13 +144,6 @@ describe("output-type rule", () => {
       ]);
     });
 
-    it("recognises a comparison page titled by its format", () => {
-      const body = skill('- The page: `save_artifact(title: "You vs competitor: Acme vs Northwind", output_type: "competitive-asset-audit")`.');
-      expect(outputTypeProblems(body, competitors, { titlePrefixes: competitorPrefixes })).toEqual([
-        'save_artifact titled "You vs competitor: Acme vs Northwind" follows the comparison-page template but passes output_type "competitive-asset-audit"',
-      ]);
-    });
-
     it("passes a comparison page saved as comparison-page", () => {
       const body = skill('- The page: `save_artifact(title: "Comparison page: Acme vs Northwind", output_type: "comparison-page")`.');
       expect(outputTypeProblems(body, competitors, { titlePrefixes: competitorPrefixes })).toEqual([]);
@@ -160,6 +156,38 @@ describe("output-type rule", () => {
         'save_artifact titled "Advisor: Maria Okafor" follows the council-advisor template but passes output_type "council-session"',
       ]);
     });
+  });
+
+  it("ends a sentence at etc.", () => {
+    const body = skill('- A rerun uses `update_artifact` for typos, links etc. Nothing else changes. It passes `output_type: "page"`.');
+    expect(outputTypeProblems(body, TWO)).toEqual(["the skill declares 2 output types, and a update_artifact call passes no output_type"]);
+  });
+
+  it("fails a watch-video summary saved as a transcript", () => {
+    const prefixes = titlePrefixesFor("watch-video", { "video-summary": "Summary:", "video-transcript": "Transcript:" });
+    const body = skill('- The summary: `save_artifact(type: "other", title: "Video: Launch stream (transcript) 2026-11-24", output_type: "video-transcript")`.');
+    expect(outputTypeProblems(body, ["video-summary", "video-transcript"], { titlePrefixes: prefixes })).toEqual([
+      'save_artifact titled "Video: Launch stream (transcript) 2026-11-24" follows the video-summary template but passes output_type "video-transcript"',
+    ]);
+  });
+
+  describe("EXTRA_TITLE_PREFIXES matches the catalog", () => {
+    const root = join(import.meta.dirname, "..");
+    for (const [skillName, types] of Object.entries(EXTRA_TITLE_PREFIXES)) {
+      for (const [type, prefixes] of Object.entries(types)) {
+        it(`${skillName} declares ${type} and saves with each of its prefixes`, () => {
+          const text = readFileSync(join(root, "skills", skillName, "SKILL.md"), "utf8");
+          const match = /^---\n([\s\S]*?)\n---\n/.exec(text);
+          const meta = (parse(match?.[1] ?? "") as { metadata?: Record<string, unknown> } | null)?.metadata ?? {};
+          const declared = String(meta["artemis-output-type"] ?? "").split(",").map((t) => t.trim());
+          expect(declared).toContain(type);
+          const titles = artifactCalls(text)
+            .filter((c) => c.name === "save_artifact" && c.withArgs)
+            .map((c) => /\btitle"?\s*:\s*"([^"]*)"/.exec(c.span)?.[1] ?? "");
+          for (const prefix of prefixes) expect(titles.some((t) => t.toLowerCase().startsWith(prefix.toLowerCase()))).toBe(true);
+        });
+      }
+    }
   });
 });
 

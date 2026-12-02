@@ -27,7 +27,8 @@ const CALL_NAME = /\b(save_artifact|update_artifact)\b/g;
 const OUTPUT_TYPE = /\boutput_type"?\s*:\s*"([^"]+)"/g;
 const SENTENCE_END = /\.(?:\s|$)/g;
 /** Abbreviations whose full stop does not end a sentence. */
-const ABBREVIATION = /\b(?:e\.g|i\.e|etc|vs|cf)$/i;
+// "etc." is left out on purpose: it usually ends a sentence ("pages, posts etc. The next ...").
+const ABBREVIATION = /\b(?:e\.g|i\.e|vs|cf)$/i;
 const TITLE = /\btitle"?\s*:\s*"((?:[^"\\]|\\.)*)"/;
 
 type CallName = "save_artifact" | "update_artifact";
@@ -124,18 +125,23 @@ export function templateTitlePrefix(template: string): string | null {
 }
 
 /**
- * Title prefixes for output types whose template title has no fixed prefix, so
- * templateTitlePrefix finds none. competitors' comparison page is titled by its format
- * (`# <Format>: <page title>`, one of the four formats its template names) and saved as
- * "Comparison page: ..."; marketing-council's advisor dossier is titled by the advisor's bare
- * name (`# <Full name>`) and saved as "Advisor: <name>".
+ * Title prefixes for output types whose save title differs from their template's title block, so
+ * templateTitlePrefix gives none or the wrong one. Each prefix is the one the skill's save_artifact
+ * title uses, and tests/output-type-rule.test.ts fails when the skill, the type or that save title
+ * no longer exists. competitors' comparison page is titled by its format in the template
+ * (`# <Format>: ...`) and saved as "Comparison page: ..."; marketing-council's advisor is titled by
+ * a bare name (`# <Full name>`) and saved as "Advisor: <name>"; watch-video's summary is titled
+ * "Summary:" in the template and saved as "Video: ...".
  */
 export const EXTRA_TITLE_PREFIXES: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
   competitors: {
-    "comparison-page": ["Comparison page:", "Singular alternative:", "Plural alternatives:", "You vs competitor:", "Competitor vs competitor:"],
+    "comparison-page": ["Comparison page:"],
   },
   "marketing-council": {
     "council-advisor": ["Advisor:"],
+  },
+  "watch-video": {
+    "video-summary": ["Video:"],
   },
 };
 
