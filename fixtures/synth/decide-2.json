@@ -1,0 +1,10 @@
+{
+  "skill": "decide",
+  "id": 2,
+  "prompt_sha256": "57abae9f2e2c5c7e197d5dc199cf3444a47c7ddf0c4502e8894f1135e587e46e",
+  "describes_company": false,
+  "reason": "The message asks a budget question: sponsor a RustConf booth or hire a docs contractor. It doesn't say what the person's company or product is, what it does, or who it's for. Mentioning RustConf and docs suggests a developer audience, but that isn't a description of what they sell.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:48.295Z"
+}

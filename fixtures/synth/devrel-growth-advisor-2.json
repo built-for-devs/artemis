@@ -1,0 +1,54 @@
+{
+  "skill": "devrel-growth-advisor",
+  "id": 2,
+  "prompt_sha256": "1412ea6258db1b59f153c5d64878e3bd1fb0cf1206e7e5fb238770af05c4009c",
+  "describes_company": true,
+  "reason": "The person describes their own product: an API that developers sign up for. The message names the product type and the audience, but nothing about what the API does, its pricing, its competitors or any proof points. Developers rarely making a second call is an activation problem the person reports, not a feature or proof point of the product, so it is left out of the context fields.",
+  "context": {
+    "positioningStatement": "",
+    "productCategory": "API",
+    "businessModel": "",
+    "coreProblem": "",
+    "icpDefinition": {
+      "definition": "Developers who sign up for and call the API",
+      "decisionMaker": "",
+      "primaryUseCase": "",
+      "jobsToBeDone": []
+    },
+    "messagingPillars": [],
+    "keyDifferentiators": "",
+    "competitiveLandscape": [],
+    "whyAlternativesFallShort": "",
+    "customerLanguage": {
+      "verbatims": []
+    },
+    "proofPoints": [],
+    "activeHypotheses": [],
+    "brandVoice": "",
+    "wordsToUse": [],
+    "wordsToAvoid": [],
+    "audiences": [
+      {
+        "slug": "developers",
+        "name": "Developers",
+        "whoTheyAre": "Developers who sign up for the API",
+        "measuredOn": "",
+        "fears": "",
+        "words": ""
+      }
+    ],
+    "objections": [],
+    "switchingDynamics": {
+      "leaving": "",
+      "switchCost": "",
+      "trigger": ""
+    },
+    "learnings": {
+      "entries": [],
+      "changelog": []
+    },
+    "aiVisibility": null
+  },
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:58.589Z"
+}

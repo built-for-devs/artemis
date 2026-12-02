@@ -4,6 +4,8 @@ import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { ROOT, loadAll, frontmatter } from "./lib.mjs";
+// Type-stripped TypeScript: Node 22.18+ runs it without a flag (package.json engines).
+import { outputTypeProblems, templateTitlePrefix, titlePrefixesFor } from "./output-type-rule.ts";
 
 const CONTRACT = [
   "artemis-inputs", "artemis-reads", "artemis-pulls", "artemis-writes",
@@ -74,7 +76,7 @@ for (const skill of skills) {
   if (existsSync(join(dir, "schedule.md"))) checkSchedule(skill.name, join(dir, "schedule.md"));
   const refs = existsSync(join(dir, "references")) ? readdirSync(join(dir, "references")) : [];
   if (!refs.some((f) => f.endsWith("template.md"))) problems.push(`skills/${skill.name}: no template`);
-  if (!refs.some((f) => f.startsWith("example"))) problems.push(`skills/${skill.name}: no example`);
+  if (!refs.some((f) => f.startsWith("example-"))) problems.push(`skills/${skill.name}: no example (references/example-*.md, the only files Quiver treats as examples)`);
   const outputTypes = String(meta["artemis-output-type"] ?? "none").split(",").map((s) => s.trim()).filter((s) => s && s !== "none");
   const rubricTypes = refs
     .filter((f) => f.endsWith("-rubric.md"))
@@ -89,6 +91,16 @@ for (const skill of skills) {
   for (const type of outputTypes) {
     if (!rubricTypes.includes(type)) problems.push(`skills/${skill.name}: no rubric with output_type ${type}`);
   }
+  // Each output type's template as Quiver resolves it: <type>-template.md, else the template paired with
+  // the rubric that declares the type. Its title block prefix tells the rule which type a titled save is.
+  const titlePrefixes = {};
+  for (const type of outputTypes) {
+    const rubric = refs.filter((f) => f.endsWith("-rubric.md")).find((_, k) => rubricTypes[k] === type);
+    const file = refs.includes(`${type}-template.md`) ? `${type}-template.md` : rubric?.replace(/-rubric\.md$/, "-template.md");
+    const prefix = file && refs.includes(file) ? templateTitlePrefix(readFileSync(join(dir, "references", file), "utf8")) : null;
+    if (prefix) titlePrefixes[type] = prefix;
+  }
+  for (const problem of outputTypeProblems(skill.body, outputTypes, { titlePrefixes: titlePrefixesFor(skill.name, titlePrefixes) })) problems.push(`skills/${skill.name}: ${problem}`);
   const evals = json(join(dir, "evals", "evals.json"));
   const overrides = existsSync(join(dir, "evals", "quiver-overrides.json")) ? json(join(dir, "evals", "quiver-overrides.json")) : null;
   const count = (evals?.evals?.length ?? 0) + (overrides?.new?.length ?? 0);

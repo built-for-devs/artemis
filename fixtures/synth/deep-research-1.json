@@ -1,0 +1,10 @@
+{
+  "skill": "deep-research",
+  "id": 1,
+  "prompt_sha256": "cd5bef56d46bb666070a5569ea19b453fcebcd034ff56d8c6dea7f474d2a7cfc",
+  "describes_company": false,
+  "reason": "The message asks for a research task (whether an unnamed main competitor has started selling to mid-market companies) for a positioning review. It does not say what the person's own company or product is, who it serves, or what it does, and it does not name the competitor.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:51.230Z"
+}

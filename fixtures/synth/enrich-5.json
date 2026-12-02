@@ -1,0 +1,10 @@
+{
+  "skill": "enrich",
+  "id": 5,
+  "prompt_sha256": "a1f3b3a4983c24ab58f9cdfe3966f4c2a752777973395884eeb3b6f1582c053d",
+  "describes_company": false,
+  "reason": "The message asks for a task: enrich two signup email addresses for a 'platform-engineers' audience, with notes on the tooling setup (Claude Code, Dev Trace, no paid keys). It doesn't say what the person's company or product is, what it does, or who it's for. The corvid-ci.example addresses belong to signups (third parties), not the person's own company. Naming an audience segment doesn't describe the product.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:17:03.976Z"
+}

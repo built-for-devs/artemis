@@ -1,0 +1,10 @@
+{
+  "skill": "devrel-growth-advisor",
+  "id": 7,
+  "prompt_sha256": "979e9f84d1dc8b045ab6d6588d858534a1d16c123d26303832196165d40d3eef",
+  "describes_company": false,
+  "reason": "The message only names a task: making an internal case against a 30% DevRel budget cut. It never says what the person's company or product is, who it serves or what it does. The 30% is a proposed budget cut, not a proof point about a product.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:17:00.346Z"
+}

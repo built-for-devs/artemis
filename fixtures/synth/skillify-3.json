@@ -1,0 +1,10 @@
+{
+  "skill": "skillify",
+  "id": 3,
+  "prompt_sha256": "f3933834cb33014f01022923c1b62de1720fe284ce1989acff13389f5461d6c9",
+  "describes_company": false,
+  "reason": "The message only asks to turn a repeated task (a competitor pricing check) into a skill. It doesn't say what the person's company or product is, who it's for, or what it does, and it names no competitors.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:17:07.116Z"
+}

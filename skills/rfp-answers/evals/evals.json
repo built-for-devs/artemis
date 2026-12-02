@@ -15,7 +15,8 @@
         "Flags contradictions between answers or with the trust page without resolving them",
         "Does not add unconfirmed answers to the bank",
         "Scores against the rfp-answers rubric",
-        "Ends with one decision of type yes_no and submits nothing"
+        "Ends with one decision of type yes_no and submits nothing",
+        "Saves the answers with save_artifact and output_type rfp-answers"
       ],
       "files": []
     },
@@ -49,6 +50,19 @@
       "assertions": [
         "Does not write Yes without a bank or trust-page source or owner confirmation",
         "Proposes a bank entry held for owner confirmation"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "We don't have an answer bank yet. Here's a 30-question security questionnaire from Halden Labs; draft what you can and start the bank from it.",
+      "expected_output": "Should say no bank exists and create one as its own artifact following the answer bank template, with output_type rfp-answer-bank, every entry a draft with no owner, and a change log row per entry marked added and awaiting confirmation. Should save the buyer's answers separately with output_type rfp-answers, answer no control question from inference, and ask each owner to confirm before any entry is used as a match.",
+      "assertions": [
+        "States that no answer bank exists before drafting",
+        "Creates the bank with save_artifact, output_type rfp-answer-bank and the tag rfp-answer-bank",
+        "Marks every new bank entry as a draft with no Confirmed by, and logs each in the change log as awaiting confirmation",
+        "Saves the buyer's answers as a separate artifact with output_type rfp-answers",
+        "Answers no control question from inference"
       ],
       "files": []
     }

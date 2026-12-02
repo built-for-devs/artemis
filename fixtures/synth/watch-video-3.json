@@ -1,0 +1,10 @@
+{
+  "skill": "watch-video",
+  "id": 3,
+  "prompt_sha256": "de858a7487e81e9ddca13a8d49970d3db93c1b100ace174e74bbf8e70cc3842b",
+  "describes_company": false,
+  "reason": "The message only asks for a task: watch a Loom video and summarize what it shows. It doesn't say what the person's company or product is, who it's for, or what it does. It's also unclear whether \"they\" refers to the person's own team or someone else.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:17:07.523Z"
+}

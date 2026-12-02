@@ -1,0 +1,10 @@
+{
+  "skill": "devrel-growth-advisor",
+  "id": 4,
+  "prompt_sha256": "1fee9c084485378badbeeae1c563ef41a1079e1c630fbd99244f93f3f83f00ea",
+  "describes_company": false,
+  "reason": "The message asks for content strategy advice and describes the person's publishing habits: product announcements twice a month, with flat traffic. It doesn't say what the company or product is, what it does, or who it's for. 'Developer content' names a content type, not the product's customers, so there's not enough here to build a product marketing context.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:59.325Z"
+}

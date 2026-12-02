@@ -1,0 +1,10 @@
+{
+  "skill": "roadmap-comms",
+  "id": 4,
+  "prompt_sha256": "af28383c8440be08e5697d3fade6e5e8a532bbd60915c642927be2ea73811ba8",
+  "describes_company": false,
+  "reason": "The message asks for a task: saving the evidence for November's roadmap update for the backend-developers audience. It also gives a status note that every shipped fix has a release and a posted reply. It doesn't say what the person's company or product is, who it's for, or what it does, so there is no product marketing context to write.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:15:04.633Z"
+}

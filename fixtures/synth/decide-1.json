@@ -1,0 +1,10 @@
+{
+  "skill": "decide",
+  "id": 1,
+  "prompt_sha256": "e102940ba3d331a8d233d1b15c274a7831d744b4cb6a452473de710b17ea0956",
+  "describes_company": false,
+  "reason": "The message asks for help with a pricing decision: whether to raise the Pro plan from $49 to $79 a month. It shows the company sells a subscription with a Pro tier, but it doesn't say what the product is, who it's for or what it does. It names a task without describing the company, so there's no context to write and no competitors.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:16:50.440Z"
+}

@@ -1,0 +1,10 @@
+{
+  "skill": "watch-video",
+  "id": 1,
+  "prompt_sha256": "84d7937c5896fa3b031ee5beb7ad9fea14fa5c602bcf06231b9f952054fcadac",
+  "describes_company": false,
+  "reason": "The message only asks for a task to be done (transcribe and summarize a YouTube video). It says nothing about the person's own company or product.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:17:06.148Z"
+}

@@ -1,0 +1,10 @@
+{
+  "skill": "rfp-answers",
+  "id": 5,
+  "prompt_sha256": "39bcabcd6501297fabb11a063326b9cfeccf20298452b7aa110f4736145222fd",
+  "describes_company": false,
+  "reason": "The message only names a task: drafting answers to a security questionnaire from Halden Labs and starting an answer bank. It doesn't say what the person's company or product is, who it serves, or what it does. Halden Labs is the third party that sent the questionnaire, not a competitor.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:15:04.260Z"
+}
