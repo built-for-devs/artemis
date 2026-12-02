@@ -1,18 +1,22 @@
 # Privacy
 
-The Artemis plugin is a set of skills, adapters, one connector definition and one session-start hook. It has no server, no analytics and no telemetry, and it collects nothing.
+Artemis is a catalog of skills and adapters, served to Claude by Quiver's MCP, plus an optional Claude Code plugin (the same skills and one connector definition) and the `artemis` CLI maintainers use to check the catalog. None of it has a server, analytics or telemetry, and it collects nothing.
 
 ## Where your data goes
 
-- **Your Quiver workspace.** Skills read and write your Quiver Hosted workspace through the `quiver` connector (`https://www.quivergtm.dev/api/mcp`, or your workspace's own URL). What Quiver stores and how it handles it is governed by your agreement with Quiver.
+- **Your Quiver workspace.** Skills read and write your Quiver Hosted workspace through the `quiver` connector (`https://www.quivergtm.dev/api/mcp`). What Quiver stores and how it handles it is governed by your agreement with Quiver.
 - **Tools you connect.** When a skill uses an adapter (a CRM, analytics, email, social, a repo, Treg, and so on), it sends that tool the request the skill needs, through the connector or token you set up. Each tool's own privacy policy applies.
 - **Claude.** Skills run inside your Claude session (chat, Cowork or Claude Code), under your agreement with Anthropic.
 
-## What the plugin never does
+## What Artemis never does
 
 - It never sends data anywhere you haven't connected.
-- It never stores marketing data, credentials or personal data in the plugin or on your disk. The session-start hook only prints an instruction into the session.
+- It never stores marketing data, credentials or personal data in the catalog, the plugin or on your disk.
 - It never posts, publishes, sends or contacts anyone without a decision you answered yes.
+
+## The artemis CLI
+
+`artemis eval` and `artemis release` send the eval prompts and the fixture workspace (invented companies, no customer data) to the model provider whose key the maintainer sets, or through the maintainer's own Claude login. Sealed cases are read from outside the repository and their content is never printed or written to a record.
 
 ## The Artemis agent
 

@@ -30,7 +30,7 @@ Quiver Hosted is the only source of marketing truth: positioning, audiences, voi
 
 At the start of every skill run:
 
-1. Call `get_context`. If it errors with "No active context version found", stop and offer to run `/artemis:onboarding`. If the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Sign in to the plugin's own `quiver` connector (https://www.quivergtm.dev/api/mcp, OAuth sign-in with your Quiver account), or add your workspace URL (https://<slug>.quivergtm.dev/api/mcp) as a custom connector, then run `/artemis:onboarding`."
+1. Call `get_context`. If it errors with "No active context version found", stop and offer to run `/artemis:onboarding`. If the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Add Quiver's MCP as a connector in Claude (https://www.quivergtm.dev/api/mcp, OAuth sign-in with your Quiver account, then pick the workspace), then run `/artemis:onboarding`."
 2. Read only the fields the skill declares in `metadata.artemis-reads`. Read only the lists it declares in `metadata.artemis-pulls`. Never fetch the whole store "to be safe".
 3. Pick the audience. If context has an `audiences` map, use the entry named by the `audience` input; if the input is missing and the map has one entry, use that one; if it has several, ask which. If context has no `audiences` map, use `icpDefinition` as the single audience and say so in one line.
 

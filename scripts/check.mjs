@@ -11,6 +11,17 @@ const CONTRACT = [
 const ADAPTER_KEYS = ["artemis-adapter-category", "artemis-adapter-tool", "artemis-adapter-operations", "artemis-adapter-connector"];
 const ALLOWED_TOP = new Set(["name", "description", "metadata"]);
 const FORBIDDEN_CALLS = /\b(apply_context_update|action_proposal|restore_context_version)\s*\(/;
+// Upstream repos a vendored skill may name in artemis-source, and the license file kept at the root for each.
+const UPSTREAM_LICENSES = {
+  "coreyhaines31/marketingskills": "LICENSE.marketingskills",
+  "coreyhaines31/makerskills": "LICENSE.makerskills",
+  "tessak22/devrel-growth-advisor": "LICENSE.devrel-growth-advisor",
+};
+// Skills that must ship a schedule recipe (skills/<name>/schedule.md).
+const SCHEDULED = ["weekly-report", "daily-review", "listening", "ai-visibility", "content-recycle", "decisions"];
+const CADENCES = new Set(["hourly", "daily", "weekly", "weekdays"]);
+const SCHEDULE_SECTIONS = ["## Cadence", "## Prompt", "## Unattended rule", "## Limits"];
+const TIMING_WORDS = /\b(soon|later|for now|phase \d|in a future)\b/i;
 
 const problems = [];
 const skills = loadAll("skills");
@@ -49,6 +60,14 @@ for (const skill of skills) {
     if (typeof meta[key] !== "string") problems.push(`skills/${skill.name}: metadata.${key} missing or not a string`);
   }
   const dir = join(ROOT, "skills", skill.name);
+  if (meta["artemis-source"] !== undefined) {
+    const repo = String(meta["artemis-source"]).split(" ")[0];
+    const license = UPSTREAM_LICENSES[repo];
+    if (!license) problems.push(`skills/${skill.name}: artemis-source names ${repo}, which has no entry in UPSTREAM_LICENSES`);
+    else if (!existsSync(join(ROOT, license))) problems.push(`skills/${skill.name}: ${license} is missing at the repo root`);
+    if (typeof meta["artemis-license"] !== "string") problems.push(`skills/${skill.name}: vendored skill without metadata.artemis-license`);
+  }
+  if (existsSync(join(dir, "schedule.md"))) checkSchedule(skill.name, join(dir, "schedule.md"));
   const refs = existsSync(join(dir, "references")) ? readdirSync(join(dir, "references")) : [];
   if (!refs.some((f) => f.endsWith("template.md"))) problems.push(`skills/${skill.name}: no template`);
   if (!refs.some((f) => f.startsWith("example"))) problems.push(`skills/${skill.name}: no example`);
@@ -74,6 +93,36 @@ for (const skill of skills) {
   if (existsSync(fixtures)) for (const f of readdirSync(fixtures)) json(join(fixtures, f));
 }
 
+for (const name of SCHEDULED) {
+  if (!existsSync(join(ROOT, "skills", name, "schedule.md"))) problems.push(`skills/${name}: no schedule.md (a schedulable skill ships a schedule recipe)`);
+}
+
+/** A schedule recipe: frontmatter naming the skill and a cadence Claude scheduled tasks accept, the four sections, and a prompt that loads the skill and closes the run. */
+function checkSchedule(name, path) {
+  const where = `skills/${name}/schedule.md`;
+  let parsed;
+  try {
+    parsed = frontmatter(path);
+  } catch (err) {
+    return problems.push(`${where}: ${err.message}`);
+  }
+  const { data, body } = parsed;
+  if (data.skill !== name) problems.push(`${where}: skill "${data.skill}" does not match the folder`);
+  if (!CADENCES.has(data.cadence)) problems.push(`${where}: cadence "${data.cadence}" is not one of ${[...CADENCES].join(", ")}`);
+  if (data.host !== "scheduled") problems.push(`${where}: host must be "scheduled"`);
+  for (const heading of SCHEDULE_SECTIONS) if (!body.includes(`\n${heading}\n`)) problems.push(`${where}: no "${heading}" section`);
+  const prompt = /## Prompt\n[\s\S]*?```text\n([\s\S]*?)```/.exec(body)?.[1] ?? "";
+  if (!prompt) problems.push(`${where}: the Prompt section has no \`\`\`text block`);
+  if (!prompt.includes(`get_skill(name: "${name}", host: "scheduled")`)) problems.push(`${where}: the prompt does not load the skill with get_skill(name: "${name}", host: "scheduled")`);
+  if (!prompt.includes("run_finished")) problems.push(`${where}: the prompt does not finish with run_finished`);
+  if (!/carry nothing out/i.test(prompt)) problems.push(`${where}: the prompt does not state the unattended rule (carry nothing out)`);
+  const limits = body.split("## Limits")[1] ?? "";
+  for (const limit of ["one run per hour", "300 seconds", "150,000 characters"]) {
+    if (!limits.includes(limit)) problems.push(`${where}: Limits does not state "${limit}"`);
+  }
+  if (TIMING_WORDS.test(body)) problems.push(`${where}: timing language ("${TIMING_WORDS.exec(body)[0]}")`);
+}
+
 const operations = new Map();
 for (const adapter of adapters) {
   checkCommon(adapter);
@@ -90,8 +139,33 @@ for (const adapter of adapters) {
   operations.set(category, operations.get(category) ?? ops);
 }
 
-for (const file of [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "connectors/quiver.json", "hooks/session-start.json", "package.json", "scripts/skill-groups.json"]) {
+for (const file of [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "connectors/quiver.json", "package.json", "scripts/skill-groups.json"]) {
   json(join(ROOT, file));
+}
+
+// The plugin is a thin shim: skills, adapters and the one fixed Quiver endpoint, no hooks.
+const QUIVER_MCP = "https://www.quivergtm.dev/api/mcp";
+const plugin = json(join(ROOT, ".claude-plugin/plugin.json"));
+if (plugin?.hooks) problems.push(".claude-plugin/plugin.json: the plugin ships no hooks");
+const servers = json(join(ROOT, "connectors/quiver.json"));
+if (servers && (Object.keys(servers).join() !== "quiver" || servers.quiver?.url !== QUIVER_MCP)) {
+  problems.push(`connectors/quiver.json: must hold exactly one server, quiver, at ${QUIVER_MCP}`);
+}
+
+// Every skill sits in a catalog section.
+const groups = json(join(ROOT, "scripts/skill-groups.json"));
+for (const skill of skills) {
+  if (skill.name !== "conventions" && groups && !groups.skills?.[skill.name]) problems.push(`skills/${skill.name}: not in scripts/skill-groups.json`);
+}
+
+// Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md).
+if (existsSync(join(ROOT, "releases"))) {
+  for (const f of readdirSync(join(ROOT, "releases")).filter((f) => f.endsWith(".json"))) {
+    const record = json(join(ROOT, "releases", f));
+    if (record && `${record.sha}.json` !== f) problems.push(`releases/${f}: sha ${record.sha} does not match the file name`);
+    if (record && !/^[0-9a-f]{40}$/.test(String(record.sha))) problems.push(`releases/${f}: sha is not a full commit sha`);
+    if (record?.approval && record.passed !== true) problems.push(`releases/${f}: approved, but the check did not pass`);
+  }
 }
 
 if (problems.length) {

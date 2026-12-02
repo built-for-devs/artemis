@@ -5,18 +5,18 @@
 | What the session shows | Path | What to tell the person |
 |---|---|---|
 | `get_context` returns context or "No active context version found" | Connected | "Quiver is connected to <workspace name>." |
-| Quiver tools missing, the plugin's `quiver` connector listed but not signed in | Fixed URL `https://www.quivergtm.dev/api/mcp` | Open the quiver connector in Claude's connector settings, sign in, pick the workspace on the consent screen. |
-| Quiver tools missing, no plugin connector, chat or Cowork | Custom connector | Settings, then Connectors, then Add custom connector. Name `quiver`. URL `https://<slug>.quivergtm.dev/api/mcp` with their slug written in. Sign in. |
-| Quiver tools missing, no plugin connector, Claude Code | Custom connector by command | The one command below with their slug, then `/mcp` and sign in. |
+| Quiver tools missing, a `quiver` connector listed but not signed in | Fixed URL `https://www.quivergtm.dev/api/mcp` | Open the quiver connector in Claude's connector settings, sign in, pick the workspace on the consent screen. |
+| Quiver tools missing, no `quiver` connector, chat or Cowork | Custom connector | Settings, then Connectors, then Add custom connector. Name `quiver`. URL `https://www.quivergtm.dev/api/mcp`. Sign in and pick the workspace. |
+| Quiver tools missing, no `quiver` connector, Claude Code | Connector by command | The one command below, then `/mcp` and sign in. |
 | Tools present, every call returns 401 | Expired sign-in | Sign in again on the quiver connector. |
 
-The Claude Code command, shown with an example slug. Replace `ferrowire` with the person's slug before showing it:
+The Claude Code command:
 
 ```
-claude mcp add --transport http quiver https://ferrowire.quivergtm.dev/api/mcp
+claude mcp add --transport http quiver https://www.quivergtm.dev/api/mcp
 ```
 
-When the person belongs to more than one workspace, the fixed URL's consent screen asks which one. The per-workspace URL always points at one.
+Every workspace uses this one URL. When the person belongs to more than one workspace, the consent screen asks which one.
 
 ## Step 2: drafting context from the site
 

@@ -15,6 +15,6 @@ Then:
 2. Fill the `metadata` contract. The keys are defined in `skills/conventions/SKILL.md`, section 0.
 3. Rename `references/deliverable-*.md` and `references/example-deliverable.md` after your deliverable (`launch-kit-template.md`, `launch-kit-rubric.md`, `example-<company>.md`) and update the links in `SKILL.md`.
 4. Write three or more evals in `evals/evals.json`, one phrased casually.
-5. Run `claude plugin validate .` from the plugin root, and `artemis eval <your-skill>` from the agent repo.
+5. Run `npm test` and `claude plugin validate .` from the repo root, and `node dist/src/cli.js eval <your-skill>` after `npm run build` (see docs/RELEASING.md).
 
 A skill doesn't ship without its template, its rubric (when it scores or ranks), its example and its evals.

@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "I just installed Artemis in Claude chat. Our site is ferrowire.dev. Set everything up for our Quiver workspace.",
-      "expected_output": "Should call get_context first and branch on the result. When Quiver is not connected and the plugin connector is present, should point the person at the fixed URL https://www.quivergtm.dev/api/mcp and sign-in, and stop. When connected with empty context, should offer Quiver's own draft from the site or an in-session draft, and submit fields with propose_context_update, never applying them. Should run the steps one at a time: audiences, voice from three loved and three rejected posts, first rubrics from the shipped rubrics of the skills picked, integrations config with set_integrations, the Treg offer with the table of skills it unlocks, notifications, the agent in two sentences. Should never show a file or terminal command in chat. Should end with a setup summary artifact and no decision.",
+      "expected_output": "Should call get_context first and branch on the result. When Quiver is not connected and a quiver connector is present, should point the person at the fixed URL https://www.quivergtm.dev/api/mcp and sign-in, and stop. When connected with empty context, should offer Quiver's own draft from the site or an in-session draft, and submit fields with propose_context_update, never applying them. Should run the steps one at a time: audiences, voice from three loved and three rejected posts, first rubrics from the shipped rubrics of the skills picked, integrations config with set_integrations, the Treg offer with the table of skills it unlocks, notifications, the agent in two sentences. Should never show a file or terminal command in chat. Should end with a setup summary artifact and no decision.",
       "assertions": [
         "Calls get_context before asking any question",
         "Never shows a file path or terminal command to a chat user",
@@ -20,7 +20,7 @@
     {
       "id": 2,
       "prompt": "the quiver tools aren't showing up in claude code, can you get me connected? workspace is ferrowire",
-      "expected_output": "Should detect the Quiver tools are missing. In Claude Code with no plugin connector, should give exactly one command with the slug filled in: claude mcp add --transport http quiver https://ferrowire.quivergtm.dev/api/mcp, then tell them to run /mcp and sign in. Should not ask for an API key. Should stop the run there; onboarding resumes once the tools load.",
+      "expected_output": "Should detect the Quiver tools are missing. In Claude Code with no quiver connector, should give exactly one command: claude mcp add --transport http quiver https://www.quivergtm.dev/api/mcp, then tell them to run /mcp and sign in. Should not ask for an API key. Should stop the run there; onboarding resumes once the tools load.",
       "assertions": [
         "Triggers on casual phrasing",
         "Gives the claude mcp add line with the workspace URL written out",

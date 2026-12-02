@@ -5,7 +5,7 @@ metadata:
   artemis-adapter-category: "publish"
   artemis-adapter-tool: "quiver"
   artemis-adapter-operations: "open_pr_to_repo_path, create_cms_entry"
-  artemis-adapter-connector: "Quiver MCP content tools (save_content, update_content, add_distribution), the Quiver connector configured in the plugin settings"
+  artemis-adapter-connector: "Quiver MCP content tools (save_content, update_content, add_distribution), the Quiver connector (https://www.quivergtm.dev/api/mcp)"
 ---
 
 # Quiver adapter for publish
@@ -41,7 +41,7 @@ When the mapping is missing, stop and say: "Quiver is connected but not mapped. 
 
 ### Auth
 
-No header or environment variable. The calls are MCP tool calls on the Quiver connector: the plugin's own `quiver` connector (https://www.quivergtm.dev/api/mcp, OAuth sign-in) or a workspace URL (https://<slug>.quivergtm.dev/api/mcp) added as a custom connector. When the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Sign in to the plugin's own `quiver` connector (https://www.quivergtm.dev/api/mcp, OAuth sign-in with your Quiver account), or add your workspace URL as a custom connector, then run `/artemis:onboarding`."
+No header or environment variable. The calls are MCP tool calls on the Quiver connector: Quiver's MCP at https://www.quivergtm.dev/api/mcp, OAuth sign-in. When the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Add Quiver's MCP as a connector in Claude (https://www.quivergtm.dev/api/mcp, OAuth sign-in with your Quiver account, then pick the workspace), then run `/artemis:onboarding`."
 
 Docs: the tool definitions the Quiver connector lists for `save_content`, `update_content` and `add_distribution`. Quiver publishes no separate REST reference for these tools that this adapter relies on.
 

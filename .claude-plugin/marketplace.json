@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "artemis",
-      "description": "Developer-marketing skills that read and write a Quiver Hosted workspace and end in decisions a person approves.",
+      "description": "Optional Claude Code shim: the Quiver connector plus the Artemis skills. Quiver's MCP is the main way in.",
       "source": "./"
     }
   ]
