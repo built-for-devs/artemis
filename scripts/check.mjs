@@ -76,7 +76,7 @@ for (const skill of skills) {
   if (existsSync(join(dir, "schedule.md"))) checkSchedule(skill.name, join(dir, "schedule.md"));
   const refs = existsSync(join(dir, "references")) ? readdirSync(join(dir, "references")) : [];
   if (!refs.some((f) => f.endsWith("template.md"))) problems.push(`skills/${skill.name}: no template`);
-  if (!refs.some((f) => f.startsWith("example"))) problems.push(`skills/${skill.name}: no example`);
+  if (!refs.some((f) => f.startsWith("example-"))) problems.push(`skills/${skill.name}: no example (references/example-*.md, the only files Quiver treats as examples)`);
   const outputTypes = String(meta["artemis-output-type"] ?? "none").split(",").map((s) => s.trim()).filter((s) => s && s !== "none");
   const rubricTypes = refs
     .filter((f) => f.endsWith("-rubric.md"))

@@ -64,4 +64,34 @@ describe("output-type rule", () => {
   it("returns an empty section when there is no Output heading", () => {
     expect(outputSection("# Skill\n\n## Method\n\ntext\n")).toBe("");
   });
+
+  it("fails a section with two save_artifact calls when one names no output_type, even in a single-type skill", () => {
+    const body = skill('- The plan: `save_artifact(type: "other", output_type: "plan")`. The playbook: `save_artifact(type: "other", title: "Playbook")`.');
+    expect(outputTypeProblems(body, ["plan"])).toEqual(["Output has 2 save_artifact calls, and a save_artifact call passes no output_type"]);
+  });
+
+  it("reads a save_artifact call whose arguments span several lines", () => {
+    const body = skill(
+      ["- **Becomes.**", "", "  ```", "  save_artifact({", '    "type": "other",', '    "title": "Page",', '    "output_type": "page"', "  })", "  ```"].join("\n")
+    );
+    expect(outputTypeProblems(body, TWO)).toEqual([]);
+    const [call] = artifactCalls(outputSection(body));
+    expect(call?.withArgs).toBe(true);
+    expect(call?.span).toContain('"output_type": "page"');
+  });
+
+  it("fails a multi-line save_artifact call with no output_type", () => {
+    const body = skill(["- **Becomes.**", "  save_artifact({", '    "type": "other"', "  })"].join("\n"));
+    expect(outputTypeProblems(body, TWO)).toEqual(["the skill declares 2 output types, and a save_artifact call passes no output_type"]);
+  });
+
+  it("lets a bare update_artifact mention take its type from the next sentence", () => {
+    const body = skill('- **Becomes.** `save_artifact(type: "other", output_type: "page")`. A same-day rerun uses `update_artifact`. It passes `output_type: "page"`.');
+    expect(outputTypeProblems(body, TWO)).toEqual([]);
+  });
+
+  it("does not let a bare update_artifact mention take a type from two sentences on", () => {
+    const body = skill('- **Becomes.** A same-day rerun uses `update_artifact`. Nothing else changes. The page passes `output_type: "page"`.');
+    expect(outputTypeProblems(body, TWO)).toEqual(["the skill declares 2 output types, and a update_artifact call passes no output_type"]);
+  });
 });
