@@ -195,7 +195,7 @@ export class FakeQuiver {
         },
       },
       answer_decision: {
-        description: 'Answer a pending decision for the person in this session. answer: { choice: "yes" | "no" } for yes_no; { choice: "pick", text: <option key> } for pick_one; { choice: "text", text: <reply> } for answer; { choice: "yes_with_changes", note: <what to change> } on any type. Members only — the agent key cannot answer.',
+        description: 'Answer a pending decision for the person in this session. answer: { choice: "yes" | "no" } for yes_no; { choice: "pick", text: <option key> } for pick_one; { choice: "text", text: <reply> } for answer; { choice: "yes_with_changes", note: <what to change> } on any type. Members only, the agent key cannot answer.',
         input: z.object({ id: z.string(), answer: z.object({ choice: z.string(), text: z.string().optional(), note: z.string().optional() }) }),
         handler: write("answer_decision", (a) => {
           if (!personOf(this.ws.settings)) fail("The agent key cannot answer a decision. A workspace member answers it.");
@@ -295,7 +295,7 @@ export class FakeQuiver {
             .map(summarizeRun),
       },
       last_seen: {
-        description: "The most recent dedupe key recorded for a source (change SHAs, mention ids, research sources), and — when keys are given — which of them were already seen.",
+        description: "The most recent dedupe key recorded for a source (change SHAs, mention ids, research sources), and, when keys are given, which of them were already seen.",
         input: z.object({ source: z.string(), keys: z.array(z.string().min(1).max(500)).max(500).optional() }),
         handler: (a) => {
           const s = source(a);

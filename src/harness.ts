@@ -44,6 +44,8 @@ export function gatewayHarness(opts: GatewayHarnessOptions): Harness {
 
 export interface ClaudeCodeHarnessOptions {
   fixtureDir?: string;
+  /** The catalog to evaluate (a folder with skills/ and .claude-plugin/); release passes the repo root. */
+  pluginDir?: string;
   model?: string;
   graderModel?: string;
   maxTurns?: number;
@@ -60,6 +62,7 @@ export function claudeCodeHarness(opts: ClaudeCodeHarnessOptions = {}): Harness 
     const { join } = await import("node:path");
     const options = cc.defaultOptions({
       ...(opts.fixtureDir ? { fixtureDir: opts.fixtureDir } : {}),
+      ...(opts.pluginDir ? { pluginDir: opts.pluginDir } : {}),
       ...(opts.model ? { model: opts.model } : {}),
       ...(opts.graderModel ? { graderModel: opts.graderModel } : {}),
       ...(opts.maxTurns ? { maxTurns: opts.maxTurns } : {}),

@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -9,6 +9,7 @@ import { readRecord, writeRecord } from "../src/release/record.ts";
 import { factoryFor, FIXTURE_WORKSPACE, makeConfig, PLUGIN, ScriptedAdapter, text, toolCall } from "./helpers.ts";
 
 const SHA = "f".repeat(40);
+const TREES: Record<string, string> = { skills: "1".repeat(40), adapters: "2".repeat(40), fixtures: "3".repeat(40) };
 const PLUGIN_ROOT = join(PLUGIN.skills, "..");
 
 /** A model that calls get_context once, answers, and passes every assertion when graded. */
@@ -37,7 +38,7 @@ function harnessDeps(over: Partial<ProgramDeps> = {}): { deps: ProgramDeps; line
       env: { ARTEMIS_SKILLS_DIR: PLUGIN_ROOT },
       config: async () => makeConfig(),
       adapterFactory: factoryFor(passingAdapter()),
-      git: { head: () => SHA, dirty: () => [], root: () => root },
+      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null },
       ...over,
     },
   };
@@ -89,17 +90,31 @@ describe("artemis eval", () => {
   });
 });
 
+/** A repo root holding the test plugin's skills and adapters and the fixture workspace, as release reads them. */
+function releaseDeps(over: Partial<ProgramDeps> = {}): { deps: ProgramDeps; lines: string[]; root: string } {
+  const made = harnessDeps(over);
+  cpSync(PLUGIN.skills, join(made.root, "skills"), { recursive: true });
+  cpSync(PLUGIN.adapters, join(made.root, "adapters"), { recursive: true });
+  cpSync(FIXTURE_WORKSPACE, join(made.root, "fixtures", "workspace"), { recursive: true });
+  return { ...made, deps: { ...made.deps, env: {}, ...over } };
+}
+
+function sealedFileWith(cases: unknown[]): string {
+  const file = join(mkdtempSync(join(tmpdir(), "artemis-sealed-")), "cases.json");
+  writeFileSync(file, JSON.stringify(cases));
+  return file;
+}
+
 describe("artemis release, status and approve", () => {
   it("writes the record for HEAD, then approve stores the approval in it", async () => {
-    const { deps, lines, root } = harnessDeps();
-    const sealed = join(mkdtempSync(join(tmpdir(), "artemis-sealed-")), "cases.json");
-    writeFileSync(sealed, JSON.stringify([{ skill: "demo-report", prompt: "SECRET weekly numbers", assertions: ["SECRET assertion"] }]));
-    const code = await main(["release", "--k", "1", "--sealed", sealed, "--fixtures", FIXTURE_WORKSPACE], deps);
+    const { deps, lines, root } = releaseDeps();
+    const sealed = sealedFileWith([{ skill: "demo-report", prompt: "SECRET weekly numbers", assertions: ["SECRET assertion"] }]);
+    const code = await main(["release", "--sealed", sealed], deps);
     expect(code).toBe(0);
-    expect(lines).toContain("sealed 1: 1/1");
+    expect(lines).toContain("sealed 1: 3/3");
     expect(lines.join("\n")).not.toContain("SECRET");
     const record = readRecord(join(root, "releases"), SHA)!;
-    expect(record).toMatchObject({ passed: true, scope: "all", k: 1, harness: "gateway" });
+    expect(record).toMatchObject({ passed: true, scope: "all", k: 3, harness: "gateway", trees: TREES });
     expect(Object.keys(record.skills)).toEqual(["demo-post", "demo-report"]);
 
     expect(await main(["release", "status", SHA.slice(0, 8)], deps)).toBe(1);
@@ -108,6 +123,11 @@ describe("artemis release, status and approve", () => {
     expect(lines.at(-1)).toBe(`approved ${SHA} by Tessa; commit releases/${SHA}.json`);
     expect(await main(["release", "status", SHA], deps)).toBe(0);
     expect(lines.at(-1)).toMatch(/approved by Tessa at .*; ships$/);
+    expect(await main(["verify", SHA.slice(0, 10)], deps)).toBe(0);
+    expect(lines.at(-1)).toBe(`${SHA}: verified`);
+    const moved = { ...deps, git: { ...deps.git!, tree: (_r: string, p: string) => (p === "skills" ? "9".repeat(40) : TREES[p] ?? null) } };
+    expect(await main(["verify", SHA], moved)).toBe(1);
+    expect(lines.join("\n")).toMatch(/skills tree/);
     expect(await main(["approve", SHA, "--by", "Other"], deps)).toBe(1);
     expect(lines.at(-1)).toMatch(/already approved by Tessa/);
     expect(await main(["approve", SHA, "--by", "Other", "--force"], deps)).toBe(0);
@@ -115,18 +135,40 @@ describe("artemis release, status and approve", () => {
   });
 
   it("reads sealed cases from ARTEMIS_SEALED_CASES, narrows with --skills, and refuses without sealed cases", async () => {
-    const { deps, lines, root } = harnessDeps();
+    const { deps, lines, root } = releaseDeps();
     expect(await main(["release"], deps)).toBe(1);
     expect(lines.at(-1)).toMatch(/no sealed cases/);
-    const sealed = join(mkdtempSync(join(tmpdir(), "artemis-sealed-")), "cases.json");
-    writeFileSync(sealed, JSON.stringify([{ skill: "demo-post", prompt: "p", assertions: ["a"] }]));
-    const env = { ARTEMIS_SKILLS_DIR: PLUGIN_ROOT, ARTEMIS_SEALED_CASES: sealed };
-    expect(await main(["release", "--k", "1", "--skills", "demo-report", "--fixtures", FIXTURE_WORKSPACE], { ...deps, env })).toBe(0);
+    const sealed = sealedFileWith([{ skill: "demo-post", prompt: "p", assertions: ["a"] }]);
+    expect(await main(["release", "--skills", "demo-report"], { ...deps, env: { ARTEMIS_SEALED_CASES: sealed } })).toBe(0);
     expect(readRecord(join(root, "releases"), SHA)!.scope).toEqual(["demo-report"]);
     expect(await main(["approve", SHA, "--by", "Tessa"], deps)).toBe(1);
     expect(lines.at(-1)).toMatch(/covers only demo-report/);
     expect(await main(["release", "--k", "0", "--sealed", sealed], deps)).toBe(1);
     expect(lines.at(-1)).toMatch(/--k must be a positive integer/);
+    expect(await main(["release", "--k", "2", "--sealed", sealed], deps)).toBe(1);
+    expect(lines.at(-1)).toMatch(/at least 3/);
+  });
+
+  it("release refuses any override of the evaluated tree", async () => {
+    const sealed = sealedFileWith([{ skill: "demo-post", prompt: "p", assertions: ["a"] }]);
+    for (const env of [{ ARTEMIS_SKILLS_DIR: PLUGIN_ROOT }, { ARTEMIS_PLUGIN_DIR: PLUGIN_ROOT }]) {
+      const { deps, lines } = releaseDeps({ env });
+      expect(await main(["release", "--sealed", sealed], deps)).toBe(1);
+      expect(lines.at(-1)).toMatch(/refuses .*ARTEMIS_(SKILLS|PLUGIN)_DIR/);
+    }
+    const { deps, lines } = releaseDeps();
+    expect(await main(["release", "--sealed", sealed, "--fixtures", FIXTURE_WORKSPACE], deps)).toBe(1);
+    expect(lines.join("\n")).toMatch(/unknown option '--fixtures'/);
+    const other = releaseDeps();
+    const elsewhere = { ...other.deps, git: { ...other.deps.git!, root: () => "/somewhere/else" } };
+    expect(await main(["release", "--sealed", sealed], elsewhere)).toBe(1);
+    expect(other.lines.at(-1)).toMatch(/not the git root/);
+  });
+
+  it("verify fails for an unknown or unapproved sha", async () => {
+    const { deps, lines } = releaseDeps();
+    expect(await main(["verify", "1234567"], deps)).toBe(1);
+    expect(lines.at(-1)).toMatch(/no release record/);
   });
 
   it("status of an unknown sha says not checked", async () => {
@@ -134,7 +176,7 @@ describe("artemis release, status and approve", () => {
     expect(await main(["release", "status", "1234567"], deps)).toBe(1);
     expect(lines.at(-1)).toBe("1234567: not checked, not approved");
     writeRecord(join(root, "releases"), {
-      sha: SHA, created_at: "t", k: 1, harness: "gateway", scope: "all", models: [], tokens: { input: 0, output: 0 }, cost_usd: 0,
+      sha: SHA, created_at: "t", k: 3, harness: "gateway", scope: "all", trees: TREES as { skills: string; adapters: string; fixtures: string }, models: [], tokens: { input: 0, output: 0 }, cost_usd: 0,
       skills: {}, sealed: { count: 0, cases: {}, passed: true }, passed: false,
     });
     expect(await main(["release", "status", SHA], deps)).toBe(1);

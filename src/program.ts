@@ -1,5 +1,6 @@
 // The `artemis` command tree: eval, release (and release status), approve. Built from
 // injectable dependencies so tests can drive it with a fake gateway and a fake git.
+import { realpathSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { Command } from "commander";
 import { loadConfig, type ArtemisConfig } from "./config.ts";
@@ -9,7 +10,8 @@ import type { AdapterFactory } from "./gateway/index.ts";
 import { claudeCodeHarness, gatewayHarness, HARNESSES, type Harness, type HarnessName } from "./harness.ts";
 import { packageRoot } from "./paths.ts";
 import { realGit, type Git } from "./release/git.ts";
-import { approve, formatStatus, readRecord, resolveSha } from "./release/record.ts";
+import { approve, formatStatus, isApproved, readRecord, resolveSha } from "./release/record.ts";
+import { verify } from "./release/verify.ts";
 import { release } from "./release/run.ts";
 import { loadSealedCases } from "./release/sealed.ts";
 import { listSkills, resolvePluginPaths } from "./skills/loader.ts";
@@ -23,8 +25,19 @@ export interface ProgramDeps {
   /** Gateway provider adapters (tests pass a fake; default calls the real providers). */
   adapterFactory?: AdapterFactory;
   /** Replaces the Claude Code harness (tests). */
-  claudeCode?: (print?: (line: string) => void) => Harness;
+  claudeCode?: (print?: (line: string) => void, pluginDir?: string) => Harness;
 }
+
+/** Environment variables that point eval at another catalog; a release refuses all of them. */
+const TREE_OVERRIDES = ["ARTEMIS_SKILLS_DIR", "ARTEMIS_PLUGIN_DIR"] as const;
+
+const real = (path: string): string => {
+  try {
+    return realpathSync(path);
+  } catch {
+    return resolve(path);
+  }
+};
 
 function harnessName(value: string): HarnessName {
   if (!(HARNESSES as readonly string[]).includes(value)) throw new ConfigError(`--harness must be ${HARNESSES.join(" or ")}`);
@@ -54,19 +67,21 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
 
   const config = (): Promise<ArtemisConfig> => (deps.config ?? ((p?: string) => loadConfig(p, env)))(program.opts<{ config?: string }>().config);
 
-  const makeHarness = async (name: HarnessName, fixtures: string, print?: (line: string) => void, onGateway?: boolean): Promise<Harness> => {
-    if (name === "claude-code") return deps.claudeCode ? deps.claudeCode(print) : claudeCodeHarness({ fixtureDir: fixtures, ...(print ? { print } : {}) });
+  const makeHarness = async (name: HarnessName, fixtures: string, print?: (line: string) => void, onGateway?: boolean, pluginRoot?: string): Promise<Harness> => {
+    if (name === "claude-code") {
+      return deps.claudeCode ? deps.claudeCode(print, pluginRoot) : claudeCodeHarness({ fixtureDir: fixtures, ...(pluginRoot ? { pluginDir: pluginRoot } : {}), ...(print ? { print } : {}) });
+    }
     return gatewayHarness({
       config: await config(),
       fixtureDir: fixtures,
-      plugin,
+      plugin: pluginRoot ? resolvePluginPaths(pluginRoot) : plugin,
       ...(deps.adapterFactory ? { adapterFactory: deps.adapterFactory } : {}),
       ...(onGateway ? { onResult: (r) => out(formatEvalResult(r)) } : {}),
     });
   };
 
-  const skillNames = async (all: boolean | undefined, one: string | undefined, list?: string): Promise<string[]> => {
-    const every = (await listSkills(plugin)).filter((n) => n !== "conventions");
+  const skillNames = async (all: boolean | undefined, one: string | undefined, list?: string, from = plugin): Promise<string[]> => {
+    const every = (await listSkills(from)).filter((n) => n !== "conventions");
     const picked = all ? every : list ? list.split(",").map((s) => s.trim()).filter(Boolean) : one ? [one] : [];
     for (const n of picked) if (!every.includes(n)) throw new ConfigError(`unknown skill ${n}`);
     return picked;
@@ -107,18 +122,23 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
     .option("--k <n>", "runs per case; a case passes only when every run passes", "3")
     .option("--sealed <path>", "sealed cases file or folder outside the repo (default $ARTEMIS_SEALED_CASES)")
     .option("--harness <name>", "gateway (model keys) or claude-code (your Claude login)", "gateway")
-    .option("--skills <list>", "comma-separated skills; a narrowed record cannot be approved")
-    .option("--fixtures <dir>", "fixture workspace", defaultFixtures)
-    .action(async (opts: { k: string; sealed?: string; harness: string; skills?: string; fixtures: string }) => {
+    .option("--skills <list>", "comma-separated skills; a narrowed record cannot be approved or committed")
+    .option("--force", "replace a full or approved record for this commit")
+    .action(async (opts: { k: string; sealed?: string; harness: string; skills?: string; force?: boolean }) => {
+      // A release evaluates exactly this repo at HEAD: no other catalog, plugin or fixture folder.
+      for (const name of TREE_OVERRIDES) {
+        if (env[name]) throw new ConfigError(`release refuses ${name}: it evaluates the skills/, adapters/ and fixtures/ of this repo at HEAD. Unset it.`);
+      }
       const git = deps.git ?? realGit(root);
+      if (real(git.root()) !== real(root)) throw new ConfigError(`${root} is not the git root (${git.root()}); run artemis release from the artemis repo`);
       const k = positiveInt(opts.k, "k");
       const name = harnessName(opts.harness);
       const sealedPath = opts.sealed ?? env["ARTEMIS_SEALED_CASES"];
       if (!sealedPath) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
       const sealed = loadSealedCases(sealedPath, git.root());
-      const skills = await skillNames(!opts.skills, undefined, opts.skills);
-      const harness = await makeHarness(name, resolve(opts.fixtures));
-      const record = await release({ git, harness, harnessName: name, skills, scope: opts.skills ? skills : "all", sealed, k, recordsDir, out });
+      const skills = await skillNames(!opts.skills, undefined, opts.skills, resolvePluginPaths(root));
+      const harness = await makeHarness(name, defaultFixtures, undefined, false, root);
+      const record = await release({ git, harness, harnessName: name, skills, scope: opts.skills ? skills : "all", sealed, k, recordsDir, out, ...(opts.force ? { force: true } : {}) });
       process.exitCode = record.passed ? 0 : 1;
     });
 
@@ -136,7 +156,25 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       }
       const record = readRecord(recordsDir, sha);
       out(formatStatus(record, sha));
-      process.exitCode = record?.passed && record.scope === "all" && record.approval ? 0 : 1;
+      process.exitCode = isApproved(recordsDir, sha) ? 0 : 1;
+    });
+
+  program
+    .command("verify <sha>")
+    .description("exit 0 only when the commit's record passed every rule, is approved for that same sha, and matches the commit's trees")
+    .action((ref: string) => {
+      let sha = ref;
+      try {
+        sha = resolveSha(recordsDir, ref);
+      } catch (err) {
+        out(`${ref}: ${errorMessage(err)}`);
+        process.exitCode = 1;
+        return;
+      }
+      const verdict = verify(recordsDir, sha, deps.git ?? realGit(root));
+      for (const p of verdict.problems) out(`${sha}: ${p}`);
+      out(verdict.ok ? `${sha}: verified` : `${sha}: not verified`);
+      process.exitCode = verdict.ok ? 0 : 1;
     });
 
   program

@@ -3,39 +3,36 @@
 // Hosted only when both are present for the same sha.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { z } from "zod";
 import { ConfigError } from "../errors.ts";
+import { recordProblems } from "./rules.ts";
+import { ReleaseRecordSchema, SHA, type ReleaseRecord, type ReleaseRecordInput } from "./schema.ts";
 
-const SHA = /^[0-9a-f]{40}$/;
-
-export const ApprovalSchema = z.object({ by: z.string().min(1), at: z.string().min(1) });
-
-export const ReleaseRecordSchema = z.object({
-  sha: z.string().regex(SHA, "sha must be a full 40-character commit id"),
-  created_at: z.string(),
-  k: z.number().int().positive(),
-  harness: z.enum(["gateway", "claude-code"]),
-  /** "all" for a full release; a list when --skills narrowed it (such a record cannot be approved). */
-  scope: z.union([z.literal("all"), z.array(z.string())]),
-  models: z.array(z.string()),
-  tokens: z.object({ input: z.number().int().nonnegative(), output: z.number().int().nonnegative() }),
-  cost_usd: z.number().nonnegative(),
-  /** Per skill: case id to runs passed (out of k), and whether every case passed every run. */
-  skills: z.record(z.string(), z.object({ passed: z.boolean(), cases: z.record(z.string(), z.number().int().nonnegative()) })),
-  /** Sealed case number to runs passed. Numbers and counts only, never case content. */
-  sealed: z.object({ count: z.number().int().nonnegative(), cases: z.record(z.string(), z.number().int().nonnegative()), passed: z.boolean() }),
-  passed: z.boolean(),
-  approval: ApprovalSchema.nullable().default(null),
-});
-export type ReleaseRecord = z.output<typeof ReleaseRecordSchema>;
-export type ReleaseRecordInput = z.input<typeof ReleaseRecordSchema>;
+export { ApprovalSchema, MIN_K, ReleaseRecordSchema, TreesSchema, type ReleaseRecord, type ReleaseRecordInput } from "./schema.ts";
 
 export function recordPath(dir: string, sha: string): string {
   return join(dir, `${sha}.json`);
 }
 
-export function writeRecord(dir: string, record: ReleaseRecordInput): ReleaseRecord {
+export interface WriteOptions {
+  /** Replace a full or approved record for the same sha. */
+  force?: boolean;
+}
+
+/** Writes the record. A full (scope "all") or approved record on disk is replaced only with force. */
+export function writeRecord(dir: string, record: ReleaseRecordInput, opts: WriteOptions = {}): ReleaseRecord {
   const parsed = ReleaseRecordSchema.parse(record);
+  const file = recordPath(dir, parsed.sha);
+  if (existsSync(file) && !opts.force) {
+    let existing: { scope?: unknown; approval?: unknown } = {};
+    try {
+      existing = JSON.parse(readFileSync(file, "utf8")) as typeof existing;
+    } catch {
+      existing = { scope: "all" };
+    }
+    if (existing.scope === "all" || existing.approval) {
+      throw new ConfigError(`${parsed.sha} already has a record${existing.approval ? " with an approval" : ""} in ${file}; pass --force to replace it`);
+    }
+  }
   mkdirSync(dir, { recursive: true });
   writeFileSync(recordPath(dir, parsed.sha), `${JSON.stringify(parsed, null, 2)}\n`);
   return parsed;
@@ -78,15 +75,20 @@ export function approve(dir: string, ref: string, opts: ApproveOptions): Release
   if (record.approval && !opts.force) {
     throw new ConfigError(`${sha} is already approved by ${record.approval.by} at ${record.approval.at}; pass --force to replace it`);
   }
-  return writeRecord(dir, { ...record, approval: { by, at: (opts.now ?? (() => new Date()))().toISOString() } });
+  return writeRecord(dir, { ...record, approval: { sha, by, at: (opts.now ?? (() => new Date()))().toISOString() } }, { force: true });
 }
 
-/** True only when the check record and the approval both exist for this exact sha, and the check passed. */
+/**
+ * True only when the check record and the approval both exist for this exact sha and every
+ * release rule holds (see recordProblems in verify.ts).
+ */
 export function isApproved(dir: string, sha: string): boolean {
   if (!SHA.test(sha)) return false;
+  const file = recordPath(dir, sha);
+  if (!existsSync(file)) return false;
   try {
-    const record = readRecord(dir, sha);
-    return Boolean(record && record.sha === sha && record.passed && record.scope === "all" && record.approval?.by);
+    const raw: unknown = JSON.parse(readFileSync(file, "utf8"));
+    return recordProblems(raw, sha).length === 0 && Boolean((raw as { approval?: unknown }).approval);
   } catch {
     return false;
   }

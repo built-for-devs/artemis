@@ -139,18 +139,31 @@ node dist/src/cli.js release --k 3
 
 | Flag | Default | |
 |---|---|---|
-| `--k <n>` | `3` | runs per case; a case passes only when all k pass |
+| `--k <n>` | `3` | runs per case, at least 3; a case passes only when all k pass |
 | `--sealed <path>` | `$ARTEMIS_SEALED_CASES` | required |
 | `--harness <name>` | `gateway` | or `claude-code` |
-| `--skills a,b` | every skill | narrows the run; a narrowed record cannot be approved |
-| `--fixtures <dir>` | `fixtures/workspace` | the workspace the fake Quiver serves |
+| `--skills a,b` | every skill | narrows the run for a local look; a narrowed record cannot be approved, and `npm run check` rejects it if committed |
+| `--force` | off | replace a full or approved record for the same commit |
 
 It prints one line per skill (case id and runs passed), one line per sealed case, then the
 total receipt, and writes `releases/<sha>.json` for `git rev-parse HEAD`. It exits 1 when any
 case failed any run; the record is written either way, with `"passed": false`.
 
-Uncommitted changes outside `releases/` stop it before any model call, so the record always
-describes a commit.
+A release evaluates exactly this repository at HEAD, and refuses before any model call when it
+cannot prove that:
+
+- Uncommitted or untracked changes outside `releases/` stop it.
+- Untracked or ignored files inside `skills/`, `adapters/` or `fixtures/` stop it, because the
+  evals would read files the commit does not hold.
+- `ARTEMIS_SKILLS_DIR` and `ARTEMIS_PLUGIN_DIR` stop it (unset them; they are for `eval` only),
+  and it has no `--fixtures` flag: it always reads `skills/`, `adapters/` and
+  `fixtures/workspace/` of the repo it runs in, which must be the git root.
+- `--k` below 3 stops it.
+
+The record stores `trees`: the git tree ids of `skills/`, `adapters/` and `fixtures/` at that
+commit (`git rev-parse <sha>:skills` and so on). `artemis verify` compares them with the commit,
+so a record cannot be moved onto a tree it did not check. A second run for the same commit
+refuses to replace a full or approved record unless `--force` is passed.
 
 ## Approve and commit
 
@@ -166,9 +179,19 @@ git commit -m "chore: release record for ${sha:0:7}"
 
 `approve` accepts a unique prefix of at least seven characters. It refuses a sha with no
 record, a failed record and a record made with `--skills`, and it refuses to replace an
-existing approval unless `--force` is passed. `release status <sha>` exits 0 only when the
-commit is checked, passed and approved, so a deploy script can gate on it:
+existing approval unless `--force` is passed. The approval names the sha it approves.
+
+## Verify before pinning
+
+`artemis verify <sha>` is the two-key gate. It exits 0 only when the record for that exact sha
+passed every rule (scope `"all"`, k of at least 3, every skill case and every sealed case passed
+every run), carries an approval with a name for the same sha, and its tree ids match that
+commit in this clone. Otherwise it prints each problem and exits 1.
 
 ```sh
-node dist/src/cli.js release status "$sha" && echo "ships"
+node dist/src/cli.js verify "$sha"
 ```
+
+Quiver's `skills/PINNED_VERSION` may only move to a sha that `artemis verify` accepts.
+`npm run check` applies the same rules to every committed record and runs `verify` on every
+approved one, so CI fails on a record that breaks them (CI checks out full history for this).

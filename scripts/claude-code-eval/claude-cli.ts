@@ -9,17 +9,40 @@ export interface ClaudeRun {
 }
 
 export interface ClaudeRunOptions {
+  /** Flags only. Prompts never go in argv, where other processes can read them. */
   args: string[];
   cwd: string;
-  /** Written to stdin (the prompt when it is not in args); stdin is closed either way. */
+  /** Written to stdin: the prompt. stdin is closed either way. */
   stdin?: string;
   timeoutMs: number;
   bin?: string;
+  /** The child's environment; defaults to childEnv(process.env). */
+  env?: Record<string, string | undefined>;
+}
+
+/**
+ * Variables the `claude` child may see: what it needs to find its login, its config and the
+ * network. Model API keys, tokens and ARTEMIS_* settings (the sealed-case path among them) are
+ * never passed, so a run uses the maintainer's Claude login and cannot read them.
+ */
+export const CHILD_ENV_ALLOW = [
+  "PATH", "HOME", "USER", "LOGNAME", "SHELL", "TMPDIR", "TMP", "TEMP", "LANG", "LC_ALL", "LC_CTYPE", "TERM", "TZ",
+  "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy", "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE",
+  "CLAUDE_CONFIG_DIR", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "SystemRoot", "APPDATA", "LOCALAPPDATA", "USERPROFILE",
+] as const;
+
+export function childEnv(env: Record<string, string | undefined>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const name of CHILD_ENV_ALLOW) {
+    const value = env[name];
+    if (value !== undefined) out[name] = value;
+  }
+  return out;
 }
 
 export function runClaude(opts: ClaudeRunOptions): Promise<ClaudeRun> {
   return new Promise((resolve, reject) => {
-    const child = spawn(opts.bin ?? process.env["CLAUDE_BIN"] ?? "claude", opts.args, { cwd: opts.cwd, stdio: ["pipe", "pipe", "pipe"], env: process.env });
+    const child = spawn(opts.bin ?? process.env["CLAUDE_BIN"] ?? "claude", opts.args, { cwd: opts.cwd, stdio: ["pipe", "pipe", "pipe"], env: opts.env ?? childEnv(process.env) });
     let stdout = "";
     let stderr = "";
     let timedOut = false;

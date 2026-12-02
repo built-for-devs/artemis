@@ -208,6 +208,31 @@ export async function prepare(skill: string, c: EvalCase, opts: Options, base: W
   return { workspace, prompt: overlay ? stripFixtureNote(c.prompt) : c.prompt, treg, sources: SOURCE_KINDS.filter((k) => on[k]), overlay: Boolean(overlay), synth: synth?.describes_company ? synth : null };
 }
 
+/** Built-in tools an eval run may use: Skill to load the skill, Read for its references. No Bash, no writes. */
+export const RUN_TOOLS = "Skill,Read";
+
+/** Flags for one eval run. The prompt goes on stdin, never here. */
+export function runArgs(opts: Options, prep: Pick<Prepared, "treg" | "sources">, skill: string, mcpConfig: string): string[] {
+  return [
+    "-p",
+    "--plugin-dir", opts.pluginDir,
+    "--mcp-config", mcpConfig,
+    "--strict-mcp-config",
+    // Only the plugin under test: no user/project settings, plugins, skills or MCP servers.
+    "--setting-sources", "",
+    ...(opts.hooks ? [] : ["--settings", JSON.stringify({ disableAllHooks: true })]),
+    "--tools", RUN_TOOLS,
+    "--disallowedTools", "Bash",
+    "--output-format", "stream-json",
+    "--verbose",
+    "--permission-mode", "bypassPermissions",
+    "--max-turns", String(opts.maxTurns),
+    "--no-session-persistence",
+    "--append-system-prompt", runSystemPrompt(skill, prep.treg, prep.sources),
+    ...(opts.model ? ["--model", opts.model] : []),
+  ];
+}
+
 export async function runEval(skill: string, c: EvalCase, opts: Options, prep: Prepared): Promise<EvalRecord> {
   const started = Date.now();
   const work = mkdtempSync(join(tmpdir(), `artemis-cc-eval-${skill}-${c.id}-`));
@@ -229,23 +254,8 @@ export async function runEval(skill: string, c: EvalCase, opts: Options, prep: P
   );
   const base: EvalRecord = { skill, id: c.id, prompt: prep.prompt, status: "error", fixture: { overlay: prep.overlay, synth: Boolean(prep.synth), treg: prep.treg, sources: prep.sources }, durationMs: 0, finalText: "", quiverCalls: [], otherToolUses: [], results: [] };
   try {
-    const args = [
-      "-p", prep.prompt,
-      "--plugin-dir", opts.pluginDir,
-      "--mcp-config", mcpConfig,
-      "--strict-mcp-config",
-      // Only the plugin under test: no user/project settings, plugins, skills or MCP servers.
-      "--setting-sources", "",
-      ...(opts.hooks ? [] : ["--settings", JSON.stringify({ disableAllHooks: true })]),
-      "--output-format", "stream-json",
-      "--verbose",
-      "--permission-mode", "bypassPermissions",
-      "--max-turns", String(opts.maxTurns),
-      "--no-session-persistence",
-      "--append-system-prompt", runSystemPrompt(skill, prep.treg, prep.sources),
-      ...(opts.model ? ["--model", opts.model] : []),
-    ];
-    const run = await runClaude({ args, cwd, timeoutMs: opts.runTimeoutMs });
+    const args = runArgs(opts, prep, skill, mcpConfig);
+    const run = await runClaude({ args, cwd, stdin: prep.prompt, timeoutMs: opts.runTimeoutMs });
     const stream = parseStream(run.stdout);
     const calls = readCalls(callLog);
     const subtype = String(stream.result?.["subtype"] ?? (run.timedOut ? "timeout" : "no_result"));

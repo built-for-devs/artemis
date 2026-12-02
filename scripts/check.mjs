@@ -180,13 +180,23 @@ for (const top of ["skills", "adapters"]) {
   }
 }
 
-// Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md).
+// Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md). Every
+// record must meet the release rules (src/release/rules.ts); an approved record must also pass
+// `artemis verify`: approval for the same sha, and tree ids matching that commit in this clone.
 if (existsSync(join(ROOT, "releases"))) {
+  const { recordProblems } = await import("../src/release/rules.ts");
+  const { verify } = await import("../src/release/verify.ts");
+  const { realGit } = await import("../src/release/git.ts");
   for (const f of readdirSync(join(ROOT, "releases")).filter((f) => f.endsWith(".json"))) {
     const record = json(join(ROOT, "releases", f));
-    if (record && `${record.sha}.json` !== f) problems.push(`releases/${f}: sha ${record.sha} does not match the file name`);
-    if (record && !/^[0-9a-f]{40}$/.test(String(record.sha))) problems.push(`releases/${f}: sha is not a full commit sha`);
-    if (record?.approval && record.passed !== true) problems.push(`releases/${f}: approved, but the check did not pass`);
+    if (!record) continue;
+    const fileSha = f.slice(0, -".json".length);
+    const broken = recordProblems(record, fileSha);
+    for (const p of broken) problems.push(`releases/${f}: ${p}`);
+    if (record.approval && broken.length === 0) {
+      const verdict = verify(join(ROOT, "releases"), fileSha, realGit(ROOT));
+      for (const p of verdict.problems) problems.push(`releases/${f}: artemis verify: ${p}`);
+    }
   }
 }
 

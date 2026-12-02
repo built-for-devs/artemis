@@ -22,7 +22,7 @@
     "artemis": "dist/src/cli.js"
   },
   "scripts": {
-    "check": "node scripts/check.mjs",
+    "check": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/check.mjs",
     "catalog": "node scripts/catalog.mjs",
     "catalog:check": "node scripts/catalog.mjs --check",
     "validate": "claude plugin validate .",
@@ -49,6 +49,6 @@
     "yaml": "^2.8.1"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   }
 }

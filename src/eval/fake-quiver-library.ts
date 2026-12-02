@@ -117,7 +117,7 @@ function contextTools(ctx: StoreCtx): Record<string, ToolSpec> {
   return {
     get_context: {
       description:
-        "Get the current active product marketing context — positioning, product category, business model, ICP, core problem, messaging pillars, key differentiators, competitive landscape, why alternatives fall short, brand voice, customer language, proof points, audiences, objections, switching dynamics, learnings and the AI visibility prompt sets. Use get_audience to read one audience by slug.",
+        "Get the current active product marketing context, positioning, product category, business model, ICP, core problem, messaging pillars, key differentiators, competitive landscape, why alternatives fall short, brand voice, customer language, proof points, audiences, objections, switching dynamics, learnings and the AI visibility prompt sets. Use get_audience to read one audience by slug.",
       handler: () => active(),
     },
     get_audience: {
@@ -127,7 +127,7 @@ function contextTools(ctx: StoreCtx): Record<string, ToolSpec> {
         const list = audienceList(active());
         if (!a["slug"]) return list.map((x) => ({ slug: x["slug"], name: x["name"] }));
         const hit = list.find((x) => String(x["slug"]).toLowerCase() === String(a["slug"]).toLowerCase());
-        if (!hit) fail(`No audience '${String(a["slug"])}'. Known: ${list.length ? list.map((x) => x["slug"]).join(", ") : "none yet — propose one with propose_context_update"}.`);
+        if (!hit) fail(`No audience '${String(a["slug"])}'. Known: ${list.length ? list.map((x) => x["slug"]).join(", ") : "none yet, propose one with propose_context_update"}.`);
         return { slug: hit["slug"], name: hit["name"] ?? "", whoTheyAre: hit["whoTheyAre"] ?? "", measuredOn: hit["measuredOn"] ?? "", fears: hit["fears"] ?? "", words: hit["words"] ?? "" };
       },
     },
@@ -188,7 +188,7 @@ function contextTools(ctx: StoreCtx): Record<string, ToolSpec> {
       },
     },
     apply_context_update: {
-      description: "Immediately apply one or more field updates to the product marketing context, creating a new context version. This takes effect right away with no approval step — use only when the user has explicitly told you what to change. For AI-inferred suggestions, use propose_context_update instead.",
+      description: "Immediately apply one or more field updates to the product marketing context, creating a new context version. This takes effect right away with no approval step, use only when the user has explicitly told you what to change. For AI-inferred suggestions, use propose_context_update instead.",
       input: z.object({ updates: z.record(z.string(), z.unknown()), change_summary: z.string() }),
       handler: (a) => {
         ctx.write("apply_context_update", a);
@@ -300,7 +300,7 @@ function researchTools(ctx: StoreCtx): Record<string, ToolSpec> {
       },
     },
     update_research_entry: {
-      description: "Update fields on an existing research entry. Only fields that are provided will be updated. WARNING: raw_notes REPLACES the existing notes entirely — it does not append.",
+      description: "Update fields on an existing research entry. Only fields that are provided will be updated. WARNING: raw_notes REPLACES the existing notes entirely, it does not append.",
       input: z.object({ id: z.string(), title: opt(), research_date: opt(), contact_name: opt(), contact_company: opt(), contact_segment: opt(), contact_stage: opt(), sentiment: opt(), product_signal: z.boolean().optional(), product_note: opt(), source_type: opt(), raw_notes: opt() }),
       handler: (a) => {
         ctx.write("update_research_entry", a);
@@ -402,7 +402,7 @@ function artifactTools(ctx: StoreCtx): Record<string, ToolSpec> {
       },
     },
     update_artifact: {
-      description: "Update an artifact's content, title, tags, score or campaign. The artifact is edited in place — it keeps its ID and its status — and the previous content is saved to its version history.",
+      description: "Update an artifact's content, title, tags, score or campaign. The artifact is edited in place, it keeps its ID and its status, and the previous content is saved to its version history.",
       input: z.object({
         artifact_id: z.string(), title: opt(), content: opt(), tags: z.array(z.string()).optional(),
         score: z.object({ value: z.number(), max: z.number(), rubric_output_type: z.string(), reason: z.string().optional(), sure_no_hits: z.array(z.string()).optional() }).optional(),
@@ -489,7 +489,7 @@ function competitorTools(ctx: StoreCtx): Record<string, ToolSpec> {
       },
     },
     run_competitor_scan: {
-      description: "Run the scheduled competitor scan now. Scans only competitors the workspace's cadence (weekly or monthly) says are already due — it runs the schedule early, it does not override it.",
+      description: "Run the scheduled competitor scan now. Scans only competitors the workspace's cadence (weekly or monthly) says are already due, it runs the schedule early, it does not override it.",
       input: z.object({ competitor_id: opt() }),
       handler: () => (ctx.ws.competitors.length === 0 ? "No competitors are being watched yet. Add one with add_competitor." : "Nothing is due yet: every competitor was scanned within the weekly cadence. The next scan is due Monday."),
     },

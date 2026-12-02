@@ -78,7 +78,7 @@ function contentTools(ctx: StoreCtx): Record<string, ToolSpec> {
       },
     },
     update_content: {
-      description: "Update fields on an existing content piece. The piece's status cannot be changed here: promoting a piece to published — or taking it back down — is done by a person in the Quiver app.",
+      description: "Update fields on an existing content piece. The piece's status cannot be changed here: promoting a piece to published, or taking it back down, is done by a person in the Quiver app.",
       input: z.object({ ...ref, title: opt(), body: opt(), content_type: opt(), new_slug: opt(), published_at: opt(), ...fields }),
       handler: (a) => {
         ctx.write("update_content", a);
@@ -226,7 +226,7 @@ function campaignTools(ctx: StoreCtx): Record<string, ToolSpec> {
       },
     },
     update_campaign: {
-      description: "Update any fields on a campaign — name, description, goal, channels, dates, priority.",
+      description: "Update any fields on a campaign, name, description, goal, channels, dates, priority.",
       input: z.object({ campaign_id: z.string(), ...fields }),
       handler: (a) => {
         ctx.write("update_campaign", a);
@@ -246,7 +246,7 @@ function campaignTools(ctx: StoreCtx): Record<string, ToolSpec> {
       },
     },
     delete_campaign: {
-      description: "Permanently delete a campaign. Refuses if the campaign has attached artifacts, sessions, content, research, or performance logs — returns counts so you know what's blocking.",
+      description: "Permanently delete a campaign. Refuses if the campaign has attached artifacts, sessions, content, research, or performance logs, returns counts so you know what's blocking.",
       input: z.object({ campaign_id: z.string() }),
       handler: (a) => {
         ctx.write("delete_campaign", a);
@@ -282,7 +282,7 @@ function taskTools(ctx: StoreCtx): Record<string, ToolSpec> {
   const dueIso = (d: unknown) => (typeof d === "string" ? `${d}T23:59:59.999Z` : d);
   return {
     list_tasks: {
-      description: "List the team's tasks (the work queue). Defaults to open tasks (todo, in_progress and review — a task in review is finished work waiting for a person to close it). Filter by status, assignee, linked campaign/artifact/content/research/session, or due date.",
+      description: "List the team's tasks (the work queue). Defaults to open tasks (todo, in_progress and review, a task in review is finished work waiting for a person to close it). Filter by status, assignee, linked campaign/artifact/content/research/session, or due date.",
       input: z.object({ status: z.enum(TASK_STATUSES).optional(), assignee_id: opt(), include_closed: z.boolean().optional(), due_before: date.optional(), ...links }),
       handler: (a) => {
         const campaignId = resolveCampaignId(ctx, a["campaign_id"], a["campaign_name"]);
@@ -318,7 +318,7 @@ function taskTools(ctx: StoreCtx): Record<string, ToolSpec> {
       },
     },
     submit_task_for_review: {
-      description: "Hand a finished task back to a person. Moves it to 'review'; someone then closes it. Use this when the work is done — an agent cannot mark a task done itself.",
+      description: "Hand a finished task back to a person. Moves it to 'review'; someone then closes it. Use this when the work is done, an agent cannot mark a task done itself.",
       input: z.object({ task_id: opt(), task_title: opt(), note: z.string().max(2000).optional() }),
       handler: (a) => {
         ctx.write("submit_task_for_review", a);
@@ -417,7 +417,7 @@ function workspaceTools(ctx: StoreCtx): Record<string, ToolSpec> {
   const piece = (p: Row) => ({ id: p["id"], title: p["title"], slug: p["slug"], contentType: p["contentType"], status: p["status"], publishedAt: p["publishedAt"] ?? null });
   return {
     get_dashboard_summary: {
-      description: "Get a summary of the current Quiver workspace — active campaigns, recent activity, close-the-loop queue count, current context version number, and pending proposal count. Call this first to orient.",
+      description: "Get a summary of the current Quiver workspace, active campaigns, recent activity, close-the-loop queue count, current context version number, and pending proposal count. Call this first to orient.",
       handler: () => ({
         context_version: ctx.ws.context["version"] ?? 0,
         context_last_updated: ctx.ws.context["createdAt"] ?? null,
@@ -477,7 +477,7 @@ function memoryTools(ctx: StoreCtx): Record<string, ToolSpec> {
   const words = (s: string) => s.toLowerCase().match(/[a-z0-9]+/g)?.filter((w) => w.length > 2) ?? [];
   return {
     remember: {
-      description: 'Save a fact about how to work with the person in this session (scope "me") or with the whole workspace (scope "workspace"): a preference, a correction, a habit. Never positioning, audience or product claims — propose those with propose_context_update. A near-duplicate of an existing memory returns that memory instead.',
+      description: 'Save a fact about how to work with the person in this session (scope "me") or with the whole workspace (scope "workspace"): a preference, a correction, a habit. Never positioning, audience or product claims, propose those with propose_context_update. A near-duplicate of an existing memory returns that memory instead.',
       input: z.object({ fact: z.string().trim().min(3).max(1000), scope, source: z.string().trim().max(200).optional(), tags: z.array(z.string().trim().min(1).max(50)).max(20).optional() }),
       handler: (a) => {
         ctx.write("remember", a);
@@ -644,7 +644,7 @@ function metricAndVisibilityTools(ctx: StoreCtx): Record<string, ToolSpec> {
       handler: (a) => {
         ctx.write("record_visibility_run", a);
         const set = findSet(String(a["set"]));
-        if (!set) fail(`No prompt set '${String(a["set"])}' in context. Known: ${visibilitySets(ctx.ws.context).map((s) => s["name"]).join(", ") || "none — propose one with propose_context_update (aiVisibility)"}.`);
+        if (!set) fail(`No prompt set '${String(a["set"])}' in context. Known: ${visibilitySets(ctx.ws.context).map((s) => s["name"]).join(", ") || "none, propose one with propose_context_update (aiVisibility)"}.`);
         const answers = a["answers"] as Row[];
         const r = (a["rollups"] ?? {}) as Row;
         const c = computeRollups(answers, String(((set["brand_terms"] as string) ?? "").split(",")[0]?.trim() || set["name"]));

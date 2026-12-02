@@ -4,8 +4,8 @@
 import { ConfigError } from "../errors.ts";
 import { addReceipts, casePassed, emptyReceipt, type Receipt } from "../eval/index.ts";
 import type { Harness, HarnessName } from "../harness.ts";
-import type { Git } from "./git.ts";
-import { writeRecord, type ReleaseRecord } from "./record.ts";
+import { EVALUATED, type Git } from "./git.ts";
+import { MIN_K, writeRecord, type ReleaseRecord } from "./record.ts";
 import { asEvalCases, SEALED_ID_BASE, sealedLine, type SealedCase } from "./sealed.ts";
 
 export interface ReleaseOptions {
@@ -20,6 +20,8 @@ export interface ReleaseOptions {
   recordsDir: string;
   out: (line: string) => void;
   now?: () => Date;
+  /** Replace a full or approved record for the same commit. */
+  force?: boolean;
 }
 
 /** Runs the harness k times over the given cases and counts, per case id, the runs that passed. */
@@ -44,10 +46,21 @@ async function runK(harness: Harness, skill: string, k: number, cases: Parameter
 
 export async function release(opts: ReleaseOptions): Promise<ReleaseRecord> {
   if (!Number.isInteger(opts.k) || opts.k < 1) throw new ConfigError("--k must be a positive integer");
+  if (opts.k < MIN_K) throw new ConfigError(`--k must be at least ${MIN_K} for a release`);
+  const list = (paths: string[]): string => `${paths.slice(0, 5).join(", ")}${paths.length > 5 ? ", ..." : ""}`;
   const dirty = opts.git.dirty();
-  if (dirty.length) throw new ConfigError(`the working tree has uncommitted changes (${dirty.slice(0, 5).join(", ")}${dirty.length > 5 ? ", ..." : ""}); commit or stash them so the record matches the commit`);
+  if (dirty.length) throw new ConfigError(`the working tree has uncommitted changes (${list(dirty)}); commit or stash them so the record matches the commit`);
+  // Ignored files under the evaluated folders would be read by the evals but are not in the commit.
+  const extra = opts.git.changedIn(EVALUATED);
+  if (extra.length) throw new ConfigError(`the evaluated folders hold files that are not in the commit (${list(extra)}); remove them so the record matches the commit`);
   if (opts.sealed.length === 0) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
   const sha = opts.git.head();
+  const trees = {} as ReleaseRecord["trees"];
+  for (const path of EVALUATED) {
+    const id = opts.git.tree(sha, path);
+    if (!id) throw new ConfigError(`commit ${sha} has no ${path}/ folder to evaluate`);
+    trees[path] = id;
+  }
   let receipt = emptyReceipt();
 
   const skills: ReleaseRecord["skills"] = {};
@@ -83,6 +96,7 @@ export async function release(opts: ReleaseOptions): Promise<ReleaseRecord> {
     k: opts.k,
     harness: opts.harnessName,
     scope: opts.scope,
+    trees,
     models: receipt.models,
     tokens: { input: receipt.inputTokens, output: receipt.outputTokens },
     cost_usd: Number(receipt.costUsd.toFixed(6)),
@@ -90,7 +104,7 @@ export async function release(opts: ReleaseOptions): Promise<ReleaseRecord> {
     sealed: { count: opts.sealed.length, cases: sealedCases, passed: sealedPassed },
     passed: evalsPassed && sealedPassed,
     approval: null,
-  });
+  }, opts.force ? { force: true } : {});
   opts.out(`release ${sha}: ${record.passed ? "passed" : "failed"}; ${receipt.inputTokens} in / ${receipt.outputTokens} out tokens, $${receipt.costUsd.toFixed(4)}; record releases/${sha}.json`);
   return record;
 }

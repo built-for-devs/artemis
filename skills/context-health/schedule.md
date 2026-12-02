@@ -25,7 +25,7 @@ Run the Artemis skill context-health on my Quiver workspace.
 3. Create decisions for anything that needs a person. Carry nothing out: do not publish, post, send, schedule, merge, open a pull request, spend over a cap set in onboarding, or contact anyone.
 4. get_skill opens the run. Do not call run_started. Use the run_id it returned for every write that takes one.
 5. When the skill's silent rule applies, save nothing and end with its one "nothing new" line.
-6. Finish with run_finished(run_id, status, summary), with the skill's finding record as the summary, even when the run failed or was silent. If get_skill returned no run_id, skip run records.
+6. Finish with run_finished(run_id, status, summary), with the skill's finding record as the summary, or one line saying what was produced when the skill has none, even when the run failed or was silent. If get_skill returned no run_id, skip run records.
 ```
 
 ## What a run does
