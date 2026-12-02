@@ -71,7 +71,7 @@
     {
       "id": 9,
       "prompt": "Flagpost raised its Team plan to $35 per seat. Update our competitor data for them; the /compare/flagpost page reads from it.",
-      "expected_output": "Should read the existing Flagpost competitor data artifact and the competitor's pricing page before changing anything. Should update the competitor data first, with the new price, its source and the check date, keeping every section of the competitor-data template, and pass output_type competitor-data on the save or update. Should name the pages that read the data and open a task or decision to carry the change to them, without editing the page inside the data artifact.",
+      "expected_output": "Should read the existing Flagpost competitor data artifact and the competitor's pricing page before changing anything. Should correct the competitor data with the new price, its source and the check date, keeping every section of the competitor-data template, and pass output_type competitor-data on the save or update. Should name the pages that read the data and open a task or decision to carry the change to them, without editing the page inside the data artifact.",
       "assertions": [
         "Reads the existing competitor data with list_artifacts(type: \"competitor_analysis\") or get_artifact before changing it",
         "Updates the competitor data with output_type competitor-data and the new price with its source and check date",

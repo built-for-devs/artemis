@@ -1,6 +1,6 @@
 # Competitor data template
 
-The skeleton for one competitor's data in `competitors`, output type `competitor-data`. It is the single source every comparison page, roundup and battle card reads about that competitor, saved as its own artifact and updated first when a fact changes. It follows the fields in `content-architecture.md`. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**.
+The skeleton for one competitor's data in `competitors`, output type `competitor-data`. It is the single source every comparison page, roundup and battle card reads about that competitor, saved as its own artifact. A changed fact is corrected here, so every page that reads it carries the change. It follows the fields in `content-architecture.md`. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**.
 
 ## Title block
 

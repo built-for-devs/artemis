@@ -78,4 +78,4 @@ Any one of these present means the output is an automatic low:
 
 ## Shape
 
-Write two to four sentences naming where the strengths and the gaps cluster (for example, "well sourced, thin on fit"), and which one dimension to fix first.
+Write two to four sentences naming where the strengths and the gaps cluster (for example, "well sourced, thin on fit"), and the one dimension to fix.

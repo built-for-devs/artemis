@@ -12,7 +12,7 @@ Website: flagpost.example · Last verified 2026-11-22 · Owner: Marisol Webb · 
 
 ## 1. Positioning
 
-Tagline: "Flags for every team" (flagpost.example, 2026-11-22). Primary use case: feature rollouts managed by product and engineering together. Audience: product managers and engineers at mid-size SaaS companies (flagpost.example/customers, 2026-11-22). Market position: hosted, dashboard-first, per-seat pricing.
+Tagline: "Flags for every team" (flagpost.example, 2026-11-22). Primary use case: feature rollouts managed by product and engineering together. Audience: product managers and engineers at mid-size SaaS companies (flagpost.example/customers, 2026-11-22). Market position: hosted, dashboard-led, per-seat pricing.
 
 ## 2. Pricing
 

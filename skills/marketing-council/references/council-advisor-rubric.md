@@ -74,3 +74,7 @@ Any one of these present means the output is an automatic low:
 
 - A position or quote for a private person that the person did not supply.
 - A quote a public figure never published.
+
+## Shape
+
+Write two to four sentences naming where the strengths and the gaps cluster (for example, "well grounded, no dissent"), and the one dimension to fix.
