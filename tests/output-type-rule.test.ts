@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artifactCalls, outputSection, outputTypeProblems, templateTitlePrefix } from "../scripts/output-type-rule.ts";
+import { artifactCalls, outputSection, outputTypeProblems, templateTitlePrefix, titlePrefixesFor } from "../scripts/output-type-rule.ts";
 
 const TWO = ["page", "audit"] as const;
 
@@ -97,7 +97,7 @@ describe("output-type rule", () => {
 
   it("fails a save whose title names one template while it passes the other output type", () => {
     const body = skill('- The playbook: `save_artifact(type: "other", title: "Playbook: <subject>", output_type: "strategy")`.');
-    const titlePrefixes = { strategy: "Strategy:", "strategy-playbook": "Playbook:" };
+    const titlePrefixes = { strategy: ["Strategy:"], "strategy-playbook": ["Playbook:"] };
     expect(outputTypeProblems(body, ["strategy", "strategy-playbook"], { titlePrefixes })).toEqual([
       'save_artifact titled "Playbook: <subject>" follows the strategy-playbook template but passes output_type "strategy"',
     ]);
@@ -105,7 +105,7 @@ describe("output-type rule", () => {
 
   it("matches the longest title prefix, so a longer template title is not mistaken for a shorter one", () => {
     const body = skill('- The evidence: `save_artifact(title: "Roadmap update evidence: Nov", output_type: "internal")`.');
-    const titlePrefixes = { update: "Roadmap update:", internal: "Roadmap update evidence:" };
+    const titlePrefixes = { update: ["Roadmap update:"], internal: ["Roadmap update evidence:"] };
     expect(outputTypeProblems(body, ["update", "internal"], { titlePrefixes })).toEqual([]);
   });
 
@@ -128,6 +128,38 @@ describe("output-type rule", () => {
   it("does not end a bare mention's sentence at e.g. or i.e.", () => {
     const body = skill('- A rerun uses `update_artifact`, e.g. for a typo, i.e. the same artifact. It passes `output_type: "page"`.');
     expect(outputTypeProblems(body, TWO)).toEqual([]);
+  });
+
+  describe("types whose template title has no fixed prefix", () => {
+    const competitors = ["comparison-page", "competitive-asset-audit", "competitor-data"];
+    const competitorPrefixes = titlePrefixesFor("competitors", { "competitive-asset-audit": "Competitive asset audit:", "competitor-data": "Competitor data:" });
+
+    it("fails a comparison page saved as another competitors type", () => {
+      const body = skill('- The page: `save_artifact(type: "landing_page", title: "Comparison page: Acme vs Northwind 2026-11-27", output_type: "competitor-data")`.');
+      expect(outputTypeProblems(body, competitors, { titlePrefixes: competitorPrefixes })).toEqual([
+        'save_artifact titled "Comparison page: Acme vs Northwind 2026-11-27" follows the comparison-page template but passes output_type "competitor-data"',
+      ]);
+    });
+
+    it("recognises a comparison page titled by its format", () => {
+      const body = skill('- The page: `save_artifact(title: "You vs competitor: Acme vs Northwind", output_type: "competitive-asset-audit")`.');
+      expect(outputTypeProblems(body, competitors, { titlePrefixes: competitorPrefixes })).toEqual([
+        'save_artifact titled "You vs competitor: Acme vs Northwind" follows the comparison-page template but passes output_type "competitive-asset-audit"',
+      ]);
+    });
+
+    it("passes a comparison page saved as comparison-page", () => {
+      const body = skill('- The page: `save_artifact(title: "Comparison page: Acme vs Northwind", output_type: "comparison-page")`.');
+      expect(outputTypeProblems(body, competitors, { titlePrefixes: competitorPrefixes })).toEqual([]);
+    });
+
+    it("fails a council advisor saved as a council session", () => {
+      const prefixes = titlePrefixesFor("marketing-council", { "council-session": "Council session:" });
+      const body = skill('- An advisor: `save_artifact(type: "other", title: "Advisor: Maria Okafor", output_type: "council-session")`.');
+      expect(outputTypeProblems(body, ["council-session", "council-advisor"], { titlePrefixes: prefixes })).toEqual([
+        'save_artifact titled "Advisor: Maria Okafor" follows the council-advisor template but passes output_type "council-session"',
+      ]);
+    });
   });
 });
 

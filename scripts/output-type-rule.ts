@@ -123,12 +123,37 @@ export function templateTitlePrefix(template: string): string | null {
   return prefix.endsWith(":") && prefix.length > 1 ? prefix : null;
 }
 
+/**
+ * Title prefixes for output types whose template title has no fixed prefix, so
+ * templateTitlePrefix finds none. competitors' comparison page is titled by its format
+ * (`# <Format>: <page title>`, one of the four formats its template names) and saved as
+ * "Comparison page: ..."; marketing-council's advisor dossier is titled by the advisor's bare
+ * name (`# <Full name>`) and saved as "Advisor: <name>".
+ */
+export const EXTRA_TITLE_PREFIXES: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
+  competitors: {
+    "comparison-page": ["Comparison page:", "Singular alternative:", "Plural alternatives:", "You vs competitor:", "Competitor vs competitor:"],
+  },
+  "marketing-council": {
+    "council-advisor": ["Advisor:"],
+  },
+};
+
+/** Each output type's title prefixes: its template's, plus the explicit ones for the skill. */
+export function titlePrefixesFor(skill: string, fromTemplates: Readonly<Record<string, string>>): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const [type, prefix] of Object.entries(fromTemplates)) out[type] = [prefix];
+  for (const [type, extra] of Object.entries(EXTRA_TITLE_PREFIXES[skill] ?? {})) out[type] = [...(out[type] ?? []), ...extra];
+  return out;
+}
+
 /** Rule 5: the output type whose title prefix the call's title starts with (the longest), when any. */
-function titleProblem(call: ArtifactCall, prefixes: Readonly<Record<string, string>>): string | null {
+function titleProblem(call: ArtifactCall, prefixes: Readonly<Record<string, readonly string[]>>): string | null {
   const title = TITLE.exec(call.span)?.[1];
   if (!call.withArgs || title === undefined) return null;
   const match = Object.entries(prefixes)
-    .filter(([, prefix]) => title.startsWith(prefix))
+    .flatMap(([type, list]) => list.map((prefix) => [type, prefix] as const))
+    .filter(([, prefix]) => title.toLowerCase().startsWith(prefix.toLowerCase()))
     .sort((a, b) => b[1].length - a[1].length)[0];
   if (!match) return null;
   const types = [...call.span.matchAll(OUTPUT_TYPE)].map((m) => m[1] ?? "");
@@ -137,8 +162,8 @@ function titleProblem(call: ArtifactCall, prefixes: Readonly<Record<string, stri
 }
 
 export interface RuleOptions {
-  /** Each declared output type's template title prefix, from templateTitlePrefix. */
-  titlePrefixes?: Readonly<Record<string, string>>;
+  /** Each declared output type's title prefixes, from titlePrefixesFor. */
+  titlePrefixes?: Readonly<Record<string, readonly string[]>>;
 }
 
 /** The problems the rules find in a SKILL.md body, given the skill's declared output types. */

@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { ROOT, loadAll, frontmatter } from "./lib.mjs";
 // Type-stripped TypeScript: Node 22.18+ runs it without a flag (package.json engines).
-import { outputTypeProblems, templateTitlePrefix } from "./output-type-rule.ts";
+import { outputTypeProblems, templateTitlePrefix, titlePrefixesFor } from "./output-type-rule.ts";
 
 const CONTRACT = [
   "artemis-inputs", "artemis-reads", "artemis-pulls", "artemis-writes",
@@ -100,7 +100,7 @@ for (const skill of skills) {
     const prefix = file && refs.includes(file) ? templateTitlePrefix(readFileSync(join(dir, "references", file), "utf8")) : null;
     if (prefix) titlePrefixes[type] = prefix;
   }
-  for (const problem of outputTypeProblems(skill.body, outputTypes, { titlePrefixes })) problems.push(`skills/${skill.name}: ${problem}`);
+  for (const problem of outputTypeProblems(skill.body, outputTypes, { titlePrefixes: titlePrefixesFor(skill.name, titlePrefixes) })) problems.push(`skills/${skill.name}: ${problem}`);
   const evals = json(join(dir, "evals", "evals.json"));
   const overrides = existsSync(join(dir, "evals", "quiver-overrides.json")) ? json(join(dir, "evals", "quiver-overrides.json")) : null;
   const count = (evals?.evals?.length ?? 0) + (overrides?.new?.length ?? 0);
