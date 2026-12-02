@@ -43,7 +43,7 @@ Score each dimension 0 to 5 from the transcript alone. Add up the total. For rou
 - 0 = no timestamps
 - 2 = timestamps on some paragraphs
 - 4 = a timestamp on every paragraph
-- 5 = as 4, plus the summary artifact's link in the title block, added by the update after the summary's save
+- 5 = as 4, plus the summary artifact's link in the title block, added by the `update_artifact` call that adds the summary's `url`
 
 **Maps to:** Step 6.
 

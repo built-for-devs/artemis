@@ -6,7 +6,7 @@ One finished `transcript` run on an invented video: a 3-hour recording of Lumen 
 
 # Transcript: Lumen Queue 3.0 launch stream
 
-https://www.youtube.com/watch?v=yyyyyyyyyyy · 03:02:41 · transcript source: Whisper (no platform captions) · watched 2026-11-24 · summary: quiver.example/artifacts/vs-0141 ("Video: Lumen Queue 3.0 launch stream (transcript) 2026-11-24"), added by update after the summary was saved
+https://www.youtube.com/watch?v=yyyyyyyyyyy · 03:02:41 · transcript source: Whisper · watched 2026-11-24 · summary: quiver.example/artifacts/vs-0141
 
 ## Full transcript
 
