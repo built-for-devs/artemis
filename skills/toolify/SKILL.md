@@ -158,7 +158,7 @@ Add to the appropriate file:
     vercel env add STRIPE_WEBHOOK_SECRET production --value "<secret>" --sensitive --yes
     ```
   - **The rule**: only `NEXT_PUBLIC_*` uses `--no-sensitive`. Everything else uses `--sensitive`. Getting this wrong means server secrets are readable via `vercel env pull` in someone's local terminal — same class of leak as committing them.
-  - See `references/vercel-env-vars.md` for the full policy + verification via `vercel env pull` + brackets-check.
+  - Verify with `vercel env pull` into a scratch file: sensitive values come back empty, and only `NEXT_PUBLIC_*` values are readable.
 - **Heroku**: `heroku config:set <VAR>=<value> -a <app-name>`
 
 Also update `.env.example` / `.env.local.example` with the placeholder so teammates know the var is needed.
@@ -195,16 +195,9 @@ Offer:
 
 ## Reference — integration recipes
 
-Full recipes for common tools live in `references/` (populate as they're used):
+No integration recipes ship with this skill. Recipes from earlier runs are Quiver artifacts tagged `recipe` (see Output); look them up with `list_artifacts` before scaffolding.
 
-- `references/stripe-nextjs.md` — payment integration + webhook + customer portal
-- `references/kit-nextjs.md` — Kit (ConvertKit) MCP + subscriber API
-- `references/sanity-nextjs.md` — Sanity CMS + MCP + Studio embed
-- `references/anthropic-nextjs.md` — Claude API + streaming + rate limits
-- `references/scrapecreators-nextjs.md` — social scraping API + retry policy
-- `references/rewardful-nextjs.md` — referral tracking + webhook events
-
-If a recipe doesn't exist yet, the wizard fetches the official docs, scaffolds fresh, and offers to save the recipe as `${MAKERSKILLS_CONFIG:-$HOME/.config/makerskills}/toolify/recipes/<tool>-<stack>.md` for reuse (never inside the skill folder — upgrades wipe it). When looking up recipes, check both `references/` (shipped) and the config recipes dir (yours).
+If a recipe doesn't exist yet, the wizard fetches the official docs, scaffolds fresh, and offers to save the recipe as `${MAKERSKILLS_CONFIG:-$HOME/.config/makerskills}/toolify/recipes/<tool>-<stack>.md` for reuse (never inside the skill folder — upgrades wipe it). When looking up recipes, check the Quiver artifacts tagged `recipe`.
 
 ## Output
 
@@ -221,7 +214,7 @@ If a recipe doesn't exist yet, the wizard fetches the official docs, scaffolds f
 - **SDK version matters.** Pin the SDK version in `package.json` / `Gemfile.lock`. Note the version in the file header comment.
 - **One tool per invocation.** Don't scaffold Stripe + Kit + Sanity in one run. Wizard is designed for depth per tool, not breadth.
 - **Prefer official SDKs** unless they're bloated/abandoned. Raw fetch is fine when the SDK adds no value.
-- **Recipe-first for repeat tools.** If integrating a tool the user has done before, load the recipe from `references/` or `$MAKERSKILLS_CONFIG/toolify/recipes/` and adapt, don't re-derive.
+- **Recipe-first for repeat tools.** If integrating a tool the user has done before, load the recipe from the Quiver artifacts tagged `recipe` and adapt, don't re-derive.
 
 ## Related
 

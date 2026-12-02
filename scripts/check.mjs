@@ -1,7 +1,7 @@
 // Structural checks for every skill and adapter. Exits non-zero on any problem.
 // Run: npm run check
-import { readdirSync, readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { ROOT, loadAll, frontmatter } from "./lib.mjs";
 
 const CONTRACT = [
@@ -156,6 +156,28 @@ if (servers && (Object.keys(servers).join() !== "quiver" || servers.quiver?.url 
 const groups = json(join(ROOT, "scripts/skill-groups.json"));
 for (const skill of skills) {
   if (skill.name !== "conventions" && groups && !groups.skills?.[skill.name]) problems.push(`skills/${skill.name}: not in scripts/skill-groups.json`);
+}
+
+// Every relative markdown link in skills/ and adapters/ resolves to a file. Links outside code,
+// not web URLs, mail links, anchors or site paths starting with "/" (those name pages on the
+// product's own site in examples).
+function markdownFiles(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) markdownFiles(path, out);
+    else if (name.endsWith(".md")) out.push(path);
+  }
+  return out;
+}
+for (const top of ["skills", "adapters"]) {
+  for (const file of markdownFiles(join(ROOT, top))) {
+    const text = readFileSync(file, "utf8").replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+    for (const [, target] of text.matchAll(/\[[^\]\n]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      if (/^(?:[a-z][a-z0-9+.-]*:|#|\/)/i.test(target)) continue;
+      const path = decodeURI(target.split("#")[0]);
+      if (!existsSync(resolve(dirname(file), path))) problems.push(`${file.slice(ROOT.length)}: link to ${target}, which does not exist`);
+    }
+  }
 }
 
 // Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md).

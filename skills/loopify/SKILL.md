@@ -30,7 +30,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 5. **Shell.** Patterns A to C below (`CronCreate`, `ScheduleWakeup`, `/loop`) need Claude Code. In Claude chat or Cowork, use the Artemis path (Pattern D).
 6. **Questions.** Step 0's five questions, asked only when the request and memory don't answer them; confirm what is known in one line.
 
-Where the method writes a state file such as `<vault>/.loopify/<name>-last-run.txt`, an Artemis skill uses Quiver run state instead (`run_started` / `run_finished` and the idempotency keys Quiver builds), and the plan says so. Where it offers to write to `second-brain` outputs, offer `artemis:second-brain`. Where it names `pm`, read `artemis:pm`.
+Where the method writes a state file such as `<vault>/.loopify/<name>-last-run.txt`, an Artemis skill uses Quiver run state instead (the run `get_skill` opens, closed with `run_finished`, and the idempotency keys Quiver builds), and the plan says so. Where it offers to write to `second-brain` outputs, offer `artemis:second-brain`. Where it names `pm`, read `artemis:pm`.
 
 ## The Artemis path
 
@@ -39,7 +39,7 @@ Recurring Artemis work runs one of two ways. Pick this before Step 1 whenever th
 **Pattern D: a Claude scheduled task from the skill's recipe.** Every schedulable skill ships `skills/<skill>/schedule.md`: the prompt to paste into a Claude scheduled task and its cadence. The prompt loads the skill with `get_skill(name, host: "scheduled")` from the Quiver connector and follows it. Rules every Pattern D loop keeps:
 
 - **Cadence** is one of hourly, daily, weekly, weekdays or manual. Never more often than hourly.
-- **The unattended rule.** No person answers during the run: never stop to ask, state each assumption in one line, create decisions for anything that needs a person, carry nothing out (no publish, send, post, schedule or pull request), and finish with `run_finished(run_id, status, summary)` using the `run_id` that `get_skill` returned.
+- **The unattended rule.** No person answers during the run: never stop to ask, state each assumption in one line, create decisions for anything that needs a person, carry nothing out (no publish, send, post, schedule or pull request), and finish with `run_finished(run_id, status, summary)` using the `run_id` that `get_skill` returned (with no `run_id`, skip run records; never call `run_started`).
 - **Limits.** Each MCP call finishes under 300 seconds and each tool result stays under 150,000 characters. A run that would exceed either splits into smaller runs (one set, one audience, one source per run) or hands the heavy part to a connector such as Treg.
 
 When the skill has no `schedule.md`, draft the recipe to the same shape in the loop plan and say so.
@@ -220,13 +220,7 @@ Offer:
 
 ## Common loop recipes
 
-Templates for frequent loop types (fill in as they're used):
-
-- `references/daily-brief.md` — morning routine loop (calendar + priorities + overnight)
-- `references/weekly-review.md` — Friday portfolio pulse
-- `references/upstream-check.md` — periodic check for changes to an adapted skill's upstream
-- `references/vault-compile.md` — periodic raw/ → wiki/ compilation
-- `references/metric-monitor.md` — poll a metric until it crosses a threshold, then alert
+No recipe files ship with this skill. For a recurring Artemis skill, the recipe is that skill's `schedule.md`, listed under "Schedule recipes" in `docs/SKILLS.md` (for example `skills/weekly-report/schedule.md` for a weekly pulse). A loop plan written for any other loop type (a morning brief, an upstream check, a vault compile, a metric monitor) is saved as a Quiver artifact tagged `loopify` and read back with `list_artifacts` the next time the same loop type comes up.
 
 ## Output
 
