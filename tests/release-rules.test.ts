@@ -23,7 +23,7 @@ function full(over: Partial<ReleaseRecordInput> = {}): ReleaseRecordInput {
     tokens: { input: 1, output: 1 },
     cost_usd: 0,
     skills: { brief: { passed: true, cases: { "1": 3, "2": 3 } } },
-    sealed: { count: 2, cases: { "1": 3, "2": 3 }, passed: true },
+    sealed: { count: 2, cases: { "1": 3, "2": 3 }, passed: true, manifest_sha256: "e".repeat(64) },
     passed: true,
     approval: { sha: SHA, by: "Tessa", at: "2026-12-01T12:00:00.000Z" },
     ...over,
@@ -37,6 +37,7 @@ const git = (over: Partial<Git> = {}): Git => ({
   root: () => "/repo",
   tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null,
   files: (_rev, path) => (path === "skills" ? ["skills/brief/SKILL.md", "skills/brief/evals/evals.json", "skills/conventions/SKILL.md", "skills/_template/README.md"] : []),
+  show: (_rev, path) => (path === "skills/brief/evals/evals.json" ? JSON.stringify({ skill_name: "brief", evals: [{ id: 1, prompt: "p" }, { id: 2, prompt: "q" }] }) : null),
   ...over,
 });
 
@@ -50,10 +51,10 @@ describe("record rules", () => {
     expect(recordProblems(full({ skills: { brief: { passed: false, cases: { "1": 3 } } } }), SHA).join()).toMatch(/brief/);
     expect(recordProblems(full({ skills: { brief: { passed: true, cases: { "1": 2 } } } }), SHA).join()).toMatch(/brief case 1/);
     expect(recordProblems(full({ skills: {} }), SHA).join()).toMatch(/no skills/);
-    expect(recordProblems(full({ sealed: { count: 2, cases: { "1": 3, "2": 1 }, passed: true } }), SHA).join()).toMatch(/sealed case 2/);
-    expect(recordProblems(full({ sealed: { count: 0, cases: {}, passed: true } }), SHA).join()).toMatch(/sealed/);
-    expect(recordProblems(full({ sealed: { count: 3, cases: { "1": 3, "2": 3 }, passed: true } }), SHA).join()).toMatch(/sealed/);
-    expect(recordProblems(full({ k: 2, skills: { brief: { passed: true, cases: { "1": 2 } } }, sealed: { count: 1, cases: { "1": 2 }, passed: true } }), SHA).join()).toMatch(/k/);
+    expect(recordProblems(full({ sealed: { count: 2, cases: { "1": 3, "2": 1 }, passed: true, manifest_sha256: "e".repeat(64) } }), SHA).join()).toMatch(/sealed case 2/);
+    expect(recordProblems(full({ sealed: { count: 0, cases: {}, passed: true, manifest_sha256: "e".repeat(64) } }), SHA).join()).toMatch(/sealed/);
+    expect(recordProblems(full({ sealed: { count: 3, cases: { "1": 3, "2": 3 }, passed: true, manifest_sha256: "e".repeat(64) } }), SHA).join()).toMatch(/sealed/);
+    expect(recordProblems(full({ k: 2, skills: { brief: { passed: true, cases: { "1": 2 } } }, sealed: { count: 1, cases: { "1": 2 }, passed: true, manifest_sha256: "e".repeat(64) } }), SHA).join()).toMatch(/k/);
   });
 
   it("rejects a bad approval: empty name, another sha, or on a failed check", () => {
@@ -93,6 +94,28 @@ describe("artemis verify", () => {
     writeRecord(d2, full());
     expect(verify(d2, SHA, git({ tree: (_r, p) => (p === "skills" ? "9".repeat(40) : TREES[p as keyof typeof TREES] ?? null) })).problems.join()).toMatch(/skills/);
     expect(verify(d2, SHA, git({ tree: () => null })).problems.join()).toMatch(/not found/);
+  });
+
+  it("fails when a skill's cases differ from its evals at that commit, counting overrides' new cases", () => {
+    const dir = tmp();
+    writeRecord(dir, full());
+    const withNew = git({
+      show: (_r, path) =>
+        path === "skills/brief/evals/evals.json"
+          ? JSON.stringify({ skill_name: "brief", evals: [{ id: 1, prompt: "p" }, { id: 2, prompt: "q" }] })
+          : path === "skills/brief/evals/quiver-overrides.json"
+            ? JSON.stringify({ skill_name: "brief", new: [{ id: 3, prompt: "r" }] })
+            : null,
+    });
+    expect(verify(dir, SHA, withNew).problems.join()).toMatch(/brief.*case 3/);
+  });
+
+  it("checks the sealed manifest's hash and count when the sealed cases are at hand", () => {
+    const dir = tmp();
+    writeRecord(dir, full());
+    expect(verify(dir, SHA, git(), { sha256: "e".repeat(64), count: 2 }).ok).toBe(true);
+    expect(verify(dir, SHA, git(), { sha256: "f".repeat(64), count: 2 }).problems.join()).toMatch(/sealed manifest/);
+    expect(verify(dir, SHA, git(), { sha256: "e".repeat(64), count: 3 }).problems.join()).toMatch(/sealed/);
   });
 
   it("fails when the record does not cover every skill at that commit", () => {

@@ -45,6 +45,18 @@ describe("Claude Code harness process boundary", () => {
     expect(args.join(" ")).not.toContain("SECRET");
   });
 
+  it("scopes Read to the real path of each folder, through symlinks", async () => {
+    const { mkdtempSync, mkdirSync, realpathSync, symlinkSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const base = mkdtempSync(join(tmpdir(), "artemis-real-"));
+    mkdirSync(join(base, "plugin"));
+    symlinkSync(join(base, "plugin"), join(base, "link"));
+    const args = runArgs(defaultOptions({ pluginDir: join(base, "link"), fixtureDir: join(base, "plugin") }), { treg: false, sources: [] }, "s", "/tmp/mcp.json");
+    expect(args).toContain(`Read(/${realpathSync(join(base, "plugin"))}/**)`);
+    expect(args.join(" ")).not.toContain(`${join(base, "link")}/**`);
+  });
+
   it("runEval sends the prompt on stdin, never in argv", async () => {
     calls.length = 0;
     const prep = { workspace: {} as never, prompt: PROMPT, treg: false, sources: [], overlay: false, synth: null };

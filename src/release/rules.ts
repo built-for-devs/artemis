@@ -24,6 +24,9 @@ export function recordProblems(raw: unknown, fileSha?: string): string[] {
     if (!r.sealed.passed) problems.push("passed, but the sealed cases failed");
     if (r.sealed.count === 0 || sealed.length !== r.sealed.count) problems.push(`passed, but the sealed results cover ${sealed.length} of ${r.sealed.count} cases`);
     for (const [n, runs] of sealed) if (runs !== r.k) problems.push(`passed, but sealed case ${n} passed ${runs}/${r.k} runs`);
+    const expected = Array.from({ length: r.sealed.count }, (_, i) => String(i + 1));
+    const missing = expected.filter((n) => !(n in r.sealed.cases));
+    if (missing.length) problems.push(`passed, but sealed case(s) ${missing.join(", ")} have no result`);
   }
   if (r.approval) {
     if (!r.passed) problems.push("approved, but the check did not pass");

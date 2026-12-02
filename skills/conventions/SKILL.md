@@ -155,6 +155,10 @@ No skill posts, publishes, sends, schedules, merges, spends or contacts anyone o
 
 Spending under a cap the person set is the one standing approval. In onboarding the person may set a per-run cap in USD in the integrations config (`treg` `fields.cap_usd_per_run` for paid data through Treg, `ai-visibility` `fields.cap_usd_per_run` for runs on the workspace's model keys or paid Magister checks, `enrichment` `fields.cap_usd_per_run` for paid enrichment layers outside Treg, such as Dev Trace's Hunter and Tabstack layers). A paid call whose estimate for the run is under that cap runs without a decision; the estimate, the cap and the actual cost go in the run's finding (`run_finished` `summary`) and in the output's coverage line. An estimate at or over the cap, or any paid call with no cap set, raises a `yes_no` decision first, naming the estimate, the calls and the cap (or "No per-run cap is set."), and the paid calls run only on its yes. A skill never sets or raises a cap.
 
+One run, one budget. When a run pays in more than one category (Treg, enrichment layers, AI visibility engines), each category's calls must fit under its own cap, and the run's total paid estimate across all of them must also stay under the largest single cap the workspace set. Caps never add up. A run whose total would cross that line raises one `yes_no` decision for the whole run's paid calls, with the estimate per category and the total.
+
+Every approval path has the same hard stop: the paid calls stop at 1.5 times the estimate they were approved on, whether the approval was a cap or a decision answered yes. The run records where it stopped and why in its finding and its coverage line.
+
 ## 11. Memory
 
 Memory holds how to work with each person, never marketing truth.
@@ -263,6 +267,6 @@ feedback; status: new; ticket: none; theme: webhook-retries
 
 `list_runs`: `{ "job": "weekly-report", "status": "failed", "limit": 10 }`, each row with its `summary` (the finding record). `list_jobs`: `{}`, each job with `paused`, `paused_reason` and its last run's finding.
 
-`get_integrations`: `{ "category": "crm" }` returns `{ "category": "crm", "configured": true, "tool": "attio", "fields": { } }`: the tool and the field mapping onboarding saved. Every value in `fields` is a string. Onboarding also stores the person's settings there: `crm` `fields.auto_sync` (`"true"` lets routine CRM syncs write without a decision), `treg` `fields.cap_usd_per_run` `ai-visibility` `fields.cap_usd_per_run` and `enrichment` `fields.cap_usd_per_run` (USD, e.g. `"2.00"`). `set_integrations` is for the person in onboarding only.
+`get_integrations`: `{ "category": "crm" }` returns `{ "category": "crm", "configured": true, "tool": "attio", "fields": { } }`: the tool and the field mapping onboarding saved. Every value in `fields` is a string. Onboarding also stores the person's settings there: `crm` `fields.auto_sync` (`"true"` lets routine CRM syncs write without a decision), `treg` `fields.cap_usd_per_run`, `ai-visibility` `fields.cap_usd_per_run` and `enrichment` `fields.cap_usd_per_run` (USD, e.g. `"2.00"`). `set_integrations` is for the person in onboarding only.
 
 `record_metrics`: `{ "rows": [ { "source": "analytics", "metric": "sessions_28d", "value": 4120, "unit": "sessions", "period": "28d", "captured_at": "2026-11-27T07:30:00Z" } ] }`.

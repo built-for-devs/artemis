@@ -1,5 +1,6 @@
 // Sealed cases: eval cases kept outside the repo (a CI secret or a private repo). Release runs
 // them and reports only each case's number and runs passed, never its content.
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { z } from "zod";
@@ -74,4 +75,12 @@ export function asEvalCases(cases: SealedCase[]): EvalCase[] {
 /** The only line printed per sealed case. */
 export function sealedLine(number: number, runsPassed: number, k: number): string {
   return `sealed ${number}: ${runsPassed}/${k}`;
+}
+
+/** The sealed set's identity: a sha256 over every case in number order, and the count. Never the content itself. */
+export function sealedManifest(cases: SealedCase[]): { sha256: string; count: number } {
+  const ordered = [...cases]
+    .sort((a, b) => a.number - b.number)
+    .map((c) => ({ number: c.number, skill: c.skill, prompt: c.prompt, assertions: c.assertions, expected_output: c.expected_output }));
+  return { sha256: createHash("sha256").update(JSON.stringify(ordered)).digest("hex"), count: cases.length };
 }

@@ -13,7 +13,7 @@ import { realGit, type Git } from "./release/git.ts";
 import { approve, formatStatus, isApproved, readRecord, resolveSha } from "./release/record.ts";
 import { verify } from "./release/verify.ts";
 import { release } from "./release/run.ts";
-import { loadSealedCases } from "./release/sealed.ts";
+import { loadSealedCases, sealedManifest } from "./release/sealed.ts";
 import { listSkills, resolvePluginPaths } from "./skills/loader.ts";
 
 export interface ProgramDeps {
@@ -161,8 +161,9 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
 
   program
     .command("verify <sha>")
-    .description("exit 0 only when the commit's record passed every rule, is approved for that same sha, and matches the commit's trees")
-    .action((ref: string) => {
+    .description("exit 0 only when the commit's record passed every rule, is approved for that same sha, and matches the commit's trees and evals")
+    .option("--sealed <path>", "also check the record ran this sealed set (default $ARTEMIS_SEALED_CASES when set)")
+    .action((ref: string, opts: { sealed?: string }) => {
       let sha = ref;
       try {
         sha = resolveSha(recordsDir, ref);
@@ -171,7 +172,10 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
         process.exitCode = 1;
         return;
       }
-      const verdict = verify(recordsDir, sha, deps.git ?? realGit(root));
+      const git = deps.git ?? realGit(root);
+      const sealedPath = opts.sealed ?? env["ARTEMIS_SEALED_CASES"];
+      const manifest = sealedPath ? sealedManifest(loadSealedCases(sealedPath, git.root())) : undefined;
+      const verdict = verify(recordsDir, sha, git, manifest);
       for (const p of verdict.problems) out(`${sha}: ${p}`);
       out(verdict.ok ? `${sha}: verified` : `${sha}: not verified`);
       process.exitCode = verdict.ok ? 0 : 1;

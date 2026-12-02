@@ -26,7 +26,13 @@ export const ReleaseRecordSchema = z.object({
   /** Per skill: case id to runs passed (out of k), and whether every case passed every run. */
   skills: z.record(z.string(), z.object({ passed: z.boolean(), cases: z.record(z.string(), z.number().int().nonnegative()) })),
   /** Sealed case number to runs passed. Numbers and counts only, never case content. */
-  sealed: z.object({ count: z.number().int().nonnegative(), cases: z.record(z.string(), z.number().int().nonnegative()), passed: z.boolean() }),
+  sealed: z.object({
+    count: z.number().int().nonnegative(),
+    cases: z.record(z.string(), z.number().int().nonnegative()),
+    passed: z.boolean(),
+    /** sha256 of the sealed manifest (sealedManifest), so verify can tell the same set from another. Never the content. */
+    manifest_sha256: z.string().regex(/^[0-9a-f]{64}$/),
+  }),
   passed: z.boolean(),
   approval: ApprovalSchema.nullable().default(null),
 });

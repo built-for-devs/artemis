@@ -1,5 +1,5 @@
 {
- "_note": "Blob ids of files present upstream at the pinned commit, for vendored skills. check.mjs treats every other file in a vendored skill, and its Intake and Output sections, as Artemis-written, and requires a vendored evals/evals.json to match its upstream blob id exactly.",
+ "_note": "Blob ids of files present upstream at the pinned commit, for vendored skills. check.mjs treats every other file in a vendored skill, and its Intake and Output sections, as Artemis-written, and requires a vendored evals/evals.json to match its upstream blob id exactly. \"relocated\" lists files Artemis created from upstream text moved verbatim out of SKILL.md, with their blob ids.",
  "coreyhaines31/marketingskills": {
   "sha": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
   "files": {
@@ -465,7 +465,8 @@
    "skills/video/references/code-rendered-product-films.md": "0d4c6fc15e28f1ff1a4840efc4c2eda3c64291c9",
    "skills/video/references/edit-anatomy.md": "301212d82fd2c8d82ec00e987803cab4973e3892",
    "skills/video/references/product-demo-recording.md": "ad5fb6da35a7b70f16facb37c21d0409f4a4c966"
-  }
+  },
+  "ships_evals": true
  },
  "coreyhaines31/makerskills": {
   "sha": "1868b816090246ced9be9ef3556726c4dc94877c",
@@ -548,6 +549,13 @@
    "skills/unstuck/SKILL.md": "4af89ebdb0f90d85cc1269745988830e03a4dd36",
    "skills/unstuck/references/techniques.md": "fd6b2d4f60d9e5790182151c4d27773cd279831e",
    "skills/watch-video/SKILL.md": "7a8dfdf28009d899afd278a87aa6c233bcb75951"
-  }
+  },
+  "ships_evals": false
+ },
+ "relocated": {
+  "skills/ad-creative/references/upstream-output-formats.md": "17fc397b23fc96c460956a354b2af2a5e28e330e",
+  "skills/analytics/references/upstream-output-format.md": "84826e6da16d267aa1c353cbf1d28433bfa8856c",
+  "skills/aso/references/upstream-output-section.md": "0aed9d142195c32c2ba4460264e15927868dc186",
+  "skills/attribution/references/upstream-output-format.md": "e7d8d02ae2710e12be2761be01d66f6fc045680b"
  }
 }

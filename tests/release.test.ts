@@ -8,7 +8,7 @@ import type { Harness } from "../src/harness.ts";
 import type { Git } from "../src/release/git.ts";
 import { approve, formatStatus, isApproved, readRecord, resolveSha, writeRecord, type ReleaseRecordInput } from "../src/release/record.ts";
 import { release } from "../src/release/run.ts";
-import { asEvalCases, isInside, loadSealedCases, SEALED_ID_BASE, sealedLine } from "../src/release/sealed.ts";
+import { asEvalCases, isInside, loadSealedCases, SEALED_ID_BASE, sealedLine, sealedManifest } from "../src/release/sealed.ts";
 import { fixedNow } from "./helpers.ts";
 
 const SHA = "a".repeat(40);
@@ -28,7 +28,7 @@ function baseRecord(over: Partial<ReleaseRecordInput> = {}): ReleaseRecordInput 
     tokens: { input: 10, output: 5 },
     cost_usd: 0.01,
     skills: { brief: { passed: true, cases: { "1": 3 } } },
-    sealed: { count: 1, cases: { "1": 3 }, passed: true },
+    sealed: { count: 1, cases: { "1": 3 }, passed: true, manifest_sha256: "e".repeat(64) },
     passed: true,
     ...over,
   };
@@ -86,7 +86,7 @@ describe("release records", () => {
     expect(() => approve(dir, partial, { by: "Tessa" })).toThrow(/covers only brief/);
     expect(() => approve(dir, "e".repeat(40), { by: "Tessa" })).toThrow(ConfigError);
     const short = "d".repeat(40);
-    writeRecord(dir, baseRecord({ sha: short, k: 2, skills: { brief: { passed: true, cases: { "1": 2 } } }, sealed: { count: 1, cases: { "1": 2 }, passed: true } }));
+    writeRecord(dir, baseRecord({ sha: short, k: 2, skills: { brief: { passed: true, cases: { "1": 2 } } }, sealed: { count: 1, cases: { "1": 2 }, passed: true, manifest_sha256: "e".repeat(64) } }));
     expect(() => approve(dir, short, { by: "Tessa" })).toThrow(/k >= 3/);
   });
 
@@ -128,6 +128,14 @@ describe("release records", () => {
 });
 
 describe("sealed cases", () => {
+  it("hashes the manifest: same cases same hash, any change a new hash, never the content", () => {
+    const a = sealedCases(2);
+    const m = sealedManifest(a);
+    expect(m).toEqual({ sha256: sealedManifest(a).sha256, count: 2 });
+    expect(m.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(sealedManifest([{ ...a[0]!, prompt: "changed" }, a[1]!]).sha256).not.toBe(m.sha256);
+  });
+
   it("loads a file or a directory in file-name order, numbered by position", () => {
     const repo = tmp();
     const outside = tmp();
@@ -200,7 +208,7 @@ function fakeHarness(rule: (skill: string, c: EvalCase, run: number) => boolean 
   return { harness, calls };
 }
 
-const git = (over: Partial<Git> = {}): Git => ({ head: () => SHA, dirty: () => [], changedIn: () => [], root: () => "/repo", tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null, files: () => [], ...over });
+const git = (over: Partial<Git> = {}): Git => ({ head: () => SHA, dirty: () => [], changedIn: () => [], root: () => "/repo", tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null, files: () => [], show: () => null, ...over });
 
 function sealedCases(n: number) {
   const repo = tmp();
@@ -225,7 +233,8 @@ describe("artemis release", () => {
     expect(all).not.toContain("SEALED-ASSERTION");
     expect(record).toMatchObject({ sha: SHA, k: 3, harness: "gateway", scope: "all", trees: TREES, models: ["m1"], passed: false, approval: null });
     expect(record.skills["brief"]).toEqual({ passed: true, cases: { "1": 3, "2": 3 } });
-    expect(record.sealed).toEqual({ count: 3, cases: { "1": 3, "2": 3, "3": 2 }, passed: false });
+    expect(record.sealed).toMatchObject({ count: 3, cases: { "1": 3, "2": 3, "3": 2 }, passed: false });
+    expect(record.sealed.manifest_sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(record.tokens).toEqual({ input: 1200, output: 120 });
     expect(record.cost_usd).toBeCloseTo(6);
     const onDisk = readFileSync(join(dir, `${SHA}.json`), "utf8");

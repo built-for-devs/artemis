@@ -6,7 +6,7 @@ import { addReceipts, casePassed, emptyReceipt, type Receipt } from "../eval/ind
 import type { Harness, HarnessName } from "../harness.ts";
 import { EVALUATED, type Git } from "./git.ts";
 import { MIN_K, writeRecord, type ReleaseRecord } from "./record.ts";
-import { asEvalCases, SEALED_ID_BASE, sealedLine, type SealedCase } from "./sealed.ts";
+import { asEvalCases, SEALED_ID_BASE, sealedLine, sealedManifest, type SealedCase } from "./sealed.ts";
 
 export interface ReleaseOptions {
   git: Git;
@@ -101,7 +101,7 @@ export async function release(opts: ReleaseOptions): Promise<ReleaseRecord> {
     tokens: { input: receipt.inputTokens, output: receipt.outputTokens },
     cost_usd: Number(receipt.costUsd.toFixed(6)),
     skills,
-    sealed: { count: opts.sealed.length, cases: sealedCases, passed: sealedPassed },
+    sealed: { count: opts.sealed.length, cases: sealedCases, passed: sealedPassed, manifest_sha256: sealedManifest(opts.sealed).sha256 },
     passed: evalsPassed && sealedPassed,
     approval: null,
   }, opts.force ? { force: true } : {});

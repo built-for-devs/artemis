@@ -186,10 +186,16 @@ existing approval unless `--force` is passed. The approval names the sha it appr
 `artemis verify <sha>` is the two-key gate. It exits 0 only when the record for that exact sha
 passed every rule (scope `"all"`, k of at least 3, every skill case and every sealed case passed
 every run), carries an approval with a name for the same sha, and its tree ids match that
-commit in this clone. Otherwise it prints each problem and exits 1.
+commit in this clone. It also reads each skill's `evals/evals.json` and `quiver-overrides.json`
+at that commit and fails when the record lacks a result for any case id there, or has one for a
+case that is not there. Otherwise it prints each problem and exits 1.
+
+The record stores a sha256 of the sealed manifest (never its content). With the sealed cases at
+hand, `verify` also checks the record ran exactly that set:
 
 ```sh
 node dist/src/cli.js verify "$sha"
+node dist/src/cli.js verify "$sha" --sealed "$HOME/artemis-sealed/cases"
 ```
 
 Quiver's `skills/PINNED_VERSION` may only move to a sha that `artemis verify` accepts.

@@ -31,7 +31,7 @@ accepts. `npm run check` fails on any committed record that breaks the rules, an
 | `trees` | git tree ids of `skills/`, `adapters/` and `fixtures/` at that commit |
 | `models`, `tokens`, `cost_usd` | the receipt: every model that answered, input and output tokens, total cost |
 | `skills` | per skill, `passed` and `cases`: eval id to runs passed |
-| `sealed` | `count`, `cases` (sealed case number to runs passed) and `passed`; never case content |
+| `sealed` | `count`, `cases` (sealed case number to runs passed), `passed` and `manifest_sha256` (a hash of the sealed set); never case content |
 | `passed` | every skill and every sealed case passed every run |
 | `approval` | `null`, or `{ "sha", "by", "at" }` once approved; `sha` equals the record's |
 

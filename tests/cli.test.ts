@@ -38,7 +38,7 @@ function harnessDeps(over: Partial<ProgramDeps> = {}): { deps: ProgramDeps; line
       env: { ARTEMIS_SKILLS_DIR: PLUGIN_ROOT },
       config: async () => makeConfig(),
       adapterFactory: factoryFor(passingAdapter()),
-      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"] },
+      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { try { return readFileSync(join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } } },
       ...over,
     },
   };
@@ -177,7 +177,7 @@ describe("artemis release, status and approve", () => {
     expect(lines.at(-1)).toBe("1234567: not checked, not approved");
     writeRecord(join(root, "releases"), {
       sha: SHA, created_at: "t", k: 3, harness: "gateway", scope: "all", trees: TREES as { skills: string; adapters: string; fixtures: string }, models: [], tokens: { input: 0, output: 0 }, cost_usd: 0,
-      skills: {}, sealed: { count: 0, cases: {}, passed: true }, passed: false,
+      skills: {}, sealed: { count: 0, cases: {}, passed: true, manifest_sha256: "e".repeat(64) }, passed: false,
     });
     expect(await main(["release", "status", SHA], deps)).toBe(1);
     expect(lines.at(-1)).toContain("failed");

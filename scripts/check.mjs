@@ -185,44 +185,58 @@ for (const top of ["skills", "adapters"]) {
 }
 
 // No em dashes in Artemis-owned text. Owned: every skill and adapter without a third-party
-// artemis-source, and, inside a vendored skill, every file that is not upstream at the pinned
-// commit (scripts/upstream-files.json) plus SKILL.md's Intake and Output sections, which Artemis
-// rewrote. Upstream method text stays as published.
+// artemis-source; inside a vendored skill, every file whose git blob id does not match upstream at
+// the pinned commit (scripts/upstream-files.json), so a changed upstream file counts as owned, plus
+// SKILL.md's Intake and Output sections, which Artemis rewrote. Upstream text Artemis moved into
+// its own file is listed under "relocated" with its blob id and is exempt only while unchanged.
+// Markdown and JSON are both scanned; fixtures/ is Artemis-owned throughout.
+// A vendored skill from an upstream that ships evals must have its evals.json in the manifest, and
+// that evals.json must be byte-identical to upstream (changes go in evals/quiver-overrides.json).
 const UPSTREAM = json(join(ROOT, "scripts/upstream-files.json")) ?? {};
+const RELOCATED = UPSTREAM.relocated ?? {};
+const blobId = (buf) => createHash("sha1").update(`blob ${buf.length}\0`).update(buf).digest("hex");
 function ownedSections(body) {
   const heads = [...body.matchAll(/^## (.+)$/gm)];
   return heads
     .map((h, i) => (/^(Intake|Output)\b/.test(h[1]) ? body.slice(h.index, heads[i + 1]?.index ?? body.length) : ""))
     .join("\n");
 }
+function textFiles(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) textFiles(path, out);
+    else if (/\.(md|json)$/.test(name)) out.push(path);
+  }
+  return out;
+}
+const EM = "\u2014";
 for (const item of [...skills, ...adapters]) {
   if (item.error) continue;
   const dir = join(ROOT, item.dir, item.name);
   const [repo, path] = String(item.data.metadata?.["artemis-source"] ?? "").split(" ");
-  const upstream = UPSTREAM_LICENSES[repo] ? new Set(Object.keys(UPSTREAM[repo]?.files ?? {})) : null;
-  for (const file of markdownFiles(dir)) {
-    const rel = file.slice(dir.length + 1);
-    let text = readFileSync(file, "utf8");
-    if (upstream) {
-      if (rel === "SKILL.md") text = ownedSections(text);
-      else if (upstream.has(`${path}/${rel}`) || /(^|\/)upstream-[^/]*\.md$/.test(rel)) continue;
+  const upstream = UPSTREAM_LICENSES[repo] ? UPSTREAM[repo]?.files ?? {} : null;
+  if (upstream && UPSTREAM[repo]?.ships_evals) {
+    const want = upstream[`${path}/evals/evals.json`];
+    const file = join(dir, "evals", "evals.json");
+    if (!want) problems.push(`${item.dir}/${item.name}: no upstream evals.json for ${path} in scripts/upstream-files.json`);
+    else if (!existsSync(file) || blobId(readFileSync(file)) !== want) {
+      problems.push(`${item.dir}/${item.name}/evals/evals.json: differs from ${repo} ${path}/evals/evals.json at the pinned commit; put changes in evals/quiver-overrides.json`);
     }
-    if (text.includes("\u2014")) problems.push(`${file.slice(ROOT.length)}: em dash in Artemis-owned text`);
+  }
+  for (const file of textFiles(dir)) {
+    const rel = file.slice(dir.length + 1);
+    const buf = readFileSync(file);
+    let text = buf.toString("utf8");
+    if (upstream) {
+      const id = blobId(buf);
+      if (rel === "SKILL.md") text = ownedSections(text);
+      else if (upstream[`${path}/${rel}`] === id || RELOCATED[`${item.dir}/${item.name}/${rel}`] === id) continue;
+    }
+    if (text.includes(EM)) problems.push(`${file.slice(ROOT.length)}: em dash in Artemis-owned text`);
   }
 }
-
-// Vendored evals are never edited: a vendored skill's evals/evals.json must be byte-identical to
-// upstream at the pinned commit (compared by git blob id). Changes go in evals/quiver-overrides.json.
-const blobId = (buf) => createHash("sha1").update(`blob ${buf.length}\0`).update(buf).digest("hex");
-for (const skill of skills) {
-  if (skill.error) continue;
-  const [repo, path] = String(skill.data.metadata?.["artemis-source"] ?? "").split(" ");
-  const want = UPSTREAM[repo]?.files?.[`${path}/evals/evals.json`];
-  if (!UPSTREAM_LICENSES[repo] || !want) continue;
-  const file = join(ROOT, "skills", skill.name, "evals", "evals.json");
-  if (!existsSync(file) || blobId(readFileSync(file)) !== want) {
-    problems.push(`skills/${skill.name}/evals/evals.json: differs from ${repo} ${path}/evals/evals.json at the pinned commit; put changes in evals/quiver-overrides.json`);
-  }
+for (const file of existsSync(join(ROOT, "fixtures")) ? textFiles(join(ROOT, "fixtures")) : []) {
+  if (readFileSync(file, "utf8").includes(EM)) problems.push(`${file.slice(ROOT.length)}: em dash in Artemis-owned text`);
 }
 
 // Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md). Every

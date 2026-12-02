@@ -7,7 +7,7 @@
 //   node scripts/claude-code-eval/run.ts --skills brief,decisions
 //   node scripts/claude-code-eval/run.ts --all
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -213,7 +213,15 @@ export const RUN_TOOLS = "Skill,Read";
 
 /** The allow-list for an eval run: Skill, Read under the plugin and fixture folders, and the run's MCP servers. */
 export function allowedTools(opts: Options, prep: Pick<Prepared, "treg" | "sources">): string[] {
-  const readUnder = (dir: string): string => `Read(/${resolve(dir)}/**)`;
+  // Rules match the real path Claude Code resolves, so symlinks (macOS /tmp, /var) are resolved first.
+  const realDir = (dir: string): string => {
+    try {
+      return realpathSync(resolve(dir));
+    } catch {
+      return resolve(dir);
+    }
+  };
+  const readUnder = (dir: string): string => `Read(/${realDir(dir)}/**)`;
   return ["Skill", readUnder(opts.pluginDir), readUnder(opts.fixtureDir), "mcp__quiver", ...(prep.treg ? ["mcp__treg"] : []), ...prep.sources.map((k) => `mcp__${k}`)];
 }
 
