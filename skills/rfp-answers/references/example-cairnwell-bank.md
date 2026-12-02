@@ -15,7 +15,7 @@ Owner: Ines Duarte · 84 confirmed answers, 11 past review-by · Last changed 20
 | id | Question | Answer | Category | Confirmed by | Confirmed on | Review by | Evidence |
 |---|---|---|---|---|---|---|---|
 | AB-03 | Do you have a SOC 2 Type II report? | Yes. SOC 2 Type II, period ending 2026-06-30, shared under NDA. | security | Ines Duarte | 2026-07-20 | 2027-01-16 | SOC 2 Type II report, 2026-06-30 |
-| AB-07 | Do you run external penetration tests? | Yes. An external firm tests the production service once a year; the summary is shared under NDA. | security | Marcus Webb | 2026-05-20 | 2026-11-16 | Penetration-test summary, 2026-05-14 |
+| AB-07 | Do you run external penetration tests? | Yes. An external firm tests the production service every year; the summary is shared under NDA. | security | Marcus Webb | 2026-05-20 | 2026-11-16 | Penetration-test summary, 2026-05-14 |
 | AB-12 | Is customer data encrypted at rest? | Yes. All production datastores use AES-256 with keys held in a managed key service. | security | Ines Duarte | 2026-09-02 | 2027-03-01 | none |
 | AB-31 | How long are backups retained? | 35 days. | engineering | Ines Duarte | 2026-03-10 | 2026-09-06 | none |
 | AB-44 | Is production access reviewed? | Yes. Production access is reviewed every quarter by the security lead. | security | Ines Duarte | 2026-10-01 | 2027-03-30 | none |

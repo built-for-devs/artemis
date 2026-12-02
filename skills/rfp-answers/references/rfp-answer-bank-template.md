@@ -24,9 +24,9 @@ The skeleton for the workspace's answer bank in `rfp-answers`, output type `rfp-
 
 - **Purpose:** shows the owners what entered or changed in the bank, on whose confirmation.
 - **Length:** one row per change.
-- **Structure:** a table, newest first:
+- **Structure:** a table, newest row at the top:
 
-  | Date | id | Change (added, changed, retired) | Confirmed by | From (buyer answers artifact or the person) |
+  | Date | id | Change (added; added, awaiting confirmation; changed; retired) | Confirmed by (the owner, or "not yet" while awaiting confirmation) | From (buyer answers artifact or the person) |
   |---|---|---|---|---|
 
-- **Voice notes:** every row names the owner who confirmed it. A bank created from a first run starts with one row per draft entry, marked "added, awaiting confirmation".
+- **Voice notes:** every confirmed row names the owner who confirmed it. A row awaiting confirmation reads "added, awaiting confirmation" with "not yet" as the confirmer, and its entry is a draft. A new bank holds one such row per draft entry. The owner's confirmation adds a new row naming them; the awaiting row stays as the record of where the entry came from.
