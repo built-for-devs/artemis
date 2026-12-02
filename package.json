@@ -1,7 +1,7 @@
 {
   "name": "artemis-plugin",
   "version": "0.2.0",
-  "description": "The Artemis catalog (skills, adapters, conventions) and the artemis CLI that checks it: evals, release records and approvals.",
+  "description": "Developer marketing and DevRel skills and tool adapters for Quiver, plus the Artemis catalog evaluation and release CLI.",
   "license": "MIT",
   "repository": "github:built-for-devs/artemis",
   "files": [

@@ -7,8 +7,8 @@ Thanks for helping. Artemis is a set of skills and adapters, so most contributio
 Every skill follows [`skills/conventions/SKILL.md`](skills/conventions/SKILL.md). Read it before you write anything. The short version:
 
 - Quiver is the only source of marketing truth. Skills read context, never invent it, and propose context changes instead of applying them.
-- Nothing posts, publishes, sends, merges, spends or contacts anyone without a decision a person answered yes.
-- Every deliverable has a template, every scored output has a rubric, and every skill has an example and at least three evals.
+- Outbound actions such as publishing or sending require an approved decision. For paid data, follow the standing spend approval rules in the conventions.
+- Every deliverable has a template, every scored output has a rubric, and every workflow skill has an example and at least three evals.
 - Plain words, facts with links, no em dashes, and no timing language ("soon", "later", "for now", "phase").
 
 ## Adding or changing a skill
@@ -27,10 +27,13 @@ Copy [`adapters/_template/`](adapters/_template/README.md) to `adapters/<categor
 
 ## Checks
 
-```
-npm install
-npm test            # structural checks, catalog freshness, typecheck, CLI unit tests
+Use Node.js 22.18 or newer. Run from the repo root:
+
+```sh
+npm ci
 npm run catalog     # regenerate docs/SKILLS.md and docs/ADAPTERS.md after changing skills or adapters
+npm test            # structural checks, catalog freshness, typecheck, CLI unit tests
+npm run build       # compile the catalog CLI
 npm run validate    # claude plugin validate . (needs Claude Code)
 ```
 
@@ -38,12 +41,12 @@ To run a skill's evals, build the CLI and run it with a model key or your Claude
 
 ```
 npm run build
-node dist/src/cli.js eval <skill>                        # with ANTHROPIC_API_KEY set
-node dist/src/cli.js eval <skill> --harness claude-code  # with your Claude Code login
+node dist/src/cli.js eval brief                        # example; with ANTHROPIC_API_KEY set
+node dist/src/cli.js eval brief --harness claude-code   # with your Claude Code login
 ```
 
 Releases (`artemis release`, `artemis approve <sha> --by <name>`, records in `releases/`) are covered in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Pull requests
 
-Use conventional commit messages (`feat:`, `fix:`, `docs:`, `test:`, `chore:`). Describe what the skill or adapter does, the checks you ran, and eval results for any skill you changed. CI runs `npm test`, the CLI build and the plugin validator on every pull request. Evals and sealed cases run only on a maintainer's machine, or in the hand-run Evals workflow when the repo has the secrets.
+Use conventional commit messages (`feat:`, `fix:`, `docs:`, `test:`, `chore:`). Describe what changed, the checks you ran, and eval results for any skill you changed. CI runs `npm test`, the CLI build and the plugin validator on every pull request. Model-backed evals aren't part of pull request CI. Create release records from a clean checkout as described in the [release guide](docs/RELEASING.md).

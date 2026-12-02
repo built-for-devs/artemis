@@ -30,8 +30,8 @@ For each eval:
 3. Runs `claude -p "<prompt>" --plugin-dir <artemis> --mcp-config <cfg> --strict-mcp-config
    --setting-sources "" --output-format stream-json --verbose --permission-mode bypassPermissions
    --max-turns 30` in an empty temp directory. `--setting-sources ""` keeps your own plugins,
-   skills and MCP servers out of the run; plugin hooks are disabled (the SessionStart hook
-   would run the brief first) unless you pass `--with-hooks`. The appended system prompt names
+   skills and MCP servers out of the run; plugin hooks are disabled unless you pass
+   `--with-hooks`. The bundled Artemis plugin currently has no hooks. The appended system prompt names
    the skill under test and says the run is unattended: no person will answer, so the session
    follows `artemis:conventions` section 11a (state assumptions, list them under Open
    decisions, still end with the skill's declared decision) instead of stopping to ask.
@@ -108,7 +108,7 @@ From the repo root, with `claude` on your PATH and signed in, and Node 22.18 or 
 the TypeScript source directly):
 
 ```sh
-npm install
+npm ci
 node scripts/claude-code-eval/run.ts brief
 node scripts/claude-code-eval/run.ts --skills onboarding,brief,decisions
 node scripts/claude-code-eval/run.ts --all

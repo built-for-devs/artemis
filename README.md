@@ -5,59 +5,52 @@
 <h1 align="center">Artemis</h1>
 
 <p align="center">
-  Developer marketing that runs on your team's real positioning, scores its own work, and asks before anything goes out.
+  Developer marketing and DevRel skills for Claude, grounded in your Quiver workspace.
 </p>
 
 <p align="center">
-  <a href="https://www.quivergtm.dev/docs/quiver/artemis">Quick start</a> ·
-  <a href="docs/SKILLS.md">175 skills</a> ·
-  <a href="docs/ADAPTERS.md">45 adapters</a> ·
-  <a href="https://github.com/built-for-devs/artemis-agent">The agent</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="docs/SKILLS.md">Skills</a> ·
+  <a href="docs/ADAPTERS.md">Adapters</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
 ---
 
-Artemis is the skills catalog for developer marketing and DevRel: 175 skills for the work (positioning memos, launch kits, docs audits, changelogs, comparison pages, community programs, sales kits, weekly reports, AI visibility tracking and more), the adapters they use, and the checks that gate every catalog version. [Quiver](https://quivergtm.dev) is the context layer: it holds your positioning, audiences, voice, research and past results, and it serves this catalog to Claude over its MCP.
+Artemis gives Claude repeatable workflows for work like drafting a launch post, auditing developer docs, or reviewing the week's metrics. [Quiver Hosted](https://www.quivergtm.dev/) holds your positioning, audiences, voice, research, and results. Claude runs the skills using that context and saves the work back to the workspace. Skills that produce scored deliverables use a rubric; a high score never authorizes publishing.
 
-Three rules hold for every skill:
+This repository contains the skill and adapter catalog, an optional Claude Code plugin, and the CLI used to evaluate and release the catalog. For unattended jobs, use the separate [Artemis agent](https://github.com/built-for-devs/artemis-agent).
 
-- **Quiver first.** Every run starts from your workspace's context, not from a blank prompt or a guess. The plugin stores nothing itself.
-- **Every output is scored.** Each deliverable is scored against a rubric your team owns. A weak draft gets one redraft, then goes to a person with the score and the reason.
-- **Nothing goes out without a yes.** Posts, emails, pull requests and outreach become decisions. They happen only after a person answers yes, in the session or on Quiver's Decisions page.
+## Quickstart
 
-It works in Claude chat, Cowork and Claude Code. Recurring skills run as Claude scheduled tasks from their schedule recipes. The [Artemis agent](https://github.com/built-for-devs/artemis-agent) is the self-host path: it runs the same skills on your own host and carries out the decisions your team answers.
+You need a **Quiver Hosted workspace** and a Claude client that supports remote MCP (Model Context Protocol) connectors. Use a member or admin account to run skills that save results; viewers have read-only access. You do not need to clone this repo, install Node.js, or create an API token to connect Claude.
 
-## Quick start
-
-Quiver's MCP is the main way in. Add it once in Claude and Artemis is there:
-
-1. If you installed the plugin, sign in to its bundled `quiver` connector at `https://www.quivergtm.dev/api/mcp`. Quiver routes it to your eligible workspace. If you have several, set a **default workspace for connectors** in Quiver under **Settings → API tokens**.
-2. If you're adding a custom connector instead, use `https://<slug>.quivergtm.dev/api/mcp`, where `<slug>` is the part before `.quivergtm.dev` in your workspace URL. In Claude chat or Cowork, open **Settings → Connectors → Add custom connector**, name it `quiver`, enter the workspace URL, and sign in. In Claude Code, replace `your-workspace` with your slug, then run `/mcp` in Claude Code to sign in:
+1. **Connect Quiver.** Replace `your-workspace` with the slug in your workspace's URL. In Claude chat or Cowork, open **Settings → Connectors → Add custom connector**, name it `quiver`, enter `https://your-workspace.quivergtm.dev/api/mcp`, and sign in. In Claude Code, run this in your terminal, then use `/mcp` in Claude Code to sign in:
 
    ```bash
    claude mcp add --transport http quiver https://your-workspace.quivergtm.dev/api/mcp
    ```
 
-3. Ask for work in plain words ("write our positioning doc", "run the AI visibility check"). Claude lists the catalog with `list_skills` and loads the method with `get_skill`, which returns the conventions, the skill, its template, its rubric (your workspace's own when you have one), one example and the adapters your workspace has configured.
-4. Run the `onboarding` skill the first time ("set up Artemis for our workspace").
+2. **Run onboarding.** Ask Claude: “Use the Artemis onboarding skill to set up this workspace.” Review any context proposals in Quiver before applying them.
+3. **Verify with a first run.** In the same session, ask Claude: “Use the Artemis brief skill to show what needs attention in this workspace.” Claude should load the skill from Quiver and use the connected workspace's context. To try another skill, ask for work in plain language or name a skill from the [catalog](docs/SKILLS.md).
 
 The [Artemis guide in the Quiver docs](https://www.quivergtm.dev/docs/quiver/artemis) covers setup and verification in Claude chat, Cowork and Claude Code.
 
 ### The Claude Code plugin (optional)
 
-Claude Code users who want the skills installed locally can add the plugin. It is a thin shim: the same `skills/` and `adapters/`, and the bundled Quiver connector. It has no hooks.
+If you prefer locally installed skills, run these commands in Claude Code:
 
 ```
 /plugin marketplace add built-for-devs/artemis
 /plugin install artemis@artemis
 ```
 
-With the plugin, each skill is also a command: `/artemis:<skill>`.
+The plugin bundles the catalog and a shared `quiver` connector at `https://www.quivergtm.dev/api/mcp`. If you use that connector instead of the workspace-specific one, sign in through `/mcp`. If Quiver can't choose among your eligible workspaces, set a **default workspace for connectors** under **Settings → API tokens** or use the workspace-specific setup above. The plugin has no hooks; invoke skills yourself, for example with `/artemis:onboarding` or `/artemis:brief`.
 
 ## What a run looks like
 
-Ask in plain words ("draft a launch post for the new webhooks retry API for platform engineers") or name the skill ("use content-draft"). Every skill follows the same path:
+For example, ask Claude to “use `content-draft` to draft a webhooks launch post for platform engineers.” A drafting skill:
 
 1. **Reads Quiver.** Only the context fields and lists the skill declares: positioning, the audience, voice, proof points, research, competitors.
 2. **Asks only what Quiver doesn't answer**, and confirms what it already knows in one line instead of asking again.
@@ -66,11 +59,11 @@ Ask in plain words ("draft a launch post for the new webhooks retry API for plat
 5. **Saves the result to Quiver** as an artifact, content item, research entry or context proposal.
 6. **Asks for decisions when needed.** Public actions always need approval. For example: "Publish 'Retries you can see' to the blog as drafted? Recommend yes. Scored 8.6/10. Every claim traces to proofPoints."
 
-Answer the decision in the session ("show my decisions", then "yes to 1 and 3") or on Quiver's Decisions page. A yes is carried out by the skill named in the decision, then the decision is closed with a link to what it produced.
+Answer decisions in the session or on Quiver's **Decisions** page. An approval authorizes the specified action; the decision is closed with a result after carry-out. If no connector can perform the action, the skill hands it back to you. Some skills don't score or require a decision; the catalog identifies the expected decision type for each skill.
 
 ## Skills
 
-The full catalog, generated from each skill's frontmatter, is in **[docs/SKILLS.md](docs/SKILLS.md)**. Highlights by area:
+The [skill catalog](docs/SKILLS.md) is generated from skill frontmatter. On Quiver Hosted, Claude can discover skills with `list_skills` and load one with `get_skill`, which supplies the shared conventions, skill instructions, and applicable references and adapters. Highlights by area:
 
 | Area | Skills |
 |---|---|
@@ -105,81 +98,71 @@ A schedule recipe is optional. It holds the prompt text to paste into a Claude s
 
 ## Adapters
 
-Skills ask for a category of tool (`crm`, `analytics`, `social`, `repo`), never a specific product. The adapter for the tool your workspace connected does the work, and every adapter in a category implements the same operations. Field mappings live in your Quiver workspace, set by the `onboarding` skill.
+A **connector** gives the client access to a service. An **adapter** tells the skill how to use a tool through a shared interface. For example, a skill can request an analytics funnel whether your workspace uses PostHog, GA4, or Plausible. Installing the plugin doesn't connect those tools. Connect the tools you use, then run `onboarding` to confirm tool and field mappings in Quiver. Mappings are not credentials.
 
-| Category | Tools |
-|---|---|
-| CRM | Attio, HubSpot, Airtable, Folk, Notion |
-| Tracker | Linear, GitHub Issues, Jira |
-| Analytics | PostHog, GA4, Plausible |
-| Search console | Google Search Console |
-| AI visibility | Artemis's own runner, Magister |
-| Listening | MentionDrop, Common Room, Treg |
-| Community | Discord, Discourse, Slack |
-| Support | Zendesk, Intercom, Plain |
-| Email | Resend, Loops, Customer.io |
-| Social | LinkedIn, X, Typefully, Buffer |
-| Publish | GitHub, Quiver content, Webflow |
-| Browser | Browserbase, Playwright |
-| Enrichment | GitHub, Treg |
-| Meetings | Granola, Fireflies, Gong |
-| Repo | GitHub, GitLab |
-| Data | Treg, Magister |
+The [adapter catalog](docs/ADAPTERS.md) lists tools and operations by category. If a required adapter is unavailable, the skill stops at the step that needs it and names a supported tool. If an optional adapter is unavailable, the skill continues and reports the gap.
 
-Operations per category are in **[docs/ADAPTERS.md](docs/ADAPTERS.md)**. A skill whose tool isn't connected stops at the step that needs it and says what would unlock it; it never guesses numbers.
-
-[Treg](https://treg.to) is optional: one account in front of the paid data some skills use (SERP, keyword volume and difficulty, backlinks, Google AI Overviews and AI Mode, social follower data, enrichment, scraping). Connect it at `https://treg.to/mcp/`.
+[Treg](https://treg.to) is optional. Some skills use it for paid data such as search results, keyword metrics, or backlinks. If you need it, add `https://treg.to/mcp/` as a connector and follow the [Treg adapter's setup](adapters/treg/SKILL.md).
 
 ## Decisions, rubrics and memory
 
 - **Decisions** come in four types: `yes_no` (publish, send, file), `pick_one` (choose between options), `answer` (a question only a person can answer) and `yes_with_changes` (approve with edits, which sends the draft back for a redraft).
-- **Rubrics** score each dimension 0 to 5 and route on the total out of 10: at or above the high line the run proceeds, below the low line it redrafts once, and anything in between, or anything public, goes to a person. Every skill ships a rubric; the `rubric` skill saves it to your workspace so you can edit it.
+- **Rubrics** score each dimension from 0 to 5 and use a normalized total out of 10. In a Claude session, a scored skill looks for a workspace rubric first and can use its shipped rubric when no workspace rubric exists. A low score prompts one redraft; a draft that stays low or scores between the review thresholds goes to a person. The `rubric` skill lets you save or edit workspace rubrics.
 - **Memory** holds how to work with each person ("shorter intros", "no posts on Fridays"), never marketing truth. A change to positioning or an audience is a context proposal that a person approves in Quiver.
 
-The rules behind all of this are in [`skills/conventions/SKILL.md`](skills/conventions/SKILL.md). Quiver's `get_skill` returns it above every skill, every time, and enforces the rules code can enforce (required sections, score lines, idempotency, no publish tools) in its tool handlers.
+See the [shared conventions](skills/conventions/SKILL.md) for scoring, approval, and carry-out rules. The [Quiver guide to decisions and agent runs](https://www.quivergtm.dev/docs/quiver/artemis#review-outputs-and-decisions) describes the workspace-side review workflow.
 
 ## Quiver Hosted and self-hosted Quiver
 
-Artemis is built for Quiver Hosted. Capabilities such as decisions, memory, and workspace rubrics depend on the tools your endpoint exposes. With a self-hosted Quiver, the skills that read context and save artifacts work; decisions appear as a Decisions block at the end of each artifact, memory is skipped, rubrics come from the copy shipped with each skill, and the agent does not run.
+Artemis targets Quiver Hosted. The [open-source Quiver server](https://github.com/built-for-devs/quiver) is a separate, self-hostable product, not an equivalent endpoint for the Hosted catalog or agent. If you use locally installed skills with it, what runs depends on the MCP tools available: for example, the conventions put approval requests in a Decisions block when `create_decision` is missing and skip memory when the memory tools are missing.
 
 ## Scheduled runs and the agent
 
-For anything recurring, create a Claude scheduled task with the prompt in the skill's `schedule.md`. Each run loads the skill with `get_skill`, creates decisions for anything that needs a person, carries nothing out, and closes its run with `run_finished`.
+If your Claude client supports scheduled tasks, use the prompt in a skill's `schedule.md`. Unattended runs create decisions when needed but don't carry them out. See the [schedule recipes](docs/SKILLS.md#schedule-recipes) for supported skills.
 
-[artemis-agent](https://github.com/built-for-devs/artemis-agent) is the self-host path: it runs these skills on your own host (local, Vercel, Netlify or Railway) with your own model keys, adds a deploy webhook for `change-pipeline`, and carries out decisions answered in Quiver. It runs this same catalog.
+[Artemis agent](https://github.com/built-for-devs/artemis-agent) is the separate runner for scheduled jobs, deploy-triggered jobs, and carrying out answered decisions against Quiver Hosted. Unlike the interactive OAuth setup, the runner uses a restricted workspace agent key. A workspace admin creates it under **Settings → API tokens**. Set `QUIVER_AGENT_KEY` and `QUIVER_MCP_URL` (the workspace MCP endpoint) in the runner's environment, along with its model provider key. Follow the [runner guide](https://www.quivergtm.dev/docs/quiver/artemis-agent) and run its `doctor` check before scheduling jobs. Never paste tokens into Claude or commit them. For a Quiver MCP client other than the runner, see [MCP authentication](https://www.quivergtm.dev/docs/quiver/mcp-server) or the separate [Quiver CLI](https://github.com/built-for-devs/quiver-cli).
+
+## Troubleshooting
+
+| If you see | What to check |
+|---|---|
+| Quiver tools are missing, authorization fails, or the wrong workspace opens | Check connector sign-in and the workspace slug. In Claude Code use `/mcp`; if the shared connector can't resolve your workspace, use the workspace-specific URL. |
+| Reads work, but saving fails | Check that you signed in as a workspace member or admin, not a viewer. |
+| No active context version | Run `onboarding`, then review and approve the context in Quiver. |
+| A skill names a missing adapter | Check that both the tool and its workspace mapping are available to the session. See the [adapter catalog](docs/ADAPTERS.md). |
+| Daily review reports snapshot mode | No live metrics source is connected. [Daily review](skills/daily-review/SKILL.md) still needs Quiver: it reviews stored metrics with “as of” dates and writes no new measurements. If there are no snapshots, it reports that no history is available. |
 
 ## Writing your own skills and adapters
 
-Your company's own skills (a CRM importer with your fields, your SDK reference, named author voices) belong in your own repo, installed in Quiver as custom skills. Copy [`skills/_template/`](skills/_template/README.md) or [`adapters/_template/`](adapters/_template/README.md) and follow the README in each. Contributions to this repo are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Keep company-specific skills in your own repository and install them as custom skills in Quiver. Start with the [skill template](skills/_template/README.md) or [adapter template](adapters/_template/README.md). For changes to the shared catalog, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Development
 
-Node 22 or newer.
+Use Node.js 22.18 or newer. From a clone of this repository:
 
-```
-npm install
+```sh
+npm ci
 npm test            # structural checks, catalog freshness, typecheck, CLI unit tests
-npm run catalog     # regenerate docs/SKILLS.md and docs/ADAPTERS.md
-npm run validate    # claude plugin validate .
 npm run build       # build the artemis CLI into dist/
+npm run catalog     # regenerate docs/SKILLS.md and docs/ADAPTERS.md after catalog edits
+npm run validate    # validate the plugin (requires Claude Code on PATH)
 ```
 
-The `artemis` CLI checks the catalog. It needs model keys or a Claude login, so it runs on a maintainer's machine, not in CI:
+The CLI in this repository checks the catalog; it is not the Quiver CLI or the agent runner. Model-backed evals use a fixture workspace, not your Quiver token. Set a model provider key (for example, `ANTHROPIC_API_KEY` for the default gateway), or use a signed-in Claude Code installation:
 
-```
-node dist/src/cli.js eval brief                          # one skill's evals with a model key (ANTHROPIC_API_KEY)
-node dist/src/cli.js eval brief --harness claude-code    # the same evals with your Claude login
-node dist/src/cli.js release --sealed ~/artemis-sealed   # evals k times plus sealed cases, writes releases/<sha>.json
-node dist/src/cli.js approve <sha> --by "Your Name"      # the second key, stored in the same record
+```sh
+node dist/src/cli.js --help
+node dist/src/cli.js eval brief                          # gateway
+node dist/src/cli.js eval brief --harness claude-code    # Claude Code
 ```
 
-A catalog version ships to Quiver Hosted only when the check record and the approval exist for the same commit. [docs/RELEASING.md](docs/RELEASING.md) covers evals, sealed cases, release records and approvals.
+A catalog version needs a passing, approved release record for the exact commit before it can be pinned in Quiver Hosted. See [Evals and releases](docs/RELEASING.md) for configuration variables, sealed cases, and the approval workflow.
 
 ```
 .claude-plugin/    the optional Claude Code plugin: manifest, marketplace, icon
 connectors/        the Quiver connector (https://www.quivergtm.dev/api/mcp)
-skills/            175 skills, conventions, and _template
-adapters/          45 adapters and _template
+skills/            skill instructions and references, conventions, and _template
+adapters/          tool instructions and _template
 docs/              generated skill and adapter catalogs, releasing guide
 scripts/           structural checks, catalog generation, the Claude Code eval harness
 src/               the artemis CLI: eval, release, approve
@@ -196,7 +179,7 @@ releases/          check records and approvals, one per commit
 
 ## Privacy
 
-Artemis has no server and collects nothing. See [PRIVACY.md](PRIVACY.md).
+The catalog and plugin don't operate a service of their own. For data sent to Quiver, Claude, tool providers, or eval model providers, see [PRIVACY.md](PRIVACY.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

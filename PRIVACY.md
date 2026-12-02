@@ -1,27 +1,23 @@
 # Privacy
 
-Artemis is a catalog of skills and adapters, served to Claude by Quiver's MCP, plus an optional Claude Code plugin (the same skills and one connector definition) and the `artemis` CLI maintainers use to check the catalog. None of it has a server, analytics or telemetry, and it collects nothing.
+This policy describes the Artemis catalog, optional Claude Code plugin, and catalog-checking CLI in this repository. They do not operate a hosted service or send telemetry of their own. The services you use with them handle data as described below.
 
 ## Where your data goes
 
-- **Your Quiver workspace.** Skills read and write your Quiver Hosted workspace through the `quiver` connector (`https://www.quivergtm.dev/api/mcp`). What Quiver stores and how it handles it is governed by your agreement with Quiver.
-- **Tools you connect.** When a skill uses an adapter (a CRM, analytics, email, social, a repo, Treg, and so on), it sends that tool the request the skill needs, through the connector or token you set up. Each tool's own privacy policy applies.
-- **Claude.** Skills run inside your Claude session (chat, Cowork or Claude Code), under your agreement with Anthropic.
+- **Your Quiver workspace.** Skills read workspace context and can write drafts, research, and other records through the [Quiver MCP connector](https://www.quivergtm.dev/docs/quiver/mcp-server). What Quiver stores and how it handles it is governed by your agreement with Quiver.
+- **Claude.** The client's model uses your prompt and the data returned by tools to run the skill. Your agreement with Anthropic applies to Claude sessions, including how the client handles session data.
+- **Tools you connect.** An adapter can send external services the inputs needed for a request. The provider's privacy policy applies. Configure credentials in the client or runner, not in skill files, workspace field mappings, or chat.
 
-## What Artemis never does
-
-- It never sends data anywhere you haven't connected.
-- It never stores marketing data, credentials or personal data in the catalog, the plugin or on your disk.
-- It never posts, publishes, sends or contacts anyone without a decision you answered yes.
+The [skill conventions](skills/conventions/SKILL.md) require a human decision before outbound actions such as publishing or sending. Review the proposed action and any data it would send before you approve it.
 
 ## The artemis CLI
 
-`artemis eval` and `artemis release` send the eval prompts and the fixture workspace (invented companies, no customer data) to the model provider whose key the maintainer sets, or through the maintainer's own Claude login. Sealed cases are read from outside the repository and their content is never printed or written to a record.
+`artemis eval` and `artemis release` use a fixture workspace rather than a live Quiver workspace. Eval prompts and relevant fixture data are processed by the configured model provider or through the maintainer's Claude login. The bundled fixtures are synthetic; do not put credentials or customer data in your own cases or fixtures. The release command sends sealed cases to the selected model harness, but does not print their contents or include them in the release record. The standalone Claude Code eval script can write prompts, tool calls, and results locally; see its [harness documentation](scripts/claude-code-eval/README.md).
 
 ## The Artemis agent
 
-If your team runs the [Artemis agent](https://github.com/built-for-devs/artemis-agent), it runs on your own host with your own keys. Its logs stay on that host, or go to the OpenTelemetry endpoint you configure.
+The [Artemis agent](https://github.com/built-for-devs/artemis-agent) is a separate runner on your infrastructure. It connects to Quiver and a model provider using your credentials. See the runner's logging and OpenTelemetry settings before deploying it.
 
 ## Contact
 
-Open an issue at https://github.com/built-for-devs/artemis/issues.
+For general questions, open a [GitHub issue](https://github.com/built-for-devs/artemis/issues) without including private workspace data or credentials. Follow the [security policy](SECURITY.md) to report a vulnerability privately.

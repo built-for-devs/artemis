@@ -8,6 +8,6 @@ Include what you found, how to reproduce it, and what it affects. You'll get an 
 
 ## Scope
 
-In scope: anything in this repository that could make a skill or adapter post, send, publish, merge, spend or contact someone without a completed decision; leak credentials or workspace data; change Quiver context without a person's approval; or run code unexpectedly (the session-start hook).
+In scope: anything in this repository that could bypass approval requirements for outbound actions, leak credentials or workspace data, change Quiver context without a person's approval, or run code unexpectedly. This includes the optional Claude Code plugin and the catalog CLI.
 
 The Artemis agent has its own repository and policy: https://github.com/built-for-devs/artemis-agent.

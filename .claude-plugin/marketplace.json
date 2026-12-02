@@ -5,12 +5,12 @@
     "url": "https://github.com/tessak22"
   },
   "metadata": {
-    "description": "Artemis, the agentic marketing layer for Quiver."
+    "description": "Developer marketing and DevRel skills for Claude and Quiver."
   },
   "plugins": [
     {
       "name": "artemis",
-      "description": "Optional Claude Code shim: the Quiver connector plus the Artemis skills. Quiver's MCP is the main way in.",
+      "description": "Install the Artemis skills and tool adapters locally in Claude Code with the bundled Quiver Hosted connector.",
       "source": "./"
     }
   ]
