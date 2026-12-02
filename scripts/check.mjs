@@ -4,6 +4,8 @@ import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { ROOT, loadAll, frontmatter } from "./lib.mjs";
+// Type-stripped TypeScript: Node 22.18+ runs it without a flag (package.json engines).
+import { outputTypeProblems } from "./output-type-rule.ts";
 
 const CONTRACT = [
   "artemis-inputs", "artemis-reads", "artemis-pulls", "artemis-writes",
@@ -54,32 +56,6 @@ function json(path) {
   }
 }
 
-// A skill that saves more than one artifact. Quiver checks every saved artifact against the template
-// of its output type, and without an explicit output_type it guesses one of the skill's templates, so
-// an artifact saved apart from the main deliverable is refused for the main template's sections.
-// Every line of the Output section that says something is saved as its own or a separate artifact
-// must therefore show its save_artifact calls, each passing an output_type the skill declares.
-const SEPARATE_ARTIFACT = /\b(?:its own|a separate)\s+artifact\b|\bsaved separately\b/i;
-function outputSection(body) {
-  const heads = [...body.matchAll(/^## (.+)$/gm)];
-  const i = heads.findIndex((h) => /^Output\b/.test(h[1]));
-  return i < 0 ? "" : body.slice(heads[i].index, heads[i + 1]?.index ?? body.length);
-}
-function separateArtifactProblems(body, outputTypes) {
-  const out = [];
-  for (const line of outputSection(body).split("\n").filter((l) => SEPARATE_ARTIFACT.test(l))) {
-    const phrase = SEPARATE_ARTIFACT.exec(line)[0];
-    const calls = line.split(/(?=save_artifact\s*\()/).slice(1);
-    if (calls.length === 0) out.push(`Output says "${phrase}" with no save_artifact call that names its output_type`);
-    for (const call of calls) {
-      const type = /\boutput_type"?\s*:\s*"([^"]+)"/.exec(call.split(/\)`/)[0])?.[1];
-      if (!type) out.push(`Output says "${phrase}", and a save_artifact call on that line passes no output_type`);
-      else if (!outputTypes.includes(type)) out.push(`save_artifact passes output_type "${type}", which artemis-output-type does not declare`);
-    }
-  }
-  return out;
-}
-
 for (const skill of skills) {
   checkCommon(skill);
   if (skill.error || skill.name === "conventions") continue;
@@ -115,7 +91,7 @@ for (const skill of skills) {
   for (const type of outputTypes) {
     if (!rubricTypes.includes(type)) problems.push(`skills/${skill.name}: no rubric with output_type ${type}`);
   }
-  for (const problem of separateArtifactProblems(skill.body, outputTypes)) problems.push(`skills/${skill.name}: ${problem}`);
+  for (const problem of outputTypeProblems(skill.body, outputTypes)) problems.push(`skills/${skill.name}: ${problem}`);
   const evals = json(join(dir, "evals", "evals.json"));
   const overrides = existsSync(join(dir, "evals", "quiver-overrides.json")) ? json(join(dir, "evals", "quiver-overrides.json")) : null;
   const count = (evals?.evals?.length ?? 0) + (overrides?.new?.length ?? 0);

@@ -1,0 +1,67 @@
+import { describe, expect, it } from "vitest";
+import { artifactCalls, outputSection, outputTypeProblems } from "../scripts/output-type-rule.ts";
+
+const TWO = ["page", "audit"] as const;
+
+function skill(output: string, method = ""): string {
+  return `# Skill\n\n## Method\n\n${method}\n\n## Output\n\n${output}\n\n## Pitfalls\n\n- none\n`;
+}
+
+describe("output-type rule", () => {
+  it("passes a multi-type skill whose every save and update names a declared output_type", () => {
+    const body = skill(
+      '- **Becomes.** The page: `save_artifact(type: "other", title: "Page (draft)", output_type: "page")`. The audit: `save_artifact(type: "other", output_type: "audit")`. A rerun uses `update_artifact`, for the page with `output_type: "page"` and for the audit with `output_type: "audit"`.'
+    );
+    expect(outputTypeProblems(body, TWO)).toEqual([]);
+  });
+
+  it("fails a multi-type skill whose save_artifact call names no output_type", () => {
+    const body = skill('- **Becomes.** `save_artifact(type: "other", title: "Page")`.');
+    expect(outputTypeProblems(body, TWO)).toEqual(["the skill declares 2 output types, and a save_artifact call passes no output_type"]);
+  });
+
+  it("fails a multi-type skill whose bare update_artifact mention names no output_type", () => {
+    const body = skill('- **Becomes.** `save_artifact(type: "other", output_type: "page")`. A same-day rerun uses `update_artifact`.');
+    expect(outputTypeProblems(body, TWO)).toEqual(["the skill declares 2 output types, and a update_artifact call passes no output_type"]);
+  });
+
+  it("fails an output_type the skill does not declare", () => {
+    const body = skill('- **Becomes.** `save_artifact(type: "other", output_type: "page-data")`.');
+    expect(outputTypeProblems(body, TWO)).toEqual(['save_artifact passes output_type "page-data", which artemis-output-type does not declare']);
+  });
+
+  it("fails an undeclared type among several named on one update_artifact mention", () => {
+    const body = skill('- A rerun uses `update_artifact`, for the page with `output_type: "page"` and for the data with `output_type: "data"`.');
+    expect(outputTypeProblems(body, TWO)).toEqual(['update_artifact passes output_type "data", which artemis-output-type does not declare']);
+  });
+
+  it("fails a separate-artifact line with no save_artifact call, even in a single-type skill", () => {
+    const body = skill("- The answer bank is a separate artifact tagged `bank`.");
+    expect(outputTypeProblems(body, ["answers"])).toEqual(['Output says "a separate artifact" with no save_artifact call that names its output_type']);
+  });
+
+  it("fails a separate-artifact save with no output_type in a single-type skill", () => {
+    const body = skill('- A long transcript is saved as its own artifact: `save_artifact(type: "other", title: "Transcript")`.');
+    expect(outputTypeProblems(body, ["summary"])).toEqual(['Output says "its own artifact", and a save_artifact call passes no output_type']);
+  });
+
+  it("leaves a single-type skill's plain save alone", () => {
+    const body = skill('- **Becomes.** One artifact: `save_artifact(type: "other", title: "Summary")`. A rerun is `update_artifact`.');
+    expect(outputTypeProblems(body, ["summary"])).toEqual([]);
+  });
+
+  it("checks only the Output section", () => {
+    const body = skill("- Done.", '`launch` saves its own artifact. `save_artifact(type: "other")`.');
+    expect(outputTypeProblems(body, TWO)).toEqual([]);
+  });
+
+  it("reads a call's arguments to its closing parenthesis, ignoring parentheses in strings", () => {
+    const [call] = artifactCalls('`save_artifact(type: "other", title: "Video (visual)", output_type: "page")` then text output_type: "x"');
+    expect(call?.withArgs).toBe(true);
+    expect(call?.span).toBe('(type: "other", title: "Video (visual)", output_type: "page")');
+  });
+
+  it("returns an empty section when there is no Output heading", () => {
+    expect(outputSection("# Skill\n\n## Method\n\ntext\n")).toBe("");
+  });
+});
