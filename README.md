@@ -32,13 +32,13 @@ It works in Claude chat, Cowork and Claude Code. Recurring skills run as Claude 
 
 Quiver's MCP is the main way in. Add it once in Claude and Artemis is there:
 
-1. In Claude (chat or Cowork), open Settings, then Connectors, then Add custom connector. Name it `quiver` and use `https://www.quivergtm.dev/api/mcp`. In Claude Code:
+1. If you installed the plugin, sign in to its bundled `quiver` connector at `https://www.quivergtm.dev/api/mcp`. Quiver routes it to your eligible workspace. If you have several, set a **default workspace for connectors** in Quiver under **Settings → API tokens**.
+2. If you're adding a custom connector instead, use `https://<slug>.quivergtm.dev/api/mcp`, where `<slug>` is the part before `.quivergtm.dev` in your workspace URL. In Claude chat or Cowork, open **Settings → Connectors → Add custom connector**, name it `quiver`, enter the workspace URL, and sign in. In Claude Code, replace `your-workspace` with your slug, then run `/mcp` in Claude Code to sign in:
 
-   ```
-   claude mcp add --transport http quiver https://www.quivergtm.dev/api/mcp
+   ```bash
+   claude mcp add --transport http quiver https://your-workspace.quivergtm.dev/api/mcp
    ```
 
-2. Sign in with your Quiver account and pick the workspace on the consent screen. Every workspace uses this one URL.
 3. Ask for work in plain words ("write our positioning doc", "run the AI visibility check"). Claude lists the catalog with `list_skills` and loads the method with `get_skill`, which returns the conventions, the skill, its template, its rubric (your workspace's own when you have one), one example and the adapters your workspace has configured.
 4. Run the `onboarding` skill the first time ("set up Artemis for our workspace").
 
@@ -46,7 +46,7 @@ The [Artemis guide in the Quiver docs](https://www.quivergtm.dev/docs/quiver/art
 
 ### The Claude Code plugin (optional)
 
-Claude Code users who want the skills installed locally can add the plugin. It is a thin shim: the same `skills/` and `adapters/`, and one connector pointing at the same Quiver endpoint. It has no hooks.
+Claude Code users who want the skills installed locally can add the plugin. It is a thin shim: the same `skills/` and `adapters/`, and the bundled Quiver connector. It has no hooks.
 
 ```
 /plugin marketplace add built-for-devs/artemis
