@@ -63,7 +63,7 @@ Answer decisions in the session or on Quiver's **Decisions** page. An approval a
 
 ## Skills
 
-The [skill catalog](docs/SKILLS.md) is generated from skill frontmatter. On Quiver Hosted, Claude can discover skills with `list_skills` and load one with `get_skill`, which supplies the shared conventions, skill instructions, and applicable references and adapters. Highlights by area:
+The [skill catalog](docs/SKILLS.md) is generated from skill frontmatter. On Quiver Hosted or open-source Quiver v2.0.0 or later, Claude can discover skills with `list_skills` and load one with `get_skill`, which supplies the shared conventions, skill instructions, and applicable references and adapters. Highlights by area:
 
 | Area | Skills |
 |---|---|
@@ -112,9 +112,9 @@ The [adapter catalog](docs/ADAPTERS.md) lists tools and operations by category. 
 
 See the [shared conventions](skills/conventions/SKILL.md) for scoring, approval, and carry-out rules. The [Quiver guide to decisions and agent runs](https://www.quivergtm.dev/docs/quiver/artemis#review-outputs-and-decisions) describes the workspace-side review workflow.
 
-## Quiver Hosted and self-hosted Quiver
+## Quiver Hosted and open-source Quiver
 
-Artemis targets Quiver Hosted. The [open-source Quiver server](https://github.com/built-for-devs/quiver) is a separate, self-hostable product, not an equivalent endpoint for the Hosted catalog or agent. If you use locally installed skills with it, what runs depends on the MCP tools available: for example, the conventions put approval requests in a Decisions block when `create_decision` is missing and skip memory when the memory tools are missing.
+Artemis targets Quiver Hosted. The [open-source Quiver server](https://github.com/built-for-devs/quiver) is a separate, self-hostable product. Quiver Hosted and open-source Quiver v2.0.0 or later both serve the Artemis catalog over MCP: `list_skills` lists the skills and `get_skill` loads one (see the [v2.0.0 release notes](https://github.com/built-for-devs/quiver/releases/tag/v2.0.0)). If you use an earlier open-source version, or locally installed skills with it, what runs depends on the MCP tools available: for example, the conventions put approval requests in a Decisions block when `create_decision` is missing and skip memory when the memory tools are missing.
 
 ## Scheduled runs and the agent
 
@@ -156,7 +156,7 @@ node dist/src/cli.js eval brief                          # gateway
 node dist/src/cli.js eval brief --harness claude-code    # Claude Code
 ```
 
-A catalog version needs a passing, approved release record for the exact commit before it can be pinned in Quiver Hosted. See [Evals and releases](docs/RELEASING.md) for configuration variables, sealed cases, and the approval workflow.
+A catalog version needs a passing, approved release record for the exact commit before Quiver pins it. See [Evals and releases](docs/RELEASING.md) for configuration variables, sealed cases, and the approval workflow.
 
 ```
 .claude-plugin/    the optional Claude Code plugin: manifest, marketplace, icon
@@ -165,7 +165,7 @@ skills/            skill instructions and references, conventions, and _template
 adapters/          tool instructions and _template
 docs/              generated skill and adapter catalogs, releasing guide
 scripts/           structural checks, catalog generation, the Claude Code eval harness
-src/               the artemis CLI: eval, release, approve
+src/               the artemis CLI: eval, release, approve, verify
 tests/             CLI unit tests
 fixtures/          the eval workspace the fake Quiver serves
 releases/          check records and approvals, one per commit

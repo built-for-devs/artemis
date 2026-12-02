@@ -31,7 +31,7 @@ For each eval:
    --setting-sources "" --output-format stream-json --verbose --permission-mode bypassPermissions
    --max-turns 30` in an empty temp directory. `--setting-sources ""` keeps your own plugins,
    skills and MCP servers out of the run; plugin hooks are disabled unless you pass
-   `--with-hooks`. The bundled Artemis plugin currently has no hooks. The appended system prompt names
+   `--with-hooks`. The bundled Artemis plugin has no hooks. The appended system prompt names
    the skill under test and says the run is unattended: no person will answer, so the session
    follows `artemis:conventions` section 11a (state assumptions, list them under Open
    decisions, still end with the skill's declared decision) instead of stopping to ask.
