@@ -15,8 +15,9 @@ const FORBIDDEN_CALLS = /\b(apply_context_update|action_proposal|restore_context
 const UPSTREAM_LICENSES = {
   "coreyhaines31/marketingskills": "LICENSE.marketingskills",
   "coreyhaines31/makerskills": "LICENSE.makerskills",
-  "tessak22/devrel-growth-advisor": "LICENSE.devrel-growth-advisor",
 };
+// Built for Devs' own repos: synced by artemis-source alone, with no license file or license key.
+const OWNED_SOURCES = new Set(["tessak22/devrel-growth-advisor", "built-for-devs/dev-trace-skill"]);
 // Skills that must ship a schedule recipe (skills/<name>/schedule.md).
 const SCHEDULED = ["weekly-report", "daily-review", "listening", "ai-visibility", "content-recycle", "decisions"];
 const CADENCES = new Set(["hourly", "daily", "weekly", "weekdays"]);
@@ -63,9 +64,11 @@ for (const skill of skills) {
   if (meta["artemis-source"] !== undefined) {
     const repo = String(meta["artemis-source"]).split(" ")[0];
     const license = UPSTREAM_LICENSES[repo];
-    if (!license) problems.push(`skills/${skill.name}: artemis-source names ${repo}, which has no entry in UPSTREAM_LICENSES`);
+    if (OWNED_SOURCES.has(repo)) {
+      if (meta["artemis-license"] !== undefined) problems.push(`skills/${skill.name}: ${repo} is Built for Devs' own; keep only artemis-source`);
+    } else if (!license) problems.push(`skills/${skill.name}: artemis-source names ${repo}, which has no entry in UPSTREAM_LICENSES`);
     else if (!existsSync(join(ROOT, license))) problems.push(`skills/${skill.name}: ${license} is missing at the repo root`);
-    if (typeof meta["artemis-license"] !== "string") problems.push(`skills/${skill.name}: vendored skill without metadata.artemis-license`);
+    if (!OWNED_SOURCES.has(repo) && typeof meta["artemis-license"] !== "string") problems.push(`skills/${skill.name}: vendored skill without metadata.artemis-license`);
   }
   if (existsSync(join(dir, "schedule.md"))) checkSchedule(skill.name, join(dir, "schedule.md"));
   const refs = existsSync(join(dir, "references")) ? readdirSync(join(dir, "references")) : [];
