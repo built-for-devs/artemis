@@ -1,6 +1,6 @@
 {
   "name": "artemis-plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The Artemis catalog (skills, adapters, conventions) and the artemis CLI that checks it: evals, release records and approvals.",
   "license": "MIT",
   "repository": "github:built-for-devs/artemis",

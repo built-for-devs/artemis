@@ -1,6 +1,6 @@
 {
   "name": "artemis",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Optional Claude Code shim for Artemis. Quiver's MCP is the main way in: it serves the Artemis catalog through list_skills and get_skill. This plugin adds the same Quiver connector and the catalog's skills for Claude Code users who want them installed locally.",
   "author": {
     "name": "Tessa Kriesel",
