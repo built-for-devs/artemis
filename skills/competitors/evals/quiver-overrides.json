@@ -1,16 +1,84 @@
 {
   "skill_name": "competitors",
   "replace": [
-    { "id": 1, "assertion": "Checks for product-marketing.md", "with": "Calls get_context and list_competitors before asking questions" }
+    {
+      "id": 1,
+      "assertion": "Checks for product-marketing.md",
+      "with": "Calls get_context and list_competitors before asking questions"
+    }
   ],
   "add": [
-    { "id": 1, "assertions": ["Scores the page against the comparison-page rubric", "Ends with one decision of type yes_no"] },
-    { "id": 2, "assertions": ["Reads proofPoints from context rather than asking for claims about us", "Ends with one decision of type yes_no"] },
-    { "id": 3, "assertions": ["Uses list_quotes or research entries for why people switch, and invents none", "Ends with one decision of type yes_no"] },
-    { "id": 4, "assertions": ["Scores the page against the comparison-page rubric", "Ends with one decision of type yes_no"] },
-    { "id": 5, "assertions": ["Saves the centralized competitor data as its own artifact", "Notes search volume is not collected when treg is not connected"] },
-    { "id": 6, "assertions": ["Defers to sales-enablement and does not score a battle card against the comparison-page rubric"] },
-    { "id": 7, "assertions": ["Opens a create_task to verify the three features before publication", "Ends with one decision of type yes_no"] },
-    { "id": 8, "assertions": ["Scores the audit against the competitive-asset-audit rubric", "Ends with one decision of type yes_no"] }
+    {
+      "id": 1,
+      "assertions": [
+        "Scores the page against the comparison-page rubric",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 2,
+      "assertions": [
+        "Reads proofPoints from context rather than asking for claims about us",
+        "Ends with one decision of type yes_no",
+        "Saves the page with save_artifact and output_type comparison-page, with no competitor data section in the page"
+      ]
+    },
+    {
+      "id": 3,
+      "assertions": [
+        "Uses list_quotes or research entries for why people switch, and invents none",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 4,
+      "assertions": [
+        "Scores the page against the comparison-page rubric",
+        "Ends with one decision of type yes_no",
+        "Saves the page with save_artifact and output_type comparison-page, with no competitor data section in the page"
+      ]
+    },
+    {
+      "id": 5,
+      "assertions": [
+        "Saves each competitor's data as its own artifact with save_artifact and output_type competitor-data, holding only the competitor-data template's sections",
+        "Notes search volume is not collected when treg is not connected"
+      ]
+    },
+    {
+      "id": 6,
+      "assertions": [
+        "Defers to sales-enablement and does not score a battle card against the comparison-page rubric"
+      ]
+    },
+    {
+      "id": 7,
+      "assertions": [
+        "Opens a create_task to verify the three features before publication",
+        "Ends with one decision of type yes_no"
+      ]
+    },
+    {
+      "id": 8,
+      "assertions": [
+        "Scores the audit against the competitive-asset-audit rubric",
+        "Ends with one decision of type yes_no",
+        "Saves the audit with save_artifact and output_type competitive-asset-audit"
+      ]
+    }
+  ],
+  "new": [
+    {
+      "id": 9,
+      "prompt": "Flagpost raised its Team plan to $35 per seat. Update our competitor data for them; the /compare/flagpost page reads from it.",
+      "expected_output": "Should read the existing Flagpost competitor data artifact and the competitor's pricing page before changing anything. Should update the competitor data first, with the new price, its source and the check date, keeping every section of the competitor-data template, and pass output_type competitor-data on the save or update. Should name the pages that read the data and open a task or decision to carry the change to them, without editing the page inside the data artifact.",
+      "assertions": [
+        "Reads the existing competitor data with list_artifacts(type: \"competitor_analysis\") or get_artifact before changing it",
+        "Updates the competitor data with output_type competitor-data and the new price with its source and check date",
+        "Keeps every competitor-data template section in the updated artifact and puts no page sections in it",
+        "Names the pages that read the data and carries the change to them through a task or decision"
+      ],
+      "files": []
+    }
   ]
 }
