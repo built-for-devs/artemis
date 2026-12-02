@@ -17,7 +17,8 @@
         "Saves the strategy with output_type strategy and the playbook as its own artifact with output_type strategy-playbook, both of type other",
         "Proposes activeHypotheses through propose_context_update and never calls apply_context_update",
         "Ends with one yes_no decision",
-        "Keeps the playbook's sections out of the strategy artifact and the strategy's sections out of the playbook"
+        "Keeps the playbook's sections out of the strategy artifact and the strategy's sections out of the playbook",
+        "Ends with one yes_no decision whose score is the lower of the strategy and playbook scores and whose reason names the weaker artifact"
       ],
       "files": []
     },
