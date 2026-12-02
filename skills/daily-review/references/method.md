@@ -77,7 +77,7 @@ Rows are unique on workspace, source, metric and date; a rerun the same day repl
 
 ## The finding
 
-Every run, including a failed or silent one, ends with this record. In the agent it is written to `run_finished` as the summary and posted to the notification webhook. In a session it is printed only; a session never calls `run_started` or `run_finished`.
+Every run, including a failed or silent one, ends with this record. It is printed, and when `get_skill` returned a `run_id` it is written with `run_finished` as the summary, whatever the host. With no `run_id` it is printed only. A skill never calls `run_started`.
 
 ```json
 {

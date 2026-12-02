@@ -2,7 +2,7 @@
 name: decisions
 description: "When the person wants to see and answer pending decisions, and have each yes carried out in the session. Takes answers in plain words. Also use when they say \"show my decisions\", \"yes to 1 and 3\", \"all as recommended\", \"no to 2\", \"approve the changelog post\", \"go with option B\" or \"what's waiting on me\". For the session overview, see brief."
 metadata:
-  artemis-inputs: "answers in plain words (optional)"
+  artemis-inputs: "answers in plain words (optional), mode (optional: digest)"
   artemis-reads: "none"
   artemis-pulls: "decisions"
   artemis-writes: "decision, run-state"
@@ -52,6 +52,15 @@ Method detail, including the answer grammar and carry-out by type, is in `refere
 8. **Report.** Print the results table from the template.
 
 Working preferences the person states while answering ("always show me the diff before a publish") go to `remember(fact, scope: "me", source: "artemis:decisions")`.
+
+## Scheduled digest
+
+A scheduled run (`get_skill` with `host: "scheduled"`, see `schedule.md`) or any unattended run with `mode: digest` is a digest, not a session. It answers nothing and carries nothing out, because no person is there to give an answer.
+
+1. `list_decisions(status: "pending")` and `list_decisions(status: "answered")`. Answered decisions are the ones a person said yes or no to that no carry-out has completed.
+2. Build two lists in the template's list format: **Waiting on you** (pending, at most ten, then "and <n> more") and **Answered, waiting for carry-out** (at most ten, then "and <n> more"), each line with the question, the recommendation, the score and the link Quiver returned.
+3. When both lists are empty, the whole output is `decisions: nothing new (threshold 1 decision waiting).`
+4. Otherwise print both lists and finish with `run_finished(run_id, "ok", summary)` when there is a `run_id` (conventions section 11b), the two lists as the summary, so the run record and the notification webhook carry them. End with one line: "Answer these on Quiver's Decisions page, or say \"carry out my decisions\" in a Claude conversation."
 
 ## Output
 

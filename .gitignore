@@ -3,3 +3,7 @@ node_modules/
 *.log
 .env
 .env.*
+dist/
+coverage/
+artemis.config.ts
+scripts/claude-code-eval/results/

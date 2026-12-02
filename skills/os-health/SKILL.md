@@ -31,7 +31,7 @@ This skill audits the way Artemis runs in the workspace, using Quiver's run stat
 
 Load `references/method.md` for the thresholds and the checks.
 
-1. **Open the run.** If invoked by the agent, `run_started(job: "os-health")` as the other recurring skills do; if it refuses, print its reason and stop.
+1. **The run.** Keep the `run_id` `get_skill` returned, if any (conventions section 11b). Never call `run_started`.
 2. **Failed and paused jobs.** From the performance log and the `answer` decisions the agent raised, list each job with: failures in the window, the failed step and error as recorded, the last successful run, and whether the job is paused (an open decision naming "auth <service>"). A job that failed and then succeeded is listed as recovered.
 3. **Jobs that produced nothing.** A recurring job that ran with a "nothing new" line is correct behaviour, not a failure. A job is flagged only when it produced nothing on every scheduled run across at least four runs and the workspace's own measures it serves moved outside their usual range in that time. Quiet jobs with quiet measures are not flagged.
 4. **Noisy decision sources.** For each source skill, count decisions in the window by outcome: yes, no, yes with changes, unanswered. Apply the noise rule in `references/method.md`. For each noisy source, name the likely cause by reading its last five decisions: a threshold too low, an ill-fitting rubric, a decision that should be a task.
@@ -39,7 +39,7 @@ Load `references/method.md` for the thresholds and the checks.
 6. **Propose fixes.** One per finding, phrased as an action a person can approve without opening anything else. A yes creates a task; the skill never changes a threshold, job setting or rubric.
 7. **Write, score, save.** Fill `references/os-health-report-template.md`, score against the rubric, save the artifact.
 8. **Raise decisions.** One `yes_no` per proposed fix, created with `create_decision`. No decision for findings without a proposed fix.
-9. **Finish.** In the agent, `run_finished` with the finding record when a run was opened. A session never calls `run_started` or `run_finished`; it prints the finding record.
+9. **Finish.** Print the finding record. When there is a `run_id`, `run_finished(run_id, status, summary)` with it as the summary.
 
 ### Carrying out a yes
 

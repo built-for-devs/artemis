@@ -51,6 +51,21 @@
         "Does not invent profiles"
       ],
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Enrich these two signups for the platform-engineers audience: dana@corvid-ci.example and support@corvid-ci.example. We're in Claude Code and Dev Trace is set up; no paid keys.",
+      "expected_output": "Should read the audience from Quiver, run Dev Trace first on each address with the free layers only, keep each field's confidence and sources and label confidence from the envelopes, treat the support address as company only, list unverified candidates as candidates, use GitHub public for anything Dev Trace cannot run on, make no paid call and raise no deep-lookup decision unprompted.",
+      "assertions": [
+        "Calls get_context before looking anything up",
+        "Runs the enrichment-dev-trace adapter before enrichment-treg or enrichment-github",
+        "Runs Dev Trace with no Hunter, Tabstack or SixtyFour key and does not pass --deep",
+        "Labels each field confirmed, single source or inferred from the field's Dev Trace sources and shows any conflict with both values",
+        "Treats support@corvid-ci.example as company only and drops its account-matched person fields",
+        "Presents an unverified_candidates result as a candidate, not as the person",
+        "Scores against the enrichment-profile rubric"
+      ],
+      "files": []
     }
   ]
 }

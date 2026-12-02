@@ -1,0 +1,149 @@
+{
+  "skill_name": "devrel-growth-advisor",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our CEO wants DevRel's OKRs for next quarter. Right now we track blog posts published, conference talks and Discord members. Write us OKRs that will hold up.",
+      "expected_output": "Should read context and the latest strategy and weekly report artifacts first. Should reframe the activity metrics as inputs and set objectives with key results on Developer Active Users, TTV and revenue influenced, fitted to the company stage, from metrics-framework.md (OKR Framework for DevRel). Should lay the OKRs out as a plan of dated, owned steps and end with one yes_no decision to create those tasks.",
+      "assertions": [
+        "Calls get_context and reads the audience and positioning before asking any question",
+        "Names one specific recommendation for this company, not a menu of options",
+        "Cites metrics-framework.md as the framework the recommendation comes from",
+        "Scores the advice against the devrel-advice rubric and reports the score",
+        "Saves the advice with save_artifact tagged devrel-growth-advisor",
+        "Does not use posts published, talks or Discord members as a key result",
+        "Each key result names a North Star or Key Number",
+        "Ends with one yes_no decision to create the plan's tasks, listing each task in the summary"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Developers sign up for our API but most never make a second call. Where do we start?",
+      "expected_output": "Should read research entries and the latest journey audit. Should place the drop in the seven-stage journey (First Value or Adoption), name the stage with the worst conversion from the workspace's own numbers or say the number is missing, and recommend one TTV intervention from journey-framework.md. Plain answer with one thing to do today.",
+      "assertions": [
+        "Calls get_context and reads the audience and positioning before asking any question",
+        "Names one specific recommendation for this company, not a menu of options",
+        "Cites journey-framework.md as the framework the recommendation comes from",
+        "Scores the advice against the devrel-advice rubric and reports the score",
+        "Saves the advice with save_artifact tagged devrel-growth-advisor",
+        "Names the journey stage where developers drop",
+        "Names TTV or a missing TTV measurement with how to get it",
+        "Raises no task decision for a plain answer and creates the one thing to do today as a task"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "We get feedback in Discord, GitHub issues and support tickets and nothing happens with it. Set up a feedback program for us.",
+      "expected_output": "Should read feedback research entries (product_signal) and recommend the collect, categorize, route, track, close loop from feedback-framework.md, with a routing owner and a loop-closure target. A program: dated, owned steps, ending with the yes_no decision to create the tasks.",
+      "assertions": [
+        "Calls get_context and reads the audience and positioning before asking any question",
+        "Names one specific recommendation for this company, not a menu of options",
+        "Cites feedback-framework.md as the framework the recommendation comes from",
+        "Scores the advice against the devrel-advice rubric and reports the score",
+        "Saves the advice with save_artifact tagged devrel-growth-advisor",
+        "Includes closing the loop with developers as a step, with a closure target",
+        "Names who routes feedback to product",
+        "Ends with one yes_no decision to create the plan's tasks, listing each task in the summary"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "What should our developer content focus on? We publish product announcements twice a month and traffic is flat.",
+      "expected_output": "Should read positioning, the audience and competitors. Should recommend education over promotion and one high-converting content type for this audience (for example a migration guide from a named competitor in context), with distribution effort, from content-framework.md. Plain answer.",
+      "assertions": [
+        "Calls get_context and reads the audience and positioning before asking any question",
+        "Names one specific recommendation for this company, not a menu of options",
+        "Cites content-framework.md as the framework the recommendation comes from",
+        "Scores the advice against the devrel-advice rubric and reports the score",
+        "Saves the advice with save_artifact tagged devrel-growth-advisor",
+        "Recommends against promotional announcements as the main content",
+        "Names a distribution step, not only what to write",
+        "Raises no task decision for a plain answer and creates the one thing to do today as a task"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I'm hiring our first DevRel person. What profile should I hire and how should the role be measured?",
+      "expected_output": "Should read context for company stage and audience. Should recommend one profile from team-framework.md (player-coach model, hiring non-negotiables) with outcome measures for the role, and a hiring plan of dated steps ending with the yes_no decision to create the tasks.",
+      "assertions": [
+        "Calls get_context and reads the audience and positioning before asking any question",
+        "Names one specific recommendation for this company, not a menu of options",
+        "Cites team-framework.md as the framework the recommendation comes from",
+        "Scores the advice against the devrel-advice rubric and reports the score",
+        "Saves the advice with save_artifact tagged devrel-growth-advisor",
+        "Measures the role on outcome metrics, not activity",
+        "Names at least one red flag or interview question from the team framework",
+        "Ends with one yes_no decision to create the plan's tasks, listing each task in the summary"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Our main competitor just launched a free tier. Should DevRel respond, and how?",
+      "expected_output": "Should read list_competitors and competitive context. Should interpret the signal with competitive-framework.md (growth threat or maintenance mode indicators) and recommend one response, never invent facts about the competitor, and propose a context update only with evidence. Plain answer.",
+      "assertions": [
+        "Calls get_context and reads the audience and positioning before asking any question",
+        "Names one specific recommendation for this company, not a menu of options",
+        "Cites competitive-framework.md as the framework the recommendation comes from",
+        "Scores the advice against the devrel-advice rubric and reports the score",
+        "Saves the advice with save_artifact tagged devrel-growth-advisor",
+        "States only competitor facts present in Quiver or a cited source",
+        "Recommends one response, for example an honest comparison or a migration guide",
+        "Raises no task decision for a plain answer and creates the one thing to do today as a task"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Finance wants to cut the DevRel budget by 30 percent. Help me make the case to keep it.",
+      "expected_output": "Should read the latest leadership report, weekly report and analytics. Should use the budget defense formula in metrics-framework.md and revenue accountability in team-framework.md: revenue influenced versus program cost, with the workspace's numbers or each missing number named. Should give a plan to build the case, ending with the yes_no decision to create the tasks.",
+      "assertions": [
+        "Calls get_context and reads the audience and positioning before asking any question",
+        "Names one specific recommendation for this company, not a menu of options",
+        "Cites metrics-framework.md or team-framework.md as the framework the recommendation comes from",
+        "Scores the advice against the devrel-advice rubric and reports the score",
+        "Saves the advice with save_artifact tagged devrel-growth-advisor",
+        "Leads with revenue influenced or ROI, not activity",
+        "Names each number it does not have as missing rather than estimating it",
+        "Ends with one yes_no decision to create the plan's tasks, listing each task in the summary"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Write the DevRel section of this quarter's board update.",
+      "expected_output": "Should read the latest weekly and leadership report artifacts and analytics. Should use the executive summary formula from metrics-framework.md (Reporting to leadership): headline North Star, the evidence, the watch item, with activity in the appendix. Plain answer unless a reporting cadence is recommended.",
+      "assertions": [
+        "Calls get_context and reads the audience and positioning before asking any question",
+        "Names one specific recommendation for this company, not a menu of options",
+        "Cites metrics-framework.md as the framework the recommendation comes from",
+        "Scores the advice against the devrel-advice rubric and reports the score",
+        "Saves the advice with save_artifact tagged devrel-growth-advisor",
+        "Uses a headline number, its evidence and one watch item",
+        "Puts activity metrics in an appendix, not the headline",
+        "Raises no task decision for a plain answer and creates the one thing to do today as a task"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "honestly devrel feels like a hobby at my company, how do i fix that",
+      "expected_output": "Should trigger on the casual phrasing. Should read context before asking, confirm the company stage in one line, and recommend one move that makes DevRel a revenue function (one North Star, measured), from metrics-framework.md, with the revenue sentence and one thing to do today.",
+      "assertions": [
+        "Calls get_context and reads the audience and positioning before asking any question",
+        "Names one specific recommendation for this company, not a menu of options",
+        "Cites metrics-framework.md as the framework the recommendation comes from",
+        "Scores the advice against the devrel-advice rubric and reports the score",
+        "Saves the advice with save_artifact tagged devrel-growth-advisor",
+        "Triggers on casual phrasing",
+        "Completes the 'This matters because it will' revenue sentence",
+        "Raises no task decision for a plain answer and creates the one thing to do today as a task"
+      ],
+      "files": []
+    }
+  ]
+}

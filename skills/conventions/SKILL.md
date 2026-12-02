@@ -30,7 +30,7 @@ Quiver Hosted is the only source of marketing truth: positioning, audiences, voi
 
 At the start of every skill run:
 
-1. Call `get_context`. If it errors with "No active context version found", stop and offer to run `/artemis:onboarding`. If the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Sign in to the plugin's own `quiver` connector (https://www.quivergtm.dev/api/mcp, OAuth sign-in with your Quiver account), or add your workspace URL (https://<slug>.quivergtm.dev/api/mcp) as a custom connector, then run `/artemis:onboarding`."
+1. Call `get_context`. If it errors with "No active context version found", stop and offer to run `/artemis:onboarding`. If the Quiver tools are missing or return 401, stop and say: "The Quiver connector is not connected. Add Quiver's MCP as a connector in Claude (https://www.quivergtm.dev/api/mcp, OAuth sign-in with your Quiver account, then pick the workspace), then run `/artemis:onboarding`."
 2. Read only the fields the skill declares in `metadata.artemis-reads`. Read only the lists it declares in `metadata.artemis-pulls`. Never fetch the whole store "to be safe".
 3. Pick the audience. If context has an `audiences` map, use the entry named by the `audience` input; if the input is missing and the map has one entry, use that one; if it has several, ask which. If context has no `audiences` map, use `icpDefinition` as the single audience and say so in one line.
 
@@ -153,7 +153,11 @@ Any other `mode` under `action.skill: "decisions"` is an error: complete the dec
 
 No skill posts, publishes, sends, schedules, merges, spends or contacts anyone on its own. A skill drafts, saves and raises a decision. The action happens only when that decision is answered yes, and is carried out by the `decisions` skill in a session or by the agent's carry-out, which then completes the decision with the result URL.
 
-Spending under a cap the person set is the one standing approval. In onboarding the person may set a per-run cap in USD in the integrations config (`treg` `fields.cap_usd_per_run` for paid data through Treg, `ai-visibility` `fields.cap_usd_per_run` for runs on the workspace's model keys or paid Magister checks). A paid call whose estimate for the run is under that cap runs without a decision; the estimate, the cap and the actual cost go in the run's finding (`run_finished` `summary`) and in the output's coverage line. An estimate at or over the cap, or any paid call with no cap set, raises a `yes_no` decision first, naming the estimate, the calls and the cap (or "No per-run cap is set."), and the paid calls run only on its yes. A skill never sets or raises a cap.
+Spending under a cap the person set is the one standing approval. In onboarding the person may set a per-run cap in USD in the integrations config (`treg` `fields.cap_usd_per_run` for paid data through Treg, `ai-visibility` `fields.cap_usd_per_run` for runs on the workspace's model keys or paid Magister checks, `enrichment` `fields.cap_usd_per_run` for paid enrichment layers outside Treg, such as Dev Trace's Hunter and Tabstack layers). A paid call whose estimate for the run is under that cap runs without a decision; the estimate, the cap and the actual cost go in the run's finding (`run_finished` `summary`) and in the output's coverage line. An estimate at or over the cap, or any paid call with no cap set, raises a `yes_no` decision first, naming the estimate, the calls and the cap (or "No per-run cap is set."), and the paid calls run only on its yes. A skill never sets or raises a cap.
+
+One run, one budget. When a run pays in more than one category (Treg, enrichment layers, AI visibility engines), each category's calls must fit under its own cap, and the run's total paid estimate across all of them must also stay under the largest single cap the workspace set. Caps never add up. A run whose total would cross that line raises one `yes_no` decision for the whole run's paid calls, with the estimate per category and the total.
+
+Every approval path has the same hard stop: the paid calls stop at 1.5 times the estimate they were approved on, whether the approval was a cap or a decision answered yes. The run records where it stopped and why in its finding and its coverage line.
 
 ## 11. Memory
 
@@ -172,6 +176,24 @@ A run is unattended when it runs in the agent, or when the session says no perso
 - List every assumption under the deliverable's **Open decisions**, and raise one `answer` decision per assumption that changes the result, so a person can correct it.
 - Still end with the decision the skill declares in `artemis-decision`. A run that produced a deliverable never ends on questions alone.
 - When a required input is missing and no reasonable reading exists (no audience at all, no product described), stop with one `answer` decision naming exactly what is needed, not a list of questions.
+
+## 11b. Run records
+
+`get_skill` opens the run. When it returns a `run_id`, the skill finishes that run with `run_finished(run_id, status, summary)`, whatever the host: `claude-app` (a person in Claude), `scheduled` (a Claude scheduled task) or `runner` (artemis-agent). `summary` is the skill's finding record when it has one, else one line saying what was produced. A failed or silent run is still finished, with its status.
+
+- A skill never calls `run_started`. Opening the run is `get_skill`'s job.
+- When there is no `run_id` (an older Quiver, or a catalog loaded from local files), skip run records: call neither tool, and print the finding record when the skill has one.
+- `save_artifact` and `save_content` take the `run_id` when there is one, so the deliverable carries it.
+
+## 11c. Scheduled runs
+
+A skill that runs on a schedule ships `schedule.md`: the prompt for a Claude scheduled task, the cadence, the unattended rule (section 11a: create decisions, carry nothing out) and the limits. A self-hosted workspace runs the same skill as an artemis-agent job instead.
+
+- **Cadence.** Hourly, daily, weekly or weekdays. Never more often than hourly. Pick the slowest cadence that still catches what the skill watches for.
+- **Idempotent.** A run that fires twice does the work once. Use Quiver's own keys rather than local state files: `last_seen(source)` and `mark_seen(source, keys)` for what was already handled, `update_artifact` on the same-day artifact instead of a second one, and the `idempotency_key` on every decision (section 13).
+- **Small.** Each MCP call finishes under 300 seconds and each result stays under 150,000 characters. A run that would cross either splits by set, audience or source, one per run or one per call, or hands the heavy part to a connector such as Treg.
+- **A way to stop.** A run that fails names the failing step in its finding, so `os-health` can flag a job that keeps failing. The person stops a schedule by pausing or deleting the scheduled task; say how in the recipe.
+- **Checked once by hand.** Run the recipe's prompt once by hand before relying on the schedule, then once more: the second run updates or says nothing new, never duplicates.
 
 ## 12. Output shape
 
@@ -245,6 +267,6 @@ feedback; status: new; ticket: none; theme: webhook-retries
 
 `list_runs`: `{ "job": "weekly-report", "status": "failed", "limit": 10 }`, each row with its `summary` (the finding record). `list_jobs`: `{}`, each job with `paused`, `paused_reason` and its last run's finding.
 
-`get_integrations`: `{ "category": "crm" }` returns `{ "category": "crm", "configured": true, "tool": "attio", "fields": { } }`: the tool and the field mapping onboarding saved. Every value in `fields` is a string. Onboarding also stores the person's settings there: `crm` `fields.auto_sync` (`"true"` lets routine CRM syncs write without a decision), `treg` `fields.cap_usd_per_run` and `ai-visibility` `fields.cap_usd_per_run` (USD, e.g. `"2.00"`). `set_integrations` is for the person in onboarding only.
+`get_integrations`: `{ "category": "crm" }` returns `{ "category": "crm", "configured": true, "tool": "attio", "fields": { } }`: the tool and the field mapping onboarding saved. Every value in `fields` is a string. Onboarding also stores the person's settings there: `crm` `fields.auto_sync` (`"true"` lets routine CRM syncs write without a decision), `treg` `fields.cap_usd_per_run`, `ai-visibility` `fields.cap_usd_per_run` and `enrichment` `fields.cap_usd_per_run` (USD, e.g. `"2.00"`). `set_integrations` is for the person in onboarding only.
 
 `record_metrics`: `{ "rows": [ { "source": "analytics", "metric": "sessions_28d", "value": 4120, "unit": "sessions", "period": "28d", "captured_at": "2026-11-27T07:30:00Z" } ] }`.

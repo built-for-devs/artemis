@@ -1,0 +1,44 @@
+{
+  "skill_name": "deep-research",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Research whether our main competitor has started selling to mid-market companies. I need it for a positioning review on Thursday.",
+      "expected_output": "Should read positioning and competitors from Quiver, check research entries and earlier deep-research artifacts first, restate the question in one sentence with the decision it informs, plan the sources, run discovery, and synthesize with contradictions and gaps. Should save the brief as a Quiver artifact tagged deep-research, score it against the research-brief rubric, and propose a context update only when a high-confidence finding changes the competitive landscape.",
+      "assertions": [
+        "Calls get_context and list_competitors before searching the web",
+        "Checks list_artifacts or list_research_entries for prior research on the topic",
+        "States the research question in one sentence with the decision it informs",
+        "Cites a source for every key finding",
+        "Lists contradictions between sources rather than averaging them",
+        "Saves the brief with save_artifact tagged deep-research and does not write a local archive file",
+        "Scores the brief against the research-brief rubric"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Due diligence on a podcast host who invited our CEO on their show: is the audience developers, and has the show had any controversy?",
+      "expected_output": "Should treat this as due diligence, not workspace research. Should plan web and recent-talk sources, note which optional adapters were missing, and keep the findings in the artifact rather than filing research entries about the workspace's audience. No context proposal.",
+      "assertions": [
+        "Names the sources it planned and any it skipped because an adapter was not connected",
+        "Grades confidence per finding",
+        "Does not call propose_context_update for a due-diligence finding",
+        "Ends with the artifact link, a coverage line and the score"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "can you dig into whether devs actually like the new edge runtimes or if it's hype",
+      "expected_output": "Should trigger on casual phrasing, frame the question in one sentence, read the audience from context to frame who 'devs' are, run multiple passes, and return a cited brief.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Reads the audience from Quiver context before planning sources",
+        "Runs more than one source type",
+        "Saves the brief to Quiver"
+      ],
+      "files": []
+    }
+  ]
+}

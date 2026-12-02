@@ -5,18 +5,18 @@
 | What the session shows | Path | What to tell the person |
 |---|---|---|
 | `get_context` returns context or "No active context version found" | Connected | "Quiver is connected to <workspace name>." |
-| Quiver tools missing, the plugin's `quiver` connector listed but not signed in | Fixed URL `https://www.quivergtm.dev/api/mcp` | Open the quiver connector in Claude's connector settings, sign in, pick the workspace on the consent screen. |
-| Quiver tools missing, no plugin connector, chat or Cowork | Custom connector | Settings, then Connectors, then Add custom connector. Name `quiver`. URL `https://<slug>.quivergtm.dev/api/mcp` with their slug written in. Sign in. |
-| Quiver tools missing, no plugin connector, Claude Code | Custom connector by command | The one command below with their slug, then `/mcp` and sign in. |
+| Quiver tools missing, a `quiver` connector listed but not signed in | Fixed URL `https://www.quivergtm.dev/api/mcp` | Open the quiver connector in Claude's connector settings, sign in, pick the workspace on the consent screen. |
+| Quiver tools missing, no `quiver` connector, chat or Cowork | Custom connector | Settings, then Connectors, then Add custom connector. Name `quiver`. URL `https://www.quivergtm.dev/api/mcp`. Sign in and pick the workspace. |
+| Quiver tools missing, no `quiver` connector, Claude Code | Connector by command | The one command below, then `/mcp` and sign in. |
 | Tools present, every call returns 401 | Expired sign-in | Sign in again on the quiver connector. |
 
-The Claude Code command, shown with an example slug. Replace `ferrowire` with the person's slug before showing it:
+The Claude Code command:
 
 ```
-claude mcp add --transport http quiver https://ferrowire.quivergtm.dev/api/mcp
+claude mcp add --transport http quiver https://www.quivergtm.dev/api/mcp
 ```
 
-When the person belongs to more than one workspace, the fixed URL's consent screen asks which one. The per-workspace URL always points at one.
+Every workspace uses this one URL. When the person belongs to more than one workspace, the consent screen asks which one.
 
 ## Step 2: drafting context from the site
 
@@ -72,6 +72,11 @@ Settings stored in `fields` alongside the mapping, each set only from the person
 | crm | `auto_sync` | `"true"` lets routine syncs write without a decision; absent means every sync ends in a decision | crm-sync |
 | treg | `cap_usd_per_run` | USD, e.g. `"2.00"`; a Treg-backed run estimated under it runs without a decision | ai-visibility |
 | ai-visibility | `cap_usd_per_run` | USD, e.g. `"1.50"`; a run on model keys or a paid Magister check estimated under it runs without a decision | ai-visibility |
+| enrichment | `cap_usd_per_run` | USD, e.g. `"1.00"`; paid enrichment layers outside Treg (Dev Trace's Hunter and Tabstack) estimated under it run without a decision | enrich, enrichment-dev-trace |
+| enrichment (dev-trace) | `checkout` | the Dev Trace checkout path on the host, or empty to clone it pinned as the adapter's "Install, pinned" step shows | enrichment-dev-trace |
+| enrichment (dev-trace) | `paid_layers` | comma-separated `hunter`, `tabstack`, `sixtyfour`, or empty for free layers only; SixtyFour still needs a decision per lookup | enrichment-dev-trace |
+
+Dev Trace questions, asked only when the person works where a shell exists (Claude Code or artemis-agent), one at a time: the checkout path or a pinned clone, which paid layers to allow, and the enrichment cap when any paid layer is allowed. With no answers, Dev Trace's free layers still run.
 
 The first CRM sync and any sync past the size guard raise a decision whatever `auto_sync` says. A run with no cap set always raises a decision with its estimate.
 

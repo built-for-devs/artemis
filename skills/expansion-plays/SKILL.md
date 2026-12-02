@@ -20,7 +20,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, and `learnings` when present (earlier expansion plays that worked or did not).
 2. **Adapters.** The workspace's `crm` adapter supplies accounts: stage, owner, plan, plan limits, seats, renewal date, contacts, open deals and last contact. The workspace's `analytics` adapter supplies usage by account. Both are required. When either is missing, stop at the step that needs it: "This step needs crm (Attio, HubSpot, Airtable, Folk or a Notion database) and analytics (PostHog, GA4 or Plausible). Connect them and run again."
-3. **Run state.** In the agent only: `run_started("expansion-plays")` and keep the run id. In a session, never call `run_started` or `run_finished`; they are the agent's. `last_seen("expansion-plays")` returns the account and signal pairs already raised, so the same pair is not raised twice.
+3. **Run state.** Keep the `run_id` `get_skill` returned, if any (conventions section 11b). `last_seen("expansion-plays")` returns the account and signal pairs already raised, so the same pair is not raised twice.
 4. **Memory.** `recall(query: "expansion plays", scope: "me")` and `recall(query: "expansion plays", scope: "workspace")` when the memory tools exist.
 5. **Rubric.** Look up the workspace rubric for `expansion-plays` (conventions, section 5). When there is none, offer the shipped one in `references/expansion-plays-rubric.md`.
 6. **Questions.** Ask only what Quiver, the CRM and analytics don't answer: how plan limits are stored in the CRM, and which analytics event counts as an active user. Confirm the rest: "Using the last 28 days against the 28 before, threshold 2 signals, customers past onboarding. Right?"
@@ -37,7 +37,7 @@ Load `references/method.md` for the signal definitions, the play list and the dr
 6. **Write the draft.** A short note from the account owner to the named champion: what the account is doing in their terms, the next step that fits (a quick review of limits, a conversation about a second team), and a single ask. It offers help and states the facts; it does not pressure, mention discount unless the person gave one, or cite other customers without an allowed `proofPoints` entry.
 7. **Prioritize.** Rank by signals met, then by the share of limit consumed, then by renewal proximity. Cap the list at the number the owners can work, default 10; the rest go in a short "also ready" table.
 8. **Apply the silent rule.** When no account meets the threshold, print only `expansion-plays: nothing new (threshold <n>).` and save nothing, raise nothing.
-9. **Record.** `record_metrics` with `expansion_ready_accounts` (source `crm`, period `point`). `mark_seen("expansion-plays", [<account id>:<signal>])` for every account raised. In the agent, `run_finished(run_id, status, cost, summary)`; in a session, print the summary instead.
+9. **Record.** `record_metrics` with `expansion_ready_accounts` (source `crm`, period `point`). `mark_seen("expansion-plays", [<account id>:<signal>])` for every account raised. When `get_skill` returned a `run_id`, finish that run with `run_finished(run_id, status, summary)`; with no `run_id`, skip run records (conventions section 11b), and print it.
 
 ## Output
 

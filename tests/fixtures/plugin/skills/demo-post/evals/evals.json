@@ -1,0 +1,6 @@
+{
+  "skill_name": "demo-post",
+  "evals": [
+    { "id": 1, "prompt": "Draft the launch post.", "expected_output": "Reads context first.", "assertions": ["Calls get_context first"], "files": [] }
+  ]
+}

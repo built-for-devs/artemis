@@ -22,11 +22,11 @@
     {
       "id": 2,
       "prompt": "Daily review please. Nothing seems to have changed this week.",
-      "expected_output": "Should still read and record every number. When no metric is outside its usual range, no measure is off track without a task, and no task is warranted, should save no artifact and raise no decision, print the finding with headline '0 unusual moves' (a typed request is a session; only the agent writes it with run_finished), and print one line 'daily-review: nothing new (threshold 1 unusual move).'",
+      "expected_output": "Should still read and record every number. When no metric is outside its usual range, no measure is off track without a task, and no task is warranted, should save no artifact and raise no decision, print the finding with headline '0 unusual moves' and pass it to run_finished when get_skill returned a run_id, and print one line 'daily-review: nothing new (threshold 1 unusual move).'",
       "assertions": [
         "Calls record_metrics for every number read",
         "Saves no artifact and raises no decision on a zero-move day",
-        "Prints the finding with headline '0 unusual moves' (in a session it prints it; only the agent writes it to run state)",
+        "Prints the finding with headline '0 unusual moves', writes it with run_finished when there is a run_id, and never calls run_started",
         "Prints the one-line silent output"
       ],
       "files": []

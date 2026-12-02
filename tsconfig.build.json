@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src", "scripts/claude-code-eval"],
+  "exclude": ["tests", "node_modules", "dist"]
+}

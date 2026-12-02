@@ -1,0 +1,57 @@
+name: Evals
+
+# Runs only by hand, and only does model work when the repo has the secrets. Without
+# ANTHROPIC_API_KEY it prints one line and stops; sealed cases run only with ARTEMIS_SEALED_CASES.
+on:
+  workflow_dispatch:
+    inputs:
+      skill:
+        description: "One skill to run; leave empty for every skill"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      ARTEMIS_SEALED_CASES_JSON: ${{ secrets.ARTEMIS_SEALED_CASES }}
+      SKILL: ${{ inputs.skill }}
+    steps:
+      - name: Check for a model key
+        id: keys
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "skipped: no ANTHROPIC_API_KEY secret in this repo"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.keys.outputs.run == 'true'
+        uses: actions/checkout@v7
+      - if: steps.keys.outputs.run == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.keys.outputs.run == 'true'
+        run: npm ci && npm run build
+      - name: Run evals, and sealed cases when the secret exists
+        if: steps.keys.outputs.run == 'true'
+        run: |
+          only=""
+          if [ -n "$SKILL" ]; then only="--skills $SKILL"; fi
+          if [ -z "$ARTEMIS_SEALED_CASES_JSON" ]; then
+            echo "skipped sealed cases: no ARTEMIS_SEALED_CASES secret in this repo"
+            if [ -n "$SKILL" ]; then node dist/src/cli.js eval "$SKILL"; else node dist/src/cli.js eval --all; fi
+            exit $?
+          fi
+          # The secret holds the sealed-case JSON. It is written outside the checkout and never
+          # printed; release prints one line per sealed case. The record it writes stays on the
+          # runner: a release record is committed by a maintainer from a local run.
+          file="$RUNNER_TEMP/sealed-cases.json"
+          printf '%s' "$ARTEMIS_SEALED_CASES_JSON" > "$file"
+          node dist/src/cli.js release --k 1 --sealed "$file" $only

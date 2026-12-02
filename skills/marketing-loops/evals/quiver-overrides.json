@@ -10,6 +10,11 @@
       "id": 8,
       "assertion": "Keeps state in files (.agents/seo/ and a run log), not memory",
       "with": "Keeps state in Quiver run state (last_seen and mark_seen) and the run record, not in local files or conversation memory"
+    },
+    {
+      "id": 4,
+      "assertion": "Treats loopify as optional, not a required dependency",
+      "with": "Treats an optional loop skill or conventions section 11c as optional guidance, not a required dependency"
     }
   ],
   "add": [

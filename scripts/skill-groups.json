@@ -12,7 +12,8 @@
     "Website and brand",
     "Measurement and ops",
     "Internal alignment",
-    "Marketing fundamentals"
+    "Marketing fundamentals",
+    "Maker and operator"
   ],
   "skills": {
     "ab-testing": "Marketing fundamentals",
@@ -71,10 +72,13 @@
     "daily-review": "Measurement and ops",
     "dashboards": "Measurement and ops",
     "deal-deck": "Revenue",
+    "decide": "Maker and operator",
     "decisions": "Platform skills",
+    "deep-research": "Maker and operator",
     "demo-script": "Awareness and demand",
     "developer-evaluation": "Know the developer",
     "developer-survey": "Know the developer",
+    "devrel-growth-advisor": "Measurement and ops",
     "directory-submissions": "Awareness and demand",
     "distribution": "Awareness and demand",
     "docs-architecture": "Developer experience",
@@ -167,6 +171,7 @@
     "signup-cro": "Activation and conversion",
     "site-architecture": "Website and brand",
     "site-copy": "Website and brand",
+    "skillify": "Maker and operator",
     "sms": "Marketing fundamentals",
     "social": "Marketing fundamentals",
     "social-pipeline": "Awareness and demand",
@@ -182,6 +187,7 @@
     "trust-page": "Revenue",
     "vendor-tracker": "Measurement and ops",
     "video": "Marketing fundamentals",
+    "watch-video": "Maker and operator",
     "webinar": "Awareness and demand",
     "weekly-report": "Measurement and ops",
     "win-loss": "Know the developer"

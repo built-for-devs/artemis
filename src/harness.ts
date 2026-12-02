@@ -1,0 +1,91 @@
+// One interface over the two ways to run a skill's eval cases: the gateway (model keys) and
+// Claude Code (the maintainer's Claude login). Release and eval both go through it.
+import type { ArtemisConfig } from "./config.ts";
+import { evalSkill, type CaseResult, type EvalCase, type Receipt, type SkillEvalResult } from "./eval/index.ts";
+import type { AdapterFactory } from "./gateway/index.ts";
+import type { PluginPaths } from "./skills/loader.ts";
+
+export const HARNESSES = ["gateway", "claude-code"] as const;
+export type HarnessName = (typeof HARNESSES)[number];
+
+/** One run of a skill's cases: per-case results and what the run cost. */
+export interface HarnessRun {
+  cases: CaseResult[];
+  receipt: Receipt;
+}
+
+/** Runs one skill's cases once. `cases` undefined means the skill's own evals. */
+export type Harness = (skill: string, cases?: EvalCase[]) => Promise<HarnessRun>;
+
+export interface GatewayHarnessOptions {
+  config: ArtemisConfig;
+  fixtureDir: string;
+  plugin?: PluginPaths;
+  adapterFactory?: AdapterFactory;
+  maxTurns?: number;
+  /** Receives the full result of each run (for printing in `artemis eval`). */
+  onResult?: (r: SkillEvalResult) => void;
+}
+
+export function gatewayHarness(opts: GatewayHarnessOptions): Harness {
+  return async (skill, cases) => {
+    const res = await evalSkill(skill, {
+      config: opts.config,
+      fixtureDir: opts.fixtureDir,
+      ...(opts.plugin ? { plugin: opts.plugin } : {}),
+      ...(opts.adapterFactory ? { adapterFactory: opts.adapterFactory } : {}),
+      ...(opts.maxTurns ? { maxTurns: opts.maxTurns } : {}),
+      ...(cases ? { cases } : {}),
+    });
+    opts.onResult?.(res);
+    return { cases: res.cases, receipt: res.receipt };
+  };
+}
+
+export interface ClaudeCodeHarnessOptions {
+  fixtureDir?: string;
+  /** The catalog to evaluate (a folder with skills/ and .claude-plugin/); release passes the repo root. */
+  pluginDir?: string;
+  model?: string;
+  graderModel?: string;
+  maxTurns?: number;
+  concurrency?: number;
+  /** Prints each case as it finishes. Release turns this off for sealed cases. */
+  print?: (line: string) => void;
+}
+
+/** Loaded on demand so the gateway path never imports the Claude Code harness. */
+export function claudeCodeHarness(opts: ClaudeCodeHarnessOptions = {}): Harness {
+  return async (skill, cases) => {
+    const cc = await import("../scripts/claude-code-eval/run.ts");
+    const { loadEvalCases } = await import("./eval/index.ts");
+    const { join } = await import("node:path");
+    const options = cc.defaultOptions({
+      ...(opts.fixtureDir ? { fixtureDir: opts.fixtureDir } : {}),
+      ...(opts.pluginDir ? { pluginDir: opts.pluginDir } : {}),
+      ...(opts.model ? { model: opts.model } : {}),
+      ...(opts.graderModel ? { graderModel: opts.graderModel } : {}),
+      ...(opts.maxTurns ? { maxTurns: opts.maxTurns } : {}),
+      ...(opts.concurrency ? { concurrency: opts.concurrency } : {}),
+      // Sealed cases (passed in) never touch the synth cache; the skill's own evals use it read-only.
+      synth: cases ? "off" : "cache",
+    });
+    const list = cases ?? loadEvalCases(join(options.pluginDir, "skills", skill));
+    const records = await cc.runCases(skill, list, options, (r) => {
+      if (!opts.print) return;
+      const ok = r.status === "graded" && r.results.every((a) => a.pass);
+      opts.print(`${ok ? "PASS" : "FAIL"} ${skill} eval ${r.id}${r.error ? ` error: ${r.error}` : ""}`);
+      for (const a of r.results) opts.print(`    ${a.pass ? "pass" : "FAIL"} ${a.assertion}${a.pass ? "" : ` (${a.reason})`}`);
+    });
+    const receipt: Receipt = {
+      models: [...new Set(records.flatMap((r) => r.models ?? []))].sort(),
+      inputTokens: records.reduce((s, r) => s + (r.inputTokens ?? 0), 0),
+      outputTokens: records.reduce((s, r) => s + (r.outputTokens ?? 0), 0),
+      costUsd: records.reduce((s, r) => s + (r.costUsd ?? 0), 0),
+    };
+    return {
+      cases: records.map((r) => ({ id: r.id, results: r.results, ...(r.error ? { error: r.error } : {}) })),
+      receipt,
+    };
+  };
+}
