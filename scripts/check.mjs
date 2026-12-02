@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { ROOT, loadAll, frontmatter } from "./lib.mjs";
 // Type-stripped TypeScript: Node 22.18+ runs it without a flag (package.json engines).
-import { outputTypeProblems } from "./output-type-rule.ts";
+import { outputTypeProblems, templateTitlePrefix } from "./output-type-rule.ts";
 
 const CONTRACT = [
   "artemis-inputs", "artemis-reads", "artemis-pulls", "artemis-writes",
@@ -91,7 +91,16 @@ for (const skill of skills) {
   for (const type of outputTypes) {
     if (!rubricTypes.includes(type)) problems.push(`skills/${skill.name}: no rubric with output_type ${type}`);
   }
-  for (const problem of outputTypeProblems(skill.body, outputTypes)) problems.push(`skills/${skill.name}: ${problem}`);
+  // Each output type's template as Quiver resolves it: <type>-template.md, else the template paired with
+  // the rubric that declares the type. Its title block prefix tells the rule which type a titled save is.
+  const titlePrefixes = {};
+  for (const type of outputTypes) {
+    const rubric = refs.filter((f) => f.endsWith("-rubric.md")).find((_, k) => rubricTypes[k] === type);
+    const file = refs.includes(`${type}-template.md`) ? `${type}-template.md` : rubric?.replace(/-rubric\.md$/, "-template.md");
+    const prefix = file && refs.includes(file) ? templateTitlePrefix(readFileSync(join(dir, "references", file), "utf8")) : null;
+    if (prefix) titlePrefixes[type] = prefix;
+  }
+  for (const problem of outputTypeProblems(skill.body, outputTypes, { titlePrefixes })) problems.push(`skills/${skill.name}: ${problem}`);
   const evals = json(join(dir, "evals", "evals.json"));
   const overrides = existsSync(join(dir, "evals", "quiver-overrides.json")) ? json(join(dir, "evals", "quiver-overrides.json")) : null;
   const count = (evals?.evals?.length ?? 0) + (overrides?.new?.length ?? 0);

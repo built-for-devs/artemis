@@ -13,6 +13,12 @@
 //   3. An Output section with more than one save_artifact call passes a declared output_type on
 //      every save_artifact call.
 //
+//   4. In a skill that declares more than one output type, a save_artifact or update_artifact call
+//      with arguments anywhere in SKILL.md (a Method step as well as Output) passes a declared
+//      output_type.
+//   5. A call whose title starts with the title prefix of one output type's template ("Playbook:"
+//      for strategy-playbook) passes that output type.
+//
 // A call's arguments run to its closing parenthesis, across lines. A bare mention
 // ("a rerun uses `update_artifact`") reads the type from its own sentence or the next one.
 
@@ -20,6 +26,9 @@ const SEPARATE_ARTIFACT = /\b(?:its own|a separate)\s+artifact\b|\bsaved separat
 const CALL_NAME = /\b(save_artifact|update_artifact)\b/g;
 const OUTPUT_TYPE = /\boutput_type"?\s*:\s*"([^"]+)"/g;
 const SENTENCE_END = /\.(?:\s|$)/g;
+/** Abbreviations whose full stop does not end a sentence. */
+const ABBREVIATION = /\b(?:e\.g|i\.e|etc|vs|cf)$/i;
+const TITLE = /\btitle"?\s*:\s*"((?:[^"\\]|\\.)*)"/;
 
 type CallName = "save_artifact" | "update_artifact";
 
@@ -47,7 +56,8 @@ function closingParen(text: string, open: number): number {
   let quoted = false;
   for (let i = open; i < text.length; i++) {
     const c = text[i];
-    if (c === '"') quoted = !quoted;
+    if (c === "\\") i++;
+    else if (c === '"') quoted = !quoted;
     else if (!quoted && c === "(") depth++;
     else if (!quoted && c === ")" && --depth === 0) return i + 1;
   }
@@ -56,7 +66,10 @@ function closingParen(text: string, open: number): number {
 
 /** Index just past the end of the sentence that holds `from` and `extra` sentences after it. */
 function sentenceEnd(text: string, from: number, extra: number): number {
-  const ends = [...text.slice(from).matchAll(SENTENCE_END)].map((m) => from + m.index + 1);
+  const ends = [...text.slice(from).matchAll(SENTENCE_END)]
+    .map((m) => from + m.index)
+    .filter((dot) => !ABBREVIATION.test(text.slice(Math.max(0, dot - 8), dot)))
+    .map((dot) => dot + 1);
   return ends[extra] ?? text.length;
 }
 
@@ -103,14 +116,44 @@ function separateArtifactProblems(section: string, calls: ArtifactCall[], output
   return out;
 }
 
-/** The problems the three rules find in a SKILL.md body, given the skill's declared output types. */
-export function outputTypeProblems(body: string, outputTypes: readonly string[]): string[] {
+/** The title prefix of a template's title block ("Playbook:" from `# Playbook: <subject>`), or null. */
+export function templateTitlePrefix(template: string): string | null {
+  const block = /^## Title block\n([\s\S]*?)(?=^## )/m.exec(template)?.[1] ?? "";
+  const prefix = /`#\s+([^`<]*?)\s*<[^`]*`/.exec(block)?.[1]?.trim() ?? "";
+  return prefix.endsWith(":") && prefix.length > 1 ? prefix : null;
+}
+
+/** Rule 5: the output type whose title prefix the call's title starts with (the longest), when any. */
+function titleProblem(call: ArtifactCall, prefixes: Readonly<Record<string, string>>): string | null {
+  const title = TITLE.exec(call.span)?.[1];
+  if (!call.withArgs || title === undefined) return null;
+  const match = Object.entries(prefixes)
+    .filter(([, prefix]) => title.startsWith(prefix))
+    .sort((a, b) => b[1].length - a[1].length)[0];
+  if (!match) return null;
+  const types = [...call.span.matchAll(OUTPUT_TYPE)].map((m) => m[1] ?? "");
+  if (types.length === 0 || types.includes(match[0])) return null;
+  return `${call.name} titled "${title}" follows the ${match[0]} template but passes output_type "${types[0]}"`;
+}
+
+export interface RuleOptions {
+  /** Each declared output type's template title prefix, from templateTitlePrefix. */
+  titlePrefixes?: Readonly<Record<string, string>>;
+}
+
+/** The problems the rules find in a SKILL.md body, given the skill's declared output types. */
+export function outputTypeProblems(body: string, outputTypes: readonly string[], options: RuleOptions = {}): string[] {
   const section = outputSection(body);
   const calls = artifactCalls(section);
   const problems = new Set(separateArtifactProblems(section, calls, outputTypes));
   if (outputTypes.length > 1) {
     for (const call of calls) {
       const problem = typeProblem(call, outputTypes, `the skill declares ${outputTypes.length} output types`);
+      if (problem) problems.add(problem);
+    }
+    const elsewhere = artifactCalls(body.replace(section, "")).filter((c) => c.withArgs);
+    for (const call of elsewhere) {
+      const problem = typeProblem(call, outputTypes, `the skill declares ${outputTypes.length} output types (outside Output)`);
       if (problem) problems.add(problem);
     }
   }
@@ -120,6 +163,10 @@ export function outputTypeProblems(body: string, outputTypes: readonly string[])
       const problem = typeProblem(call, outputTypes, `Output has ${saves.length} save_artifact calls`);
       if (problem) problems.add(problem);
     }
+  }
+  for (const call of artifactCalls(body)) {
+    const problem = titleProblem(call, options.titlePrefixes ?? {});
+    if (problem) problems.add(problem);
   }
   return [...problems];
 }

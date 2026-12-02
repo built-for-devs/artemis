@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artifactCalls, outputSection, outputTypeProblems } from "../scripts/output-type-rule.ts";
+import { artifactCalls, outputSection, outputTypeProblems, templateTitlePrefix } from "../scripts/output-type-rule.ts";
 
 const TWO = ["page", "audit"] as const;
 
@@ -50,9 +50,9 @@ describe("output-type rule", () => {
     expect(outputTypeProblems(body, ["summary"])).toEqual([]);
   });
 
-  it("checks only the Output section", () => {
+  it("reads the separate-artifact phrase only in the Output section", () => {
     const body = skill("- Done.", '`launch` saves its own artifact. `save_artifact(type: "other")`.');
-    expect(outputTypeProblems(body, TWO)).toEqual([]);
+    expect(outputTypeProblems(body, ["page"])).toEqual([]);
   });
 
   it("reads a call's arguments to its closing parenthesis, ignoring parentheses in strings", () => {
@@ -94,4 +94,40 @@ describe("output-type rule", () => {
     const body = skill('- **Becomes.** A same-day rerun uses `update_artifact`. Nothing else changes. The page passes `output_type: "page"`.');
     expect(outputTypeProblems(body, TWO)).toEqual(["the skill declares 2 output types, and a update_artifact call passes no output_type"]);
   });
+
+  it("fails a save whose title names one template while it passes the other output type", () => {
+    const body = skill('- The playbook: `save_artifact(type: "other", title: "Playbook: <subject>", output_type: "strategy")`.');
+    const titlePrefixes = { strategy: "Strategy:", "strategy-playbook": "Playbook:" };
+    expect(outputTypeProblems(body, ["strategy", "strategy-playbook"], { titlePrefixes })).toEqual([
+      'save_artifact titled "Playbook: <subject>" follows the strategy-playbook template but passes output_type "strategy"',
+    ]);
+  });
+
+  it("matches the longest title prefix, so a longer template title is not mistaken for a shorter one", () => {
+    const body = skill('- The evidence: `save_artifact(title: "Roadmap update evidence: Nov", output_type: "internal")`.');
+    const titlePrefixes = { update: "Roadmap update:", internal: "Roadmap update evidence:" };
+    expect(outputTypeProblems(body, ["update", "internal"], { titlePrefixes })).toEqual([]);
+  });
+
+  it("reads a template's title prefix from its title block", () => {
+    const template = "# T\n\n## Title block\n\n- **Structure:** `# Playbook: <subject>`, then one line.\n\n## 1. Next\n";
+    expect(templateTitlePrefix(template)).toBe("Playbook:");
+    expect(templateTitlePrefix("# T\n\n## Title block\n\n- **Structure:** `# <Full name>`.\n\n## 1. Next\n")).toBeNull();
+  });
+
+  it("checks calls with arguments outside the Output section in a multi-type skill", () => {
+    const body = skill('- Done: `save_artifact(type: "other", output_type: "page")`.', '8. After the owner confirms, `update_artifact(artifact_id, content)` on the bank.');
+    expect(outputTypeProblems(body, TWO)).toEqual(["the skill declares 2 output types (outside Output), and a update_artifact call passes no output_type"]);
+  });
+
+  it("handles escaped quotes inside a call's strings", () => {
+    const [call] = artifactCalls('`save_artifact(title: "Close \\" ) here", output_type: "page")` and more)');
+    expect(call?.span).toBe('(title: "Close \\" ) here", output_type: "page")');
+  });
+
+  it("does not end a bare mention's sentence at e.g. or i.e.", () => {
+    const body = skill('- A rerun uses `update_artifact`, e.g. for a typo, i.e. the same artifact. It passes `output_type: "page"`.');
+    expect(outputTypeProblems(body, TWO)).toEqual([]);
+  });
 });
+
