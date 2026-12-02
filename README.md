@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://www.quivergtm.dev/docs/quiver/artemis">Quick start</a> ·
-  <a href="docs/SKILLS.md">187 skills</a> ·
+  <a href="docs/SKILLS.md">175 skills</a> ·
   <a href="docs/ADAPTERS.md">45 adapters</a> ·
   <a href="https://github.com/built-for-devs/artemis-agent">The agent</a> ·
   <a href="LICENSE">MIT</a>
@@ -18,7 +18,7 @@
 
 ---
 
-Artemis is the skills catalog for developer marketing and DevRel: 187 skills for the work (positioning memos, launch kits, docs audits, changelogs, comparison pages, community programs, sales kits, weekly reports, AI visibility tracking and more), the adapters they use, and the checks that gate every catalog version. [Quiver](https://quivergtm.dev) is the context layer: it holds your positioning, audiences, voice, research and past results, and it serves this catalog to Claude over its MCP.
+Artemis is the skills catalog for developer marketing and DevRel: 175 skills for the work (positioning memos, launch kits, docs audits, changelogs, comparison pages, community programs, sales kits, weekly reports, AI visibility tracking and more), the adapters they use, and the checks that gate every catalog version. [Quiver](https://quivergtm.dev) is the context layer: it holds your positioning, audiences, voice, research and past results, and it serves this catalog to Claude over its MCP.
 
 Three rules hold for every skill:
 
@@ -84,7 +84,7 @@ The full catalog, generated from each skill's frontmatter, is in **[docs/SKILLS.
 | Revenue | `sales-kit`, `case-study`, `outreach`, `rfp-answers`, `expansion-plays`, `churn-watch` |
 | Partnerships | `co-marketing`, `integrations-marketing`, `marketplace-listings`, `partner-program` |
 | Measurement and ops | `strategy`, `daily-review`, `weekly-report`, `marketing-audit`, `leadership-report`, `experiments`, `devrel-growth-advisor` |
-| Maker and operator | `decide`, `deep-research`, `business-brainstorm`, `maker-council`, `unstuck`, `pm`, `skillify`, `loopify` |
+| Maker and operator | `decide`, `deep-research`, `skillify`, `watch-video` |
 
 Each skill is a folder:
 
@@ -178,7 +178,7 @@ A catalog version ships to Quiver Hosted only when the check record and the appr
 ```
 .claude-plugin/    the optional Claude Code plugin: manifest, marketplace, icon
 connectors/        the Quiver connector (https://www.quivergtm.dev/api/mcp)
-skills/            187 skills, conventions, and _template
+skills/            175 skills, conventions, and _template
 adapters/          45 adapters and _template
 docs/              generated skill and adapter catalogs, releasing guide
 scripts/           structural checks, catalog generation, the Claude Code eval harness
@@ -192,7 +192,7 @@ releases/          check records and approvals, one per commit
 
 53 skills come from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) by Corey Haines, vendored at commit `2bf95ed` under the MIT License ([LICENSE.marketingskills](LICENSE.marketingskills)). Each carries its upstream source and license in its frontmatter and an attribution line under its title. Their intake and output sections are rewritten to read and write Quiver; their methods, references and evals are kept as published, with templates, rubrics and examples added where the upstream skill had none.
 
-16 skills come from [coreyhaines31/makerskills](https://github.com/coreyhaines31/makerskills) by Corey Haines, vendored at commit `1868b81` under the MIT License ([LICENSE.makerskills](LICENSE.makerskills)), and `devrel-growth-advisor` comes from [tessak22/devrel-growth-advisor](https://github.com/tessak22/devrel-growth-advisor) by Tessa Kriesel, at commit `0d2f8e5` under the MIT License ([LICENSE.devrel-growth-advisor](LICENSE.devrel-growth-advisor)). They are the skills Quiver shipped that Artemis lacked, moved here so Quiver can serve one catalog. Each carries its source and license in its frontmatter and an attribution line under its title; method text and references are kept as published, with Quiver intake and output, a template, a rubric where it scores, an example and evals added.
+4 skills (`decide`, `deep-research`, `skillify`, `watch-video`) come from [coreyhaines31/makerskills](https://github.com/coreyhaines31/makerskills) by Corey Haines, vendored at commit `1868b81` under the MIT License ([LICENSE.makerskills](LICENSE.makerskills)), and `devrel-growth-advisor` comes from [tessak22/devrel-growth-advisor](https://github.com/tessak22/devrel-growth-advisor) by Tessa Kriesel, at commit `0d2f8e5` under the MIT License ([LICENSE.devrel-growth-advisor](LICENSE.devrel-growth-advisor)). They are the skills Quiver shipped that Artemis lacked and kept, moved here so Quiver can serve one catalog. Each carries its source and license in its frontmatter and an attribution line under its title; method text and references are kept as published, with Quiver intake and output, a template, a rubric where it scores, an example and evals added.
 
 ## Privacy
 

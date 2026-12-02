@@ -148,7 +148,7 @@ Questions adapted from [The 37signals Guide to Making Decisions](https://37signa
 Show the decision record in the session with its Quiver link, and the revisit task with its due date. Offer:
 
 - *"Need a follow-up decision after this one?"*
-- *"Want the council's view first?"* (`artemis:maker-council` for company-building calls, `artemis:marketing-council` for marketing calls)
+- *"Want the council's view first?"* (`artemis:marketing-council` for marketing calls)
 
 ## Notes on quality
 
@@ -167,9 +167,6 @@ Show the decision record in the session with its Quiver link, and the revisit ta
 
 ## Related
 
-- `artemis:unstuck`: when the options themselves seem impossible; it produces angles, this skill picks one.
-- `artemis:maker-council`: several operator perspectives before a company-building call.
 - `artemis:marketing-council`: several marketing perspectives before a marketing call.
-- `artemis:business-brainstorm`: "should this business exist"; this skill formalizes the go or no-go after.
 - `artemis:deep-research`: when the decision is waiting on information (Q19).
 - `artemis:decisions`: answering the decisions Artemis skills raise.

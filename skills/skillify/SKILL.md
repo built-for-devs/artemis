@@ -1,6 +1,6 @@
 ---
 name: skillify
-description: "When the person wants to create, adapt or update a skill: a new Artemis skill from a workflow in the chat, a recording, a pasted brief or a fresh idea; an external skill ported into the catalog with a license check and attribution; or a learning applied across the skills it touches. Every result is in full catalog shape and goes out as a pull request only on a yes. Also use when they say '/skillify', 'create a skill', 'make this a skill', 'skill from this chat', 'adapt this skill', 'port this skill', 'update X skill', 'propagate this learning', or the casual 'can we turn what we just did into a skill'. For a tool integration, see toolify. For running a skill on a schedule, see loopify."
+description: "When the person wants to create, adapt or update a skill: a new Artemis skill from a workflow in the chat, a recording, a pasted brief or a fresh idea; an external skill ported into the catalog with a license check and attribution; or a learning applied across the skills it touches. Every result is in full catalog shape and goes out as a pull request only on a yes. Also use when they say '/skillify', 'create a skill', 'make this a skill', 'skill from this chat', 'adapt this skill', 'port this skill', 'update X skill', 'propagate this learning', or the casual 'can we turn what we just did into a skill'. For wiring a marketing tool in for skills to call, copy adapters/_template/. For running a skill on a schedule, see its schedule.md recipe."
 metadata:
   version: "0.2.0"
   artemis-inputs: "mode (create, adapt, update), source (chat, video, dump, URL, skill name), target repo"
@@ -32,7 +32,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 7. **Target repo.** The Artemis catalog (`built-for-devs/artemis`) for a skill every workspace can use; the company's own plugin layer for a custom skill (their CRM fields, their SDK reference, named author voices). Read `${MAKERSKILLS_CONFIG:-$HOME/.config/makerskills}/skillify/repos.yaml` when a shell has it; otherwise ask once which of the two.
 8. **Questions.** Only what Step 0 and the source don't settle.
 
-Where the method saves a principle to `~/.claude/memory/feedback_<topic>.md`, call `remember(fact, scope: "me", source: "artemis:skillify")` instead; a fact about the product, market or an audience is a context proposal (`propose_context_update`), never a memory. Where it names `watch-video`, `second-brain`, `decide` or `pm`, read `artemis:watch-video`, `artemis:second-brain`, `artemis:decide` or `artemis:pm`. Where it says "commit + push", the change goes on a branch and the pull request waits for the decision (conventions section 10).
+Where the method saves a principle to `~/.claude/memory/feedback_<topic>.md`, call `remember(fact, scope: "me", source: "artemis:skillify")` instead; a fact about the product, market or an audience is a context proposal (`propose_context_update`), never a memory. Where it names `watch-video` or `decide`, read `artemis:watch-video` or `artemis:decide`. Its examples also name maker skills this catalog does not ship (a kanban, a notes vault, a book reader); read those as Quiver tasks, Quiver research and artifacts, and `artemis:research-ingest`. Where it says "commit + push", the change goes on a branch and the pull request waits for the decision (conventions section 10).
 
 ## The Artemis catalog shape
 
@@ -42,7 +42,7 @@ When the target is the Artemis catalog or a plugin layer built on it, every mode
 - **SKILL.md body.** Load conventions first; Intake (context fields by name, lists, memory, rubric, questions confirmed rather than re-asked); Method with the judgment calls; Output (template, the Quiver object it becomes, the score, the exact decision it ends with); Pitfalls; Related.
 - **references/.** `<deliverable>-template.md` with Purpose, Length, Structure and Voice notes per section; `<deliverable>-rubric.md` when the skill scores or ranks, with `output_type` (equal to `artemis-output-type`), `audience`, `shipped: true`, `high`, `low`, 0 to 5 score guides, total, sure yes, sure no and the shape paragraph; `example-<company>.md`, one finished deliverable for an invented company; `method.md` when the method needs framework detail.
 - **evals/evals.json.** Three or more evals, one phrased casually, each with `expected_output` and plain-English assertions. No golden outputs.
-- **schedule.md** when the skill is recurring: the scheduled-task prompt, cadence, the unattended rule and the limits (see `artemis:loopify`).
+- **schedule.md** when the skill is recurring: the scheduled-task prompt, cadence, the unattended rule and the limits (copy `skills/weekly-report/schedule.md`; conventions section 11c).
 - **Catalog entry.** Add the skill to a section of `scripts/skill-groups.json`, then run `npm run catalog` and `npm test`; the pull request body carries their results.
 - **ADAPT into the catalog.** License gate as in the method. Keep the upstream method text byte-for-byte; rewrite only intake, output and related to read and write Quiver. Add `artemis-source` (`<owner>/<repo> <path> @<short sha>`) and `artemis-license` to metadata, the attribution line under the title ("Vendored from <repo> (<path>, <license>, <author>). Intake and output rewritten for Quiver; method kept as published."), and the upstream LICENSE at the repo root as `LICENSE.<upstream>`. Upstream eval assertions that conflict with Quiver go in `evals/quiver-overrides.json` (`replace`, `add`, `new`), never in `evals.json`.
 
@@ -133,13 +133,13 @@ Infer target if obvious from the skill's domain; ask if ambiguous.
 4. Synthesize: trigger (first 30s), steps (visual moments + matching transcript), tools used, decision points ("if X do Y" moments), success shape (last few seconds), voice cadence.
 5. Surface gaps — ambiguous moments needing clarification.
 6. Draft SKILL.md citing video moments by timestamp.
-7. Optionally save the source to `second-brain` as `call-<slug>.md` or `note-<slug>.md`.
+7. Optionally save the source to Quiver with `save_research_entry` when it is a customer or market source.
 
 Heuristic: recording >10 minutes = process probably too big for one skill. Suggest splitting before drafting.
 
 **from-scratch:**
 Interactive Q&A:
-1. Name (kebab-case, verb-noun preferred — matches `watch-video`, `read-book`, `paste`)
+1. Name (kebab-case, verb-noun preferred — matches `watch-video`, `deep-research`)
 2. One-line purpose
 3. Trigger phrases (4–8)
 4. Initial reference files?
@@ -174,7 +174,7 @@ For deeper description-writing guidance, consult `compound-engineering:skill-cre
     └── ...
 ```
 
-Body follows existing skills' pattern (`pm`, `decide`, `second-brain`):
+Body follows existing skills' pattern (`decide`, `deep-research`, `watch-video`):
 - `# /<name> — <one-line purpose>`
 - Numbered `## Step N — <phase>` sections
 - Composes-with cross-references
@@ -226,8 +226,8 @@ Read source SKILL.md + any `references/` it ships. Classify into three buckets p
 | Bucket | What | Example |
 |---|---|---|
 | **Keep verbatim** | Format, schema, mechanic, scripts, frameworks | Question banks, ffmpeg flags, regex patterns, JSON schemas |
-| **Adapt** | Tool defaults, paths, voice, naming, opinions | Their video tool → your `watch-video`, their kanban → your `pm`, their voice → your voice |
-| **Add** | Cross-references to your existing skills, composition notes, your conventions | "Composes with `decide`," "Saves to `second-brain raw/`," "Uses MLX-Whisper local" |
+| **Adapt** | Tool defaults, paths, voice, naming, opinions | Their video tool → your `watch-video`, their kanban → Quiver tasks, their voice → your voice |
+| **Add** | Cross-references to your existing skills, composition notes, your conventions | "Composes with `decide`," "Saves to Quiver as a research entry," "Uses MLX-Whisper local" |
 
 Output classification as a table for approval before writing anything. Don't silently rewrite — surface the changes.
 
@@ -254,8 +254,8 @@ Same table as CREATE Step 3.
 **Keep verbatim**: copy as-is; add `<!-- from <source> -->` marker if helpful.
 
 **Adapt:**
-- Naming: rename to verb-noun if not (matches `watch-video`, `read-book`, `paste`)
-- Tool swaps: their generic kanban → `pm`, their video tool → `watch-video`, their note system → `second-brain`, their decision framework → `decide`
+- Naming: rename to verb-noun if not (matches `watch-video`, `deep-research`)
+- Tool swaps: their generic kanban → Quiver tasks, their video tool → `watch-video`, their note system → Quiver research and artifacts, their decision framework → `decide`
 - Voice: apply your voice rules — direct, conviction-coded. For social-adjacent skills, apply link-placement rule.
 - Paths: their `~/outputs/` → your `~/Documents/<skill>-<...>/` convention; their config → your `references/` pattern
 - Names + context: generic examples → your portfolio context where the skill needs it
@@ -308,7 +308,7 @@ Same as CREATE Steps 6–7. Commit message: `"Adapt <name> skill from <source-na
 - Offer:
   - *"Flesh out the adaptations? Some defaults may still need your touch."*
   - *"Run `compound-engineering:heal-skill` for a QA pass?"*
-  - *"Set up an upstream-check reminder via `loopify`?"*
+  - *"Set up an upstream-check reminder as a Claude scheduled task?"*
 
 ---
 
@@ -455,7 +455,7 @@ For one-line updates with no cross-skill implications: just Edit.
 
 - **Cite the source.** Whether chat, video, dump, external URL, or user-named learning — the SKILL.md body should reference where each decision came from. Makes revising easier.
 - **Don't over-engineer v0.1.** Ship a minimal SKILL.md + 1–2 references files. Iterate after first use. Most generated skills are over-scoped.
-- **Verb-noun naming** where possible (matches `watch-video`, `read-book`, `paste`). Single-word noun names are fine for distinctive concepts (`decide`, `pm`, `paste`, `skillify`).
+- **Verb-noun naming** where possible (matches `watch-video`, `deep-research`). Single-word noun names are fine for distinctive concepts (`decide`, `skillify`).
 - **Always reference Anthropic's official guidance** for the schema — don't invent format conventions.
 - **Attribution is non-negotiable** for ADAPT mode. Every adapted skill ships with `references/attribution.md`.
 - **License is a hard gate.** Don't proceed on GPL/proprietary without explicit approval.
@@ -463,8 +463,7 @@ For one-line updates with no cross-skill implications: just Edit.
 
 ## Related
 
-- `artemis:toolify`: when the goal is wiring a tool or API into a project, not a skill.
-- `artemis:loopify`: when the goal is running a skill on a schedule; it also writes `schedule.md` recipes.
+- `adapters/_template/`: when the goal is wiring a marketing tool in for Artemis skills to call, not a skill.
 - `artemis:watch-video`: the source for CREATE from-video.
 - `artemis:rubric`: when the person wants a workspace rubric for an output type, not a shipped one inside a skill.
 - `skills/_template/` and `adapters/_template/`: the starting points for a new skill or adapter.

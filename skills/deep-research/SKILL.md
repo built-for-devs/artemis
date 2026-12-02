@@ -121,7 +121,7 @@ Use this template:
 - **Research entries.** A finding about the workspace's own audience, market or competitors with high confidence also goes to `save_research_entry` (`source_type: "other"`, `raw_notes` with the finding, its sources and dates), so it feeds the other skills. Tech-decision or due-diligence findings stay in the artifact only.
 - **Context proposals.** When a high-confidence finding contradicts or adds to context (a competitor's pricing changed, a new alternative the audience uses), call `propose_context_update` with the evidence, per conventions section 2. Never write context directly.
 - **Score.** Against the `research-brief` rubric, routed by conventions section 6. A claim with no source pointer, or a contradiction averaged away instead of surfaced, is an automatic low. When the score falls between the lines, the run raises one `yes_with_changes` decision on the brief.
-- **Ends with.** The artifact link, the coverage line (sources run, sources skipped and why), the score. No decision otherwise: the brief informs a decision the person or another skill makes. The recommended next steps name the skill that acts on them (`artemis:business-brainstorm`, `artemis:positioning-memo`, `artemis:battlecards`, `artemis:decide`).
+- **Ends with.** The artifact link, the coverage line (sources run, sources skipped and why), the score. No decision otherwise: the brief informs a decision the person or another skill makes. The recommended next steps name the skill that acts on them (`artemis:decide`, `artemis:positioning-memo`, `artemis:battlecards`, `artemis:decide`).
 
 ## Notes on quality
 
@@ -132,8 +132,7 @@ Use this template:
 
 ## Related
 
-- `artemis:business-brainstorm`: calls this skill during market validation.
-- `artemis:domain`: when the research includes "is the .com available".
+- `artemis:decide`: when the research feeds a decision; the brief answers its evidence questions.
 - `artemis:signal-mining`: public developer signals filed as research entries.
 - `artemis:research-ingest`: one transcript, document or recording into a research entry.
 - `artemis:competitor-teardown`: a hands-on, scored walk of one competitor.

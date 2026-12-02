@@ -181,6 +181,16 @@ A run is unattended when it runs in the agent, or when the session says no perso
 - When there is no `run_id` (an older Quiver, or a catalog loaded from local files), skip run records: call neither tool, and print the finding record when the skill has one.
 - `save_artifact` and `save_content` take the `run_id` when there is one, so the deliverable carries it.
 
+## 11c. Scheduled runs
+
+A skill that runs on a schedule ships `schedule.md`: the prompt for a Claude scheduled task, the cadence, the unattended rule (section 11a: create decisions, carry nothing out) and the limits. A self-hosted workspace runs the same skill as an artemis-agent job instead.
+
+- **Cadence.** Hourly, daily, weekly or weekdays. Never more often than hourly. Pick the slowest cadence that still catches what the skill watches for.
+- **Idempotent.** A run that fires twice does the work once. Use Quiver's own keys rather than local state files: `last_seen(source)` and `mark_seen(source, keys)` for what was already handled, `update_artifact` on the same-day artifact instead of a second one, and the `idempotency_key` on every decision (section 13).
+- **Small.** Each MCP call finishes under 300 seconds and each result stays under 150,000 characters. A run that would cross either splits by set, audience or source, one per run or one per call, or hands the heavy part to a connector such as Treg.
+- **A way to stop.** A run that fails names the failing step in its finding, so `os-health` can flag a job that keeps failing. The person stops a schedule by pausing or deleting the scheduled task; say how in the recipe.
+- **Checked once by hand.** Run the recipe's prompt once by hand before relying on the schedule, then once more: the second run updates or says nothing new, never duplicates.
+
 ## 12. Output shape
 
 - Facts with links. No framing, no "how to read this", no aphorisms.

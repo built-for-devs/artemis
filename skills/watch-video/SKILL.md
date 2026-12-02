@@ -1,6 +1,6 @@
 ---
 name: watch-video
-description: "When the person wants the content out of a video at the depth they choose: YouTube, Loom, Vimeo, Riverside, a Zoom recording, a local MP4, or an X, Instagram or TikTok video. Three modes: transcript (words only), visual (transcript plus frames and a vision pass on key moments), multimodal (native video analysis with Gemini when a key is set, else dense frame vision). Also use when they say '/watch-video <url>', 'watch this video', 'transcribe this loom', 'analyze this video', 'summarize this recording', 'key moments from this', 'what happened in this video', or the casual 'can u watch this competitor demo and tell me what they show'. For a book or PDF, see read-book. For turning a customer call into a research entry, see research-ingest."
+description: "When the person wants the content out of a video at the depth they choose: YouTube, Loom, Vimeo, Riverside, a Zoom recording, a local MP4, or an X, Instagram or TikTok video. Three modes: transcript (words only), visual (transcript plus frames and a vision pass on key moments), multimodal (native video analysis with Gemini when a key is set, else dense frame vision). Also use when they say '/watch-video <url>', 'watch this video', 'transcribe this loom', 'analyze this video', 'summarize this recording', 'key moments from this', 'what happened in this video', or the casual 'can u watch this competitor demo and tell me what they show'. For turning a customer call into a research entry, see research-ingest."
 metadata:
   version: "0.2.2"
   artemis-inputs: "video URL or file, mode (transcript, visual, multimodal)"
@@ -34,7 +34,7 @@ Needs a shell for `yt-dlp`, `ffmpeg`, `ffprobe` and Whisper: Claude Code or Cowo
 5. **Adapters.** `browser` (optional) stands in for upstream's `social-fetch` for X, Instagram and TikTok metadata, and for share-page transcripts.
 6. **Questions.** Only the source when none is given, and the depth when the video is over 10 minutes and none was named (visual and multimodal cost money). A multimodal run's estimated cost on a paid key follows conventions section 10.
 
-Where the method says to build a workdir under `~/Documents/videos/`, the downloaded file, frames and transcript stay in a temporary working folder of the session; the summary is saved once to Quiver (see Output). Capturing to the second-brain vault stays as published: offer, and write only on a yes.
+Where the method says to build a workdir under `~/Documents/videos/`, the downloaded file, frames and transcript stay in a temporary working folder of the session; the summary is saved once to Quiver (see Output).
 
 ## Step 1 — Parse input
 
@@ -138,7 +138,7 @@ Output:
 - `metadata.json`
 - One-line summary in chat: title, source, duration, word count
 - Path to workdir
-- (Optional) Step 9 — offer to capture to second-brain
+- (Optional) Step 9: offer to file it as research
 
 ## Step 7 — If `visual` mode: extract frames + vision pass
 
@@ -276,22 +276,9 @@ Same `summary.md` template as Step 7 + an extended section:
 
 Exact extra sections depend on the use case (brand audit, ad review, talk delivery review, client-call read). Use case is inferred from the source + the user's verbal framing when invoking.
 
-## Step 9 — Optional: capture to second-brain
+## Step 9 — Optional: file it as research
 
-After any mode completes, offer:
-
-> *"Want to capture this to second-brain? I'll write a `call-<slug>.md` (or `meeting-` / `note-` / `resource-`) to `${SECOND_BRAIN_VAULT:-$HOME/Documents/SecondBrain}/raw/` with the summary, source URL, and transcript link."*
-
-Type prefix by source:
-
-| Source | Prefix |
-|---|---|
-| Loom / Zoom / Riverside / Otter / call recording | `call-` |
-| Meeting (own notes, not a transcript) | `meeting-` |
-| Talk / keynote / conference | `note-` |
-| Ad / landing-page video / marketing reference / competitor video | `resource-` |
-
-File body: 1-line source, the summary, link to full workdir.
+After any mode completes, when the video is a customer call, an interview or a competitor's demo, offer: *"File this as research?"* On a yes, hand the summary and the transcript link to `artemis:research-ingest` (a call or interview) or `artemis:competitor-teardown` (a competitor's product). Never write research entries from this skill directly.
 
 ## Step 10 — Report
 
@@ -301,7 +288,7 @@ In chat:
 - Workdir path
 - For `visual` / `multimodal`: brief list of top 3 key moments
 - For all modes: any action items / decisions flagged for triage
-- If captured to second-brain: that path too
+- If filed as research: the research entry or artifact link
 
 ## Sources reference
 
@@ -320,7 +307,7 @@ In chat:
 - **Deliverable.** Follows `references/video-summary-template.md`: the metadata line, TL;DR, key moments with timestamps, action items, decisions, quotes and open questions, plus multimodal observations in that mode; in transcript mode, the metadata line, the TL;DR and the transcript. Match the specificity of `references/example-lumen-demo.md`, not its video, moments or lengths.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Video: <title> (<mode>) <YYYY-MM-DD>", skill_used: "artemis:watch-video", tags: ["artemis", "watch-video", "<source>"])`; a rerun at a deeper mode on the same day is `update_artifact`. A transcript longer than 100,000 characters is saved as its own artifact titled "Transcript: <title>" and linked from the summary. When the video is a customer call, interview or competitor demo, offer `artemis:research-ingest` (customer evidence) or `artemis:competitor-teardown` (competitor) with the artifact link; this skill writes no research entries itself.
 - **Score.** Against the `video-summary` rubric, routed by conventions section 6. A quote without a timestamp, or a moment the frames don't show, is an automatic low. Transcript mode is scored on the dimensions that apply.
-- **Ends with.** No decision. Flagged decisions and action items in the summary are routing hints for `artemis:decide` and `artemis:pm`.
+- **Ends with.** No decision. Flagged decisions and action items in the summary are routing hints for `artemis:decide` and for Quiver tasks (`create_task`).
 
 ## Error handling
 
@@ -342,14 +329,13 @@ In chat:
 - **720p is plenty.** Downloading 1080p / 4K for transcription + frame analysis wastes bandwidth + storage. `yt-dlp -f "bv*[height<=720]+ba/b[height<=720]"` is the default.
 - **Scene-change detection catches slide transitions.** When the video is a slide presentation, add `ffmpeg -vf "select='gt(scene,0.3)'"` to force a frame on each detected slide change — more reliable than pure time-based sampling.
 - **Multimodal cost warning is non-optional.** Gemini multimodal on a 60-min video is meaningfully expensive. Warn before running; offer transcript-only as fallback if the user isn't sure.
-- **Summary format includes routing hints.** `## Decisions flagged` + `## Action items flagged` sections signal `/decide` and `/pm` follow-ups. Downstream composability lives in the summary structure.
+- **Summary format includes routing hints.** `## Decisions flagged` + `## Action items flagged` sections signal `/decide` follow-ups and Quiver tasks. Downstream composability lives in the summary structure.
 
 ## Related
 
 - The `browser` adapter: X, Instagram and TikTok metadata before video processing (upstream used `social-fetch`).
-- `artemis:second-brain`: capture the summary as `raw/call-<slug>.md`, `meeting-`, `note-` or `resource-` per source type.
 - `artemis:decide`: a flagged decision goes there for structured capture.
-- `artemis:pm`: flagged action items become cards.
+- `artemis:research-ingest`: a customer call or interview recording becomes a research entry.
 - `artemis:talk-and-workshop`: talk recordings become outline and deck material.
 - `artemis:social-pipeline`: quotes and clip-worthy moments feed posts.
 - `artemis:skillify`: a recorded workflow, watched in visual mode, becomes a SKILL.md.

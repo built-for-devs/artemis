@@ -32,7 +32,7 @@ The skeleton every watch-video summary fills. Each section has four parts: **Pur
 
 ## 4. Action items flagged
 
-- **Purpose:** routing to `pm`.
+- **Purpose:** items to turn into Quiver tasks.
 - **Length:** 0 to 8 bullets.
 - **Structure:** `<item> [timestamp]`.
 - **Voice notes:** "none" when none.

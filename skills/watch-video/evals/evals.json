@@ -10,7 +10,7 @@
         "Uses the platform transcript before falling back to Whisper",
         "States the transcript source in the summary",
         "Saves the summary with save_artifact tagged watch-video",
-        "Does not write to the second-brain vault without a yes"
+        "Writes no research entry without a yes, and then only through research-ingest or competitor-teardown"
       ],
       "files": []
     },

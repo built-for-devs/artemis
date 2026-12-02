@@ -31,6 +31,10 @@ Run the Artemis skill competitor-watch on my Quiver workspace.
 
 Scores each change against positioning, saves the brief when something clears the threshold, and raises a decision only when a change needs a response.
 
+## Before you rely on it
+
+Run the prompt once by hand, then once more. The second run should update what the first saved or end with the "nothing new" line, never save a duplicate (conventions section 11c). To stop the schedule, pause or delete the scheduled task.
+
 ## Unattended rule
 
 A scheduled run creates decisions and carries nothing out. Every public action (a post, an email, a pull request, a CRM write, a paid call over the cap) waits as a decision until a person answers it on Quiver's Decisions page or in a Claude conversation, where the `decisions` skill carries out each yes. The run never answers a decision itself.

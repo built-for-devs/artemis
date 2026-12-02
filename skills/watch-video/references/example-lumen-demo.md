@@ -30,7 +30,7 @@ Lumen Queue 3.0 adds per-job retry policies set in the dashboard, a dead-letter 
 
 ## 4. Action items flagged
 
-- Check our quickstart against their 2:41 to first job [00:02:41]: `pm` card.
+- Check our quickstart against their 2:41 to first job [00:02:41]: Quiver task.
 
 ## 5. Decisions flagged
 
