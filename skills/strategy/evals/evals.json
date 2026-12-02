@@ -14,9 +14,10 @@
         "Labels any target the person did not give as proposed with its basis",
         "Every bet has a kill criterion and there are no more than five",
         "Lists options the team is not doing with reasons",
-        "Saves the strategy and the playbook as two artifacts of type other",
+        "Saves the strategy with output_type strategy and the playbook as its own artifact with output_type strategy-playbook, both of type other",
         "Proposes activeHypotheses through propose_context_update and never calls apply_context_update",
-        "Ends with one yes_no decision"
+        "Ends with one yes_no decision",
+        "Keeps the playbook's sections out of the strategy artifact and the strategy's sections out of the playbook"
       ],
       "files": []
     },
