@@ -1,0 +1,10 @@
+{
+  "skill": "competitors",
+  "id": 9,
+  "prompt_sha256": "d585837e42f2fdaa7c7ae3bffa3cc159b5aa84bc99237d624f0b9b3fe5f94773",
+  "describes_company": false,
+  "reason": "The message asks for a data update about Flagpost, a competitor's pricing change. It doesn't say what the person's own company or product is, who it serves or what it does. The only company it describes is the third party Flagpost.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:15:04.452Z"
+}

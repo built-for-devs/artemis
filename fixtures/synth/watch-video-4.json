@@ -1,0 +1,10 @@
+{
+  "skill": "watch-video",
+  "id": 4,
+  "prompt_sha256": "b90a1d93bc3e78680d00b87d3dbb14886255df00acf768864c8be6580d764bec",
+  "describes_company": false,
+  "reason": "The message only asks for a task (transcribe and summarize a launch stream video). It doesn't say what the person's company or product is, who it's for, or what it does.",
+  "context": null,
+  "competitors": [],
+  "generated_at": "2026-12-02T17:15:04.257Z"
+}
