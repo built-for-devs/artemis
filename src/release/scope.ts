@@ -48,6 +48,25 @@ const lockedPackages: Compare = (a, b) => {
   return !same(pick(a), pick(b));
 };
 
+/**
+ * plugin.json fields that Claude Code does not act on and never shows the model (see
+ * docs/RELEASING.md for each). Every other field counts, including fields added later.
+ */
+export const MANIFEST_METADATA = [
+  "$schema", "displayName", "version", "description", "author", "homepage", "repository", "license", "keywords",
+  "metadata", "icon", "documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl", "network",
+] as const;
+
+/** The plugin manifest without its metadata fields. */
+const manifestRuntime: Compare = (a, b) => {
+  const pick = (t: string | null) => {
+    const kept = { ...parseJson(t) };
+    for (const key of MANIFEST_METADATA) delete kept[key];
+    return kept;
+  };
+  return !same(pick(a), pick(b));
+};
+
 /** The spend caps in src/config.ts DEFAULTS; the model ids there reach the fingerprint. */
 const spendDefaults: Compare = (a, b) => {
   const pick = (t: string | null) => ["perJobUsd", "perDayUsd"].map((k) => (t ? (new RegExp(`\\b${k}:\\s*([0-9.]+)`).exec(t)?.[1] ?? null) : null));
@@ -81,8 +100,9 @@ export const AFTER_PROMPT_CODE: readonly { path: string; why: string; compare?: 
   // The Claude Code harness's CLI flags, stdio servers, stream parsing and grader call need the
   // claude CLI, which the probe does not run. (Its workspace building is probed.)
   { path: "scripts/claude-code-eval/", why: "the Claude Code harness" },
-  // `claude --plugin-dir` loads the plugin from this manifest.
-  { path: ".claude-plugin/plugin.json", why: "the plugin manifest Claude Code loads" },
+  // `claude --plugin-dir` loads the plugin from this manifest: its name (every skill is named
+  // under it), component paths, MCP servers, hooks and settings. Metadata fields do not count.
+  { path: ".claude-plugin/plugin.json", why: "the plugin manifest Claude Code loads", compare: manifestRuntime },
   // A dependency bump can change the MCP SDK, zod schemas and error text the evals see.
   { path: "package.json", why: "the runtime dependencies", compare: dependencies },
   { path: "package-lock.json", why: "the locked dependencies", compare: lockedPackages },

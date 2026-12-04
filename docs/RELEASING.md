@@ -237,12 +237,44 @@ Every skill runs (a full release) when something changed that the probe cannot r
 | `src/gateway/providers/` | the probe replaces the providers; their SDKs would reach the network |
 | `src/harness.ts` | picks the harness for a release; the probe calls `evalSkill` directly |
 | `scripts/claude-code-eval/` | the Claude Code harness builds its own prompts for the `claude` CLI |
-| `.claude-plugin/plugin.json` | the plugin manifest Claude Code loads |
+| `.claude-plugin/plugin.json` | the fields Claude Code acts on (below); metadata edits do not count |
 | `package.json` (dependencies) | `dependencies`, `overrides`, `type` or `engines`; a version bump does not count |
 | `package-lock.json` (packages) | any locked package; the lock's own version line does not count |
 
 The dependencies count because the probe runs with this checkout's `node_modules` for both
-commits, so it cannot see a dependency change. Markdown under those paths never counts. The
+commits, so it cannot see a dependency change.
+
+**Which `plugin.json` fields count.** The Claude Code harness runs `claude -p --plugin-dir`,
+so Claude Code loads the plugin from this manifest. A field counts when Claude Code acts on it
+or it can reach the model during an eval:
+
+| Field | Why it counts |
+|---|---|
+| `name` | every skill is named under it (`artemis:<skill>`), which the model sees |
+| `skills`, `commands`, `agents`, `outputStyles`, `workflows` | which skills, commands, agents and styles load, and so what the model is offered |
+| `hooks` | hooks run during a session when `--hooks` is passed |
+| `mcpServers`, `lspServers`, `channels` | servers and channels the session can start. The harness passes `--strict-mcp-config`, but a change still counts |
+| `userConfig` | its values are substituted into skill and agent content |
+| `dependencies`, `defaultEnabled`, `engines` | whether the plugin, and the plugins it needs, load at all |
+| `experimental`, `types` | themes, monitors, eval folders and mod types; counted to be safe |
+| any field not listed below | a new field may change what loads, so it counts until it is reviewed |
+
+These fields do not count. Claude Code's manifest reference gives them no runtime role, and
+none of them is shown to the model: skills are listed by their own `SKILL.md` descriptions, not
+the plugin's.
+
+| Field | Why it does not count |
+|---|---|
+| `description`, `displayName` | shown in the plugin UI only |
+| `version` | pins an installed plugin to a version; `--plugin-dir` loads the folder as it is |
+| `author`, `homepage`, `repository`, `license`, `keywords` | listing and discovery metadata |
+| `metadata` | free-form; Claude Code does not read it |
+| `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl` | read only by Anthropic's plugin directory |
+| `network` | listed by `claude plugin validate`; it allows or blocks nothing |
+| `$schema` | editor autocomplete; ignored at load time |
+
+The list is `MANIFEST_METADATA` in `src/release/scope.ts`. A manifest that does not parse counts
+as changed. Markdown under those paths never counts. The
 list is `AFTER_PROMPT_CODE` in `src/release/scope.ts`.
 
 ### When a commit cannot be fingerprinted

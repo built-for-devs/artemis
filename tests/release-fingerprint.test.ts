@@ -209,6 +209,21 @@ describe("eval fingerprints", { timeout: 120_000 }, () => {
     expect(selectAffected(repo.git, repo.first, noOverlay, repo.fp)).toMatchObject({ full: [], skills: ["gamma"] });
   });
 
+  it("only plugin.json fields Claude Code acts on force a full release", () => {
+    const manifest = JSON.parse(read(".claude-plugin/plugin.json")) as Record<string, unknown>;
+    const write = (m: Record<string, unknown>): string => `${JSON.stringify(m, null, 2)}\n`;
+    const repo = realRepo({ ".claude-plugin/plugin.json": write(manifest) });
+    const why = "the plugin manifest Claude Code loads changed (.claude-plugin/plugin.json), which the eval fingerprint cannot check";
+    const metadata = repo.commit({ ".claude-plugin/plugin.json": write({ ...manifest, description: "Another description.", version: "9.9.9", author: { name: "Someone" }, homepage: "https://example.com", keywords: ["other"], license: "Apache-2.0" }) });
+    expect(selectAffected(repo.git, repo.first, metadata, repo.fp)).toMatchObject({ method: "fingerprint", full: [], skills: [] });
+    const skillsPath = repo.commit({ ".claude-plugin/plugin.json": write({ ...manifest, skills: ["./skills"] }) });
+    expect(selectAffected(repo.git, repo.first, skillsPath, repo.fp).full).toEqual([why]);
+    const mcp = repo.commit({ ".claude-plugin/plugin.json": write({ ...manifest, mcpServers: "./connectors/other.json" }) });
+    expect(selectAffected(repo.git, repo.first, mcp, repo.fp).full).toEqual([why]);
+    const added = repo.commit({ ".claude-plugin/plugin.json": write({ ...manifest, hooks: "./hooks/extra.json" }) });
+    expect(selectAffected(repo.git, repo.first, added, repo.fp).full).toEqual([why]);
+  });
+
   it("the plugin manifest, dependencies and spend caps force a full release; a version bump does not", () => {
     const repo = realRepo({ ".claude-plugin/plugin.json": '{ "name": "artemis" }\n', "package-lock.json": '{ "packages": { "": { "version": "1.0.0" }, "node_modules/zod": { "version": "4.0.0" } } }\n' });
     const bump = repo.commit({ "package.json": '{ "type": "module", "version": "9.9.9" }\n', "package-lock.json": '{ "packages": { "": { "version": "9.9.9" }, "node_modules/zod": { "version": "4.0.0" } } }\n' });
