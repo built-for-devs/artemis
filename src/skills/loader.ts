@@ -26,6 +26,8 @@ export interface SkillContract {
   decision: DecisionKind;
   source?: string;
   license?: string;
+  /** `artemis-quiver-tools`: the exact Quiver tools the skill calls, when it declares them. */
+  quiverTools?: string[];
 }
 
 export interface Skill {
@@ -109,6 +111,7 @@ export function parseContract(metadata: unknown): SkillContract {
   };
   if (typeof m["artemis-source"] === "string") contract.source = m["artemis-source"] as string;
   if (typeof m["artemis-license"] === "string") contract.license = m["artemis-license"] as string;
+  if (typeof m["artemis-quiver-tools"] === "string") contract.quiverTools = splitList(m["artemis-quiver-tools"]);
   return contract;
 }
 

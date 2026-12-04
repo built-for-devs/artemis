@@ -9,7 +9,7 @@ import type { ArtemisConfig } from "../config.ts";
 import { Gateway, type AdapterFactory } from "../gateway/index.ts";
 import { agentLoop } from "../runner/loop.ts";
 import { buildRegistry } from "../runner/tools.ts";
-import { loadSkill, type PluginPaths } from "../skills/loader.ts";
+import { loadSkill, type PluginPaths, type Skill } from "../skills/loader.ts";
 import { extractJson } from "../util/json.ts";
 import { FakeQuiver, loadFixtureWorkspace } from "./fake-quiver.ts";
 
@@ -111,7 +111,16 @@ export function casePassed(c: CaseResult): boolean {
 
 const GradeSchema = z.object({ results: z.array(z.object({ assertion: z.string(), pass: z.boolean(), reason: z.string().default("") })) });
 
-export const EVAL_SCOPES: readonly string[] = ["quiver.read", "quiver.saveArtifact", "quiver.saveContent", "quiver.research", "quiver.tasks", "quiver.logPerformance", "quiver.metrics", "quiver.memory", "quiver.propose"];
+const EVAL_SCOPES = ["quiver.read", "quiver.saveArtifact", "quiver.saveContent", "quiver.research", "quiver.tasks", "quiver.logPerformance", "quiver.metrics", "quiver.memory"];
+
+/**
+ * The scopes a skill's eval runs with: EVAL_SCOPES, plus quiver.propose only for a skill whose
+ * `artemis-quiver-tools` names propose_context_update (as the agent grants it only to jobs and
+ * skills that ask). Every other skill gets exactly EVAL_SCOPES.
+ */
+export function evalScopes(skill: Pick<Skill, "contract">): readonly string[] {
+  return skill.contract.quiverTools?.includes("propose_context_update") ? [...EVAL_SCOPES, "quiver.propose"] : EVAL_SCOPES;
+}
 
 export interface EvalOptions {
   config: ArtemisConfig;
@@ -134,7 +143,7 @@ export async function evalSkill(skillName: string, opts: EvalOptions): Promise<S
     const fake = new FakeQuiver(ws);
     const quiver = await fake.connect();
     try {
-      const registry = await buildRegistry({ scopes: EVAL_SCOPES, quiver, skill, ...(opts.plugin ? { plugin: opts.plugin } : {}) });
+      const registry = await buildRegistry({ scopes: evalScopes(skill), quiver, skill, ...(opts.plugin ? { plugin: opts.plugin } : {}) });
       const system = [
         "You are running an Artemis plugin skill. The Quiver tools are connected. Answer the message by following the skill. This run is unattended: no person will answer, so follow the conventions' section 11a (Unattended runs): never stop to ask; state each assumption in one line and continue, list the assumptions under Open decisions, and still end with the decision the skill declares.",
         `# Conventions\n\n${conventions}`,

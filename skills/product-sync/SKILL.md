@@ -10,7 +10,7 @@ metadata:
   artemis-output-type: "product-sync-report"
   artemis-public: "false"
   artemis-decision: "none"
-  artemis-quiver-tools: "get_context, get_context_history, list_proposals, propose_context_update"
+  artemis-quiver-tools: "get_context, get_context_history, list_proposals, get_rubric, propose_context_update"
 ---
 
 # Product sync

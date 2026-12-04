@@ -10,6 +10,7 @@ metadata:
   artemis-output-type: "context-proposal"
   artemis-public: "false"
   artemis-decision: "yes_no"
+  artemis-quiver-tools: "get_context, get_context_history, list_proposals, get_research_entry, list_quotes, recall, get_rubric, propose_context_update, save_research_entry, create_decision"
 ---
 
 # Context proposal

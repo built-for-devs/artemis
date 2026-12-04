@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { AuthError, ForbiddenToolError, QuiverToolError, QuiverUnreachableError } from "../src/errors.ts";
 import { cadenceOf, QuiverClient, unwrapList } from "../src/quiver/client.ts";
 import { CODE_ONLY_TOOLS, FORBIDDEN_TOOLS, QUIVER_SCOPES, quiverToolsForScopes } from "../src/quiver/tools.ts";
-import { EVAL_SCOPES } from "../src/eval/index.ts";
+import { evalScopes } from "../src/eval/index.ts";
 import { buildRegistry } from "../src/runner/tools.ts";
-import { loadSkill } from "../src/skills/loader.ts";
+import { loadSkill, resolvePluginPaths } from "../src/skills/loader.ts";
 import { fakeQuiver, makeConfig, PLUGIN } from "./helpers.ts";
 
 describe("the agent proposes context but never applies it", () => {
@@ -39,7 +39,6 @@ describe("the agent proposes context but never applies it", () => {
     expect(FORBIDDEN_TOOLS).not.toContain("propose_context_update");
     expect(quiverToolsForScopes(["quiver.propose"])).toEqual(["propose_context_update"]);
     expect(quiverToolsForScopes(["quiver.read"])).not.toContain("propose_context_update");
-    expect(EVAL_SCOPES).toContain("quiver.propose");
     const { client } = await fakeQuiver();
     expect((await client.listTools()).map((t) => t.name)).toContain("propose_context_update");
     const skill = await loadSkill("demo-post", PLUGIN);
@@ -48,6 +47,53 @@ describe("the agent proposes context but never applies it", () => {
     const withPropose = await buildRegistry({ scopes: ["quiver.read", "quiver.propose"], quiver: client, skill, plugin: PLUGIN });
     expect(withPropose.names()).toContain("propose_context_update");
     expect(withPropose.names()).not.toContain("apply_context_update");
+  });
+});
+
+describe("eval scopes: quiver.propose only for skills that opt in", () => {
+  // EVAL_SCOPES on main before quiver.propose existed. A skill without the opt-in must see exactly these tools.
+  const MAIN_EVAL_SCOPES = ["quiver.read", "quiver.saveArtifact", "quiver.saveContent", "quiver.research", "quiver.tasks", "quiver.logPerformance", "quiver.metrics", "quiver.memory"];
+  const repo = resolvePluginPaths(undefined);
+
+  async function evalToolNames(name: string): Promise<string[]> {
+    const { client } = await fakeQuiver();
+    const skill = await loadSkill(name, repo);
+    return (await buildRegistry({ scopes: evalScopes(skill), quiver: client, skill, plugin: repo })).names();
+  }
+
+  it("a skill without artemis-quiver-tools gets exactly main's eval tool names", async () => {
+    const skill = await loadSkill("brief", repo);
+    expect(skill.contract.quiverTools).toBeUndefined();
+    expect(evalScopes(skill)).toEqual(MAIN_EVAL_SCOPES);
+    const { client } = await fakeQuiver();
+    const main = (await buildRegistry({ scopes: MAIN_EVAL_SCOPES, quiver: client, skill, plugin: repo })).names();
+    const names = await evalToolNames("brief");
+    expect(names).toEqual(main);
+    expect(names).not.toContain("propose_context_update");
+  });
+
+  it("every other skill in the catalog keeps main's eval scopes", async () => {
+    const { readdirSync, existsSync } = await import("node:fs");
+    const { join } = await import("node:path");
+    const names = readdirSync(repo.skills).filter((n) => !n.startsWith("_") && existsSync(join(repo.skills, n, "SKILL.md")));
+    const optedIn: string[] = [];
+    for (const name of names) {
+      const scopes = evalScopes(await loadSkill(name, repo));
+      if (scopes.includes("quiver.propose")) optedIn.push(name);
+      else expect(scopes).toEqual(MAIN_EVAL_SCOPES);
+    }
+    expect(optedIn.sort()).toEqual(["context-proposal", "product-sync"]);
+  });
+
+  it("product-sync and context-proposal opt in and get propose_context_update, never apply", async () => {
+    for (const name of ["product-sync", "context-proposal"]) {
+      const skill = await loadSkill(name, repo);
+      expect(skill.contract.quiverTools).toContain("propose_context_update");
+      expect(evalScopes(skill)).toEqual([...MAIN_EVAL_SCOPES, "quiver.propose"]);
+      const names = await evalToolNames(name);
+      expect(names).toContain("propose_context_update");
+      for (const t of FORBIDDEN_TOOLS) expect(names).not.toContain(t);
+    }
   });
 });
 
