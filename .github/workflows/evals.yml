@@ -54,4 +54,5 @@ jobs:
           # runner: a release record is committed by a maintainer from a local run.
           file="$RUNNER_TEMP/sealed-cases.json"
           printf '%s' "$ARTEMIS_SEALED_CASES_JSON" > "$file"
-          node dist/src/cli.js release --k 1 --sealed "$file" $only
+          # --yes: CI cannot answer the confirmation prompt. A release needs k of at least 3.
+          node dist/src/cli.js release --k 3 --yes --harness gateway --sealed "$file" $only
