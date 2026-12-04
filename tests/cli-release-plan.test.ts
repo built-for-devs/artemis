@@ -153,3 +153,40 @@ describe("artemis release, changed-only", () => {
     expect(lines.at(-1)).toMatch(/--sealed-sample/);
   });
 });
+
+describe("cost estimate and Claude login detection", () => {
+  it("estimates per-run cost from recent release receipts", async () => {
+    const { costPerRun } = await import("../src/release/plan.ts");
+    const { writeRecord } = await import("../src/release/record.ts");
+    const dir = mkdtempSync(join(tmpdir(), "artemis-cost-"));
+    expect(costPerRun(dir).source).toMatch(/default/);
+    const rec = (sha: string, cost: number, at: string) => ({
+      sha, created_at: at, k: 3, harness: "gateway" as const, scope: "all" as const, trees: { skills: "1".repeat(40), adapters: "2".repeat(40), fixtures: "3".repeat(40) },
+      models: [], tokens: { input: 0, output: 0 }, cost_usd: cost, skills: { a: { passed: true, cases: { "1": 3 } } },
+      sealed: { count: 1, cases: { "1": 3 }, passed: true, manifest_sha256: "e".repeat(64) }, passed: true,
+    });
+    writeRecord(dir, rec("a".repeat(40), 0.6, "2026-12-01"));
+    const one = costPerRun(dir);
+    expect([one.low, one.high, one.source]).toEqual([expect.closeTo(0.08), expect.closeTo(0.125), "the last 1 release receipt"]);
+    writeRecord(dir, rec("b".repeat(40), 1.2, "2026-12-02"));
+    const two = costPerRun(dir);
+    expect([two.low, two.high, two.source]).toEqual([expect.closeTo(0.1), expect.closeTo(0.2), "the last 2 release receipts"]);
+  });
+
+  it("reads `claude auth status --json` and treats any failure as signed out", async () => {
+    const { detectClaudeLogin } = await import("../src/program.ts");
+    const { chmodSync } = await import("node:fs");
+    const bin = (json: string, code = 0): string => {
+      const file = join(mkdtempSync(join(tmpdir(), "artemis-claude-")), "claude");
+      writeFileSync(file, `#!/bin/sh\necho '${json}'\nexit ${code}\n`);
+      chmodSync(file, 0o755);
+      return file;
+    };
+    const env = (b: string) => ({ CLAUDE_BIN: b, PATH: process.env["PATH"] });
+    expect(detectClaudeLogin(env(bin('{"loggedIn":true,"authMethod":"claude.ai"}')))).toEqual({ signedIn: true, planBilling: true });
+    expect(detectClaudeLogin(env(bin('{"loggedIn":true,"authMethod":"api_key"}')))).toEqual({ signedIn: true, planBilling: false });
+    expect(detectClaudeLogin(env(bin('{"loggedIn":false}', 1)))).toEqual({ signedIn: false, planBilling: false });
+    expect(detectClaudeLogin(env(bin("not json")))).toEqual({ signedIn: false, planBilling: false });
+    expect(detectClaudeLogin(env("/nonexistent/claude"))).toEqual({ signedIn: false, planBilling: false });
+  });
+});
