@@ -82,7 +82,7 @@ export function formatPlan(p: ReleasePlan): string[] {
   const skills = Object.keys(p.cases);
   const cases = Object.values(p.cases).reduce((a, b) => a + b, 0);
   lines.push(`Release plan for ${p.head.slice(0, 7)}${p.base ? `, compared with base ${p.base.slice(0, 7)}` : ""}.`);
-  if (p.compared === "fingerprint") lines.push("Compared by eval fingerprint: the prompts, tools, fixtures and models each skill's evals use.");
+  if (p.compared === "fingerprint") lines.push("Compared by eval fingerprint: what each skill's evals send, what their tools return, and how runs are graded.");
   if (p.mode === "full") {
     lines.push(`Full release: every skill runs (${skills.length} skills).`);
     if (p.fullReasons.length) {

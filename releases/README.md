@@ -13,7 +13,7 @@ A catalog version ships to Quiver Hosted only when both of these exist for the s
    - a **full release** (`"scope": "all"`): every skill's evals and every sealed case, k times;
    - a **changed-only release** (`"scope": "changed"`): the skills affected since an approved
      base, the sealed cases of those skills, and a fixed sample of the other sealed cases, k
-     times. Every other skill is byte-identical to the base.
+     times. Every other skill is byte-identical to the base and has the same eval fingerprint.
 2. **The approval.** A person ran `artemis approve <sha> --by <name>`, which writes
    `"approval": { "sha", "by", "at" }` into that same file. An approval cannot be stored for a
    sha that has no record, a failed record, or a record narrowed with `--skills`.
@@ -36,6 +36,7 @@ changed-only release has a base. It never ships: `artemis verify` refuses it on 
 | `kind` | `"bootstrap-base"` |
 | `sha`, `created_at` | the accepted commit and when it was accepted |
 | `trees`, `skill_trees` | the commit's tree ids, as in a release record |
+| `fingerprints` | optional: each skill's eval fingerprint at that commit, as in a release record |
 | `reason` | why the commit is accepted without results |
 | `approval` | `{ "sha", "by", "at" }`: who accepted it, and when |
 
@@ -52,6 +53,7 @@ changed-only release has a base. It never ships: `artemis verify` refuses it on 
 | `changed_skills` | changed-only: the skills affected since `base`, all of which ran |
 | `trees` | git tree ids of `skills/`, `adapters/` and `fixtures/` at that commit |
 | `skill_trees` | the git tree id of each folder under `skills/`; required on a changed-only record |
+| `fingerprints` | optional: each skill's eval fingerprint (sha256) at that commit; `verify` recomputes and compares them |
 | `models`, `tokens`, `cost_usd` | the receipt: every model that answered, input and output tokens, total cost |
 | `skills` | per skill that ran, `passed` and `cases`: eval id to runs passed |
 | `sealed` | `count` (cases in the whole set), `cases` (sealed case number to runs passed), `passed` and `manifest_sha256` (a hash of the sealed set). A changed-only record adds `run` (the case numbers that ran) and `sample` (the sample size). Never case content |

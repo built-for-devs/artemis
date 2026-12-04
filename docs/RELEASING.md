@@ -150,22 +150,71 @@ bootstrap base. A skill runs when:
 
 - its own folder under `skills/` changed, or it is new;
 - it uses an adapter that changed. A skill names adapter categories in
-  `metadata.artemis-adapters`. A change to any adapter in that category counts.
+  `metadata.artemis-adapters`. A change to any adapter in that category counts;
+- its **eval fingerprint** changed.
 
-Every skill runs (a full release) when a shared input changed:
+### The eval fingerprint
+
+The fingerprint is a sha256 per skill that changes whenever anything its evals depend on
+changes. `src/release/fingerprint-probe.ts` builds it with no model call and no network. It runs
+the commit's own `evalSkill` with scripted model replies and hashes three things:
+
+1. **What the evals send.** Every case runs once; the agent calls `finish` at once. The recorded
+   requests hold the system prompt (preamble, conventions, skill body), every tool definition,
+   each case prompt, the grader's prompt and the draft and judge model ids. The fixture data the
+   runs read (`fixtures/workspace/` and the skill's `fixtures/synth/` files) is hashed with them.
+2. **What the tools do.** One run calls every tool the skill has, one tool per turn, against the
+   fake Quiver, with fixed inputs: empty, required fields only, every field, edge values (empty
+   strings, zero, the last enum value) and wrong types. Ids come from earlier list results, so
+   `get_*` and `update_*` calls reach real fixture records. `read_skill_file` and `load_adapter`
+   get real, missing and outside-the-folder paths. Every result is hashed, with the grader's view
+   of the run, which shows the Quiver writes.
+3. **How a run is decided**, the same for every skill: plain answers, bad and repeated `finish`
+   calls and the turn limit in the agent loop, and how grader replies become results (pass,
+   fail, malformed JSON, missing assertions, a reply cut off, a fenced reply, results matched by
+   position, an empty reply).
+
+The clock is frozen and the checkout's own path is taken out of tool results, so the same code
+gives the same fingerprint in any checkout. A change that touches no skill's inputs or results,
+such as moving code into a new file or editing a comment, changes no fingerprint. A change to a
+tool selects only the skills that have that tool. A change to the conventions, the fixtures, the
+agent loop or the grading selects every skill.
+
+`artemis release` checks out the base in a temporary `git worktree`, copies this checkout's
+probe into it and runs it there, so both commits are measured the same way. The probe uses only
+`parseConfig`, `evalSkill`, `listSkills` and `resolvePluginPaths`, which every catalog commit
+has. Fingerprinting takes about 10 seconds per commit. The plan says "Compared by eval
+fingerprint" when it worked.
+
+### What still runs every skill
+
+Every skill runs (a full release) when code changed that the probe cannot run:
+
+| Path | Why the probe cannot check it |
+|---|---|
+| `src/gateway/index.ts` | retries, backoff and spend caps act only on model errors and real costs |
+| `src/gateway/providers/` | the probe replaces the providers; their SDKs would reach the network |
+| `src/harness.ts` | picks the harness for a release; the probe calls `evalSkill` directly |
+| `scripts/claude-code-eval/` | the Claude Code harness builds its own prompts for the `claude` CLI |
+
+Markdown under those paths never counts. The list is `AFTER_PROMPT_CODE` in
+`src/release/scope.ts`.
+
+### When a commit cannot be fingerprinted
+
+When the probe fails on the base or HEAD (for example, `node_modules` is missing), the plan says
+so and falls back to the path rule. Then every skill runs when one of these changed:
 
 - `skills/conventions/` or `skills/_template/`;
 - `fixtures/`;
-- the eval harness or grader: code under `src/` (except `src/release/`, `src/program.ts` and
-  `src/cli.ts`) and under `scripts/claude-code-eval/`, not counting Markdown;
-- the default draft or judge model in `src/config.ts`;
-- a file directly under `skills/` or `adapters/`, outside any folder.
+- code under `src/` (except `src/release/`, `src/program.ts` and `src/cli.ts`) or under
+  `scripts/claude-code-eval/`, not counting Markdown;
+- the default draft or judge model in `src/config.ts`.
 
-The CLI prints this before it runs anything. When a shared input changed, it says so, lists
-what changed, and runs a full release.
+A file directly under `skills/` or `adapters/`, outside any folder, runs every skill either way.
 
-Other changes (docs, tests, `adapters/_template/`, the release code) change no eval result.
-They add no skill to the run.
+The CLI prints all of this before it runs anything. Other changes (docs, tests,
+`adapters/_template/`, the release code) change no eval result and add no skill to the run.
 
 ## Cost
 
@@ -270,8 +319,9 @@ cannot prove that:
 
 The record stores `trees` (the git tree ids of `skills/`, `adapters/` and `fixtures/`) and
 `skill_trees` (the tree id of each folder under `skills/`). A changed-only record also stores
-`scope: "changed"`, its `base`, `changed_skills`, and in `sealed.run` the numbers of the sealed
-cases it ran. A second run for the same commit refuses to replace a full or approved record
+`scope: "changed"`, its `base`, `changed_skills`, `fingerprints` (each skill's eval fingerprint
+at that commit, when they could be taken), and in `sealed.run` the numbers of the sealed cases
+it ran. `approve-base` stores `fingerprints` on a bootstrap base the same way. A second run for the same commit refuses to replace a full or approved record
 unless `--force` is passed.
 
 ## Approve and commit
@@ -310,8 +360,11 @@ sealed case.
 
 For a changed-only record (`scope: "changed"`) it also checks that:
 
-- no shared input changed between the base and the sha;
-- every skill affected since the base is in `changed_skills`;
+- nothing that runs every skill changed between the base and the sha (the list above, or the
+  path rule when either commit cannot be fingerprinted);
+- every skill affected since the base is in `changed_skills`: its folder or adapters changed,
+  or its fingerprint, recomputed for both commits, differs;
+- the record's `fingerprints` equal the ones recomputed for the sha;
 - every other skill's folder is byte-identical (the same tree id) at the base and the sha;
 - the base is itself approved: a record `verify` accepts, or a valid bootstrap base. It follows
   the chain of bases back to a full release or a bootstrap base.

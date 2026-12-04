@@ -48,10 +48,14 @@ function realRepo(over: Record<string, string | null> = {}) {
 
 const read = (p: string): string => readFileSync(join(ROOT, p), "utf8");
 const INDEX = "src/eval/index.ts";
+const LOOP = "src/runner/loop.ts";
+const LIBRARY = "src/eval/fake-quiver-library.ts";
+const WORK = "src/eval/fake-quiver-work.ts";
 /** The eval's scopes argument: `EVAL_SCOPES` on main, `evalScopes(skill)` once skills can opt in. */
 const SCOPES_ARG = /scopes: (EVAL_SCOPES|evalScopes\(skill\))/;
 /** The eval source with an extra tool scope for one skill only. */
-const optInFor = (name: string): string => read(INDEX).replace(SCOPES_ARG, (_m, expr: string) => `scopes: skill.name === "${name}" ? [...${expr}, "quiver.campaigns"] : ${expr}`);
+const optInFor = (name: string, scope = "quiver.campaigns"): string =>
+  read(INDEX).replace(SCOPES_ARG, (_m, expr: string) => `scopes: skill.name === "${name}" ? [...${expr}, "${scope}"] : ${expr}`);
 
 describe("eval fingerprints", { timeout: 120_000 }, () => {
   it("are deterministic, distinct per skill, and leave no worktree behind", () => {
@@ -81,7 +85,7 @@ describe("eval fingerprints", { timeout: 120_000 }, () => {
     const head = repo.commit({ [INDEX]: read(INDEX).replace('"quiver.memory"', '"quiver.memory", "quiver.campaigns"') });
     const sel = selectAffected(repo.git, repo.first, head, repo.fp);
     expect(sel).toMatchObject({ method: "fingerprint", full: [], skills: ["alpha", "beta", "gamma"] });
-    expect(sel.why["alpha"]).toEqual(["what its evals send changed"]);
+    expect(sel.why["alpha"]).toEqual(["its eval fingerprint changed"]);
   });
 
   it("a per-skill opt-in tool selects only the skills that opt in", () => {
@@ -105,13 +109,51 @@ describe("eval fingerprints", { timeout: 120_000 }, () => {
     expect(selectAffected(repo.git, repo.first, head, repo.fp)).toMatchObject({ full: [], skills: ["alpha", "beta", "gamma"] });
   });
 
-  it("a grader logic change forces a full release through the narrowed rule", () => {
+  it("a grading change selects every skill through the fingerprint", () => {
     const repo = realRepo();
-    const head = repo.commit({ "src/eval/outcome.ts": read("src/eval/outcome.ts").replace('"not graded"', '"no grade"') });
+    const head = repo.commit({ [INDEX]: read(INDEX).replace('"not graded"', '"no grade"') });
+    expect(selectAffected(repo.git, repo.first, head, repo.fp)).toMatchObject({ method: "fingerprint", full: [], skills: ["alpha", "beta", "gamma"] });
+  });
+
+  it("an agent loop change selects every skill through the fingerprint", () => {
+    const repo = realRepo();
+    const head = repo.commit({ [LOOP]: read(LOOP).replace("output: res.text,", "output: `Answer: ${res.text}`,") });
+    expect(selectAffected(repo.git, repo.first, head, repo.fp)).toMatchObject({ method: "fingerprint", full: [], skills: ["alpha", "beta", "gamma"] });
+  });
+
+  it("moving code into a new file selects no skill", () => {
+    const repo = realRepo();
+    const json = read("src/util/json.ts");
+    const head = repo.commit({ "src/util/extract-json.ts": json, "src/util/json.ts": 'export { extractJson } from "./extract-json.ts";\n' });
+    expect(selectAffected(repo.git, repo.first, head, repo.fp)).toMatchObject({ method: "fingerprint", full: [], skills: [] });
+  });
+
+  it("a change to what a tool writes selects the skills that have the tool", () => {
+    const repo = realRepo();
+    const head = repo.commit({ [WORK]: read(WORK).replace('ctx.write("remember", a);', 'ctx.write("remember", { ...a, probe: true });') });
+    expect(selectAffected(repo.git, repo.first, head, repo.fp)).toMatchObject({ full: [], skills: ["alpha", "beta", "gamma"] });
+  });
+
+  it("a tool handler change selects every skill that has the tool, and no other", () => {
+    const repo = realRepo({ [INDEX]: optInFor("beta", "quiver.propose") });
+    const head = repo.commit({ [LIBRARY]: read(LIBRARY).replace("Invalid context field(s):", "Unknown context field(s):") });
+    expect(selectAffected(repo.git, repo.first, head, repo.fp)).toMatchObject({ method: "fingerprint", full: [], skills: ["beta"] });
+    const shared = repo.commit({ [WORK]: read(WORK).replace("return { id, created: true, scope", "return { id, created: true, saved: true, scope") });
+    expect(selectAffected(repo.git, head, shared, repo.fp)).toMatchObject({ full: [], skills: ["alpha", "beta", "gamma"] });
+  });
+
+  it("a tool definition change selects only the skills whose tools render differently", () => {
+    const repo = realRepo({ [INDEX]: optInFor("gamma", "quiver.propose") });
+    const head = repo.commit({ [LIBRARY]: read(LIBRARY).replace("Propose changes to the product marketing context", "Suggest changes to the product marketing context") });
+    expect(selectAffected(repo.git, repo.first, head, repo.fp)).toMatchObject({ method: "fingerprint", full: [], skills: ["gamma"] });
+  });
+
+  it("a change to code the probe cannot run forces a full release", () => {
+    const repo = realRepo();
+    const head = repo.commit({ "src/gateway/index.ts": `${read("src/gateway/index.ts")}\nexport const PROBE_UNSEEN = 1;\n` });
     const sel = selectAffected(repo.git, repo.first, head, repo.fp);
-    expect(sel.method).toBe("fingerprint");
-    expect(sel.skills).toEqual([]);
-    expect(sel.full).toEqual(["grading and pass/fail changed (src/eval/outcome.ts), which acts after the prompts are built"]);
+    expect(sel).toMatchObject({ method: "fingerprint", skills: [] });
+    expect(sel.full).toEqual(["the gateway's retries and spend caps changed (src/gateway/index.ts), which the eval fingerprint cannot check"]);
   });
 
   it("falls back to the path rule, and says so, when the base cannot be fingerprinted", () => {
@@ -158,9 +200,9 @@ describe("eval fingerprints", { timeout: 120_000 }, () => {
     lines.length = 0;
     expect(await main(["release", "--plan"], deps)).toBe(0);
     expect(lines.slice(1, 5)).toEqual([
-      "Compared by eval fingerprint: the prompts, tools, fixtures and models each skill's evals use.",
+      "Compared by eval fingerprint: what each skill's evals send, what their tools return, and how runs are graded.",
       "Changed-only release: 1 of 3 skills.",
-      "  gamma: what its evals send changed",
+      "  gamma: its eval fingerprint changed",
       "Eval cases: 3 x k=3 = 9 runs.",
     ]);
   });

@@ -11,10 +11,8 @@ import { agentLoop } from "../runner/loop.ts";
 import { buildRegistry, type ToolRegistry } from "../runner/tools.ts";
 import type { QuiverClient } from "../quiver/client.ts";
 import { loadSkill, type PluginPaths, type Skill } from "../skills/loader.ts";
+import { extractJson } from "../util/json.ts";
 import { FakeQuiver, loadFixtureWorkspace } from "./fake-quiver.ts";
-import { casePassed, EVAL_MAX_TURNS, readGrades, runTranscript, type AssertionResult, type CaseResult } from "./outcome.ts";
-
-export { casePassed, type AssertionResult, type CaseResult } from "./outcome.ts";
 
 export const EvalCaseSchema = z.object({
   id: z.number().int(),
@@ -68,6 +66,18 @@ export function loadEvalCases(skillDir: string): EvalCase[] {
   return applyOverrides(evals.evals, overrides);
 }
 
+export interface AssertionResult {
+  assertion: string;
+  pass: boolean;
+  reason: string;
+}
+
+export interface CaseResult {
+  id: number;
+  results: AssertionResult[];
+  error?: string;
+}
+
 /** What a run cost: every model that answered, the tokens and the dollars. */
 export interface Receipt {
   models: string[];
@@ -96,6 +106,13 @@ export function addReceipts(a: Receipt, b: Receipt): Receipt {
     costUsd: a.costUsd + b.costUsd,
   };
 }
+
+/** A case passes only when the run did not error and every assertion passed. */
+export function casePassed(c: CaseResult): boolean {
+  return !c.error && c.results.every((a) => a.pass);
+}
+
+const GradeSchema = z.object({ results: z.array(z.object({ assertion: z.string(), pass: z.boolean(), reason: z.string().default("") })) });
 
 const EVAL_SCOPES = ["quiver.read", "quiver.saveArtifact", "quiver.saveContent", "quiver.research", "quiver.tasks", "quiver.logPerformance", "quiver.metrics", "quiver.memory"];
 
@@ -140,8 +157,13 @@ export async function evalSkill(skillName: string, opts: EvalOptions): Promise<S
         `# Conventions\n\n${conventions}`,
         `# Skill: ${skill.name}\n\n${skill.body}`,
       ].join("\n\n---\n\n");
-      const loop = await agentLoop({ gateway, registry, system, user: c.prompt, maxTurns: opts.maxTurns ?? EVAL_MAX_TURNS });
-      const transcript = runTranscript({ calls: quiver.calls, writes: fake.writes, decisions: loop.finish.decisions, output: loop.finish.output });
+      const loop = await agentLoop({ gateway, registry, system, user: c.prompt, maxTurns: opts.maxTurns ?? 20 });
+      const transcript = [
+        `Tool calls in order: ${quiver.calls.join(", ") || "none"}`,
+        `Quiver writes: ${JSON.stringify(fake.writes.map((w) => ({ tool: w.tool, args: w.args })), null, 1).slice(0, 8000)}`,
+        `Decisions passed to finish: ${JSON.stringify(loop.finish.decisions)}`,
+        `Final output:\n${loop.finish.output}`,
+      ].join("\n\n");
       results.push({ id: c.id, results: await grade(gateway, c, transcript) });
     } catch (err) {
       results.push({ id: c.id, results: c.assertions.map((a) => ({ assertion: a, pass: false, reason: "run failed" })), error: err instanceof Error ? err.message : String(err) });
@@ -174,7 +196,11 @@ async function grade(gateway: Gateway, c: EvalCase, transcript: string): Promise
     ],
     maxTokens: 2048,
   });
-  return readGrades(c.assertions, res.text);
+  const graded = GradeSchema.parse(extractJson(res.text)).results;
+  return c.assertions.map((assertion, i) => {
+    const g = graded.find((r) => r.assertion === assertion) ?? graded[i];
+    return { assertion, pass: g?.pass ?? false, reason: g?.reason ?? "not graded" };
+  });
 }
 
 export function formatEvalResult(r: SkillEvalResult): string {

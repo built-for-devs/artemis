@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
 export const PROBE_PATH = "src/release/fingerprint-probe.ts";
-const PROBE_VERSION = 1;
+const PROBE_VERSION = 2;
 const PROBE_TIMEOUT_MS = 15 * 60 * 1000;
 
 export type FingerprintResult = { ok: true; skills: Record<string, string> } | { ok: false; reason: string };

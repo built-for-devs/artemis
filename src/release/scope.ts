@@ -2,11 +2,12 @@
 // approved base:
 // - skills whose folder changed, or that are new;
 // - skills that use an adapter that changed;
-// - skills whose eval fingerprint changed: what their evals send before any model answers (the
-//   system prompt with the conventions, the tool definitions, the case prompts, the grader's
-//   prompt, the model ids) and the fixture data they read. See fingerprint-probe.ts.
-// Code that acts after the prompts are built is invisible to the fingerprint, so a change to it
-// runs every skill (a full release). When a commit cannot be fingerprinted, the coarser path rule
+// - skills whose eval fingerprint changed: what their evals send (the system prompt with the
+//   conventions, the tool definitions, the case prompts, the grader's prompt, the model ids), the
+//   fixture data they read, what each of their tools returns for fixed inputs, and how the agent
+//   loop and the grading decide a run. See fingerprint-probe.ts.
+// The little code the probe cannot run is listed below; a change to it runs every skill (a full
+// release). When a commit cannot be fingerprinted, the coarser path rule
 // applies instead and the plan says so.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,34 +18,26 @@ import { recordProblems } from "./rules.ts";
 import { isBootstrapBase } from "./schema.ts";
 
 /**
- * Code that changes eval results after the prompts are built. The fingerprint cannot see it, so
- * any change here runs every skill. A path ending in "/" is a folder; any other path also matches
- * files that start with it. Markdown never counts.
+ * Code that changes eval results and that the fingerprint probe cannot run, so any change here
+ * runs every skill. A path ending in "/" is a folder; any other path also matches files that
+ * start with it. Markdown never counts.
+ *
+ * Not listed, because the probe runs it: the agent loop (src/runner/loop.ts), the tool runner and
+ * its handlers (src/runner/tools.ts), the fake Quiver and the Quiver client it is reached through
+ * (src/eval/fake-quiver*, src/quiver/), grading and pass/fail (src/eval/), reading the grader's
+ * reply (src/util/json.ts) and the skill loader (src/skills/loader.ts).
  */
 export const AFTER_PROMPT_CODE: readonly { path: string; why: string }[] = [
-  // Feeds tool results back to the model, counts turns and stops on finish.
-  { path: "src/runner/loop.ts", why: "the agent loop" },
-  // Runs each tool call: parses finish, truncates results, serves read_skill_file and load_adapter.
-  { path: "src/runner/tools.ts", why: "the tool runner" },
-  // The turn limit, what the grader sees of the run, grade parsing and pass/fail.
-  { path: "src/eval/outcome.ts", why: "grading and pass/fail" },
-  // Reads the JSON out of the grader's reply.
-  { path: "src/util/json.ts", why: "reading the grader's reply" },
-  // Retries and spend caps around every model call.
+  // Retries, backoff and spend caps act only on model errors and real costs; the probe's scripted
+  // adapter never fails and costs nothing.
   { path: "src/gateway/index.ts", why: "the gateway's retries and spend caps" },
-  // Turns each request into the provider's API call; the probe replaces the providers.
+  // Turns each request into a provider SDK call. The probe replaces the providers, and their SDKs
+  // would reach the network.
   { path: "src/gateway/providers/", why: "the gateway's provider requests" },
-  // Carry tool calls to the fake Quiver and its results back.
-  { path: "src/quiver/client.ts", why: "the Quiver client" },
-  { path: "src/quiver/transport.ts", why: "the Quiver client" },
-  // Answers tool calls from the fixture workspace; the probe calls no tool.
-  { path: "src/eval/fake-quiver", why: "the fake Quiver's answers" },
-  // Not listed: src/skills/loader.ts. What it parses (skill body, contract) shows in the prompt and
-  // the tool list, and its file readers only serve the skill's and adapters' own folders, which
-  // the folder and adapter rules cover.
-  // Chooses how each harness runs a skill; the probe calls evalSkill directly.
+  // Picks the harness and its options for a release; the probe calls evalSkill directly.
   { path: "src/harness.ts", why: "the harness setup" },
-  // The Claude Code harness builds its own prompts and servers; the probe runs only the gateway path.
+  // The Claude Code harness builds its own prompts and tool servers for the claude CLI, which the
+  // probe does not run.
   { path: "scripts/claude-code-eval/", why: "the Claude Code harness" },
 ];
 
@@ -138,7 +131,7 @@ function afterPromptReasons(git: Git, base: string, head: string): string[] {
     const hit = AFTER_PROMPT_CODE.find((c) => matches(p, c.path));
     if (hit) byWhy.set(hit.why, [...(byWhy.get(hit.why) ?? []), p]);
   }
-  return [...byWhy].map(([why, files]) => `${why} changed (${listed(files)}), which acts after the prompts are built`);
+  return [...byWhy].map(([why, files]) => `${why} changed (${listed(files)}), which the eval fingerprint cannot check`);
 }
 
 function pathRuleReasons(git: Git, base: string, head: string): string[] {
@@ -192,7 +185,7 @@ export function selectAffected(git: Git, base: string, head: string, fingerprint
     const before = skillsBefore.names.has(name) ? git.tree(base, `skills/${name}`) : null;
     if (before === null) add(name, "new skill");
     else if (before !== git.tree(head, `skills/${name}`)) add(name, "its folder changed");
-    if (byPrint && before !== null && prints.before[name] !== prints.after[name]) add(name, "what its evals send changed");
+    if (byPrint && before !== null && prints.before[name] !== prints.after[name]) add(name, "its eval fingerprint changed");
   }
 
   const changedCategories = new Map<string, string[]>();
