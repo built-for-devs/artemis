@@ -16,6 +16,7 @@ import { approve, approveBase, formatStatus, isApproved, readRecord, resolveSha 
 import { verify, verifyBootstrapBase } from "./release/verify.ts";
 import { release } from "./release/run.ts";
 import { formatPlan } from "./release/plan.ts";
+import { worktreeFingerprinter, type Fingerprinter } from "./release/fingerprint.ts";
 import { prepareRelease } from "./release/prepare.ts";
 import { DEFAULT_SEALED_SAMPLE, loadSealedCases, sealedManifest } from "./release/sealed.ts";
 import { childEnv } from "../scripts/claude-code-eval/claude-cli.ts";
@@ -33,6 +34,8 @@ export interface ProgramDeps {
   claudeCode?: (print?: (line: string) => void, pluginDir?: string) => Harness;
   /** Whether `claude` is on PATH and signed in (tests pass a fake; default runs `claude auth status`). */
   detectClaude?: () => ClaudeLogin;
+  /** Fingerprints a commit's skills (tests pass a fake; default runs the probe in a temporary worktree). */
+  fingerprinter?: Fingerprinter;
   /** Asks the person to confirm a release that spends money (tests pass a fake). */
   confirm?: (question: string) => Promise<boolean>;
 }
@@ -103,6 +106,8 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
     .exitOverride()
     .configureOutput({ writeOut: (s) => out(s.trimEnd()), writeErr: (s) => out(s.trimEnd()) });
 
+  let fingerprinterMemo: Fingerprinter | undefined;
+  const fingerprinter = (): Fingerprinter => (fingerprinterMemo ??= deps.fingerprinter ?? worktreeFingerprinter(root));
   const config = (): Promise<ArtemisConfig> => (deps.config ?? ((p?: string) => loadConfig(p, env)))(program.opts<{ config?: string }>().config);
 
   const makeHarness = async (name: HarnessName, fixtures: string, print?: (line: string) => void, onGateway?: boolean, pluginRoot?: string): Promise<Harness> => {
@@ -189,7 +194,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       const every = await skillNames(true, undefined, undefined, resolvePluginPaths(root));
       const only = opts.skills ? await skillNames(false, undefined, opts.skills, resolvePluginPaths(root)) : undefined;
       const prepared = prepareRelease({
-        git, recordsDir, every, sealed, sample, k, harness: name, planBilling: name === "claude-code" && login.planBilling,
+        git, recordsDir, every, sealed, sample, k, harness: name, planBilling: name === "claude-code" && login.planBilling, fingerprinter: fingerprinter(),
         ...(opts.base ? { base: opts.base } : {}), ...(opts.full ? { full: true } : {}), ...(only ? { only } : {}), ...(opts.plan ? { planOnly: true } : {}),
       });
       if (prepared.note) out(prepared.note);
@@ -206,6 +211,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       const record = await release({
         git, harness, harnessName: name, skills: prepared.skills, scope: prepared.scope, sealed: sealed!, k, recordsDir, out,
         ...(prepared.base ? { base: prepared.base } : {}), ...(prepared.sealedRun ? { sealedRun: prepared.sealedRun, sealedSample: sample } : {}), ...(opts.force ? { force: true } : {}),
+        ...(prepared.fingerprints ? { fingerprints: prepared.fingerprints } : {}),
       });
       process.exitCode = record.passed ? 0 : 1;
     });
@@ -243,7 +249,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       const git = deps.git ?? realGit(root);
       const sealedPath = opts.sealed ?? env["ARTEMIS_SEALED_CASES"];
       const cases = sealedPath ? loadSealedCases(sealedPath, git.root()) : undefined;
-      const verdict = verify(recordsDir, sha, git, cases ? { ...sealedManifest(cases), cases } : undefined);
+      const verdict = verify(recordsDir, sha, git, cases ? { ...sealedManifest(cases), cases } : undefined, fingerprinter());
       for (const p of verdict.problems) out(`${sha}: ${p}`);
       out(verdict.ok ? `${sha}: verified` : `${sha}: not verified`);
       process.exitCode = verdict.ok ? 0 : 1;
@@ -266,7 +272,8 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
     .requiredOption("--reason <text>", "why this commit is accepted without results")
     .action((ref: string, opts: { by: string; reason: string }) => {
       const git = deps.git ?? realGit(root);
-      const record = approveBase(recordsDir, git, ref, { by: opts.by, reason: opts.reason });
+      const record = approveBase(recordsDir, git, ref, { by: opts.by, reason: opts.reason, fingerprinter: fingerprinter() });
+      if (!record.fingerprints) out("Could not take eval fingerprints of this commit; releases against it use the path rule.");
       const check = verifyBootstrapBase(recordsDir, record.sha, git);
       for (const p of check.problems) out(`${record.sha}: ${p}`);
       out(`accepted ${record.sha} as a bootstrap base by ${record.approval.by}; commit releases/${record.sha}.json. It does not ship; changed-only releases can now compare with it.`);

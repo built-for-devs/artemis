@@ -14,6 +14,9 @@ export const TreesSchema = z.object({ skills: z.string().regex(SHA), adapters: z
 /** Tree object id of every folder under skills/ at the commit (skill name to tree id). */
 export const SkillTreesSchema = z.record(z.string(), z.string().regex(SHA));
 
+/** Eval fingerprint of every skill at the commit (skill name to sha256). */
+export const FingerprintsSchema = z.record(z.string(), z.string().regex(/^[0-9a-f]{64}$/));
+
 /** The fewest runs per case a release accepts. */
 export const MIN_K = 3;
 
@@ -50,6 +53,8 @@ export const ReleaseRecordSchema = z.object({
   trees: TreesSchema,
   /** Per-skill tree ids at `sha`. Required on a changed-only release. */
   skill_trees: SkillTreesSchema.optional(),
+  /** Per-skill eval fingerprints at `sha` (fingerprint-probe.ts), when they could be taken. */
+  fingerprints: FingerprintsSchema.optional(),
   models: z.array(z.string()),
   tokens: z.object({ input: z.number().int().nonnegative(), output: z.number().int().nonnegative() }),
   cost_usd: z.number().nonnegative(),
@@ -72,6 +77,8 @@ export const BootstrapBaseSchema = z.object({
   created_at: z.string(),
   trees: TreesSchema,
   skill_trees: SkillTreesSchema,
+  /** Per-skill eval fingerprints at `sha`, when they could be taken. */
+  fingerprints: FingerprintsSchema.optional(),
   /** Why this commit is accepted without results. */
   reason: z.string().min(1),
   /** Who accepted it, and when. */

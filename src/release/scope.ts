@@ -1,16 +1,55 @@
 // Which skills a release must run. A changed-only release runs the skills affected since an
-// approved base: skills whose folder changed and skills that use a changed adapter. A change to a
-// shared input (the conventions, the skill template, the fixtures, the eval harness or grader, or
-// the default models) affects every skill, so that release must be a full one.
+// approved base:
+// - skills whose folder changed, or that are new;
+// - skills that use an adapter that changed;
+// - skills whose eval fingerprint changed: what their evals send before any model answers (the
+//   system prompt with the conventions, the tool definitions, the case prompts, the grader's
+//   prompt, the model ids) and the fixture data they read. See fingerprint-probe.ts.
+// Code that acts after the prompts are built is invisible to the fingerprint, so a change to it
+// runs every skill (a full release). When a commit cannot be fingerprinted, the coarser path rule
+// applies instead and the plan says so.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ConfigError } from "../errors.ts";
+import type { Fingerprinter } from "./fingerprint.ts";
 import type { Git } from "./git.ts";
 import { recordProblems } from "./rules.ts";
 import { isBootstrapBase } from "./schema.ts";
 
-/** Inputs every skill's evals read. `code` inputs ignore Markdown and the release CLI's own files. */
-export const SHARED_INPUTS: readonly { path: string; label: string; code?: boolean }[] = [
+/**
+ * Code that changes eval results after the prompts are built. The fingerprint cannot see it, so
+ * any change here runs every skill. A path ending in "/" is a folder; any other path also matches
+ * files that start with it. Markdown never counts.
+ */
+export const AFTER_PROMPT_CODE: readonly { path: string; why: string }[] = [
+  // Feeds tool results back to the model, counts turns and stops on finish.
+  { path: "src/runner/loop.ts", why: "the agent loop" },
+  // Runs each tool call: parses finish, truncates results, serves read_skill_file and load_adapter.
+  { path: "src/runner/tools.ts", why: "the tool runner" },
+  // The turn limit, what the grader sees of the run, grade parsing and pass/fail.
+  { path: "src/eval/outcome.ts", why: "grading and pass/fail" },
+  // Reads the JSON out of the grader's reply.
+  { path: "src/util/json.ts", why: "reading the grader's reply" },
+  // Retries and spend caps around every model call.
+  { path: "src/gateway/index.ts", why: "the gateway's retries and spend caps" },
+  // Turns each request into the provider's API call; the probe replaces the providers.
+  { path: "src/gateway/providers/", why: "the gateway's provider requests" },
+  // Carry tool calls to the fake Quiver and its results back.
+  { path: "src/quiver/client.ts", why: "the Quiver client" },
+  { path: "src/quiver/transport.ts", why: "the Quiver client" },
+  // Answers tool calls from the fixture workspace; the probe calls no tool.
+  { path: "src/eval/fake-quiver", why: "the fake Quiver's answers" },
+  // Not listed: src/skills/loader.ts. What it parses (skill body, contract) shows in the prompt and
+  // the tool list, and its file readers only serve the skill's and adapters' own folders, which
+  // the folder and adapter rules cover.
+  // Chooses how each harness runs a skill; the probe calls evalSkill directly.
+  { path: "src/harness.ts", why: "the harness setup" },
+  // The Claude Code harness builds its own prompts and servers; the probe runs only the gateway path.
+  { path: "scripts/claude-code-eval/", why: "the Claude Code harness" },
+];
+
+/** The path rule, used only when a commit cannot be fingerprinted. `code` inputs ignore Markdown and the release CLI. */
+export const PATH_RULE: readonly { path: string; label: string; code?: boolean }[] = [
   { path: "skills/conventions", label: "the conventions (skills/conventions/)" },
   { path: "skills/_template", label: "the skill template (skills/_template/)" },
   { path: "fixtures", label: "the fixture workspace (fixtures/)" },
@@ -18,7 +57,7 @@ export const SHARED_INPUTS: readonly { path: string; label: string; code?: boole
   { path: "scripts/claude-code-eval", label: "the Claude Code eval harness (scripts/claude-code-eval/)", code: true },
 ];
 
-/** Files under a `code` input that no eval reads: docs and the release CLI itself. */
+/** Files under a `code` input of the path rule that no eval reads: docs and the release CLI itself. */
 export const NOT_EVAL_CODE = /(^src\/release\/)|(^src\/(program|cli)\.ts$)|(\.md$)/;
 
 /** Folders under skills/ that are not skills. */
@@ -35,6 +74,12 @@ export interface Selection {
   why: Record<string, string[]>;
   /** Every skill at head, sorted. */
   all: string[];
+  /** "fingerprint" when both commits were fingerprinted, else "paths" (the coarser path rule). */
+  method: "fingerprint" | "paths";
+  /** Why the path rule was used, for the plan. */
+  note?: string;
+  /** Head's fingerprints, when taken. */
+  fingerprints?: Record<string, string>;
 }
 
 function filesOrThrow(git: Git, rev: string, path: string): Record<string, string> {
@@ -79,12 +124,29 @@ export function adapterCategory(adapterMd: string | null): string | null {
   return adapterMd ? (/^\s*artemis-adapter-category:\s*"?([a-z0-9][a-z0-9-]*)"?/m.exec(adapterMd)?.[1] ?? null) : null;
 }
 
-function sharedReasons(git: Git, base: string, head: string): string[] {
+const listed = (files: string[]): string => `${files.slice(0, 3).join(", ")}${files.length > 3 ? `, and ${files.length - 3} more` : ""}`;
+
+/** Changes to code the fingerprint cannot see, grouped by what the code does. */
+function afterPromptReasons(git: Git, base: string, head: string): string[] {
+  const matches = (p: string, path: string): boolean => !p.endsWith(".md") && p.startsWith(path);
+  const changed = [
+    ...changedFiles(git.blobs(base, "src") ?? {}, git.blobs(head, "src") ?? {}, () => true),
+    ...changedFiles(git.blobs(base, "scripts/claude-code-eval") ?? {}, git.blobs(head, "scripts/claude-code-eval") ?? {}, () => true),
+  ];
+  const byWhy = new Map<string, string[]>();
+  for (const p of changed) {
+    const hit = AFTER_PROMPT_CODE.find((c) => matches(p, c.path));
+    if (hit) byWhy.set(hit.why, [...(byWhy.get(hit.why) ?? []), p]);
+  }
+  return [...byWhy].map(([why, files]) => `${why} changed (${listed(files)}), which acts after the prompts are built`);
+}
+
+function pathRuleReasons(git: Git, base: string, head: string): string[] {
   const reasons: string[] = [];
-  for (const input of SHARED_INPUTS) {
+  for (const input of PATH_RULE) {
     const keep = (p: string): boolean => !input.code || !NOT_EVAL_CODE.test(p);
     const changed = changedFiles(git.blobs(base, input.path) ?? {}, git.blobs(head, input.path) ?? {}, keep);
-    if (changed.length) reasons.push(`${input.label} changed: ${changed.slice(0, 3).join(", ")}${changed.length > 3 ? `, and ${changed.length - 3} more` : ""}`);
+    if (changed.length) reasons.push(`${input.label} changed: ${listed(changed)}`);
   }
   const before = defaultModels(git.show(base, "src/config.ts"));
   const after = defaultModels(git.show(head, "src/config.ts"));
@@ -93,16 +155,34 @@ function sharedReasons(git: Git, base: string, head: string): string[] {
   return reasons;
 }
 
-/** Compares `head` with `base` and returns the skills a release must run, or why it must run them all. */
-export function selectAffected(git: Git, base: string, head: string): Selection {
+function fingerprintBoth(fingerprinter: Fingerprinter | undefined, base: string, head: string): { before: Record<string, string>; after: Record<string, string> } | { note: string } {
+  const fallback = "Using the path rule instead: a change to src/, the conventions, the skill template or the fixtures runs every skill.";
+  if (!fingerprinter) return { note: `No eval fingerprints were taken. ${fallback}` };
+  const before = fingerprinter(base);
+  if (!before.ok) return { note: `Could not fingerprint base ${base.slice(0, 7)} (${before.reason}). ${fallback}` };
+  const after = fingerprinter(head);
+  if (!after.ok) return { note: `Could not fingerprint ${head.slice(0, 7)} (${after.reason}). ${fallback}` };
+  return { before: before.skills, after: after.skills };
+}
+
+/**
+ * Compares `head` with `base` and returns the skills a release must run, or why it must run them
+ * all. With a fingerprinter it compares what each skill's evals send; without one, or when a
+ * commit cannot be fingerprinted, it falls back to the path rule.
+ */
+export function selectAffected(git: Git, base: string, head: string, fingerprinter?: Fingerprinter): Selection {
   const skillMaps = [filesOrThrow(git, base, "skills"), filesOrThrow(git, head, "skills")] as const;
   const adapterMaps = [git.blobs(base, "adapters") ?? {}, git.blobs(head, "adapters") ?? {}] as const;
   const [skillsBefore, skillsAfter] = skillMaps.map((m) => folders(m, "skills")) as [ReturnType<typeof folders>, ReturnType<typeof folders>];
   const [adaptersBefore, adaptersAfter] = adapterMaps.map((m) => folders(m, "adapters")) as [ReturnType<typeof folders>, ReturnType<typeof folders>];
-  const full = sharedReasons(git, base, head);
-  const isLoose = (p: string): boolean => p.split("/").length === 2;
-  const looseChanged = changedFiles({ ...skillMaps[0], ...adapterMaps[0] }, { ...skillMaps[1], ...adapterMaps[1] }, isLoose);
-  if (looseChanged.length) full.push(`files outside any skill or adapter folder changed: ${looseChanged.join(", ")}`);
+  const prints = fingerprintBoth(fingerprinter, base, head);
+  const byPrint = "before" in prints;
+  const full = byPrint ? afterPromptReasons(git, base, head) : pathRuleReasons(git, base, head);
+  if (!byPrint) {
+    const isLoose = (p: string): boolean => p.split("/").length === 2;
+    const looseChanged = changedFiles({ ...skillMaps[0], ...adapterMaps[0] }, { ...skillMaps[1], ...adapterMaps[1] }, isLoose);
+    if (looseChanged.length) full.push(`files outside any skill or adapter folder changed: ${looseChanged.join(", ")}`);
+  }
 
   const all = [...skillsAfter.names].filter((n) => !NOT_SKILLS.has(n) && git.show(head, `skills/${n}/SKILL.md`) !== null).sort();
   const why: Record<string, string[]> = {};
@@ -112,6 +192,7 @@ export function selectAffected(git: Git, base: string, head: string): Selection 
     const before = skillsBefore.names.has(name) ? git.tree(base, `skills/${name}`) : null;
     if (before === null) add(name, "new skill");
     else if (before !== git.tree(head, `skills/${name}`)) add(name, "its folder changed");
+    if (byPrint && before !== null && prints.before[name] !== prints.after[name]) add(name, "what its evals send changed");
   }
 
   const changedCategories = new Map<string, string[]>();
@@ -133,7 +214,16 @@ export function selectAffected(git: Git, base: string, head: string): Selection 
       }
     }
   }
-  return { base, head, full, skills: Object.keys(why).sort(), why, all };
+  return {
+    base,
+    head,
+    full,
+    skills: Object.keys(why).sort(),
+    why,
+    all,
+    method: byPrint ? "fingerprint" : "paths",
+    ...(byPrint ? { fingerprints: prints.after } : { note: prints.note }),
+  };
 }
 
 /**

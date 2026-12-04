@@ -31,6 +31,8 @@ function setup(over: Partial<ProgramDeps> = {}) {
     detectClaude: () => ({ signedIn: true, planBilling: true }),
     claudeCode: () => fakeClaudeCode(repo, calls),
     confirm: async (q) => (asked.push(q), true),
+    // These repos hold no eval code, so the path rule decides (tests/release-fingerprint.test.ts covers fingerprints).
+    fingerprinter: () => ({ ok: false, reason: "no eval code in this test repo" }),
     ...over,
   };
   return { repo, lines, calls, asked, deps };
@@ -57,6 +59,7 @@ describe("artemis approve-base and release --plan", () => {
     lines.length = 0;
     expect(await main(["release", "--plan"], deps)).toBe(0);
     expect(lines).toEqual([
+      `Could not fingerprint base ${repo.first.slice(0, 7)} (no eval code in this test repo). Using the path rule instead: a change to src/, the conventions, the skill template or the fixtures runs every skill.`,
       `Release plan for ${head.slice(0, 7)}, compared with base ${repo.first.slice(0, 7)}.`,
       "Changed-only release: 1 of 3 skills.",
       "  beta: its folder changed",

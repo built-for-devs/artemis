@@ -50,6 +50,8 @@ export interface ReleasePlan {
   head: string;
   base: string | null;
   mode: "full" | "changed";
+  /** How the base was compared: by eval fingerprint, or by the path rule. Absent without a base. */
+  compared?: "fingerprint" | "paths";
   /** Why every skill runs (shared inputs changed); empty when --full alone chose it. */
   fullReasons: string[];
   /** Skills that run, and the cases each has. */
@@ -80,10 +82,11 @@ export function formatPlan(p: ReleasePlan): string[] {
   const skills = Object.keys(p.cases);
   const cases = Object.values(p.cases).reduce((a, b) => a + b, 0);
   lines.push(`Release plan for ${p.head.slice(0, 7)}${p.base ? `, compared with base ${p.base.slice(0, 7)}` : ""}.`);
+  if (p.compared === "fingerprint") lines.push("Compared by eval fingerprint: the prompts, tools, fixtures and models each skill's evals use.");
   if (p.mode === "full") {
     lines.push(`Full release: every skill runs (${skills.length} skills).`);
     if (p.fullReasons.length) {
-      lines.push("Shared inputs changed, so a changed-only release is not enough:");
+      lines.push("A change reaches every skill, so a changed-only release is not enough:");
       for (const r of p.fullReasons) lines.push(`  - ${r}`);
     }
   } else {

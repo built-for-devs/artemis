@@ -25,6 +25,8 @@ export interface ReleaseOptions {
   sealedRun?: number[];
   /** Size of the sealed sample, recorded on a changed-only release. */
   sealedSample?: number;
+  /** HEAD's eval fingerprints, recorded when taken. */
+  fingerprints?: Record<string, string>;
   k: number;
   recordsDir: string;
   out: (line: string) => void;
@@ -112,6 +114,7 @@ export async function release(opts: ReleaseOptions): Promise<ReleaseRecord> {
     ...(opts.scope === "changed" ? { base: opts.base, changed_skills: [...opts.skills].sort() } : {}),
     trees,
     skill_trees: skillTrees(opts.git, sha),
+    ...(opts.fingerprints ? { fingerprints: opts.fingerprints } : {}),
     models: receipt.models,
     tokens: { input: receipt.inputTokens, output: receipt.outputTokens },
     cost_usd: Number(receipt.costUsd.toFixed(6)),

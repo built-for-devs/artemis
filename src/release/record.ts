@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ConfigError } from "../errors.ts";
+import type { Fingerprinter } from "./fingerprint.ts";
 import { EVALUATED, type Git } from "./git.ts";
 import { recordProblems } from "./rules.ts";
 import { skillTrees } from "./scope.ts";
@@ -121,6 +122,8 @@ export interface ApproveBaseOptions {
   by: string;
   reason: string;
   now?: () => Date;
+  /** Fingerprints the commit; without it, or when it fails, the base carries no fingerprints. */
+  fingerprinter?: Fingerprinter;
 }
 
 /**
@@ -143,7 +146,9 @@ export function approveBase(dir: string, git: Git, ref: string, opts: ApproveBas
     trees[path] = id;
   }
   const at = (opts.now ?? (() => new Date()))().toISOString();
-  const record = BootstrapBaseSchema.parse({ kind: "bootstrap-base", sha, created_at: at, trees, skill_trees: skillTrees(git, sha), reason, approval: { sha, by, at } });
+  const prints = opts.fingerprinter?.(sha);
+  const fingerprints = prints?.ok ? { fingerprints: prints.skills } : {};
+  const record = BootstrapBaseSchema.parse({ kind: "bootstrap-base", sha, created_at: at, trees, skill_trees: skillTrees(git, sha), ...fingerprints, reason, approval: { sha, by, at } });
   mkdirSync(dir, { recursive: true });
   writeFileSync(recordPath(dir, sha), `${JSON.stringify(record, null, 2)}\n`);
   return record;

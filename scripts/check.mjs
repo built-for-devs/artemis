@@ -260,6 +260,8 @@ if (existsSync(join(ROOT, "releases"))) {
   const { recordProblems } = await import("../src/release/rules.ts");
   const { verify, verifyBootstrapBase } = await import("../src/release/verify.ts");
   const { realGit } = await import("../src/release/git.ts");
+  const { worktreeFingerprinter } = await import("../src/release/fingerprint.ts");
+  const fingerprinter = worktreeFingerprinter(ROOT);
   for (const f of readdirSync(join(ROOT, "releases")).filter((f) => f.endsWith(".json"))) {
     const record = json(join(ROOT, "releases", f));
     if (!record) continue;
@@ -268,7 +270,7 @@ if (existsSync(join(ROOT, "releases"))) {
     for (const p of broken) problems.push(`releases/${f}: ${p}`);
     if (record.approval && broken.length === 0) {
       const check = record.kind === "bootstrap-base" ? verifyBootstrapBase : verify;
-      const verdict = check(join(ROOT, "releases"), fileSha, realGit(ROOT));
+      const verdict = check(join(ROOT, "releases"), fileSha, realGit(ROOT), undefined, fingerprinter);
       for (const p of verdict.problems) problems.push(`releases/${f}: artemis verify: ${p}`);
     }
   }

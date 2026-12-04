@@ -9,6 +9,7 @@ import { EVALUATED, type Git } from "./git.ts";
 import { recordPath } from "./record.ts";
 import { recordProblems } from "./rules.ts";
 import { SHA, isBootstrapBase } from "./schema.ts";
+import type { Fingerprinter } from "./fingerprint.ts";
 import { selectAffected } from "./scope.ts";
 import { selectSealed } from "./sealed.ts";
 
@@ -88,12 +89,14 @@ export function verifyBootstrapBase(dir: string, sha: string, git: Git): Verdict
 }
 
 /** The base of a changed-only record must be a verified release or a valid bootstrap base. */
-function baseProblems(dir: string, base: string, git: Git, seen: Set<string>): string[] {
+const sortKeys = (o: Record<string, string>): [string, string][] => Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+
+function baseProblems(dir: string, base: string, git: Git, seen: Set<string>, fingerprinter?: Fingerprinter): string[] {
   if (seen.has(base)) return [`the base chain loops back to ${base}`];
   if (seen.size >= MAX_BASE_CHAIN) return [`the base chain is longer than ${MAX_BASE_CHAIN} records`];
   const { raw, problem } = readJson(dir, base);
   if (problem) return [`base ${base}: ${problem}; the base must be an approved release or bootstrap base`];
-  const verdict = isBootstrapBase(raw) ? verifyBootstrapBase(dir, base, git) : verifyChain(dir, base, git, undefined, new Set([...seen, base]));
+  const verdict = isBootstrapBase(raw) ? verifyBootstrapBase(dir, base, git) : verifyChain(dir, base, git, undefined, new Set([...seen, base]), fingerprinter);
   return verdict.problems.map((p) => `base ${base.slice(0, 7)}: ${p}`);
 }
 
@@ -122,15 +125,19 @@ function coverageProblems(sha: string, git: Git, skills: Record<string, { cases?
 }
 
 /** A changed-only record ran every affected skill, and every other skill is byte-identical to its base. */
-function changedProblems(sha: string, base: string, git: Git, changed: string[]): string[] {
+function changedProblems(sha: string, base: string, git: Git, changed: string[], recorded: Record<string, string> | undefined, fingerprinter?: Fingerprinter): string[] {
   let sel;
   try {
-    sel = selectAffected(git, base, sha);
+    sel = selectAffected(git, base, sha, fingerprinter);
   } catch (err) {
     return [err instanceof Error ? err.message : String(err)];
   }
   const problems: string[] = [];
+  if (sel.fingerprints && recorded && JSON.stringify(sortKeys(recorded)) !== JSON.stringify(sortKeys(sel.fingerprints))) {
+    problems.push("the record's eval fingerprints are not the commit's");
+  }
   for (const reason of sel.full) problems.push(`${reason}; this needs a full release (artemis release --full), not a changed-only one`);
+  if (sel.full.length && sel.note) problems.push(sel.note);
   const ran = new Set(changed);
   const missed = sel.skills.filter((s) => !ran.has(s));
   if (missed.length) problems.push(`skill(s) changed since base ${base.slice(0, 7)} but not run: ${missed.join(", ")}`);
@@ -159,7 +166,7 @@ function sealedProblems(raw: unknown, sha: string, sealedAtHand?: SealedAtHand):
   return problems;
 }
 
-function verifyChain(dir: string, sha: string, git: Git, sealedAtHand: SealedAtHand | undefined, seen: Set<string>): Verdict {
+function verifyChain(dir: string, sha: string, git: Git, sealedAtHand: SealedAtHand | undefined, seen: Set<string>, fingerprinter?: Fingerprinter): Verdict {
   if (!SHA.test(sha)) return { ok: false, problems: [`"${sha}" is not a full commit sha`] };
   const { raw, problem } = readJson(dir, sha);
   if (problem) return { ok: false, problems: [problem] };
@@ -167,14 +174,14 @@ function verifyChain(dir: string, sha: string, git: Git, sealedAtHand: SealedAtH
     return { ok: false, problems: [`${sha} is a bootstrap base: a commit accepted without eval results. It never ships on its own; it serves only as the base of a changed-only release.`] };
   }
   const problems = recordProblems(raw, sha);
-  const record = raw as { approval?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; trees?: Record<string, string>; skill_trees?: Record<string, string>; skills?: Record<string, { cases?: Record<string, number> }> };
+  const record = raw as { approval?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; fingerprints?: Record<string, string>; trees?: Record<string, string>; skill_trees?: Record<string, string>; skills?: Record<string, { cases?: Record<string, number> }> };
   if (!record.approval) problems.push(`${sha} is not approved`);
   problems.push(...treeProblems(sha, git, record.trees), ...skillTreeProblems(sha, git, record.skill_trees));
   const changed = record.scope === "changed";
   problems.push(...coverageProblems(sha, git, record.skills ?? {}, !changed));
   if (changed && record.base && SHA.test(record.base)) {
-    problems.push(...changedProblems(sha, record.base, git, record.changed_skills ?? []));
-    problems.push(...baseProblems(dir, record.base, git, seen));
+    problems.push(...changedProblems(sha, record.base, git, record.changed_skills ?? [], record.fingerprints, fingerprinter));
+    problems.push(...baseProblems(dir, record.base, git, seen, fingerprinter));
   }
   problems.push(...sealedProblems(raw, sha, sealedAtHand));
   return { ok: problems.length === 0, problems };
@@ -186,6 +193,6 @@ function verifyChain(dir: string, sha: string, git: Git, sealedAtHand: SealedAtH
  * changed-only record must have run exactly the cases its changed skills and sample pick. Without
  * it, the record must still carry a hash and a result for every sealed case it lists.
  */
-export function verify(dir: string, sha: string, git: Git, sealedAtHand?: SealedAtHand): Verdict {
-  return verifyChain(dir, sha, git, sealedAtHand, new Set([sha]));
+export function verify(dir: string, sha: string, git: Git, sealedAtHand?: SealedAtHand, fingerprinter?: Fingerprinter): Verdict {
+  return verifyChain(dir, sha, git, sealedAtHand, new Set([sha]), fingerprinter);
 }

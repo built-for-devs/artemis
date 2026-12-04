@@ -2,6 +2,7 @@
 // cases, and the plan with its cost estimate. No model calls; `artemis release --plan` stops here.
 import { ConfigError } from "../errors.ts";
 import type { HarnessName } from "../harness.ts";
+import type { Fingerprinter } from "./fingerprint.ts";
 import type { Git } from "./git.ts";
 import { isApprovedBase } from "./record.ts";
 import { costPerRun, type ReleasePlan } from "./plan.ts";
@@ -28,6 +29,8 @@ export interface PrepareInput {
   planBilling: boolean;
   /** --plan: print and stop; a missing base is reported instead of refused. */
   planOnly?: boolean;
+  /** Fingerprints a commit's skills; without it the path rule decides. */
+  fingerprinter?: Fingerprinter;
 }
 
 export interface Prepared {
@@ -37,8 +40,10 @@ export interface Prepared {
   base?: string;
   /** Sealed case numbers to run; undefined runs them all. */
   sealedRun?: number[];
-  /** Set when no approved base exists and the plan fell back to a full release. */
+  /** Set when no approved base exists, or when the path rule replaced the fingerprints. */
   note?: string;
+  /** HEAD's eval fingerprints, when taken. */
+  fingerprints?: Record<string, string>;
 }
 
 const NO_BASE = 'No approved base to compare with. Accept a first base with `artemis approve-base <sha> --by "<name>" --reason "<why>"`, or run a full release with --full.';
@@ -59,13 +64,18 @@ export function prepareRelease(input: PrepareInput): Prepared {
   let fullReasons: string[] = [];
   let why: Record<string, string[]> = {};
   let skills = input.only ?? input.every;
+  let fingerprints: Record<string, string> | undefined;
+  let compared: ReleasePlan["compared"];
   if (!input.only && !input.full) {
     if (!base) {
       if (!input.planOnly) throw new ConfigError(NO_BASE);
       note = NO_BASE;
     } else {
-      const sel = selectAffected(input.git, base, head);
+      const sel = selectAffected(input.git, base, head, input.fingerprinter);
       fullReasons = sel.full;
+      note = sel.note;
+      compared = sel.method;
+      fingerprints = sel.fingerprints;
       if (sel.full.length === 0) {
         mode = "changed";
         skills = sel.skills;
@@ -91,6 +101,7 @@ export function prepareRelease(input: PrepareInput): Prepared {
     base,
     mode,
     fullReasons,
+    ...(compared ? { compared } : {}),
     cases,
     why,
     totalSkills: input.every.length,
@@ -101,5 +112,5 @@ export function prepareRelease(input: PrepareInput): Prepared {
     cost: costPerRun(input.recordsDir),
   };
   const scope = input.only ? input.only : mode === "changed" ? "changed" : "all";
-  return { plan, scope, skills, ...(mode === "changed" && base ? { base } : {}), ...(sealedRun ? { sealedRun } : {}), ...(note ? { note } : {}) };
+  return { plan, scope, skills, ...(mode === "changed" && base ? { base } : {}), ...(sealedRun ? { sealedRun } : {}), ...(note ? { note } : {}), ...(fingerprints ? { fingerprints } : {}) };
 }
