@@ -38,6 +38,9 @@ const git = (over: Partial<Git> = {}): Git => ({
   tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null,
   files: (_rev, path) => (path === "skills" ? ["skills/brief/SKILL.md", "skills/brief/evals/evals.json", "skills/conventions/SKILL.md", "skills/_template/README.md"] : []),
   show: (_rev, path) => (path === "skills/brief/evals/evals.json" ? JSON.stringify({ skill_name: "brief", evals: [{ id: 1, prompt: "p" }, { id: 2, prompt: "q" }] }) : null),
+  blobs: () => ({}),
+  distance: () => null,
+  resolve: (ref) => ref,
   ...over,
 });
 

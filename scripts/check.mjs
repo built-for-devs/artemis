@@ -254,9 +254,11 @@ for (const file of existsSync(join(ROOT, "fixtures")) ? textFiles(join(ROOT, "fi
 // Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md). Every
 // record must meet the release rules (src/release/rules.ts); an approved record must also pass
 // `artemis verify`: approval for the same sha, and tree ids matching that commit in this clone.
+// A bootstrap base (`artemis approve-base`) must match its commit's trees; it never verifies as a
+// release. A changed-only record's verify also checks its base chain.
 if (existsSync(join(ROOT, "releases"))) {
   const { recordProblems } = await import("../src/release/rules.ts");
-  const { verify } = await import("../src/release/verify.ts");
+  const { verify, verifyBootstrapBase } = await import("../src/release/verify.ts");
   const { realGit } = await import("../src/release/git.ts");
   for (const f of readdirSync(join(ROOT, "releases")).filter((f) => f.endsWith(".json"))) {
     const record = json(join(ROOT, "releases", f));
@@ -265,7 +267,8 @@ if (existsSync(join(ROOT, "releases"))) {
     const broken = recordProblems(record, fileSha);
     for (const p of broken) problems.push(`releases/${f}: ${p}`);
     if (record.approval && broken.length === 0) {
-      const verdict = verify(join(ROOT, "releases"), fileSha, realGit(ROOT));
+      const check = record.kind === "bootstrap-base" ? verifyBootstrapBase : verify;
+      const verdict = check(join(ROOT, "releases"), fileSha, realGit(ROOT));
       for (const p of verdict.problems) problems.push(`releases/${f}: artemis verify: ${p}`);
     }
   }

@@ -19,6 +19,12 @@ export interface Git {
   /** The content of `<rev>:<path>`, or null when it does not exist. */
   show(rev: string, path: string): string | null;
   root(): string;
+  /** Blob id per file under `path` at `rev` (file path to blob id), or null when that commit does not exist. */
+  blobs(rev: string, path: string): Record<string, string> | null;
+  /** Commits from `base` to `head` when `base` is an ancestor of `head` (0 when equal), else null. */
+  distance(base: string, head: string): number | null;
+  /** The full sha of a commit ref, or null when it is not a commit in this clone. */
+  resolve(ref: string): string | null;
 }
 
 /** Files whose presence never changes what an eval reads. */
@@ -44,6 +50,18 @@ export function parsePorcelainZ(out: string): string[] {
     }
   }
   return paths.filter((p) => !p.startsWith("releases/") && !NOISE.test(p));
+}
+
+/** Parses `git ls-tree -r -z` output (`<mode> <type> <id>\t<path>` entries) into path to blob id. */
+export function parseLsTreeZ(out: string): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const entry of out.split("\0")) {
+    const tab = entry.indexOf("\t");
+    if (tab < 0) continue;
+    const id = entry.slice(0, tab).split(" ")[2];
+    if (id) map[entry.slice(tab + 1)] = id;
+  }
+  return map;
 }
 
 export function realGit(cwd: string): Git {
@@ -76,5 +94,29 @@ export function realGit(cwd: string): Git {
       }
     },
     root: () => raw(["rev-parse", "--show-toplevel"]).trim(),
+    blobs: (rev, path) => {
+      try {
+        const out = execFileSync("git", ["ls-tree", "-r", "-z", rev, "--", path], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 });
+        return parseLsTreeZ(out);
+      } catch {
+        return null;
+      }
+    },
+    distance: (base, head) => {
+      const quiet = { cwd, encoding: "utf8" as const, stdio: ["ignore", "pipe", "ignore"] as ["ignore", "pipe", "ignore"] };
+      try {
+        execFileSync("git", ["merge-base", "--is-ancestor", base, head], quiet);
+        return Number(execFileSync("git", ["rev-list", "--count", `${base}..${head}`], quiet).trim());
+      } catch {
+        return null;
+      }
+    },
+    resolve: (ref) => {
+      try {
+        return execFileSync("git", ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null;
+      } catch {
+        return null;
+      }
+    },
   };
 }
