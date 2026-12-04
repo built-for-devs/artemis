@@ -84,3 +84,24 @@ export function sealedManifest(cases: SealedCase[]): { sha256: string; count: nu
     .map((c) => ({ number: c.number, skill: c.skill, prompt: c.prompt, assertions: c.assertions, expected_output: c.expected_output }));
   return { sha256: createHash("sha256").update(JSON.stringify(ordered)).digest("hex"), count: cases.length };
 }
+
+/** The default number of sealed cases a changed-only release runs beyond the changed skills' own. */
+export const DEFAULT_SEALED_SAMPLE = 5;
+
+/**
+ * The sealed case numbers a changed-only release runs: every case whose skill is in `skills`, plus
+ * `sample` of the others picked by a hash of the commit sha and the case number. The same sha and
+ * set always give the same numbers, so verify can recompute them.
+ */
+export function selectSealed(cases: readonly { number: number; skill: string }[], skills: readonly string[], sample: number, sha: string): number[] {
+  const wanted = new Set(skills);
+  const own = cases.filter((c) => wanted.has(c.skill)).map((c) => c.number);
+  const rank = (n: number): string => createHash("sha256").update(`${sha}:${n}`).digest("hex");
+  const others = cases
+    .filter((c) => !wanted.has(c.skill))
+    .map((c) => ({ n: c.number, r: rank(c.number) }))
+    .sort((a, b) => (a.r < b.r ? -1 : a.r > b.r ? 1 : a.n - b.n))
+    .slice(0, Math.max(0, sample))
+    .map((c) => c.n);
+  return [...own, ...others].sort((a, b) => a - b);
+}

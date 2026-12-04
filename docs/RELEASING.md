@@ -3,16 +3,29 @@
 The catalog's checks live in this repo and run through the `artemis` CLI:
 
 - `artemis eval <skill>` or `artemis eval --all` runs skill evals against the fixture workspace.
-- `artemis release` runs every skill's evals k times and the sealed cases, and writes a check
-  record for the exact commit to `releases/<sha>.json`.
+- `artemis release` runs the evals of the skills that changed since the last approved commit,
+  k times, plus some sealed cases. It writes a check record for the exact commit to
+  `releases/<sha>.json`. `--full` runs every skill.
 - `artemis approve <sha> --by <name>` stores a person's approval in that same record.
+- `artemis approve-base <sha> --by <name> --reason "<why>"` accepts a first base without results.
 
 A catalog version ships to Quiver Hosted only when the check record and the approval exist for
-the same sha. See [releases/README.md](../releases/README.md) for the record itself.
+the same sha, and `artemis verify <sha>` accepts it. See
+[releases/README.md](../releases/README.md) for the record itself.
 
-Eval and release runs call models, so they need model keys or a Claude login. Pull request CI
-runs `npm test`, the CLI build, and the plugin validator without model calls. Use the local
-release workflow below to create records that can be approved.
+Eval and release runs call models, so they need a Claude login or model keys. Pull request CI
+runs `npm test`, the CLI build, the plugin validator and `artemis release --plan`, all without
+model calls. Use the local release workflow below to create records that can be approved.
+
+## Releases in short
+
+| Release | When | What runs |
+|---|---|---|
+| Changed-only (the default) | Most releases | The skills affected since the last approved commit, their sealed cases, and a small sealed sample |
+| Full (`--full`) | When a shared input changed, and on a regular cadence | Every skill and every sealed case |
+| First base (`approve-base`) | Once, when no approved record exists | Nothing. A person accepts a commit as the starting point |
+
+Every release runs each case k times (at least 3) with the draft model clients run.
 
 ## Set up
 
@@ -129,44 +142,297 @@ The prompt, assertions, model output and grader reasons are never printed or wri
 record, and sealed cases never write to the synth cache in `fixtures/synth/`. An invalid case is
 reported by number and field name only.
 
+## What a changed-only release runs
+
+`artemis release` compares HEAD with a base: the newest approved commit HEAD descends from, or
+the commit you pass with `--base <sha>`. A base is a commit with an approved release record or a
+bootstrap base. A skill runs when:
+
+- its own folder under `skills/` changed, or it is new;
+- it uses an adapter that changed. A skill names adapter categories in
+  `metadata.artemis-adapters`. A change to any adapter in that category counts;
+- its **eval fingerprint** changed.
+
+### The eval fingerprint
+
+The fingerprint is a sha256 per skill that changes whenever anything its evals depend on
+changes. The probe in `src/release/probe/` builds it with no model call and no network. It runs
+the commit's own `evalSkill` with scripted model replies, builds the Claude Code harness's
+workspaces, and hashes four things:
+
+1. **What the gateway evals send.** Every case runs once; the agent calls `finish` at once. The
+   recorded requests hold the system prompt (preamble, conventions, skill body), every tool
+   definition, each case prompt, the grader's prompt and the draft and judge model ids. The
+   fixture data the runs read (`fixtures/workspace/` and the skill's `fixtures/synth/` files) is
+   hashed with them.
+2. **What the gateway tools do.** One run calls every tool the skill has against the fake Quiver,
+   with fixed inputs: empty, required fields only, every field, edge values (empty strings,
+   zero, the last enum value) and wrong types. Ids come from earlier list results, so `get_*`
+   and `update_*` calls reach real fixture records. A second round calls each tool once per
+   optional filter, with a value taken from earlier results (a `segment` that a quote has, say),
+   so filters run on data that matches. `read_skill_file` and `load_adapter` get real, missing
+   and outside-the-folder paths. Every result is hashed, with the grader's view of the run,
+   which shows the Quiver writes.
+3. **How a gateway run is decided**, the same for every skill: plain answers, bad and repeated
+   `finish` calls and the turn limit in the agent loop, and how grader replies become results
+   (pass, fail, malformed JSON, missing assertions, a reply cut off, a fenced reply, results
+   matched by position, an empty reply).
+4. **What the Claude Code evals are given.** Claude Code serves every fake-Quiver tool to every
+   skill, so the probe calls the whole stdio tool list (`create_campaign`, `record_aeo_audit`
+   and the rest, not only the gateway's scopes) the same way and hashes the results and the
+   writes. This part is the same for every skill. Then, per case, it hashes what the harness's
+   `prepare` builds: the workspace (base fixture, shipped rubrics, synthesised context from the
+   cache, the case's overlay, Treg and source servers), the prompt and the system prompt.
+
+The clock is frozen and the checkout's own path is taken out of results, so the same code gives
+the same fingerprint in any checkout. A change that touches no skill's inputs or results, such
+as moving code into a new file or editing a comment, changes no fingerprint. A change to the
+conventions, the fixtures, a fake-Quiver tool, the agent loop or the grading selects every skill
+(part 4 serves every tool to every skill). A tool scope that one skill opts into on the gateway
+only selects that skill.
+
+**Rubrics and the skill template.** The Claude Code workspace holds every skill's shipped rubric
+(`references/*-rubric.md`), but a skill reads only some of them. The probe counts a rubric or the
+template for a skill by this rule, read from the skill's own files:
+
+- a skill sees the shipped rubrics whose output type it declares in
+  `metadata.artemis-output-type`;
+- a skill reads rubrics generically when `metadata.artemis-pulls` lists `rubrics`, or its
+  `SKILL.md`, references or evals mention "shipped rubrics" or another skill's shipped rubric.
+  It sees every shipped rubric and the template's rubric. Today: `rubric`, `onboarding`,
+  `context-health`, `team-reference`, `teammate-onboarding`;
+- a skill whose `SKILL.md`, references or evals name `skills/_template` sees the whole
+  template. Today: `rubric`, `skillify`.
+
+So a rubric edit selects its own skill and the generic readers, and a template edit selects the
+generic readers and the skills that name the template.
+
+**Not counted.** Claude Code lists every skill's description to the model and may `Read` any
+file in the catalog. A skill that reads another skill's files without saying so in its own
+files is not selected when those files change. Run `--full` when that matters.
+
+**Probe versions.** `PROBE_VERSION` in `src/release/probe/run.ts` names what the probe measures;
+bump it when the probe measures something new. A record stores `probe`: that version, a sha256 of
+the probe folder and the commit the folder came from. `verify` recomputes a record's fingerprints
+with the probe as of `probe.commit`, so a better probe later never fails an old record.
+
+The rules on `probe`:
+
+- A record with `fingerprints` must name its `probe`, and the other way round. A changed-only
+  record and a bootstrap base must have both. A record that lacks them fails `verify`.
+- `probe.version` must be at least `MIN_PROBE_VERSION` in `src/release/schema.ts` (now 3, the
+  current `PROBE_VERSION`). Raise it when an older probe missed something that matters; records
+  from older probes then fail and must be released again.
+- `probe.commit` must be the record's own commit, or a commit on `origin/main`. A record cannot
+  name a probe from a side branch that sees less. `verify` needs that commit and `origin/main`
+  in the clone (`git fetch origin`); CI fetches full history.
+
+`artemis release` takes its probe from HEAD, the commit it records, so its records meet the last
+rule. `approve-base` takes the probe from HEAD too, because the base usually predates the probe:
+run it from a commit on `origin/main`. It refuses a base it cannot fingerprint.
+
+**Sandbox.** `artemis release` checks the base out in a temporary `git worktree`, copies the probe
+folder of one commit into it (normally HEAD's, so both commits are measured the same way) and
+runs it with Node's permission model: it may read only the worktree and `node_modules`, start no
+process and write no file. It gets no model keys, no `HOME` and no proxy settings: its
+environment is only `PATH` and the temp-folder variables.
+
+Node's permission model does not limit the network. So the probe loads
+`src/release/probe/no-network.ts` before anything else. It replaces `fetch`, `WebSocket`,
+`EventSource`, `net` and `tls` connections, `http`, `https` and `http2` requests, UDP sockets and
+DNS lookups with functions that throw "the fingerprint probe has no network". This blocks every
+way out in JavaScript. It is not an operating-system sandbox: native code in a dependency could
+still reach the network. The probe needs none, because every model and provider is scripted.
+
+A failed setup or probe falls back to the path rule, and the worktree is removed even on Ctrl-C. The probe uses only `parseConfig`,
+`evalSkill`, `listSkills`, `resolvePluginPaths` and, when present, the Claude Code harness's
+`prepare`, `runSystemPrompt` and `defaultOptions`. Fingerprinting takes about 10 seconds per
+commit. The plan says "Compared by eval fingerprint" when it worked.
+
+### What still runs every skill
+
+Every skill runs (a full release) when something changed that the probe cannot run:
+
+| Path | Why the probe cannot check it |
+|---|---|
+| `src/gateway/index.ts` | retries, backoff and spend caps act only on model errors and real costs |
+| `src/gateway/prices.ts` | the model prices behind the spend caps |
+| `src/config.ts` (spend caps) | the default per-skill and per-day caps; other edits there do not count |
+| `src/gateway/providers/` | the probe replaces the providers; their SDKs would reach the network |
+| `src/harness.ts` | picks the harness for a release; the probe calls `evalSkill` directly |
+| `scripts/claude-code-eval/` | the Claude Code harness builds its own prompts for the `claude` CLI |
+| `.claude-plugin/plugin.json` | the fields Claude Code acts on (below); metadata edits do not count |
+| `package.json` (dependencies) | `dependencies`, `overrides`, `type` or `engines`; a version bump does not count |
+| `package-lock.json` (packages) | any locked package; the lock's own version line does not count |
+
+The dependencies count because the probe runs with this checkout's `node_modules` for both
+commits, so it cannot see a dependency change.
+
+**Which `plugin.json` fields count.** The Claude Code harness runs `claude -p --plugin-dir`,
+so Claude Code loads the plugin from this manifest. A field counts when Claude Code acts on it
+or it can reach the model during an eval:
+
+| Field | Why it counts |
+|---|---|
+| `name` | every skill is named under it (`artemis:<skill>`), which the model sees |
+| `skills`, `commands`, `agents`, `outputStyles`, `workflows` | which skills, commands, agents and styles load, and so what the model is offered |
+| `hooks` | hooks run during a session when `--hooks` is passed |
+| `mcpServers`, `lspServers`, `channels` | servers and channels the session can start. The harness passes `--strict-mcp-config`, but a change still counts |
+| `userConfig` | its values are substituted into skill and agent content |
+| `dependencies`, `defaultEnabled`, `engines` | whether the plugin, and the plugins it needs, load at all |
+| `experimental`, `types` | themes, monitors, eval folders and mod types; counted to be safe |
+| any field not listed below | a new field may change what loads, so it counts until it is reviewed |
+
+These fields do not count. Claude Code's manifest reference gives them no runtime role, and
+none of them is shown to the model: skills are listed by their own `SKILL.md` descriptions, not
+the plugin's.
+
+| Field | Why it does not count |
+|---|---|
+| `description`, `displayName` | shown in the plugin UI only |
+| `version` | pins an installed plugin to a version; `--plugin-dir` loads the folder as it is |
+| `author`, `homepage`, `repository`, `license`, `keywords` | listing and discovery metadata |
+| `metadata` | free-form; Claude Code does not read it |
+| `icon`, `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl` | read only by Anthropic's plugin directory |
+| `network` | listed by `claude plugin validate`; it allows or blocks nothing |
+| `$schema` | editor autocomplete; ignored at load time |
+
+The list is `MANIFEST_METADATA` in `src/release/scope.ts`. A manifest that does not parse counts
+as changed. Markdown under those paths never counts. The
+list is `AFTER_PROMPT_CODE` in `src/release/scope.ts`.
+
+### When a commit cannot be fingerprinted
+
+When the probe fails on the base or HEAD (for example, `node_modules` is missing), the plan says
+so and falls back to the path rule. The plan still shows what would run, but `artemis release`
+refuses a changed-only release without fingerprints: fix the probe (`npm ci`) or pass `--full`.
+Under the path rule, every skill runs when one of these changed:
+
+- `skills/conventions/` or `skills/_template/`;
+- `fixtures/`;
+- code under `src/` (except `src/release/`, `src/program.ts` and `src/cli.ts`) or under
+  `scripts/claude-code-eval/`, not counting Markdown;
+- the default draft or judge model in `src/config.ts`;
+- a file directly under `skills/` or `adapters/`, outside any folder.
+
+With a fingerprint, a loose file counts only when it changes what a skill's evals send or are
+given.
+
+The CLI prints all of this before it runs anything. Other changes (docs, tests,
+`adapters/_template/`, the release code) change no eval result and add no skill to the run.
+
+## Cost
+
+Before it runs, `artemis release` prints the plan: the skills, the eval cases and sealed cases,
+times k, and an estimated cost. The estimate uses the cost per case run in the last five
+release records. With no records yet, it uses $0.05 to $0.30 per case run. Then it asks you to
+confirm. `--yes` skips the question. `--plan` prints the plan and stops, with no model calls:
+
+```sh
+node dist/src/cli.js release --plan
+```
+
+CI runs `--plan` on every pull request, so each one shows what its release would cost.
+
+What keeps a release cheap:
+
+- **Changed-only by default.** A one-skill change runs that skill's few cases, not all 960.
+- **Claude Code when you are signed in.** `--harness auto` (the default) uses Claude Code when
+  `claude` is on your PATH and signed in. A Claude plan login bills the plan, not per token.
+  Large runs can still reach the plan's usage limits. Otherwise the gateway runs the release
+  with your model key and bills per token.
+- **A cheap judge.** Grading uses the judge model, `claude-haiku-5-5` by default. Each grade is
+  a short call.
+- **Sealed cases by need.** A changed-only release runs the sealed cases of the changed skills,
+  plus a fixed sample of the others (`--sealed-sample <n>`, default 5).
+
+There is no cheaper draft model, on purpose. The draft model runs the skill, so it must be the
+model clients run. A pass on a cheaper model says little about what clients get. Both harnesses
+run the configured draft model: `ARTEMIS_MODEL_DRAFT`, default `claude-sonnet-5-5`.
+
+## Full releases
+
+Run a full release with `--full` when a shared input changed (the CLI switches to one by
+itself). Also run one on a cadence, even when nothing shared changed:
+
+- once a quarter, and
+- whenever the default draft or judge model changes, or the provider changes the model behind
+  the same name.
+
+A full run of every skill costs roughly $150 to $900 on the gateway and takes hours. On a
+Claude plan, look at groups of skills first with `--skills`, then run the full release once
+they pass.
+
+## First base
+
+The first changed-only release needs an approved base. When no approved record exists, accept
+the commit Quiver already pins as the base, then commit the file it writes:
+
+```sh
+node dist/src/cli.js approve-base f54d0b7af05df6cfe758e59bdd7c6f690abfb8d8 \
+  --by "Tessa Kriesel" --reason "Quiver Hosted pins this commit today; it was vendored with --bootstrap"
+git add releases/f54d0b7af05df6cfe758e59bdd7c6f690abfb8d8.json
+```
+
+This writes `releases/<sha>.json` with `"kind": "bootstrap-base"`: the commit's tree ids, its
+eval fingerprints and the probe that took them, who accepted it, why, and no eval results. It
+refuses a commit that already has a record, a commit it cannot fingerprint (run `npm ci`), and
+a run from a HEAD that is not on `origin/main` (the probe would come from a side branch).
+
+A bootstrap base never ships on its own: `artemis verify` refuses it. It only serves as the
+base of a changed-only release. Quiver's vendor script pins such a commit only with
+`--bootstrap`, which is how the current pin was made.
+
 ## Make a release record
 
 On a clean working tree, at the commit you want to ship:
 
 ```sh
 git status --short
-export ANTHROPIC_API_KEY=sk-ant-your-key
 export ARTEMIS_SEALED_CASES="$HOME/artemis-sealed/cases"
-node dist/src/cli.js release --k 3
+node dist/src/cli.js release --plan
+node dist/src/cli.js release
 ```
 
 | Flag | Default | |
 |---|---|---|
 | `--k <n>` | `3` | runs per case, at least 3; a case passes only when all k pass |
-| `--sealed <path>` | `$ARTEMIS_SEALED_CASES` | required |
-| `--harness <name>` | `gateway` | or `claude-code` |
-| `--skills a,b` | every skill | narrows the run for a local look; a narrowed record cannot be approved, and `npm run check` rejects it if committed |
+| `--sealed <path>` | `$ARTEMIS_SEALED_CASES` | required, except with `--plan` |
+| `--sealed-sample <n>` | `5` | sealed cases of other skills a changed-only release also runs |
+| `--harness <name>` | `auto` | `claude-code` when signed in, else `gateway`; or name one |
+| `--base <sha>` | newest approved ancestor | the approved commit to compare with |
+| `--full` | off | run every skill and every sealed case |
+| `--plan` | off | print the plan and estimate, then stop; no model calls |
+| `--yes` | off | run without asking |
+| `--skills a,b` | none | narrows the run for a local look; a narrowed record cannot be approved, and `npm run check` rejects it if committed |
 | `--force` | off | replace a full or approved record for the same commit |
 
 It prints one line per skill (case id and runs passed), one line per sealed case, then the
-total receipt, and writes `releases/<sha>.json` for `git rev-parse HEAD`. It exits 1 when any
-case failed any run; the record is written either way, with `"passed": false`.
+total receipt. It writes `releases/<sha>.json` for `git rev-parse HEAD`. It exits 1 when any
+case failed any run. The record is written either way, with `"passed": false`.
 
-A release evaluates exactly this repository at HEAD, and refuses before any model call when it
+Without an approved base, `artemis release` stops and asks for `approve-base` or `--full`.
+
+A release evaluates exactly this repository at HEAD. It refuses before any model call when it
 cannot prove that:
 
 - Uncommitted or untracked changes outside `releases/` stop it.
 - Untracked or ignored files inside `skills/`, `adapters/` or `fixtures/` stop it, because the
   evals would read files the commit does not hold.
-- `ARTEMIS_SKILLS_DIR` and `ARTEMIS_PLUGIN_DIR` stop it (unset them; they are for `eval` only),
-  and it has no `--fixtures` flag: it always reads `skills/`, `adapters/` and
-  `fixtures/workspace/` of the repo it runs in, which must be the git root.
+- `ARTEMIS_SKILLS_DIR` and `ARTEMIS_PLUGIN_DIR` stop it (unset them; they are for `eval` only).
+  It has no `--fixtures` flag: it always reads `skills/`, `adapters/` and `fixtures/workspace/`
+  of the repo it runs in, which must be the git root.
 - `--k` below 3 stops it.
 
-The record stores `trees`: the git tree ids of `skills/`, `adapters/` and `fixtures/` at that
-commit (`git rev-parse <sha>:skills` and so on). `artemis verify` compares them with the commit,
-so a record cannot be moved onto a tree it did not check. A second run for the same commit
-refuses to replace a full or approved record unless `--force` is passed.
+The record stores `trees` (the git tree ids of `skills/`, `adapters/` and `fixtures/`) and
+`skill_trees` (the tree id of each folder under `skills/`). A changed-only record also stores
+`scope: "changed"`, its `base`, `changed_skills` and in `sealed.run` the numbers of the sealed
+cases it ran. Every record without `--skills` stores `fingerprints` (each skill's eval
+fingerprint at that commit) and the `probe` that took them, so a full record can serve as a
+base; a full record made when the probe failed has neither. `approve-base` stores both on a
+bootstrap base. Every record also stores `configured_models` (required): the draft and judge models of the merged config (the
+environment and `artemis.config.ts`). Claude Code runs those models too. A second run for the same commit refuses to replace a full or approved record
+unless `--force` is passed.
 
 ## Approve and commit
 
@@ -180,21 +446,52 @@ git add "releases/$sha.json"
 git commit -m "chore: release record for ${sha:0:7}"
 ```
 
-`approve` accepts a unique prefix of at least seven characters. It refuses a sha with no
-record, a failed record and a record made with `--skills`, and it refuses to replace an
-existing approval unless `--force` is passed. The approval names the sha it approves.
+`approve` accepts a unique prefix of at least seven characters. It refuses:
+
+- a sha with no record, a failed record, or a record made with `--skills`;
+- a bootstrap base;
+- a changed-only record whose base has no approved record in `releases/`, or whose base chain
+  `verify` would reject (trees that do not match their commit, an unapproved link);
+- a record whose `configured_models` are not the default models of `src/config.ts` at that
+  commit. Unset the model overrides and release again.
+
+It refuses to replace an existing approval unless `--force` is passed. The approval names the
+sha it approves.
 
 ## Verify before pinning
 
-`artemis verify <sha>` is the two-key gate. It exits 0 only when the record for that exact sha
-passed every rule (scope `"all"`, k of at least 3, every skill case and every sealed case passed
-every run), carries an approval with a name for the same sha, and its tree ids match that
-commit in this clone. It also reads each skill's `evals/evals.json` and `quiver-overrides.json`
-at that commit and fails when the record lacks a result for any case id there, or has one for a
-case that is not there. Otherwise it prints each problem and exits 1.
+`artemis verify <sha>` is the two-key gate. It exits 0 only when:
+
+- the record for that exact sha passed every rule: k of at least 3, every case it ran passed
+  every run, and an approval with a name for the same sha;
+- its tree ids match that commit in this clone;
+- every eval case of every skill it ran has a result, and none extra (`evals.json` plus the
+  `new` cases of `quiver-overrides.json`).
+- its `configured_models` are the default models at that commit;
+- its `probe` follows the rules above (present with `fingerprints`, at least
+  `MIN_PROBE_VERSION`, from the record's own commit or `origin/main`, in this clone);
+- its `fingerprints` equal the ones the record's own probe (`probe.commit`) computes for the
+  sha. This holds for full records and bootstrap bases too.
+
+A full record (`scope: "all"`) must have results for every skill at that commit and every
+sealed case.
+
+For a changed-only record (`scope: "changed"`) it also checks that:
+
+- nothing that runs every skill changed between the base and the sha (the list above, or the
+  path rule when either commit cannot be fingerprinted);
+- every skill affected since the base is in `changed_skills`: its folder or adapters changed,
+  or its fingerprint, recomputed for both commits with the record's probe, differs;
+- every other skill's folder is byte-identical (the same tree id) at the base and the sha;
+- the base is itself approved: a record `verify` accepts, or a valid bootstrap base. It follows
+  the chain of bases back to a full release or a bootstrap base.
+
+`verify` refuses a bootstrap base on its own. When a check fails, it prints each problem and
+exits 1.
 
 The record stores a sha256 of the sealed manifest (never its content). With the sealed cases at
-hand, `verify` also checks the record ran exactly that set:
+hand, `verify` also checks the record ran exactly that set. For a changed-only record it checks
+the record ran exactly the cases its changed skills and sample pick:
 
 ```sh
 node dist/src/cli.js verify "$sha"
@@ -203,4 +500,5 @@ node dist/src/cli.js verify "$sha" --sealed "$HOME/artemis-sealed/cases"
 
 Quiver's `skills/PINNED_VERSION` may only move to a sha that `artemis verify` accepts.
 `npm run check` applies the same rules to every committed record and runs `verify` on every
-approved one, so CI fails on a record that breaks them (CI checks out full history for this).
+approved one. It checks every bootstrap base's tree ids against its commit. CI checks out full
+history for this.

@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { CompletionRequest } from "../src/gateway/types.ts";
 import type { Harness } from "../src/harness.ts";
 import { main, type ProgramDeps } from "../src/program.ts";
-import { readRecord, writeRecord } from "../src/release/record.ts";
+import { readRecord, writeRecord, type ReleaseRecord } from "../src/release/record.ts";
 import { factoryFor, FIXTURE_WORKSPACE, makeConfig, PLUGIN, ScriptedAdapter, text, toolCall } from "./helpers.ts";
 
 const SHA = "f".repeat(40);
@@ -38,7 +38,8 @@ function harnessDeps(over: Partial<ProgramDeps> = {}): { deps: ProgramDeps; line
       env: { ARTEMIS_SKILLS_DIR: PLUGIN_ROOT },
       config: async () => makeConfig(),
       adapterFactory: factoryFor(passingAdapter()),
-      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { try { return readFileSync(join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } } },
+      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { try { return readFileSync(p === "src/config.ts" ? join(import.meta.dirname, "..", p) : join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } }, blobs: () => ({}), distance: () => null, resolve: (ref: string) => ref },
+      detectClaude: () => ({ signedIn: false, planBilling: false }),
       ...over,
     },
   };
@@ -109,11 +110,11 @@ describe("artemis release, status and approve", () => {
   it("writes the record for HEAD, then approve stores the approval in it", async () => {
     const { deps, lines, root } = releaseDeps();
     const sealed = sealedFileWith([{ skill: "demo-report", prompt: "SECRET weekly numbers", assertions: ["SECRET assertion"] }]);
-    const code = await main(["release", "--sealed", sealed], deps);
+    const code = await main(["release", "--full", "--yes", "--sealed", sealed], deps);
     expect(code).toBe(0);
     expect(lines).toContain("sealed 1: 3/3");
     expect(lines.join("\n")).not.toContain("SECRET");
-    const record = readRecord(join(root, "releases"), SHA)!;
+    const record = readRecord(join(root, "releases"), SHA) as ReleaseRecord;
     expect(record).toMatchObject({ passed: true, scope: "all", k: 3, harness: "gateway", trees: TREES });
     expect(Object.keys(record.skills)).toEqual(["demo-post", "demo-report"]);
 
@@ -134,18 +135,28 @@ describe("artemis release, status and approve", () => {
     expect(JSON.parse(readFileSync(join(root, "releases", `${SHA}.json`), "utf8")).approval.by).toBe("Other");
   });
 
+  it("refuses a dirty tree before asking to run (review LOW)", async () => {
+    const asked: string[] = [];
+    const { deps, lines } = releaseDeps();
+    const dirty = { ...deps, git: { ...deps.git!, dirty: () => ["skills/demo-post/SKILL.md"] }, confirm: async (q: string) => (asked.push(q), true) };
+    const sealed = sealedFileWith([{ skill: "demo-report", prompt: "p", assertions: ["a"] }]);
+    expect(await main(["release", "--full", "--sealed", sealed], dirty)).toBe(1);
+    expect(lines.at(-1)).toMatch(/uncommitted changes/);
+    expect(asked).toEqual([]);
+  });
+
   it("reads sealed cases from ARTEMIS_SEALED_CASES, narrows with --skills, and refuses without sealed cases", async () => {
     const { deps, lines, root } = releaseDeps();
     expect(await main(["release"], deps)).toBe(1);
     expect(lines.at(-1)).toMatch(/no sealed cases/);
     const sealed = sealedFileWith([{ skill: "demo-post", prompt: "p", assertions: ["a"] }]);
-    expect(await main(["release", "--skills", "demo-report"], { ...deps, env: { ARTEMIS_SEALED_CASES: sealed } })).toBe(0);
-    expect(readRecord(join(root, "releases"), SHA)!.scope).toEqual(["demo-report"]);
+    expect(await main(["release", "--yes", "--skills", "demo-report"], { ...deps, env: { ARTEMIS_SEALED_CASES: sealed } })).toBe(0);
+    expect((readRecord(join(root, "releases"), SHA) as ReleaseRecord).scope).toEqual(["demo-report"]);
     expect(await main(["approve", SHA, "--by", "Tessa"], deps)).toBe(1);
     expect(lines.at(-1)).toMatch(/covers only demo-report/);
     expect(await main(["release", "--k", "0", "--sealed", sealed], deps)).toBe(1);
     expect(lines.at(-1)).toMatch(/--k must be a positive integer/);
-    expect(await main(["release", "--k", "2", "--sealed", sealed], deps)).toBe(1);
+    expect(await main(["release", "--full", "--yes", "--k", "2", "--sealed", sealed], deps)).toBe(1);
     expect(lines.at(-1)).toMatch(/at least 3/);
   });
 

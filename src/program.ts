@@ -1,19 +1,25 @@
-// The `artemis` command tree: eval, release (and release status), approve. Built from
-// injectable dependencies so tests can drive it with a fake gateway and a fake git.
+// The `artemis` command tree: eval, release (and release status), approve, approve-base, verify.
+// Built from injectable dependencies so tests can drive it with a fake gateway and a fake git.
+import { spawnSync } from "node:child_process";
 import { realpathSync } from "node:fs";
+import { createInterface } from "node:readline/promises";
 import { join, resolve } from "node:path";
 import { Command } from "commander";
-import { loadConfig, type ArtemisConfig } from "./config.ts";
+import { loadConfig, loadConfiguredModels, type ArtemisConfig } from "./config.ts";
 import { ConfigError, errorMessage } from "./errors.ts";
 import { formatEvalResult } from "./eval/index.ts";
 import type { AdapterFactory } from "./gateway/index.ts";
 import { claudeCodeHarness, gatewayHarness, HARNESSES, type Harness, type HarnessName } from "./harness.ts";
 import { packageRoot } from "./paths.ts";
 import { realGit, type Git } from "./release/git.ts";
-import { approve, formatStatus, isApproved, readRecord, resolveSha } from "./release/record.ts";
-import { verify } from "./release/verify.ts";
-import { release } from "./release/run.ts";
-import { loadSealedCases, sealedManifest } from "./release/sealed.ts";
+import { approve, approveBase, formatStatus, isApproved, readRecord, resolveSha } from "./release/record.ts";
+import { verify, verifyBootstrapBase } from "./release/verify.ts";
+import { assertCleanTree, release } from "./release/run.ts";
+import { formatPlan } from "./release/plan.ts";
+import { worktreeFingerprinter, type Fingerprinter } from "./release/fingerprint.ts";
+import { prepareRelease } from "./release/prepare.ts";
+import { DEFAULT_SEALED_SAMPLE, loadSealedCases, sealedManifest } from "./release/sealed.ts";
+import { childEnv } from "../scripts/claude-code-eval/claude-cli.ts";
 import { listSkills, resolvePluginPaths } from "./skills/loader.ts";
 
 export interface ProgramDeps {
@@ -26,6 +32,41 @@ export interface ProgramDeps {
   adapterFactory?: AdapterFactory;
   /** Replaces the Claude Code harness (tests). */
   claudeCode?: (print?: (line: string) => void, pluginDir?: string) => Harness;
+  /** Whether `claude` is on PATH and signed in (tests pass a fake; default runs `claude auth status`). */
+  detectClaude?: () => ClaudeLogin;
+  /** Fingerprints a commit's skills (tests pass a fake; default runs the probe in a temporary worktree). */
+  fingerprinter?: Fingerprinter;
+  /** Asks the person to confirm a release that spends money (tests pass a fake). */
+  confirm?: (question: string) => Promise<boolean>;
+}
+
+export interface ClaudeLogin {
+  signedIn: boolean;
+  /** Signed in with a Claude plan (billed to the plan, not per token). */
+  planBilling: boolean;
+}
+
+/** Reads `claude auth status --json`. No model call; the child sees no API keys. */
+export function detectClaudeLogin(env: Record<string, string | undefined> = process.env): ClaudeLogin {
+  try {
+    const res = spawnSync(env["CLAUDE_BIN"] ?? "claude", ["auth", "status", "--json"], { encoding: "utf8", timeout: 15_000, env: childEnv(env) });
+    if (res.status !== 0 || !res.stdout) return { signedIn: false, planBilling: false };
+    const status = JSON.parse(res.stdout) as { loggedIn?: unknown; authMethod?: unknown };
+    const signedIn = status.loggedIn === true;
+    return { signedIn, planBilling: signedIn && status.authMethod === "claude.ai" };
+  } catch {
+    return { signedIn: false, planBilling: false };
+  }
+}
+
+async function askOnTerminal(question: string): Promise<boolean> {
+  if (!process.stdin.isTTY) throw new ConfigError("this release calls models and costs money. Pass --yes to run it without asking, or --plan to see the plan only.");
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    return /^y(es)?$/i.test((await rl.question(question)).trim());
+  } finally {
+    rl.close();
+  }
 }
 
 /** Environment variables that point eval at another catalog; a release refuses all of them. */
@@ -65,11 +106,24 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
     .exitOverride()
     .configureOutput({ writeOut: (s) => out(s.trimEnd()), writeErr: (s) => out(s.trimEnd()) });
 
+  let fingerprinterMemo: Fingerprinter | undefined;
+  const fingerprinter = (): Fingerprinter => (fingerprinterMemo ??= deps.fingerprinter ?? worktreeFingerprinter(root));
   const config = (): Promise<ArtemisConfig> => (deps.config ?? ((p?: string) => loadConfig(p, env)))(program.opts<{ config?: string }>().config);
+  /** The configured draft and judge models; no model key needed. */
+  const configuredModels = async (): Promise<{ draft: string; judge: string }> => {
+    const path = program.opts<{ config?: string }>().config;
+    if (deps.config) return (await deps.config(path)).models;
+    return loadConfiguredModels(path, env);
+  };
 
   const makeHarness = async (name: HarnessName, fixtures: string, print?: (line: string) => void, onGateway?: boolean, pluginRoot?: string): Promise<Harness> => {
     if (name === "claude-code") {
-      return deps.claudeCode ? deps.claudeCode(print, pluginRoot) : claudeCodeHarness({ fixtureDir: fixtures, ...(pluginRoot ? { pluginDir: pluginRoot } : {}), ...(print ? { print } : {}) });
+      if (deps.claudeCode) return deps.claudeCode(print, pluginRoot);
+      // A release runs the same draft and judge models the gateway would, so results match what clients run.
+      // The merged config (environment and config file), as the gateway uses.
+      const cfg = pluginRoot ? await configuredModels() : null;
+      const models = cfg ? { model: cfg.draft, graderModel: cfg.judge } : {};
+      return claudeCodeHarness({ fixtureDir: fixtures, ...(pluginRoot ? { pluginDir: pluginRoot } : {}), ...(print ? { print } : {}), ...models });
     }
     return gatewayHarness({
       config: await config(),
@@ -118,13 +172,18 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
 
   const rel = program
     .command("release")
-    .description("run every skill's evals k times and the sealed cases, and write releases/<sha>.json for HEAD")
+    .description("run the evals of the skills changed since the last approved commit (or every skill with --full) k times, and write releases/<sha>.json for HEAD")
     .option("--k <n>", "runs per case; a case passes only when every run passes", "3")
     .option("--sealed <path>", "sealed cases file or folder outside the repo (default $ARTEMIS_SEALED_CASES)")
-    .option("--harness <name>", "gateway (model keys) or claude-code (your Claude login)", "gateway")
+    .option("--sealed-sample <n>", "sealed cases of other skills a changed-only release also runs", String(DEFAULT_SEALED_SAMPLE))
+    .option("--harness <name>", "auto (claude-code when signed in, else gateway), gateway (model keys) or claude-code (your Claude login)", "auto")
+    .option("--base <sha>", "the approved commit to compare with (default: the newest approved ancestor of HEAD)")
+    .option("--full", "run every skill and every sealed case")
+    .option("--plan", "print what would run and the cost estimate, then stop; no model calls")
+    .option("--yes", "run without asking for confirmation")
     .option("--skills <list>", "comma-separated skills; a narrowed record cannot be approved or committed")
     .option("--force", "replace a full or approved record for this commit")
-    .action(async (opts: { k: string; sealed?: string; harness: string; skills?: string; force?: boolean }) => {
+    .action(async (opts: { k: string; sealed?: string; sealedSample: string; harness: string; base?: string; full?: boolean; plan?: boolean; yes?: boolean; skills?: string; force?: boolean }) => {
       // A release evaluates exactly this repo at HEAD: no other catalog, plugin or fixture folder.
       for (const name of TREE_OVERRIDES) {
         if (env[name]) throw new ConfigError(`release refuses ${name}: it evaluates the skills/, adapters/ and fixtures/ of this repo at HEAD. Unset it.`);
@@ -132,13 +191,40 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       const git = deps.git ?? realGit(root);
       if (real(git.root()) !== real(root)) throw new ConfigError(`${root} is not the git root (${git.root()}); run artemis release from the artemis repo`);
       const k = positiveInt(opts.k, "k");
-      const name = harnessName(opts.harness);
+      const sample = Number(opts.sealedSample);
+      if (!Number.isInteger(sample) || sample < 0) throw new ConfigError("--sealed-sample must be a whole number, 0 or more");
+      if (opts.full && opts.skills) throw new ConfigError("--full and --skills cannot be used together");
+      const login = opts.harness === "auto" || opts.harness === "claude-code" ? (deps.detectClaude ?? (() => detectClaudeLogin(env)))() : { signedIn: false, planBilling: false };
+      const name = opts.harness === "auto" ? (login.signedIn ? "claude-code" : "gateway") : harnessName(opts.harness);
       const sealedPath = opts.sealed ?? env["ARTEMIS_SEALED_CASES"];
-      if (!sealedPath) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
-      const sealed = loadSealedCases(sealedPath, git.root());
-      const skills = await skillNames(!opts.skills, undefined, opts.skills, resolvePluginPaths(root));
+      if (!sealedPath && !opts.plan) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
+      const sealed = sealedPath ? loadSealedCases(sealedPath, git.root()) : null;
+      const every = await skillNames(true, undefined, undefined, resolvePluginPaths(root));
+      const only = opts.skills ? await skillNames(false, undefined, opts.skills, resolvePluginPaths(root)) : undefined;
+      const prepared = prepareRelease({
+        git, recordsDir, every, sealed, sample, k, harness: name, planBilling: name === "claude-code" && login.planBilling, fingerprinter: fingerprinter(),
+        ...(opts.base ? { base: opts.base } : {}), ...(opts.full ? { full: true } : {}), ...(only ? { only } : {}), ...(opts.plan ? { planOnly: true } : {}),
+      });
+      if (prepared.note) out(prepared.note);
+      for (const line of formatPlan(prepared.plan)) out(line);
+      if (opts.harness === "auto" && name === "gateway") out("Claude Code is not signed in here, so the gateway runs this release with your model key.");
+      if (opts.plan) return;
+      if (k < 3) throw new ConfigError("--k must be at least 3 for a release");
+      // Before asking: a dirty tree would stop the run after the question.
+      assertCleanTree(git);
       const harness = await makeHarness(name, defaultFixtures, undefined, false, root);
-      const record = await release({ git, harness, harnessName: name, skills, scope: opts.skills ? skills : "all", sealed, k, recordsDir, out, ...(opts.force ? { force: true } : {}) });
+      const models = await configuredModels();
+      if (!opts.yes && !(await (deps.confirm ?? askOnTerminal)("Run this release? [y/N] "))) {
+        out("Stopped. Nothing ran.");
+        process.exitCode = 1;
+        return;
+      }
+      const record = await release({
+        git, harness, harnessName: name, skills: prepared.skills, scope: prepared.scope, sealed: sealed!, k, recordsDir, out,
+        ...(prepared.base ? { base: prepared.base } : {}), ...(prepared.sealedRun ? { sealedRun: prepared.sealedRun, sealedSample: sample } : {}), ...(opts.force ? { force: true } : {}),
+        ...(prepared.fingerprints ? { fingerprints: prepared.fingerprints } : {}), ...(prepared.probe ? { probe: prepared.probe } : {}),
+        configuredModels: { draft: models.draft, judge: models.judge },
+      });
       process.exitCode = record.passed ? 0 : 1;
     });
 
@@ -174,9 +260,10 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       }
       const git = deps.git ?? realGit(root);
       const sealedPath = opts.sealed ?? env["ARTEMIS_SEALED_CASES"];
-      const manifest = sealedPath ? sealedManifest(loadSealedCases(sealedPath, git.root())) : undefined;
-      const verdict = verify(recordsDir, sha, git, manifest);
+      const cases = sealedPath ? loadSealedCases(sealedPath, git.root()) : undefined;
+      const verdict = verify(recordsDir, sha, git, cases ? { ...sealedManifest(cases), cases } : undefined, fingerprinter());
       for (const p of verdict.problems) out(`${sha}: ${p}`);
+      for (const n of verdict.notes ?? []) out(`${sha}: note: ${n}`);
       out(verdict.ok ? `${sha}: verified` : `${sha}: not verified`);
       process.exitCode = verdict.ok ? 0 : 1;
     });
@@ -187,8 +274,23 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
     .requiredOption("--by <name>", "who approves")
     .option("--force", "replace an existing approval")
     .action((ref: string, opts: { by: string; force?: boolean }) => {
-      const record = approve(recordsDir, ref, { by: opts.by, ...(opts.force ? { force: true } : {}) });
+      const record = approve(recordsDir, ref, { by: opts.by, git: deps.git ?? realGit(root), ...(opts.force ? { force: true } : {}) });
       out(`approved ${record.sha} by ${record.approval?.by}; commit releases/${record.sha}.json`);
+    });
+
+  program
+    .command("approve-base <sha>")
+    .description("accept a commit without eval results as the first base for changed-only releases; it never ships on its own")
+    .requiredOption("--by <name>", "who accepts it")
+    .requiredOption("--reason <text>", "why this commit is accepted without results")
+    .action((ref: string, opts: { by: string; reason: string }) => {
+      const git = deps.git ?? realGit(root);
+      const record = approveBase(recordsDir, git, ref, { by: opts.by, reason: opts.reason, fingerprinter: fingerprinter() });
+      if (!record.fingerprints) out("Could not take eval fingerprints of this commit; releases against it use the path rule.");
+      const check = verifyBootstrapBase(recordsDir, record.sha, git);
+      for (const p of check.problems) out(`${record.sha}: ${p}`);
+      out(`accepted ${record.sha} as a bootstrap base by ${record.approval.by}; commit releases/${record.sha}.json. It does not ship; changed-only releases can now compare with it.`);
+      process.exitCode = check.ok ? 0 : 1;
     });
 
   return program;

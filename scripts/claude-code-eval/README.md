@@ -9,7 +9,9 @@ It uses **your Claude Code login**. Every run and every grade is a `claude -p` c
 whatever account `claude` is signed in to. No API key is needed.
 
 Select it with `artemis eval <skill> --harness claude-code` or
-`artemis release --harness claude-code`, or run this file directly with the flags below. The
+`artemis release --harness claude-code`, or run this file directly with the flags below.
+`artemis release` uses it by default when `claude` is signed in, with the configured draft and
+judge models (`ARTEMIS_MODEL_DRAFT`, `ARTEMIS_MODEL_JUDGE`). The
 gateway path (`artemis eval <skill>`, the default) runs the same evals with a provider API key.
 See [docs/RELEASING.md](../../docs/RELEASING.md).
 

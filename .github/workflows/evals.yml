@@ -35,14 +35,15 @@ jobs:
       - if: steps.keys.outputs.run == 'true'
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 22.18.0
           cache: npm
       - if: steps.keys.outputs.run == 'true'
         run: npm ci && npm run build
       - name: Run evals, and sealed cases when the secret exists
         if: steps.keys.outputs.run == 'true'
         run: |
-          only=""
+          # No skill named: a full release. The shallow checkout has no approved base to compare with.
+          only="--full"
           if [ -n "$SKILL" ]; then only="--skills $SKILL"; fi
           if [ -z "$ARTEMIS_SEALED_CASES_JSON" ]; then
             echo "skipped sealed cases: no ARTEMIS_SEALED_CASES secret in this repo"
@@ -54,4 +55,5 @@ jobs:
           # runner: a release record is committed by a maintainer from a local run.
           file="$RUNNER_TEMP/sealed-cases.json"
           printf '%s' "$ARTEMIS_SEALED_CASES_JSON" > "$file"
-          node dist/src/cli.js release --k 1 --sealed "$file" $only
+          # --yes: CI cannot answer the confirmation prompt. A release needs k of at least 3.
+          node dist/src/cli.js release --k 3 --yes --harness gateway --sealed "$file" $only

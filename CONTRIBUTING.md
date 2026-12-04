@@ -45,7 +45,7 @@ node dist/src/cli.js eval brief                        # example; with ANTHROPIC
 node dist/src/cli.js eval brief --harness claude-code   # with your Claude Code login
 ```
 
-Releases (`artemis release`, `artemis approve <sha> --by <name>`, records in `releases/`) are covered in [docs/RELEASING.md](docs/RELEASING.md).
+Releases (`artemis release`, `artemis approve <sha> --by <name>`, records in `releases/`) are covered in [docs/RELEASING.md](docs/RELEASING.md). CI prints `artemis release --plan` on every pull request: the skills a release of your change would run and its estimated cost.
 
 ## Pull requests
 
