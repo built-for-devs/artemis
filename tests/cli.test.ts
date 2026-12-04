@@ -38,7 +38,7 @@ function harnessDeps(over: Partial<ProgramDeps> = {}): { deps: ProgramDeps; line
       env: { ARTEMIS_SKILLS_DIR: PLUGIN_ROOT },
       config: async () => makeConfig(),
       adapterFactory: factoryFor(passingAdapter()),
-      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { try { return readFileSync(join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } }, blobs: () => ({}), distance: () => null, resolve: (ref: string) => ref },
+      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { try { return readFileSync(p === "src/config.ts" ? join(import.meta.dirname, "..", p) : join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } }, blobs: () => ({}), distance: () => null, resolve: (ref: string) => ref },
       detectClaude: () => ({ signedIn: false, planBilling: false }),
       ...over,
     },
@@ -133,6 +133,16 @@ describe("artemis release, status and approve", () => {
     expect(lines.at(-1)).toMatch(/already approved by Tessa/);
     expect(await main(["approve", SHA, "--by", "Other", "--force"], deps)).toBe(0);
     expect(JSON.parse(readFileSync(join(root, "releases", `${SHA}.json`), "utf8")).approval.by).toBe("Other");
+  });
+
+  it("refuses a dirty tree before asking to run (review LOW)", async () => {
+    const asked: string[] = [];
+    const { deps, lines } = releaseDeps();
+    const dirty = { ...deps, git: { ...deps.git!, dirty: () => ["skills/demo-post/SKILL.md"] }, confirm: async (q: string) => (asked.push(q), true) };
+    const sealed = sealedFileWith([{ skill: "demo-report", prompt: "p", assertions: ["a"] }]);
+    expect(await main(["release", "--full", "--sealed", sealed], dirty)).toBe(1);
+    expect(lines.at(-1)).toMatch(/uncommitted changes/);
+    expect(asked).toEqual([]);
   });
 
   it("reads sealed cases from ARTEMIS_SEALED_CASES, narrows with --skills, and refuses without sealed cases", async () => {

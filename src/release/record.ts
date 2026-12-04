@@ -8,6 +8,7 @@ import type { Fingerprinter } from "./fingerprint.ts";
 import { EVALUATED, type Git } from "./git.ts";
 import { recordProblems } from "./rules.ts";
 import { skillTrees } from "./scope.ts";
+import { modelProblems, usableBaseProblems } from "./verify.ts";
 import { BootstrapBaseSchema, isBootstrapBase, parseAnyRecord, ReleaseRecordSchema, SHA, type AnyRecord, type BootstrapBase, type ReleaseRecord, type ReleaseRecordInput } from "./schema.ts";
 
 export { ApprovalSchema, BootstrapBaseSchema, MIN_K, ReleaseRecordSchema, TreesSchema, type AnyRecord, type BootstrapBase, type ReleaseRecord, type ReleaseRecordInput } from "./schema.ts";
@@ -25,15 +26,16 @@ export interface WriteOptions {
 export function writeRecord(dir: string, record: ReleaseRecordInput, opts: WriteOptions = {}): ReleaseRecord {
   const parsed = ReleaseRecordSchema.parse(record);
   const file = recordPath(dir, parsed.sha);
-  if (existsSync(file) && !opts.force) {
+  if (existsSync(file)) {
     let existing: { scope?: unknown; approval?: unknown; kind?: unknown } = {};
     try {
       existing = JSON.parse(readFileSync(file, "utf8")) as typeof existing;
     } catch {
       existing = { scope: "all" };
     }
-    if (existing.kind === "bootstrap-base") throw new ConfigError(`${parsed.sha} is a bootstrap base in ${file}; a release record cannot replace it. Release a later commit.`);
-    if (existing.scope === "all" || existing.approval) {
+    // Checked before --force: a bootstrap base carries a person's acceptance that later releases depend on.
+    if (existing.kind === "bootstrap-base") throw new ConfigError(`${parsed.sha} is a bootstrap base in ${file}; a release record cannot replace it, even with --force. Release a later commit.`);
+    if (!opts.force && (existing.scope === "all" || existing.approval)) {
       throw new ConfigError(`${parsed.sha} already has a record${existing.approval ? " with an approval" : ""} in ${file}; pass --force to replace it`);
     }
   }
@@ -65,6 +67,8 @@ export interface ApproveOptions {
   by: string;
   force?: boolean;
   now?: () => Date;
+  /** This clone: when given, approve also checks the base chain's trees and the models the release ran. */
+  git?: Git;
 }
 
 /** Stores the approval in the check record of that exact sha. Refuses a failed, partial or missing check. */
@@ -79,6 +83,11 @@ export function approve(dir: string, ref: string, opts: ApproveOptions): Release
   if (Array.isArray(record.scope)) throw new ConfigError(`the record for ${sha} covers only ${record.scope.join(", ")}; run artemis release without --skills`);
   if (record.scope === "changed" && record.base && !isApprovedBase(dir, record.base)) {
     throw new ConfigError(`the base of ${sha} (${record.base}) has no approved record or bootstrap base in ${dir}`);
+  }
+  if (opts.git) {
+    const chain = record.scope === "changed" && record.base ? usableBaseProblems(dir, record.base, opts.git).map((p) => `base ${record.base!.slice(0, 7)}: ${p}`) : [];
+    const refused = [...chain, ...modelProblems(sha, opts.git, record)];
+    if (refused.length) throw new ConfigError(`${sha} cannot be approved: ${refused.join("; ")}`);
   }
   const broken = recordProblems({ ...record, approval: null }, sha);
   if (broken.length) throw new ConfigError(`the record for ${sha} breaks the release rules: ${broken.join("; ")}`);
@@ -147,7 +156,7 @@ export function approveBase(dir: string, git: Git, ref: string, opts: ApproveBas
   }
   const at = (opts.now ?? (() => new Date()))().toISOString();
   const prints = opts.fingerprinter?.(sha);
-  const fingerprints = prints?.ok ? { fingerprints: prints.skills } : {};
+  const fingerprints = prints?.ok ? { fingerprints: prints.skills, probe: prints.probe } : {};
   const record = BootstrapBaseSchema.parse({ kind: "bootstrap-base", sha, created_at: at, trees, skill_trees: skillTrees(git, sha), ...fingerprints, reason, approval: { sha, by, at } });
   mkdirSync(dir, { recursive: true });
   writeFileSync(recordPath(dir, sha), `${JSON.stringify(record, null, 2)}\n`);

@@ -25,8 +25,11 @@ export interface ReleaseOptions {
   sealedRun?: number[];
   /** Size of the sealed sample, recorded on a changed-only release. */
   sealedSample?: number;
-  /** HEAD's eval fingerprints, recorded when taken. */
+  /** HEAD's eval fingerprints, recorded when taken, and the probe that took them. */
   fingerprints?: Record<string, string>;
+  probe?: { version: number; sha256: string; commit: string };
+  /** The draft and judge models the harness was configured with. */
+  configuredModels?: { draft: string; judge: string };
   k: number;
   recordsDir: string;
   out: (line: string) => void;
@@ -55,15 +58,20 @@ async function runK(harness: Harness, skill: string, k: number, cases: Parameter
   return { counts, receipt, failed };
 }
 
+/** Refuses a working tree whose evals would read files the commit does not hold. */
+export function assertCleanTree(git: Git): void {
+  const list = (paths: string[]): string => `${paths.slice(0, 5).join(", ")}${paths.length > 5 ? ", ..." : ""}`;
+  const dirty = git.dirty();
+  if (dirty.length) throw new ConfigError(`the working tree has uncommitted changes (${list(dirty)}); commit or stash them so the record matches the commit`);
+  // Ignored files under the evaluated folders would be read by the evals but are not in the commit.
+  const extra = git.changedIn(EVALUATED);
+  if (extra.length) throw new ConfigError(`the evaluated folders hold files that are not in the commit (${list(extra)}); remove them so the record matches the commit`);
+}
+
 export async function release(opts: ReleaseOptions): Promise<ReleaseRecord> {
   if (!Number.isInteger(opts.k) || opts.k < 1) throw new ConfigError("--k must be a positive integer");
   if (opts.k < MIN_K) throw new ConfigError(`--k must be at least ${MIN_K} for a release`);
-  const list = (paths: string[]): string => `${paths.slice(0, 5).join(", ")}${paths.length > 5 ? ", ..." : ""}`;
-  const dirty = opts.git.dirty();
-  if (dirty.length) throw new ConfigError(`the working tree has uncommitted changes (${list(dirty)}); commit or stash them so the record matches the commit`);
-  // Ignored files under the evaluated folders would be read by the evals but are not in the commit.
-  const extra = opts.git.changedIn(EVALUATED);
-  if (extra.length) throw new ConfigError(`the evaluated folders hold files that are not in the commit (${list(extra)}); remove them so the record matches the commit`);
+  assertCleanTree(opts.git);
   if (opts.sealed.length === 0) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
   if (opts.scope === "changed" && !opts.base) throw new ConfigError("a changed-only release needs a base");
   const run = opts.sealedRun ? new Set(opts.sealedRun) : null;
@@ -114,7 +122,8 @@ export async function release(opts: ReleaseOptions): Promise<ReleaseRecord> {
     ...(opts.scope === "changed" ? { base: opts.base, changed_skills: [...opts.skills].sort() } : {}),
     trees,
     skill_trees: skillTrees(opts.git, sha),
-    ...(opts.fingerprints ? { fingerprints: opts.fingerprints } : {}),
+    ...(opts.fingerprints ? { fingerprints: opts.fingerprints, ...(opts.probe ? { probe: opts.probe } : {}) } : {}),
+    ...(opts.configuredModels ? { configured_models: opts.configuredModels } : {}),
     models: receipt.models,
     tokens: { input: receipt.inputTokens, output: receipt.outputTokens },
     cost_usd: Number(receipt.costUsd.toFixed(6)),

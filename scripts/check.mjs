@@ -269,9 +269,11 @@ if (existsSync(join(ROOT, "releases"))) {
     const broken = recordProblems(record, fileSha);
     for (const p of broken) problems.push(`releases/${f}: ${p}`);
     if (record.approval && broken.length === 0) {
-      const check = record.kind === "bootstrap-base" ? verifyBootstrapBase : verify;
-      const verdict = check(join(ROOT, "releases"), fileSha, realGit(ROOT), undefined, fingerprinter);
+      const dir = join(ROOT, "releases");
+      // Fingerprints are recomputed with the probe that took them, so a newer probe never fails an older record.
+      const verdict = record.kind === "bootstrap-base" ? verifyBootstrapBase(dir, fileSha, realGit(ROOT), fingerprinter) : verify(dir, fileSha, realGit(ROOT), undefined, fingerprinter);
       for (const p of verdict.problems) problems.push(`releases/${f}: artemis verify: ${p}`);
+      for (const n of verdict.notes ?? []) console.log(`releases/${f}: note: ${n}`);
     }
   }
 }

@@ -10,7 +10,7 @@ import { recordPath } from "./record.ts";
 import { recordProblems } from "./rules.ts";
 import { SHA, isBootstrapBase } from "./schema.ts";
 import type { Fingerprinter } from "./fingerprint.ts";
-import { selectAffected } from "./scope.ts";
+import { defaultModels, selectAffected } from "./scope.ts";
 import { selectSealed } from "./sealed.ts";
 
 export { recordProblems } from "./rules.ts";
@@ -18,6 +18,43 @@ export { recordProblems } from "./rules.ts";
 export interface Verdict {
   ok: boolean;
   problems: string[];
+  /** What verify could not check and why; never a reason to fail. */
+  notes?: string[];
+}
+
+/** A verdict; notes only when there are some. */
+const verdict = (problems: string[], notes: string[]): Verdict => ({ ok: problems.length === 0, problems, ...(notes.length ? { notes } : {}) });
+
+interface Checked {
+  problems: string[];
+  notes: string[];
+}
+
+type WithPrints = { sha?: string; fingerprints?: Record<string, string>; probe?: { version: number; sha256: string; commit: string } };
+
+/**
+ * The record's fingerprints are the commit's, recomputed with the probe that took them (from the
+ * probe's own commit, so a later, better probe never fails an older record).
+ */
+export function fingerprintProblems(sha: string, git: Git, record: WithPrints, fingerprinter?: Fingerprinter): Checked {
+  if (!fingerprinter || !record.fingerprints) return { problems: [], notes: [] };
+  if (!record.probe) return { problems: [], notes: ["the record's fingerprints name no probe, so they were not recomputed"] };
+  if (!git.resolve(record.probe.commit)) return { problems: [], notes: [`the probe commit ${record.probe.commit.slice(0, 7)} is not in this clone, so the fingerprints were not recomputed`] };
+  const res = fingerprinter(sha, record.probe.commit);
+  if (!res.ok) return { problems: [`could not recompute the record's eval fingerprints: ${res.reason}`], notes: [] };
+  const problems: string[] = [];
+  if (res.probe.sha256 !== record.probe.sha256 || res.probe.version !== record.probe.version) problems.push(`the record's probe is not the one at ${record.probe.commit.slice(0, 7)}`);
+  if (JSON.stringify(sortKeys(record.fingerprints)) !== JSON.stringify(sortKeys(res.skills))) problems.push("the record's eval fingerprints are not the commit's");
+  return { problems, notes: [] };
+}
+
+/** The release ran the default draft and judge models of its own commit. */
+export function modelProblems(sha: string, git: Git, record: { configured_models?: { draft: string; judge: string } }): string[] {
+  const ran = record.configured_models;
+  if (!ran) return [];
+  const want = defaultModels(git.show(sha, "src/config.ts"));
+  if (ran.draft === want.draft && ran.judge === want.judge) return [];
+  return [`the release ran draft ${ran.draft} and judge ${ran.judge}; the defaults at that commit are ${want.draft ?? "none"} and ${want.judge ?? "none"}. Unset the model overrides and release again.`];
 }
 
 /** The sealed set at hand: its identity, and its cases' numbers and skills (to recompute a changed-only pick). */
@@ -79,25 +116,47 @@ function skillTreeProblems(sha: string, git: Git, recorded: Record<string, strin
 }
 
 /** A bootstrap base: valid, accepted by a named person, and its tree ids match the commit. */
-export function verifyBootstrapBase(dir: string, sha: string, git: Git): Verdict {
+export function verifyBootstrapBase(dir: string, sha: string, git: Git, fingerprinter?: Fingerprinter): Verdict {
   const { raw, problem } = readJson(dir, sha);
   if (problem) return { ok: false, problems: [problem] };
   if (!isBootstrapBase(raw)) return { ok: false, problems: [`${sha} is not a bootstrap base`] };
-  const r = raw as { trees?: Record<string, string>; skill_trees?: Record<string, string> };
+  const r = raw as WithPrints & { trees?: Record<string, string>; skill_trees?: Record<string, string> };
+  const prints = fingerprintProblems(sha, git, r, fingerprinter);
+  const problems = [...recordProblems(raw, sha), ...treeProblems(sha, git, r.trees), ...skillTreeProblems(sha, git, r.skill_trees), ...prints.problems];
+  return verdict(problems, prints.notes);
+}
+
+/**
+ * Whether `sha` can serve as a base, without running evals or the probe: a valid bootstrap base,
+ * or an approved, passed release record whose trees match the commit and whose own base chain
+ * holds. `findBase` and `approve` use it; `verify` checks the chain fully.
+ */
+export function usableBaseProblems(dir: string, sha: string, git: Git, seen: Set<string> = new Set()): string[] {
+  if (seen.has(sha)) return [`the base chain loops back to ${sha}`];
+  if (seen.size >= MAX_BASE_CHAIN) return [`the base chain is longer than ${MAX_BASE_CHAIN} records`];
+  const { raw, problem } = readJson(dir, sha);
+  if (problem) return [problem];
+  if (isBootstrapBase(raw)) return verifyBootstrapBase(dir, sha, git).problems;
+  const r = raw as { approval?: unknown; passed?: unknown; scope?: unknown; base?: string; trees?: Record<string, string>; skill_trees?: Record<string, string> };
   const problems = [...recordProblems(raw, sha), ...treeProblems(sha, git, r.trees), ...skillTreeProblems(sha, git, r.skill_trees)];
-  return { ok: problems.length === 0, problems };
+  if (!r.approval) problems.push(`${sha} is not approved`);
+  if (r.passed !== true) problems.push(`${sha} did not pass`);
+  if (Array.isArray(r.scope)) problems.push(`${sha} was narrowed with --skills`);
+  if (r.scope === "changed" && r.base) problems.push(...usableBaseProblems(dir, r.base, git, new Set([...seen, sha])).map((p) => `base ${r.base!.slice(0, 7)}: ${p}`));
+  return problems;
 }
 
 /** The base of a changed-only record must be a verified release or a valid bootstrap base. */
 const sortKeys = (o: Record<string, string>): [string, string][] => Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 
-function baseProblems(dir: string, base: string, git: Git, seen: Set<string>, fingerprinter?: Fingerprinter): string[] {
-  if (seen.has(base)) return [`the base chain loops back to ${base}`];
-  if (seen.size >= MAX_BASE_CHAIN) return [`the base chain is longer than ${MAX_BASE_CHAIN} records`];
+function baseProblems(dir: string, base: string, git: Git, seen: Set<string>, fingerprinter?: Fingerprinter): Checked {
+  if (seen.has(base)) return { problems: [`the base chain loops back to ${base}`], notes: [] };
+  if (seen.size >= MAX_BASE_CHAIN) return { problems: [`the base chain is longer than ${MAX_BASE_CHAIN} records`], notes: [] };
   const { raw, problem } = readJson(dir, base);
-  if (problem) return [`base ${base}: ${problem}; the base must be an approved release or bootstrap base`];
-  const verdict = isBootstrapBase(raw) ? verifyBootstrapBase(dir, base, git) : verifyChain(dir, base, git, undefined, new Set([...seen, base]), fingerprinter);
-  return verdict.problems.map((p) => `base ${base.slice(0, 7)}: ${p}`);
+  if (problem) return { problems: [`base ${base}: ${problem}; the base must be an approved release or bootstrap base`], notes: [] };
+  const verdict = isBootstrapBase(raw) ? verifyBootstrapBase(dir, base, git, fingerprinter) : verifyChain(dir, base, git, undefined, new Set([...seen, base]), fingerprinter);
+  const tag = (p: string): string => `base ${base.slice(0, 7)}: ${p}`;
+  return { problems: verdict.problems.map(tag), notes: (verdict.notes ?? []).map(tag) };
 }
 
 /** The commit's skills and cases have results: every shipped skill for a full release, every case of each recorded skill. */
@@ -125,17 +184,15 @@ function coverageProblems(sha: string, git: Git, skills: Record<string, { cases?
 }
 
 /** A changed-only record ran every affected skill, and every other skill is byte-identical to its base. */
-function changedProblems(sha: string, base: string, git: Git, changed: string[], recorded: Record<string, string> | undefined, fingerprinter?: Fingerprinter): string[] {
+function changedProblems(sha: string, base: string, git: Git, changed: string[], probeAt: string, fingerprinter?: Fingerprinter): string[] {
   let sel;
   try {
-    sel = selectAffected(git, base, sha, fingerprinter);
+    // Both commits are measured with the record's own probe.
+    sel = selectAffected(git, base, sha, fingerprinter, probeAt);
   } catch (err) {
     return [err instanceof Error ? err.message : String(err)];
   }
   const problems: string[] = [];
-  if (sel.fingerprints && recorded && JSON.stringify(sortKeys(recorded)) !== JSON.stringify(sortKeys(sel.fingerprints))) {
-    problems.push("the record's eval fingerprints are not the commit's");
-  }
   for (const reason of sel.full) problems.push(`${reason}; this needs a full release (artemis release --full), not a changed-only one`);
   if (sel.full.length && sel.note) problems.push(sel.note);
   const ran = new Set(changed);
@@ -174,17 +231,22 @@ function verifyChain(dir: string, sha: string, git: Git, sealedAtHand: SealedAtH
     return { ok: false, problems: [`${sha} is a bootstrap base: a commit accepted without eval results. It never ships on its own; it serves only as the base of a changed-only release.`] };
   }
   const problems = recordProblems(raw, sha);
-  const record = raw as { approval?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; fingerprints?: Record<string, string>; trees?: Record<string, string>; skill_trees?: Record<string, string>; skills?: Record<string, { cases?: Record<string, number> }> };
+  const record = raw as WithPrints & { approval?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; configured_models?: { draft: string; judge: string }; trees?: Record<string, string>; skill_trees?: Record<string, string>; skills?: Record<string, { cases?: Record<string, number> }> };
   if (!record.approval) problems.push(`${sha} is not approved`);
-  problems.push(...treeProblems(sha, git, record.trees), ...skillTreeProblems(sha, git, record.skill_trees));
+  problems.push(...treeProblems(sha, git, record.trees), ...skillTreeProblems(sha, git, record.skill_trees), ...modelProblems(sha, git, record));
+  const prints = fingerprintProblems(sha, git, record, fingerprinter);
+  problems.push(...prints.problems);
+  const notes = [...prints.notes];
   const changed = record.scope === "changed";
   problems.push(...coverageProblems(sha, git, record.skills ?? {}, !changed));
   if (changed && record.base && SHA.test(record.base)) {
-    problems.push(...changedProblems(sha, record.base, git, record.changed_skills ?? [], record.fingerprints, fingerprinter));
-    problems.push(...baseProblems(dir, record.base, git, seen, fingerprinter));
+    problems.push(...changedProblems(sha, record.base, git, record.changed_skills ?? [], record.probe?.commit ?? sha, fingerprinter));
+    const base = baseProblems(dir, record.base, git, seen, fingerprinter);
+    problems.push(...base.problems);
+    notes.push(...base.notes);
   }
   problems.push(...sealedProblems(raw, sha, sealedAtHand));
-  return { ok: problems.length === 0, problems };
+  return verdict(problems, notes);
 }
 
 /**

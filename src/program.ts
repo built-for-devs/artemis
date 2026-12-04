@@ -5,7 +5,7 @@ import { realpathSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import { join, resolve } from "node:path";
 import { Command } from "commander";
-import { DEFAULTS, loadConfig, type ArtemisConfig } from "./config.ts";
+import { loadConfig, loadConfiguredModels, type ArtemisConfig } from "./config.ts";
 import { ConfigError, errorMessage } from "./errors.ts";
 import { formatEvalResult } from "./eval/index.ts";
 import type { AdapterFactory } from "./gateway/index.ts";
@@ -14,7 +14,7 @@ import { packageRoot } from "./paths.ts";
 import { realGit, type Git } from "./release/git.ts";
 import { approve, approveBase, formatStatus, isApproved, readRecord, resolveSha } from "./release/record.ts";
 import { verify, verifyBootstrapBase } from "./release/verify.ts";
-import { release } from "./release/run.ts";
+import { assertCleanTree, release } from "./release/run.ts";
 import { formatPlan } from "./release/plan.ts";
 import { worktreeFingerprinter, type Fingerprinter } from "./release/fingerprint.ts";
 import { prepareRelease } from "./release/prepare.ts";
@@ -109,12 +109,20 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
   let fingerprinterMemo: Fingerprinter | undefined;
   const fingerprinter = (): Fingerprinter => (fingerprinterMemo ??= deps.fingerprinter ?? worktreeFingerprinter(root));
   const config = (): Promise<ArtemisConfig> => (deps.config ?? ((p?: string) => loadConfig(p, env)))(program.opts<{ config?: string }>().config);
+  /** The configured draft and judge models; no model key needed. */
+  const configuredModels = async (): Promise<{ draft: string; judge: string }> => {
+    const path = program.opts<{ config?: string }>().config;
+    if (deps.config) return (await deps.config(path)).models;
+    return loadConfiguredModels(path, env);
+  };
 
   const makeHarness = async (name: HarnessName, fixtures: string, print?: (line: string) => void, onGateway?: boolean, pluginRoot?: string): Promise<Harness> => {
     if (name === "claude-code") {
       if (deps.claudeCode) return deps.claudeCode(print, pluginRoot);
       // A release runs the same draft and judge models the gateway would, so results match what clients run.
-      const models = pluginRoot ? { model: env["ARTEMIS_MODEL_DRAFT"] || DEFAULTS.draft, graderModel: env["ARTEMIS_MODEL_JUDGE"] || DEFAULTS.judge } : {};
+      // The merged config (environment and config file), as the gateway uses.
+      const cfg = pluginRoot ? await configuredModels() : null;
+      const models = cfg ? { model: cfg.draft, graderModel: cfg.judge } : {};
       return claudeCodeHarness({ fixtureDir: fixtures, ...(pluginRoot ? { pluginDir: pluginRoot } : {}), ...(print ? { print } : {}), ...models });
     }
     return gatewayHarness({
@@ -202,7 +210,10 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       if (opts.harness === "auto" && name === "gateway") out("Claude Code is not signed in here, so the gateway runs this release with your model key.");
       if (opts.plan) return;
       if (k < 3) throw new ConfigError("--k must be at least 3 for a release");
+      // Before asking: a dirty tree would stop the run after the question.
+      assertCleanTree(git);
       const harness = await makeHarness(name, defaultFixtures, undefined, false, root);
+      const models = await configuredModels();
       if (!opts.yes && !(await (deps.confirm ?? askOnTerminal)("Run this release? [y/N] "))) {
         out("Stopped. Nothing ran.");
         process.exitCode = 1;
@@ -211,7 +222,8 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       const record = await release({
         git, harness, harnessName: name, skills: prepared.skills, scope: prepared.scope, sealed: sealed!, k, recordsDir, out,
         ...(prepared.base ? { base: prepared.base } : {}), ...(prepared.sealedRun ? { sealedRun: prepared.sealedRun, sealedSample: sample } : {}), ...(opts.force ? { force: true } : {}),
-        ...(prepared.fingerprints ? { fingerprints: prepared.fingerprints } : {}),
+        ...(prepared.fingerprints ? { fingerprints: prepared.fingerprints } : {}), ...(prepared.probe ? { probe: prepared.probe } : {}),
+        configuredModels: { draft: models.draft, judge: models.judge },
       });
       process.exitCode = record.passed ? 0 : 1;
     });
@@ -251,6 +263,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       const cases = sealedPath ? loadSealedCases(sealedPath, git.root()) : undefined;
       const verdict = verify(recordsDir, sha, git, cases ? { ...sealedManifest(cases), cases } : undefined, fingerprinter());
       for (const p of verdict.problems) out(`${sha}: ${p}`);
+      for (const n of verdict.notes ?? []) out(`${sha}: note: ${n}`);
       out(verdict.ok ? `${sha}: verified` : `${sha}: not verified`);
       process.exitCode = verdict.ok ? 0 : 1;
     });
@@ -261,7 +274,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
     .requiredOption("--by <name>", "who approves")
     .option("--force", "replace an existing approval")
     .action((ref: string, opts: { by: string; force?: boolean }) => {
-      const record = approve(recordsDir, ref, { by: opts.by, ...(opts.force ? { force: true } : {}) });
+      const record = approve(recordsDir, ref, { by: opts.by, git: deps.git ?? realGit(root), ...(opts.force ? { force: true } : {}) });
       out(`approved ${record.sha} by ${record.approval?.by}; commit releases/${record.sha}.json`);
     });
 

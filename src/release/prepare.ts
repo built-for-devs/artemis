@@ -2,13 +2,13 @@
 // cases, and the plan with its cost estimate. No model calls; `artemis release --plan` stops here.
 import { ConfigError } from "../errors.ts";
 import type { HarnessName } from "../harness.ts";
-import type { Fingerprinter } from "./fingerprint.ts";
+import type { Fingerprinter, ProbeId } from "./fingerprint.ts";
 import type { Git } from "./git.ts";
 import { isApprovedBase } from "./record.ts";
 import { costPerRun, type ReleasePlan } from "./plan.ts";
 import { findBase, selectAffected } from "./scope.ts";
 import { selectSealed, type SealedCase } from "./sealed.ts";
-import { caseIds } from "./verify.ts";
+import { caseIds, usableBaseProblems } from "./verify.ts";
 
 export interface PrepareInput {
   git: Git;
@@ -42,8 +42,9 @@ export interface Prepared {
   sealedRun?: number[];
   /** Set when no approved base exists, or when the path rule replaced the fingerprints. */
   note?: string;
-  /** HEAD's eval fingerprints, when taken. */
+  /** HEAD's eval fingerprints, when taken, and the probe that took them. */
   fingerprints?: Record<string, string>;
+  probe?: ProbeId;
 }
 
 const NO_BASE = 'No approved base to compare with. Accept a first base with `artemis approve-base <sha> --by "<name>" --reason "<why>"`, or run a full release with --full.';
@@ -53,6 +54,8 @@ function resolveBase(input: PrepareInput, head: string): string | null {
   const sha = input.git.resolve(input.base);
   if (!sha) throw new ConfigError(`--base ${input.base} is not a commit in this clone`);
   if (!isApprovedBase(input.recordsDir, sha)) throw new ConfigError(`--base ${sha} has no approved release record or bootstrap base in releases/`);
+  const chain = usableBaseProblems(input.recordsDir, sha, input.git);
+  if (chain.length) throw new ConfigError(`--base ${sha} cannot serve as a base: ${chain.join("; ")}`);
   return sha;
 }
 
@@ -65,6 +68,7 @@ export function prepareRelease(input: PrepareInput): Prepared {
   let why: Record<string, string[]> = {};
   let skills = input.only ?? input.every;
   let fingerprints: Record<string, string> | undefined;
+  let probe: ProbeId | undefined;
   let compared: ReleasePlan["compared"];
   if (!input.only && !input.full) {
     if (!base) {
@@ -76,12 +80,18 @@ export function prepareRelease(input: PrepareInput): Prepared {
       note = sel.note;
       compared = sel.method;
       fingerprints = sel.fingerprints;
+      probe = sel.probe;
       if (sel.full.length === 0) {
         mode = "changed";
         skills = sel.skills;
         why = sel.why;
       }
     }
+  }
+  // A full release records HEAD's fingerprints too, so a later release can compare with it.
+  if (!input.only && !fingerprints && input.fingerprinter) {
+    const prints = input.fingerprinter(head);
+    if (prints.ok) [fingerprints, probe] = [prints.skills, prints.probe];
   }
   const cases = Object.fromEntries(skills.map((s) => [s, caseIds(input.git, head, s)?.length ?? 0]));
   let sealedRun: number[] | undefined;
@@ -112,5 +122,5 @@ export function prepareRelease(input: PrepareInput): Prepared {
     cost: costPerRun(input.recordsDir),
   };
   const scope = input.only ? input.only : mode === "changed" ? "changed" : "all";
-  return { plan, scope, skills, ...(mode === "changed" && base ? { base } : {}), ...(sealedRun ? { sealedRun } : {}), ...(note ? { note } : {}), ...(fingerprints ? { fingerprints } : {}) };
+  return { plan, scope, skills, ...(mode === "changed" && base ? { base } : {}), ...(sealedRun ? { sealedRun } : {}), ...(note ? { note } : {}), ...(fingerprints ? { fingerprints } : {}), ...(probe ? { probe } : {}) };
 }

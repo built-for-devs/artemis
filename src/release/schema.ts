@@ -17,6 +17,12 @@ export const SkillTreesSchema = z.record(z.string(), z.string().regex(SHA));
 /** Eval fingerprint of every skill at the commit (skill name to sha256). */
 export const FingerprintsSchema = z.record(z.string(), z.string().regex(/^[0-9a-f]{64}$/));
 
+/** The probe that took a record's fingerprints: its version, the sha256 of its files, and the commit they came from. */
+export const ProbeSchema = z.object({ version: z.number().int().positive(), sha256: z.string().regex(/^[0-9a-f]{64}$/), commit: z.string().regex(SHA) });
+
+/** The draft and judge models a release was configured to run. */
+export const ConfiguredModelsSchema = z.object({ draft: z.string().min(1), judge: z.string().min(1) });
+
 /** The fewest runs per case a release accepts. */
 export const MIN_K = 3;
 
@@ -53,8 +59,12 @@ export const ReleaseRecordSchema = z.object({
   trees: TreesSchema,
   /** Per-skill tree ids at `sha`. Required on a changed-only release. */
   skill_trees: SkillTreesSchema.optional(),
-  /** Per-skill eval fingerprints at `sha` (fingerprint-probe.ts), when they could be taken. */
+  /** Per-skill eval fingerprints at `sha` (src/release/probe/), when they could be taken. */
   fingerprints: FingerprintsSchema.optional(),
+  /** The probe that took `fingerprints`. */
+  probe: ProbeSchema.optional(),
+  /** The draft and judge models the release ran with; approve and verify require the defaults at `sha`. */
+  configured_models: ConfiguredModelsSchema.optional(),
   models: z.array(z.string()),
   tokens: z.object({ input: z.number().int().nonnegative(), output: z.number().int().nonnegative() }),
   cost_usd: z.number().nonnegative(),
@@ -79,6 +89,8 @@ export const BootstrapBaseSchema = z.object({
   skill_trees: SkillTreesSchema,
   /** Per-skill eval fingerprints at `sha`, when they could be taken. */
   fingerprints: FingerprintsSchema.optional(),
+  /** The probe that took `fingerprints`. */
+  probe: ProbeSchema.optional(),
   /** Why this commit is accepted without results. */
   reason: z.string().min(1),
   /** Who accepted it, and when. */

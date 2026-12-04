@@ -147,6 +147,15 @@ describe("artemis release, changed-only", () => {
     expect(JSON.parse(readFileSync(join(repo.dir, "releases", `${head}.json`), "utf8")).scope).toBe("all");
   });
 
+  it("--full records the commit's fingerprints and probe, so the record can serve as a base (review M4)", async () => {
+    const { repo, deps } = setup();
+    const probe = { version: 3, sha256: "a".repeat(64), commit: repo.first };
+    const fp = { ...deps, fingerprinter: () => ({ ok: true as const, skills: { alpha: "1".repeat(64), beta: "2".repeat(64), gamma: "3".repeat(64) }, probe }) };
+    expect(await main(["release", "--full", "--yes", "--sealed", sealedFile(["alpha"])], fp)).toBe(0);
+    const record = JSON.parse(readFileSync(join(repo.dir, "releases", `${repo.first}.json`), "utf8"));
+    expect(record).toMatchObject({ scope: "all", fingerprints: { alpha: "1".repeat(64) }, probe });
+  });
+
   it("refuses --base that is not approved, and a bad --sealed-sample", async () => {
     const { repo, lines, deps } = setup();
     repo.commit({ "skills/beta/SKILL.md": skill("beta", "none", "2") });

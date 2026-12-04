@@ -122,13 +122,35 @@ export function merge(base: Record<string, unknown>, over: Record<string, unknow
   return out;
 }
 
-/** Loads the environment config, with artemis.config.ts (or the file named) merged over it when present. */
-export async function loadConfig(explicit?: string, env: Env = process.env): Promise<ArtemisConfig> {
+/** The environment config with artemis.config.ts (or the file named) merged over it, not yet checked. */
+async function loadRawConfig(explicit: string | undefined, env: Env): Promise<Record<string, unknown>> {
   const base = configFromEnv(env);
   const file = explicit ? resolve(explicit) : resolve(process.cwd(), "artemis.config.ts");
   if (explicit && !existsSync(file)) throw new ConfigError(`config file ${file} not found`);
-  if (!existsSync(file)) return parseConfig(base);
+  if (!existsSync(file)) return base;
   const mod = (await import(pathToFileURL(file).href)) as { default?: unknown };
   if (!isObject(mod.default)) throw new ConfigError(`${file} has no default export`);
-  return parseConfig(merge(base, mod.default));
+  return merge(base, mod.default);
+}
+
+/** Loads the environment config, with artemis.config.ts (or the file named) merged over it when present. */
+export async function loadConfig(explicit?: string, env: Env = process.env): Promise<ArtemisConfig> {
+  return parseConfig(await loadRawConfig(explicit, env));
+}
+
+const TierModelsSchema = z.object({
+  draft: z.string().min(1).default(DEFAULTS.draft),
+  judge: z.string().min(1).default(DEFAULTS.judge),
+});
+
+/**
+ * The draft and judge models of the merged config, without needing a model key: a Claude Code
+ * run uses its own sign-in, but the same models the gateway would.
+ */
+export async function loadConfiguredModels(explicit?: string, env: Env = process.env): Promise<{ draft: string; judge: string }> {
+  const raw = await loadRawConfig(explicit, env);
+  const models = isObject(raw["models"]) ? raw["models"] : {};
+  const parsed = TierModelsSchema.safeParse({ draft: models["draft"], judge: models["judge"] });
+  if (!parsed.success) throw new ConfigError(`artemis config is invalid: models.draft and models.judge must be model ids`);
+  return parsed.data;
 }

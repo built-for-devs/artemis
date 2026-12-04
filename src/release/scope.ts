@@ -2,43 +2,90 @@
 // approved base:
 // - skills whose folder changed, or that are new;
 // - skills that use an adapter that changed;
-// - skills whose eval fingerprint changed: what their evals send (the system prompt with the
-//   conventions, the tool definitions, the case prompts, the grader's prompt, the model ids), the
-//   fixture data they read, what each of their tools returns for fixed inputs, and how the agent
-//   loop and the grading decide a run. See fingerprint-probe.ts.
-// The little code the probe cannot run is listed below; a change to it runs every skill (a full
-// release). When a commit cannot be fingerprinted, the coarser path rule
-// applies instead and the plan says so.
+// - skills whose eval fingerprint changed (src/release/probe/): what their evals send and are
+//   given on both harnesses, what their tools return for fixed inputs, the rubrics and template
+//   they can observe, and how the agent loop and the grading decide a run.
+// What the probe cannot run is listed in AFTER_PROMPT_CODE; a change to it runs every skill (a
+// full release). When a commit cannot be fingerprinted, the coarser path rule applies instead and
+// the plan says so.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ConfigError } from "../errors.ts";
-import type { Fingerprinter } from "./fingerprint.ts";
+import type { Fingerprinter, ProbeId } from "./fingerprint.ts";
 import type { Git } from "./git.ts";
 import { recordProblems } from "./rules.ts";
 import { isBootstrapBase } from "./schema.ts";
+import { usableBaseProblems } from "./verify.ts";
+
+/** What a change to an AFTER_PROMPT_CODE entry is compared on: the whole file, or a part of it. */
+type Compare = (before: string | null, after: string | null) => boolean;
+
+const parseJson = (text: string | null): Record<string, unknown> => {
+  try {
+    return text ? (JSON.parse(text) as Record<string, unknown>) : {};
+  } catch {
+    return { unparsable: text };
+  }
+};
+const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
+/** The runtime dependencies in package.json; its version and scripts change no eval. */
+const dependencies: Compare = (a, b) => {
+  const pick = (t: string | null) => {
+    const j = parseJson(t);
+    return { dependencies: j["dependencies"], overrides: j["overrides"], type: j["type"], engines: j["engines"] };
+  };
+  return !same(pick(a), pick(b));
+};
+
+/** Every locked package except the root entry, whose version moves with each release. */
+const lockedPackages: Compare = (a, b) => {
+  const pick = (t: string | null) => {
+    const packages = { ...((parseJson(t)["packages"] ?? {}) as Record<string, unknown>) };
+    delete packages[""];
+    return packages;
+  };
+  return !same(pick(a), pick(b));
+};
+
+/** The spend caps in src/config.ts DEFAULTS; the model ids there reach the fingerprint. */
+const spendDefaults: Compare = (a, b) => {
+  const pick = (t: string | null) => ["perJobUsd", "perDayUsd"].map((k) => (t ? (new RegExp(`\\b${k}:\\s*([0-9.]+)`).exec(t)?.[1] ?? null) : null));
+  return !same(pick(a), pick(b));
+};
 
 /**
- * Code that changes eval results and that the fingerprint probe cannot run, so any change here
- * runs every skill. A path ending in "/" is a folder; any other path also matches files that
- * start with it. Markdown never counts.
+ * What changes eval results and the fingerprint probe cannot run, so any change here runs every
+ * skill. A path ending in "/" is a folder; any other path also matches files that start with it.
+ * Markdown never counts. `compare` narrows a file to the part that matters.
  *
  * Not listed, because the probe runs it: the agent loop (src/runner/loop.ts), the tool runner and
- * its handlers (src/runner/tools.ts), the fake Quiver and the Quiver client it is reached through
- * (src/eval/fake-quiver*, src/quiver/), grading and pass/fail (src/eval/), reading the grader's
- * reply (src/util/json.ts) and the skill loader (src/skills/loader.ts).
+ * its handlers (src/runner/tools.ts), every fake-Quiver tool (src/eval/fake-quiver*), how the
+ * Claude Code workspace is built (src/eval/fake-quiver-workspace.ts), the Quiver client
+ * (src/quiver/), grading and pass/fail (src/eval/), reading the grader's reply (src/util/json.ts)
+ * and the skill loader (src/skills/loader.ts).
  */
-export const AFTER_PROMPT_CODE: readonly { path: string; why: string }[] = [
+export const AFTER_PROMPT_CODE: readonly { path: string; why: string; compare?: Compare }[] = [
   // Retries, backoff and spend caps act only on model errors and real costs; the probe's scripted
   // adapter never fails and costs nothing.
   { path: "src/gateway/index.ts", why: "the gateway's retries and spend caps" },
+  // Prices turn tokens into the cost the spend caps stop a run at.
+  { path: "src/gateway/prices.ts", why: "the model prices behind the spend caps" },
+  // The default spend caps can stop a run part-way.
+  { path: "src/config.ts", why: "the default spend caps", compare: spendDefaults },
   // Turns each request into a provider SDK call. The probe replaces the providers, and their SDKs
   // would reach the network.
   { path: "src/gateway/providers/", why: "the gateway's provider requests" },
   // Picks the harness and its options for a release; the probe calls evalSkill directly.
   { path: "src/harness.ts", why: "the harness setup" },
-  // The Claude Code harness builds its own prompts and tool servers for the claude CLI, which the
-  // probe does not run.
+  // The Claude Code harness's CLI flags, stdio servers, stream parsing and grader call need the
+  // claude CLI, which the probe does not run. (Its workspace building is probed.)
   { path: "scripts/claude-code-eval/", why: "the Claude Code harness" },
+  // `claude --plugin-dir` loads the plugin from this manifest.
+  { path: ".claude-plugin/plugin.json", why: "the plugin manifest Claude Code loads" },
+  // A dependency bump can change the MCP SDK, zod schemas and error text the evals see.
+  { path: "package.json", why: "the runtime dependencies", compare: dependencies },
+  { path: "package-lock.json", why: "the locked dependencies", compare: lockedPackages },
 ];
 
 /** The path rule, used only when a commit cannot be fingerprinted. `code` inputs ignore Markdown and the release CLI. */
@@ -71,8 +118,9 @@ export interface Selection {
   method: "fingerprint" | "paths";
   /** Why the path rule was used, for the plan. */
   note?: string;
-  /** Head's fingerprints, when taken. */
+  /** Head's fingerprints, when taken, and the probe that took them. */
   fingerprints?: Record<string, string>;
+  probe?: ProbeId;
 }
 
 function filesOrThrow(git: Git, rev: string, path: string): Record<string, string> {
@@ -119,17 +167,13 @@ export function adapterCategory(adapterMd: string | null): string | null {
 
 const listed = (files: string[]): string => `${files.slice(0, 3).join(", ")}${files.length > 3 ? `, and ${files.length - 3} more` : ""}`;
 
-/** Changes to code the fingerprint cannot see, grouped by what the code does. */
+/** Changes to what the fingerprint cannot see, grouped by what it does. */
 function afterPromptReasons(git: Git, base: string, head: string): string[] {
-  const matches = (p: string, path: string): boolean => !p.endsWith(".md") && p.startsWith(path);
-  const changed = [
-    ...changedFiles(git.blobs(base, "src") ?? {}, git.blobs(head, "src") ?? {}, () => true),
-    ...changedFiles(git.blobs(base, "scripts/claude-code-eval") ?? {}, git.blobs(head, "scripts/claude-code-eval") ?? {}, () => true),
-  ];
   const byWhy = new Map<string, string[]>();
-  for (const p of changed) {
-    const hit = AFTER_PROMPT_CODE.find((c) => matches(p, c.path));
-    if (hit) byWhy.set(hit.why, [...(byWhy.get(hit.why) ?? []), p]);
+  for (const entry of AFTER_PROMPT_CODE) {
+    const changed = changedFiles(git.blobs(base, entry.path) ?? {}, git.blobs(head, entry.path) ?? {}, (p) => !p.endsWith(".md") && p.startsWith(entry.path));
+    const real = entry.compare ? changed.filter((p) => entry.compare!(git.show(base, p), git.show(head, p))) : changed;
+    if (real.length) byWhy.set(entry.why, [...(byWhy.get(entry.why) ?? []), ...real]);
   }
   return [...byWhy].map(([why, files]) => `${why} changed (${listed(files)}), which the eval fingerprint cannot check`);
 }
@@ -148,14 +192,14 @@ function pathRuleReasons(git: Git, base: string, head: string): string[] {
   return reasons;
 }
 
-function fingerprintBoth(fingerprinter: Fingerprinter | undefined, base: string, head: string): { before: Record<string, string>; after: Record<string, string> } | { note: string } {
+function fingerprintBoth(fingerprinter: Fingerprinter | undefined, base: string, head: string, probeAt: string | undefined): { before: Record<string, string>; after: Record<string, string>; probe: ProbeId } | { note: string } {
   const fallback = "Using the path rule instead: a change to src/, the conventions, the skill template or the fixtures runs every skill.";
   if (!fingerprinter) return { note: `No eval fingerprints were taken. ${fallback}` };
-  const before = fingerprinter(base);
+  const before = fingerprinter(base, probeAt);
   if (!before.ok) return { note: `Could not fingerprint base ${base.slice(0, 7)} (${before.reason}). ${fallback}` };
-  const after = fingerprinter(head);
+  const after = fingerprinter(head, probeAt);
   if (!after.ok) return { note: `Could not fingerprint ${head.slice(0, 7)} (${after.reason}). ${fallback}` };
-  return { before: before.skills, after: after.skills };
+  return { before: before.skills, after: after.skills, probe: after.probe };
 }
 
 /**
@@ -163,12 +207,12 @@ function fingerprintBoth(fingerprinter: Fingerprinter | undefined, base: string,
  * all. With a fingerprinter it compares what each skill's evals send; without one, or when a
  * commit cannot be fingerprinted, it falls back to the path rule.
  */
-export function selectAffected(git: Git, base: string, head: string, fingerprinter?: Fingerprinter): Selection {
+export function selectAffected(git: Git, base: string, head: string, fingerprinter?: Fingerprinter, probeAt?: string): Selection {
   const skillMaps = [filesOrThrow(git, base, "skills"), filesOrThrow(git, head, "skills")] as const;
   const adapterMaps = [git.blobs(base, "adapters") ?? {}, git.blobs(head, "adapters") ?? {}] as const;
   const [skillsBefore, skillsAfter] = skillMaps.map((m) => folders(m, "skills")) as [ReturnType<typeof folders>, ReturnType<typeof folders>];
   const [adaptersBefore, adaptersAfter] = adapterMaps.map((m) => folders(m, "adapters")) as [ReturnType<typeof folders>, ReturnType<typeof folders>];
-  const prints = fingerprintBoth(fingerprinter, base, head);
+  const prints = fingerprintBoth(fingerprinter, base, head, probeAt);
   const byPrint = "before" in prints;
   const full = byPrint ? afterPromptReasons(git, base, head) : pathRuleReasons(git, base, head);
   if (!byPrint) {
@@ -215,7 +259,7 @@ export function selectAffected(git: Git, base: string, head: string, fingerprint
     why,
     all,
     method: byPrint ? "fingerprint" : "paths",
-    ...(byPrint ? { fingerprints: prints.after } : { note: prints.note }),
+    ...(byPrint ? { fingerprints: prints.after, probe: prints.probe } : { note: prints.note }),
   };
 }
 
@@ -240,6 +284,9 @@ export function findBase(recordsDir: string, git: Git, head: string): string | n
     if (!isBootstrapBase(raw) && (raw as { passed?: unknown }).passed !== true) continue;
     const distance = git.distance(sha, head);
     if (distance === null) continue;
+    if (best && distance >= best.distance) continue;
+    // Its trees must match its commit and its own base chain must hold.
+    if (usableBaseProblems(recordsDir, sha, git).length) continue;
     if (!best || distance < best.distance) best = { sha, distance };
   }
   return best?.sha ?? null;
