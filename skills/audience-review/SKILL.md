@@ -45,7 +45,7 @@ Load `references/method.md` for the comparison table, the sample rules and the p
 - **Deliverable.** Follows `references/audience-review-template.md`, every section in order and within its word range. Match the specificity of `references/example-ferrolane.md`, not its lengths or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Audience review: <audience or all> <YYYY-MM-DD>", skill_used: "artemis:audience-review", tags: ["artemis", "audience-review", "<audience slug>"])`. Same-day rerun: `update_artifact`.
 - **Score.** Against the rubric, routed by conventions section 6.
-- **Ends with.** One `yes_no` decision: "Propose these <n> revisions to the <audience> audience?", with the score, the biggest reason and the evidence link. A yes calls `propose_context_update`; a person approves in Quiver. In an agent run the key cannot propose, so the proposed wording stays in section 6 of the artifact and a person carries the yes out in a session. When nothing needs revising, the run ends with the line `audience-review: nothing new (threshold 30 records, 30 percent drift).` and no artifact.
+- **Ends with.** One `yes_no` decision: "Propose these <n> revisions to the <audience> audience?", with the score, the biggest reason and the evidence link. A yes calls `propose_context_update`; a person approves in Quiver. In an agent run without `propose_context_update` (an agent job has it only with the propose permission), the proposed wording stays in section 6 of the artifact and a person carries the yes out in a session. When nothing needs revising, the run ends with the line `audience-review: nothing new (threshold 30 records, 30 percent drift).` and no artifact.
 
 ## Pitfalls
 

@@ -10,6 +10,7 @@ metadata:
   artemis-output-type: "context-proposal"
   artemis-public: "false"
   artemis-decision: "yes_no"
+  artemis-quiver-tools: "get_context, get_context_history, list_proposals, get_research_entry, list_quotes, recall, get_rubric, propose_context_update, save_research_entry, create_decision"
 ---
 
 # Context proposal
@@ -41,15 +42,15 @@ The op shapes, item shapes and field table are in `references/method.md`.
 5. **Write the rationale.** At most 1,000 characters. Cite the evidence by id or URL, say what it shows, and for a correction say what is wrong with the current text in `what_is_wrong`. Set `source_note` to what triggered it ("customer call with Haldane Freight 2026-11-20").
 6. **Score.** Against the rubric, routed by conventions section 6, using the summary from `references/context-proposal-template.md`. Below `low`, redraft once against the lowest dimension; still low, show the score and the reason with the decision.
 7. **Ask, then submit.** Show the summary and ask the decision question as the last line of the session, and nothing else after it. Anything uncertain (the exact quote wording, which entry it came from) is stated in the summary as an assumption with the recommended reading, never as a separate open question. On yes, call `propose_context_update(proposals: [...], source_note)`. Tell the person it waits on the Context page in Quiver.
-8. **In the agent.** The agent's key cannot propose context. The evidence is what the agent run passed (for example "support-digest found three tickets complaining that real-time is misleading", with ticket ids when given); never stop to ask for more. Save the proposed change as a research entry with `save_research_entry` (title `Proposed context change: <field>`, `source_type` from the evidence, the exact `propose_context_update` payload as JSON in `raw_notes`), then `create_decision` of type `yes_no`: "Propose this change to <field> in Quiver context?", with `action: { "skill": "context-proposal", "params": { "research_entry_id": "<id>" } }`. A person answers it in `/artemis:decisions`, which runs this skill in their session to submit the proposal with their key.
+8. **In the agent.** The evidence is what the agent run passed (for example "support-digest found three tickets complaining that real-time is misleading", with ticket ids when given); never stop to ask for more. An agent key may propose but never apply. When the run has `propose_context_update` (an agent job gets it only with the propose permission), call it with the final proposal from steps 1 to 6 (scored in step 6, redrafted once if low; never a draft that has not been scored) and no submit question: it creates a pending proposal attributed to the agent, which a person accepts or rejects on the Context page in Quiver. When the run doesn't have it, save the proposed change as a research entry with `save_research_entry` (title `Proposed context change: <field>`, `source_type` from the evidence, the exact `propose_context_update` payload as JSON in `raw_notes`), then `create_decision` of type `yes_no`: "Propose this change to <field> in Quiver context?", with `action: { "skill": "context-proposal", "params": { "research_entry_id": "<id>" } }`. A person answers it in `/artemis:decisions`, which runs this skill in their session to submit the proposal with their key. On that carry-out, the payload is the JSON in the research entry named by `params.research_entry_id`, or `params.payload` itself when the decision carries it (product-sync raises those); submit it unchanged unless the person edits it.
 9. **When called by another skill.** Run steps 1 to 7 with the calling skill's evidence. The calling skill names itself in `source_note`.
 
 ## Output
 
 - **Deliverable.** The proposal summary printed in the session, following `references/context-proposal-template.md`. Match the specificity of `references/example-cinderlane.md`, not its fields or evidence.
-- **Becomes.** A pending context proposal via `propose_context_update`. In the agent: a research entry via `save_research_entry` plus a `yes_no` decision via `create_decision`. No artifact.
+- **Becomes.** A pending context proposal via `propose_context_update`, in a session or in an agent run that has the tool. In an agent run without it: a research entry via `save_research_entry` plus a `yes_no` decision via `create_decision`. No artifact.
 - **Score.** Against the rubric (`output_type: context-proposal`), routed by conventions section 6.
-- **Unattended runs (conventions 11a).** Never end on questions. In the agent, the run always ends with the `save_research_entry` call and the `create_decision` call in step 8, whatever is uncertain; uncertainty goes in the decision's `summary`.
+- **Unattended runs (conventions 11a).** Never end on questions. In the agent, the run always ends with step 8: the `propose_context_update` call when the run has it, else the `save_research_entry` call and the `create_decision` call, whatever is uncertain; uncertainty goes in the proposal's rationale or the decision's `summary`.
 - **Ends with.** One `yes_no` decision, asked in the session: "Submit this proposal to <field> for approval in Quiver?" with the score and the evidence link. The approval of the change itself happens in Quiver's UI, by a person.
 
 ## Pitfalls
@@ -70,3 +71,4 @@ The op shapes, item shapes and field table are in `references/method.md`.
 - `artemis:memory`: where working preferences go instead.
 - `artemis:research-ingest`: turns a call or document into the research entry a proposal cites.
 - `artemis:decisions`: carries out an agent-raised context change in a person's session.
+- `artemis:product-sync`: finds the changes a product repo's README, docs and releases call for.

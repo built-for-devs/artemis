@@ -1,0 +1,6 @@
+{
+  "_note": "An agent run (agent key, no person) with nothing new in the repo.",
+  "settings": {
+    "agentKey": true
+  }
+}
