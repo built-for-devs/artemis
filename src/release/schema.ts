@@ -20,6 +20,12 @@ export const FingerprintsSchema = z.record(z.string(), z.string().regex(/^[0-9a-
 /** The probe that took a record's fingerprints: its version, the sha256 of its files, and the commit they came from. */
 export const ProbeSchema = z.object({ version: z.number().int().positive(), sha256: z.string().regex(/^[0-9a-f]{64}$/), commit: z.string().regex(SHA) });
 
+/**
+ * The oldest probe whose fingerprints a record may carry. Raise it (to PROBE_VERSION in
+ * src/release/probe/run.ts) when an older probe missed something that matters.
+ */
+export const MIN_PROBE_VERSION = 3;
+
 /** The draft and judge models a release was configured to run. */
 export const ConfiguredModelsSchema = z.object({ draft: z.string().min(1), judge: z.string().min(1) });
 

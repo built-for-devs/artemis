@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { Harness } from "../src/harness.ts";
 import { main, type ProgramDeps } from "../src/program.ts";
 import { DEFAULT_COST_PER_RUN } from "../src/release/plan.ts";
-import { skill, makeRepo, type TestRepo } from "./release-repo.ts";
+import { skill, makeRepo, stubFingerprinter, type TestRepo } from "./release-repo.ts";
 
 /** Passes every case; reads a skill's own eval ids from the repo at HEAD. */
 function fakeClaudeCode(repo: TestRepo, calls: string[]): Harness {
@@ -31,8 +31,9 @@ function setup(over: Partial<ProgramDeps> = {}) {
     detectClaude: () => ({ signedIn: true, planBilling: true }),
     claudeCode: () => fakeClaudeCode(repo, calls),
     confirm: async (q) => (asked.push(q), true),
-    // These repos hold no eval code, so the path rule decides (tests/release-fingerprint.test.ts covers fingerprints).
-    fingerprinter: () => ({ ok: false, reason: "no eval code in this test repo" }),
+    // These repos hold no probe: a stub fingerprints each skill by its folder
+    // (tests/release-fingerprint.test.ts runs the real probe).
+    fingerprinter: stubFingerprinter(repo),
     ...over,
   };
   return { repo, lines, calls, asked, deps };
@@ -59,10 +60,10 @@ describe("artemis approve-base and release --plan", () => {
     lines.length = 0;
     expect(await main(["release", "--plan"], deps)).toBe(0);
     expect(lines).toEqual([
-      `Could not fingerprint base ${repo.first.slice(0, 7)} (no eval code in this test repo). Using the path rule instead: a change to src/, the conventions, the skill template or the fixtures runs every skill.`,
       `Release plan for ${head.slice(0, 7)}, compared with base ${repo.first.slice(0, 7)}.`,
+      "Compared by eval fingerprint: what each skill's evals send, what their tools return, and how runs are graded.",
       "Changed-only release: 1 of 3 skills.",
-      "  beta: its folder changed",
+      "  beta: its folder changed; its eval fingerprint changed",
       "Eval cases: 1 x k=3 = 3 runs.",
       "Sealed cases: not counted here (no sealed set at hand).",
       `Total: 3 runs. Estimated cost: ${per(3)} (from the default per-case estimate; no release receipts yet).`,
@@ -86,7 +87,10 @@ describe("artemis approve-base and release --plan", () => {
     await main(["approve-base", repo.first, "--by", "Tessa", "--reason", "first base"], deps);
     repo.commit({ "skills/conventions/SKILL.md": skill("conventions", "none", "2") });
     lines.length = 0;
-    expect(await main(["release", "--plan"], deps)).toBe(0);
+    // When the commits cannot be fingerprinted, the path rule decides.
+    const noProbe = { ...deps, fingerprinter: () => ({ ok: false as const, reason: "no probe here" }) };
+    expect(await main(["release", "--plan"], noProbe)).toBe(0);
+    expect(lines[0]).toMatch(/^Could not fingerprint base [0-9a-f]{7} \(no probe here\)\. Using the path rule instead/);
     expect(lines).toContain("Full release: every skill runs (3 skills).");
     expect(lines).toContain("  - the conventions (skills/conventions/) changed: skills/conventions/SKILL.md");
     expect(lines).toContain("Eval cases: 6 x k=3 = 18 runs.");

@@ -1,9 +1,23 @@
 // The rules a committed record must meet. Shared by `artemis verify`, isApproved and
 // scripts/check.mjs, so a record that breaks the two-key rule fails the structural checks too.
-import { BootstrapBaseSchema, isBootstrapBase, MIN_K, ReleaseRecordSchema, type ReleaseRecord } from "./schema.ts";
+import { BootstrapBaseSchema, isBootstrapBase, MIN_K, MIN_PROBE_VERSION, ReleaseRecordSchema, type ReleaseRecord } from "./schema.ts";
 
 type Issues = { issues: { path: PropertyKey[]; message: string }[] };
 const fieldProblems = (error: Issues): string[] => error.issues.map((i) => `record field ${i.path.map(String).join(".") || "(root)"}: ${i.message}`);
+
+/**
+ * Fingerprints and the probe that took them come together. A changed-only record and a bootstrap
+ * base need both: verify can trust a comparison only with the probe named.
+ */
+function probeRuleProblems(r: { fingerprints?: unknown; probe?: { version: number } }, needed: string | null): string[] {
+  const problems: string[] = [];
+  if (needed && !r.fingerprints) problems.push(`${needed}, but the record has no fingerprints`);
+  if (needed && !r.probe) problems.push(`${needed}, but the record names no probe`);
+  if (!needed && r.fingerprints && !r.probe) problems.push("the record has fingerprints, but no probe");
+  if (!needed && r.probe && !r.fingerprints) problems.push("the record names a probe, but no fingerprints");
+  if (r.probe && r.probe.version < MIN_PROBE_VERSION) problems.push(`probe version ${r.probe.version} is below the minimum, ${MIN_PROBE_VERSION}`);
+  return problems;
+}
 
 /** Every way a bootstrap base breaks the rules; empty when it holds. */
 function bootstrapProblems(raw: unknown, fileSha?: string): string[] {
@@ -15,6 +29,7 @@ function bootstrapProblems(raw: unknown, fileSha?: string): string[] {
   if (!r.approval.by.trim()) problems.push("bootstrap base has no name in approval.by");
   if (!r.reason.trim()) problems.push("bootstrap base has no reason");
   if (r.approval.sha !== r.sha) problems.push(`approval names sha ${r.approval.sha}, not the record's ${r.sha}`);
+  problems.push(...probeRuleProblems(r, "it is a bootstrap base"));
   return problems;
 }
 
@@ -89,6 +104,8 @@ export function recordProblems(raw: unknown, fileSha?: string): string[] {
   const problems: string[] = [];
   if (fileSha !== undefined && r.sha !== fileSha) problems.push(`record sha ${r.sha} does not match its file name ${fileSha}`);
   problems.push(...scopeProblems(r));
+  problems.push(...probeRuleProblems(r, r.scope === "changed" ? 'scope is "changed"' : null));
+  if (!r.configured_models) problems.push(`the record names no configured_models for its ${r.harness} run`);
   if (r.passed) problems.push(...passedProblems(r));
   if (r.approval) {
     if (!r.passed) problems.push("approved, but the check did not pass");

@@ -7,10 +7,12 @@ import { describe, expect, it } from "vitest";
 import { EVALUATED } from "../src/release/git.ts";
 import { permissionFlag, worktreeFingerprinter } from "../src/release/fingerprint.ts";
 import { approve, approveBase, writeRecord, type ReleaseRecordInput } from "../src/release/record.ts";
+import { recordProblems } from "../src/release/rules.ts";
+import { MIN_PROBE_VERSION } from "../src/release/schema.ts";
 import { findBase, skillTrees } from "../src/release/scope.ts";
 import { verify } from "../src/release/verify.ts";
 import { fixedNow } from "./helpers.ts";
-import { makeRepo, skill, type TestRepo } from "./release-repo.ts";
+import { makeRepo, markMain, skill, STUB_PROBE_SHA256, stubFingerprinter, type TestRepo } from "./release-repo.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 const by = { by: "Tessa", reason: "Quiver already pins this commit", now: fixedNow("2026-12-04T10:00:00.000Z") };
@@ -26,6 +28,7 @@ function fullRecord(repo: TestRepo, sha: string, over: Partial<ReleaseRecordInpu
     scope: "all",
     trees,
     skill_trees: skillTrees(repo.git, sha),
+    configured_models: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" },
     models: ["m"],
     tokens: { input: 1, output: 1 },
     cost_usd: 1,
@@ -57,7 +60,7 @@ describe("a forced write over a bootstrap base (review M3)", () => {
   it("is refused, so --force cannot erase the base's approval", () => {
     const repo = makeRepo();
     const dir = join(repo.dir, "releases");
-    approveBase(dir, repo.git, repo.first, by);
+    approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo) });
     expect(() => writeRecord(dir, fullRecord(repo, repo.first), { force: true })).toThrow(/bootstrap base.*even with --force/);
     expect(JSON.parse(readFileSync(join(dir, `${repo.first}.json`), "utf8")).kind).toBe("bootstrap-base");
   });
@@ -109,7 +112,7 @@ describe("base-chain checks (review LOW)", () => {
   function brokenBase(): { repo: TestRepo & { first: string }; dir: string; head: string } {
     const repo = makeRepo();
     const dir = join(repo.dir, "releases");
-    approveBase(dir, repo.git, repo.first, by);
+    approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo) });
     const file = join(dir, `${repo.first}.json`);
     const raw = JSON.parse(readFileSync(file, "utf8"));
     writeFileSync(file, JSON.stringify({ ...raw, skill_trees: { ...raw.skill_trees, beta: "9".repeat(40) } }));
@@ -127,5 +130,84 @@ describe("base-chain checks (review LOW)", () => {
     const trees = Object.fromEntries(EVALUATED.map((p) => [p, repo.git.tree(head, p)!])) as ReleaseRecordInput["trees"];
     writeRecord(dir, { ...fullRecord(repo, head), trees, scope: "changed", base: repo.first, changed_skills: ["beta"], skills: { beta: { passed: true, cases: { "1": 3 } } }, sealed: { count: 1, cases: { "1": 3 }, passed: true, manifest_sha256: "e".repeat(64), run: [1], sample: 0 } });
     expect(() => approve(dir, head, { by: "Tessa", git: repo.git })).toThrow(/base [0-9a-f]{7}: .*skills\/beta tree/);
+  });
+});
+
+describe("probe and configured models are required (re-review MEDIUM)", () => {
+  const probe = (commit: string, version = MIN_PROBE_VERSION) => ({ version, sha256: STUB_PROBE_SHA256, commit });
+  const models = { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" };
+
+  it("a record with fingerprints, a changed-only record and a bootstrap base must name their probe", () => {
+    const repo = makeRepo();
+    const fp = stubFingerprinter(repo);
+    const prints = (fp(repo.first) as { skills: Record<string, string> }).skills;
+    const full = fullRecord(repo, repo.first, { configured_models: models, fingerprints: prints });
+    expect(recordProblems(full, repo.first).join()).toMatch(/fingerprints, but no probe/);
+    expect(recordProblems({ ...full, probe: probe(repo.first) }, repo.first)).toEqual([]);
+    expect(recordProblems({ ...full, fingerprints: undefined, probe: probe(repo.first) }, repo.first).join()).toMatch(/a probe, but no fingerprints/);
+    const changed = { ...full, fingerprints: undefined, scope: "changed", base: "b".repeat(40), changed_skills: [], skills: {}, sealed: { count: 1, cases: { "1": 3 }, passed: true, manifest_sha256: "e".repeat(64), run: [1], sample: 0 } };
+    expect(recordProblems(changed, repo.first).join()).toMatch(/changed.*no fingerprints/);
+    const base = { kind: "bootstrap-base", sha: repo.first, created_at: "x", trees: full.trees, skill_trees: full.skill_trees, reason: "r", approval: { sha: repo.first, by: "T", at: "x" } };
+    expect(recordProblems(base, repo.first).join()).toMatch(/bootstrap base.*no fingerprints/);
+  });
+
+  it("a release record must name the models it ran", () => {
+    const repo = makeRepo();
+    expect(recordProblems(fullRecord(repo, repo.first, { configured_models: undefined }), repo.first).join()).toMatch(/configured_models/);
+  });
+
+  it("a probe below MIN_PROBE_VERSION is refused", async () => {
+    const { PROBE_VERSION } = await import("../src/release/probe/run.ts");
+    expect(MIN_PROBE_VERSION).toBe(PROBE_VERSION);
+    const repo = makeRepo();
+    const prints = (stubFingerprinter(repo)(repo.first) as { skills: Record<string, string> }).skills;
+    const old = fullRecord(repo, repo.first, { configured_models: models, fingerprints: prints, probe: probe(repo.first, MIN_PROBE_VERSION - 1) });
+    expect(recordProblems(old, repo.first).join()).toMatch(/probe version 2 is below the minimum, 3/);
+  });
+
+  it("verify needs the probe commit to be the record's sha or on origin/main, and in the clone", () => {
+    const repo = makeRepo();
+    const dir = join(repo.dir, "releases");
+    const fp = stubFingerprinter(repo);
+    const side = repo.commit({ "README.md": "side\n" });
+    const head = repo.commit({ "README.md": "head\n" });
+    const prints = (fp(head) as { skills: Record<string, string> }).skills;
+    const record = (commit: string) => fullRecord(repo, head, { configured_models: models, fingerprints: prints, probe: probe(commit), approval: { sha: head, by: "Tessa", at: "x" } });
+    writeRecord(dir, record(head));
+    expect(verify(dir, head, repo.git, undefined, fp)).toEqual({ ok: true, problems: [] });
+    writeRecord(dir, record(side), { force: true });
+    expect(verify(dir, head, repo.git, undefined, fp).problems.join()).toMatch(/probe commit [0-9a-f]{7} is neither the record's own commit nor on origin\/main/);
+    markMain(repo, side);
+    expect(verify(dir, head, repo.git, undefined, fp)).toEqual({ ok: true, problems: [] });
+    writeRecord(dir, record("c".repeat(40)), { force: true });
+    expect(verify(dir, head, repo.git, undefined, fp).problems.join()).toMatch(/probe commit ccccccc is not in this clone/);
+  });
+
+  it("approve-base refuses without fingerprints, or with a probe off origin/main", () => {
+    const repo = makeRepo();
+    const dir = join(repo.dir, "releases");
+    const later = repo.commit({ "README.md": "later\n" });
+    expect(() => approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: () => ({ ok: false, reason: "node_modules is missing; run npm ci" }) })).toThrow(/could not take its eval fingerprints: node_modules is missing/);
+    expect(() => approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo) })).toThrow(/run approve-base from a commit on origin\/main/);
+    markMain(repo, later);
+    expect(approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo) }).probe?.commit).toBe(later);
+  });
+});
+
+describe("the probe has no network (re-review)", () => {
+  it("fetch, sockets and DNS throw once the guard is loaded", () => {
+    const script = `
+      await import(${JSON.stringify(join(ROOT, "src", "release", "probe", "no-network.ts"))});
+      const net = await import("node:net"); const dns = await import("node:dns"); const https = await import("node:https");
+      const out = [];
+      try { await fetch("https://example.com"); out.push("fetch ran"); } catch (e) { out.push(e.message); }
+      for (const [name, f] of [["net.connect", () => net.connect(443, "example.com")], ["net.createConnection", () => net.createConnection(443, "example.com")], ["https.request", () => https.request("https://example.com")], ["dns.lookup", () => dns.lookup("example.com", () => {})]]) {
+        try { f(); out.push(name + " ran"); } catch (e) { out.push(e.message); }
+      }
+      console.log(JSON.stringify(out));`;
+    const out = execFileSync(process.execPath, ["--experimental-strip-types", "--disable-warning=ExperimentalWarning", "--input-type=module", "-e", script], { encoding: "utf8" });
+    const lines = JSON.parse(out.trim()) as string[];
+    expect(lines).toHaveLength(5);
+    for (const l of lines) expect(l).toMatch(/the fingerprint probe has no network/);
   });
 });

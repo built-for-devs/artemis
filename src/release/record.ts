@@ -8,7 +8,7 @@ import type { Fingerprinter } from "./fingerprint.ts";
 import { EVALUATED, type Git } from "./git.ts";
 import { recordProblems } from "./rules.ts";
 import { skillTrees } from "./scope.ts";
-import { modelProblems, usableBaseProblems } from "./verify.ts";
+import { modelProblems, PROBE_BRANCH, probeCommitProblems, usableBaseProblems } from "./verify.ts";
 import { BootstrapBaseSchema, isBootstrapBase, parseAnyRecord, ReleaseRecordSchema, SHA, type AnyRecord, type BootstrapBase, type ReleaseRecord, type ReleaseRecordInput } from "./schema.ts";
 
 export { ApprovalSchema, BootstrapBaseSchema, MIN_K, ReleaseRecordSchema, TreesSchema, type AnyRecord, type BootstrapBase, type ReleaseRecord, type ReleaseRecordInput } from "./schema.ts";
@@ -155,8 +155,13 @@ export function approveBase(dir: string, git: Git, ref: string, opts: ApproveBas
     trees[path] = id;
   }
   const at = (opts.now ?? (() => new Date()))().toISOString();
-  const prints = opts.fingerprinter?.(sha);
-  const fingerprints = prints?.ok ? { fingerprints: prints.skills, probe: prints.probe } : {};
+  // A base is compared by fingerprint, so it needs them, from a probe on origin/main: the base's
+  // own commit usually predates the probe.
+  const prints = opts.fingerprinter ? opts.fingerprinter(sha) : { ok: false as const, reason: "no fingerprinter" };
+  if (!prints.ok) throw new ConfigError(`${sha} could not take its eval fingerprints: ${prints.reason}`);
+  const where = probeCommitProblems(sha, git, prints.probe);
+  if (where.length) throw new ConfigError(`${where.join("; ")}; run approve-base from a commit on ${PROBE_BRANCH}`);
+  const fingerprints = { fingerprints: prints.skills, probe: prints.probe };
   const record = BootstrapBaseSchema.parse({ kind: "bootstrap-base", sha, created_at: at, trees, skill_trees: skillTrees(git, sha), ...fingerprints, reason, approval: { sha, by, at } });
   mkdirSync(dir, { recursive: true });
   writeFileSync(recordPath(dir, sha), `${JSON.stringify(record, null, 2)}\n`);

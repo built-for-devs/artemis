@@ -22,6 +22,7 @@ function baseRecord(over: Partial<ReleaseRecordInput> = {}): ReleaseRecordInput 
     created_at: "2026-12-01T10:00:00.000Z",
     k: 3,
     harness: "gateway",
+    configured_models: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" },
     scope: "all",
     trees: TREES,
     models: ["claude-sonnet-5-5"],
@@ -43,6 +44,8 @@ function sealedFile(dir: string, cases: unknown[], name = "cases.json"): string 
   writeFileSync(file, JSON.stringify(cases));
   return file;
 }
+
+const MODELS = { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" };
 
 describe("release records", () => {
   it("writes and reads a record by its full sha, and refuses a record filed under another sha", () => {
@@ -225,7 +228,7 @@ describe("artemis release", () => {
     const lines: string[] = [];
     // Sealed case 3 (id 100003) fails its second run.
     const { harness, calls } = fakeHarness((_s, c, run) => !(c.id === SEALED_ID_BASE + 3 && run === 2));
-    const record = await release({ git: git(), harness, harnessName: "gateway", skills: ["brief", "decisions"], scope: "all", sealed: sealedCases(3), k: 3, recordsDir: dir, out: (l) => lines.push(l), now: fixedNow("2026-12-01T10:00:00.000Z") });
+    const record = await release({ configuredModels: MODELS, git: git(), harness, harnessName: "gateway", skills: ["brief", "decisions"], scope: "all", sealed: sealedCases(3), k: 3, recordsDir: dir, out: (l) => lines.push(l), now: fixedNow("2026-12-01T10:00:00.000Z") });
     expect(calls.filter((c) => c.ids[0]! < SEALED_ID_BASE)).toHaveLength(6);
     expect(lines.filter((l) => l.startsWith("sealed "))).toEqual(["sealed 1: 3/3", "sealed 2: 3/3", "sealed 3: 2/3"]);
     const all = lines.join("\n");
@@ -243,10 +246,10 @@ describe("artemis release", () => {
   });
 
   it("passes when every case passes every run; a crashing sealed run counts zero without printing its error", async () => {
-    const ok = await release({ git: git(), harness: fakeHarness(() => true).harness, harnessName: "claude-code", skills: ["brief"], scope: ["brief"], sealed: sealedCases(1), k: 3, recordsDir: tmp(), out: () => undefined });
+    const ok = await release({ configuredModels: MODELS, git: git(), harness: fakeHarness(() => true).harness, harnessName: "claude-code", skills: ["brief"], scope: ["brief"], sealed: sealedCases(1), k: 3, recordsDir: tmp(), out: () => undefined });
     expect(ok.passed).toBe(true);
     const lines: string[] = [];
-    const crash = await release({ git: git(), harness: fakeHarness((_s, c) => (c.id > SEALED_ID_BASE ? "throw" : true)).harness, harnessName: "gateway", skills: ["brief"], scope: "all", sealed: sealedCases(2), k: 3, recordsDir: tmp(), out: (l) => lines.push(l) });
+    const crash = await release({ configuredModels: MODELS, git: git(), harness: fakeHarness((_s, c) => (c.id > SEALED_ID_BASE ? "throw" : true)).harness, harnessName: "gateway", skills: ["brief"], scope: "all", sealed: sealedCases(2), k: 3, recordsDir: tmp(), out: (l) => lines.push(l) });
     expect(crash.passed).toBe(false);
     expect(crash.sealed.cases).toEqual({ "1": 0, "2": 0 });
     expect(lines.join("\n")).not.toContain("SEALED");
@@ -255,14 +258,14 @@ describe("artemis release", () => {
 
   it("an eval skill whose run crashes fails, and names the cases that ran", async () => {
     const lines: string[] = [];
-    const r = await release({ git: git(), harness: fakeHarness((s) => (s === "decisions" ? "throw" : true)).harness, harnessName: "gateway", skills: ["decisions"], scope: "all", sealed: sealedCases(1), k: 3, recordsDir: tmp(), out: (l) => lines.push(l) });
+    const r = await release({ configuredModels: MODELS, git: git(), harness: fakeHarness((s) => (s === "decisions" ? "throw" : true)).harness, harnessName: "gateway", skills: ["decisions"], scope: "all", sealed: sealedCases(1), k: 3, recordsDir: tmp(), out: (l) => lines.push(l) });
     expect(r.skills["decisions"]).toEqual({ passed: false, cases: {} });
     expect(lines[0]).toBe("eval decisions: FAIL (no cases ran)");
   });
 
   it("refuses a dirty tree, no sealed cases, and a bad k", async () => {
     const h = fakeHarness(() => true).harness;
-    const base = { harness: h, harnessName: "gateway" as const, skills: ["brief"], scope: "all" as const, recordsDir: tmp(), out: () => undefined };
+    const base = { configuredModels: MODELS, harness: h, harnessName: "gateway" as const, skills: ["brief"], scope: "all" as const, recordsDir: tmp(), out: () => undefined };
     await expect(release({ ...base, git: git({ dirty: () => ["skills/brief/SKILL.md"] }), sealed: sealedCases(1), k: 3 })).rejects.toThrow(/uncommitted changes \(skills\/brief\/SKILL.md\)/);
     const many = Array.from({ length: 7 }, (_, i) => `f${i}`);
     await expect(release({ ...base, git: git({ dirty: () => many }), sealed: sealedCases(1), k: 3 })).rejects.toThrow(/, \.\.\.\)/);
@@ -275,7 +278,7 @@ describe("artemis release", () => {
   it("refuses to replace a full record for the same commit unless forced", async () => {
     const h = fakeHarness(() => true).harness;
     const dir = tmp();
-    const base = { harness: h, harnessName: "gateway" as const, skills: ["brief"], scope: "all" as const, recordsDir: dir, out: () => undefined, git: git(), k: 3 };
+    const base = { configuredModels: MODELS, harness: h, harnessName: "gateway" as const, skills: ["brief"], scope: "all" as const, recordsDir: dir, out: () => undefined, git: git(), k: 3 };
     await release({ ...base, sealed: sealedCases(1) });
     await expect(release({ ...base, sealed: sealedCases(1) })).rejects.toThrow(/already has a record/);
     expect((await release({ ...base, sealed: sealedCases(1), force: true })).passed).toBe(true);

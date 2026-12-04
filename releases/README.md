@@ -36,8 +36,8 @@ changed-only release has a base. It never ships: `artemis verify` refuses it on 
 | `kind` | `"bootstrap-base"` |
 | `sha`, `created_at` | the accepted commit and when it was accepted |
 | `trees`, `skill_trees` | the commit's tree ids, as in a release record |
-| `fingerprints` | optional: each skill's eval fingerprint at that commit, as in a release record |
-| `probe` | with `fingerprints`: the probe that took them, as in a release record |
+| `fingerprints` | each skill's eval fingerprint at that commit, as in a release record; required |
+| `probe` | the probe that took them, as in a release record; required |
 | `reason` | why the commit is accepted without results |
 | `approval` | `{ "sha", "by", "at" }`: who accepted it, and when |
 
@@ -54,9 +54,9 @@ changed-only release has a base. It never ships: `artemis verify` refuses it on 
 | `changed_skills` | changed-only: the skills affected since `base`, all of which ran |
 | `trees` | git tree ids of `skills/`, `adapters/` and `fixtures/` at that commit |
 | `skill_trees` | the git tree id of each folder under `skills/`; required on a changed-only record |
-| `fingerprints` | optional: each skill's eval fingerprint (sha256) at that commit; `verify` recomputes and compares them |
-| `probe` | with `fingerprints`: `{ "version", "sha256", "commit" }`, the probe's `PROBE_VERSION`, a hash of its folder and the commit it came from. `verify` recomputes with the probe as of `commit` |
-| `configured_models` | optional: `{ "draft", "judge" }`, the models of the merged config. `approve` and `verify` refuse models other than that commit's defaults |
+| `fingerprints` | each skill's eval fingerprint (sha256) at that commit; required on a changed-only record. `verify` recomputes and compares them |
+| `probe` | `{ "version", "sha256", "commit" }`: the probe's `PROBE_VERSION`, a hash of its folder and the commit it came from. Required with `fingerprints` and on a changed-only record. `version` is at least `MIN_PROBE_VERSION`; `commit` is the record's own sha or on `origin/main`. `verify` recomputes with the probe as of `commit` |
+| `configured_models` | `{ "draft", "judge" }`, the models of the merged config; required. `approve` and `verify` refuse models other than that commit's defaults |
 | `models`, `tokens`, `cost_usd` | the receipt: every model that answered, input and output tokens, total cost |
 | `skills` | per skill that ran, `passed` and `cases`: eval id to runs passed |
 | `sealed` | `count` (cases in the whole set), `cases` (sealed case number to runs passed), `passed` and `manifest_sha256` (a hash of the sealed set). A changed-only record adds `run` (the case numbers that ran) and `sample` (the sample size). Never case content |

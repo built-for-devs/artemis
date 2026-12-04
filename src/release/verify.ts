@@ -32,14 +32,29 @@ interface Checked {
 
 type WithPrints = { sha?: string; fingerprints?: Record<string, string>; probe?: { version: number; sha256: string; commit: string } };
 
+/** The branch whose commits may supply a record's probe. */
+export const PROBE_BRANCH = "origin/main";
+
+/**
+ * Where a record's probe came from: its own commit, or a commit on origin/main. Never a commit
+ * the record's author picked off to the side, which could carry a probe that sees nothing.
+ */
+export function probeCommitProblems(sha: string, git: Git, probe: { commit: string } | undefined): string[] {
+  if (!probe) return [];
+  const short = probe.commit.slice(0, 7);
+  if (!git.resolve(probe.commit)) return [`the probe commit ${short} is not in this clone; fetch it (git fetch origin) and verify again`];
+  if (probe.commit === sha || git.distance(probe.commit, PROBE_BRANCH) !== null) return [];
+  return [`the probe commit ${short} is neither the record's own commit nor on ${PROBE_BRANCH}`];
+}
+
 /**
  * The record's fingerprints are the commit's, recomputed with the probe that took them (from the
  * probe's own commit, so a later, better probe never fails an older record).
  */
 export function fingerprintProblems(sha: string, git: Git, record: WithPrints, fingerprinter?: Fingerprinter): Checked {
-  if (!fingerprinter || !record.fingerprints) return { problems: [], notes: [] };
-  if (!record.probe) return { problems: [], notes: ["the record's fingerprints name no probe, so they were not recomputed"] };
-  if (!git.resolve(record.probe.commit)) return { problems: [], notes: [`the probe commit ${record.probe.commit.slice(0, 7)} is not in this clone, so the fingerprints were not recomputed`] };
+  const where = probeCommitProblems(sha, git, record.probe);
+  if (where.length) return { problems: where, notes: [] };
+  if (!fingerprinter || !record.fingerprints || !record.probe) return { problems: [], notes: [] };
   const res = fingerprinter(sha, record.probe.commit);
   if (!res.ok) return { problems: [`could not recompute the record's eval fingerprints: ${res.reason}`], notes: [] };
   const problems: string[] = [];
@@ -137,8 +152,8 @@ export function usableBaseProblems(dir: string, sha: string, git: Git, seen: Set
   const { raw, problem } = readJson(dir, sha);
   if (problem) return [problem];
   if (isBootstrapBase(raw)) return verifyBootstrapBase(dir, sha, git).problems;
-  const r = raw as { approval?: unknown; passed?: unknown; scope?: unknown; base?: string; trees?: Record<string, string>; skill_trees?: Record<string, string> };
-  const problems = [...recordProblems(raw, sha), ...treeProblems(sha, git, r.trees), ...skillTreeProblems(sha, git, r.skill_trees)];
+  const r = raw as { approval?: unknown; passed?: unknown; scope?: unknown; base?: string; trees?: Record<string, string>; skill_trees?: Record<string, string>; probe?: { commit: string } };
+  const problems = [...recordProblems(raw, sha), ...treeProblems(sha, git, r.trees), ...skillTreeProblems(sha, git, r.skill_trees), ...probeCommitProblems(sha, git, r.probe)];
   if (!r.approval) problems.push(`${sha} is not approved`);
   if (r.passed !== true) problems.push(`${sha} did not pass`);
   if (Array.isArray(r.scope)) problems.push(`${sha} was narrowed with --skills`);

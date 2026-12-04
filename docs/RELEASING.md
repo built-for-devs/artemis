@@ -216,11 +216,35 @@ bump it when the probe measures something new. A record stores `probe`: that ver
 the probe folder and the commit the folder came from. `verify` recomputes a record's fingerprints
 with the probe as of `probe.commit`, so a better probe later never fails an old record.
 
+The rules on `probe`:
+
+- A record with `fingerprints` must name its `probe`, and the other way round. A changed-only
+  record and a bootstrap base must have both. A record that lacks them fails `verify`.
+- `probe.version` must be at least `MIN_PROBE_VERSION` in `src/release/schema.ts` (now 3, the
+  current `PROBE_VERSION`). Raise it when an older probe missed something that matters; records
+  from older probes then fail and must be released again.
+- `probe.commit` must be the record's own commit, or a commit on `origin/main`. A record cannot
+  name a probe from a side branch that sees less. `verify` needs that commit and `origin/main`
+  in the clone (`git fetch origin`); CI fetches full history.
+
+`artemis release` takes its probe from HEAD, the commit it records, so its records meet the last
+rule. `approve-base` takes the probe from HEAD too, because the base usually predates the probe:
+run it from a commit on `origin/main`. It refuses a base it cannot fingerprint.
+
 **Sandbox.** `artemis release` checks the base out in a temporary `git worktree`, copies the probe
 folder of one commit into it (normally HEAD's, so both commits are measured the same way) and
 runs it with Node's permission model: it may read only the worktree and `node_modules`, start no
-process and write no file. It gets no model keys and no `HOME`. A failed setup or probe falls back
-to the path rule, and the worktree is removed even on Ctrl-C. The probe uses only `parseConfig`,
+process and write no file. It gets no model keys, no `HOME` and no proxy settings: its
+environment is only `PATH` and the temp-folder variables.
+
+Node's permission model does not limit the network. So the probe loads
+`src/release/probe/no-network.ts` before anything else. It replaces `fetch`, `WebSocket`,
+`EventSource`, `net` and `tls` connections, `http`, `https` and `http2` requests, UDP sockets and
+DNS lookups with functions that throw "the fingerprint probe has no network". This blocks every
+way out in JavaScript. It is not an operating-system sandbox: native code in a dependency could
+still reach the network. The probe needs none, because every model and provider is scripted.
+
+A failed setup or probe falls back to the path rule, and the worktree is removed even on Ctrl-C. The probe uses only `parseConfig`,
 `evalSkill`, `listSkills`, `resolvePluginPaths` and, when present, the Claude Code harness's
 `prepare`, `runSystemPrompt` and `defaultOptions`. Fingerprinting takes about 10 seconds per
 commit. The plan says "Compared by eval fingerprint" when it worked.
@@ -280,7 +304,9 @@ list is `AFTER_PROMPT_CODE` in `src/release/scope.ts`.
 ### When a commit cannot be fingerprinted
 
 When the probe fails on the base or HEAD (for example, `node_modules` is missing), the plan says
-so and falls back to the path rule. Then every skill runs when one of these changed:
+so and falls back to the path rule. The plan still shows what would run, but `artemis release`
+refuses a changed-only release without fingerprints: fix the probe (`npm ci`) or pass `--full`.
+Under the path rule, every skill runs when one of these changed:
 
 - `skills/conventions/` or `skills/_template/`;
 - `fixtures/`;
@@ -348,8 +374,10 @@ node dist/src/cli.js approve-base f54d0b7af05df6cfe758e59bdd7c6f690abfb8d8 \
 git add releases/f54d0b7af05df6cfe758e59bdd7c6f690abfb8d8.json
 ```
 
-This writes `releases/<sha>.json` with `"kind": "bootstrap-base"`: the commit's tree ids, who
-accepted it, why, and no eval results. It refuses a commit that already has a record.
+This writes `releases/<sha>.json` with `"kind": "bootstrap-base"`: the commit's tree ids, its
+eval fingerprints and the probe that took them, who accepted it, why, and no eval results. It
+refuses a commit that already has a record, a commit it cannot fingerprint (run `npm ci`), and
+a run from a HEAD that is not on `origin/main` (the probe would come from a side branch).
 
 A bootstrap base never ships on its own: `artemis verify` refuses it. It only serves as the
 base of a changed-only release. Quiver's vendor script pins such a commit only with
@@ -400,9 +428,9 @@ The record stores `trees` (the git tree ids of `skills/`, `adapters/` and `fixtu
 `skill_trees` (the tree id of each folder under `skills/`). A changed-only record also stores
 `scope: "changed"`, its `base`, `changed_skills` and in `sealed.run` the numbers of the sealed
 cases it ran. Every record without `--skills` stores `fingerprints` (each skill's eval
-fingerprint at that commit, when they could be taken) and the `probe` that took them, so a full
-record can serve as a base. `approve-base` stores both on a bootstrap base the same way. Every
-record also stores `configured_models`: the draft and judge models of the merged config (the
+fingerprint at that commit) and the `probe` that took them, so a full record can serve as a
+base; a full record made when the probe failed has neither. `approve-base` stores both on a
+bootstrap base. Every record also stores `configured_models` (required): the draft and judge models of the merged config (the
 environment and `artemis.config.ts`). Claude Code runs those models too. A second run for the same commit refuses to replace a full or approved record
 unless `--force` is passed.
 
@@ -439,10 +467,11 @@ sha it approves.
 - its tree ids match that commit in this clone;
 - every eval case of every skill it ran has a result, and none extra (`evals.json` plus the
   `new` cases of `quiver-overrides.json`).
-- its `configured_models`, when present, are the default models at that commit;
-- its `fingerprints`, when present, equal the ones the record's own probe (`probe.commit`)
-  computes for the sha. This holds for full records and bootstrap bases too. A record with no
-  `probe`, or whose probe commit is not in this clone, gets a note instead of a problem.
+- its `configured_models` are the default models at that commit;
+- its `probe` follows the rules above (present with `fingerprints`, at least
+  `MIN_PROBE_VERSION`, from the record's own commit or `origin/main`, in this clone);
+- its `fingerprints` equal the ones the record's own probe (`probe.commit`) computes for the
+  sha. This holds for full records and bootstrap bases too.
 
 A full record (`scope: "all"`) must have results for every skill at that commit and every
 sealed case.

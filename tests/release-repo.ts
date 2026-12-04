@@ -1,10 +1,13 @@
 // A real git repo in a temp folder with a tiny catalog, for changed-only release tests. No network,
 // no model calls: the fake harness stands in for every eval run.
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+import type { Fingerprinter } from "../src/release/fingerprint.ts";
 import { realGit, type Git } from "../src/release/git.ts";
+import { skillTrees } from "../src/release/scope.ts";
 
 const skill = (name: string, adapters: string, version = "1"): string =>
   `---\nname: ${name}\ndescription: "When the person wants ${name}."\nmetadata:\n  artemis-adapters: "${adapters}"\n---\n\n# ${name} v${version}\n`;
@@ -66,3 +69,30 @@ export function makeRepo(files: Record<string, string> = BASE_FILES): TestRepo &
   const first = commit(files);
   return { dir, git: realGit(dir), commit, first };
 }
+
+/** The probe a stub fingerprint names; its version is the current minimum. */
+export const STUB_PROBE_SHA256 = "a".repeat(64);
+
+/**
+ * A fingerprinter for the tiny test catalogs, which have no probe: each skill's fingerprint is a
+ * hash of its folder's tree id, and the probe is the commit asked for (HEAD by default), as with
+ * the real one.
+ */
+export function stubFingerprinter(repo: TestRepo, version = 3): Fingerprinter {
+  return (sha, probeAt) => {
+    const commit = repo.git.resolve(probeAt ?? "HEAD");
+    if (!commit) return { ok: false, reason: "no such probe commit" };
+    const skills = Object.fromEntries(
+      Object.entries(skillTrees(repo.git, sha))
+        .filter(([name]) => name !== "conventions" && name !== "_template")
+        .map(([name, tree]) => [name, createHash("sha256").update(tree).digest("hex")]),
+    );
+    return { ok: true, skills, probe: { version, sha256: STUB_PROBE_SHA256, commit } };
+  };
+}
+
+/** Points origin/main at `sha`, as if that commit were on the main branch. */
+export function markMain(repo: TestRepo, sha: string): void {
+  execFileSync("git", ["update-ref", "refs/remotes/origin/main", sha], { cwd: repo.dir });
+}
+

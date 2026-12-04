@@ -11,7 +11,7 @@ import { adapterCategories, findBase, selectAffected, skillTrees } from "../src/
 import { selectSealed, type SealedCase } from "../src/release/sealed.ts";
 import { verify, verifyBootstrapBase } from "../src/release/verify.ts";
 import { fixedNow } from "./helpers.ts";
-import { adapter, makeRepo, skill, type TestRepo } from "./release-repo.ts";
+import { adapter, makeRepo, skill, STUB_PROBE_SHA256, stubFingerprinter, type TestRepo } from "./release-repo.ts";
 
 const by = { by: "Tessa", reason: "Quiver already pins this commit", now: fixedNow("2026-12-04T10:00:00.000Z") };
 
@@ -47,6 +47,9 @@ function changedRecord(repo: TestRepo, sha: string, base: string, changed: strin
     changed_skills: changed,
     trees,
     skill_trees: skillTrees(repo.git, sha),
+    fingerprints: (stubFingerprinter(repo)(sha) as { skills: Record<string, string> }).skills,
+    probe: { version: 3, sha256: STUB_PROBE_SHA256, commit: sha },
+    configured_models: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" },
     models: ["m"],
     tokens: { input: 1, output: 1 },
     cost_usd: 1,
@@ -57,6 +60,8 @@ function changedRecord(repo: TestRepo, sha: string, base: string, changed: strin
     ...over,
   };
 }
+
+const MODELS = { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" };
 
 describe("affected-skill selection", () => {
   it("picks skills whose own folder changed, and new skills", () => {
@@ -127,7 +132,7 @@ describe("approve-base", () => {
   it("writes a bootstrap base that serves as a base but never ships", () => {
     const repo = makeRepo();
     const dir = join(repo.dir, "releases");
-    const rec = approveBase(dir, repo.git, repo.first.slice(0, 10), by);
+    const rec = approveBase(dir, repo.git, repo.first.slice(0, 10), { ...by, fingerprinter: stubFingerprinter(repo) });
     expect(rec).toMatchObject({ kind: "bootstrap-base", sha: repo.first, reason: by.reason, approval: { sha: repo.first, by: "Tessa", at: "2026-12-04T10:00:00.000Z" } });
     expect(Object.keys(rec.skill_trees)).toEqual(["_template", "alpha", "beta", "conventions", "gamma"]);
     expect(recordProblems(JSON.parse(readFileSync(join(dir, `${repo.first}.json`), "utf8")), repo.first)).toEqual([]);
@@ -137,22 +142,22 @@ describe("approve-base", () => {
     expect(verify(dir, repo.first, repo.git).problems.join()).toMatch(/bootstrap base.*never ships/);
     expect(formatStatus(readRecord(dir, repo.first), repo.first)).toMatch(/bootstrap base accepted by Tessa.*does not ship/);
     expect(() => approve(dir, repo.first, { by: "Tessa" })).toThrow(/bootstrap base/);
-    expect(() => approveBase(dir, repo.git, repo.first, by)).toThrow(/already has a record/);
+    expect(() => approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo) })).toThrow(/already has a record/);
     expect(() => writeRecord(dir, changedRecord(repo, repo.first, "b".repeat(40), []))).toThrow(/bootstrap base/);
   });
 
   it("refuses a missing name, reason or commit", () => {
     const repo = makeRepo();
     const dir = join(repo.dir, "releases");
-    expect(() => approveBase(dir, repo.git, repo.first, { ...by, by: " " })).toThrow(/--by/);
-    expect(() => approveBase(dir, repo.git, repo.first, { ...by, reason: "" })).toThrow(/--reason/);
-    expect(() => approveBase(dir, repo.git, "1".repeat(40), by)).toThrow(ConfigError);
+    expect(() => approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo), by: " " })).toThrow(/--by/);
+    expect(() => approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo), reason: "" })).toThrow(/--reason/);
+    expect(() => approveBase(dir, repo.git, "1".repeat(40), { ...by, fingerprinter: stubFingerprinter(repo) })).toThrow(ConfigError);
   });
 
   it("fails verification when its trees do not match the commit", () => {
     const repo = makeRepo();
     const dir = join(repo.dir, "releases");
-    approveBase(dir, repo.git, repo.first, by);
+    approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo) });
     const file = join(dir, `${repo.first}.json`);
     const raw = JSON.parse(readFileSync(file, "utf8"));
     writeFileSync(file, JSON.stringify({ ...raw, skill_trees: { ...raw.skill_trees, beta: "9".repeat(40) } }));
@@ -203,7 +208,7 @@ describe("verify a changed-only record", () => {
   function setup(): { repo: TestRepo & { first: string }; dir: string; head: string } {
     const repo = makeRepo();
     const dir = join(repo.dir, "releases");
-    approveBase(dir, repo.git, repo.first, by);
+    approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo) });
     const head = repo.commit({ "skills/beta/SKILL.md": skill("beta", "none", "2") });
     return { repo, dir, head };
   }
@@ -290,12 +295,16 @@ describe("release, changed-only", () => {
   it("runs only the changed skills and the picked sealed cases, and records scope, base and trees", async () => {
     const repo = makeRepo();
     const dir = join(repo.dir, "releases");
-    approveBase(dir, repo.git, repo.first, by);
+    approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo) });
     const head = repo.commit({ "skills/beta/SKILL.md": skill("beta", "none", "2") });
     const sealed = sealedSet(["alpha", "beta", "gamma", "alpha"]);
     const run = selectSealed(sealed, ["beta"], 1, head);
     const lines: string[] = [];
-    const record = await release({ git: repo.git, harness: repoHarness(repo), harnessName: "claude-code", skills: ["beta"], scope: "changed", base: repo.first, sealed, sealedRun: run, sealedSample: 1, k: 3, recordsDir: dir, out: (l) => lines.push(l) });
+    const prints = stubFingerprinter(repo)(head) as { skills: Record<string, string>; probe: { version: number; sha256: string; commit: string } };
+    const common = { git: repo.git, harness: repoHarness(repo), harnessName: "claude-code" as const, skills: ["beta"], scope: "changed" as const, base: repo.first, sealed, sealedRun: run, sealedSample: 1, k: 3, recordsDir: dir, configuredModels: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" } };
+    // Without fingerprints, a changed-only release has nothing verify can trust; it refuses before running.
+    await expect(release({ ...common, out: () => undefined })).rejects.toThrow(/changed-only release needs eval fingerprints.*--full/);
+    const record = await release({ ...common, fingerprints: prints.skills, probe: prints.probe, out: (l) => lines.push(l) });
     expect(record).toMatchObject({ scope: "changed", base: repo.first, changed_skills: ["beta"], passed: true, skills: { beta: { passed: true, cases: { "1": 3 } } } });
     expect(record.sealed).toMatchObject({ count: 4, run, sample: 1 });
     expect(Object.keys(record.sealed.cases).map(Number)).toEqual(run);
@@ -307,6 +316,6 @@ describe("release, changed-only", () => {
 
   it("refuses a changed-only release with no base", async () => {
     const repo = makeRepo();
-    await expect(release({ git: repo.git, harness: passing, harnessName: "gateway", skills: [], scope: "changed", sealed: sealedSet(["alpha"]), k: 3, recordsDir: join(repo.dir, "releases"), out: () => undefined })).rejects.toThrow(/needs a base/);
+    await expect(release({ configuredModels: MODELS, git: repo.git, harness: passing, harnessName: "gateway", skills: [], scope: "changed", sealed: sealedSet(["alpha"]), k: 3, recordsDir: join(repo.dir, "releases"), out: () => undefined })).rejects.toThrow(/needs a base/);
   });
 });

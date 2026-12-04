@@ -29,7 +29,8 @@ export interface ReleaseOptions {
   fingerprints?: Record<string, string>;
   probe?: { version: number; sha256: string; commit: string };
   /** The draft and judge models the harness was configured with. */
-  configuredModels?: { draft: string; judge: string };
+  /** The draft and judge models of the merged config; every record names them. */
+  configuredModels: { draft: string; judge: string };
   k: number;
   recordsDir: string;
   out: (line: string) => void;
@@ -74,6 +75,9 @@ export async function release(opts: ReleaseOptions): Promise<ReleaseRecord> {
   assertCleanTree(opts.git);
   if (opts.sealed.length === 0) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
   if (opts.scope === "changed" && !opts.base) throw new ConfigError("a changed-only release needs a base");
+  if (opts.scope === "changed" && !(opts.fingerprints && opts.probe)) {
+    throw new ConfigError("a changed-only release needs eval fingerprints, and they could not be taken; run npm ci, or release with --full");
+  }
   const run = opts.sealedRun ? new Set(opts.sealedRun) : null;
   const toRun = run ? opts.sealed.filter((c) => run.has(c.number)) : opts.sealed;
   if (toRun.length === 0) throw new ConfigError("no sealed cases selected to run");
@@ -123,7 +127,7 @@ export async function release(opts: ReleaseOptions): Promise<ReleaseRecord> {
     trees,
     skill_trees: skillTrees(opts.git, sha),
     ...(opts.fingerprints ? { fingerprints: opts.fingerprints, ...(opts.probe ? { probe: opts.probe } : {}) } : {}),
-    ...(opts.configuredModels ? { configured_models: opts.configuredModels } : {}),
+    configured_models: opts.configuredModels,
     models: receipt.models,
     tokens: { input: receipt.inputTokens, output: receipt.outputTokens },
     cost_usd: Number(receipt.costUsd.toFixed(6)),

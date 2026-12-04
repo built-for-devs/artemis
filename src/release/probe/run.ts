@@ -23,6 +23,8 @@
 // a temporary worktree of another, so the probe uses only APIs every catalog commit has:
 // parseConfig, evalSkill (adapterFactory, cases, maxTurns), listSkills, resolvePluginPaths, and,
 // when present, the Claude Code harness's prepare, runSystemPrompt and defaultOptions.
+// First: no network for anything the probe loads after this.
+import "./no-network.ts";
 import { existsSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseConfig } from "../../config.ts";

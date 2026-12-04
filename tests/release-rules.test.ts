@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -11,6 +11,9 @@ const SHA = "a".repeat(40);
 const TREES = { skills: "1".repeat(40), adapters: "2".repeat(40), fixtures: "3".repeat(40) };
 const tmp = (): string => mkdtempSync(join(tmpdir(), "artemis-rules-"));
 
+/** The real src/config.ts, so verify reads the default models. */
+const CONFIG = readFileSync(join(import.meta.dirname, "..", "src", "config.ts"), "utf8");
+
 function full(over: Partial<ReleaseRecordInput> = {}): ReleaseRecordInput {
   return {
     sha: SHA,
@@ -19,6 +22,7 @@ function full(over: Partial<ReleaseRecordInput> = {}): ReleaseRecordInput {
     harness: "gateway",
     scope: "all",
     trees: TREES,
+    configured_models: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" },
     models: ["m"],
     tokens: { input: 1, output: 1 },
     cost_usd: 0,
@@ -37,7 +41,7 @@ const git = (over: Partial<Git> = {}): Git => ({
   root: () => "/repo",
   tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null,
   files: (_rev, path) => (path === "skills" ? ["skills/brief/SKILL.md", "skills/brief/evals/evals.json", "skills/conventions/SKILL.md", "skills/_template/README.md"] : []),
-  show: (_rev, path) => (path === "skills/brief/evals/evals.json" ? JSON.stringify({ skill_name: "brief", evals: [{ id: 1, prompt: "p" }, { id: 2, prompt: "q" }] }) : null),
+  show: (_rev, path) => (path === "skills/brief/evals/evals.json" ? JSON.stringify({ skill_name: "brief", evals: [{ id: 1, prompt: "p" }, { id: 2, prompt: "q" }] }) : path === "src/config.ts" ? CONFIG : null),
   blobs: () => ({}),
   distance: () => null,
   resolve: (ref) => ref,
@@ -108,7 +112,9 @@ describe("artemis verify", () => {
           ? JSON.stringify({ skill_name: "brief", evals: [{ id: 1, prompt: "p" }, { id: 2, prompt: "q" }] })
           : path === "skills/brief/evals/quiver-overrides.json"
             ? JSON.stringify({ skill_name: "brief", new: [{ id: 3, prompt: "r" }] })
-            : null,
+            : path === "src/config.ts"
+              ? CONFIG
+              : null,
     });
     expect(verify(dir, SHA, withNew).problems.join()).toMatch(/brief.*case 3/);
   });
