@@ -67,7 +67,7 @@ The [skill catalog](docs/SKILLS.md) is generated from skill frontmatter. On Quiv
 
 | Area | Skills |
 |---|---|
-| Platform | `onboarding`, `brief`, `decisions`, `rubric`, `memory`, `context-health`, `context-proposal` |
+| Platform | `onboarding`, `brief`, `decisions`, `rubric`, `memory`, `context-health`, `context-proposal`, `product-sync` |
 | Know the developer | `research-ingest`, `interview-guide`, `jtbd-workshop`, `listening`, `signal-mining`, `win-loss`, `feedback-capture` |
 | Positioning and messaging | `positioning-memo`, `messaging-doc`, `audiences`, `battlecards`, `brand-guidelines` |
 | Developer experience | `journey-audit`, `docs-audit`, `readme-writer`, `changelog`, `api-docs`, `code-examples`, `agent-readiness` |

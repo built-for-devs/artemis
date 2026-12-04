@@ -1,0 +1,6 @@
+{
+  "_note": "An agent run (agent key, no person).",
+  "settings": {
+    "agentKey": true
+  }
+}

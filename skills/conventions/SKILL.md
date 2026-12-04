@@ -21,6 +21,7 @@ Every Artemis skill declares its contract in frontmatter under `metadata:`, as f
 | `artemis-output-type` | the rubric's `output_type` slug, comma-separated when the skill has more than one deliverable, or `"none"` when the skill doesn't score |
 | `artemis-public` | `"true"` when the result must become a decision before anything leaves the workspace, else `"false"` |
 | `artemis-decision` | the decision the run ends with: `"yes_no"`, `"pick_one"`, `"answer"`, `"yes_with_changes"`, `"per-item yes_no"` or `"none"` |
+| `artemis-quiver-tools` | optional: the exact Quiver tools the skill calls, e.g. `"get_context, list_proposals, propose_context_update"`. Quiver returns it as `quiver_tools` from `get_skill`, and the agent offers the model only these (within the job's scopes). Without it, Quiver lists every tool name the SKILL.md mentions |
 
 The agent and `artemis eval` read these keys. Vendored skills also carry `artemis-source` (upstream repo and skill name) and `artemis-license`.
 
