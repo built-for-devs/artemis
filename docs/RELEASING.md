@@ -3,16 +3,29 @@
 The catalog's checks live in this repo and run through the `artemis` CLI:
 
 - `artemis eval <skill>` or `artemis eval --all` runs skill evals against the fixture workspace.
-- `artemis release` runs every skill's evals k times and the sealed cases, and writes a check
-  record for the exact commit to `releases/<sha>.json`.
+- `artemis release` runs the evals of the skills that changed since the last approved commit,
+  k times, plus some sealed cases. It writes a check record for the exact commit to
+  `releases/<sha>.json`. `--full` runs every skill.
 - `artemis approve <sha> --by <name>` stores a person's approval in that same record.
+- `artemis approve-base <sha> --by <name> --reason "<why>"` accepts a first base without results.
 
 A catalog version ships to Quiver Hosted only when the check record and the approval exist for
-the same sha. See [releases/README.md](../releases/README.md) for the record itself.
+the same sha, and `artemis verify <sha>` accepts it. See
+[releases/README.md](../releases/README.md) for the record itself.
 
-Eval and release runs call models, so they need model keys or a Claude login. Pull request CI
-runs `npm test`, the CLI build, and the plugin validator without model calls. Use the local
-release workflow below to create records that can be approved.
+Eval and release runs call models, so they need a Claude login or model keys. Pull request CI
+runs `npm test`, the CLI build, the plugin validator and `artemis release --plan`, all without
+model calls. Use the local release workflow below to create records that can be approved.
+
+## Releases in short
+
+| Release | When | What runs |
+|---|---|---|
+| Changed-only (the default) | Most releases | The skills affected since the last approved commit, their sealed cases, and a small sealed sample |
+| Full (`--full`) | When a shared input changed, and on a regular cadence | Every skill and every sealed case |
+| First base (`approve-base`) | Once, when no approved record exists | Nothing. A person accepts a commit as the starting point |
+
+Every release runs each case k times (at least 3) with the draft model clients run.
 
 ## Set up
 
@@ -124,44 +137,137 @@ The prompt, assertions, model output and grader reasons are never printed or wri
 record, and sealed cases never write to the synth cache in `fixtures/synth/`. An invalid case is
 reported by number and field name only.
 
+## What a changed-only release runs
+
+`artemis release` compares HEAD with a base: the newest approved commit HEAD descends from, or
+the commit you pass with `--base <sha>`. A base is a commit with an approved release record or a
+bootstrap base. A skill runs when:
+
+- its own folder under `skills/` changed, or it is new;
+- it uses an adapter that changed. A skill names adapter categories in
+  `metadata.artemis-adapters`. A change to any adapter in that category counts.
+
+Every skill runs (a full release) when a shared input changed:
+
+- `skills/conventions/` or `skills/_template/`;
+- `fixtures/`;
+- the eval harness or grader: code under `src/` (except `src/release/`, `src/program.ts` and
+  `src/cli.ts`) and under `scripts/claude-code-eval/`, not counting Markdown;
+- the default draft or judge model in `src/config.ts`;
+- a file directly under `skills/` or `adapters/`, outside any folder.
+
+The CLI prints this before it runs anything. When a shared input changed, it says so, lists
+what changed, and runs a full release.
+
+Other changes (docs, tests, `adapters/_template/`, the release code) change no eval result.
+They add no skill to the run.
+
+## Cost
+
+Before it runs, `artemis release` prints the plan: the skills, the eval cases and sealed cases,
+times k, and an estimated cost. The estimate uses the cost per case run in the last five
+release records. With no records yet, it uses $0.05 to $0.30 per case run. Then it asks you to
+confirm. `--yes` skips the question. `--plan` prints the plan and stops, with no model calls:
+
+```sh
+node dist/src/cli.js release --plan
+```
+
+CI runs `--plan` on every pull request, so each one shows what its release would cost.
+
+What keeps a release cheap:
+
+- **Changed-only by default.** A one-skill change runs that skill's few cases, not all 960.
+- **Claude Code when you are signed in.** `--harness auto` (the default) uses Claude Code when
+  `claude` is on your PATH and signed in. A Claude plan login bills the plan, not per token.
+  Large runs can still reach the plan's usage limits. Otherwise the gateway runs the release
+  with your model key and bills per token.
+- **A cheap judge.** Grading uses the judge model, `claude-haiku-5-5` by default. Each grade is
+  a short call.
+- **Sealed cases by need.** A changed-only release runs the sealed cases of the changed skills,
+  plus a fixed sample of the others (`--sealed-sample <n>`, default 5).
+
+There is no cheaper draft model, on purpose. The draft model runs the skill, so it must be the
+model clients run. A pass on a cheaper model says little about what clients get. Both harnesses
+run the configured draft model: `ARTEMIS_MODEL_DRAFT`, default `claude-sonnet-5-5`.
+
+## Full releases
+
+Run a full release with `--full` when a shared input changed (the CLI switches to one by
+itself). Also run one on a cadence, even when nothing shared changed:
+
+- once a quarter, and
+- whenever the default draft or judge model changes, or the provider changes the model behind
+  the same name.
+
+A full run of every skill costs roughly $150 to $900 on the gateway and takes hours. On a
+Claude plan, look at groups of skills first with `--skills`, then run the full release once
+they pass.
+
+## First base
+
+The first changed-only release needs an approved base. When no approved record exists, accept
+the commit Quiver already pins as the base, then commit the file it writes:
+
+```sh
+node dist/src/cli.js approve-base f54d0b7af05df6cfe758e59bdd7c6f690abfb8d8 \
+  --by "Tessa Kriesel" --reason "Quiver Hosted pins this commit today; it was vendored with --bootstrap"
+git add releases/f54d0b7af05df6cfe758e59bdd7c6f690abfb8d8.json
+```
+
+This writes `releases/<sha>.json` with `"kind": "bootstrap-base"`: the commit's tree ids, who
+accepted it, why, and no eval results. It refuses a commit that already has a record.
+
+A bootstrap base never ships on its own: `artemis verify` refuses it. It only serves as the
+base of a changed-only release. Quiver's vendor script pins such a commit only with
+`--bootstrap`, which is how the current pin was made.
+
 ## Make a release record
 
 On a clean working tree, at the commit you want to ship:
 
 ```sh
 git status --short
-export ANTHROPIC_API_KEY=sk-ant-your-key
 export ARTEMIS_SEALED_CASES="$HOME/artemis-sealed/cases"
-node dist/src/cli.js release --k 3
+node dist/src/cli.js release --plan
+node dist/src/cli.js release
 ```
 
 | Flag | Default | |
 |---|---|---|
 | `--k <n>` | `3` | runs per case, at least 3; a case passes only when all k pass |
-| `--sealed <path>` | `$ARTEMIS_SEALED_CASES` | required |
-| `--harness <name>` | `gateway` | or `claude-code` |
-| `--skills a,b` | every skill | narrows the run for a local look; a narrowed record cannot be approved, and `npm run check` rejects it if committed |
+| `--sealed <path>` | `$ARTEMIS_SEALED_CASES` | required, except with `--plan` |
+| `--sealed-sample <n>` | `5` | sealed cases of other skills a changed-only release also runs |
+| `--harness <name>` | `auto` | `claude-code` when signed in, else `gateway`; or name one |
+| `--base <sha>` | newest approved ancestor | the approved commit to compare with |
+| `--full` | off | run every skill and every sealed case |
+| `--plan` | off | print the plan and estimate, then stop; no model calls |
+| `--yes` | off | run without asking |
+| `--skills a,b` | none | narrows the run for a local look; a narrowed record cannot be approved, and `npm run check` rejects it if committed |
 | `--force` | off | replace a full or approved record for the same commit |
 
 It prints one line per skill (case id and runs passed), one line per sealed case, then the
-total receipt, and writes `releases/<sha>.json` for `git rev-parse HEAD`. It exits 1 when any
-case failed any run; the record is written either way, with `"passed": false`.
+total receipt. It writes `releases/<sha>.json` for `git rev-parse HEAD`. It exits 1 when any
+case failed any run. The record is written either way, with `"passed": false`.
 
-A release evaluates exactly this repository at HEAD, and refuses before any model call when it
+Without an approved base, `artemis release` stops and asks for `approve-base` or `--full`.
+
+A release evaluates exactly this repository at HEAD. It refuses before any model call when it
 cannot prove that:
 
 - Uncommitted or untracked changes outside `releases/` stop it.
 - Untracked or ignored files inside `skills/`, `adapters/` or `fixtures/` stop it, because the
   evals would read files the commit does not hold.
-- `ARTEMIS_SKILLS_DIR` and `ARTEMIS_PLUGIN_DIR` stop it (unset them; they are for `eval` only),
-  and it has no `--fixtures` flag: it always reads `skills/`, `adapters/` and
-  `fixtures/workspace/` of the repo it runs in, which must be the git root.
+- `ARTEMIS_SKILLS_DIR` and `ARTEMIS_PLUGIN_DIR` stop it (unset them; they are for `eval` only).
+  It has no `--fixtures` flag: it always reads `skills/`, `adapters/` and `fixtures/workspace/`
+  of the repo it runs in, which must be the git root.
 - `--k` below 3 stops it.
 
-The record stores `trees`: the git tree ids of `skills/`, `adapters/` and `fixtures/` at that
-commit (`git rev-parse <sha>:skills` and so on). `artemis verify` compares them with the commit,
-so a record cannot be moved onto a tree it did not check. A second run for the same commit
-refuses to replace a full or approved record unless `--force` is passed.
+The record stores `trees` (the git tree ids of `skills/`, `adapters/` and `fixtures/`) and
+`skill_trees` (the tree id of each folder under `skills/`). A changed-only record also stores
+`scope: "changed"`, its `base`, `changed_skills`, and in `sealed.run` the numbers of the sealed
+cases it ran. A second run for the same commit refuses to replace a full or approved record
+unless `--force` is passed.
 
 ## Approve and commit
 
@@ -175,21 +281,42 @@ git add "releases/$sha.json"
 git commit -m "chore: release record for ${sha:0:7}"
 ```
 
-`approve` accepts a unique prefix of at least seven characters. It refuses a sha with no
-record, a failed record and a record made with `--skills`, and it refuses to replace an
-existing approval unless `--force` is passed. The approval names the sha it approves.
+`approve` accepts a unique prefix of at least seven characters. It refuses:
+
+- a sha with no record, a failed record, or a record made with `--skills`;
+- a bootstrap base;
+- a changed-only record whose base has no approved record in `releases/`.
+
+It refuses to replace an existing approval unless `--force` is passed. The approval names the
+sha it approves.
 
 ## Verify before pinning
 
-`artemis verify <sha>` is the two-key gate. It exits 0 only when the record for that exact sha
-passed every rule (scope `"all"`, k of at least 3, every skill case and every sealed case passed
-every run), carries an approval with a name for the same sha, and its tree ids match that
-commit in this clone. It also reads each skill's `evals/evals.json` and `quiver-overrides.json`
-at that commit and fails when the record lacks a result for any case id there, or has one for a
-case that is not there. Otherwise it prints each problem and exits 1.
+`artemis verify <sha>` is the two-key gate. It exits 0 only when:
+
+- the record for that exact sha passed every rule: k of at least 3, every case it ran passed
+  every run, and an approval with a name for the same sha;
+- its tree ids match that commit in this clone;
+- every eval case of every skill it ran has a result, and none extra (`evals.json` plus the
+  `new` cases of `quiver-overrides.json`).
+
+A full record (`scope: "all"`) must have results for every skill at that commit and every
+sealed case.
+
+For a changed-only record (`scope: "changed"`) it also checks that:
+
+- no shared input changed between the base and the sha;
+- every skill affected since the base is in `changed_skills`;
+- every other skill's folder is byte-identical (the same tree id) at the base and the sha;
+- the base is itself approved: a record `verify` accepts, or a valid bootstrap base. It follows
+  the chain of bases back to a full release or a bootstrap base.
+
+`verify` refuses a bootstrap base on its own. When a check fails, it prints each problem and
+exits 1.
 
 The record stores a sha256 of the sealed manifest (never its content). With the sealed cases at
-hand, `verify` also checks the record ran exactly that set:
+hand, `verify` also checks the record ran exactly that set. For a changed-only record it checks
+the record ran exactly the cases its changed skills and sample pick:
 
 ```sh
 node dist/src/cli.js verify "$sha"
@@ -198,4 +325,5 @@ node dist/src/cli.js verify "$sha" --sealed "$HOME/artemis-sealed/cases"
 
 Quiver's `skills/PINNED_VERSION` may only move to a sha that `artemis verify` accepts.
 `npm run check` applies the same rules to every committed record and runs `verify` on every
-approved one, so CI fails on a record that breaks them (CI checks out full history for this).
+approved one. It checks every bootstrap base's tree ids against its commit. CI checks out full
+history for this.
