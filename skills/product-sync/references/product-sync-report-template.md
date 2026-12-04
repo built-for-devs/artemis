@@ -44,7 +44,7 @@ The report every run fills. Each section has four parts: **Purpose**, **Length**
 - **Purpose:** lets a person submit the proposals when this run could not.
 - **Length:** the JSON only.
 - **Structure:** the `propose_context_update` payload in a `json` code block.
-- **Voice notes:** include only when `propose_context_update` was not available. Leave the section out otherwise.
+- **Voice notes:** include only when the run did not submit: `propose_context_update` was not available, or the payload still scored below `low` after one redraft. Leave the section out otherwise.
 
 ## Coverage and score
 

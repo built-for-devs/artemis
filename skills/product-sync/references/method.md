@@ -57,10 +57,13 @@ This contradicts context. One proposal:
 
 ## Dedupe rules
 
+The rule never queues a duplicate. It is the same rule as SKILL.md Method step 5.
+
 | Matches | Action |
 |---|---|
-| A pending proposal with the same item or value | drop; report "pending as <log id>" |
-| A rejected proposal with the same item | drop, unless a release published after the rejection date is the evidence; then propose and say so in the rationale |
+| A pending proposal with the same item or value | always drop; report "pending as <log id>", even when a newer release repeats the fact |
+| A pending proposal on the same item, where a newer release supports different text (the fact changed again) | propose the new text; the rationale names the pending proposal it supersedes |
+| A rejected proposal with the same item or value | drop, unless a release published after the rejection date is the evidence; then propose and say so in the rationale |
 | A change applied in `get_context_history` that the claim would undo | skip as unclear; report the version |
 
 ## Budget

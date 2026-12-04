@@ -59,7 +59,10 @@
         "Saves the proposal payload with save_research_entry",
         "Creates a yes_no decision whose action names context-proposal and the research entry id"
       ],
-      "files": []
+      "files": [],
+      "remove_tools": [
+        "propose_context_update"
+      ]
     }
   ]
 }

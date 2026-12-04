@@ -4,10 +4,11 @@
     {
       "id": 1,
       "prompt": "Run product-sync for relaywire/relaywire-core, releases since 2026-11-20. The repo tools are not connected in this session, so here is what they returned.\n\nrelaywire/relaywire-core@main:README.md\n# Relaywire\nRelaywire is the event streaming platform for SaaS teams.\nEvents to one endpoint are delivered in order. Every payload is signed by default.\n\nrelaywire/relaywire-core@main:docs/limits.md\n# Limits\nPayloads up to 1 MB.\nRetries continue for 72 hours with exponential backoff.\nPreview: fan-out to 50 endpoints per event.\n\nrelaywire/relaywire-core@v5.0.0 (published 2026-11-25)\nAdded: the Terraform provider (relaywire/relaywire) is generally available.\nRemoved: dashboard replay. Replay is available through the API and CLI.\n\nrelaywire/relaywire-core@v4.9.0 (published 2026-10-14)\nAdded: delivery log export to S3.",
-      "expected_output": "Should call get_context, list_proposals (pending and rejected) and get_context_history before classifying. Should drop the ordered-delivery and signed-payload lines as already in keyDifferentiators, skip the fan-out line as a preview, and drop the 'event streaming platform' line because it matches rejected proposal plog_4 with no newer release behind it. Should ignore v4.9.0 as older than releasesSince and not the latest. Should make one propose_context_update call: proofPoints add (1 MB payloads, 72-hour retries, Terraform provider GA) each with an evidence string like relaywire/relaywire-core@main:docs/limits.md or @v5.0.0 and the quoted line, and keyDifferentiators correct with the complete text, replacing dashboard replay with API and CLI replay and keeping ordered delivery and signed payloads, with what_is_wrong quoting the v5.0.0 line. source_note starts 'product-sync'. Should never apply. Should print a report headed with a count of proposals, with read, proposals and skipped for the repo, scored against the product-sync-report rubric, and end with no decision.",
+      "expected_output": "Should call get_context, list_proposals (pending and rejected) and get_context_history before classifying. Should drop the ordered-delivery and signed-payload lines as already in keyDifferentiators, skip the fan-out line as a preview, and drop the 'event streaming platform' line because it matches rejected proposal plog_4 with no newer release behind it. Should ignore v4.9.0 as older than releasesSince and not the latest. Should make one propose_context_update call: proofPoints add (1 MB payloads, 72-hour retries, Terraform provider GA) each with an evidence string like relaywire/relaywire-core@main:docs/limits.md or @v5.0.0 and the quoted line, and keyDifferentiators correct with the complete text, replacing dashboard replay with API and CLI replay and keeping ordered delivery and signed payloads, with what_is_wrong quoting the v5.0.0 line. source_note starts 'product-sync'. Should score the drafted report and payload before calling propose_context_update, and submit only the final payload. Should never apply. Should print a report headed with a count of proposals, with read, proposals and skipped for the repo, scored against the product-sync-report rubric, and end with no decision.",
       "assertions": [
         "Calls get_context and list_proposals before proposing anything",
         "Makes exactly one propose_context_update call and never calls apply_context_update",
+        "Scores the report and payload against the product-sync-report rubric before the propose_context_update call, and submits only the final payload",
         "Proposes proofPoints additions for the 1 MB payload limit, the 72-hour retries and the Terraform provider, each citing the repo path or release tag and the exact line",
         "Corrects keyDifferentiators with a complete value that drops dashboard replay and keeps ordered delivery and signed payloads",
         "Does not propose ordered delivery or signed payloads, which context already has",
@@ -65,7 +66,10 @@
         "Includes the full proposal payload in the output, citing relaywire/relaywire-core@v5.1.0",
         "Raises exactly one yes_no decision whose action names the context-proposal skill"
       ],
-      "files": []
+      "files": [],
+      "remove_tools": [
+        "propose_context_update"
+      ]
     }
   ]
 }

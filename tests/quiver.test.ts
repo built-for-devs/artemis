@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { AuthError, ForbiddenToolError, QuiverToolError, QuiverUnreachableError } from "../src/errors.ts";
 import { cadenceOf, QuiverClient, unwrapList } from "../src/quiver/client.ts";
 import { CODE_ONLY_TOOLS, FORBIDDEN_TOOLS, QUIVER_SCOPES, quiverToolsForScopes } from "../src/quiver/tools.ts";
-import { evalScopes } from "../src/eval/index.ts";
+import { EvalCaseSchema, evalRegistry, evalScopes, loadEvalCases } from "../src/eval/index.ts";
 import { buildRegistry } from "../src/runner/tools.ts";
-import { loadSkill, resolvePluginPaths } from "../src/skills/loader.ts";
+import { loadSkill, parseContract, resolvePluginPaths } from "../src/skills/loader.ts";
 import { fakeQuiver, makeConfig, PLUGIN } from "./helpers.ts";
 
 describe("the agent proposes context but never applies it", () => {
@@ -179,5 +179,79 @@ describe("create_decision arguments", () => {
       { key: "delivery-you-can-see", label: "Delivery you can see" },
       { key: "the-webhook-layer", label: "The webhook layer" },
     ]);
+  });
+});
+
+describe("artemis-quiver-tools opt-in parsing", () => {
+  const MAIN_EVAL_SCOPES = ["quiver.read", "quiver.saveArtifact", "quiver.saveContent", "quiver.research", "quiver.tasks", "quiver.logPerformance", "quiver.metrics", "quiver.memory"];
+  const scopesFor = (value: unknown) => evalScopes({ contract: parseContract({ "artemis-quiver-tools": value }) });
+
+  it("opts in on an exact name, whitespace around items ignored", () => {
+    expect(parseContract({ "artemis-quiver-tools": "  get_context ,propose_context_update  " }).quiverTools).toEqual(["get_context", "propose_context_update"]);
+    expect(scopesFor("  get_context ,propose_context_update  ")).toEqual([...MAIN_EVAL_SCOPES, "quiver.propose"]);
+  });
+
+  it("does not opt in on none, an empty string or a missing key", () => {
+    expect(parseContract({ "artemis-quiver-tools": "none" }).quiverTools).toEqual([]);
+    expect(scopesFor("none")).toEqual(MAIN_EVAL_SCOPES);
+    expect(scopesFor("")).toEqual(MAIN_EVAL_SCOPES);
+    expect(parseContract({}).quiverTools).toBeUndefined();
+    expect(evalScopes({ contract: parseContract({}) })).toEqual(MAIN_EVAL_SCOPES);
+  });
+
+  it("ignores a YAML list, as Quiver does (metadata values are strings)", () => {
+    expect(parseContract({ "artemis-quiver-tools": ["get_context", "propose_context_update"] }).quiverTools).toBeUndefined();
+    expect(scopesFor(["get_context", "propose_context_update"])).toEqual(MAIN_EVAL_SCOPES);
+  });
+
+  it("matches tool names exactly, as the agent does: mixed case and annotations do not opt in", () => {
+    expect(scopesFor("get_context, Propose_Context_Update")).toEqual(MAIN_EVAL_SCOPES);
+    expect(scopesFor("get_context, propose_context_update (optional)")).toEqual(MAIN_EVAL_SCOPES);
+  });
+
+  it("listing apply_context_update grants nothing beyond quiver.propose, and apply never reaches the model", async () => {
+    const contract = parseContract({ "artemis-quiver-tools": "propose_context_update, apply_context_update, action_proposal" });
+    expect(evalScopes({ contract })).toEqual([...MAIN_EVAL_SCOPES, "quiver.propose"]);
+    expect(scopesFor("apply_context_update, action_proposal, restore_context_version")).toEqual(MAIN_EVAL_SCOPES);
+    const { client } = await fakeQuiver();
+    const skill = { ...(await loadSkill("demo-post", PLUGIN)), contract };
+    const names = (await buildRegistry({ scopes: evalScopes(skill), quiver: client, skill, plugin: PLUGIN })).names();
+    expect(names).toContain("propose_context_update");
+    for (const t of FORBIDDEN_TOOLS) expect(names).not.toContain(t);
+  });
+});
+
+describe("per-case remove_tools in gateway evals", () => {
+  const repo = resolvePluginPaths(undefined);
+
+  it("parses remove_tools only when a case declares it, so other cases parse as on main", () => {
+    expect(EvalCaseSchema.parse({ id: 1, prompt: "p" })).toEqual({ id: 1, prompt: "p", expected_output: "", assertions: [], files: [] });
+    expect(EvalCaseSchema.parse({ id: 5, prompt: "p", remove_tools: ["propose_context_update"] }).remove_tools).toEqual(["propose_context_update"]);
+  });
+
+  it("product-sync and context-proposal eval 5 run without propose_context_update; their other cases keep it", async () => {
+    for (const name of ["product-sync", "context-proposal"]) {
+      const skill = await loadSkill(name, repo);
+      const cases = loadEvalCases(skill.dir);
+      for (const c of cases) {
+        const { client } = await fakeQuiver();
+        const names = (await evalRegistry(skill, client, c, repo)).names();
+        if (c.id === 5) expect(names).not.toContain("propose_context_update");
+        else expect(names).toContain("propose_context_update");
+        expect(names).toContain("get_context");
+      }
+    }
+  });
+
+  it("a case without remove_tools gets the same tools as buildRegistry with the skill's eval scopes", async () => {
+    const skill = await loadSkill("brief", repo);
+    for (const c of loadEvalCases(skill.dir)) {
+      expect(c.remove_tools).toBeUndefined();
+      const a = await fakeQuiver();
+      const b = await fakeQuiver();
+      const viaCase = (await evalRegistry(skill, a.client, c, repo)).names();
+      const direct = (await buildRegistry({ scopes: evalScopes(skill), quiver: b.client, skill, plugin: repo })).names();
+      expect(viaCase).toEqual(direct);
+    }
   });
 });
