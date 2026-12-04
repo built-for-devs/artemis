@@ -1,0 +1,9 @@
+{
+  "_note": "An agent run whose job lacks the propose permission: propose_context_update is not available.",
+  "settings": {
+    "agentKey": true,
+    "removeTools": [
+      "propose_context_update"
+    ]
+  }
+}

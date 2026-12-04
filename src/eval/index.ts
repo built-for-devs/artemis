@@ -8,8 +8,9 @@ import { z } from "zod";
 import type { ArtemisConfig } from "../config.ts";
 import { Gateway, type AdapterFactory } from "../gateway/index.ts";
 import { agentLoop } from "../runner/loop.ts";
-import { buildRegistry } from "../runner/tools.ts";
-import { loadSkill, type PluginPaths } from "../skills/loader.ts";
+import { buildRegistry, type ToolRegistry } from "../runner/tools.ts";
+import type { QuiverClient } from "../quiver/client.ts";
+import { loadSkill, type PluginPaths, type Skill } from "../skills/loader.ts";
 import { FakeQuiver, loadFixtureWorkspace } from "./fake-quiver.ts";
 import { casePassed, EVAL_MAX_TURNS, readGrades, runTranscript, type AssertionResult, type CaseResult } from "./outcome.ts";
 
@@ -21,6 +22,8 @@ export const EvalCaseSchema = z.object({
   expected_output: z.string().default(""),
   assertions: z.array(z.string()).default([]),
   files: z.array(z.unknown()).default([]),
+  /** Quiver tools this case runs without (a job that lacks a permission). Absent on most cases, which then parse as before. */
+  remove_tools: z.array(z.string()).optional(),
 });
 export type EvalCase = z.infer<typeof EvalCaseSchema>;
 
@@ -96,6 +99,20 @@ export function addReceipts(a: Receipt, b: Receipt): Receipt {
 
 const EVAL_SCOPES = ["quiver.read", "quiver.saveArtifact", "quiver.saveContent", "quiver.research", "quiver.tasks", "quiver.logPerformance", "quiver.metrics", "quiver.memory"];
 
+/**
+ * The scopes a skill's eval runs with: EVAL_SCOPES, plus quiver.propose only for a skill whose
+ * `artemis-quiver-tools` names propose_context_update (as the agent grants it only to jobs and
+ * skills that ask). Every other skill gets exactly EVAL_SCOPES.
+ */
+export function evalScopes(skill: Pick<Skill, "contract">): readonly string[] {
+  return skill.contract.quiverTools?.includes("propose_context_update") ? [...EVAL_SCOPES, "quiver.propose"] : EVAL_SCOPES;
+}
+
+/** The tools one eval case runs with: the skill's eval scopes, minus the case's `remove_tools`. */
+export async function evalRegistry(skill: Skill, quiver: QuiverClient, c: Pick<EvalCase, "remove_tools">, plugin?: PluginPaths): Promise<ToolRegistry> {
+  return buildRegistry({ scopes: evalScopes(skill), quiver, skill, ...(plugin ? { plugin } : {}), ...(c.remove_tools ? { exclude: c.remove_tools } : {}) });
+}
+
 export interface EvalOptions {
   config: ArtemisConfig;
   fixtureDir: string;
@@ -117,7 +134,7 @@ export async function evalSkill(skillName: string, opts: EvalOptions): Promise<S
     const fake = new FakeQuiver(ws);
     const quiver = await fake.connect();
     try {
-      const registry = await buildRegistry({ scopes: EVAL_SCOPES, quiver, skill, ...(opts.plugin ? { plugin: opts.plugin } : {}) });
+      const registry = await evalRegistry(skill, quiver, c, opts.plugin);
       const system = [
         "You are running an Artemis plugin skill. The Quiver tools are connected. Answer the message by following the skill. This run is unattended: no person will answer, so follow the conventions' section 11a (Unattended runs): never stop to ask; state each assumption in one line and continue, list the assumptions under Open decisions, and still end with the decision the skill declares.",
         `# Conventions\n\n${conventions}`,

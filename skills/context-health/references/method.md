@@ -35,7 +35,7 @@ A finding moves up one level when a live artifact depends on it.
 
 | Finding in | Fix | Tool | Becomes |
 |---|---|---|---|
-| context | smallest correct op | `propose_context_update` (session) or research entry plus decision (agent) | pending proposal |
+| context | smallest correct op | `propose_context_update` (session, or an agent run that has it) or research entry plus decision (agent run without it) | pending proposal |
 | memory | forget, after proposing any truth it holds | `create_decision` with action skill `memory` | `yes_no` decision |
 | artifacts, duplicate | archive the older | `create_decision` with action skill `context-health`, op `archive_artifact` | `yes_no` decision |
 | artifacts, behind context or unsupported claim | revise | `create_task` | task |

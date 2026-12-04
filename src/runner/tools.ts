@@ -136,13 +136,15 @@ export interface RegistryOptions {
   quiver: QuiverClient;
   skill: Skill;
   plugin?: PluginPaths;
+  /** Quiver tools left out even when the scopes grant them (an eval case's remove_tools). */
+  exclude?: readonly string[];
 }
 
 export async function buildRegistry(opts: RegistryOptions): Promise<ToolRegistry> {
   const reg = new ToolRegistry();
   const allowed = new Set(quiverToolsForScopes(opts.scopes));
   for (const tool of await opts.quiver.listTools()) {
-    if (!allowed.has(tool.name)) continue;
+    if (!allowed.has(tool.name) || opts.exclude?.includes(tool.name)) continue;
     reg.add({ name: tool.name, description: tool.description, inputSchema: stripSchema(tool.inputSchema) }, (input) =>
       opts.quiver.call(tool.name, input),
     );
