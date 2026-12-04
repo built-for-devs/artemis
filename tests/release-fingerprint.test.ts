@@ -48,7 +48,10 @@ function realRepo(over: Record<string, string | null> = {}) {
 
 const read = (p: string): string => readFileSync(join(ROOT, p), "utf8");
 const INDEX = "src/eval/index.ts";
-const SCOPES_LINE = /scopes: EVAL_SCOPES/;
+/** The eval's scopes argument: `EVAL_SCOPES` on main, `evalScopes(skill)` once skills can opt in. */
+const SCOPES_ARG = /scopes: (EVAL_SCOPES|evalScopes\(skill\))/;
+/** The eval source with an extra tool scope for one skill only. */
+const optInFor = (name: string): string => read(INDEX).replace(SCOPES_ARG, (_m, expr: string) => `scopes: skill.name === "${name}" ? [...${expr}, "quiver.campaigns"] : ${expr}`);
 
 describe("eval fingerprints", { timeout: 120_000 }, () => {
   it("are deterministic, distinct per skill, and leave no worktree behind", () => {
@@ -83,7 +86,7 @@ describe("eval fingerprints", { timeout: 120_000 }, () => {
 
   it("a per-skill opt-in tool selects only the skills that opt in", () => {
     const repo = realRepo();
-    const optIn = read(INDEX).replace(SCOPES_LINE, 'scopes: skill.name === "beta" ? [...EVAL_SCOPES, "quiver.campaigns"] : EVAL_SCOPES');
+    const optIn = optInFor("beta");
     expect(optIn).not.toBe(read(INDEX));
     const head = repo.commit({ [INDEX]: optIn });
     expect(selectAffected(repo.git, repo.first, head, repo.fp)).toMatchObject({ method: "fingerprint", full: [], skills: ["beta"] });
@@ -151,7 +154,7 @@ describe("eval fingerprints", { timeout: 120_000 }, () => {
     const lines: string[] = [];
     const deps = { out: (l: string) => lines.push(l), root: repo.dir, git: repo.git, env: {}, fingerprinter: repo.fp, detectClaude: () => ({ signedIn: true, planBilling: true }) };
     expect(await main(["approve-base", repo.first, "--by", "Tessa", "--reason", "first base"], deps)).toBe(0);
-    repo.commit({ [INDEX]: read(INDEX).replace(SCOPES_LINE, 'scopes: skill.name === "gamma" ? [...EVAL_SCOPES, "quiver.campaigns"] : EVAL_SCOPES') });
+    repo.commit({ [INDEX]: optInFor("gamma") });
     lines.length = 0;
     expect(await main(["release", "--plan"], deps)).toBe(0);
     expect(lines.slice(1, 5)).toEqual([
