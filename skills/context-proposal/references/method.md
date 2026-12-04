@@ -96,6 +96,8 @@ Correct a text field:
 
 ## Agent path
 
+An agent run that has `propose_context_update` submits the proposal directly; a person accepts or rejects it in Quiver. An agent run without it uses the research entry and decision below.
+
 The research entry body holds the exact JSON that will be submitted, so the person's session submits it unchanged unless they edit it:
 
 ```json

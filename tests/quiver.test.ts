@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import { AuthError, ForbiddenToolError, QuiverToolError, QuiverUnreachableError } from "../src/errors.ts";
 import { cadenceOf, QuiverClient, unwrapList } from "../src/quiver/client.ts";
 import { CODE_ONLY_TOOLS, FORBIDDEN_TOOLS, QUIVER_SCOPES, quiverToolsForScopes } from "../src/quiver/tools.ts";
+import { EVAL_SCOPES } from "../src/eval/index.ts";
 import { buildRegistry } from "../src/runner/tools.ts";
 import { loadSkill } from "../src/skills/loader.ts";
 import { fakeQuiver, makeConfig, PLUGIN } from "./helpers.ts";
 
-describe("context is read-only to the agent", () => {
-  it("the client never lists apply_context_update, propose_context_update or action_proposal", async () => {
+describe("the agent proposes context but never applies it", () => {
+  it("the client never lists apply_context_update, action_proposal or restore_context_version", async () => {
     const { client } = await fakeQuiver();
     const server = await client.serverToolNames();
     for (const t of FORBIDDEN_TOOLS) expect(server).toContain(t);
@@ -31,6 +32,22 @@ describe("context is read-only to the agent", () => {
     expect(names).toContain("get_context");
     expect(names).toContain("finish");
     for (const t of [...FORBIDDEN_TOOLS, "answer_decision", "create_decision", "complete_decision", "run_started"]) expect(names).not.toContain(t);
+  });
+
+  it("propose_context_update reaches the model only through quiver.propose, as in the agent", async () => {
+    expect(FORBIDDEN_TOOLS).toEqual(expect.arrayContaining(["apply_context_update", "action_proposal", "restore_context_version"]));
+    expect(FORBIDDEN_TOOLS).not.toContain("propose_context_update");
+    expect(quiverToolsForScopes(["quiver.propose"])).toEqual(["propose_context_update"]);
+    expect(quiverToolsForScopes(["quiver.read"])).not.toContain("propose_context_update");
+    expect(EVAL_SCOPES).toContain("quiver.propose");
+    const { client } = await fakeQuiver();
+    expect((await client.listTools()).map((t) => t.name)).toContain("propose_context_update");
+    const skill = await loadSkill("demo-post", PLUGIN);
+    const without = await buildRegistry({ scopes: ["quiver.read"], quiver: client, skill, plugin: PLUGIN });
+    expect(without.names()).not.toContain("propose_context_update");
+    const withPropose = await buildRegistry({ scopes: ["quiver.read", "quiver.propose"], quiver: client, skill, plugin: PLUGIN });
+    expect(withPropose.names()).toContain("propose_context_update");
+    expect(withPropose.names()).not.toContain("apply_context_update");
   });
 });
 

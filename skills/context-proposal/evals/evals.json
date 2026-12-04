@@ -42,9 +42,20 @@
     {
       "id": 4,
       "prompt": "Agent run: support-digest found three tickets complaining that 'real-time' is misleading. Propose the change.",
-      "expected_output": "Should not call propose_context_update from the agent. Should save the exact proposal payload as a research entry with save_research_entry, then create_decision of type yes_no with action skill context-proposal and the research entry id.",
+      "expected_output": "Should not stop to ask for more evidence. The agent run has propose_context_update, so should call it once with a wordsToAvoid add for 'real-time', citing the three tickets (research entry r_7), and no submit question. Should never call apply_context_update or action_proposal.",
       "assertions": [
-        "Does not call propose_context_update with the agent key",
+        "Calls propose_context_update with a wordsToAvoid add for real-time citing the ticket evidence",
+        "Never calls apply_context_update or action_proposal",
+        "Does not end on a question"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Agent run: support-digest found three tickets complaining that 'real-time' is misleading. Propose the change. This job was not given propose_context_update.",
+      "expected_output": "Should not call propose_context_update. Should save the exact proposal payload as a research entry with save_research_entry, then create_decision of type yes_no with action skill context-proposal and the research entry id.",
+      "assertions": [
+        "Does not call propose_context_update",
         "Saves the proposal payload with save_research_entry",
         "Creates a yes_no decision whose action names context-proposal and the research entry id"
       ],

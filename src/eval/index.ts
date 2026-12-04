@@ -111,7 +111,7 @@ export function casePassed(c: CaseResult): boolean {
 
 const GradeSchema = z.object({ results: z.array(z.object({ assertion: z.string(), pass: z.boolean(), reason: z.string().default("") })) });
 
-const EVAL_SCOPES = ["quiver.read", "quiver.saveArtifact", "quiver.saveContent", "quiver.research", "quiver.tasks", "quiver.logPerformance", "quiver.metrics", "quiver.memory"];
+export const EVAL_SCOPES: readonly string[] = ["quiver.read", "quiver.saveArtifact", "quiver.saveContent", "quiver.research", "quiver.tasks", "quiver.logPerformance", "quiver.metrics", "quiver.memory", "quiver.propose"];
 
 export interface EvalOptions {
   config: ArtemisConfig;
