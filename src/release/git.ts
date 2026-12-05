@@ -25,7 +25,10 @@ export interface Git {
   distance(base: string, head: string): number | null;
   /** The full sha of a commit ref, or null when it is not a commit in this clone. */
   resolve(ref: string): string | null;
-  /** Whether any commit up to and including `rev` added, changed or removed `path`. */
+  /**
+   * Whether any commit up to and including `rev` added, changed or removed `path`. True whenever
+   * that cannot be proven false: in a shallow clone (history stops early) or when git fails.
+   */
   touched(rev: string, path: string): boolean;
 }
 
@@ -114,10 +117,12 @@ export function realGit(cwd: string): Git {
       }
     },
     touched: (rev, path) => {
+      const quiet = { cwd, encoding: "utf8" as const, stdio: ["ignore", "pipe", "ignore"] as ["ignore", "pipe", "ignore"] };
       try {
-        return execFileSync("git", ["log", "-1", "--format=%H", rev, "--", path], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() !== "";
+        if (execFileSync("git", ["rev-parse", "--is-shallow-repository"], quiet).trim() !== "false") return true;
+        return execFileSync("git", ["log", "-1", "--format=%H", rev, "--", path], quiet).trim() !== "";
       } catch {
-        return false;
+        return true;
       }
     },
     resolve: (ref) => {

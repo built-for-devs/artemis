@@ -1,11 +1,13 @@
 // Releases run on the release models (src/release/models.ts), not the production defaults.
 // verify checks a record against that file at the record's commit, and falls back to the
 // commit's config defaults for commits from before the file existed.
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DEFAULTS } from "../src/config.ts";
-import { EVALUATED } from "../src/release/git.ts";
+import { EVALUATED, realGit } from "../src/release/git.ts";
 import { RELEASE_MODELS } from "../src/release/models.ts";
 import { RELEASE_MODELS_FILE, releaseModelsIn } from "../src/release/release-models-reader.ts";
 import { costPerRun, DEFAULT_COST_PER_RUN, JUDGE_SHARE } from "../src/release/plan.ts";
@@ -88,7 +90,10 @@ describe("verify and approve check the release models of the record's commit", (
     expect(ran([])).toEqual([]);
     expect(ran(["claude-haiku-5-5"])).toEqual([]);
     // Claude Code reports dated ids; an OpenRouter receipt carries a vendor prefix.
-    expect(ran(["claude-haiku-5-5-20261001", "anthropic/claude-haiku-5-5"])).toEqual([]);
+    expect(ran(["claude-haiku-5-5-20261001", "anthropic/claude-haiku-5-5", "anthropic/claude-haiku-5-5-20261001"])).toEqual([]);
+    expect(ran(["evil/claude-haiku-5-5"]).join()).toMatch(/receipt names evil\/claude-haiku-5-5/);
+    expect(ran(["a/b/claude-haiku-5-5"]).join()).toMatch(/receipt names a\/b\/claude-haiku-5-5/);
+    expect(ran(["anthropic/anthropic/claude-haiku-5-5"]).join()).toMatch(/receipt names/);
     expect(ran(["claude-haiku-5-5", "claude-sonnet-5-5-20261001"])).toEqual([
       "the release's receipt names claude-sonnet-5-5-20261001, which is not a release model at that commit (claude-haiku-5-5). Release again.",
     ]);
@@ -149,6 +154,37 @@ describe("the release scope and the release models", () => {
     // Added back with the same models it had: nothing changed against the first commit.
     const same = repo.commit({ [RELEASE_MODELS_FILE]: MODELS_TEXT });
     expect(selectAffected(repo.git, repo.first, same, stubFingerprinter(repo)).full).toEqual([]);
+  });
+});
+
+describe("whether a commit's history touched src/release/models.ts", () => {
+  it("is false only when a full clone's log is empty", () => {
+    const repo = makeRepo();
+    expect(repo.git.touched(repo.first, RELEASE_MODELS_FILE)).toBe(false);
+    const added = repo.commit({ [RELEASE_MODELS_FILE]: MODELS_TEXT });
+    const removed = repo.commit({ [RELEASE_MODELS_FILE]: null });
+    expect(repo.git.touched(added, RELEASE_MODELS_FILE)).toBe(true);
+    expect(repo.git.touched(removed, RELEASE_MODELS_FILE)).toBe(true);
+  });
+
+  it("is true when git fails, so the first-arrival exemption never applies", () => {
+    const repo = makeRepo();
+    expect(repo.git.touched("0".repeat(40), RELEASE_MODELS_FILE)).toBe(true);
+    expect(realGit(mkdtempSync(join(tmpdir(), "artemis-nogit-"))).touched("HEAD", RELEASE_MODELS_FILE)).toBe(true);
+  });
+
+  it("is true in a shallow clone, whose history may stop before the file was removed", () => {
+    const repo = makeRepo({ ...BASE_FILES, [RELEASE_MODELS_FILE]: MODELS_TEXT });
+    repo.commit({ [RELEASE_MODELS_FILE]: null });
+    repo.commit({ "README.md": "three\n" });
+    const removedThenBack = repo.commit({ [RELEASE_MODELS_FILE]: MODELS_TEXT.replace(/draft: "claude-haiku-5-5"/, 'draft: "claude-opus-5-5"') });
+    const dir = join(mkdtempSync(join(tmpdir(), "artemis-shallow-")), "clone");
+    execFileSync("git", ["clone", "-q", "--depth", "2", `file://${repo.dir}`, dir]);
+    const shallow = realGit(dir);
+    const base = shallow.resolve("HEAD~1")!;
+    expect(shallow.show(base, RELEASE_MODELS_FILE)).toBeNull();
+    expect(shallow.touched(base, RELEASE_MODELS_FILE)).toBe(true);
+    expect(selectAffected(shallow, base, removedThenBack).full.join()).toMatch(/release models changed/);
   });
 });
 

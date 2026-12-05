@@ -48,10 +48,11 @@ export function releaseModelsAt(git: Git, rev: string): { models: ReadModels; fr
 }
 
 /**
- * Whether a model id a receipt names is `want`: the same id, or the same after a provider prefix
- * ("anthropic/claude-haiku-5-5") or a date suffix ("claude-haiku-5-5-20261001") is dropped.
+ * Whether a model id a receipt names is `want`: the same id, or the same after dropping an
+ * "anthropic/" prefix (OpenRouter) or a date suffix ("claude-haiku-5-5-20261001"). No other prefix.
  */
 export function sameModel(recorded: string, want: string): boolean {
-  const bare = recorded.includes("/") ? recorded.slice(recorded.lastIndexOf("/") + 1) : recorded;
+  const bare = recorded.startsWith("anthropic/") ? recorded.slice("anthropic/".length) : recorded;
+  if (bare.includes("/")) return false;
   return bare === want || bare.replace(/-\d{8}$/, "") === want;
 }

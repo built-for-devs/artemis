@@ -65,14 +65,18 @@ export const RELEASE_MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-
 Change the ids and nothing else. Ids may use letters, digits, `.`, `_`, `/` and `-`. Anything
 else in the file makes every release fail `verify`.
 
+Releases need a full clone. In a shallow clone, or when git cannot read the history, the CLI
+cannot prove the file's first arrival, so it treats any change in the release models as a full
+release.
+
 A change to the release models runs every skill (a full release). That includes removing
 `src/release/models.ts`: a commit without it falls back to the `src/config.ts` defaults, which
 are Sonnet. It also includes adding the file back with other models than the base ran. The one
 exemption is the file's first arrival, at a base whose history never had it.
 
 `approve` and `verify` also check the receipt. Every model the record's `models` names must be
-one of the release models at that commit. A dated id (`claude-haiku-5-5-20261001`) or a vendor
-prefix (`anthropic/claude-haiku-5-5`) still matches. A record whose receipt names no models is
+one of the release models at that commit. A dated id (`claude-haiku-5-5-20261001`) or the
+`anthropic/` prefix (`anthropic/claude-haiku-5-5`) still matches. No other prefix does. A record whose receipt names no models is
 not checked this way.
 
 ## Set up
