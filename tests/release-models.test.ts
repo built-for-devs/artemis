@@ -59,6 +59,20 @@ describe("RELEASE_MODELS", () => {
     ]) expect(releaseModelsIn(bad), bad).toBeNull();
   });
 
+  it("refuses any character a JS lexer could treat as a line end, or anything outside printable ASCII", () => {
+    const line = 'export const RELEASE_MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" } as const;';
+    // JS ends a // comment at U+2028, U+2029 and a lone CR, so what follows would run.
+    for (const end of ["\u2028", "\u2029", "\r"]) {
+      expect(releaseModelsIn(`// note${end}RELEASE_MODELS.draft = "x";\n${line}\n`), JSON.stringify(end)).toBeNull();
+    }
+    for (const odd of ["\u0085", "\u000b", "\u000c", "\u0000", "\u00e9", "\u200b", "\ufeff"]) {
+      expect(releaseModelsIn(`// note ${odd}\n${line}\n`), JSON.stringify(odd)).toBeNull();
+    }
+    // Allowed: a leading BOM, tabs, LF and CRLF.
+    expect(releaseModelsIn(`\ufeff//\tnote\r\n\r\n${line}\r\n`)).toEqual(HAIKU);
+    expect(releaseModelsIn(`// note\n${line}\n`)).toEqual(HAIKU);
+  });
+
   it("is, in this repo, only // comments, blank lines and the one canonical line Quiver's gate parses", () => {
     const rest = MODELS_TEXT.split("\n").filter((l) => l.trim() !== "" && !l.startsWith("//"));
     expect(rest).toEqual(['export const RELEASE_MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" } as const;']);

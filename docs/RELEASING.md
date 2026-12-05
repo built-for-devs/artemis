@@ -156,6 +156,11 @@ billed to the account `claude` is signed in to; no API key is needed. Harness de
 layers and its own flags (including `--plugin-dir` for another checkout) are in
 [scripts/claude-code-eval/README.md](../scripts/claude-code-eval/README.md).
 
+`artemis eval --harness claude-code` always names the session and grader models. It uses
+`ARTEMIS_MODEL_DRAFT` and `ARTEMIS_MODEL_JUDGE`, or `models.draft` and `models.judge` in the
+config file, when set. Otherwise it uses the release models, Haiku 5.5. It never falls back to
+the `claude` CLI's own default, which can be Opus. It prints the models before it runs.
+
 ## Sealed cases
 
 Sealed cases are eval cases kept outside this repo, so a change cannot be tuned to them: a

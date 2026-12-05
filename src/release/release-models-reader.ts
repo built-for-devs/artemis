@@ -21,11 +21,19 @@ export const RELEASE_MODELS_FILE = "src/release/models.ts";
 const CANONICAL = /^export const RELEASE_MODELS = \{ draft: "([A-Za-z0-9._/-]+)", judge: "([A-Za-z0-9._/-]+)" \} as const;$/;
 
 /**
- * RELEASE_MODELS from a copy of models.ts. After dropping blank lines and `//` lines, exactly the
- * canonical line must remain; anything else gives null.
+ * Only printable ASCII, tabs, LF and CRLF, after an optional leading BOM. JS also ends a line
+ * (and so a `//` comment) at a lone CR, U+2028 and U+2029, which would let code hide behind a
+ * comment that this reader skips.
+ */
+const PLAIN = /^\ufeff?(?:[\x20-\x7e\t\n]|\r\n)*$/;
+
+/**
+ * RELEASE_MODELS from a copy of models.ts. The text must be plain (PLAIN); after dropping blank
+ * lines and `//` lines, exactly the canonical line must remain. Anything else gives null.
  */
 export function releaseModelsIn(text: string): ModelPair | null {
-  const lines = text.split("\n").map((l) => l.replace(/\r$/, "")).filter((l) => l.trim() !== "" && !l.trimStart().startsWith("//"));
+  if (!PLAIN.test(text)) return null;
+  const lines = text.replace(/^\ufeff/, "").split("\n").map((l) => l.replace(/\r$/, "")).filter((l) => l.trim() !== "" && !l.trimStart().startsWith("//"));
   if (lines.length !== 1) return null;
   const m = CANONICAL.exec(lines[0]!);
   return m ? { draft: m[1]!, judge: m[2]! } : null;

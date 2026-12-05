@@ -5,7 +5,7 @@ import { realpathSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import { join, resolve } from "node:path";
 import { Command } from "commander";
-import { loadConfig, type ArtemisConfig } from "./config.ts";
+import { loadConfig, loadConfiguredModels, type ArtemisConfig } from "./config.ts";
 import { ConfigError, errorMessage } from "./errors.ts";
 import { formatEvalResult } from "./eval/index.ts";
 import type { AdapterFactory } from "./gateway/index.ts";
@@ -70,6 +70,23 @@ async function askOnTerminal(question: string): Promise<boolean> {
   }
 }
 
+/** Stands in for an unset model while finding which models a person set explicitly. */
+const UNSET = "\u0000unset";
+
+/**
+ * The session and grader models for `artemis eval --harness claude-code`: each one set in the
+ * config file or the environment (ARTEMIS_MODEL_DRAFT, ARTEMIS_MODEL_JUDGE; the file wins, as in
+ * loadConfig), else RELEASE_MODELS. Never left unset: the claude CLI's own default can be Opus.
+ */
+export async function claudeCodeEvalModels(configPath: string | undefined, env: Record<string, string | undefined>): Promise<{ model: string; graderModel: string; explicit: boolean }> {
+  // With both variables set to UNSET, a model that comes back as anything else was set in the file.
+  const file = await loadConfiguredModels(configPath, { ...env, ARTEMIS_MODEL_DRAFT: UNSET, ARTEMIS_MODEL_JUDGE: UNSET });
+  const pick = (fromFile: string, envName: string): string | undefined => (fromFile !== UNSET ? fromFile : env[envName] || undefined);
+  const draft = pick(file.draft, "ARTEMIS_MODEL_DRAFT");
+  const judge = pick(file.judge, "ARTEMIS_MODEL_JUDGE");
+  return { model: draft ?? RELEASE_MODELS.draft, graderModel: judge ?? RELEASE_MODELS.judge, explicit: Boolean(draft || judge) };
+}
+
 /** Environment variables that point eval at another catalog; a release refuses all of them. */
 const TREE_OVERRIDES = ["ARTEMIS_SKILLS_DIR", "ARTEMIS_PLUGIN_DIR"] as const;
 
@@ -112,11 +129,18 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
   const config = (): Promise<ArtemisConfig> => (deps.config ?? ((p?: string) => loadConfig(p, env)))(program.opts<{ config?: string }>().config);
   /**
    * A release (pluginRoot set) runs RELEASE_MODELS for the session and the grader on both
-   * harnesses, whatever the environment or config file says; `artemis eval` keeps the config's.
+   * harnesses, whatever the environment or config file says. `artemis eval` on the gateway uses
+   * the config's models; on Claude Code it uses claudeCodeEvalModels and prints them.
    */
   const makeHarness = async (name: HarnessName, fixtures: string, print?: (line: string) => void, onGateway?: boolean, pluginRoot?: string): Promise<Harness> => {
     if (name === "claude-code") {
-      const models = pluginRoot ? { model: RELEASE_MODELS.draft, graderModel: RELEASE_MODELS.judge } : undefined;
+      let models: { model: string; graderModel: string } = { model: RELEASE_MODELS.draft, graderModel: RELEASE_MODELS.judge };
+      if (!pluginRoot) {
+        const picked = await claudeCodeEvalModels(program.opts<{ config?: string }>().config, env);
+        models = { model: picked.model, graderModel: picked.graderModel };
+        const why = picked.explicit ? "from your settings" : "the release models; set ARTEMIS_MODEL_DRAFT or ARTEMIS_MODEL_JUDGE to change them";
+        out(`Models: session ${models.model}, grader ${models.graderModel} (${why}).`);
+      }
       if (deps.claudeCode) return deps.claudeCode(print, pluginRoot, models);
       return claudeCodeHarness({ fixtureDir: fixtures, ...(pluginRoot ? { pluginDir: pluginRoot } : {}), ...(print ? { print } : {}), ...models });
     }

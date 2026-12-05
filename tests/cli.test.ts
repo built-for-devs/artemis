@@ -84,6 +84,39 @@ describe("artemis eval", () => {
     expect(lines).toContain("PASS demo-report ($0.2500, 3 in / 4 out, claude-x)");
   });
 
+  it("runs Claude Code evals on Haiku 5.5 when no model is set, never on the CLI's default", async () => {
+    const given: unknown[] = [];
+    const cc = (_p?: unknown, _d?: unknown, models?: unknown): Harness => (given.push(models), async () => ({ cases: [{ id: 1, results: [{ assertion: "a", pass: true, reason: "" }] }], receipt: { models: ["claude-haiku-5-5"], inputTokens: 1, outputTokens: 1, costUsd: 0.01 } }));
+    const { deps, lines } = harnessDeps({ claudeCode: cc });
+    expect(await main(["eval", "demo-report", "--harness", "claude-code"], deps)).toBe(0);
+    expect(given).toEqual([{ model: "claude-haiku-5-5", graderModel: "claude-haiku-5-5" }]);
+    expect(lines[0]).toBe("Models: session claude-haiku-5-5, grader claude-haiku-5-5 (the release models; set ARTEMIS_MODEL_DRAFT or ARTEMIS_MODEL_JUDGE to change them).");
+  });
+
+  it("honours ARTEMIS_MODEL_DRAFT and ARTEMIS_MODEL_JUDGE for Claude Code evals, each on its own", async () => {
+    const given: unknown[] = [];
+    const cc = (_p?: unknown, _d?: unknown, models?: unknown): Harness => (given.push(models), async () => ({ cases: [], receipt: { models: [], inputTokens: 0, outputTokens: 0, costUsd: 0 } }));
+    const { deps, lines } = harnessDeps({ claudeCode: cc });
+    const env = { ...deps.env, ARTEMIS_MODEL_DRAFT: "claude-sonnet-5-5" };
+    await main(["eval", "demo-report", "--harness", "claude-code"], { ...deps, env });
+    await main(["eval", "demo-report", "--harness", "claude-code"], { ...deps, env: { ...env, ARTEMIS_MODEL_JUDGE: "claude-opus-5-5" } });
+    expect(given).toEqual([
+      { model: "claude-sonnet-5-5", graderModel: "claude-haiku-5-5" },
+      { model: "claude-sonnet-5-5", graderModel: "claude-opus-5-5" },
+    ]);
+    expect(lines).toContain("Models: session claude-sonnet-5-5, grader claude-opus-5-5 (from your settings).");
+  });
+
+  it("honours models set in a config file for Claude Code evals", async () => {
+    const given: unknown[] = [];
+    const cc = (_p?: unknown, _d?: unknown, models?: unknown): Harness => (given.push(models), async () => ({ cases: [], receipt: { models: [], inputTokens: 0, outputTokens: 0, costUsd: 0 } }));
+    const { deps } = harnessDeps({ claudeCode: cc });
+    const file = join(mkdtempSync(join(tmpdir(), "artemis-cfg-")), "artemis.config.ts");
+    writeFileSync(file, 'export default { models: { judge: "claude-sonnet-5-5" } };\n');
+    await main(["--config", file, "eval", "demo-report", "--harness", "claude-code"], deps);
+    expect(given).toEqual([{ model: "claude-haiku-5-5", graderModel: "claude-sonnet-5-5" }]);
+  });
+
   it("prints help and exits 0", async () => {
     const { deps, lines } = harnessDeps();
     expect(await main(["--help"], deps)).toBe(0);
