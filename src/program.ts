@@ -5,7 +5,7 @@ import { realpathSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import { join, resolve } from "node:path";
 import { Command } from "commander";
-import { loadConfig, loadConfiguredModels, type ArtemisConfig } from "./config.ts";
+import { loadConfig, type ArtemisConfig } from "./config.ts";
 import { ConfigError, errorMessage } from "./errors.ts";
 import { formatEvalResult } from "./eval/index.ts";
 import type { AdapterFactory } from "./gateway/index.ts";
@@ -16,6 +16,7 @@ import { approve, approveBase, formatStatus, isApproved, readRecord, resolveSha 
 import { verify, verifyBootstrapBase } from "./release/verify.ts";
 import { assertCleanTree, release } from "./release/run.ts";
 import { formatPlan } from "./release/plan.ts";
+import { RELEASE_MODELS } from "./release/models.ts";
 import { worktreeFingerprinter, type Fingerprinter } from "./release/fingerprint.ts";
 import { prepareRelease } from "./release/prepare.ts";
 import { DEFAULT_SEALED_SAMPLE, loadSealedCases, sealedManifest } from "./release/sealed.ts";
@@ -30,8 +31,8 @@ export interface ProgramDeps {
   config?: (path?: string) => Promise<ArtemisConfig>;
   /** Gateway provider adapters (tests pass a fake; default calls the real providers). */
   adapterFactory?: AdapterFactory;
-  /** Replaces the Claude Code harness (tests). */
-  claudeCode?: (print?: (line: string) => void, pluginDir?: string) => Harness;
+  /** Replaces the Claude Code harness (tests). A release passes its session and grader models. */
+  claudeCode?: (print?: (line: string) => void, pluginDir?: string, models?: { model: string; graderModel: string }) => Harness;
   /** Whether `claude` is on PATH and signed in (tests pass a fake; default runs `claude auth status`). */
   detectClaude?: () => ClaudeLogin;
   /** Fingerprints a commit's skills (tests pass a fake; default runs the probe in a temporary worktree). */
@@ -109,24 +110,19 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
   let fingerprinterMemo: Fingerprinter | undefined;
   const fingerprinter = (): Fingerprinter => (fingerprinterMemo ??= deps.fingerprinter ?? worktreeFingerprinter(root));
   const config = (): Promise<ArtemisConfig> => (deps.config ?? ((p?: string) => loadConfig(p, env)))(program.opts<{ config?: string }>().config);
-  /** The configured draft and judge models; no model key needed. */
-  const configuredModels = async (): Promise<{ draft: string; judge: string }> => {
-    const path = program.opts<{ config?: string }>().config;
-    if (deps.config) return (await deps.config(path)).models;
-    return loadConfiguredModels(path, env);
-  };
-
+  /**
+   * A release (pluginRoot set) runs RELEASE_MODELS for the session and the grader on both
+   * harnesses, whatever the environment or config file says; `artemis eval` keeps the config's.
+   */
   const makeHarness = async (name: HarnessName, fixtures: string, print?: (line: string) => void, onGateway?: boolean, pluginRoot?: string): Promise<Harness> => {
     if (name === "claude-code") {
-      if (deps.claudeCode) return deps.claudeCode(print, pluginRoot);
-      // A release runs the same draft and judge models the gateway would, so results match what clients run.
-      // The merged config (environment and config file), as the gateway uses.
-      const cfg = pluginRoot ? await configuredModels() : null;
-      const models = cfg ? { model: cfg.draft, graderModel: cfg.judge } : {};
+      const models = pluginRoot ? { model: RELEASE_MODELS.draft, graderModel: RELEASE_MODELS.judge } : undefined;
+      if (deps.claudeCode) return deps.claudeCode(print, pluginRoot, models);
       return claudeCodeHarness({ fixtureDir: fixtures, ...(pluginRoot ? { pluginDir: pluginRoot } : {}), ...(print ? { print } : {}), ...models });
     }
+    const cfg = await config();
     return gatewayHarness({
-      config: await config(),
+      config: pluginRoot ? { ...cfg, models: { ...cfg.models, draft: RELEASE_MODELS.draft, judge: RELEASE_MODELS.judge } } : cfg,
       fixtureDir: fixtures,
       plugin: pluginRoot ? resolvePluginPaths(pluginRoot) : plugin,
       ...(deps.adapterFactory ? { adapterFactory: deps.adapterFactory } : {}),
@@ -202,18 +198,18 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       const every = await skillNames(true, undefined, undefined, resolvePluginPaths(root));
       const only = opts.skills ? await skillNames(false, undefined, opts.skills, resolvePluginPaths(root)) : undefined;
       const prepared = prepareRelease({
-        git, recordsDir, every, sealed, sample, k, harness: name, planBilling: name === "claude-code" && login.planBilling, fingerprinter: fingerprinter(),
+        git, recordsDir, every, sealed, sample, k, harness: name, planBilling: name === "claude-code" && login.planBilling, fingerprinter: fingerprinter(), models: RELEASE_MODELS,
         ...(opts.base ? { base: opts.base } : {}), ...(opts.full ? { full: true } : {}), ...(only ? { only } : {}), ...(opts.plan ? { planOnly: true } : {}),
       });
       if (prepared.note) out(prepared.note);
       for (const line of formatPlan(prepared.plan)) out(line);
       if (opts.harness === "auto" && name === "gateway") out("Claude Code is not signed in here, so the gateway runs this release with your model key.");
+      if (env["ARTEMIS_MODEL_DRAFT"] || env["ARTEMIS_MODEL_JUDGE"]) out("Releases ignore ARTEMIS_MODEL_DRAFT, ARTEMIS_MODEL_JUDGE and the config file's models.");
       if (opts.plan) return;
       if (k < 3) throw new ConfigError("--k must be at least 3 for a release");
       // Before asking: a dirty tree would stop the run after the question.
       assertCleanTree(git);
       const harness = await makeHarness(name, defaultFixtures, undefined, false, root);
-      const models = await configuredModels();
       if (!opts.yes && !(await (deps.confirm ?? askOnTerminal)("Run this release? [y/N] "))) {
         out("Stopped. Nothing ran.");
         process.exitCode = 1;
@@ -223,7 +219,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
         git, harness, harnessName: name, skills: prepared.skills, scope: prepared.scope, sealed: sealed!, k, recordsDir, out,
         ...(prepared.base ? { base: prepared.base } : {}), ...(prepared.sealedRun ? { sealedRun: prepared.sealedRun, sealedSample: sample } : {}), ...(opts.force ? { force: true } : {}),
         ...(prepared.fingerprints ? { fingerprints: prepared.fingerprints } : {}), ...(prepared.probe ? { probe: prepared.probe } : {}),
-        configuredModels: { draft: models.draft, judge: models.judge },
+        configuredModels: { ...RELEASE_MODELS },
       });
       process.exitCode = record.passed ? 0 : 1;
     });

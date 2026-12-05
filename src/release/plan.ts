@@ -2,11 +2,28 @@
 // `artemis release --plan` (no model calls at all).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { DEFAULTS } from "../config.ts";
+import { PRICE_TABLE } from "../gateway/prices.ts";
 import type { HarnessName } from "../harness.ts";
+import type { ModelPair } from "./models.ts";
 import { isBootstrapBase, ReleaseRecordSchema } from "./schema.ts";
 
-/** Per case run, in USD, when no record holds a receipt yet: a gateway session with the default draft model plus grading. */
+/**
+ * Per case run, in USD, when no record holds a receipt yet: a gateway session with the production
+ * default draft model (DEFAULTS.draft) plus grading. costPerRun scales it to the models a release runs.
+ */
 export const DEFAULT_COST_PER_RUN = { low: 0.05, high: 0.3 } as const;
+
+/**
+ * How much `to` costs per token compared with `from`, by list price (input plus output per MTok).
+ * The draft model does most of a run's work, so the estimate scales by it alone. 1 when either
+ * price is unknown.
+ */
+export function draftPriceRatio(from: string, to: string): number {
+  const [a, b] = [PRICE_TABLE[from], PRICE_TABLE[to]];
+  if (!a || !b || from === to) return 1;
+  return (b.inputPerMTok + b.outputPerMTok) / (a.inputPerMTok + a.outputPerMTok);
+}
 
 /** How many recent receipts the estimate reads. */
 const RECENT_RECEIPTS = 5;
@@ -18,9 +35,13 @@ export interface CostPerRun {
   source: string;
 }
 
-/** Cost per case run from the newest records with a receipt, or the default when there is none. */
-export function costPerRun(recordsDir: string): CostPerRun {
-  const seen: { at: string; perRun: number }[] = [];
+/**
+ * Cost per case run from the newest records with a receipt, or the default when there is none.
+ * With `models`, a receipt (or the default) from another draft model is scaled to `models.draft`
+ * by price. A record without configured_models counts as the production default draft model.
+ */
+export function costPerRun(recordsDir: string, models?: ModelPair): CostPerRun {
+  const seen: { at: string; perRun: number; draft: string }[] = [];
   if (existsSync(recordsDir)) {
     for (const file of readdirSync(recordsDir).filter((f) => /^[0-9a-f]{40}\.json$/.test(f))) {
       let raw: unknown;
@@ -35,14 +56,23 @@ export function costPerRun(recordsDir: string): CostPerRun {
       const r = parsed.data;
       const cases = Object.values(r.skills).reduce((n, s) => n + Object.keys(s.cases).length, 0) + Object.keys(r.sealed.cases).length;
       if (cases === 0) continue;
-      seen.push({ at: r.created_at, perRun: r.cost_usd / (cases * r.k) });
+      seen.push({ at: r.created_at, perRun: r.cost_usd / (cases * r.k), draft: r.configured_models?.draft ?? DEFAULTS.draft });
     }
   }
-  const recent = seen.sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, RECENT_RECEIPTS).map((s) => s.perRun);
-  if (recent.length === 0) return { ...DEFAULT_COST_PER_RUN, source: "the default per-case estimate; no release receipts yet" };
-  const low = Math.min(...recent);
-  const high = Math.max(...recent);
-  const label = `the last ${recent.length} release receipt${recent.length === 1 ? "" : "s"}`;
+  const ratio = (draft: string): number => (models ? draftPriceRatio(draft, models.draft) : 1);
+  const scaledFrom = (drafts: string[]): string => {
+    const from = [...new Set(drafts.filter((d) => ratio(d) !== 1))].sort();
+    return from.length && models ? `, scaled from ${from.join(", ")} to ${models.draft} by price` : "";
+  };
+  const recent = seen.sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, RECENT_RECEIPTS);
+  if (recent.length === 0) {
+    const f = ratio(DEFAULTS.draft);
+    return { low: DEFAULT_COST_PER_RUN.low * f, high: DEFAULT_COST_PER_RUN.high * f, source: `the default per-case estimate${scaledFrom([DEFAULTS.draft])}; no release receipts yet` };
+  }
+  const perRun = recent.map((s) => s.perRun * ratio(s.draft));
+  const low = Math.min(...perRun);
+  const high = Math.max(...perRun);
+  const label = `the last ${recent.length} release receipt${recent.length === 1 ? "" : "s"}${scaledFrom(recent.map((s) => s.draft))}`;
   return low === high ? { low: low * 0.8, high: high * 1.25, source: label } : { low, high, source: label };
 }
 
@@ -65,6 +95,8 @@ export interface ReleasePlan {
   harness: HarnessName;
   /** True when the harness bills a Claude plan instead of per token. */
   planBilling: boolean;
+  /** The draft and judge models the release runs. */
+  models: ModelPair;
   cost: CostPerRun;
 }
 
@@ -102,6 +134,7 @@ export function formatPlan(p: ReleasePlan): string[] {
   } else {
     lines.push("Sealed cases: not counted here (no sealed set at hand).");
   }
+  lines.push(`Models: draft ${p.models.draft}, judge ${p.models.judge} (the release models in src/release/models.ts).`);
   const runs = planRuns(p);
   lines.push(`Total: ${runs} runs. Estimated cost: ${usd(runs * p.cost.low)} to ${usd(runs * p.cost.high)} (from ${p.cost.source}).`);
   if (p.planBilling) {

@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { ConfigError } from "../errors.ts";
 import type { Fingerprinter, ProbeId } from "./fingerprint.ts";
 import type { Git } from "./git.ts";
+import { RELEASE_MODELS_FILE, releaseModelsIn } from "./models.ts";
 import { recordProblems } from "./rules.ts";
 import { isBootstrapBase } from "./schema.ts";
 import { usableBaseProblems } from "./verify.ts";
@@ -212,6 +213,20 @@ function pathRuleReasons(git: Git, base: string, head: string): string[] {
   return reasons;
 }
 
+/**
+ * The models a release runs reach every skill's result, and the probe does not see them. Adding
+ * the file is not a change: before it, releases ran the config defaults, which the rest of the
+ * scope already compares.
+ */
+function releaseModelReasons(git: Git, base: string, head: string): string[] {
+  const [before, after] = [git.show(base, RELEASE_MODELS_FILE), git.show(head, RELEASE_MODELS_FILE)];
+  if (before === null || after === null) return [];
+  const [a, b] = [releaseModelsIn(before), releaseModelsIn(after)];
+  if (a.draft === b.draft && a.judge === b.judge) return [];
+  const pair = (m: { draft: string | null; judge: string | null }): string => `draft ${m.draft ?? "none"} and judge ${m.judge ?? "none"}`;
+  return [`the release models in ${RELEASE_MODELS_FILE} changed (${pair(a)} to ${pair(b)})`];
+}
+
 function fingerprintBoth(fingerprinter: Fingerprinter | undefined, base: string, head: string, probeAt: string | undefined): { before: Record<string, string>; after: Record<string, string>; probe: ProbeId } | { note: string } {
   const fallback = "Using the path rule instead: a change to src/, the conventions, the skill template or the fixtures runs every skill.";
   if (!fingerprinter) return { note: `No eval fingerprints were taken. ${fallback}` };
@@ -234,7 +249,7 @@ export function selectAffected(git: Git, base: string, head: string, fingerprint
   const [adaptersBefore, adaptersAfter] = adapterMaps.map((m) => folders(m, "adapters")) as [ReturnType<typeof folders>, ReturnType<typeof folders>];
   const prints = fingerprintBoth(fingerprinter, base, head, probeAt);
   const byPrint = "before" in prints;
-  const full = byPrint ? afterPromptReasons(git, base, head) : pathRuleReasons(git, base, head);
+  const full = [...(byPrint ? afterPromptReasons(git, base, head) : pathRuleReasons(git, base, head)), ...releaseModelReasons(git, base, head)];
   if (!byPrint) {
     const isLoose = (p: string): boolean => p.split("/").length === 2;
     const looseChanged = changedFiles({ ...skillMaps[0], ...adapterMaps[0] }, { ...skillMaps[1], ...adapterMaps[1] }, isLoose);

@@ -4,6 +4,7 @@ import { ConfigError } from "../errors.ts";
 import type { HarnessName } from "../harness.ts";
 import type { Fingerprinter, ProbeId } from "./fingerprint.ts";
 import type { Git } from "./git.ts";
+import type { ModelPair } from "./models.ts";
 import { isApprovedBase } from "./record.ts";
 import { costPerRun, type ReleasePlan } from "./plan.ts";
 import { findBase, selectAffected } from "./scope.ts";
@@ -27,6 +28,8 @@ export interface PrepareInput {
   k: number;
   harness: HarnessName;
   planBilling: boolean;
+  /** The draft and judge models the release runs; the estimate is priced for them. */
+  models: ModelPair;
   /** --plan: print and stop; a missing base is reported instead of refused. */
   planOnly?: boolean;
   /** Fingerprints a commit's skills; without it the path rule decides. */
@@ -119,7 +122,8 @@ export function prepareRelease(input: PrepareInput): Prepared {
     k: input.k,
     harness: input.harness,
     planBilling: input.planBilling,
-    cost: costPerRun(input.recordsDir),
+    models: input.models,
+    cost: costPerRun(input.recordsDir, input.models),
   };
   const scope = input.only ? input.only : mode === "changed" ? "changed" : "all";
   return { plan, scope, skills, ...(mode === "changed" && base ? { base } : {}), ...(sealedRun ? { sealedRun } : {}), ...(note ? { note } : {}), ...(fingerprints ? { fingerprints } : {}), ...(probe ? { probe } : {}) };

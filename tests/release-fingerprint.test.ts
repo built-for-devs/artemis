@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
+import { RELEASE_MODELS } from "../src/release/models.ts";
 import { EVALUATED } from "../src/release/git.ts";
 import { worktreeFingerprinter } from "../src/release/fingerprint.ts";
 import { approveBase, writeRecord } from "../src/release/record.ts";
@@ -265,7 +266,7 @@ describe("eval fingerprints", { timeout: 120_000 }, () => {
     const prints = repo.fp(head);
     if (!prints.ok) throw new Error(prints.reason);
     const record = {
-      sha: head, created_at: "t", k: 3, harness: "claude-code" as const, configured_models: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" }, scope: "changed" as const, base: repo.first, changed_skills: ["beta"],
+      sha: head, created_at: "t", k: 3, harness: "claude-code" as const, configured_models: { ...RELEASE_MODELS }, scope: "changed" as const, base: repo.first, changed_skills: ["beta"],
       trees: Object.fromEntries(EVALUATED.map((p) => [p, repo.git.tree(head, p)!])) as { skills: string; adapters: string; fixtures: string },
       skill_trees: skillTrees(repo.git, head), fingerprints: prints.skills, probe: prints.probe,
       models: [], tokens: { input: 0, output: 0 }, cost_usd: 0, skills: { beta: { passed: true, cases: { "1": 3 } } },
@@ -288,7 +289,7 @@ describe("eval fingerprints", { timeout: 120_000 }, () => {
     if (!prints.ok) throw new Error(prints.reason);
     expect(prints.probe.commit).toBe(head);
     const record = {
-      sha: head, created_at: "t", k: 3, harness: "claude-code" as const, configured_models: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" }, scope: "all" as const,
+      sha: head, created_at: "t", k: 3, harness: "claude-code" as const, configured_models: { ...RELEASE_MODELS }, scope: "all" as const,
       trees: Object.fromEntries(EVALUATED.map((p) => [p, repo.git.tree(head, p)!])) as { skills: string; adapters: string; fixtures: string },
       skill_trees: skillTrees(repo.git, head), fingerprints: prints.skills, probe: prints.probe,
       models: [], tokens: { input: 0, output: 0 }, cost_usd: 0,

@@ -10,6 +10,7 @@ import { recordPath } from "./record.ts";
 import { recordProblems } from "./rules.ts";
 import { SHA, isBootstrapBase } from "./schema.ts";
 import type { Fingerprinter } from "./fingerprint.ts";
+import { RELEASE_MODELS_FILE, releaseModelsIn } from "./models.ts";
 import { defaultModels, selectAffected } from "./scope.ts";
 import { selectSealed } from "./sealed.ts";
 
@@ -63,13 +64,19 @@ export function fingerprintProblems(sha: string, git: Git, record: WithPrints, f
   return { problems, notes: [] };
 }
 
-/** The release ran the default draft and judge models of its own commit. */
+/**
+ * The release ran the release models of its own commit (src/release/models.ts). A commit from
+ * before that file existed falls back to its config defaults, which releases ran then.
+ */
 export function modelProblems(sha: string, git: Git, record: { configured_models?: { draft: string; judge: string } }): string[] {
   const ran = record.configured_models;
   if (!ran) return [];
-  const want = defaultModels(git.show(sha, "src/config.ts"));
+  const file = git.show(sha, RELEASE_MODELS_FILE);
+  const want = file !== null ? releaseModelsIn(file) : defaultModels(git.show(sha, "src/config.ts"));
   if (ran.draft === want.draft && ran.judge === want.judge) return [];
-  return [`the release ran draft ${ran.draft} and judge ${ran.judge}; the defaults at that commit are ${want.draft ?? "none"} and ${want.judge ?? "none"}. Unset the model overrides and release again.`];
+  const prefix = `the release ran draft ${ran.draft} and judge ${ran.judge}`;
+  if (file !== null) return [`${prefix}; releases at that commit run draft ${want.draft ?? "none"} and judge ${want.judge ?? "none"} (${RELEASE_MODELS_FILE}). Release again.`];
+  return [`${prefix}; the defaults at that commit are ${want.draft ?? "none"} and ${want.judge ?? "none"}. Unset the model overrides and release again.`];
 }
 
 /** The sealed set at hand: its identity, and its cases' numbers and skills (to recompute a changed-only pick). */

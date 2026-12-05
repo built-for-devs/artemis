@@ -38,7 +38,7 @@ function harnessDeps(over: Partial<ProgramDeps> = {}): { deps: ProgramDeps; line
       env: { ARTEMIS_SKILLS_DIR: PLUGIN_ROOT },
       config: async () => makeConfig(),
       adapterFactory: factoryFor(passingAdapter()),
-      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { try { return readFileSync(p === "src/config.ts" ? join(import.meta.dirname, "..", p) : join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } }, blobs: () => ({}), distance: () => null, resolve: (ref: string) => ref },
+      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { try { return readFileSync(p.startsWith("src/") ? join(import.meta.dirname, "..", p) : join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } }, blobs: () => ({}), distance: () => null, resolve: (ref: string) => ref },
       detectClaude: () => ({ signedIn: false, planBilling: false }),
       ...over,
     },
@@ -107,6 +107,15 @@ function sealedFileWith(cases: unknown[]): string {
 }
 
 describe("artemis release, status and approve", () => {
+  it("runs the gateway on Haiku 5.5 for the session and the grader, whatever the config says", async () => {
+    const adapter = passingAdapter();
+    const { deps, root } = releaseDeps({ adapterFactory: factoryFor(adapter), config: async () => makeConfig({ models: { keys: { anthropic: "sk-ant-test-key-0000000000" }, draft: "claude-opus-5-5" } }) });
+    const sealed = sealedFileWith([{ skill: "demo-report", prompt: "p", assertions: ["a"] }]);
+    expect(await main(["release", "--full", "--yes", "--harness", "gateway", "--sealed", sealed], deps)).toBe(0);
+    expect(new Set(adapter.requests.map((r) => r.model))).toEqual(new Set(["claude-haiku-5-5"]));
+    expect((readRecord(join(root, "releases"), SHA) as ReleaseRecord).configured_models).toEqual({ draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" });
+  });
+
   it("writes the record for HEAD, then approve stores the approval in it", async () => {
     const { deps, lines, root } = releaseDeps();
     const sealed = sealedFileWith([{ skill: "demo-report", prompt: "SECRET weekly numbers", assertions: ["SECRET assertion"] }]);
