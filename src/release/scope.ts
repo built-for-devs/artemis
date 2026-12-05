@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { ConfigError } from "../errors.ts";
 import type { Fingerprinter, ProbeId } from "./fingerprint.ts";
 import type { Git } from "./git.ts";
-import { configDefaultsIn, RELEASE_MODELS_FILE, releaseModelsAt, type ReadModels } from "./models.ts";
+import { configDefaultsIn, RELEASE_MODELS_FILE, releaseModelsAt, type ReadModels } from "./release-models-reader.ts";
 import { recordProblems } from "./rules.ts";
 import { isBootstrapBase } from "./schema.ts";
 import { usableBaseProblems } from "./verify.ts";

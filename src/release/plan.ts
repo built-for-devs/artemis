@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { DEFAULTS } from "../config.ts";
 import { PRICE_TABLE } from "../gateway/prices.ts";
 import type { HarnessName } from "../harness.ts";
-import type { ModelPair } from "./models.ts";
+import type { ModelPair } from "./release-models-reader.ts";
 import { isBootstrapBase, ReleaseRecordSchema } from "./schema.ts";
 
 /**

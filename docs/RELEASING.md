@@ -55,8 +55,15 @@ Both harnesses use these models:
 Releases ignore `ARTEMIS_MODEL_DRAFT`, `ARTEMIS_MODEL_JUDGE` and the models in
 `artemis.config.ts`. Those still apply to `artemis eval`.
 
-Quiver's vendor gate reads `src/release/models.ts` as text with `git show`. Keep
-`RELEASE_MODELS` a single plain object literal of string ids.
+`artemis verify` and Quiver's vendor gate read `src/release/models.ts` as text with
+`git show`. The file holds only `//` comments, blank lines and this one line:
+
+```ts
+export const RELEASE_MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" } as const;
+```
+
+Change the ids and nothing else. Ids may use letters, digits, `.`, `_`, `/` and `-`. Anything
+else in the file makes every release fail `verify`.
 
 A change to the release models runs every skill (a full release). That includes removing
 `src/release/models.ts`: a commit without it falls back to the `src/config.ts` defaults, which

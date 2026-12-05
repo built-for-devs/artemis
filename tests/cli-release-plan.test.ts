@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Harness } from "../src/harness.ts";
 import { main, type ProgramDeps } from "../src/program.ts";
-import { RELEASE_MODELS_FILE } from "../src/release/models.ts";
+import { RELEASE_MODELS_FILE } from "../src/release/release-models-reader.ts";
 import { DEFAULT_COST_PER_RUN, JUDGE_SHARE } from "../src/release/plan.ts";
 import { BASE_FILES, skill, makeRepo, stubFingerprinter, type TestRepo } from "./release-repo.ts";
 

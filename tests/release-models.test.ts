@@ -6,7 +6,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DEFAULTS } from "../src/config.ts";
 import { EVALUATED } from "../src/release/git.ts";
-import { RELEASE_MODELS, RELEASE_MODELS_FILE, releaseModelsIn } from "../src/release/models.ts";
+import { RELEASE_MODELS } from "../src/release/models.ts";
+import { RELEASE_MODELS_FILE, releaseModelsIn } from "../src/release/release-models-reader.ts";
 import { costPerRun, DEFAULT_COST_PER_RUN, JUDGE_SHARE } from "../src/release/plan.ts";
 import { approve, writeRecord, type ReleaseRecordInput } from "../src/release/record.ts";
 import { selectAffected, skillTrees } from "../src/release/scope.ts";
@@ -36,13 +37,29 @@ describe("RELEASE_MODELS", () => {
 
   it("can be read back from the file at a commit", () => {
     expect(releaseModelsIn(MODELS_TEXT)).toEqual(HAIKU);
-    expect(releaseModelsIn('export const RELEASE_MODELS = { draft: "a", judge: "b" };')).toEqual({ draft: "a", judge: "b" });
-    expect(releaseModelsIn("export const NOTHING = 1;")).toEqual({ draft: null, judge: null });
+    expect(releaseModelsIn('// note\n\nexport const RELEASE_MODELS = { draft: "a.b/c-1_2", judge: "b" } as const;\r\n')).toEqual({ draft: "a.b/c-1_2", judge: "b" });
   });
 
-  it("is declared once, as the plain literal Quiver's vendor gate parses with git show", () => {
-    expect(MODELS_TEXT.match(/^export const RELEASE_MODELS\b/gm)).toHaveLength(1);
-    expect(MODELS_TEXT).toContain('export const RELEASE_MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" } as const;');
+  it("reads only the canonical line, and gives null for anything else", () => {
+    const line = 'export const RELEASE_MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" } as const;';
+    for (const bad of [
+      "export const NOTHING = 1;",
+      "",
+      `import x from "y";\n${line}`,
+      `${line}\n${line}`,
+      `${line} // trailing`,
+      line.replace(" as const", ""),
+      line.replace('"claude-haiku-5-5"', "HAIKU"),
+      line.replace('"claude-haiku-5-5"', '"claude haiku"'),
+      `/* block */\n${line}`,
+      'export const RELEASE_MODELS = Object.freeze({ draft: "a", judge: "b" });',
+      `${line}\nexport const RELEASE_MODELS_FILE = "x";`,
+    ]) expect(releaseModelsIn(bad), bad).toBeNull();
+  });
+
+  it("is, in this repo, only // comments, blank lines and the one canonical line Quiver's gate parses", () => {
+    const rest = MODELS_TEXT.split("\n").filter((l) => l.trim() !== "" && !l.startsWith("//"));
+    expect(rest).toEqual(['export const RELEASE_MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" } as const;']);
   });
 });
 
@@ -77,6 +94,11 @@ describe("verify and approve check the release models of the record's commit", (
     ]);
     writeRecord(dir, { ...record(repo, repo.first, HAIKU), models: ["claude-opus-5-5"] });
     expect(() => approve(dir, repo.first, { by: "Tessa", git: repo.git })).toThrow(/receipt names claude-opus-5-5/);
+  });
+
+  it("fail closed when models.ts is not in the canonical form", () => {
+    const repo = makeRepo({ ...BASE_FILES, [RELEASE_MODELS_FILE]: `${MODELS_TEXT}export const X = 1;\n` });
+    expect(modelProblems(repo.first, repo.git, { configured_models: HAIKU }).join()).toMatch(/releases at that commit run draft none and judge none/);
   });
 
   it("fall back to the commit's config defaults when it has no src/release/models.ts", () => {

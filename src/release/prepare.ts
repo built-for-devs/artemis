@@ -4,7 +4,7 @@ import { ConfigError } from "../errors.ts";
 import type { HarnessName } from "../harness.ts";
 import type { Fingerprinter, ProbeId } from "./fingerprint.ts";
 import type { Git } from "./git.ts";
-import type { ModelPair } from "./models.ts";
+import type { ModelPair } from "./release-models-reader.ts";
 import { isApprovedBase } from "./record.ts";
 import { costPerRun, type ReleasePlan } from "./plan.ts";
 import { findBase, selectAffected } from "./scope.ts";

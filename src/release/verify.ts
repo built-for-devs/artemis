@@ -10,7 +10,7 @@ import { recordPath } from "./record.ts";
 import { recordProblems } from "./rules.ts";
 import { SHA, isBootstrapBase } from "./schema.ts";
 import type { Fingerprinter } from "./fingerprint.ts";
-import { RELEASE_MODELS_FILE, releaseModelsAt, sameModel } from "./models.ts";
+import { RELEASE_MODELS_FILE, releaseModelsAt, sameModel } from "./release-models-reader.ts";
 import { selectAffected } from "./scope.ts";
 import { selectSealed } from "./sealed.ts";
 
