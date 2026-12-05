@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { DEFAULTS } from "../src/config.ts";
 import { EVALUATED } from "../src/release/git.ts";
 import { RELEASE_MODELS, RELEASE_MODELS_FILE, releaseModelsIn } from "../src/release/models.ts";
-import { costPerRun, DEFAULT_COST_PER_RUN } from "../src/release/plan.ts";
+import { costPerRun, DEFAULT_COST_PER_RUN, JUDGE_SHARE } from "../src/release/plan.ts";
 import { approve, writeRecord, type ReleaseRecordInput } from "../src/release/record.ts";
 import { selectAffected, skillTrees } from "../src/release/scope.ts";
 import { modelProblems, verify } from "../src/release/verify.ts";
@@ -22,7 +22,7 @@ function record(repo: TestRepo, sha: string, models: { draft: string; judge: str
   const trees = Object.fromEntries(EVALUATED.map((p) => [p, repo.git.tree(sha, p)!])) as ReleaseRecordInput["trees"];
   return {
     sha, created_at: "2026-12-04T11:00:00.000Z", k: 3, harness: "claude-code", scope: "all", trees, skill_trees: skillTrees(repo.git, sha),
-    configured_models: models, models: ["m"], tokens: { input: 1, output: 1 }, cost_usd: 1,
+    configured_models: models, models: [models.draft, models.judge], tokens: { input: 1, output: 1 }, cost_usd: 1,
     skills: { alpha: { passed: true, cases: { "1": 3, "2": 3 } }, beta: { passed: true, cases: { "1": 3 } }, gamma: { passed: true, cases: { "1": 3, "2": 3, "3": 3 } } },
     sealed: { count: 1, cases: { "1": 3 }, passed: true, manifest_sha256: "e".repeat(64) }, passed: true, approval: null,
   };
@@ -64,6 +64,21 @@ describe("verify and approve check the release models of the record's commit", (
     expect(() => approve(dir, next, { by: "Tessa", git: repo.git })).toThrow(/ran draft claude-sonnet-5-5 .*releases at that commit run draft claude-haiku-5-5/);
   });
 
+  it("refuse a receipt that names a model other than the release models, and skip a receipt with none", () => {
+    const repo = makeRepo({ ...BASE_FILES, [RELEASE_MODELS_FILE]: MODELS_TEXT });
+    const dir = join(repo.dir, "releases");
+    const ran = (models: string[]) => modelProblems(repo.first, repo.git, { configured_models: HAIKU, models });
+    expect(ran([])).toEqual([]);
+    expect(ran(["claude-haiku-5-5"])).toEqual([]);
+    // Claude Code reports dated ids; an OpenRouter receipt carries a vendor prefix.
+    expect(ran(["claude-haiku-5-5-20261001", "anthropic/claude-haiku-5-5"])).toEqual([]);
+    expect(ran(["claude-haiku-5-5", "claude-sonnet-5-5-20261001"])).toEqual([
+      "the release's receipt names claude-sonnet-5-5-20261001, which is not a release model at that commit (claude-haiku-5-5). Release again.",
+    ]);
+    writeRecord(dir, { ...record(repo, repo.first, HAIKU), models: ["claude-opus-5-5"] });
+    expect(() => approve(dir, repo.first, { by: "Tessa", git: repo.git })).toThrow(/receipt names claude-opus-5-5/);
+  });
+
   it("fall back to the commit's config defaults when it has no src/release/models.ts", () => {
     const repo = makeRepo();
     expect(repo.git.show(repo.first, RELEASE_MODELS_FILE)).toBeNull();
@@ -73,7 +88,11 @@ describe("verify and approve check the release models of the record's commit", (
 });
 
 describe("the release scope and the release models", () => {
-  it("adding src/release/models.ts is not a reason for a full release", () => {
+  const OTHER = MODELS_TEXT.replace(/draft: "claude-haiku-5-5"/, 'draft: "claude-sonnet-5-5"');
+  const full = (repo: TestRepo, base: string, head: string): string[][] =>
+    [stubFingerprinter(repo), undefined].map((fp) => selectAffected(repo.git, base, head, fp).full);
+
+  it("adding src/release/models.ts for the first time is not a reason for a full release", () => {
     const repo = makeRepo();
     const head = repo.commit({ [RELEASE_MODELS_FILE]: MODELS_TEXT });
     expect(selectAffected(repo.git, repo.first, head, stubFingerprinter(repo)).full).toEqual([]);
@@ -81,21 +100,43 @@ describe("the release scope and the release models", () => {
 
   it("changing the release models runs every skill", () => {
     const repo = makeRepo({ ...BASE_FILES, [RELEASE_MODELS_FILE]: MODELS_TEXT });
-    const head = repo.commit({ [RELEASE_MODELS_FILE]: MODELS_TEXT.replace(/draft: "claude-haiku-5-5"/, 'draft: "claude-sonnet-5-5"') });
-    for (const fp of [stubFingerprinter(repo), undefined]) {
-      expect(selectAffected(repo.git, repo.first, head, fp).full).toContain(
-        "the release models in src/release/models.ts changed (draft claude-haiku-5-5 and judge claude-haiku-5-5 to draft claude-sonnet-5-5 and judge claude-haiku-5-5)",
-      );
+    const head = repo.commit({ [RELEASE_MODELS_FILE]: OTHER });
+    for (const reasons of full(repo, repo.first, head)) {
+      expect(reasons).toContain("the release models changed (draft claude-haiku-5-5 and judge claude-haiku-5-5 to draft claude-sonnet-5-5 and judge claude-haiku-5-5)");
     }
+  });
+
+  it("removing src/release/models.ts runs every skill", () => {
+    const repo = makeRepo({ ...BASE_FILES, [RELEASE_MODELS_FILE]: MODELS_TEXT });
+    const head = repo.commit({ [RELEASE_MODELS_FILE]: null });
+    for (const reasons of full(repo, repo.first, head)) {
+      expect(reasons).toContain("src/release/models.ts was removed, so releases would fall back to the src/config.ts defaults (draft claude-sonnet-5-5 and judge claude-haiku-5-5)");
+    }
+  });
+
+  it("removing the file and adding it back with other models runs every skill at each step", () => {
+    const repo = makeRepo({ ...BASE_FILES, [RELEASE_MODELS_FILE]: MODELS_TEXT });
+    const removed = repo.commit({ [RELEASE_MODELS_FILE]: null });
+    const back = repo.commit({ [RELEASE_MODELS_FILE]: MODELS_TEXT.replace(/draft: "claude-haiku-5-5"/, 'draft: "claude-opus-5-5"') });
+    // Against the removal commit, whose release models are the config defaults (Sonnet).
+    for (const reasons of full(repo, removed, back)) {
+      expect(reasons).toContain("the release models changed (draft claude-sonnet-5-5 and judge claude-haiku-5-5 to draft claude-opus-5-5 and judge claude-haiku-5-5)");
+    }
+    // And straight across the chain.
+    for (const reasons of full(repo, repo.first, back)) expect(reasons.join()).toMatch(/release models changed/);
+    // Added back with the same models it had: nothing changed against the first commit.
+    const same = repo.commit({ [RELEASE_MODELS_FILE]: MODELS_TEXT });
+    expect(selectAffected(repo.git, repo.first, same, stubFingerprinter(repo)).full).toEqual([]);
   });
 });
 
 describe("the cost estimate for the release models", () => {
-  it("scales the default estimate from the production draft model to the release draft model by price", () => {
+  it("scales only the draft share of the default estimate; the grader was already Haiku", () => {
     const est = costPerRun("/nonexistent", RELEASE_MODELS);
-    // Haiku 5.5 is $1/$5 per MTok and Sonnet 5.5 $3/$15: a third of the price.
-    expect(est.low).toBeCloseTo(DEFAULT_COST_PER_RUN.low / 3);
-    expect(est.high).toBeCloseTo(DEFAULT_COST_PER_RUN.high / 3);
-    expect(est.source).toBe("the default per-case estimate, scaled from claude-sonnet-5-5 to claude-haiku-5-5 by price; no release receipts yet");
+    // Haiku 5.5 is $1/$5 per MTok and Sonnet 5.5 $3/$15: the draft share costs a third.
+    const factor = (1 - JUDGE_SHARE) / 3 + JUDGE_SHARE;
+    expect(est.low).toBeCloseTo(DEFAULT_COST_PER_RUN.low * factor);
+    expect(est.high).toBeCloseTo(DEFAULT_COST_PER_RUN.high * factor);
+    expect(est.source).toBe("the default per-case estimate, scaled by price from draft claude-sonnet-5-5 and judge claude-haiku-5-5; no release receipts yet");
   });
 });

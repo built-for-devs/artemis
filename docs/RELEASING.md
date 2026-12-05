@@ -33,6 +33,9 @@ bills your Claude plan, not an API key.
 
 ## Release models
 
+Every release runs on Haiku 5.5. A changed-only release (the default) runs only the changed
+skills, on Haiku. `--full` runs every skill, on Haiku.
+
 Releases run `claude-haiku-5-5` for both the session (draft) and the grader (judge). The
 models live in `src/release/models.ts` as `RELEASE_MODELS`. Production keeps its own defaults
 in `src/config.ts`; releases do not change them.
@@ -55,7 +58,15 @@ Releases ignore `ARTEMIS_MODEL_DRAFT`, `ARTEMIS_MODEL_JUDGE` and the models in
 Quiver's vendor gate reads `src/release/models.ts` as text with `git show`. Keep
 `RELEASE_MODELS` a single plain object literal of string ids.
 
-A change to `RELEASE_MODELS` runs every skill (a full release). Adding the file did not.
+A change to the release models runs every skill (a full release). That includes removing
+`src/release/models.ts`: a commit without it falls back to the `src/config.ts` defaults, which
+are Sonnet. It also includes adding the file back with other models than the base ran. The one
+exemption is the file's first arrival, at a base whose history never had it.
+
+`approve` and `verify` also check the receipt. Every model the record's `models` names must be
+one of the release models at that commit. A dated id (`claude-haiku-5-5-20261001`) or a vendor
+prefix (`anthropic/claude-haiku-5-5`) still matches. A record whose receipt names no models is
+not checked this way.
 
 ## Set up
 
@@ -343,7 +354,8 @@ Under the path rule, every skill runs when one of these changed:
 - code under `src/` (except `src/release/`, `src/program.ts` and `src/cli.ts`) or under
   `scripts/claude-code-eval/`, not counting Markdown;
 - the default draft or judge model in `src/config.ts`;
-- `RELEASE_MODELS` in `src/release/models.ts` (this one counts with a fingerprint too);
+- the release models: `RELEASE_MODELS` in `src/release/models.ts`, or the file's removal (this
+  one counts with a fingerprint too);
 - a file directly under `skills/` or `adapters/`, outside any folder.
 
 With a fingerprint, a loose file counts only when it changes what a skill's evals send or are
@@ -357,8 +369,10 @@ The CLI prints all of this before it runs anything. Other changes (docs, tests,
 Before it runs, `artemis release` prints the plan: the skills, the eval cases and sealed cases,
 times k, and an estimated cost. The estimate uses the cost per case run in the last five
 release records. With no records yet, it starts from $0.05 to $0.30 per case run on Sonnet 5.5
-and scales that by price to the release draft model: about $0.017 to $0.10 on Haiku 5.5.
-Receipts from a record run on another draft model are scaled the same way. The plan names the
+and scales it by price to the release models. Only the session's share scales. Grading takes
+about a tenth of a run's cost and already ran on Haiku, so it stays the same. That gives about
+$0.020 to $0.12 per case run on Haiku 5.5. Receipts from a record that ran other models are
+scaled the same way. The plan names the
 draft and judge models it will run. Then it asks you to confirm. `--yes` skips the question. `--plan` prints the plan and stops, with no model calls:
 
 ```sh
@@ -388,7 +402,7 @@ itself). Also run one on a cadence, even when nothing shared changed:
 - whenever the release models change (the CLI switches to a full release by itself), or the provider changes the model behind
   the same name.
 
-A full run of every skill on Haiku 5.5 costs roughly $50 to $300 on the gateway and takes hours. On a
+A full run of every skill on Haiku 5.5 costs roughly $60 to $360 on the gateway and takes hours. On a
 Claude plan, look at groups of skills first with `--skills`, then run the full release once
 they pass.
 

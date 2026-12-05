@@ -15,14 +15,22 @@ import { isBootstrapBase, ReleaseRecordSchema } from "./schema.ts";
 export const DEFAULT_COST_PER_RUN = { low: 0.05, high: 0.3 } as const;
 
 /**
- * How much `to` costs per token compared with `from`, by list price (input plus output per MTok).
- * The draft model does most of a run's work, so the estimate scales by it alone. 1 when either
- * price is unknown.
+ * The share of a run's cost that grading takes, for scaling an estimate to other models. A run is
+ * an agent session of many turns; grading is one short call. About a tenth is a generous guess,
+ * so a cheaper judge never makes the estimate look smaller than it is.
  */
-export function draftPriceRatio(from: string, to: string): number {
+export const JUDGE_SHARE = 0.1;
+
+/** How much `to` costs per token compared with `from`, by list price (input plus output per MTok); 1 when either is unknown. */
+export function priceRatio(from: string, to: string): number {
   const [a, b] = [PRICE_TABLE[from], PRICE_TABLE[to]];
   if (!a || !b || from === to) return 1;
   return (b.inputPerMTok + b.outputPerMTok) / (a.inputPerMTok + a.outputPerMTok);
+}
+
+/** Scales a run's cost on `from` models to `to` models: the draft share by the draft price, the grading share by the judge price. */
+export function modelCostRatio(from: ModelPair, to: ModelPair): number {
+  return (1 - JUDGE_SHARE) * priceRatio(from.draft, to.draft) + JUDGE_SHARE * priceRatio(from.judge, to.judge);
 }
 
 /** How many recent receipts the estimate reads. */
@@ -37,11 +45,12 @@ export interface CostPerRun {
 
 /**
  * Cost per case run from the newest records with a receipt, or the default when there is none.
- * With `models`, a receipt (or the default) from another draft model is scaled to `models.draft`
- * by price. A record without configured_models counts as the production default draft model.
+ * With `models`, a receipt (or the default) from other models is scaled to `models` by price
+ * (modelCostRatio). A record without configured_models counts as the production defaults.
  */
 export function costPerRun(recordsDir: string, models?: ModelPair): CostPerRun {
-  const seen: { at: string; perRun: number; draft: string }[] = [];
+  const defaults: ModelPair = { draft: DEFAULTS.draft, judge: DEFAULTS.judge };
+  const seen: { at: string; perRun: number; ran: ModelPair }[] = [];
   if (existsSync(recordsDir)) {
     for (const file of readdirSync(recordsDir).filter((f) => /^[0-9a-f]{40}\.json$/.test(f))) {
       let raw: unknown;
@@ -56,23 +65,23 @@ export function costPerRun(recordsDir: string, models?: ModelPair): CostPerRun {
       const r = parsed.data;
       const cases = Object.values(r.skills).reduce((n, s) => n + Object.keys(s.cases).length, 0) + Object.keys(r.sealed.cases).length;
       if (cases === 0) continue;
-      seen.push({ at: r.created_at, perRun: r.cost_usd / (cases * r.k), draft: r.configured_models?.draft ?? DEFAULTS.draft });
+      seen.push({ at: r.created_at, perRun: r.cost_usd / (cases * r.k), ran: r.configured_models ?? defaults });
     }
   }
-  const ratio = (draft: string): number => (models ? draftPriceRatio(draft, models.draft) : 1);
-  const scaledFrom = (drafts: string[]): string => {
-    const from = [...new Set(drafts.filter((d) => ratio(d) !== 1))].sort();
-    return from.length && models ? `, scaled from ${from.join(", ")} to ${models.draft} by price` : "";
+  const ratio = (ran: ModelPair): number => (models ? modelCostRatio(ran, models) : 1);
+  const scaledFrom = (runs: ModelPair[]): string => {
+    const from = [...new Set(runs.filter((m) => ratio(m) !== 1).map((m) => `draft ${m.draft} and judge ${m.judge}`))].sort();
+    return from.length ? `, scaled by price from ${from.join("; ")}` : "";
   };
   const recent = seen.sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, RECENT_RECEIPTS);
   if (recent.length === 0) {
-    const f = ratio(DEFAULTS.draft);
-    return { low: DEFAULT_COST_PER_RUN.low * f, high: DEFAULT_COST_PER_RUN.high * f, source: `the default per-case estimate${scaledFrom([DEFAULTS.draft])}; no release receipts yet` };
+    const f = ratio(defaults);
+    return { low: DEFAULT_COST_PER_RUN.low * f, high: DEFAULT_COST_PER_RUN.high * f, source: `the default per-case estimate${scaledFrom([defaults])}; no release receipts yet` };
   }
-  const perRun = recent.map((s) => s.perRun * ratio(s.draft));
+  const perRun = recent.map((s) => s.perRun * ratio(s.ran));
   const low = Math.min(...perRun);
   const high = Math.max(...perRun);
-  const label = `the last ${recent.length} release receipt${recent.length === 1 ? "" : "s"}${scaledFrom(recent.map((s) => s.draft))}`;
+  const label = `the last ${recent.length} release receipt${recent.length === 1 ? "" : "s"}${scaledFrom(recent.map((s) => s.ran))}`;
   return low === high ? { low: low * 0.8, high: high * 1.25, source: label } : { low, high, source: label };
 }
 

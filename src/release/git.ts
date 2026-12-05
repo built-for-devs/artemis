@@ -25,6 +25,8 @@ export interface Git {
   distance(base: string, head: string): number | null;
   /** The full sha of a commit ref, or null when it is not a commit in this clone. */
   resolve(ref: string): string | null;
+  /** Whether any commit up to and including `rev` added, changed or removed `path`. */
+  touched(rev: string, path: string): boolean;
 }
 
 /** Files whose presence never changes what an eval reads. */
@@ -109,6 +111,13 @@ export function realGit(cwd: string): Git {
         return Number(execFileSync("git", ["rev-list", "--count", `${base}..${head}`], quiet).trim());
       } catch {
         return null;
+      }
+    },
+    touched: (rev, path) => {
+      try {
+        return execFileSync("git", ["log", "-1", "--format=%H", rev, "--", path], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() !== "";
+      } catch {
+        return false;
       }
     },
     resolve: (ref) => {

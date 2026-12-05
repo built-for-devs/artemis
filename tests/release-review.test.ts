@@ -29,7 +29,7 @@ function fullRecord(repo: TestRepo, sha: string, over: Partial<ReleaseRecordInpu
     trees,
     skill_trees: skillTrees(repo.git, sha),
     configured_models: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" },
-    models: ["m"],
+    models: ["claude-sonnet-5-5", "claude-haiku-5-5"],
     tokens: { input: 1, output: 1 },
     cost_usd: 1,
     skills: { alpha: { passed: true, cases: { "1": 3, "2": 3 } }, beta: { passed: true, cases: { "1": 3 } }, gamma: { passed: true, cases: { "1": 3, "2": 3, "3": 3 } } },

@@ -23,7 +23,7 @@ function full(over: Partial<ReleaseRecordInput> = {}): ReleaseRecordInput {
     scope: "all",
     trees: TREES,
     configured_models: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" },
-    models: ["m"],
+    models: ["claude-sonnet-5-5", "claude-haiku-5-5"],
     tokens: { input: 1, output: 1 },
     cost_usd: 0,
     skills: { brief: { passed: true, cases: { "1": 3, "2": 3 } } },
@@ -45,6 +45,7 @@ const git = (over: Partial<Git> = {}): Git => ({
   blobs: () => ({}),
   distance: () => null,
   resolve: (ref) => ref,
+  touched: () => false,
   ...over,
 });
 

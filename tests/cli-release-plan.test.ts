@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import type { Harness } from "../src/harness.ts";
 import { main, type ProgramDeps } from "../src/program.ts";
 import { RELEASE_MODELS_FILE } from "../src/release/models.ts";
-import { DEFAULT_COST_PER_RUN } from "../src/release/plan.ts";
+import { DEFAULT_COST_PER_RUN, JUDGE_SHARE } from "../src/release/plan.ts";
 import { BASE_FILES, skill, makeRepo, stubFingerprinter, type TestRepo } from "./release-repo.ts";
 
 /** The test catalog carries the real src/release/models.ts, as every commit from now on does. */
@@ -18,7 +18,7 @@ function fakeClaudeCode(repo: TestRepo, calls: string[]): Harness {
     const ids = cases
       ? cases.map((c) => c.id)
       : (JSON.parse(repo.git.show(repo.git.head(), `skills/${name}/evals/evals.json`) ?? '{"evals":[]}') as { evals: { id: number }[] }).evals.map((e) => e.id);
-    return { cases: ids.map((id) => ({ id, results: [{ assertion: "a", pass: true, reason: "ok" }] })), receipt: { models: ["claude-sonnet-5-5"], inputTokens: 10, outputTokens: 1, costUsd: 0.2 } };
+    return { cases: ids.map((id) => ({ id, results: [{ assertion: "a", pass: true, reason: "ok" }] })), receipt: { models: ["claude-haiku-5-5"], inputTokens: 10, outputTokens: 1, costUsd: 0.2 } };
   };
 }
 
@@ -49,9 +49,10 @@ function sealedFile(skills: string[]): string {
   return file;
 }
 
-/** The default estimate, scaled from Sonnet 5.5 to Haiku 5.5 (a third of the price). */
-const per = (runs: number): string => `$${((runs * DEFAULT_COST_PER_RUN.low) / 3).toFixed(2)} to $${((runs * DEFAULT_COST_PER_RUN.high) / 3).toFixed(2)}`;
-const SCALED = "the default per-case estimate, scaled from claude-sonnet-5-5 to claude-haiku-5-5 by price; no release receipts yet";
+/** The default estimate with its draft share scaled from Sonnet 5.5 to Haiku 5.5 (a third of the price). */
+const FACTOR = (1 - JUDGE_SHARE) / 3 + JUDGE_SHARE;
+const per = (runs: number): string => `$${(runs * DEFAULT_COST_PER_RUN.low * FACTOR).toFixed(2)} to $${(runs * DEFAULT_COST_PER_RUN.high * FACTOR).toFixed(2)}`;
+const SCALED = "the default per-case estimate, scaled by price from draft claude-sonnet-5-5 and judge claude-haiku-5-5; no release receipts yet";
 
 describe("artemis approve-base and release --plan", () => {
   it("accepts a bootstrap base, then plans a changed-only release against it with no model calls", async () => {
