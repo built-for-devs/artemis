@@ -56,7 +56,7 @@ changed-only release has a base. It never ships: `artemis verify` refuses it on 
 | `skill_trees` | the git tree id of each folder under `skills/`; required on a changed-only record |
 | `fingerprints` | each skill's eval fingerprint (sha256) at that commit; required on a changed-only record. `verify` recomputes and compares them |
 | `probe` | `{ "version", "sha256", "commit" }`: the probe's `PROBE_VERSION`, a hash of its folder and the commit it came from. Required with `fingerprints` and on a changed-only record. `version` is at least `MIN_PROBE_VERSION`; `commit` is the record's own sha or on `origin/main`. `verify` recomputes with the probe as of `commit` |
-| `configured_models` | `{ "draft", "judge" }`, the models of the merged config; required. `approve` and `verify` refuse models other than that commit's defaults |
+| `configured_models` | `{ "draft", "judge" }`, the models the release ran; required. `approve` and `verify` refuse models other than `RELEASE_MODELS` in that commit's `src/release/models.ts` (or, before that file, the commit's `src/config.ts` defaults) |
 | `models`, `tokens`, `cost_usd` | the receipt: every model that answered, input and output tokens, total cost |
 | `skills` | per skill that ran, `passed` and `cases`: eval id to runs passed |
 | `sealed` | `count` (cases in the whole set), `cases` (sealed case number to runs passed), `passed` and `manifest_sha256` (a hash of the sealed set). A changed-only record adds `run` (the case numbers that ran) and `sample` (the sample size). Never case content |

@@ -18,7 +18,7 @@ const by = { by: "Tessa", reason: "Quiver already pins this commit", now: fixedN
 /** A passing harness: every case of every run passes. */
 const passing: Harness = async (_skill, cases) => {
   const list = cases ?? [];
-  return { cases: list.map((c) => ({ id: c.id, results: [{ assertion: "a", pass: true, reason: "ok" }] })), receipt: { models: ["m"], inputTokens: 10, outputTokens: 1, costUsd: 0.1 } };
+  return { cases: list.map((c) => ({ id: c.id, results: [{ assertion: "a", pass: true, reason: "ok" }] })), receipt: { models: ["claude-sonnet-5-5", "claude-haiku-5-5"], inputTokens: 10, outputTokens: 1, costUsd: 0.1 } };
 };
 
 /** Runs a skill's own evals as read from the repo at HEAD. */
@@ -50,7 +50,7 @@ function changedRecord(repo: TestRepo, sha: string, base: string, changed: strin
     fingerprints: (stubFingerprinter(repo)(sha) as { skills: Record<string, string> }).skills,
     probe: { version: 3, sha256: STUB_PROBE_SHA256, commit: sha },
     configured_models: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" },
-    models: ["m"],
+    models: ["claude-sonnet-5-5", "claude-haiku-5-5"],
     tokens: { input: 1, output: 1 },
     cost_usd: 1,
     skills: Object.fromEntries(changed.map((s) => [s, { passed: true, cases: cases[s] ?? {} }])),

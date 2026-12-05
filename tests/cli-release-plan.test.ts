@@ -4,8 +4,12 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Harness } from "../src/harness.ts";
 import { main, type ProgramDeps } from "../src/program.ts";
-import { DEFAULT_COST_PER_RUN } from "../src/release/plan.ts";
-import { skill, makeRepo, stubFingerprinter, type TestRepo } from "./release-repo.ts";
+import { RELEASE_MODELS_FILE } from "../src/release/release-models-reader.ts";
+import { DEFAULT_COST_PER_RUN, JUDGE_SHARE } from "../src/release/plan.ts";
+import { BASE_FILES, skill, makeRepo, stubFingerprinter, type TestRepo } from "./release-repo.ts";
+
+/** The test catalog carries the real src/release/models.ts, as every commit from now on does. */
+const MODELS_TEXT = readFileSync(join(import.meta.dirname, "..", RELEASE_MODELS_FILE), "utf8");
 
 /** Passes every case; reads a skill's own eval ids from the repo at HEAD. */
 function fakeClaudeCode(repo: TestRepo, calls: string[]): Harness {
@@ -14,12 +18,12 @@ function fakeClaudeCode(repo: TestRepo, calls: string[]): Harness {
     const ids = cases
       ? cases.map((c) => c.id)
       : (JSON.parse(repo.git.show(repo.git.head(), `skills/${name}/evals/evals.json`) ?? '{"evals":[]}') as { evals: { id: number }[] }).evals.map((e) => e.id);
-    return { cases: ids.map((id) => ({ id, results: [{ assertion: "a", pass: true, reason: "ok" }] })), receipt: { models: ["claude-sonnet-5-5"], inputTokens: 10, outputTokens: 1, costUsd: 0.2 } };
+    return { cases: ids.map((id) => ({ id, results: [{ assertion: "a", pass: true, reason: "ok" }] })), receipt: { models: ["claude-haiku-5-5"], inputTokens: 10, outputTokens: 1, costUsd: 0.2 } };
   };
 }
 
 function setup(over: Partial<ProgramDeps> = {}) {
-  const repo = makeRepo();
+  const repo = makeRepo({ ...BASE_FILES, [RELEASE_MODELS_FILE]: MODELS_TEXT });
   const lines: string[] = [];
   const calls: string[] = [];
   const asked: string[] = [];
@@ -45,7 +49,10 @@ function sealedFile(skills: string[]): string {
   return file;
 }
 
-const per = (runs: number): string => `$${(runs * DEFAULT_COST_PER_RUN.low).toFixed(2)} to $${(runs * DEFAULT_COST_PER_RUN.high).toFixed(2)}`;
+/** The default estimate with its draft share scaled from Sonnet 5.5 to Haiku 5.5 (a third of the price). */
+const FACTOR = (1 - JUDGE_SHARE) / 3 + JUDGE_SHARE;
+const per = (runs: number): string => `$${(runs * DEFAULT_COST_PER_RUN.low * FACTOR).toFixed(2)} to $${(runs * DEFAULT_COST_PER_RUN.high * FACTOR).toFixed(2)}`;
+const SCALED = "the default per-case estimate, scaled by price from draft claude-sonnet-5-5 and judge claude-haiku-5-5; no release receipts yet";
 
 describe("artemis approve-base and release --plan", () => {
   it("accepts a bootstrap base, then plans a changed-only release against it with no model calls", async () => {
@@ -66,7 +73,8 @@ describe("artemis approve-base and release --plan", () => {
       "  beta: its folder changed; its eval fingerprint changed",
       "Eval cases: 1 x k=3 = 3 runs.",
       "Sealed cases: not counted here (no sealed set at hand).",
-      `Total: 3 runs. Estimated cost: ${per(3)} (from the default per-case estimate; no release receipts yet).`,
+      "Models: draft claude-haiku-5-5, judge claude-haiku-5-5 (the release models in src/release/models.ts).",
+      `Total: 3 runs. Estimated cost: ${per(3)} (from ${SCALED}).`,
       "Harness: claude-code. This bills your Claude plan, not per token; the estimate is what the gateway would charge. A large run can reach the plan's usage limits.",
     ]);
     expect(calls).toEqual([]);
@@ -140,6 +148,21 @@ describe("artemis release, changed-only", () => {
     expect(lines.at(-1)).toBe(`${head}: verified`);
     expect(await main(["release", "status", head], deps)).toBe(0);
     expect(lines.at(-1)).toMatch(/changed-only since [0-9a-f]{7}: 1 skill\(s\).*ships$/);
+  });
+
+  it("runs Claude Code on Haiku 5.5 for the session and the grader, and records those models", async () => {
+    const given: unknown[] = [];
+    const { repo, lines, deps } = setup();
+    deps.claudeCode = (_print, _dir, models) => (given.push(models), fakeClaudeCode(repo, []));
+    await main(["approve-base", repo.first, "--by", "Tessa", "--reason", "first base"], deps);
+    const head = repo.commit({ "skills/beta/SKILL.md": skill("beta", "none", "2") });
+    expect(await main(["release", "--yes", "--harness", "claude-code", "--sealed", sealedFile(["beta"])], { ...deps, env: { ARTEMIS_MODEL_DRAFT: "claude-opus-5-5" } })).toBe(0);
+    expect(given).toEqual([{ model: "claude-haiku-5-5", graderModel: "claude-haiku-5-5" }]);
+    expect(lines).toContain("Models: draft claude-haiku-5-5, judge claude-haiku-5-5 (the release models in src/release/models.ts).");
+    expect(lines).toContain("Releases ignore ARTEMIS_MODEL_DRAFT, ARTEMIS_MODEL_JUDGE and the config file's models.");
+    const record = JSON.parse(readFileSync(join(repo.dir, "releases", `${head}.json`), "utf8"));
+    expect(record.configured_models).toEqual({ draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" });
+    expect(await main(["approve", head, "--by", "Tessa"], deps)).toBe(0);
   });
 
   it("--full runs every skill even with a base", async () => {

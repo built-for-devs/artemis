@@ -10,7 +10,8 @@ import { recordPath } from "./record.ts";
 import { recordProblems } from "./rules.ts";
 import { SHA, isBootstrapBase } from "./schema.ts";
 import type { Fingerprinter } from "./fingerprint.ts";
-import { defaultModels, selectAffected } from "./scope.ts";
+import { RELEASE_MODELS_FILE, releaseModelsAt, sameModel } from "./release-models-reader.ts";
+import { selectAffected } from "./scope.ts";
 import { selectSealed } from "./sealed.ts";
 
 export { recordProblems } from "./rules.ts";
@@ -63,13 +64,27 @@ export function fingerprintProblems(sha: string, git: Git, record: WithPrints, f
   return { problems, notes: [] };
 }
 
-/** The release ran the default draft and judge models of its own commit. */
-export function modelProblems(sha: string, git: Git, record: { configured_models?: { draft: string; judge: string } }): string[] {
+/**
+ * The release ran the release models of its own commit (src/release/models.ts). A commit from
+ * before that file existed falls back to its config defaults, which releases ran then. Every
+ * model the receipt names must be one of them too; a receipt that names none is not checked.
+ */
+export function modelProblems(sha: string, git: Git, record: { configured_models?: { draft: string; judge: string }; models?: readonly string[] }): string[] {
   const ran = record.configured_models;
   if (!ran) return [];
-  const want = defaultModels(git.show(sha, "src/config.ts"));
-  if (ran.draft === want.draft && ran.judge === want.judge) return [];
-  return [`the release ran draft ${ran.draft} and judge ${ran.judge}; the defaults at that commit are ${want.draft ?? "none"} and ${want.judge ?? "none"}. Unset the model overrides and release again.`];
+  const { models: want, from } = releaseModelsAt(git, sha);
+  const problems: string[] = [];
+  if (ran.draft !== want.draft || ran.judge !== want.judge) {
+    const prefix = `the release ran draft ${ran.draft} and judge ${ran.judge}`;
+    problems.push(from === "release"
+      ? `${prefix}; releases at that commit run draft ${want.draft ?? "none"} and judge ${want.judge ?? "none"} (${RELEASE_MODELS_FILE}). Release again.`
+      : `${prefix}; the defaults at that commit are ${want.draft ?? "none"} and ${want.judge ?? "none"}. Unset the model overrides and release again.`);
+  }
+  const allowed = [...new Set([want.draft, want.judge].filter((m): m is string => m !== null))];
+  for (const m of record.models ?? []) {
+    if (!allowed.some((w) => sameModel(m, w))) problems.push(`the release's receipt names ${m}, which is not a release model at that commit (${allowed.join(", ") || "none"}). Release again.`);
+  }
+  return problems;
 }
 
 /** The sealed set at hand: its identity, and its cases' numbers and skills (to recompute a changed-only pick). */
@@ -246,7 +261,7 @@ function verifyChain(dir: string, sha: string, git: Git, sealedAtHand: SealedAtH
     return { ok: false, problems: [`${sha} is a bootstrap base: a commit accepted without eval results. It never ships on its own; it serves only as the base of a changed-only release.`] };
   }
   const problems = recordProblems(raw, sha);
-  const record = raw as WithPrints & { approval?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; configured_models?: { draft: string; judge: string }; trees?: Record<string, string>; skill_trees?: Record<string, string>; skills?: Record<string, { cases?: Record<string, number> }> };
+  const record = raw as WithPrints & { approval?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; configured_models?: { draft: string; judge: string }; models?: string[]; trees?: Record<string, string>; skill_trees?: Record<string, string>; skills?: Record<string, { cases?: Record<string, number> }> };
   if (!record.approval) problems.push(`${sha} is not approved`);
   problems.push(...treeProblems(sha, git, record.trees), ...skillTreeProblems(sha, git, record.skill_trees), ...modelProblems(sha, git, record));
   const prints = fingerprintProblems(sha, git, record, fingerprinter);

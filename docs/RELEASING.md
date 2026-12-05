@@ -25,7 +25,59 @@ model calls. Use the local release workflow below to create records that can be 
 | Full (`--full`) | When a shared input changed, and on a regular cadence | Every skill and every sealed case |
 | First base (`approve-base`) | Once, when no approved record exists | Nothing. A person accepts a commit as the starting point |
 
-Every release runs each case k times (at least 3) with the draft model clients run.
+Every release runs each case k times (at least 3) on Haiku 5.5. See
+[Release models](#release-models).
+
+The default way to release is `--harness claude-code` on a Claude login, with Haiku 5.5. It
+bills your Claude plan, not an API key.
+
+## Release models
+
+Every release runs on Haiku 5.5. A changed-only release (the default) runs only the changed
+skills, on Haiku. `--full` runs every skill, on Haiku.
+
+Releases run `claude-haiku-5-5` for both the session (draft) and the grader (judge). The
+models live in `src/release/models.ts` as `RELEASE_MODELS`. Production keeps its own defaults
+in `src/config.ts`; releases do not change them.
+
+Why: a release checks that each skill works, and it runs many cases k times. Haiku costs a
+third of Sonnet per token, so a release costs about a third as much.
+
+The trade-off: a case that passes only on Sonnet fails the release. Fix the skill or the case
+so it passes on Haiku.
+
+Both harnesses use these models:
+
+- `--harness claude-code` passes `--model claude-haiku-5-5` to the `claude` CLI for the
+  session and for the grader. Both use your Claude login. The `claude` child gets no API keys.
+- `--harness gateway` uses Haiku for the draft and judge calls, with your model key.
+
+Releases ignore `ARTEMIS_MODEL_DRAFT`, `ARTEMIS_MODEL_JUDGE` and the models in
+`artemis.config.ts`. Those still apply to `artemis eval`.
+
+`artemis verify` and Quiver's vendor gate read `src/release/models.ts` as text with
+`git show`. The file holds only `//` comments, blank lines and this one line:
+
+```ts
+export const RELEASE_MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" } as const;
+```
+
+Change the ids and nothing else. Ids may use letters, digits, `.`, `_`, `/` and `-`. Anything
+else in the file makes every release fail `verify`.
+
+Releases need a full clone. In a shallow clone, or when git cannot read the history, the CLI
+cannot prove the file's first arrival, so it treats any change in the release models as a full
+release.
+
+A change to the release models runs every skill (a full release). That includes removing
+`src/release/models.ts`: a commit without it falls back to the `src/config.ts` defaults, which
+are Sonnet. It also includes adding the file back with other models than the base ran. The one
+exemption is the file's first arrival, at a base whose history never had it.
+
+`approve` and `verify` also check the receipt. Every model the record's `models` names must be
+one of the release models at that commit. A dated id (`claude-haiku-5-5-20261001`) or the
+`anthropic/` prefix (`anthropic/claude-haiku-5-5`) still matches. No other prefix does. A record whose receipt names no models is
+not checked this way.
 
 ## Set up
 
@@ -103,6 +155,11 @@ analytics and search-console servers over stdio, graded by a second `claude -p` 
 billed to the account `claude` is signed in to; no API key is needed. Harness detail, fixture
 layers and its own flags (including `--plugin-dir` for another checkout) are in
 [scripts/claude-code-eval/README.md](../scripts/claude-code-eval/README.md).
+
+`artemis eval --harness claude-code` always names the session and grader models. It uses
+`ARTEMIS_MODEL_DRAFT` and `ARTEMIS_MODEL_JUDGE`, or `models.draft` and `models.judge` in the
+config file, when set. Otherwise it uses the release models, Haiku 5.5. It never falls back to
+the `claude` CLI's own default, which can be Opus. It prints the models before it runs.
 
 ## Sealed cases
 
@@ -313,6 +370,8 @@ Under the path rule, every skill runs when one of these changed:
 - code under `src/` (except `src/release/`, `src/program.ts` and `src/cli.ts`) or under
   `scripts/claude-code-eval/`, not counting Markdown;
 - the default draft or judge model in `src/config.ts`;
+- the release models: `RELEASE_MODELS` in `src/release/models.ts`, or the file's removal (this
+  one counts with a fingerprint too);
 - a file directly under `skills/` or `adapters/`, outside any folder.
 
 With a fingerprint, a loose file counts only when it changes what a skill's evals send or are
@@ -325,8 +384,12 @@ The CLI prints all of this before it runs anything. Other changes (docs, tests,
 
 Before it runs, `artemis release` prints the plan: the skills, the eval cases and sealed cases,
 times k, and an estimated cost. The estimate uses the cost per case run in the last five
-release records. With no records yet, it uses $0.05 to $0.30 per case run. Then it asks you to
-confirm. `--yes` skips the question. `--plan` prints the plan and stops, with no model calls:
+release records. With no records yet, it starts from $0.05 to $0.30 per case run on Sonnet 5.5
+and scales it by price to the release models. Only the session's share scales. Grading takes
+about a tenth of a run's cost and already ran on Haiku, so it stays the same. That gives about
+$0.020 to $0.12 per case run on Haiku 5.5. Receipts from a record that ran other models are
+scaled the same way. The plan names the
+draft and judge models it will run. Then it asks you to confirm. `--yes` skips the question. `--plan` prints the plan and stops, with no model calls:
 
 ```sh
 node dist/src/cli.js release --plan
@@ -341,14 +404,10 @@ What keeps a release cheap:
   `claude` is on your PATH and signed in. A Claude plan login bills the plan, not per token.
   Large runs can still reach the plan's usage limits. Otherwise the gateway runs the release
   with your model key and bills per token.
-- **A cheap judge.** Grading uses the judge model, `claude-haiku-5-5` by default. Each grade is
-  a short call.
+- **Haiku 5.5 for both models.** See [Release models](#release-models).
 - **Sealed cases by need.** A changed-only release runs the sealed cases of the changed skills,
   plus a fixed sample of the others (`--sealed-sample <n>`, default 5).
 
-There is no cheaper draft model, on purpose. The draft model runs the skill, so it must be the
-model clients run. A pass on a cheaper model says little about what clients get. Both harnesses
-run the configured draft model: `ARTEMIS_MODEL_DRAFT`, default `claude-sonnet-5-5`.
 
 ## Full releases
 
@@ -356,10 +415,10 @@ Run a full release with `--full` when a shared input changed (the CLI switches t
 itself). Also run one on a cadence, even when nothing shared changed:
 
 - once a quarter, and
-- whenever the default draft or judge model changes, or the provider changes the model behind
+- whenever the release models change (the CLI switches to a full release by itself), or the provider changes the model behind
   the same name.
 
-A full run of every skill costs roughly $150 to $900 on the gateway and takes hours. On a
+A full run of every skill on Haiku 5.5 costs roughly $60 to $360 on the gateway and takes hours. On a
 Claude plan, look at groups of skills first with `--skills`, then run the full release once
 they pass.
 
@@ -390,8 +449,8 @@ On a clean working tree, at the commit you want to ship:
 ```sh
 git status --short
 export ARTEMIS_SEALED_CASES="$HOME/artemis-sealed/cases"
-node dist/src/cli.js release --plan
-node dist/src/cli.js release
+node dist/src/cli.js release --plan --harness claude-code
+node dist/src/cli.js release --harness claude-code
 ```
 
 | Flag | Default | |
@@ -430,8 +489,8 @@ The record stores `trees` (the git tree ids of `skills/`, `adapters/` and `fixtu
 cases it ran. Every record without `--skills` stores `fingerprints` (each skill's eval
 fingerprint at that commit) and the `probe` that took them, so a full record can serve as a
 base; a full record made when the probe failed has neither. `approve-base` stores both on a
-bootstrap base. Every record also stores `configured_models` (required): the draft and judge models of the merged config (the
-environment and `artemis.config.ts`). Claude Code runs those models too. A second run for the same commit refuses to replace a full or approved record
+bootstrap base. Every record also stores `configured_models` (required): the release models
+it ran (`RELEASE_MODELS`). A second run for the same commit refuses to replace a full or approved record
 unless `--force` is passed.
 
 ## Approve and commit
@@ -452,8 +511,9 @@ git commit -m "chore: release record for ${sha:0:7}"
 - a bootstrap base;
 - a changed-only record whose base has no approved record in `releases/`, or whose base chain
   `verify` would reject (trees that do not match their commit, an unapproved link);
-- a record whose `configured_models` are not the default models of `src/config.ts` at that
-  commit. Unset the model overrides and release again.
+- a record whose `configured_models` are not the `RELEASE_MODELS` of `src/release/models.ts`
+  at that commit. For a commit from before that file, they must be the default models of
+  `src/config.ts` there.
 
 It refuses to replace an existing approval unless `--force` is passed. The approval names the
 sha it approves.
@@ -467,7 +527,8 @@ sha it approves.
 - its tree ids match that commit in this clone;
 - every eval case of every skill it ran has a result, and none extra (`evals.json` plus the
   `new` cases of `quiver-overrides.json`).
-- its `configured_models` are the default models at that commit;
+- its `configured_models` are the release models at that commit (`src/release/models.ts`, or
+  the `src/config.ts` defaults for a commit from before that file);
 - its `probe` follows the rules above (present with `fingerprints`, at least
   `MIN_PROBE_VERSION`, from the record's own commit or `origin/main`, in this clone);
 - its `fingerprints` equal the ones the record's own probe (`probe.commit`) computes for the

@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { ConfigError } from "../errors.ts";
 import type { Fingerprinter, ProbeId } from "./fingerprint.ts";
 import type { Git } from "./git.ts";
+import { configDefaultsIn, RELEASE_MODELS_FILE, releaseModelsAt, type ReadModels } from "./release-models-reader.ts";
 import { recordProblems } from "./rules.ts";
 import { isBootstrapBase } from "./schema.ts";
 import { usableBaseProblems } from "./verify.ts";
@@ -165,10 +166,7 @@ function changedFiles(before: Record<string, string>, after: Record<string, stri
 }
 
 /** The default draft and judge models in src/config.ts at a commit. */
-export function defaultModels(configText: string | null): { draft: string | null; judge: string | null } {
-  const pick = (key: string): string | null => (configText ? (new RegExp(`\\b${key}:\\s*"([^"]+)"`).exec(configText)?.[1] ?? null) : null);
-  return { draft: pick("draft"), judge: pick("judge") };
-}
+export const defaultModels = configDefaultsIn;
 
 /** Adapter categories a skill names in `metadata.artemis-adapters` ("analytics (optional), treg" gives analytics, treg). */
 export function adapterCategories(skillMd: string | null): string[] {
@@ -212,6 +210,25 @@ function pathRuleReasons(git: Git, base: string, head: string): string[] {
   return reasons;
 }
 
+/**
+ * The models a release runs reach every skill's result, and the probe does not see them, so any
+ * change to them runs every skill. A commit's release models are its RELEASE_MODELS, or its
+ * config defaults when it has no src/release/models.ts. The one exemption is the file's first
+ * arrival: a base whose history never had it (releases there ran the config defaults, which the
+ * rest of the scope already compares). Removing the file always counts.
+ */
+function releaseModelReasons(git: Git, base: string, head: string): string[] {
+  const before = releaseModelsAt(git, base);
+  const after = releaseModelsAt(git, head);
+  const pair = (m: ReadModels): string => `draft ${m.draft ?? "none"} and judge ${m.judge ?? "none"}`;
+  if (before.from === "config" && after.from === "config") return [];
+  if (before.from === "release" && after.from === "config") return [`${RELEASE_MODELS_FILE} was removed, so releases would fall back to the src/config.ts defaults (${pair(after.models)})`];
+  if (before.from === "config" && !git.touched(base, RELEASE_MODELS_FILE)) return [];
+  const [a, b] = [before.models, after.models];
+  if (a.draft === b.draft && a.judge === b.judge) return [];
+  return [`the release models changed (${pair(a)} to ${pair(b)})`];
+}
+
 function fingerprintBoth(fingerprinter: Fingerprinter | undefined, base: string, head: string, probeAt: string | undefined): { before: Record<string, string>; after: Record<string, string>; probe: ProbeId } | { note: string } {
   const fallback = "Using the path rule instead: a change to src/, the conventions, the skill template or the fixtures runs every skill.";
   if (!fingerprinter) return { note: `No eval fingerprints were taken. ${fallback}` };
@@ -234,7 +251,7 @@ export function selectAffected(git: Git, base: string, head: string, fingerprint
   const [adaptersBefore, adaptersAfter] = adapterMaps.map((m) => folders(m, "adapters")) as [ReturnType<typeof folders>, ReturnType<typeof folders>];
   const prints = fingerprintBoth(fingerprinter, base, head, probeAt);
   const byPrint = "before" in prints;
-  const full = byPrint ? afterPromptReasons(git, base, head) : pathRuleReasons(git, base, head);
+  const full = [...(byPrint ? afterPromptReasons(git, base, head) : pathRuleReasons(git, base, head)), ...releaseModelReasons(git, base, head)];
   if (!byPrint) {
     const isLoose = (p: string): boolean => p.split("/").length === 2;
     const looseChanged = changedFiles({ ...skillMaps[0], ...adapterMaps[0] }, { ...skillMaps[1], ...adapterMaps[1] }, isLoose);
