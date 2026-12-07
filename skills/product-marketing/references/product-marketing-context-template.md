@@ -1,6 +1,6 @@
 # Product marketing context template
 
-The skeleton every run of `product-marketing` fills. Each section has four parts: **Purpose** (who reads it and what they do with it), **Length** (a word range), **Structure** (headings and tables, columns named, in order) and **Voice notes** (what the section must and must not do). It replaces the upstream local document structure; each section maps to the Quiver context fields named in its Structure line, and the voice section builds on `brand-voice.md`. The draft is saved as a positioning artifact; the fields travel as `propose_context_update` calls.
+The skeleton every run of `product-marketing` fills. Each section has four parts: **Purpose** (who reads it and what they do with it), **Length** (a word range), **Structure** (headings and tables, columns named, in order) and **Voice notes** (what the section must and must not do). It replaces the upstream local document structure; each section maps to the Quiver context fields named in its Structure line, and the voice section builds on `brand-voice.md`. An update that changes only some fields keeps every heading: a section it doesn't touch holds one line, "Unchanged from context version <n>.", whatever its word range. The draft is saved as a positioning artifact; the fields travel as `propose_context_update` calls.
 
 ## Title block
 

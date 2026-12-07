@@ -1,8 +1,9 @@
 // What Quiver Hosted does with a skill's deliverable on save_artifact and update_artifact: refuses an
 // output type nothing declares, refuses a deliverable missing its template's sections, and routes the
-// score by the rubric's lines. Above high: saved for review. Between the lines: saved for review, and
-// Quiver raises a yes_no. Below low: saved as a draft, and Quiver raises a redraft yes_no. A score equal
-// to a line is between. Quiver's installed (workspace) skills are not modelled.
+// score by the rubric's lines. At or above high: saved for review. Between the lines: saved for review, and
+// Quiver raises a yes_no. Below low: saved as a draft, and Quiver raises a redraft yes_no. High is
+// compared with the exact score and low with the score to one decimal, so 7.96 does not reach a high of 8
+// and a score equal to low is between. Quiver's installed (workspace) skills are not modelled.
 import { z } from "zod";
 import { catalogSkills, missingSections, type CatalogSkill } from "./deliverable-shape.ts";
 import { fail, type Row, type StoreCtx } from "./fake-quiver-types.ts";
@@ -116,7 +117,8 @@ export function routeScore(ctx: StoreCtx, d: Deliverable, score: { value: number
   const scale = lines.high <= 10 ? 10 : 100;
   const ratio = score.value / score.max;
   const scaled = Math.round(ratio * scale * 10) / 10;
-  const outcome: Outcome = scaled > lines.high ? "above_high" : scaled < lines.low ? "below_low" : "between";
+  // The margin is for float error only: 29 / 50 * 100 is just under 58.
+  const outcome: Outcome = ratio * scale >= lines.high - 1e-9 ? "above_high" : scaled < lines.low ? "below_low" : "between";
   return { ...lines, outcome, score: scaled, scale, outOf10: Math.round(ratio * 100) / 10, status: outcome === "below_low" ? "draft" : "review" };
 }
 

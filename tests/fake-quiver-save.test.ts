@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { requiredSections, missingSections, catalogSkills } from "../src/eval/deliverable-shape.ts";
 import { FakeQuiver, loadFixtureWorkspace } from "../src/eval/fake-quiver.ts";
 import { checkRubricBody } from "../src/eval/rubric-body.ts";
+import { routeScore } from "../src/eval/skill-save.ts";
 import { FIXTURE_WORKSPACE } from "./helpers.ts";
 
 const fake = (settings = {}) => {
@@ -50,12 +51,17 @@ describe("save_artifact as Quiver Hosted does it", () => {
     const save = (title: string, value: number) => call(f, "save_artifact", draft({ title, score: { value, max: 100 }, score_notes: "Thin evidence." }));
     const high = await save("High", 99);
     expect(high).toMatchObject({ status: "review", score_route: { outcome: "above_high", decision_id: null } });
-    const mid = await save("Mid", 10 * high.score_route.high);
+    const { high: highLine, low: lowLine } = high.score_route;
+    expect(await save("At high", 10 * highLine)).toMatchObject({ status: "review", score_route: { outcome: "above_high", decision_id: null } });
+    const mid = await save("Mid", 10 * highLine - 0.4);
+    expect(mid.score_route.score).toBe(highLine);
     expect(mid).toMatchObject({ status: "review", score_route: { outcome: "between" } });
+    expect(await save("At low", 10 * lowLine)).toMatchObject({ status: "review", score_route: { outcome: "between" } });
     const low = await save("Low", 10);
     expect(low).toMatchObject({ status: "draft", score: { rubric_output_type: "context-health-report" }, score_route: { outcome: "below_low" } });
     expect(f.decisions.map((d) => [d["question"], d["action"]])).toEqual([
       [expect.stringMatching(/^Ship "Mid" as it is\?/), undefined],
+      [expect.stringMatching(/^Ship "At low" as it is\?/), undefined],
       [expect.stringMatching(/^Redraft "Low"\?/), { skill: "context-health", params: { step: "redraft", artifact_id: low.id } }],
     ]);
   });
@@ -131,5 +137,45 @@ describe("deliverable sections", () => {
     const template = ["# T", section("Title block"), section("1. Findings"), section("Notes (optional)"), section("Extra", "Only when there is one."), section("Ask (investor mode) or Offer (partner mode)"), "## Writing notes\n\nNot a section."].join("\n");
     expect(requiredSections(template)).toEqual(["1. Findings", "Ask (investor mode) or Offer (partner mode)"]);
     expect(missingSections(template, "# X\n### Findings by engine\n## Offer")).toEqual([]);
+  });
+});
+
+describe("modes that fill part of a template", () => {
+  // The numbers of the sections each partial run writes, from its template's preamble and its skill's mode rules.
+  const partial: [string, string, number[]][] = [
+    ["jtbd-workshop", "jtbd-workshop", [1, 2, 3, 4, 5]],
+    ["developer-survey", "developer-survey", [1, 2, 3, 4, 5, 6]],
+    ["developer-evaluation", "developer-evaluation", [1, 2, 3, 4, 5, 6]],
+    ["dogfooding", "dogfooding-report", [1, 2, 3]],
+    ["experiments", "experiment-record", [1, 2, 3, 4, 5]],
+    ["office-hours", "office-hours-plan", [1, 2, 3, 4, 5, 8]],
+    ["copy-editing", "copy-edit", [1, 3]],
+    ["watch-video", "video-summary", [1, 2, 9]],
+    ["reverse-engineer-marketing", "growth-teardown", [1, 2, 3, 6, 8, 9]],
+  ];
+
+  it.each(partial)("%s saves with only the sections its partial mode writes, and needs each of them", (skill, type, numbers) => {
+    const template = templateOf(skill, type);
+    const titles = [...template.matchAll(/^## ((\d+)\. .+)$/gm)].filter((m) => numbers.includes(Number(m[2]))).map((m) => m[1]!);
+    expect(titles).toHaveLength(numbers.length);
+    const always = requiredSections(template);
+    const content = [...titles, ...always.filter((s) => s === "Open decisions")].map((s) => `## ${s}\n\nText.`).join("\n\n");
+    expect(missingSections(template, content)).toEqual([]);
+    expect(missingSections(template, "# Title")).toEqual(always);
+    expect(always.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("keeps every section of the product marketing context, which an update marks as unchanged", () => {
+    expect(requiredSections(templateOf("product-marketing", "product-marketing-context"))).toHaveLength(10);
+  });
+});
+
+describe("the score against the high line", () => {
+  it("absorbs float error and nothing more", () => {
+    const ctx = { ws: { rubrics: [] } } as never;
+    const skill = { ...catalogSkills()[0]!, lines: new Map([["t", { high: 58, low: 20 }]]) } as never;
+    const route = (value: number, max: number) => routeScore(ctx, { skill, outputType: "t" }, { value, max })!.outcome;
+    expect(route(29, 50)).toBe("above_high");
+    expect(route(57.96, 100)).toBe("between");
   });
 });
