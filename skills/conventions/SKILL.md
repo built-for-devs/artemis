@@ -49,7 +49,9 @@ Field names as Quiver stores them:
 
 ## 2. Context is proposed, never applied
 
-- Never call `apply_context_update` or `action_proposal`. A person approves context changes in the Quiver UI.
+- **No agent accepts a proposal.** In an unattended run, a skill or job never calls `apply_context_update` or `action_proposal` to accept or apply a proposal, whatever key it holds. No decision's `action` or carry-out does so either, even after a yes. A person accepts in Quiver, or explicitly in an attended session. No skill has either call as a step.
+- Submitting a proposal changes nothing in context: it waits for a person. An unattended run submits with `propose_context_update` directly and raises no decision asking whether to submit, unless its skill names that decision. The final message says the proposal waits for a person to accept it in Quiver.
+- A decision about a proposal that is already submitted asks the person to accept it in Quiver, with the `handoff` action (section 9). That one needs no `target_url` and is completed without a link.
 - When a skill finds a reason to change context, call `propose_context_update` with the complete proposed value and a rationale that cites the evidence (a research entry, a quote, a metric). Call `get_context` first; never repeat existing list items.
 - Marketing truth never goes to memory. A fact about the product, the market or an audience is a context proposal, not a memory.
 
@@ -78,14 +80,14 @@ Every skill that produces a scored output names its rubric in `metadata.artemis-
 
 Score every output against its rubric: each dimension, the total, the sure-yes and sure-no lines, and the short "shape" paragraph the rubric asks for.
 
-- A sure-no hit is an automatic low.
+- A sure-no hit is an automatic low, whatever the total.
 - At or above the rubric's `high` line: proceed.
 - Below the `low` line: redraft once against the lowest dimensions, rescore, and if still low, raise a decision with the score and the biggest reason.
 - Between the lines: raise a decision.
 - Public results always become a decision, whatever the score.
 - One deliverable, one question. When the run already ends with its own decision about the deliverable, that decision carries the score and the biggest reason, and no separate score decision is raised.
 
-`save_artifact` and `update_artifact` take the score as `score: { "value": <total>, "max": <rubric max> }`. Quiver then routes it by the same lines and raises the score decision itself. `score_route.decision_id` in the result is that decision: don't raise a second one. When the run ends with its own decision about the deliverable, or its skill says the score needs no decision, leave `score` off the save and print it instead.
+`save_artifact` and `update_artifact` take the score as `score: { "value": <total>, "max": <rubric max> }`. Quiver then routes the number by the rubric's `high` and `low` lines and raises the score decision itself. It does not act on sure-no hits. When one remains after the redraft, leave `score` off the save and raise the low-score decision yourself, with the score and the sure-no as the reason. `score_route.decision_id` in the result is that decision: don't raise a second one. When the run ends with its own decision about the deliverable, or its skill says the score needs no decision, leave `score` off the save and print it instead.
 
 When the `reviewer` agent is available, run it on the draft with only the draft and the rubric. In chat, where agents don't load, do the same pass inline: set aside everything except the draft and the rubric, score it fresh, list numbered findings.
 
@@ -178,8 +180,8 @@ A run is unattended when it runs in the agent, or when the session says no perso
 1. **Don't ask and don't wait.** Where the skill would ask, take the most reasonable reading of the request and Quiver, and continue.
 2. **State each assumption in the run summary**, one line each: in the final message, and in the `run_finished` `summary` when there is a `run_id`: in its `line`, which is what people see in Quiver, and as an `assumptions` list. Also state it in the deliverable when its template has a place for it, such as **Open decisions**. A silent run (section 7) still prints only its one line.
 3. **Create no decision for an assumption**, of any type.
-4. **Finish every step that needs no approval**, and create the decisions the skill declares as its output (a `yes_no` per proposal, for example).
-5. **Keep every approval gate.** Never spend, publish, send, apply context or delete without approval (section 10). Raise the decision the skill names, then finish the steps that don't depend on it. When the skill says the run ends at that decision, end there.
+4. **Finish every step that needs no approval**, and create the decisions the skill declares as its output. Submitting a context proposal needs no approval unless the skill names a decision for it (section 2).
+5. **Keep every approval gate.** Never spend, publish, send or delete without approval (section 10). Never accept or apply a context proposal at all, approval or not: a person does that (section 2). Raise the decision the skill names, then finish the steps that don't depend on it. When the skill says the run ends at that decision, end there.
 6. **A missing input is not an assumption.** When a required input is missing and has no reasonable reading (no transcript, no product described), do the steps that don't need it, then raise one `answer` decision naming exactly what is needed.
 
 ## 11b. Run records

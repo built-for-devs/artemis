@@ -107,7 +107,9 @@ describe("the unattended rule", () => {
   it("is what the conventions say, with the approval gates kept", () => {
     const section = /## 11a\. Unattended runs\n([\s\S]*?)\n## 11b/.exec(readFileSync(join(root, "skills/conventions/SKILL.md"), "utf8"))![1]!;
     expect(section).toContain("Create no decision for an assumption");
-    expect(section).toContain("Never spend, publish, send, apply context or delete without approval");
+    expect(section).toContain("Never spend, publish, send or delete without approval");
+    expect(section).toContain("Never accept or apply a context proposal at all");
+    expect(UNATTENDED_RULE).toContain("Never accept or apply a context proposal");
     expect(section).not.toMatch(/decision per assumption/);
   });
 

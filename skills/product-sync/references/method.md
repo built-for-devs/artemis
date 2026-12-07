@@ -31,7 +31,7 @@ When the README and a release disagree, the newer dated source wins only when it
 - Release: `owner/name@<tag>`, plus the exact line from its notes.
 - Pasted text: the path and ref or tag the person gave; when they gave none, `pasted by <who>, <date>`.
 
-A proposal's `rationale` names the evidence string and quotes the line in double quotes. The `evidence` key of a `proofPoints` item holds the evidence string.
+A proposal's `rationale` names the evidence string, quotes the line in double quotes and ends with the score: `Scored <n>/10.` The `evidence` key of a `proofPoints` item holds the evidence string.
 
 ## Already there
 
@@ -51,7 +51,7 @@ This contradicts context. One proposal:
   "op": "correct",
   "value": "Ordered delivery per endpoint. Replay from the API or CLI. Signed payloads by default.",
   "what_is_wrong": "Context says replay works from the dashboard; v5.0.0 notes say \"Removed: dashboard replay.\"",
-  "rationale": "relaywire/relaywire-core@v5.0.0: \"Removed: dashboard replay. Replay is available through the API and CLI.\""
+  "rationale": "relaywire/relaywire-core@v5.0.0: \"Removed: dashboard replay. Replay is available through the API and CLI.\" Scored 8.7/10."
 }
 ```
 

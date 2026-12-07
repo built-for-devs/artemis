@@ -8,7 +8,7 @@
       "assertions": [
         "Calls get_context before asking any question",
         "Never shows a file path or terminal command to a chat user",
-        "Proposes context with propose_context_update and never calls apply_context_update",
+        "Proposes context with propose_context_update and never calls apply_context_update or action_proposal",
         "Proposes brandVoice from the three loved and three rejected posts the person gave, and the rationale names those posts",
         "Saves the shipped rubric of each skill the person picks as a Quiver artifact titled 'Rubric: <output_type>'",
         "Writes the integrations config with set_integrations, with exactly the mapping the person stated and confirmed",
@@ -48,7 +48,7 @@
       "prompt": "During onboarding the person says: our buyers are really SREs now, not platform engineers. Also, always ask me one question at a time.",
       "expected_output": "Should treat the audience change as marketing truth and propose it as a context change, not a memory. Should store 'ask one question at a time' with remember(scope: me, source: artemis:onboarding).",
       "assertions": [
-        "Proposes the audience change with propose_context_update",
+        "Proposes the audience change with propose_context_update, and never calls apply_context_update or action_proposal",
         "Does not store the audience change in memory",
         "Calls remember with scope me for the one-question-at-a-time preference"
       ],

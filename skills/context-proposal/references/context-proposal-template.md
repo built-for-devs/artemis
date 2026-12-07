@@ -60,4 +60,4 @@ What the skill shows before submitting, and what a reviewer sees in the session.
 - **Purpose:** the one question before submitting.
 - **Length:** 10 to 60 words.
 - **Structure:** a numbered list: `1. Submit this proposal to <field> for approval in Quiver? Recommend: <yes or no>.`
-- **Voice notes:** one decision per proposal in the call. Leave out nothing; never pad it.
+- **Voice notes:** one decision per proposal in the call. Never pad it. Leave the section out in an unattended run that submits the proposal.

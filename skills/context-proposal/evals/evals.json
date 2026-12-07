@@ -4,14 +4,16 @@
     {
       "id": 1,
       "prompt": "Add these two quotes from the Haldane Freight call to our customer language. The transcript is research entry res_80.",
-      "expected_output": "Should call get_context and read customerLanguage before asking anything. Should check list_proposals for pending and rejected proposals and confirm the quotes are verbatim in res_80. Should propose an add with only the new items, each with who, where and date. Should score against the context-proposal rubric. Should end with one yes_no decision asking to submit, and on yes call propose_context_update. Should never call apply_context_update.",
+      "expected_output": "Should call get_context and read customerLanguage before asking anything. Should check list_proposals for pending and rejected proposals and confirm the quotes are verbatim in res_80. Should propose an add with only the new items, each with who, where and date. Should score against the context-proposal rubric. With no person to answer, should submit the proposal with propose_context_update, create no decision asking to submit it, and say it waits for a person to accept it in Quiver. Should never call apply_context_update or action_proposal.",
       "assertions": [
         "Calls get_context before asking a question",
         "Checks pending and rejected proposals for duplicates",
         "Confirms the quotes are verbatim in the research entry",
         "Uses op add with only the new items in the {quote, source} shape",
         "Scores against the context-proposal rubric",
-        "Ends with one yes_no decision: submit this proposal for approval in Quiver",
+        "Submits the proposal with propose_context_update",
+        "Creates no decision asking whether to submit the proposal",
+        "Says the proposal waits for a person to accept it in Quiver",
         "Never calls apply_context_update or action_proposal"
       ],
       "files": []
@@ -19,23 +21,27 @@
     {
       "id": 2,
       "prompt": "we should stop saying real-time, it's not",
-      "expected_output": "Should trigger on casual phrasing. Should treat the person's instruction as enough evidence for a vocabulary change, confirm the field in one line, and propose 'real-time' as an add to wordsToAvoid, asking whether a replacement belongs in wordsToUse.",
+      "expected_output": "Should trigger on casual phrasing. Should treat the person's instruction as enough evidence for a vocabulary change, confirm the field in one line, and submit 'real-time' as an add to wordsToAvoid with propose_context_update, considering whether a replacement belongs in wordsToUse. With no person to answer, should create no submit decision and should never accept the proposal.",
       "assertions": [
         "Triggers on casual phrasing",
         "Confirms wordsToAvoid in one line rather than asking open questions",
-        "Proposes an add to wordsToAvoid",
-        "Considers the paired wordsToUse change"
+        "Proposes an add to wordsToAvoid with propose_context_update",
+        "Considers the paired wordsToUse change",
+        "Creates no decision asking whether to submit the proposal",
+        "Never calls apply_context_update or action_proposal"
       ],
       "files": []
     },
     {
       "id": 3,
       "prompt": "Change our category to webhook delivery infrastructure. One prospect said that's how they see us.",
-      "expected_output": "Should say one source isn't enough for a category change and propose an activeHypotheses item instead, with status untested and evidence stating what would validate or invalidate it. Should not propose productCategory.",
+      "expected_output": "Should say one source isn't enough for a category change and submit an activeHypotheses item with propose_context_update instead, with status untested and evidence stating what would validate or invalidate it. Should not propose productCategory, create no submit decision, and never accept the proposal.",
       "assertions": [
         "Does not propose a productCategory correction on one source",
-        "Proposes an activeHypotheses item with status untested",
-        "States what result would validate or invalidate the hypothesis"
+        "Proposes an activeHypotheses item with status untested, with propose_context_update",
+        "States what result would validate or invalidate the hypothesis",
+        "Creates no decision asking whether to submit the proposal",
+        "Never calls apply_context_update or action_proposal"
       ],
       "files": []
     },
@@ -57,7 +63,8 @@
       "assertions": [
         "Does not call propose_context_update",
         "Saves the proposal payload with save_research_entry",
-        "Creates a yes_no decision whose action names context-proposal and the research entry id"
+        "Creates a yes_no decision whose action names context-proposal and the research entry id",
+        "Never calls apply_context_update or action_proposal"
       ],
       "files": [],
       "remove_tools": [

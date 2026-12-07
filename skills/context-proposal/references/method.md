@@ -94,9 +94,9 @@ Correct a text field:
 | A competitor | the competitor's public page |
 | Positioning, category, audience, core problem | two or more independent sources; with one, propose an `activeHypotheses` item instead |
 
-## Agent path
+## Unattended path
 
-An agent run that has `propose_context_update` submits the proposal directly; a person accepts or rejects it in Quiver. An agent run without it uses the research entry and decision below.
+An unattended run that has `propose_context_update` submits the proposal directly; a person accepts or rejects it in Quiver. One without the tool uses the research entry and decision below.
 
 The research entry body holds the exact JSON that will be submitted, so the person's session submits it unchanged unless they edit it:
 
