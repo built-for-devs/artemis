@@ -10,7 +10,7 @@ import { EVALUATED, type Git } from "./git.ts";
 import { checksAt, GATE_FILE, gateAt, safetyPositions } from "./gate.ts";
 import { passKey, type Journal, type Pass } from "./journal.ts";
 import { encodeRun, ERROR_RUN, judgeRuns, judgeSealed, RULE, RUNS, sealedRun, type SealedRun } from "./judge.ts";
-import { writeRecord, type RuleTwoRecord } from "./record.ts";
+import { assertReplaceable, writeRecord, type RuleTwoRecord } from "./record.ts";
 import { skillTrees } from "./scope.ts";
 import { asEvalCases, MIN_SEALED_SAMPLE, SEALED_ID_BASE, sealedLine, sealedManifest, sealedPositions, sealedSafety, type SealedCase } from "./sealed.ts";
 
@@ -48,9 +48,9 @@ export interface ReleaseOptions {
   recordsDir: string;
   out: (line: string) => void;
   now?: () => Date;
-  /** Finished passes of an earlier, stopped run of this same release. */
+  /** Finished passes of an earlier, stopped run of this same release. A run narrowed with --skills neither reads, adds to nor clears it. */
   journal?: Journal;
-  /** Replace a full or approved record for the same commit. */
+  /** Replace a full, changed-only or approved record for the same commit. */
   force?: boolean;
 }
 
@@ -145,6 +145,7 @@ export function assertCleanTree(git: Git): void {
 function assertCanRelease(opts: ReleaseOptions): void {
   if (opts.k !== RUNS) throw new ConfigError(`--k must be ${RUNS} for a release; rule ${RULE} judges a case on ${RUNS} runs`);
   assertCleanTree(opts.git);
+  assertReplaceable(opts.recordsDir, opts.git.head(), opts.force);
   if (opts.sealed.length === 0) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
   if (gateAt(opts.git, opts.git.head()) === null) throw new ConfigError(`this commit has no ${GATE_FILE}, so there is no rule to release it under`);
   if (opts.scope !== "changed") return;
@@ -153,8 +154,10 @@ function assertCanRelease(opts: ReleaseOptions): void {
   if ((opts.sealedSample ?? 0) < MIN_SEALED_SAMPLE) throw new ConfigError(`--sealed-sample must be at least ${MIN_SEALED_SAMPLE} for a release`);
 }
 
-export async function release(opts: ReleaseOptions): Promise<RuleTwoRecord> {
-  assertCanRelease(opts);
+export async function release(given: ReleaseOptions): Promise<RuleTwoRecord> {
+  assertCanRelease(given);
+  const { journal, ...rest } = given;
+  const opts: ReleaseOptions = journal && !Array.isArray(given.scope) ? { ...rest, journal } : rest;
   const picked = opts.sealedRun ? new Set(opts.sealedRun) : null;
   const toRun = (picked ? opts.sealed.filter((c) => picked.has(c.number)) : opts.sealed).toSorted((a, b) => a.number - b.number);
   if (toRun.length === 0) throw new ConfigError("no sealed cases selected to run");

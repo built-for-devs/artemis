@@ -18,30 +18,38 @@ export function recordPath(dir: string, sha: string): string {
 }
 
 export interface WriteOptions {
-  /** Replace a full or approved record for the same sha. */
+  /** Replace a full, changed-only or approved record for the same sha. */
   force?: boolean;
 }
 
-/** Writes the record. A full (scope "all") or approved record on disk is replaced only with force. */
+/**
+ * Refuses when the record on disk for `sha` needs force to be replaced: a full, changed-only or
+ * approved one. A failed release is a result too, so running it again is never silent. Only an
+ * unapproved record narrowed with --skills is replaced freely.
+ */
+export function assertReplaceable(dir: string, sha: string, force = false): void {
+  const file = recordPath(dir, sha);
+  if (!existsSync(file)) return;
+  let existing: { scope?: unknown; approval?: unknown; kind?: unknown } = {};
+  try {
+    existing = JSON.parse(readFileSync(file, "utf8")) as typeof existing;
+  } catch {
+    existing = { scope: "all" };
+  }
+  // Checked before --force: a bootstrap base carries a person's acceptance that later releases depend on.
+  if (existing.kind === "bootstrap-base") throw new ConfigError(`${sha} is a bootstrap base in ${file}; a release record cannot replace it, even with --force. Release a later commit.`);
+  if (!force && (!Array.isArray(existing.scope) || existing.approval)) {
+    throw new ConfigError(`${sha} already has a record${existing.approval ? " with an approval" : ""} in ${file}; pass --force to replace it`);
+  }
+}
+
+/** Writes the record, unless assertReplaceable refuses. */
 export function writeRecord(dir: string, record: ReleaseRecordInput, opts?: WriteOptions): ReleaseRecord;
 export function writeRecord(dir: string, record: RuleTwoRecordInput, opts?: WriteOptions): RuleTwoRecord;
 export function writeRecord(dir: string, record: ReleaseRecordInput | RuleTwoRecordInput, opts?: WriteOptions): AnyRelease;
 export function writeRecord(dir: string, record: ReleaseRecordInput | RuleTwoRecordInput, opts: WriteOptions = {}): AnyRelease {
   const parsed = parseRelease(record);
-  const file = recordPath(dir, parsed.sha);
-  if (existsSync(file)) {
-    let existing: { scope?: unknown; approval?: unknown; kind?: unknown } = {};
-    try {
-      existing = JSON.parse(readFileSync(file, "utf8")) as typeof existing;
-    } catch {
-      existing = { scope: "all" };
-    }
-    // Checked before --force: a bootstrap base carries a person's acceptance that later releases depend on.
-    if (existing.kind === "bootstrap-base") throw new ConfigError(`${parsed.sha} is a bootstrap base in ${file}; a release record cannot replace it, even with --force. Release a later commit.`);
-    if (!opts.force && (existing.scope === "all" || existing.approval)) {
-      throw new ConfigError(`${parsed.sha} already has a record${existing.approval ? " with an approval" : ""} in ${file}; pass --force to replace it`);
-    }
-  }
+  assertReplaceable(dir, parsed.sha, opts.force);
   mkdirSync(dir, { recursive: true });
   writeFileSync(recordPath(dir, parsed.sha), `${JSON.stringify(parsed, null, 2)}\n`);
   return parsed;

@@ -376,6 +376,50 @@ describe("records from before rule 2", { timeout: 60_000 }, () => {
   });
 });
 
+describe("a finished release is not re-rolled", { timeout: 60_000 }, () => {
+  /** The same release narrowed with --skills. */
+  const narrowed = (w: World, skills: string[], over: { rule?: Rule; calls?: string[] } = {}) =>
+    release({ git: w.repo.git, harness: harnessFor(w.repo, over.rule ?? (() => true), over.calls), harnessName: "claude-code", skills, scope: skills, sealed: SEALED, sealedRun: [1], k: 3, recordsDir: w.dir, out: () => undefined, configuredModels: MODELS, journal: fileJournal(w.repo.dir, w.repo.git.head()) });
+  const ignoreJournal = (w: World) => writeFileSync(join(w.repo.dir, ".git", "info", "exclude"), `${JOURNAL_DIR}/\n`);
+
+  it("refuses the same command after a failed changed-only release, before anything runs", async () => {
+    const w = world();
+    ignoreJournal(w);
+    const head = w.repo.commit(edited("s05"));
+    expect((await run(w, (_s, c) => c !== "quality", { resume: true })).passed).toBe(false);
+    const before = readFileSync(join(w.dir, `${head}.json`), "utf8");
+    const calls: string[] = [];
+    await expect(run(w, () => true, { resume: true, calls })).rejects.toThrow(/already has a record.*--force/);
+    // A narrowed run would leave a record that anything may replace.
+    await expect(narrowed(w, ["s05"], { calls })).rejects.toThrow(/already has a record.*--force/);
+    expect(calls).toEqual([]);
+    expect(readFileSync(join(w.dir, `${head}.json`), "utf8")).toBe(before);
+    expect((await run(w, () => true, { resume: true, force: true })).passed).toBe(true);
+  });
+
+  it("a --skills run neither clears nor feeds the journal of a stopped release", async () => {
+    const w = world();
+    ignoreJournal(w);
+    const head = w.repo.commit({ ...edited("s05"), ...edited("s06") });
+    const p = plan(w);
+    const calls: string[] = [];
+    const dying: Harness = async (n, cases) => (n === "s06" ? new Promise(() => undefined) : harnessFor(w.repo, (_s, c) => c !== "quality", calls)(n, cases));
+    void release({ git: w.repo.git, harness: dying, harnessName: "claude-code", skills: p.skills, scope: p.scope, base: p.base!, changedScope: p.changedScope!, sealed: SEALED, sealedRun: p.sealedRun!, sealedSample: 5, fingerprints: p.fingerprints!, probe: p.probe!, k: 3, recordsDir: w.dir, out: () => undefined, configuredModels: MODELS, journal: fileJournal(w.repo.dir, head) });
+    const file = join(w.repo.dir, JOURNAL_DIR, `${head}.jsonl`);
+    const saved = () => (existsSync(file) ? readFileSync(file, "utf8") : "");
+    await expect.poll(() => saved().trim().split("\n").length).toBe(3);
+    const before = saved();
+    const narrowCalls: string[] = [];
+    await narrowed(w, ["s06"], { calls: narrowCalls });
+    expect(narrowCalls.filter((c) => c === "s06")).toHaveLength(3);
+    expect(saved()).toBe(before);
+    const again: string[] = [];
+    const r = await run(w, () => true, { resume: true, calls: again });
+    expect(again.filter((c) => !c.endsWith(":sealed"))).toEqual(["s06", "s06", "s06"]);
+    expect([r.passed, r.skills["s05"]!.passed]).toEqual([false, false]);
+  });
+});
+
 describe("resuming a stopped release", { timeout: 60_000 }, () => {
   it("runs only what had not finished, and keeps finished failures", async () => {
     const w = world();

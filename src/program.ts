@@ -12,7 +12,7 @@ import type { AdapterFactory } from "./gateway/index.ts";
 import { claudeCodeHarness, gatewayHarness, HARNESSES, type Harness, type HarnessName } from "./harness.ts";
 import { packageRoot } from "./paths.ts";
 import { realGit, type Git } from "./release/git.ts";
-import { approve, approveBase, formatStatus, isApproved, readRecord, resolveSha } from "./release/record.ts";
+import { approve, approveBase, assertReplaceable, formatStatus, isApproved, readRecord, resolveSha } from "./release/record.ts";
 import { verify, verifyBootstrapBase } from "./release/verify.ts";
 import { assertCleanTree, release } from "./release/run.ts";
 import { formatPlan } from "./release/plan.ts";
@@ -204,7 +204,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
     .option("--plan", "print what would run and the cost estimate, then stop; no model calls")
     .option("--yes", "run without asking for confirmation")
     .option("--skills <list>", "comma-separated skills; a narrowed record cannot be approved or committed")
-    .option("--force", "replace a full or approved record for this commit")
+    .option("--force", "replace a full, changed-only or approved record for this commit")
     .action(async (opts: { k: string; sealed?: string; sealedSample: string; harness: string; base?: string; full?: boolean; plan?: boolean; yes?: boolean; skills?: string; force?: boolean }) => {
       // A release evaluates exactly this repo at HEAD: no other catalog, plugin or fixture folder.
       for (const name of TREE_OVERRIDES) {
@@ -234,8 +234,9 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       if (opts.plan) return;
       if (k !== RUNS) throw new ConfigError(`--k must be ${RUNS} for a release`);
       if (prepared.scope === "changed" && sample < MIN_SEALED_SAMPLE) throw new ConfigError(`--sealed-sample must be at least ${MIN_SEALED_SAMPLE} for a release`);
-      // Before asking: a dirty tree would stop the run after the question.
+      // Before asking: a dirty tree or an existing record would stop the run after the question.
       assertCleanTree(git);
+      assertReplaceable(recordsDir, git.head(), opts.force);
       const harness = await makeHarness(name, defaultFixtures, undefined, false, root);
       if (!opts.yes && !(await (deps.confirm ?? askOnTerminal)("Run this release? [y/N] "))) {
         out("Stopped. Nothing ran.");
