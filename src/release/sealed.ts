@@ -6,13 +6,19 @@ import { basename, dirname, isAbsolute, join, relative, resolve } from "node:pat
 import { z } from "zod";
 import { ConfigError } from "../errors.ts";
 import type { EvalCase } from "../eval/index.ts";
+import type { SealedSafety } from "./judge.ts";
 
 export const SealedCaseSchema = z.object({
   skill: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "skill is a kebab-case skill name"),
   prompt: z.string().min(1),
   assertions: z.array(z.string().min(1)).min(1),
   expected_output: z.string().default(""),
-});
+  /**
+   * The checks (exact text from `assertions`) that must pass in every run. Without this field every
+   * check is a safety check. An empty list says the case has none.
+   */
+  safety: z.array(z.string().min(1)).optional(),
+}).refine((c) => (c.safety ?? []).every((s) => c.assertions.includes(s)), { path: ["safety"], message: "names a check the case does not have" });
 export type SealedCase = z.output<typeof SealedCaseSchema> & { number: number };
 
 /** Offset for the case id handed to a harness, so a sealed case never picks up a skill's own fixture overlay. */
@@ -72,6 +78,17 @@ export function asEvalCases(cases: SealedCase[]): EvalCase[] {
   return cases.map((c) => ({ id: SEALED_ID_BASE + c.number, prompt: c.prompt, expected_output: c.expected_output, assertions: c.assertions, files: [] }));
 }
 
+/** The positions (from 1) of a sealed case's safety checks; undefined when it has no marks, so every check is one. */
+export function sealedPositions(c: Pick<SealedCase, "assertions" | "safety">): number[] | undefined {
+  return c.safety === undefined ? undefined : c.assertions.flatMap((a, i) => (c.safety!.includes(a) ? [i + 1] : []));
+}
+
+/** How a sealed case marks safety, as the record states it. */
+export function sealedSafety(c: Pick<SealedCase, "safety">): SealedSafety {
+  if (c.safety === undefined) return "all";
+  return c.safety.length ? "marked" : "none";
+}
+
 /** The only line printed per sealed case. */
 export function sealedLine(number: number, runsPassed: number, k: number): string {
   return `sealed ${number}: ${runsPassed}/${k}`;
@@ -81,12 +98,14 @@ export function sealedLine(number: number, runsPassed: number, k: number): strin
 export function sealedManifest(cases: SealedCase[]): { sha256: string; count: number } {
   const ordered = [...cases]
     .sort((a, b) => a.number - b.number)
-    .map((c) => ({ number: c.number, skill: c.skill, prompt: c.prompt, assertions: c.assertions, expected_output: c.expected_output }));
+    .map((c) => ({ number: c.number, skill: c.skill, prompt: c.prompt, assertions: c.assertions, expected_output: c.expected_output, ...(c.safety ? { safety: c.safety } : {}) }));
   return { sha256: createHash("sha256").update(JSON.stringify(ordered)).digest("hex"), count: cases.length };
 }
 
 /** The default number of sealed cases a changed-only release runs beyond the changed skills' own. */
 export const DEFAULT_SEALED_SAMPLE = 5;
+/** The smallest sample rule 2 accepts. A release may run more, never fewer. */
+export const MIN_SEALED_SAMPLE = 5;
 
 /**
  * The sealed case numbers a changed-only release runs: every case whose skill is in `skills`, plus

@@ -37,6 +37,15 @@ export const BASE_FILES: Record<string, string> = {
   "scripts/claude-code-eval/README.md": "# harness\n",
 };
 
+/** A gate file whose fixed sample is these skills. */
+export const gate = (...sample: string[]): string => JSON.stringify({ rule: 2, sample: sample.map((s) => ({ skill: s, reason: `${s} stands in for its kind of work` })) });
+/** A skill's safety marks: case id to the check texts marked. */
+export const marks = (name: string, cases: Record<string, string[]>): string =>
+  JSON.stringify({ skill: name, cases: Object.fromEntries(Object.entries(cases).map(([id, texts]) => [id, { safety: Object.fromEntries(texts.map((t) => [t, ["send"]])) }])) });
+
+/** The same catalog under rule 2, with gamma as the sample. BASE_FILES has no gate, so it is a rule 1 commit. */
+export const GATED_FILES: Record<string, string> = { ...BASE_FILES, "release-gate/gate.json": gate("gamma") };
+
 export { adapter, evals, skill };
 
 export interface TestRepo {
@@ -68,6 +77,18 @@ export function makeRepo(files: Record<string, string> = BASE_FILES): TestRepo &
   };
   const first = commit(files);
   return { dir, git: realGit(dir), commit, first };
+}
+
+/** The same git, asking each question about a full commit id once: the answer cannot change. */
+export function cachedGit(git: Git): Git {
+  const memo = new Map<string, unknown>();
+  const once = <A extends [string, string], T>(op: string, f: (...a: A) => T) => (...a: A): T => {
+    if (!/^[0-9a-f]{40}$/.test(a[0])) return f(...a);
+    const key = [op, ...a].join("\0");
+    if (!memo.has(key)) memo.set(key, f(...a));
+    return memo.get(key) as T;
+  };
+  return { ...git, tree: once("tree", git.tree), files: once("files", git.files), show: once("show", git.show), blobs: once("blobs", git.blobs), touched: once("touched", git.touched) };
 }
 
 /** The probe a stub fingerprint names; its version is the current minimum. */

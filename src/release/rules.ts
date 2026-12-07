@@ -1,6 +1,8 @@
 // The rules a committed record must meet. Shared by `artemis verify`, isApproved and
 // scripts/check.mjs, so a record that breaks the two-key rule fails the structural checks too.
-import { BootstrapBaseSchema, isBootstrapBase, MIN_K, MIN_PROBE_VERSION, ReleaseRecordSchema, type ReleaseRecord } from "./schema.ts";
+import { judgeRuns, judgeSealed } from "./judge.ts";
+import { MIN_SEALED_SAMPLE } from "./sealed.ts";
+import { BootstrapBaseSchema, isBootstrapBase, MIN_K, MIN_PROBE_VERSION, ReleaseRecordSchema, ruleOf, RuleTwoRecordSchema, type ReleaseRecord, type RuleTwoRecord } from "./schema.ts";
 
 type Issues = { issues: { path: PropertyKey[]; message: string }[] };
 const fieldProblems = (error: Issues): string[] => error.issues.map((i) => `record field ${i.path.map(String).join(".") || "(root)"}: ${i.message}`);
@@ -95,9 +97,100 @@ function passedProblems(r: ReleaseRecord): string[] {
   return [...problems, ...sealedProblems(r)];
 }
 
+const listed = (names: readonly string[]): string => `${names.slice(0, 10).join(", ")}${names.length > 10 ? `, and ${names.length - 10} more` : ""}`;
+const sameSet = (a: readonly string[], b: readonly string[]): boolean => [...a].sort().join() === [...b].sort().join();
+
+/** Rule 2: which skills ran, which did not, and whether the lists agree with each other. */
+function ruleTwoScope(r: RuleTwoRecord): string[] {
+  const problems: string[] = [];
+  const lists = { changed_skills: r.changed_skills ?? [], sample_skills: r.sample_skills ?? [], carried_over: r.carried_over, never_tested: r.never_tested };
+  for (const [name, list] of Object.entries(lists)) if (new Set(list).size !== list.length) problems.push(`${name} lists a skill twice`);
+  const ran = Object.keys(r.skills);
+  for (const name of ["carried_over", "never_tested"] as const) {
+    const both = r[name].filter((s) => ran.includes(s));
+    if (both.length) problems.push(`${name} names ${listed(both)}, which this release ran`);
+  }
+  if (r.scope === "changed") {
+    if (!r.base) problems.push('scope is "changed", but the record names no base');
+    else if (r.base === r.sha) problems.push("the base is the record's own sha");
+    if (!r.changed_skills || !r.sample_skills || !r.shared_changes) problems.push('scope is "changed", but the record lacks changed_skills, sample_skills or shared_changes');
+    if (!sameSet(ran, [...lists.changed_skills, ...lists.sample_skills])) problems.push("the skills with results are not exactly changed_skills and sample_skills");
+    const twice = lists.changed_skills.filter((s) => lists.sample_skills.includes(s));
+    if (twice.length) problems.push(`${listed(twice)} are in both changed_skills and sample_skills`);
+    if (lists.sample_skills.length > 0 && (r.shared_changes ?? []).length === 0) problems.push("sample skills ran, but shared_changes is empty");
+  } else {
+    if (r.base || r.changed_skills || r.sample_skills || r.shared_changes) problems.push('base, changed_skills, sample_skills and shared_changes belong only to scope "changed"');
+    if (r.scope === "all" && (r.carried_over.length || r.never_tested.length)) problems.push("a full release carries no skill over");
+  }
+  return problems;
+}
+
+/** Rule 2: every case's result worked out again from its runs. The `passed` flags must agree with it. */
+function ruleTwoResults(r: RuleTwoRecord): string[] {
+  const problems: string[] = [];
+  const failed: string[] = [];
+  for (const [name, s] of Object.entries(r.skills)) {
+    let ok = Object.keys(s.cases).length > 0;
+    if (!ok) failed.push(`skill ${name} ran no cases`);
+    for (const [id, c] of Object.entries(s.cases)) {
+      const j = judgeRuns(c.runs, c.safety);
+      if (c.passed !== j.passed) problems.push(`${name} case ${id} says passed: ${c.passed}, but its runs say ${j.passed}`);
+      failed.push(...j.problems.map((p) => `${name} case ${id} ${p}`));
+      ok &&= j.passed;
+    }
+    if (s.passed !== ok) problems.push(`skill ${name} says passed: ${s.passed}, but its cases say ${ok}`);
+  }
+  let sealedOk = Object.keys(r.sealed.cases).length > 0;
+  if (!sealedOk) failed.push("no sealed cases ran");
+  for (const [n, c] of Object.entries(r.sealed.cases)) {
+    const j = judgeSealed(c.runs, c.safety);
+    if (c.passed !== j.passed) problems.push(`sealed case ${n} says passed: ${c.passed}, but its runs say ${j.passed}`);
+    failed.push(...j.problems.map((p) => `sealed case ${n} ${p}`));
+    sealedOk &&= j.passed;
+  }
+  if (r.sealed.passed !== sealedOk) problems.push(`the sealed cases say passed: ${r.sealed.passed}, but their runs say ${sealedOk}`);
+  if (r.passed) problems.push(...failed.map((p) => `passed, but ${p}`));
+  else if (failed.length === 0) problems.push("the record says it failed, but every case passed");
+  return problems;
+}
+
+/** Rule 2: the sealed cases that must have a result. */
+function ruleTwoSealed(r: RuleTwoRecord): string[] {
+  const problems: string[] = [];
+  const want = r.scope === "changed" ? (r.sealed.run ?? []) : Array.from({ length: r.sealed.count }, (_, i) => i + 1);
+  if (new Set(want).size !== want.length) problems.push("sealed.run lists a case twice");
+  if (want.some((n) => n > r.sealed.count)) problems.push(`sealed.run names a case beyond the ${r.sealed.count} in the set`);
+  if (!sameSet(want.map(String), Object.keys(r.sealed.cases))) problems.push("the sealed results are not exactly the cases that had to run");
+  if (r.scope === "changed" && (r.sealed.sample ?? 0) < MIN_SEALED_SAMPLE) problems.push(`the sealed sample is ${r.sealed.sample ?? 0}; it must be at least ${MIN_SEALED_SAMPLE}`);
+  if (r.scope !== "changed" && (r.sealed.run || r.sealed.sample !== undefined)) problems.push('sealed.run and sealed.sample belong only to scope "changed"');
+  return problems;
+}
+
+function ruleTwoProblems(raw: unknown, fileSha?: string): string[] {
+  const parsed = RuleTwoRecordSchema.safeParse(raw);
+  if (!parsed.success) return fieldProblems(parsed.error);
+  const r = parsed.data;
+  const problems: string[] = [];
+  if (fileSha !== undefined && r.sha !== fileSha) problems.push(`record sha ${r.sha} does not match its file name ${fileSha}`);
+  problems.push(...ruleTwoScope(r), ...probeRuleProblems(r, r.scope === "changed" ? 'scope is "changed"' : null), ...ruleTwoResults(r), ...ruleTwoSealed(r));
+  if (r.passed && Array.isArray(r.scope)) problems.push(`passed, but the scope is ${r.scope.join(", ")}, not "all" or "changed"`);
+  return [...problems, ...approvalProblems(r)];
+}
+
+function approvalProblems(r: { sha: string; passed: boolean; approval: ReleaseRecord["approval"] }): string[] {
+  if (!r.approval) return [];
+  const problems: string[] = [];
+  if (!r.passed) problems.push("approved, but the check did not pass");
+  if (!r.approval.by.trim()) problems.push("approval has no name in approval.by");
+  if (r.approval.sha !== r.sha) problems.push(`approval names sha ${r.approval.sha}, not the record's ${r.sha}`);
+  return problems;
+}
+
 /** Every way this record breaks the release rules; empty when it holds. `fileSha` is the sha its file name gives. */
 export function recordProblems(raw: unknown, fileSha?: string): string[] {
   if (isBootstrapBase(raw)) return bootstrapProblems(raw, fileSha);
+  // Anything that claims a rule is held to it; only a record with no `rule` at all is rule 1.
+  if (ruleOf(raw) !== 1 || (typeof raw === "object" && raw !== null && "rule" in raw)) return ruleTwoProblems(raw, fileSha);
   const parsed = ReleaseRecordSchema.safeParse(raw);
   if (!parsed.success) return fieldProblems(parsed.error);
   const r = parsed.data;
@@ -107,10 +200,5 @@ export function recordProblems(raw: unknown, fileSha?: string): string[] {
   problems.push(...probeRuleProblems(r, r.scope === "changed" ? 'scope is "changed"' : null));
   if (!r.configured_models) problems.push(`the record names no configured_models for its ${r.harness} run`);
   if (r.passed) problems.push(...passedProblems(r));
-  if (r.approval) {
-    if (!r.passed) problems.push("approved, but the check did not pass");
-    if (!r.approval.by.trim()) problems.push("approval has no name in approval.by");
-    if (r.approval.sha !== r.sha) problems.push(`approval names sha ${r.approval.sha}, not the record's ${r.sha}`);
-  }
-  return problems;
+  return [...problems, ...approvalProblems(r)];
 }

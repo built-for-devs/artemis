@@ -11,14 +11,14 @@ import { adapterCategories, findBase, selectAffected, skillTrees } from "../src/
 import { selectSealed, type SealedCase } from "../src/release/sealed.ts";
 import { verify, verifyBootstrapBase } from "../src/release/verify.ts";
 import { fixedNow } from "./helpers.ts";
-import { adapter, makeRepo, skill, STUB_PROBE_SHA256, stubFingerprinter, type TestRepo } from "./release-repo.ts";
+import { adapter, GATED_FILES, makeRepo, skill, STUB_PROBE_SHA256, stubFingerprinter, type TestRepo } from "./release-repo.ts";
 
 const by = { by: "Tessa", reason: "Quiver already pins this commit", now: fixedNow("2026-12-04T10:00:00.000Z") };
 
 /** A passing harness: every case of every run passes. */
 const passing: Harness = async (_skill, cases) => {
   const list = cases ?? [];
-  return { cases: list.map((c) => ({ id: c.id, results: [{ assertion: "a", pass: true, reason: "ok" }] })), receipt: { models: ["claude-sonnet-5-5", "claude-haiku-5-5"], inputTokens: 10, outputTokens: 1, costUsd: 0.1 } };
+  return { cases: list.map((c) => ({ id: c.id, results: c.assertions.map((assertion) => ({ assertion, pass: true, reason: "ok" })) })), receipt: { models: ["claude-sonnet-5-5", "claude-haiku-5-5"], inputTokens: 10, outputTokens: 1, costUsd: 0.1 } };
 };
 
 /** Runs a skill's own evals as read from the repo at HEAD. */
@@ -293,29 +293,29 @@ describe("sealed subset", () => {
 
 describe("release, changed-only", () => {
   it("runs only the changed skills and the picked sealed cases, and records scope, base and trees", async () => {
-    const repo = makeRepo();
+    const repo = makeRepo(GATED_FILES);
     const dir = join(repo.dir, "releases");
     approveBase(dir, repo.git, repo.first, { ...by, fingerprinter: stubFingerprinter(repo) });
     const head = repo.commit({ "skills/beta/SKILL.md": skill("beta", "none", "2") });
     const sealed = sealedSet(["alpha", "beta", "gamma", "alpha"]);
-    const run = selectSealed(sealed, ["beta"], 1, head);
+    const run = selectSealed(sealed, ["beta"], 5, head);
     const lines: string[] = [];
     const prints = stubFingerprinter(repo)(head) as { skills: Record<string, string>; probe: { version: number; sha256: string; commit: string } };
-    const common = { git: repo.git, harness: repoHarness(repo), harnessName: "claude-code" as const, skills: ["beta"], scope: "changed" as const, base: repo.first, sealed, sealedRun: run, sealedSample: 1, k: 3, recordsDir: dir, configuredModels: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" } };
+    const common = { git: repo.git, harness: repoHarness(repo), harnessName: "claude-code" as const, skills: ["beta"], scope: "changed" as const, base: repo.first, sealed, sealedRun: run, sealedSample: 5, k: 3, recordsDir: dir, changedScope: { changed_skills: ["beta"], sample_skills: [], shared_changes: [], carried_over: [], never_tested: ["alpha", "gamma"] }, configuredModels: { draft: "claude-sonnet-5-5", judge: "claude-haiku-5-5" } };
     // Without fingerprints, a changed-only release has nothing verify can trust; it refuses before running.
     await expect(release({ ...common, out: () => undefined })).rejects.toThrow(/changed-only release needs eval fingerprints.*--full/);
     const record = await release({ ...common, fingerprints: prints.skills, probe: prints.probe, out: (l) => lines.push(l) });
-    expect(record).toMatchObject({ scope: "changed", base: repo.first, changed_skills: ["beta"], passed: true, skills: { beta: { passed: true, cases: { "1": 3 } } } });
-    expect(record.sealed).toMatchObject({ count: 4, run, sample: 1 });
+    expect(record).toMatchObject({ scope: "changed", base: repo.first, changed_skills: ["beta"], passed: true, rule: 2, skills: { beta: { passed: true, cases: { "1": { passed: true, safety: [], runs: ["+", "+", "+"] } } } } });
+    expect(record.sealed).toMatchObject({ count: 4, run, sample: 5 });
     expect(Object.keys(record.sealed.cases).map(Number)).toEqual(run);
     expect(record.skill_trees?.["beta"]).toBe(repo.git.tree(head, "skills/beta"));
     expect(lines.join("\n")).not.toContain("secret");
     approve(dir, head, { by: "Tessa" });
-    expect(verify(dir, head, repo.git, { sha256: record.sealed.manifest_sha256, count: 4, cases: sealed })).toEqual({ ok: true, problems: [] });
+    expect(verify(dir, head, repo.git, { sha256: record.sealed.manifest_sha256, count: 4, cases: sealed }, stubFingerprinter(repo))).toEqual({ ok: true, problems: [] });
   });
 
   it("refuses a changed-only release with no base", async () => {
-    const repo = makeRepo();
+    const repo = makeRepo(GATED_FILES);
     await expect(release({ configuredModels: MODELS, git: repo.git, harness: passing, harnessName: "gateway", skills: [], scope: "changed", sealed: sealedSet(["alpha"]), k: 3, recordsDir: join(repo.dir, "releases"), out: () => undefined })).rejects.toThrow(/needs a base/);
   });
 });

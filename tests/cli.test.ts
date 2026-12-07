@@ -7,6 +7,7 @@ import type { Harness } from "../src/harness.ts";
 import { main, type ProgramDeps } from "../src/program.ts";
 import { readRecord, writeRecord, type ReleaseRecord } from "../src/release/record.ts";
 import { factoryFor, FIXTURE_WORKSPACE, makeConfig, PLUGIN, ScriptedAdapter, text, toolCall } from "./helpers.ts";
+import { gate } from "./release-repo.ts";
 
 const SHA = "f".repeat(40);
 const TREES: Record<string, string> = { skills: "1".repeat(40), adapters: "2".repeat(40), fixtures: "3".repeat(40) };
@@ -38,7 +39,7 @@ function harnessDeps(over: Partial<ProgramDeps> = {}): { deps: ProgramDeps; line
       env: { ARTEMIS_SKILLS_DIR: PLUGIN_ROOT },
       config: async () => makeConfig(),
       adapterFactory: factoryFor(passingAdapter()),
-      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { try { return readFileSync(p.startsWith("src/") ? join(import.meta.dirname, "..", p) : join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } }, blobs: () => ({}), distance: () => null, resolve: (ref: string) => ref, touched: () => false },
+      git: { head: () => SHA, dirty: () => [], changedIn: () => [], root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { if (p === "release-gate/gate.json") return gate("demo-report"); try { return readFileSync(p.startsWith("src/") ? join(import.meta.dirname, "..", p) : join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } }, blobs: () => ({}), distance: () => null, resolve: (ref: string) => ref, touched: () => false },
       detectClaude: () => ({ signedIn: false, planBilling: false }),
       ...over,
     },
@@ -199,7 +200,7 @@ describe("artemis release, status and approve", () => {
     expect(await main(["release", "--k", "0", "--sealed", sealed], deps)).toBe(1);
     expect(lines.at(-1)).toMatch(/--k must be a positive integer/);
     expect(await main(["release", "--full", "--yes", "--k", "2", "--sealed", sealed], deps)).toBe(1);
-    expect(lines.at(-1)).toMatch(/at least 3/);
+    expect(lines.at(-1)).toMatch(/--k must be 3/);
   });
 
   it("release refuses any override of the evaluated tree", async () => {

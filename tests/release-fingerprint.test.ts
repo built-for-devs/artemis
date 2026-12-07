@@ -13,7 +13,7 @@ import { selectAffected, skillTrees } from "../src/release/scope.ts";
 import { verify, verifyBootstrapBase } from "../src/release/verify.ts";
 import { main } from "../src/program.ts";
 import { ROOT } from "./helpers.ts";
-import { BASE_FILES, makeRepo, skill } from "./release-repo.ts";
+import { BASE_FILES, gate, makeRepo, skill } from "./release-repo.ts";
 
 function filesUnder(dir: string): Record<string, string> {
   const out: Record<string, string> = {};
@@ -324,17 +324,18 @@ describe("eval fingerprints", { timeout: 120_000 }, () => {
   });
 
   it("release --plan names only the skill whose eval input changed", async () => {
-    const repo = realRepo();
+    const repo = realRepo({ "release-gate/gate.json": gate("alpha") });
     const lines: string[] = [];
     const deps = { out: (l: string) => lines.push(l), root: repo.dir, git: repo.git, env: {}, fingerprinter: repo.fp, detectClaude: () => ({ signedIn: true, planBilling: true }) };
     expect(await main(["approve-base", repo.first, "--by", "Tessa", "--reason", "first base"], deps)).toBe(0);
     repo.commit({ [INDEX]: optInFor("gamma") });
     lines.length = 0;
     expect(await main(["release", "--plan"], deps)).toBe(0);
-    expect(lines.slice(1, 5)).toEqual([
+    expect(lines.slice(1, 6)).toEqual([
       "Compared by eval fingerprint: what each skill's evals send, what their tools return, and how runs are graded.",
       "Changed-only release: 1 of 3 skills.",
       "  gamma: its eval fingerprint changed",
+      "Never tested by any release: 2 skills.",
       "Eval cases: 3 x k=3 = 9 runs.",
     ]);
   });

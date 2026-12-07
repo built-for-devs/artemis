@@ -83,6 +83,70 @@ export const ReleaseRecordSchema = z.object({
 export type ReleaseRecord = z.output<typeof ReleaseRecordSchema>;
 export type ReleaseRecordInput = z.input<typeof ReleaseRecordSchema>;
 
+const position = z.number().int().positive();
+
+/**
+ * A release record under rule 2 (src/release/judge.ts). It holds every run, so pass and fail can
+ * be worked out again, and says which skills ran, which did not, and why. Strict: an unknown
+ * field is an error.
+ */
+export const RuleTwoRecordSchema = z.strictObject({
+  kind: z.literal("release").optional(),
+  rule: z.literal(2),
+  sha: z.string().regex(SHA, "sha must be a full 40-character commit id"),
+  created_at: z.string(),
+  k: z.literal(3),
+  harness: z.enum(["gateway", "claude-code"]),
+  scope: z.union([z.literal("all"), z.literal("changed"), z.array(z.string())]),
+  base: z.string().regex(SHA).optional(),
+  /** Changed-only: the skills that ran because something of their own changed. */
+  changed_skills: z.array(z.string()).optional(),
+  /** Changed-only: the skills that ran as the fixed sample, because a shared piece changed. */
+  sample_skills: z.array(z.string()).optional(),
+  /** Changed-only: the shared changes that made the sample run. */
+  shared_changes: z.array(z.string()).optional(),
+  /** Skills that did not run although a shared piece they use changed, in this release or an earlier one since they last ran. */
+  carried_over: z.array(z.string()),
+  /** Skills no release has ever run: they came with the bootstrap base. */
+  never_tested: z.array(z.string()),
+  trees: TreesSchema,
+  skill_trees: SkillTreesSchema,
+  fingerprints: FingerprintsSchema.optional(),
+  probe: ProbeSchema.optional(),
+  configured_models: ConfiguredModelsSchema,
+  models: z.array(z.string()),
+  tokens: z.strictObject({ input: z.number().int().nonnegative(), output: z.number().int().nonnegative() }),
+  cost_usd: z.number().nonnegative(),
+  skills: z.record(z.string(), z.strictObject({
+    passed: z.boolean(),
+    cases: z.record(z.string().regex(/^\d+$/), z.strictObject({
+      passed: z.boolean(),
+      /** Positions (from 1) of the case's safety checks. */
+      safety: z.array(position),
+      /** One string per run: "+" or "-" per check in order, or "error" when the run has no full grade. */
+      runs: z.array(z.string().regex(/^(error|[+-]+)$/)),
+    })),
+  })),
+  sealed: z.strictObject({
+    count: z.number().int().nonnegative(),
+    manifest_sha256: z.string().regex(/^[0-9a-f]{64}$/),
+    passed: z.boolean(),
+    /** Changed-only: the case numbers that ran, and the size of the sample of other cases. */
+    run: z.array(position).optional(),
+    sample: z.number().int().nonnegative().optional(),
+    cases: z.record(z.string().regex(/^\d+$/), z.strictObject({ passed: z.boolean(), safety: z.enum(["all", "marked", "none"]), runs: z.array(z.enum(["pass", "fail", "unsafe", "error"])) })),
+  }),
+  passed: z.boolean(),
+  approval: ApprovalSchema.nullable().default(null),
+});
+export type RuleTwoRecord = z.output<typeof RuleTwoRecordSchema>;
+export type RuleTwoRecordInput = z.input<typeof RuleTwoRecordSchema>;
+
+/** The rule a raw record claims. A record without `rule` was made under rule 1: every run of every case passes. */
+export function ruleOf(raw: unknown): unknown {
+  return typeof raw === "object" && raw !== null && "rule" in raw ? (raw as { rule: unknown }).rule : 1;
+}
+
 /**
  * A commit a person accepted as the first base without eval results (`artemis approve-base`).
  * It never ships on its own; `artemis verify` accepts it only as the base of a changed-only release.
@@ -104,13 +168,19 @@ export const BootstrapBaseSchema = z.object({
 });
 export type BootstrapBase = z.output<typeof BootstrapBaseSchema>;
 
-export type AnyRecord = ReleaseRecord | BootstrapBase;
+export type AnyRelease = ReleaseRecord | RuleTwoRecord;
+export type AnyRecord = AnyRelease | BootstrapBase;
 
 export function isBootstrapBase(raw: unknown): boolean {
   return typeof raw === "object" && raw !== null && (raw as { kind?: unknown }).kind === "bootstrap-base";
 }
 
+/** Parses a release record under the rule it names. A rule this code does not know fails. */
+export function parseRelease(raw: unknown): AnyRelease {
+  return ruleOf(raw) === 1 ? ReleaseRecordSchema.parse(raw) : RuleTwoRecordSchema.parse(raw);
+}
+
 /** Parses either kind of record. */
 export function parseAnyRecord(raw: unknown): AnyRecord {
-  return isBootstrapBase(raw) ? BootstrapBaseSchema.parse(raw) : ReleaseRecordSchema.parse(raw);
+  return isBootstrapBase(raw) ? BootstrapBaseSchema.parse(raw) : parseRelease(raw);
 }

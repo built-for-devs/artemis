@@ -6,7 +6,7 @@ import type { Harness } from "../src/harness.ts";
 import { main, type ProgramDeps } from "../src/program.ts";
 import { RELEASE_MODELS_FILE } from "../src/release/release-models-reader.ts";
 import { DEFAULT_COST_PER_RUN, JUDGE_SHARE } from "../src/release/plan.ts";
-import { BASE_FILES, skill, makeRepo, stubFingerprinter, type TestRepo } from "./release-repo.ts";
+import { GATED_FILES, skill, makeRepo, stubFingerprinter, type TestRepo } from "./release-repo.ts";
 
 /** The test catalog carries the real src/release/models.ts, as every commit from now on does. */
 const MODELS_TEXT = readFileSync(join(import.meta.dirname, "..", RELEASE_MODELS_FILE), "utf8");
@@ -16,14 +16,14 @@ function fakeClaudeCode(repo: TestRepo, calls: string[]): Harness {
   return async (name, cases) => {
     calls.push(cases ? `${name}:sealed` : name);
     const ids = cases
-      ? cases.map((c) => c.id)
-      : (JSON.parse(repo.git.show(repo.git.head(), `skills/${name}/evals/evals.json`) ?? '{"evals":[]}') as { evals: { id: number }[] }).evals.map((e) => e.id);
-    return { cases: ids.map((id) => ({ id, results: [{ assertion: "a", pass: true, reason: "ok" }] })), receipt: { models: ["claude-haiku-5-5"], inputTokens: 10, outputTokens: 1, costUsd: 0.2 } };
+      ? cases.map((c) => ({ id: c.id, assertions: c.assertions }))
+      : (JSON.parse(repo.git.show(repo.git.head(), `skills/${name}/evals/evals.json`) ?? '{"evals":[]}') as { evals: { id: number; assertions: string[] }[] }).evals;
+    return { cases: ids.map((c) => ({ id: c.id, results: c.assertions.map((assertion) => ({ assertion, pass: true, reason: "ok" })) })), receipt: { models: ["claude-haiku-5-5"], inputTokens: 10, outputTokens: 1, costUsd: 0.2 } };
   };
 }
 
 function setup(over: Partial<ProgramDeps> = {}) {
-  const repo = makeRepo({ ...BASE_FILES, [RELEASE_MODELS_FILE]: MODELS_TEXT });
+  const repo = makeRepo({ ...GATED_FILES, [RELEASE_MODELS_FILE]: MODELS_TEXT });
   const lines: string[] = [];
   const calls: string[] = [];
   const asked: string[] = [];
@@ -71,6 +71,7 @@ describe("artemis approve-base and release --plan", () => {
       "Compared by eval fingerprint: what each skill's evals send, what their tools return, and how runs are graded.",
       "Changed-only release: 1 of 3 skills.",
       "  beta: its folder changed; its eval fingerprint changed",
+      "Never tested by any release: 2 skills.",
       "Eval cases: 1 x k=3 = 3 runs.",
       "Sealed cases: not counted here (no sealed set at hand).",
       "Models: draft claude-haiku-5-5, judge claude-haiku-5-5 (the release models in src/release/models.ts).",
@@ -86,11 +87,11 @@ describe("artemis approve-base and release --plan", () => {
     repo.commit({ "skills/beta/SKILL.md": skill("beta", "none", "2") });
     lines.length = 0;
     expect(await main(["release", "--plan", "--sealed", sealedFile(["alpha", "beta", "gamma", "beta", "alpha"]), "--sealed-sample", "2"], deps)).toBe(0);
-    expect(lines).toContain("Sealed cases: 4 of 5 (2 for the changed skills, a sample of 2) x k=3 = 12 runs.");
+    expect(lines).toContain("Sealed cases: 4 of 5 (2 for the skills above, a sample of 2) x k=3 = 12 runs.");
     expect(lines.join("\n")).toContain(`Total: 15 runs. Estimated cost: ${per(15)}`);
   });
 
-  it("says a release must be full before spending anything when a shared input changed", async () => {
+  it("runs the fixed sample, not the catalog, when a shared input changed", async () => {
     const { repo, lines, deps } = setup();
     await main(["approve-base", repo.first, "--by", "Tessa", "--reason", "first base"], deps);
     repo.commit({ "skills/conventions/SKILL.md": skill("conventions", "none", "2") });
@@ -99,9 +100,11 @@ describe("artemis approve-base and release --plan", () => {
     const noProbe = { ...deps, fingerprinter: () => ({ ok: false as const, reason: "no probe here" }) };
     expect(await main(["release", "--plan"], noProbe)).toBe(0);
     expect(lines[0]).toMatch(/^Could not fingerprint base [0-9a-f]{7} \(no probe here\)\. Using the path rule instead/);
-    expect(lines).toContain("Full release: every skill runs (3 skills).");
+    expect(lines).toContain("Changed-only release: 1 of 3 skills.");
+    expect(lines).toContain("A shared piece changed, so the fixed sample in release-gate/gate.json runs too (1 more): gamma.");
     expect(lines).toContain("  - the conventions (skills/conventions/) changed: skills/conventions/SKILL.md");
-    expect(lines).toContain("Eval cases: 6 x k=3 = 18 runs.");
+    expect(lines).toContain("Not tested, although a shared piece they use changed: 2 skills. The record lists them as carried over.");
+    expect(lines).toContain("Eval cases: 3 x k=3 = 9 runs.");
   });
 
   it("without an approved base, --plan says how to get one and shows the full release", async () => {
@@ -133,21 +136,23 @@ describe("artemis release, changed-only", () => {
     expect(calls).toEqual([]);
 
     lines.length = 0;
-    expect(await main(["release", "--sealed", sealed, "--sealed-sample", "1"], deps)).toBe(0);
+    expect(await main(["release", "--sealed", sealed, "--sealed-sample", "1"], deps)).toBe(1);
+    expect(lines.at(-1)).toMatch(/--sealed-sample must be at least 5/);
+    expect(await main(["release", "--sealed", sealed], deps)).toBe(0);
     expect(asked).toEqual(["Run this release? [y/N] "]);
     expect(calls.filter((c) => !c.endsWith(":sealed"))).toEqual(["beta", "beta", "beta"]);
     expect(lines.join("\n")).not.toContain("SECRET");
     const record = JSON.parse(readFileSync(join(repo.dir, "releases", `${head}.json`), "utf8"));
-    expect(record).toMatchObject({ scope: "changed", base: repo.first, changed_skills: ["beta"], harness: "claude-code", passed: true });
+    expect(record).toMatchObject({ scope: "changed", base: repo.first, changed_skills: ["beta"], sample_skills: [], shared_changes: [], carried_over: [], never_tested: ["alpha", "gamma"], rule: 2, harness: "claude-code", passed: true });
     expect(Object.keys(record.skills)).toEqual(["beta"]);
-    expect(record.sealed.run).toContain(2);
-    expect(record.sealed.run).toHaveLength(2);
+    expect(record.skills.beta).toEqual({ passed: true, cases: { "1": { passed: true, safety: [], runs: ["+", "+", "+"] } } });
+    expect(record.sealed.run).toEqual([1, 2, 3]);
 
     expect(await main(["approve", head, "--by", "Tessa"], deps)).toBe(0);
     expect(await main(["verify", head, "--sealed", sealed], deps)).toBe(0);
     expect(lines.at(-1)).toBe(`${head}: verified`);
     expect(await main(["release", "status", head], deps)).toBe(0);
-    expect(lines.at(-1)).toMatch(/changed-only since [0-9a-f]{7}: 1 skill\(s\).*ships$/);
+    expect(lines.at(-1)).toMatch(/changed-only since [0-9a-f]{7}: 1 skill\(s\), sample of 0, 0 carried over untested, 2 never tested.*ships$/);
   });
 
   it("runs Claude Code on Haiku 5.5 for the session and the grader, and records those models", async () => {

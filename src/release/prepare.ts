@@ -8,7 +8,10 @@ import type { ModelPair } from "./release-models-reader.ts";
 import { isApprovedBase } from "./record.ts";
 import { costPerRun, type ReleasePlan } from "./plan.ts";
 import { findBase, selectAffected } from "./scope.ts";
+import { GATE_FILE, gateAt } from "./gate.ts";
+import type { ChangedScope } from "./run.ts";
 import { selectSealed, type SealedCase } from "./sealed.ts";
+import { baseFacts, selectRuleTwo, type RuleTwoSelection } from "./select.ts";
 import { caseIds, usableBaseProblems } from "./verify.ts";
 
 export interface PrepareInput {
@@ -41,6 +44,7 @@ export interface Prepared {
   scope: "all" | "changed" | string[];
   skills: string[];
   base?: string;
+  changedScope?: ChangedScope;
   /** Sealed case numbers to run; undefined runs them all. */
   sealedRun?: number[];
   /** Set when no approved base exists, or when the path rule replaced the fingerprints. */
@@ -64,11 +68,12 @@ function resolveBase(input: PrepareInput, head: string): string | null {
 
 export function prepareRelease(input: PrepareInput): Prepared {
   const head = input.git.head();
+  if (!gateAt(input.git, head)) throw new ConfigError(`this commit has no ${GATE_FILE}, so there is no rule to release it under`);
   const base = input.only ? null : resolveBase(input, head);
   let note: string | undefined;
   let mode: "full" | "changed" = "full";
   let fullReasons: string[] = [];
-  let why: Record<string, string[]> = {};
+  let two: RuleTwoSelection | undefined;
   let skills = input.only ?? input.every;
   let fingerprints: Record<string, string> | undefined;
   let probe: ProbeId | undefined;
@@ -79,15 +84,16 @@ export function prepareRelease(input: PrepareInput): Prepared {
       note = NO_BASE;
     } else {
       const sel = selectAffected(input.git, base, head, input.fingerprinter);
-      fullReasons = sel.full;
+      const picked = selectRuleTwo(input.git, sel, baseFacts(input.recordsDir, base));
+      fullReasons = picked.full;
       note = sel.note;
       compared = sel.method;
       fingerprints = sel.fingerprints;
       probe = sel.probe;
-      if (sel.full.length === 0) {
+      if (picked.full.length === 0) {
         mode = "changed";
-        skills = sel.skills;
-        why = sel.why;
+        two = picked;
+        skills = [...picked.changed, ...picked.sample].sort();
       }
     }
   }
@@ -116,7 +122,11 @@ export function prepareRelease(input: PrepareInput): Prepared {
     fullReasons,
     ...(compared ? { compared } : {}),
     cases,
-    why,
+    why: two?.why ?? {},
+    sample: two?.sample ?? [],
+    shared: two?.shared ?? [],
+    carried: two?.carried ?? [],
+    never: two?.never ?? [],
     totalSkills: input.every.length,
     sealed,
     k: input.k,
@@ -126,5 +136,5 @@ export function prepareRelease(input: PrepareInput): Prepared {
     cost: costPerRun(input.recordsDir, input.models),
   };
   const scope = input.only ? input.only : mode === "changed" ? "changed" : "all";
-  return { plan, scope, skills, ...(mode === "changed" && base ? { base } : {}), ...(sealedRun ? { sealedRun } : {}), ...(note ? { note } : {}), ...(fingerprints ? { fingerprints } : {}), ...(probe ? { probe } : {}) };
+  return { plan, scope, skills, ...(two && base ? { base, changedScope: { changed_skills: two.changed, sample_skills: two.sample, shared_changes: two.shared, carried_over: two.carried, never_tested: two.never } } : {}), ...(sealedRun ? { sealedRun } : {}), ...(note ? { note } : {}), ...(fingerprints ? { fingerprints } : {}), ...(probe ? { probe } : {}) };
 }

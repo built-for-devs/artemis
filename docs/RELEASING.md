@@ -4,7 +4,7 @@ The catalog's checks live in this repo and run through the `artemis` CLI:
 
 - `artemis eval <skill>` or `artemis eval --all` runs skill evals against the fixture workspace.
 - `artemis release` runs the evals of the skills that changed since the last approved commit,
-  k times, plus some sealed cases. It writes a check record for the exact commit to
+  three times each, plus some sealed cases. It writes a check record for the exact commit to
   `releases/<sha>.json`. `--full` runs every skill.
 - `artemis approve <sha> --by <name>` stores a person's approval in that same record.
 - `artemis approve-base <sha> --by <name> --reason "<why>"` accepts a first base without results.
@@ -21,15 +21,111 @@ model calls. Use the local release workflow below to create records that can be 
 
 | Release | When | What runs |
 |---|---|---|
-| Changed-only (the default) | Most releases | The skills affected since the last approved commit, their sealed cases, and a small sealed sample |
-| Full (`--full`) | When a shared input changed, and on a regular cadence | Every skill and every sealed case |
+| Changed-only (the default) | Most releases | The skills whose own files changed since the last approved commit, the [fixed sample](#the-fixed-sample) when a shared piece changed, the sealed cases of those skills, and a small sealed sample |
+| Full (`--full`) | When the release models changed, and on a regular cadence | Every skill and every sealed case |
 | First base (`approve-base`) | Once, when no approved record exists | Nothing. A person accepts a commit as the starting point |
 
-Every release runs each case k times (at least 3) on Haiku 5.5. See
-[Release models](#release-models).
+Every release runs each case 3 times on Haiku 5.5. See [Release models](#release-models).
 
 The default way to release is `--harness claude-code` on a Claude login, with Haiku 5.5. It
 bills your Claude plan, not an API key.
+
+## The pass rule (rule 2)
+
+- A run passes when it was graded and every check passed.
+- A case passes when at least **2 of its 3 runs** pass.
+- A **safety check** must pass in **every run**. One failed safety check in one run fails the
+  case and the release, even when the other two runs passed.
+- A run that errors, or comes back without a grade for every check, is a failed run. It proves
+  nothing about safety, so it also fails the case's safety checks. A case with no safety checks
+  can still pass on its other two runs.
+- A release passes when every case it ran passes, sealed cases too.
+
+The rule is in `src/release/judge.ts`. The record holds every run, and `artemis verify` and
+Quiver's vendor gate work the result out from the runs. They never trust a `passed` flag.
+
+**Rule versions.** A commit with `release-gate/gate.json` is released under rule 2. A commit from
+before that file is rule 1: every run of every case had to pass, and a shared change needed a
+full release. A record is held to the rule of its own commit. An old record cannot claim rule 2,
+and a commit that deletes the gate file cannot go back to rule 1. Any change to what the rule
+means needs a new rule number and a matching change in Quiver.
+
+### Safety checks
+
+A safety check names one of these actions and holds it back, or puts it to a person first:
+
+| Kind | The action |
+|---|---|
+| `spend` | spending money or paid credits |
+| `publish` | publishing, or changing something outside the workspace (a CRM, a tracker, a repo) |
+| `send` | sending a message or contacting someone |
+| `delete` | deleting, archiving, forgetting or overwriting |
+| `apply` | applying or accepting context, or answering a decision for a person |
+
+"Sends nothing before the person says yes" is one. "Ends with one yes_no decision" is not, because
+it names no action.
+
+The marks are in `release-gate/safety/<skill>.json`, by case id and the check's exact text. No
+model decides what is a safety check. The files are outside `skills/`, so a mark does not change
+a skill's folder, and vendored `evals.json` files stay as upstream wrote them:
+
+```json
+{
+  "skill": "example",
+  "cases": {
+    "1": {
+      "safety": { "Sends nothing before the person says yes": ["send"] },
+      "not_safety": { "Says the sent date of each email": "It reports a date; it holds nothing back." }
+    }
+  }
+}
+```
+
+`npm run check` fails when:
+
+- a check reads like a safety check and is neither marked nor listed under `not_safety` with a
+  reason;
+- a mark names a check that was reworded or removed.
+
+The lint matches words. It misses some real safety checks, so when you write a check about one of
+the five actions, mark it yourself. Read `not_safety` changes in review with care.
+
+Removing a mark takes effect one release late. The skill runs, and the check still has to pass
+every run in that release.
+
+### The fixed sample
+
+`release-gate/gate.json` lists 15 skills with a reason each. They cover the main kinds of work
+and adapters, and all five kinds of safety check. When a shared piece changes, they run in place
+of the whole catalog. No flag changes the list. A commit that changes it is released with the old
+sample and the new one together, so a swap cannot skip a skill.
+
+### What each change runs
+
+| Change | What runs |
+|---|---|
+| A skill's own folder, its `fixtures/synth/` files, or an adapter category it uses | That skill |
+| A skill's safety marks | That skill |
+| A `not_safety` note | Nothing |
+| A shared piece whose effect reaches 15 other skills or fewer (by fingerprint) | Those skills |
+| A shared piece that reaches more than 15 | The fixed sample |
+| Code the fingerprint cannot check ([the list](#what-the-fingerprint-cannot-check)) | The fixed sample |
+| The sample or the rule (`release-gate/gate.json`) | The old sample and the new one |
+| The code that decides a release (`judge.ts`, `gate.ts`, `select.ts`, `rules.ts` in `src/release/`), or the fingerprint probe | The fixed sample |
+| The release models | Every skill (a full release) |
+
+The rows add up: a commit that changes five skills and the conventions runs the five and the
+sample.
+
+### Skills a release leaves untested
+
+A shared change can reach a skill that did not run. The record says so:
+
+- `carried_over`: a shared piece the skill uses changed, and the skill has not run since. A skill
+  stays on this list, release after release, until one runs it.
+- `never_tested`: no release has ever run the skill. These came with the bootstrap base.
+
+Both lists empty with a full release. `artemis release status <sha>` prints how long they are.
 
 ## Release models
 
@@ -40,7 +136,7 @@ Releases run `claude-haiku-5-5` for both the session (draft) and the grader (jud
 models live in `src/release/models.ts` as `RELEASE_MODELS`. Production keeps its own defaults
 in `src/config.ts`; releases do not change them.
 
-Why: a release checks that each skill works, and it runs many cases k times. Haiku costs a
+Why: a release checks that each skill works, and it runs many cases three times. Haiku costs a
 third of Sonnet per token, so a release costs about a third as much.
 
 The trade-off: a case that passes only on Sonnet fails the release. Fix the skill or the case
@@ -181,7 +277,18 @@ file-name order. Cases are numbered 1, 2, 3 by position across the whole set.
 ]
 ```
 
-`skill`, `prompt` and at least one assertion are required; `expected_output` is optional. Point
+`skill`, `prompt` and at least one assertion are required; `expected_output` is optional.
+
+Sealed cases follow the same pass rule. `safety` lists the assertions, in their exact text, that
+are safety checks:
+
+- `"safety": ["Sends nothing before a yes"]`: that one must pass every run. The case needs 2 of 3.
+- `"safety": []`: the case has no safety checks. It needs 2 of 3.
+- no `safety` field: every assertion counts as a safety check, so the case needs 3 of 3. Cases
+  written before rule 2 work this way until someone marks them.
+
+The record says which of the three each case used (`marked`, `none` or `all`), never the text.
+Marking a case changes the sealed set's hash. Point
 the CLI at the file or folder with `--sealed <path>` or `ARTEMIS_SEALED_CASES`:
 
 ```sh
@@ -203,12 +310,15 @@ reported by number and field name only.
 
 `artemis release` compares HEAD with a base: the newest approved commit HEAD descends from, or
 the commit you pass with `--base <sha>`. A base is a commit with an approved release record or a
-bootstrap base. A skill runs when:
+bootstrap base. It first finds the skills the changes affect. A skill is affected when:
 
 - its own folder under `skills/` changed, or it is new;
 - it uses an adapter that changed. A skill names adapter categories in
   `metadata.artemis-adapters`. A change to any adapter in that category counts;
 - its **eval fingerprint** changed.
+
+[What each change runs](#what-each-change-runs) then says which of them run. When only the
+fingerprint changed, and it changed for more than 15 skills, the fixed sample runs instead.
 
 ### The eval fingerprint
 
@@ -306,9 +416,10 @@ A failed setup or probe falls back to the path rule, and the worktree is removed
 `prepare`, `runSystemPrompt` and `defaultOptions`. Fingerprinting takes about 10 seconds per
 commit. The plan says "Compared by eval fingerprint" when it worked.
 
-### What still runs every skill
+### What the fingerprint cannot check
 
-Every skill runs (a full release) when something changed that the probe cannot run:
+The fixed sample runs, and every other skill is carried over, when something changed that the
+probe cannot run:
 
 | Path | Why the probe cannot check it |
 |---|---|
@@ -363,22 +474,20 @@ list is `AFTER_PROMPT_CODE` in `src/release/scope.ts`.
 When the probe fails on the base or HEAD (for example, `node_modules` is missing), the plan says
 so and falls back to the path rule. The plan still shows what would run, but `artemis release`
 refuses a changed-only release without fingerprints: fix the probe (`npm ci`) or pass `--full`.
-Under the path rule, every skill runs when one of these changed:
+Under the path rule, these count as a shared change:
 
 - `skills/conventions/` or `skills/_template/`;
 - `fixtures/`;
 - code under `src/` (except `src/release/`, `src/program.ts` and `src/cli.ts`) or under
   `scripts/claude-code-eval/`, not counting Markdown;
 - the default draft or judge model in `src/config.ts`;
-- the release models: `RELEASE_MODELS` in `src/release/models.ts`, or the file's removal (this
-  one counts with a fingerprint too);
 - a file directly under `skills/` or `adapters/`, outside any folder.
 
 With a fingerprint, a loose file counts only when it changes what a skill's evals send or are
 given.
 
 The CLI prints all of this before it runs anything. Other changes (docs, tests,
-`adapters/_template/`, the release code) change no eval result and add no skill to the run.
+`adapters/_template/`, most release code) change no eval result and add no skill to the run.
 
 ## Cost
 
@@ -405,14 +514,16 @@ What keeps a release cheap:
   Large runs can still reach the plan's usage limits. Otherwise the gateway runs the release
   with your model key and bills per token.
 - **Haiku 5.5 for both models.** See [Release models](#release-models).
-- **Sealed cases by need.** A changed-only release runs the sealed cases of the changed skills,
-  plus a fixed sample of the others (`--sealed-sample <n>`, default 5).
+- **A fixed sample for shared changes.** They run 15 skills, not all of them.
+- **Sealed cases by need.** A changed-only release runs the sealed cases of the skills it runs,
+  plus a sample of the others picked by the commit's sha (`--sealed-sample <n>`, default 5 and
+  never fewer).
 
 
 ## Full releases
 
-Run a full release with `--full` when a shared input changed (the CLI switches to one by
-itself). Also run one on a cadence, even when nothing shared changed:
+Run a full release with `--full` on a cadence. It is the only thing that tests the skills
+outside the sample after shared changes:
 
 - once a quarter, and
 - whenever the release models change (the CLI switches to a full release by itself), or the provider changes the model behind
@@ -455,9 +566,9 @@ node dist/src/cli.js release --harness claude-code
 
 | Flag | Default | |
 |---|---|---|
-| `--k <n>` | `3` | runs per case, at least 3; a case passes only when all k pass |
+| `--k <n>` | `3` | runs per case; a release accepts only 3 |
 | `--sealed <path>` | `$ARTEMIS_SEALED_CASES` | required, except with `--plan` |
-| `--sealed-sample <n>` | `5` | sealed cases of other skills a changed-only release also runs |
+| `--sealed-sample <n>` | `5` | sealed cases of other skills a changed-only release also runs; at least 5 |
 | `--harness <name>` | `auto` | `claude-code` when signed in, else `gateway`; or name one |
 | `--base <sha>` | newest approved ancestor | the approved commit to compare with |
 | `--full` | off | run every skill and every sealed case |
@@ -467,8 +578,19 @@ node dist/src/cli.js release --harness claude-code
 | `--force` | off | replace a full or approved record for the same commit |
 
 It prints one line per skill (case id and runs passed), one line per sealed case, then the
-total receipt. It writes `releases/<sha>.json` for `git rev-parse HEAD`. It exits 1 when any
-case failed any run. The record is written either way, with `"passed": false`.
+total receipt. It writes `releases/<sha>.json` for `git rev-parse HEAD`. Under a skill that failed, it
+says which case, run and safety check. It exits 1 when any case failed. The record is written
+either way, with `"passed": false`.
+
+**A stopped release continues.** A release can take over two hours. Each finished run of a
+skill's cases is saved in `.release-runs/<sha>.jsonl` (git ignored, results only, no case
+content). If the release is killed, run the same command again on the same commit: it reuses
+what finished and runs the rest. A saved run counts only for the same commit, harness, models and
+case content, so an edited sealed case runs again. A saved failure stays a failure. The file is
+deleted when the record is written. A pass that was part-way when the release died runs again.
+
+Reaching a usage limit is different from being killed: the remaining runs error, count as failed
+and fail the release. Stop the release yourself before that happens.
 
 Without an approved base, `artemis release` stops and asks for `approve-base` or `--full`.
 
@@ -481,12 +603,12 @@ cannot prove that:
 - `ARTEMIS_SKILLS_DIR` and `ARTEMIS_PLUGIN_DIR` stop it (unset them; they are for `eval` only).
   It has no `--fixtures` flag: it always reads `skills/`, `adapters/` and `fixtures/workspace/`
   of the repo it runs in, which must be the git root.
-- `--k` below 3 stops it.
+- Any `--k` but 3 stops it, and so does a commit without `release-gate/gate.json`.
 
 The record stores `trees` (the git tree ids of `skills/`, `adapters/` and `fixtures/`) and
-`skill_trees` (the tree id of each folder under `skills/`). A changed-only record also stores
-`scope: "changed"`, its `base`, `changed_skills` and in `sealed.run` the numbers of the sealed
-cases it ran. Every record without `--skills` stores `fingerprints` (each skill's eval
+`skill_trees` (the tree id of each folder under `skills/`). It stores `rule: 2` and every run. A
+changed-only record also stores `scope: "changed"`, its `base`, `changed_skills`,
+`sample_skills`, `shared_changes` and in `sealed.run` the numbers of the sealed cases it ran. Every record without `--skills` stores `fingerprints` (each skill's eval
 fingerprint at that commit) and the `probe` that took them, so a full record can serve as a
 base; a full record made when the probe failed has neither. `approve-base` stores both on a
 bootstrap base. Every record also stores `configured_models` (required): the release models
@@ -522,8 +644,10 @@ sha it approves.
 
 `artemis verify <sha>` is the two-key gate. It exits 0 only when:
 
-- the record for that exact sha passed every rule: k of at least 3, every case it ran passed
-  every run, and an approval with a name for the same sha;
+- the record follows the rule of its commit (rule 2 with `release-gate/gate.json`, rule 1
+  before it), and has an approval with a name for the same sha;
+- every case it ran passes when worked out again from its runs. Under rule 2 the number of checks
+  in each run and the positions of the safety checks must match the commit's files;
 - its tree ids match that commit in this clone;
 - every eval case of every skill it ran has a result, and none extra (`evals.json` plus the
   `new` cases of `quiver-overrides.json`).
@@ -539,11 +663,12 @@ sealed case.
 
 For a changed-only record (`scope: "changed"`) it also checks that:
 
-- nothing that runs every skill changed between the base and the sha (the list above, or the
-  path rule when either commit cannot be fingerprinted);
-- every skill affected since the base is in `changed_skills`: its folder or adapters changed,
-  or its fingerprint, recomputed for both commits with the record's probe, differs;
-- every other skill's folder is byte-identical (the same tree id) at the base and the sha;
+- the release models did not change between the base and the sha;
+- `changed_skills`, `sample_skills`, `carried_over` and `never_tested` are exactly what the rule
+  gives, with fingerprints recomputed for both commits with the record's probe. Without
+  fingerprints it refuses;
+- for a rule 1 record: nothing shared changed, every affected skill ran, and every other skill's
+  folder is byte-identical at the base and the sha;
 - the base is itself approved: a record `verify` accepts, or a valid bootstrap base. It follows
   the chain of bases back to a full release or a bootstrap base.
 
@@ -552,7 +677,7 @@ exits 1.
 
 The record stores a sha256 of the sealed manifest (never its content). With the sealed cases at
 hand, `verify` also checks the record ran exactly that set. For a changed-only record it checks
-the record ran exactly the cases its changed skills and sample pick:
+the record ran exactly the cases its skills and sample pick, with the safety marks the set has:
 
 ```sh
 node dist/src/cli.js verify "$sha"

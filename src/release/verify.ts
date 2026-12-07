@@ -1,18 +1,23 @@
 // `artemis verify <sha>`: the two-key gate. Passes only when the record for that exact sha meets
 // every rule, carries an approval for the same sha, and its tree ids match the commit's.
-// A changed-only record must also prove every skill it did not run is byte-identical to its base,
-// that no shared input changed, and that its base is itself approved (a verified release, or a
-// bootstrap base a person accepted). A bootstrap base never verifies on its own.
+// A record is held to the rule of its own commit: rule 2 when the commit has release-gate/gate.json,
+// rule 1 when it does not. A changed-only record must also prove every skill it did not run is
+// byte-identical to its base, that it ran what its rule asks for, and that its base is itself
+// approved (a verified release, or a bootstrap base a person accepted). A bootstrap base never
+// verifies on its own.
 // Quiver Hosted's PINNED_VERSION may move only to a sha this accepts.
 import { existsSync, readFileSync } from "node:fs";
 import { EVALUATED, type Git } from "./git.ts";
+import { checksAt, GATE_FILE, gateAt, safetyPositions } from "./gate.ts";
+import { ERROR_RUN, RULE } from "./judge.ts";
 import { recordPath } from "./record.ts";
 import { recordProblems } from "./rules.ts";
-import { SHA, isBootstrapBase } from "./schema.ts";
+import { SHA, isBootstrapBase, ruleOf, RuleTwoRecordSchema, type RuleTwoRecord } from "./schema.ts";
 import type { Fingerprinter } from "./fingerprint.ts";
 import { RELEASE_MODELS_FILE, releaseModelsAt, sameModel } from "./release-models-reader.ts";
 import { selectAffected } from "./scope.ts";
-import { selectSealed } from "./sealed.ts";
+import { baseFacts, selectRuleTwo } from "./select.ts";
+import { sealedSafety, selectSealed } from "./sealed.ts";
 
 export { recordProblems } from "./rules.ts";
 
@@ -91,7 +96,7 @@ export function modelProblems(sha: string, git: Git, record: { configured_models
 export interface SealedAtHand {
   sha256: string;
   count: number;
-  cases?: readonly { number: number; skill: string }[];
+  cases?: readonly { number: number; skill: string; safety?: string[] }[];
 }
 
 /** How many bases a chain may have before verify stops following it. */
@@ -145,6 +150,82 @@ function skillTreeProblems(sha: string, git: Git, recorded: Record<string, strin
   return problems;
 }
 
+const message = (err: unknown): string => (err instanceof Error ? err.message : String(err));
+
+/**
+ * The record claims the rule its commit is released under. A commit without a gate file falls
+ * under rule 1 only when its history never had one, so deleting the file is no way back.
+ */
+export function ruleProblems(sha: string, git: Git, raw: unknown): string[] {
+  let want: number;
+  try {
+    want = gateAt(git, sha) ? RULE : 1;
+  } catch (err) {
+    return [message(err)];
+  }
+  const claimed = ruleOf(raw);
+  if (claimed !== want) return [`the record claims rule ${String(claimed)}, but releases at that commit follow rule ${want}${want === 1 ? ` (it has no ${GATE_FILE})` : ""}`];
+  if (want === 1 && git.touched(sha, GATE_FILE)) return [`${GATE_FILE} was removed before that commit (or this clone is shallow, so that cannot be ruled out); put it back and release again`];
+  return [];
+}
+
+const same = (a: readonly (string | number)[], b: readonly (string | number)[]): boolean => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
+
+/** Rule 2: every recorded run grades exactly the checks the case has at the commit, and the safety checks are the marked ones. */
+export function runProblems(sha: string, git: Git, r: RuleTwoRecord): string[] {
+  const problems: string[] = [];
+  for (const [skill, result] of Object.entries(r.skills)) {
+    let checks: Record<string, string[]>;
+    let safety: Record<string, number[]>;
+    try {
+      checks = checksAt(git, sha, skill) ?? {};
+      safety = safetyPositions(git, sha, skill, r.base);
+    } catch (err) {
+      problems.push(message(err));
+      continue;
+    }
+    for (const id of Object.keys(checks)) if (!result.cases[id]) problems.push(`${skill}: no result for case ${id} of its evals at that commit`);
+    for (const [id, c] of Object.entries(result.cases)) {
+      const texts = checks[id];
+      if (!texts) {
+        problems.push(`${skill}: results for case ${id}, which its evals at that commit do not have`);
+        continue;
+      }
+      c.runs.forEach((run, i) => {
+        if (run !== ERROR_RUN && run.length !== texts.length) problems.push(`${skill} case ${id}: run ${i + 1} grades ${run.length} checks; the case has ${texts.length} at that commit`);
+      });
+      if (!same(c.safety, safety[id]!)) problems.push(`${skill} case ${id}: the record's safety checks (${c.safety.join(", ") || "none"}) are not the ones marked in git (${safety[id]!.join(", ") || "none"})`);
+    }
+  }
+  return problems;
+}
+
+/** Rule 2, changed-only: the record ran exactly the changed skills and the fixed sample, and names every skill left untested. */
+function ruleTwoChangedProblems(dir: string, sha: string, git: Git, r: RuleTwoRecord, fingerprinter?: Fingerprinter): string[] {
+  const base = r.base!;
+  let want;
+  try {
+    const sel = selectAffected(git, base, sha, fingerprinter, r.probe?.commit ?? sha);
+    if (sel.method !== "fingerprint") return [`the skills this release had to run cannot be worked out: ${sel.note ?? "no eval fingerprints"}`];
+    want = selectRuleTwo(git, sel, baseFacts(dir, base));
+  } catch (err) {
+    return [message(err)];
+  }
+  const problems = want.full.map((reason) => `${reason}; this needs a full release (artemis release --full), not a changed-only one`);
+  const compare = (label: string, got: readonly string[], wanted: readonly string[]): void => {
+    const missing = wanted.filter((s) => !got.includes(s));
+    const extra = got.filter((s) => !wanted.includes(s));
+    if (missing.length) problems.push(`${label} leaves out ${missing.join(", ")} (compared with base ${base.slice(0, 7)})`);
+    if (extra.length) problems.push(`${label} names ${extra.join(", ")}, which the rule does not (compared with base ${base.slice(0, 7)})`);
+  };
+  compare("changed_skills", r.changed_skills ?? [], want.changed);
+  compare("sample_skills", r.sample_skills ?? [], want.sample);
+  compare("carried_over", r.carried_over, want.carried);
+  compare("never_tested", r.never_tested, want.never);
+  if (want.shared.length > 0 !== (r.shared_changes ?? []).length > 0) problems.push(want.shared.length ? `shared_changes is empty, but: ${want.shared.join("; ")}` : "shared_changes names a change, but there is none");
+  return problems;
+}
+
 /** A bootstrap base: valid, accepted by a named person, and its tree ids match the commit. */
 export function verifyBootstrapBase(dir: string, sha: string, git: Git, fingerprinter?: Fingerprinter): Verdict {
   const { raw, problem } = readJson(dir, sha);
@@ -168,7 +249,7 @@ export function usableBaseProblems(dir: string, sha: string, git: Git, seen: Set
   if (problem) return [problem];
   if (isBootstrapBase(raw)) return verifyBootstrapBase(dir, sha, git).problems;
   const r = raw as { approval?: unknown; passed?: unknown; scope?: unknown; base?: string; trees?: Record<string, string>; skill_trees?: Record<string, string>; probe?: { commit: string } };
-  const problems = [...recordProblems(raw, sha), ...treeProblems(sha, git, r.trees), ...skillTreeProblems(sha, git, r.skill_trees), ...probeCommitProblems(sha, git, r.probe)];
+  const problems = [...recordProblems(raw, sha), ...ruleProblems(sha, git, raw), ...treeProblems(sha, git, r.trees), ...skillTreeProblems(sha, git, r.skill_trees), ...probeCommitProblems(sha, git, r.probe)];
   if (!r.approval) problems.push(`${sha} is not approved`);
   if (r.passed !== true) problems.push(`${sha} did not pass`);
   if (Array.isArray(r.scope)) problems.push(`${sha} was narrowed with --skills`);
@@ -190,7 +271,7 @@ function baseProblems(dir: string, base: string, git: Git, seen: Set<string>, fi
 }
 
 /** The commit's skills and cases have results: every shipped skill for a full release, every case of each recorded skill. */
-function coverageProblems(sha: string, git: Git, skills: Record<string, { cases?: Record<string, number> }>, full: boolean): string[] {
+function coverageProblems(sha: string, git: Git, skills: Record<string, { cases?: Record<string, unknown> }>, full: boolean, casesChecked = false): string[] {
   const problems: string[] = [];
   if (full) {
     const files = git.files(sha, "skills");
@@ -201,6 +282,7 @@ function coverageProblems(sha: string, git: Git, skills: Record<string, { cases?
       if (missing.length) problems.push(`the record has no results for ${missing.length} skill(s) at that commit: ${missing.slice(0, 10).join(", ")}${missing.length > 10 ? ", ..." : ""}`);
     }
   }
+  if (casesChecked) return problems;
   for (const [skill, result] of Object.entries(skills)) {
     const want = caseIds(git, sha, skill);
     if (want === null) continue;
@@ -238,7 +320,8 @@ function changedProblems(sha: string, base: string, git: Git, changed: string[],
 }
 
 function sealedProblems(raw: unknown, sha: string, sealedAtHand?: SealedAtHand): string[] {
-  const r = raw as { scope?: unknown; changed_skills?: string[]; sealed?: { count?: number; manifest_sha256?: string; run?: number[]; sample?: number } };
+  const r = raw as { scope?: unknown; changed_skills?: string[]; skills?: Record<string, unknown>; sealed?: { count?: number; manifest_sha256?: string; run?: number[]; sample?: number; cases?: Record<string, unknown> } };
+  const ruleTwo = ruleOf(raw) === RULE;
   const sealed = r.sealed;
   const problems: string[] = [];
   if (!sealed || !sealed.count) problems.push("the record has no sealed-case results");
@@ -246,9 +329,15 @@ function sealedProblems(raw: unknown, sha: string, sealedAtHand?: SealedAtHand):
   if (sealed.manifest_sha256 !== sealedAtHand.sha256) problems.push("the sealed manifest at hand is not the one this record ran");
   if (sealed.count !== sealedAtHand.count) problems.push(`the record counts ${sealed.count ?? 0} sealed cases; the sealed manifest at hand has ${sealedAtHand.count}`);
   if (r.scope === "changed" && sealedAtHand.cases) {
-    const want = selectSealed(sealedAtHand.cases, r.changed_skills ?? [], sealed.sample ?? 0, sha);
+    const want = selectSealed(sealedAtHand.cases, ruleTwo ? Object.keys(r.skills ?? {}) : (r.changed_skills ?? []), sealed.sample ?? 0, sha);
     const got = [...(sealed.run ?? [])].sort((a, b) => a - b);
     if (want.join(",") !== got.join(",")) problems.push(`the record ran sealed case(s) ${got.join(", ") || "none"}; the changed skills and a sample of ${sealed.sample ?? 0} give ${want.join(", ") || "none"}`);
+  }
+  if (ruleTwo) {
+    for (const c of sealedAtHand.cases ?? []) {
+      const got = (sealed.cases?.[String(c.number)] as { safety?: string } | undefined)?.safety;
+      if (got !== undefined && got !== sealedSafety(c)) problems.push(`sealed case ${c.number} is recorded with safety "${got}"; the set at hand says "${sealedSafety(c)}"`);
+    }
   }
   return problems;
 }
@@ -261,16 +350,21 @@ function verifyChain(dir: string, sha: string, git: Git, sealedAtHand: SealedAtH
     return { ok: false, problems: [`${sha} is a bootstrap base: a commit accepted without eval results. It never ships on its own; it serves only as the base of a changed-only release.`] };
   }
   const problems = recordProblems(raw, sha);
-  const record = raw as WithPrints & { approval?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; configured_models?: { draft: string; judge: string }; models?: string[]; trees?: Record<string, string>; skill_trees?: Record<string, string>; skills?: Record<string, { cases?: Record<string, number> }> };
+  const record = raw as WithPrints & { approval?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; configured_models?: { draft: string; judge: string }; models?: string[]; trees?: Record<string, string>; skill_trees?: Record<string, string>; skills?: Record<string, { cases?: Record<string, unknown> }> };
+  problems.push(...ruleProblems(sha, git, raw));
+  const ruleTwo = ruleOf(raw) === 1 ? null : RuleTwoRecordSchema.safeParse(raw);
+  if (ruleTwo?.success) problems.push(...runProblems(sha, git, ruleTwo.data));
   if (!record.approval) problems.push(`${sha} is not approved`);
   problems.push(...treeProblems(sha, git, record.trees), ...skillTreeProblems(sha, git, record.skill_trees), ...modelProblems(sha, git, record));
   const prints = fingerprintProblems(sha, git, record, fingerprinter);
   problems.push(...prints.problems);
   const notes = [...prints.notes];
   const changed = record.scope === "changed";
-  problems.push(...coverageProblems(sha, git, record.skills ?? {}, !changed));
+  problems.push(...coverageProblems(sha, git, record.skills ?? {}, !changed, ruleTwo?.success));
   if (changed && record.base && SHA.test(record.base)) {
-    problems.push(...changedProblems(sha, record.base, git, record.changed_skills ?? [], record.probe?.commit ?? sha, fingerprinter));
+    if (ruleTwo?.success) problems.push(...ruleTwoChangedProblems(dir, sha, git, ruleTwo.data, fingerprinter));
+    // Rule 1, and any record that claims another rule but does not parse as it.
+    else problems.push(...changedProblems(sha, record.base, git, record.changed_skills ?? [], record.probe?.commit ?? sha, fingerprinter));
     const base = baseProblems(dir, record.base, git, seen, fingerprinter);
     problems.push(...base.problems);
     notes.push(...base.notes);
