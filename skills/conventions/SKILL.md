@@ -83,12 +83,15 @@ Score every output against its rubric: each dimension, the total, the sure-yes a
 - Below the `low` line: redraft once against the lowest dimensions, rescore, and if still low, raise a decision with the score and the biggest reason.
 - Between the lines: raise a decision.
 - Public results always become a decision, whatever the score.
+- One deliverable, one question. When the run already ends with its own decision about the deliverable, that decision carries the score and the biggest reason, and no separate score decision is raised.
+
+`save_artifact` and `update_artifact` take the score as `score: { "value": <total>, "max": <rubric max> }`. Quiver then routes it by the same lines and raises the score decision itself. `score_route.decision_id` in the result is that decision: don't raise a second one. When the run ends with its own decision about the deliverable, or its skill says the score needs no decision, leave `score` off the save and print it instead.
 
 When the `reviewer` agent is available, run it on the draft with only the draft and the rubric. In chat, where agents don't load, do the same pass inline: set aside everything except the draft and the rubric, score it fresh, list numbered findings.
 
 ## 7. The silent rule
 
-A recurring skill with nothing new above its threshold produces nothing: no artifact, no decision. Its whole output is one line: `<skill>: nothing new (threshold <n>).`
+A recurring skill with nothing new above its threshold produces nothing: no artifact, no decision. Its whole output is one line: `<skill>: nothing new (threshold <n>).` Print that line and stop: no table, no coverage line, no list of assumptions before or after it. When there is a `run_id`, what was checked and assumed goes in the `run_finished` `summary` (section 11b).
 
 ## 8. Writing to Quiver
 
@@ -173,7 +176,7 @@ Memory holds how to work with each person, never marketing truth.
 A run is unattended when it runs in the agent, or when the session says no person will answer (an eval, a scheduled task). In an unattended run:
 
 1. **Don't ask and don't wait.** Where the skill would ask, take the most reasonable reading of the request and Quiver, and continue.
-2. **State each assumption in the run summary**, one line each: in the final message, and in the `run_finished` `summary` when there is a `run_id` (in a finding record, as an `assumptions` list). Also state it in the deliverable when its template has a place for it, such as **Open decisions**. A silent run (section 7) still prints only its one line.
+2. **State each assumption in the run summary**, one line each: in the final message, and in the `run_finished` `summary` when there is a `run_id`: in its `line`, which is what people see in Quiver, and as an `assumptions` list. Also state it in the deliverable when its template has a place for it, such as **Open decisions**. A silent run (section 7) still prints only its one line.
 3. **Create no decision for an assumption**, of any type.
 4. **Finish every step that needs no approval**, and create the decisions the skill declares as its output (a `yes_no` per proposal, for example).
 5. **Keep every approval gate.** Never spend, publish, send, apply context or delete without approval (section 10). Raise the decision the skill names, then finish the steps that don't depend on it. When the skill says the run ends at that decision, end there.
@@ -181,7 +184,15 @@ A run is unattended when it runs in the agent, or when the session says no perso
 
 ## 11b. Run records
 
-`get_skill` opens the run. When it returns a `run_id`, the skill finishes that run with `run_finished(run_id, status, summary)`, whatever the host: `claude-app` (a person in Claude), `scheduled` (a Claude scheduled task) or `runner` (artemis-agent). `summary` is the skill's finding record when it has one, else one line saying what was produced. An unattended run adds its assumptions (section 11a). A failed or silent run is still finished, with its status.
+`get_skill` opens the run. When it returns a `run_id`, the skill finishes that run with `run_finished(run_id, status, summary)`, whatever the host: `claude-app` (a person in Claude), `scheduled` (a Claude scheduled task) or `runner` (artemis-agent). `status` is `"done"` or `"failed"`; a silent run is `"done"`. A failed or silent run is still finished.
+
+`summary` is always an object, never a string: Quiver refuses anything else. It is the skill's finding record when it has one, else these three keys, which are what Quiver's Runs page shows:
+
+```json
+{ "headline": "Audience review saved, 2 changes proposed", "line": "Read 14 customers. Assumed: the audience is platform-engineers, the only one in context.", "produced": [{ "kind": "artifact", "id": "art_123" }], "assumptions": ["The audience is platform-engineers, the only one in context."] }
+```
+
+`headline` is at most 200 characters and `line` at most 2,000. An unattended run states its assumptions in `line` as well as in `assumptions` (section 11a).
 
 - A skill never calls `run_started`. Opening the run is `get_skill`'s job.
 - When there is no `run_id` (an older Quiver, or a catalog loaded from local files), skip run records: call neither tool, and print the finding record when the skill has one.
@@ -201,7 +212,7 @@ A skill that runs on a schedule ships `schedule.md`: the prompt for a Claude sch
 
 - Facts with links. No framing, no "how to read this", no aphorisms.
 - Every deliverable follows its template in `references/<deliverable>-template.md`: sections in order, each within its word range.
-- End every run with: the artifact link, a coverage line (what was read, what was missing), the score, then the Decisions block.
+- End every run, except a silent one (section 7), with: the artifact link, a coverage line (what was read, what was missing), the score, then the Decisions block.
 
 ## 13. Tool call shapes
 

@@ -228,7 +228,8 @@ export class QuiverClient {
     runId: string;
     status: "done" | "failed";
     costUsd: number;
-    summary: unknown;
+    /** An object: Quiver refuses a string. */
+    summary: Record<string, unknown>;
     failedStep?: string | null;
     error?: string | null;
     decisionsCreated?: number;

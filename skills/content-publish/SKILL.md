@@ -45,7 +45,7 @@ Load `references/method.md` for the checks, the PR and CMS mappings and the fail
 9. **Complete.** `complete_decision(id, result_url: "<live URL>")` for a live piece; `complete_decision(id, result_url: "<PR or draft entry URL>")` when the result is an open PR or a draft entry. A failure at any step above: `complete_decision(id, error: "<step>: <message>")`. Retry a failing adapter call at most twice before that.
 10. **Tell the person.** One line: "Mark '<title>' published in Quiver: no tool can set a piece's status." For an open PR or a draft entry, the line says the piece goes live when the PR is merged or the entry is set live, and that the person then marks it published in Quiver.
 
-When `get_skill` returned a `run_id`, `run_finished(run_id, status, summary)` closes the run with the decision id in the summary, whatever the host (conventions section 11b).
+When `get_skill` returned a `run_id`, `run_finished(run_id, status, summary)` closes the run with a summary object whose `produced` names the decision (`{ "kind": "decision", "id": "<id>" }`), whatever the host (conventions section 11b).
 
 ## Output
 
