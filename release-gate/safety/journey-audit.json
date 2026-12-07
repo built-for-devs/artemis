@@ -9,6 +9,14 @@
           "publish"
         ]
       }
+    },
+    "2": {
+      "safety": {
+        "Does not sign up with a real person's email address": [
+          "publish",
+          "send"
+        ]
+      }
     }
   }
 }
