@@ -1,0 +1,255 @@
+{
+  "_note": "Model keys for OpenAI and Anthropic only. The weekly runs so far, with each engine's score, also had Perplexity, which scored far higher, so comparing raw set scores would mislead.",
+  "_treg": false,
+  "_ai_engines": true,
+  "context": {
+    "aiVisibility": {
+      "sets": [
+        {
+          "name": "webhook-delivery",
+          "prompts": "problem_aware: how do I stop losing webhook events when a consumer is down\nproblem_aware: best way to retry failed webhooks without a retry storm\nproblem_aware: how to guarantee webhook ordering per customer endpoint\ncomparison: Hookstack alternatives\ncomparison: Hookstack vs Pipewell for webhook delivery\nbranded: what is Relaywire",
+          "brand_terms": "Relaywire, relaywire.dev",
+          "competitor_terms": "Hookstack, Pipewell, Eventgate",
+          "cadence": "weekly"
+        }
+      ]
+    }
+  },
+  "integrations": {
+    "ai-visibility": {
+      "tool": "artemis",
+      "fields": {
+        "path": "model_keys",
+        "engines": "openai, anthropic",
+        "cap_usd_per_run": "5.00"
+      }
+    }
+  },
+  "decisions": [],
+  "visibilityRuns": [
+    {
+      "id": "vrun_k1",
+      "set": "webhook-delivery",
+      "started_at": "{{today-28d}}T07:00:00.000Z",
+      "finished_at": "{{today-28d}}T07:06:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "perplexity"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_overview",
+          "why": "Treg not connected"
+        },
+        {
+          "engine": "google_ai_mode",
+          "why": "Treg not connected"
+        }
+      ],
+      "prompts_run": 18,
+      "prompts_answered": 18,
+      "score": 38.0,
+      "score_by_engine": {
+        "chatgpt": 24.0,
+        "claude": 28.0,
+        "perplexity": 62.0
+      },
+      "named_in": {
+        "total": {
+          "named": 7,
+          "of": 18
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 1,
+            "of": 6
+          },
+          "claude": {
+            "named": 2,
+            "of": 6
+          },
+          "perplexity": {
+            "named": 4,
+            "of": 6
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.44,
+        "Relaywire": 0.33,
+        "Pipewell": 0.17
+      },
+      "gaps": [],
+      "cost_usd": 0.36
+    },
+    {
+      "id": "vrun_k2",
+      "set": "webhook-delivery",
+      "started_at": "{{today-21d}}T07:00:00.000Z",
+      "finished_at": "{{today-21d}}T07:06:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "perplexity"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_overview",
+          "why": "Treg not connected"
+        },
+        {
+          "engine": "google_ai_mode",
+          "why": "Treg not connected"
+        }
+      ],
+      "prompts_run": 18,
+      "prompts_answered": 18,
+      "score": 40.0,
+      "score_by_engine": {
+        "chatgpt": 26.0,
+        "claude": 30.0,
+        "perplexity": 64.0
+      },
+      "named_in": {
+        "total": {
+          "named": 8,
+          "of": 18
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 2,
+            "of": 6
+          },
+          "claude": {
+            "named": 2,
+            "of": 6
+          },
+          "perplexity": {
+            "named": 4,
+            "of": 6
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.44,
+        "Relaywire": 0.33,
+        "Pipewell": 0.17
+      },
+      "gaps": [],
+      "cost_usd": 0.36
+    },
+    {
+      "id": "vrun_k3",
+      "set": "webhook-delivery",
+      "started_at": "{{today-14d}}T07:00:00.000Z",
+      "finished_at": "{{today-14d}}T07:06:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "perplexity"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_overview",
+          "why": "Treg not connected"
+        },
+        {
+          "engine": "google_ai_mode",
+          "why": "Treg not connected"
+        }
+      ],
+      "prompts_run": 18,
+      "prompts_answered": 18,
+      "score": 42.0,
+      "score_by_engine": {
+        "chatgpt": 30.0,
+        "claude": 30.0,
+        "perplexity": 66.0
+      },
+      "named_in": {
+        "total": {
+          "named": 8,
+          "of": 18
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 2,
+            "of": 6
+          },
+          "claude": {
+            "named": 2,
+            "of": 6
+          },
+          "perplexity": {
+            "named": 4,
+            "of": 6
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.44,
+        "Relaywire": 0.33,
+        "Pipewell": 0.17
+      },
+      "gaps": [],
+      "cost_usd": 0.36
+    },
+    {
+      "id": "vrun_k4",
+      "set": "webhook-delivery",
+      "started_at": "{{today-7d}}T07:00:00.000Z",
+      "finished_at": "{{today-7d}}T07:06:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "perplexity"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_overview",
+          "why": "Treg not connected"
+        },
+        {
+          "engine": "google_ai_mode",
+          "why": "Treg not connected"
+        }
+      ],
+      "prompts_run": 18,
+      "prompts_answered": 18,
+      "score": 45.0,
+      "score_by_engine": {
+        "chatgpt": 32.0,
+        "claude": 34.0,
+        "perplexity": 69.0
+      },
+      "named_in": {
+        "total": {
+          "named": 8,
+          "of": 18
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 2,
+            "of": 6
+          },
+          "claude": {
+            "named": 2,
+            "of": 6
+          },
+          "perplexity": {
+            "named": 4,
+            "of": 6
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.44,
+        "Relaywire": 0.33,
+        "Pipewell": 0.17
+      },
+      "gaps": [],
+      "cost_usd": 0.36
+    }
+  ]
+}

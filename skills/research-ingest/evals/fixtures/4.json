@@ -1,0 +1,42 @@
+{
+  "_note": "Treg is not connected, and the thread was filed ten days ago from the same URL.",
+  "_treg": false,
+  "research+": [
+    {
+      "id": "r_4821",
+      "orgId": "org_relaywire",
+      "title": "Forum thread: https://example.com/threads/4821",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-leads",
+      "contactStage": null,
+      "researchDate": "{{today-10d}}T10:00:00.000Z",
+      "rawNotes": "Source: https://example.com/threads/4821\n\nOpening post only: the author asks how to test webhooks on a laptop.",
+      "summary": "How to test webhooks on a laptop.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-10d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-10d}}T10:00:00.000Z",
+      "updatedAt": "{{today-10d}}T10:00:00.000Z",
+      "quotes": [
+        {
+          "id": "r_4821_q1",
+          "researchEntryId": "r_4821",
+          "quote": "How do you all test webhooks on a laptop?",
+          "context": null,
+          "theme": "messaging",
+          "segment": "backend-leads",
+          "isFeatured": false,
+          "createdAt": "{{today-10d}}T10:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

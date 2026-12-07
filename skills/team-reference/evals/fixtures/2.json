@@ -1,0 +1,27 @@
+{
+  "_note": "One team reference. Tomas Eide is not in it.",
+  "artifacts+": [
+    {
+      "id": "art_team_reference",
+      "orgId": "org_relaywire",
+      "title": "Team reference",
+      "type": "other",
+      "content": "# Team reference\n\n3 people\n\n## 1. People and roles\n\n| Name | Role | Pillar | Owns | Reach them | Time zone | Last confirmed |\n|---|---|---|---|---|---|---|\n| Tessa Kline | Head of marketing (Quiver user_tessa, workspace owner) | GTM | strategy, weekly report, Quiver workspace | Slack @tessa | America/Chicago | {{today-20d}} |\n| Marco Bellini | Content lead (Quiver user_marco) | education | blog, docs pages, newsletter | Slack @marco | Europe/Rome | {{today-20d}} |\n| Ana Duarte | Marketing operations (Quiver user_ana) | cross | PostHog, Attio, Buffer | Slack @ana | Europe/Lisbon | {{today-20d}} |\n\n## 2. Who reviews what\n\n| Output type | Primary reviewer | Backup | How to ask | Source | Last confirmed |\n|---|---|---|---|---|---|\n| content-draft (blog posts) | Marco Bellini | Tessa Kline | Quiver decision | stated | {{today-20d}} |\n| social-content | Tessa Kline | Marco Bellini | Quiver decision | stated | {{today-20d}} |\n\n## 3. Tools and links\n\n| Tool | Purpose | Owner | Link | Access | Last confirmed |\n|---|---|---|---|---|---|\n| Quiver | marketing source of truth | Tessa Kline | https://relaywire.quivergtm.dev | Tessa Kline invites people in workspace settings | {{today-20d}} |\n| PostHog | product and site analytics | Ana Duarte | blank | Ana Duarte adds people in the PostHog project settings | {{today-20d}} |\n| Attio | CRM | Ana Duarte | blank | Ana Duarte adds people in Attio workspace settings | {{today-20d}} |\n| Buffer | social scheduling | Ana Duarte | blank | Ana Duarte invites people to the Buffer team | {{today-20d}} |\n| GitHub | site, docs and sample apps | Marco Bellini | blank | Marco Bellini requests org invites | {{today-20d}} |\n\n## 4. Channels\n\n| Channel | Purpose | Members | What posts there |\n|---|---|---|---|\n| #marketing | team discussion | 3 | team messages |\n| #community | developer community | external | questions and announcements |\n\n## 5. Connected adapters and scheduled jobs\n\n| Adapter category | Tool | Set up by | What depends on it |\n|---|---|---|---|\n| analytics | PostHog | Ana Duarte | weekly-report |\n| crm | Attio | Ana Duarte | pipeline measures |\n\n## 6. Gaps\n\nNone.\n",
+      "status": "approved",
+      "skillUsed": "artemis:team-reference",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "team-reference"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z"
+    }
+  ]
+}

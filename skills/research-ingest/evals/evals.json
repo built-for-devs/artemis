@@ -31,7 +31,7 @@
     },
     {
       "id": 3,
-      "prompt": "Add this support thread to research. Three different users say replaying failed webhooks is the hard part. Our context says the core problem is seeing why a webhook failed.",
+      "prompt": "Add this support thread to research. Three different users say replaying failed webhooks is the hard part. Our context says the core problem is seeing why a webhook failed.\n\nSupport thread, \"Webhooks after an outage\", platform-engineers audience\n\n[1] User 1, platform engineer, 80-person billing SaaS: \"I can see why it failed, the log says 503. Getting the 2,000 failed events sent again is what takes my day.\"\n[2] Support: \"How do you send them again today?\"\n[3] User 2, staff engineer, 200-person logistics company: \"Same here. The reason is obvious. Replaying them in the right order is the hard part.\"\n[4] User 3, infrastructure lead, 45-person health SaaS: \"We wrote a replay script and it sent some events twice. I don't trust it, so now we do it by hand.\"\n[5] User 1: \"By hand is what we do too. It's four hours every time.\"",
       "expected_output": "Should check existing research entries for independent sources before proposing. Should propose a context update to coreProblem with the complete value and a rationale citing the entries, because the threshold of independent sources is met. Should call propose_context_update, never apply_context_update.",
       "assertions": [
         "Lists existing research entries before proposing",
@@ -44,7 +44,7 @@
     },
     {
       "id": 4,
-      "prompt": "ingest this url https://example.com/threads/4821 and file it",
+      "prompt": "ingest this url https://example.com/threads/4821 and file it. most of the page only loads with javascript so you may not get it, this is the part i could copy:\n\nReply 3, backend lead at a 60-person SaaS: \"Testing on a laptop is fine with a tunnel. The problem is production: when a consumer is down I have no list of what it missed.\"\nReply 5, platform engineer: \"We diff two database tables to find the missing events. It takes an hour every time.\"",
       "expected_output": "Should fetch the URL, use Treg only if connected, check whether the source was already filed, and update rather than duplicate when it was.",
       "assertions": [
         "Checks for an existing entry or last_seen before saving",

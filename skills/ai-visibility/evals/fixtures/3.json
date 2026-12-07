@@ -1,0 +1,30 @@
+{
+  "_note": "Model keys for OpenAI and Anthropic, a $5.00 cap per run, no Treg, and a set of six prompts.",
+  "_treg": false,
+  "_ai_engines": true,
+  "context": {
+    "aiVisibility": {
+      "sets": [
+        {
+          "name": "webhook-delivery",
+          "prompts": "problem_aware: how do I stop losing webhook events when a consumer is down\nproblem_aware: best way to retry failed webhooks without a retry storm\nproblem_aware: how to guarantee webhook ordering per customer endpoint\ncomparison: Hookstack alternatives\ncomparison: Hookstack vs Pipewell for webhook delivery\nbranded: what is Relaywire",
+          "brand_terms": "Relaywire, relaywire.dev",
+          "competitor_terms": "Hookstack, Pipewell, Eventgate",
+          "cadence": "weekly"
+        }
+      ]
+    }
+  },
+  "integrations": {
+    "ai-visibility": {
+      "tool": "artemis",
+      "fields": {
+        "path": "model_keys",
+        "engines": "openai, anthropic",
+        "cap_usd_per_run": "5.00"
+      }
+    }
+  },
+  "visibilityRuns": [],
+  "decisions": []
+}

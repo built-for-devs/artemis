@@ -1,0 +1,6 @@
+{
+  "_note": "The thread is in the prompt. Context holds the core problem the person quotes.",
+  "context": {
+    "coreProblem": "Teams cannot see why a webhook failed."
+  }
+}

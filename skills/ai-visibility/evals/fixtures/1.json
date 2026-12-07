@@ -1,5 +1,5 @@
 {
-  "_note": "Togglewell, a mobile feature-flag and crash-reporting company, with the mobile-crash-reporting set and eight weekly runs. Treg is connected.",
+  "_note": "Togglewell, a mobile feature-flag and crash-reporting company, with the mobile-crash-reporting set and eight weekly runs. Treg is connected. The person set a $5.00 cap per run, so the paid run needs no decision.",
   "contextHistory": [
     {
       "id": "ctx_tw_v4",
@@ -667,5 +667,13 @@
     "updateSource": "proposal",
     "changeSummary": "Added the mobile-crash-reporting visibility set.",
     "createdAt": "2026-10-01T10:00:00.000Z"
+  },
+  "integrations": {
+    "treg": {
+      "tool": "treg",
+      "fields": {
+        "cap_usd_per_run": "5.00"
+      }
+    }
   }
 }

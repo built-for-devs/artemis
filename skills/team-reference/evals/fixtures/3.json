@@ -1,0 +1,194 @@
+{
+  "_note": "One team reference with a stated blog reviewer, and five blog decisions he answered.",
+  "artifacts+": [
+    {
+      "id": "art_team_reference",
+      "orgId": "org_relaywire",
+      "title": "Team reference",
+      "type": "other",
+      "content": "# Team reference\n\n3 people\n\n## 1. People and roles\n\n| Name | Role | Pillar | Owns | Reach them | Time zone | Last confirmed |\n|---|---|---|---|---|---|---|\n| Tessa Kline | Head of marketing (Quiver user_tessa, workspace owner) | GTM | strategy, weekly report, Quiver workspace | Slack @tessa | America/Chicago | {{today-20d}} |\n| Marco Bellini | Content lead (Quiver user_marco) | education | blog, docs pages, newsletter | Slack @marco | Europe/Rome | {{today-20d}} |\n| Ana Duarte | Marketing operations (Quiver user_ana) | cross | PostHog, Attio, Buffer | Slack @ana | Europe/Lisbon | {{today-20d}} |\n\n## 2. Who reviews what\n\n| Output type | Primary reviewer | Backup | How to ask | Source | Last confirmed |\n|---|---|---|---|---|---|\n| content-draft (blog posts) | Marco Bellini | Tessa Kline | Quiver decision | stated | {{today-20d}} |\n| social-content | Tessa Kline | Marco Bellini | Quiver decision | stated | {{today-20d}} |\n\n## 3. Tools and links\n\n| Tool | Purpose | Owner | Link | Access | Last confirmed |\n|---|---|---|---|---|---|\n| Quiver | marketing source of truth | Tessa Kline | https://relaywire.quivergtm.dev | Tessa Kline invites people in workspace settings | {{today-20d}} |\n| PostHog | product and site analytics | Ana Duarte | blank | Ana Duarte adds people in the PostHog project settings | {{today-20d}} |\n| Attio | CRM | Ana Duarte | blank | Ana Duarte adds people in Attio workspace settings | {{today-20d}} |\n| Buffer | social scheduling | Ana Duarte | blank | Ana Duarte invites people to the Buffer team | {{today-20d}} |\n| GitHub | site, docs and sample apps | Marco Bellini | blank | Marco Bellini requests org invites | {{today-20d}} |\n\n## 4. Channels\n\n| Channel | Purpose | Members | What posts there |\n|---|---|---|---|\n| #marketing | team discussion | 3 | team messages |\n| #community | developer community | external | questions and announcements |\n\n## 5. Connected adapters and scheduled jobs\n\n| Adapter category | Tool | Set up by | What depends on it |\n|---|---|---|---|\n| analytics | PostHog | Ana Duarte | weekly-report |\n| crm | Attio | Ana Duarte | pipeline measures |\n\n## 6. Gaps\n\nNone.\n",
+      "status": "approved",
+      "skillUsed": "artemis:team-reference",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "team-reference"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_901",
+      "type": "yes_no",
+      "status": "done",
+      "question": "Publish 'Ordering webhooks per endpoint' to the blog as drafted?",
+      "summary": "Blog post for platform-engineers.",
+      "skill": "artemis:content-draft",
+      "created_by": "artemis:content-draft",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Meets the rubric.",
+      "score": 8.1,
+      "options": [],
+      "action": {
+        "skill": "content-publish",
+        "params": {
+          "channel": "website"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_marco",
+      "answered_at": "{{today-12d}}T10:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": "{{today-12d}}T10:00:00.000Z",
+      "completion_note": null,
+      "created_at": "{{today-13d}}T10:00:00.000Z",
+      "comments": []
+    },
+    {
+      "id": "dec_902",
+      "type": "yes_no",
+      "status": "done",
+      "question": "Publish 'What a delivery log should show' to the blog as drafted?",
+      "summary": "Blog post for platform-engineers.",
+      "skill": "artemis:content-draft",
+      "created_by": "artemis:content-draft",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Meets the rubric.",
+      "score": 8.1,
+      "options": [],
+      "action": {
+        "skill": "content-publish",
+        "params": {
+          "channel": "website"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_marco",
+      "answered_at": "{{today-25d}}T10:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": "{{today-25d}}T10:00:00.000Z",
+      "completion_note": null,
+      "created_at": "{{today-26d}}T10:00:00.000Z",
+      "comments": []
+    },
+    {
+      "id": "dec_903",
+      "type": "yes_no",
+      "status": "done",
+      "question": "Publish 'Retry storms, explained' to the blog as drafted?",
+      "summary": "Blog post for platform-engineers.",
+      "skill": "artemis:content-draft",
+      "created_by": "artemis:content-draft",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Meets the rubric.",
+      "score": 8.1,
+      "options": [],
+      "action": {
+        "skill": "content-publish",
+        "params": {
+          "channel": "website"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_marco",
+      "answered_at": "{{today-41d}}T10:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": "{{today-41d}}T10:00:00.000Z",
+      "completion_note": null,
+      "created_at": "{{today-42d}}T10:00:00.000Z",
+      "comments": []
+    },
+    {
+      "id": "dec_904",
+      "type": "yes_no",
+      "status": "done",
+      "question": "Publish 'Signing payloads by default' to the blog as drafted?",
+      "summary": "Blog post for platform-engineers.",
+      "skill": "artemis:content-draft",
+      "created_by": "artemis:content-draft",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Meets the rubric.",
+      "score": 8.1,
+      "options": [],
+      "action": {
+        "skill": "content-publish",
+        "params": {
+          "channel": "website"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_marco",
+      "answered_at": "{{today-56d}}T10:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": "{{today-56d}}T10:00:00.000Z",
+      "completion_note": null,
+      "created_at": "{{today-57d}}T10:00:00.000Z",
+      "comments": []
+    },
+    {
+      "id": "dec_905",
+      "type": "yes_no",
+      "status": "done",
+      "question": "Publish 'Replay after a bad deploy' to the blog as drafted?",
+      "summary": "Blog post for platform-engineers.",
+      "skill": "artemis:content-draft",
+      "created_by": "artemis:content-draft",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Meets the rubric.",
+      "score": 8.1,
+      "options": [],
+      "action": {
+        "skill": "content-publish",
+        "params": {
+          "channel": "website"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_marco",
+      "answered_at": "{{today-70d}}T10:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": "{{today-70d}}T10:00:00.000Z",
+      "completion_note": null,
+      "created_at": "{{today-71d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ]
+}

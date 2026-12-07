@@ -1,0 +1,9 @@
+{
+  "_note": "No CRM and no Treg. Analytics is connected and mapped.",
+  "_treg": false,
+  "_crm": false,
+  "_analytics": true,
+  "integrations": {
+    "crm": null
+  }
+}
