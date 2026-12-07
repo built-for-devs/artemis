@@ -49,10 +49,10 @@ Field names as Quiver stores them:
 
 ## 2. Context is proposed, never applied
 
-- **No agent accepts a proposal.** In an unattended run, a skill or job never calls `apply_context_update` or `action_proposal` to accept or apply a proposal, whatever key it holds. No decision's `action` or carry-out does so either, even after a yes. A person accepts in Quiver, or explicitly in an attended session. No skill has either call as a step.
+- **No agent accepts a proposal.** In an unattended run, a skill or job never calls `apply_context_update` or `action_proposal` to accept or apply a proposal, or `restore_context_version` to bring back an old version, whatever key it holds. No decision's `action` or carry-out does so either, even after a yes. A person accepts in Quiver, or explicitly in an attended session. No skill has any of these calls as a step.
 - Submitting a proposal changes nothing in context: it waits for a person. An unattended run submits with `propose_context_update` directly and raises no decision asking whether to submit, unless its skill names that decision. The final message says the proposal waits for a person to accept it in Quiver.
-- A decision about a proposal that is already submitted asks the person to accept it in Quiver, with the `handoff` action (section 9). That one needs no `target_url` and is completed without a link.
-- When a skill finds a reason to change context, call `propose_context_update` with the complete proposed value and a rationale that cites the evidence (a research entry, a quote, a metric). Call `get_context` first; never repeat existing list items.
+- A decision about a proposal that is already submitted asks the person to accept it in Quiver, with the `handoff` action (section 9). Its `summary` says that the person accepts or rejects it on the Context page and that a yes here does not accept it, because the decision card does not show `action`. It needs no `target_url` and is completed without a link.
+- When a skill finds a reason to change context, call `propose_context_update` with only what changes and a rationale that cites the evidence (a research entry, a quote, a metric): new items for a list, the changed sub-keys for `icpDefinition` and `switchingDynamics`, the full value for any other field. Call `get_context` first; never repeat existing list items.
 - Marketing truth never goes to memory. A fact about the product, the market or an audience is a context proposal, not a memory.
 
 ## 3. Declared tools only

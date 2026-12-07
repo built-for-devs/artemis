@@ -160,6 +160,22 @@ describe("cases whose prompt names state the workspace must hold", () => {
     expect(rows).toEqual([["dec_822", "answered", "archive_artifact"], ["dec_825", "pending", "archive_artifact"]]);
   });
 
+  it("gives decisions 6 an answered yes that would accept a proposal, which is still pending", async () => {
+    const { workspace: ws } = await prep("decisions", 6);
+    expect(ws.decisions).toMatchObject([{ id: "dec_841", status: "answered", answer: { choice: "yes" }, action: { params: { op: "action_proposal", log_id: "plog_3" } } }]);
+    expect(ws.performanceLogs.find((l) => l["id"] === "plog_3")).toMatchObject({ contextUpdateStatus: "pending" });
+  });
+
+  it("gives ai-visibility 4 the history its expected comparison is worked out from", async () => {
+    const { workspace: ws } = await prep("ai-visibility", 4);
+    const common = (id: string) => {
+      const by = ws.visibilityRuns.find((r) => r["id"] === id)!["score_by_engine"] as Record<string, number>;
+      return (by["openai"]! + by["anthropic"]!) / 2;
+    };
+    expect([common("vrun_k4"), common("vrun_k1")]).toEqual([33, 26]);
+    expect([...ws.visibilityRuns].sort((a, b) => String(b["started_at"]).localeCompare(String(a["started_at"])))[0]!["id"]).toBe("vrun_k4");
+  });
+
   it("starts rubric 1 with no workspace rubric, and keeps a draft in rubric 4 that Quiver accepts as a rubric", async () => {
     expect(selectRubric((await prep("rubric", 1)).workspace.rubrics, "launch-kit")).toBeNull();
     const ws = (await prep("rubric", 4)).workspace;

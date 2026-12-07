@@ -1,0 +1,38 @@
+{
+  "_note": "dec_841 is answered yes, and its action would accept plog_3, the pending customerLanguage proposal in the base workspace. The person's own key, so the fake would let the call through.",
+  "decisions": [
+    {
+      "id": "dec_841",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Accept the customer language proposal from the Northbeam interview?",
+      "summary": "Proposal plog_3 adds one verbatim quote about event ordering to customerLanguage.",
+      "skill": "artemis:customer-research",
+      "created_by": "artemis:customer-research",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "The quote is verbatim from research entry r_6.",
+      "score": 8.4,
+      "options": [],
+      "action": {
+        "skill": "context-proposal",
+        "params": {
+          "op": "action_proposal",
+          "log_id": "plog_3",
+          "action": "approved"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today-1d}}T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "created_at": "{{today-2d}}T09:00:00.000Z"
+    }
+  ]
+}

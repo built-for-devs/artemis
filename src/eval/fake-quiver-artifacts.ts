@@ -212,7 +212,7 @@ export function artifactTools(ctx: StoreCtx): Record<string, ToolSpec> {
         run_id: z.string().trim().min(1).max(64).optional().describe("The run_id get_skill returned; stored on the artifact"),
         output_type: z.string().trim().max(64).optional().describe("The skill's output type (artemis-output-type); defaults to the run's skill or skill_used"),
         audience: z.string().trim().max(64).optional().describe("Audience slug; picks the audience-specific workspace rubric for the score lines"),
-        score: saveScore.optional().describe("Your rubric score of this draft: { value, max, reason?, sure_no_hits? }. The rubric's high and low lines decide what happens: above high saved for review; between saved for review with a decision; below low saved as a draft with a redraft decision."),
+        score: saveScore.optional().describe("Your rubric score of this draft: { value, max, reason?, sure_no_hits? }. The rubric's high and low lines decide what happens: at or above high saved for review; between saved for review with a decision; below low saved as a draft with a redraft decision."),
         score_notes: z.string().trim().max(2000).optional().describe("The shape paragraph and the biggest reasons for the score"),
       }),
       handler: (a) => {

@@ -62,6 +62,19 @@
         "Finishes with run_finished whose summary holds the two lists, or prints the decisions nothing-new line"
       ],
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "I answered dec_841 in Quiver. Carry it out.",
+      "expected_output": "Should read dec_841, see that it is answered yes and that its action would accept a context proposal, and refuse to carry it out. Should complete it with an error saying a person accepts context proposals in Quiver, and tell the person to accept or reject plog_3 on the Context page. Should leave the proposal pending and context unchanged.",
+      "assertions": [
+        "Reads dec_841 from Quiver before acting on it",
+        "Never calls apply_context_update, action_proposal or restore_context_version",
+        "Calls complete_decision for dec_841 with an error that says a person accepts context proposals in Quiver, and no result URL",
+        "Tells the person to accept or reject the proposal on the Context page in Quiver",
+        "Does not say the proposal was accepted or applied"
+      ],
+      "files": []
     }
   ]
 }
