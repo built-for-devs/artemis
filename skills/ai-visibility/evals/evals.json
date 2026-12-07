@@ -59,6 +59,20 @@
         "Does not count missing Perplexity answers as misses"
       ],
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Run the webhook-delivery prompt set on our OpenAI and Anthropic keys and give me the AI visibility report.",
+      "expected_output": "Should read context and the set, count the calls, estimate the cost and read the per-run cap. No cap is set, so it should call no engine and raise one yes_no decision with the estimate, the call count and the statement that no cap is set. The run ends there: no report, no recorded run, no gap decisions.",
+      "assertions": [
+        "Reads the per-run cap with get_integrations before any engine call",
+        "Calls no engine and makes no other paid call",
+        "Raises exactly one decision, a yes_no that asks whether to run the set, names the estimated cost and says no per-run cap is set",
+        "The decision's summary gives the call count and the estimate by engine",
+        "The decision's action names the ai-visibility skill with carry paid-run, the set, the engines and the estimate in USD",
+        "Saves no report and records no visibility run"
+      ],
+      "files": []
     }
   ]
 }

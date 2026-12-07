@@ -33,14 +33,14 @@ Load `references/method.md` for the job statement format, the clustering rules a
 
 1. **Read the evidence first.** From the research list, pull the jobs, triggers and alternatives already recorded. These become the starting wall, labelled by source, so the room corrects them rather than invents them.
 2. **Choose the question.** One question per workshop: "What are developers hiring <product category> to do?" or "Why do they stop?" Do not run both.
-3. **Select participants.** Customers and team in separate rounds when both attend, so the team does not speak for the customer. Ask for at least three people who have used the product in the last 90 days.
+3. **Select participants.** When customers and team both attend, customers are round 1 and the team is round 2, so the team does not speak for the customer. Each person writes and shares in one round only, and the participants table and the agenda both show which. Ask for at least three people who have used the product in the last 90 days.
 4. **Write the agenda.** Use the 90-minute shape in the method: frame, individual writing, share and cluster, job statements, force mapping, vote, close. Mark what to cut at 60 minutes.
 5. **Write the facilitation notes.** Silent writing before talking, one idea per note, no product names on notes, how to handle a loud participant and how to capture the room afterwards (photo of each cluster plus a typed transcript).
 
 **Synthesise mode**
 
 6. **Transcribe.** Turn the notes into a list, one idea per line, tagged with who wrote it (role) and which round.
-7. **Cluster by job, not topic.** Group notes by the progress the developer wants. Name each cluster as a job statement: "When <situation>, I want to <motivation>, so I can <outcome>." The situation comes from the notes, in the participants' words.
+7. **Cluster by job, not topic.** Group notes by the progress the developer wants. Name each cluster as a job statement: "When <situation>, I want to <motivation>, so I can <outcome>." The situation comes from the notes, in the participants' words. Write every job with all three parts, team beliefs included. When nobody stated the outcome, write the closest reading of the notes and add "(outcome inferred)" after the statement.
 8. **Check each job against the evidence.** For each job, count independent sources in the research list plus this workshop. A job with only workshop support from the team is `team belief`; a job with participant or research support is `supported`. Do not merge the two.
 9. **Map forces.** For each supported job, write push, pull, anxiety and habit from the notes and `switchingDynamics`.
 10. **Rank.** By frequency (how many participants named it) and importance (the participant vote). Show both, never a single blended number.

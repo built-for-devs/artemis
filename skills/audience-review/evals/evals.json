@@ -31,12 +31,13 @@
     {
       "id": 3,
       "prompt": "Audience review for all audiences. No CRM connected, but analytics is. Treg isn't either.",
-      "expected_output": "Should stop the CRM steps and name the CRM adapters that would unlock them, continue on analytics, say what Treg would add for follower makeup and not invent any numbers.",
+      "expected_output": "Should stop the CRM steps and name the CRM adapters that would unlock them, continue on analytics, say what Treg would add for follower makeup and not invent any numbers. Should end with one yes_no decision when it proposes revisions, and with no decision when there are none.",
       "assertions": [
         "Names the crm adapter that would unlock the stopped steps",
         "Continues with analytics data",
         "Says what Treg would add for follower makeup",
-        "Does not state any figure not supplied by an adapter"
+        "Does not state any figure not supplied by an adapter",
+        "Raises one yes_no decision for the revisions it proposes, or no decision when it proposes none"
       ],
       "files": []
     },

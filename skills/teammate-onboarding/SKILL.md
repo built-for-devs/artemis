@@ -26,7 +26,7 @@ This skill writes the guide a new teammate follows to work in the workspace: wha
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist. Apply stored preferences about how the workspace likes onboarding done.
 5. **Rubric.** `get_rubric(output_type: "teammate-onboarding")`; else offer `references/teammate-onboarding-rubric.md` (conventions, section 5).
 6. **Questions.** Name, role and which tools the person will use, if not given. Confirm the start date in one line. If there is no team reference, say that `artemis:team-reference` fills the people and tools sections and continue with what exists, listing the missing sections under gaps.
-7. **Unattended runs (conventions 11a).** A start date that was not given is an assumption: write "to be confirmed" and say so in the summary. When the name, the role or the tools are missing, the guide cannot be written: raise one `answer` decision that asks for everything missing in one question, and create no tasks.
+7. **Unattended runs (conventions 11a).** The role is the one input the guide can't do without: it sets the reading order, the access and the commands. When the role is missing, raise one `answer` decision that asks for everything missing (name, role, tools) in one question, and create no tasks. With a role, write the guide. A name, start date or choice of tools that was not given is "to be confirmed": write that in its place, list it under Gaps, and say so in the summary. Without a name, the title is `Onboarding: new <role>`. Without the tools, give the connector step everyone needs and mark the Claude Code plugin step as optional.
 
 ## Method
 
@@ -46,7 +46,7 @@ Load `references/method.md` for the reading order, the access list and the start
 - **Deliverable.** Follows `references/teammate-onboarding-template.md`, every section in order and within its word range. Match the specificity of `references/example-marlowe-works.md`, not its lengths, tools or names.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Onboarding: <name>, <role>", skill_used: "artemis:teammate-onboarding", tags: ["artemis", "teammate-onboarding", "<role slug>"])`. The starter tasks are created with `create_task`. A same-day rerun uses `update_artifact`.
 - **Score.** Against the rubric, routed by conventions section 6. This skill raises no decision of its own. Only when the redraft still scores below the low line does it raise one `answer` decision with the score and the biggest reason.
-- **Ends with.** The artifact link, the tasks created with links, the sections missing for lack of a team reference, the score.
+- **Ends with.** The artifact link, the tasks created with links, a **Gaps** list (the same as the guide's section 7: each missing or partly filled section and what fills it, such as `artemis:team-reference` for people and tools), the score.
 
 ## Pitfalls
 

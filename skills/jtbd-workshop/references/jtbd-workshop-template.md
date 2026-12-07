@@ -29,7 +29,7 @@ The skeleton every run of this skill fills. Prepare mode fills sections 1 to 5; 
   | Role | Customer or team | Used the product in last 90 days | Round |
   |---|---|---|---|
 
-- **Voice notes:** roles, not names, in the artifact.
+- **Voice notes:** roles, not names, in the artifact. When both attend, customers are round 1 and the team is round 2; nobody is in both.
 
 ## 3. Agenda
 
@@ -40,7 +40,7 @@ The skeleton every run of this skill fills. Prepare mode fills sections 1 to 5; 
   | Minutes | Step | Output | Cut at 60 minutes |
   |---|---|---|---|
 
-- **Voice notes:** minutes add up to the session length.
+- **Voice notes:** minutes add up to the session length. When customers and team both attend, each round is its own row.
 
 ## 4. Facilitation notes
 
@@ -65,7 +65,7 @@ The skeleton every run of this skill fills. Prepare mode fills sections 1 to 5; 
   | Job statement | Frequency (participants) | Importance (share of dots) | Evidence status | Evidence |
   |---|---|---|---|---|
 
-- **Voice notes:** statements in the participants' words. Evidence status is supported, team belief or contradicted.
+- **Voice notes:** statements in the participants' words, each with all three parts; "(outcome inferred)" after one whose outcome nobody stated. Evidence status is supported, team belief or contradicted.
 
 ## 7. Forces
 
