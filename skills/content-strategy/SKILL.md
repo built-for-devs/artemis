@@ -424,7 +424,7 @@ For the full distribution spine—the Content Distribution Flywheel, platform ha
   ```
 
   When `create_decision` does not exist, print the conventions section 9 Decisions block. The plan stays in the workspace, so `artemis-public` is `"false"`.
-- **Unattended runs (conventions 11a).** Never end on questions. Take the most reasonable reading of the request and context, state each assumption in one line, list it under **Open decisions**, raise one `answer` decision per assumption that changes the plan (the goal, the writers and hours, the formats), and still end with the `yes_no` decision above. A run that produced a strategy never ends on questions alone.
+- **Unattended runs (conventions 11a).** Don't ask. Take the most reasonable reading of the request and context. State each assumption in one line in the run summary and under **Open decisions**, and create no decision for it (the goal, the writers and hours, the formats). Finish the strategy and end with the `yes_no` decision above.
 
 ---
 

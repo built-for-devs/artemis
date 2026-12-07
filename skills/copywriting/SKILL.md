@@ -336,7 +336,7 @@ Maintain consistency, but adjust intensity:
   ```
 
   For a point edit or a rewrite of the person's own draft, the question covers only the changed lines: "Use the 3 changed lines in the homepage hero as drafted?". When `create_decision` does not exist, print the conventions section 9 Decisions block.
-- **Unattended runs (conventions 11a).** Never end on questions. Take the most reasonable reading of the request and context, state each assumption in one line, list it under **Open decisions**, raise one `answer` decision per assumption that changes the copy (the primary action, the audience, an unsourced claim), and still end with the `yes_no` decision above. A run that produced copy never ends on questions alone.
+- **Unattended runs (conventions 11a).** Don't ask. Take the most reasonable reading of the request and context. State each assumption in one line in the run summary and under **Open decisions**, and create no decision for it (the primary action, the audience). Leave out a claim with no source. Finish the copy and end with the `yes_no` decision above.
 
 ---
 

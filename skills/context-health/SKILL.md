@@ -56,7 +56,7 @@ The checks, their thresholds and the severity table are in `references/method.md
 - **Deliverable.** A report following `references/context-health-report-template.md`, every section in order and within its word range. Match the specificity of `references/example-vanecrest.md`, not its findings or counts.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Context health: <YYYY-MM-DD>", content: <report>, skill_used: "artemis:context-health", tags: ["artemis", "context-health"])`; a same-day rerun uses `update_artifact`. Plus the context proposals, the per-item decisions via `create_decision` and the tasks via `create_task`.
 - **Score.** Against the rubric, routed by conventions section 6. When the workspace has no `context-health-report` rubric (`get_rubric` errors or returns nothing), score against the shipped `references/context-health-report-rubric.md`, say so in the score line, and still print every dimension and the total.
-- **Unattended runs (conventions 11a).** Never stop to ask which stores to check: check all four, state that as the assumption, and finish the report.
+- **Unattended runs (conventions 11a).** Never stop to ask which stores to check: check all four, state that as the assumption in the run summary, and finish the report.
 - **Ends with.** One `yes_no` decision per non-context fix (`per-item yes_no`), each phrased as above with the finding's evidence link. Context fixes end as pending proposals on the Context page in Quiver.
 
 ## Pitfalls

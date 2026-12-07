@@ -236,7 +236,7 @@ Instantly's webhooks (reply received, lead interested, bounced, unsubscribed) ar
   ```
 
 - **Score.** Against the workspace `cold-email-sequence` rubric, routed by conventions section 6. When `get_rubric` errors or the workspace has none, score against the shipped `references/cold-email-sequence-rubric.md`, say so in one line, and still print each dimension, the total and each sure-no line hit, quoted by its text.
-- **Unattended runs (conventions 11a).** Never end on questions. State each assumption in one line, list it under **Open decisions**, and raise one `answer` decision per assumption that changes the result (the segment, the proof, the ask). Still end with the `yes_no` decision below. Stop with a single `answer` decision only when nothing describes what is sold.
+- **Unattended runs (conventions 11a).** Don't ask. State each assumption in one line in the run summary and under **Open decisions**, and create no decision for it (the segment, the proof, the ask). End with the `yes_no` decision below. Only when nothing describes what is sold, raise one `answer` decision asking for it.
 - **Ends with.** One `yes_no` decision, made with `create_decision`:
 
   ```json

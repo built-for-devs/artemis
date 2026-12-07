@@ -52,8 +52,8 @@ The interview and the writing rules are in `references/method.md`.
 - **Deliverable.** One rubric file following `references/rubric-template.md`, which is the format of `skills/_template/references/deliverable-rubric.md`. Match the specificity of `references/example-quillstack.md`, not its dimensions or thresholds.
 - **Becomes.** One Quiver artifact titled `Rubric: <output_type>`, type `rubric`, or an update of the existing one.
 - **Score.** Against `references/rubric-rubric.md`, routed by conventions section 6. Below `low` after one redraft, show the score and the lowest dimension with the decision.
-- **Unattended runs (conventions 11a).** Never stop on the interview or the audience: draft from the shipped rubric, list each assumption (audience label, thresholds) under the draft, score it, and end with the save decision below.
-- **Ends with.** One `yes_no` decision, asked in the session because the person is present: "Save this as the workspace's rubric for <output_type>?" with the score and the biggest reason. In the agent this skill doesn't run; the agent raises an `answer` decision asking for the rubric to be confirmed (conventions section 5), and a person answers it by running this skill.
+- **Unattended runs (conventions 11a).** Never stop on the interview or the audience: draft from the shipped rubric, or, when none exists, answer the interview questions from context and the request and mark each answer as an assumption. State each assumption (audience label, thresholds) in the run summary and create no decision for it. Score the draft, show it in full, and end with the one save decision below.
+- **Ends with.** One `yes_no` decision, asked in the session because the person is present: "Save this as the workspace's rubric for <output_type>?" with the score and the biggest reason. In an unattended run, raise it with `create_decision` and save nothing: the save waits for the yes.
 
 ## Pitfalls
 
