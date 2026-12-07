@@ -1,7 +1,7 @@
 // Shortens the tool results the grader reads. Names and arguments are never shortened.
 
-/** The most of one tool result the call log keeps. */
-export const MAX_LOGGED_RESULT = 20_000;
+/** The most of one tool result the call log keeps. A list of every shipped rubric fits whole. The grader's own share is smaller (`fitTexts`). */
+export const MAX_LOGGED_RESULT = 100_000;
 
 /** The first `max` characters, with a note saying how much was cut. */
 export function cutText(text: string, max: number): string {

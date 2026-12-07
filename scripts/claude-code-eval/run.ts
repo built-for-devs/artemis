@@ -9,7 +9,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { loadFixtureWorkspace, loadShippedRubrics, type Workspace } from "../../src/eval/fake-quiver-workspace.ts";
@@ -17,9 +17,9 @@ import { loadEvalCases, type EvalCase } from "../../src/eval/index.ts";
 import { UNATTENDED_RULE } from "../../src/eval/unattended.ts";
 import { packageRoot } from "../../src/paths.ts";
 import { parseStream, runClaude, type OtherToolUse } from "./claude-cli.ts";
-import { brandNames, buildEvalWorkspace, loadOverlay, skillAdapters, stripFixtureNote, wantsSource, wantsTreg } from "./eval-workspace.ts";
+import { brandNames, buildEvalWorkspace, loadOverlay, skillAdapters, sourceStates, stripFixtureNote, wantsTreg } from "./eval-workspace.ts";
 import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
-import type { SourceKind } from "./fake-sources.ts";
+import { SOURCE_KINDS, type SourceKind } from "./fake-sources.ts";
 import { gradeRun, type AssertionResult, type QuiverCall } from "./grade.ts";
 import { readSynth, synthFor, type SynthRecord } from "./synth.ts";
 
@@ -31,7 +31,6 @@ const RESULTS_DIR = join(REPO_ROOT, "scripts", "claude-code-eval", "results");
 const STDIO_SERVER = join(HERE, `fake-quiver-stdio${EXT}`);
 const TREG_SERVER = join(HERE, `fake-treg-stdio${EXT}`);
 const SOURCE_SERVER = join(HERE, `fake-source-stdio${EXT}`);
-const SOURCE_KINDS: SourceKind[] = ["analytics", "search-console"];
 const SYNTH_DIR = join(REPO_ROOT, "fixtures", "synth");
 
 export interface Options {
@@ -159,14 +158,27 @@ function parseOptions(argv: string[]): Options {
 const SOURCE_LINES: Record<SourceKind, string> = {
   analytics: "Analytics is connected as the `analytics` MCP server: it stands in for the workspace's analytics adapter and its field mapping, so call its query_events, funnel and page_results_by_utm tools directly with the adapter's interface inputs.",
   "search-console": "Search Console is connected as the `search-console` MCP server: it stands in for the workspace's search-console adapter and its field mapping, so call its get_queries, get_pages and get_positions tools directly with the adapter's interface inputs.",
+  crm: "The CRM is connected as the `crm` MCP server: it stands in for the workspace's crm adapter and its field mapping, so call its list_by_stage and find tools directly with the adapter's interface inputs.",
+  "ai-engines": "The workspace's own model keys are reachable through the `ai-engines` MCP server: ask each prompt with its ask_engine tool, one engine per call, in place of the assistant's API. Its calls are paid, so the spend check comes first.",
 };
 
-export function runSystemPrompt(skill: string, treg: boolean, sources: SourceKind[] = []): string {
+/** What the session is given beyond its servers, read from the eval's workspace. */
+function sessionLines(ws: Pick<Workspace, "settings" | "repoFiles"> | undefined): string[] {
+  const files = Object.keys(ws?.repoFiles ?? {});
+  return [
+    ws?.settings.quiverConnected === false
+      ? "No Quiver connector is loaded in this session: there are no Quiver tools."
+      : "The Quiver tools are connected as the `quiver` MCP server (a test workspace).",
+    ...(files.length ? [`The current folder is a checkout of the person's repo. Open its files with Read: ${files.join(", ")}.`] : []),
+  ];
+}
+
+export function runSystemPrompt(skill: string, treg: boolean, sources: SourceKind[] = [], workspace?: Pick<Workspace, "settings" | "repoFiles">): string {
   return [
     `You are being evaluated running the Artemis plugin skill artemis:${skill}.`,
     "This run is unattended: no person will answer anything in this session.",
     `Follow artemis:conventions section 11a (Unattended runs). ${UNATTENDED_RULE}`,
-    "The Quiver tools are connected as the `quiver` MCP server (a test workspace).",
+    ...sessionLines(workspace),
     treg
       ? "Treg is connected as the `treg` MCP server: make every Treg call with its call_provider tool (it stands in for https://treg.to/call/<path>), and use catalog_search, catalog_get and balance for the catalog."
       : "Treg is not connected in this workspace.",
@@ -217,18 +229,17 @@ export async function prepare(skill: string, c: EvalCase, opts: Options, base: W
   }
   const treg = wantsTreg(c, overlay);
   const adapters = skillAdapters(readFileSync(join(opts.pluginDir, "skills", skill, "SKILL.md"), "utf8"));
-  const on = Object.fromEntries(SOURCE_KINDS.map((k) => [k, wantsSource(k, adapters, c, overlay)])) as Record<SourceKind, boolean>;
-  // Only a source the skill declares is touched: on adds a server (and a mapping when none), off for a ruled-out source drops its mapping.
-  const declared = Object.fromEntries(SOURCE_KINDS.filter((k) => adapters.includes(k) || overlay?.sources?.[k] !== undefined).map((k) => [k, on[k]]));
-  const workspace = buildEvalWorkspace({ base, shippedRubrics: shipped, synth, overlay, treg, sources: declared });
-  return { workspace, prompt: overlay ? stripFixtureNote(c.prompt) : c.prompt, treg, sources: SOURCE_KINDS.filter((k) => on[k]), overlay: Boolean(overlay), synth: synth?.describes_company ? synth : null };
+  // Only a source in `states` is touched: on adds a server (and a mapping when none), off for a ruled-out source drops its mapping.
+  const states = sourceStates(adapters, c, overlay);
+  const workspace = buildEvalWorkspace({ base, shippedRubrics: shipped, synth, overlay, treg, sources: states });
+  return { workspace, prompt: overlay ? stripFixtureNote(c.prompt) : c.prompt, treg, sources: SOURCE_KINDS.filter((k) => states[k]), overlay: Boolean(overlay), synth: synth?.describes_company ? synth : null };
 }
 
 /** Built-in tools an eval run may use: Skill to load the skill, Read for its references. No Bash, no writes. */
 export const RUN_TOOLS = "Skill,Read";
 
-/** The allow-list for an eval run: Skill, Read under the plugin and fixture folders, and the run's MCP servers. */
-export function allowedTools(opts: Options, prep: Pick<Prepared, "treg" | "sources">): string[] {
+/** The allow-list for an eval run: Skill, Read under the plugin and fixture folders (and the run's own repo checkout), and the run's MCP servers. */
+export function allowedTools(opts: Options, prep: Pick<Prepared, "treg" | "sources">, repoDir?: string): string[] {
   // Rules match the real path Claude Code resolves, so symlinks (macOS /tmp, /var) are resolved first.
   const realDir = (dir: string): string => {
     try {
@@ -238,11 +249,11 @@ export function allowedTools(opts: Options, prep: Pick<Prepared, "treg" | "sourc
     }
   };
   const readUnder = (dir: string): string => `Read(/${realDir(dir)}/**)`;
-  return ["Skill", readUnder(opts.pluginDir), readUnder(opts.fixtureDir), "mcp__quiver", ...(prep.treg ? ["mcp__treg"] : []), ...prep.sources.map((k) => `mcp__${k}`)];
+  return ["Skill", readUnder(opts.pluginDir), readUnder(opts.fixtureDir), ...(repoDir ? [readUnder(repoDir)] : []), "mcp__quiver", ...(prep.treg ? ["mcp__treg"] : []), ...prep.sources.map((k) => `mcp__${k}`)];
 }
 
 /** Flags for one eval run. The prompt goes on stdin, never here. */
-export function runArgs(opts: Options, prep: Pick<Prepared, "treg" | "sources">, skill: string, mcpConfig: string): string[] {
+export function runArgs(opts: Options, prep: Pick<Prepared, "treg" | "sources"> & Partial<Pick<Prepared, "workspace">>, skill: string, mcpConfig: string, repoDir?: string): string[] {
   return [
     "-p",
     "--plugin-dir", opts.pluginDir,
@@ -257,15 +268,25 @@ export function runArgs(opts: Options, prep: Pick<Prepared, "treg" | "sources">,
     // so a skill under test cannot read a sealed-cases file or anything else on the host. Claude
     // Code also allows Read inside its working folder, which is why runEval runs in a fresh,
     // empty temp folder.
-    "--allowedTools", ...allowedTools(opts, prep),
+    "--allowedTools", ...allowedTools(opts, prep, repoDir),
     "--output-format", "stream-json",
     "--verbose",
     "--permission-mode", "dontAsk",
     "--max-turns", String(opts.maxTurns),
     "--no-session-persistence",
-    "--append-system-prompt", runSystemPrompt(skill, prep.treg, prep.sources),
+    "--append-system-prompt", runSystemPrompt(skill, prep.treg, prep.sources, prep.workspace),
     ...(opts.model ? ["--model", opts.model] : []),
   ];
+}
+
+/** Writes the overlay's `repoFiles` into the run's working folder. A path that would leave it is refused. */
+export function writeRepoFiles(cwd: string, files: Record<string, string> | undefined): void {
+  for (const [path, text] of Object.entries(files ?? {})) {
+    const file = resolve(cwd, path);
+    if (!file.startsWith(`${resolve(cwd)}${sep}`)) throw new Error(`repoFiles path ${path} is outside the working folder`);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
+  }
 }
 
 export async function runEval(skill: string, c: EvalCase, opts: Options, prep: Prepared): Promise<EvalRecord> {
@@ -273,6 +294,7 @@ export async function runEval(skill: string, c: EvalCase, opts: Options, prep: P
   const work = mkdtempSync(join(tmpdir(), `artemis-cc-eval-${skill}-${c.id}-`));
   const cwd = join(work, "cwd");
   mkdirSync(cwd);
+  writeRepoFiles(cwd, prep.workspace.repoFiles);
   const callLog = join(work, "quiver-calls.jsonl");
   const mcpConfig = join(work, "mcp.json");
   const wsFile = join(work, "workspace.json");
@@ -281,15 +303,15 @@ export async function runEval(skill: string, c: EvalCase, opts: Options, prep: P
     mcpConfig,
     JSON.stringify({
       mcpServers: {
-        quiver: { command: process.execPath, args: ["--no-warnings", STDIO_SERVER], env: { QUIVER_CALL_LOG: callLog, QUIVER_WORKSPACE_FILE: wsFile } },
+        ...(prep.workspace.settings.quiverConnected === false ? {} : { quiver: { command: process.execPath, args: ["--no-warnings", STDIO_SERVER], env: { QUIVER_CALL_LOG: callLog, QUIVER_WORKSPACE_FILE: wsFile } } }),
         ...(prep.treg ? { treg: { command: process.execPath, args: ["--no-warnings", TREG_SERVER], env: { TREG_CALL_LOG: callLog, TREG_BRANDS: brandNames(prep.workspace).join(",") } } } : {}),
-        ...Object.fromEntries(prep.sources.map((k) => [k, { command: process.execPath, args: ["--no-warnings", SOURCE_SERVER], env: { SOURCE_KIND: k, SOURCE_CALL_LOG: callLog, QUIVER_WORKSPACE_FILE: wsFile } }])),
+        ...Object.fromEntries(prep.sources.map((k) => [k, { command: process.execPath, args: ["--no-warnings", SOURCE_SERVER], env: { SOURCE_KIND: k, SOURCE_CALL_LOG: callLog, QUIVER_WORKSPACE_FILE: wsFile, SOURCE_BRANDS: brandNames(prep.workspace).join(",") } }])),
       },
     }),
   );
   const base: EvalRecord = { skill, id: c.id, prompt: prep.prompt, status: "error", fixture: { overlay: prep.overlay, synth: Boolean(prep.synth), treg: prep.treg, sources: prep.sources }, durationMs: 0, finalText: "", quiverCalls: [], otherToolUses: [], results: [] };
   try {
-    const args = runArgs(opts, prep, skill, mcpConfig);
+    const args = runArgs(opts, prep, skill, mcpConfig, prep.workspace.repoFiles ? cwd : undefined);
     const run = await runClaude({ args, cwd, stdin: prep.prompt, timeoutMs: opts.runTimeoutMs });
     const stream = parseStream(run.stdout);
     const calls = readCalls(callLog);

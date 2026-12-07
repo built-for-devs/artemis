@@ -1,4 +1,5 @@
-// Dev tool: canned answers for the fake `analytics` and `search-console` MCP servers. Each
+// Dev tool: canned answers for the fake source MCP servers. `crm` is in fake-crm.ts and
+// `ai-engines` in fake-ai-engines.ts; this file answers `analytics` and `search-console`. Each
 // implements its adapter category's interface from the plugin (adapters/analytics-posthog and
 // adapters/search-console-google, "Interface"), and every number comes from the eval
 // workspace's metric snapshot history, so a skill that reads both the source and Quiver's
@@ -12,23 +13,21 @@
 // A day with no snapshot behind it (before the history starts, or after the latest snapshot)
 // has no data and returns no rows, never a guess.
 import type { Workspace } from "../../src/eval/fake-quiver-workspace.ts";
+import { AI_ENGINE_OPERATIONS } from "./fake-ai-engines.ts";
+import { CRM_OPERATIONS } from "./fake-crm.ts";
+import { bad, InputError } from "./source-input.ts";
 
 type Row = Record<string, unknown>;
 const DAY = 86_400_000;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-export type SourceKind = "analytics" | "search-console";
+export const SOURCE_KINDS = ["analytics", "search-console", "crm", "ai-engines"] as const;
+export type SourceKind = (typeof SOURCE_KINDS)[number];
 
 export interface SourceAnswer {
   isError: boolean;
   body: unknown;
 }
-
-class InputError extends Error {}
-
-const bad = (message: string): never => {
-  throw new InputError(message);
-};
 
 function dateArg(args: Row, key: "from" | "to"): number {
   const v = args[key];
@@ -345,21 +344,23 @@ function getPositions(ws: Workspace, args: Row): Row {
   return { rows: queryRows(ws, days).filter((r) => asked.has(r.query.toLowerCase())).map((r) => ({ query: r.query, page: r.page, position: r.position, clicks: r.clicks, impressions: r.impressions })) };
 }
 
-const OPERATIONS: Record<SourceKind, Record<string, (ws: Workspace, args: Row) => Row>> = {
+const OPERATIONS: Record<SourceKind, Record<string, (ws: Workspace, args: Row, brands: string[]) => Row>> = {
   analytics: { query_events: queryEvents, funnel, page_results_by_utm: pageResultsByUtm },
   "search-console": { get_queries: getQueries, get_pages: getPages, get_positions: getPositions },
+  crm: CRM_OPERATIONS,
+  "ai-engines": AI_ENGINE_OPERATIONS,
 };
 
 export function sourceOperations(kind: SourceKind): string[] {
   return Object.keys(OPERATIONS[kind]);
 }
 
-/** Answers one operation of a fake source from the workspace's metric history. */
-export function answerSource(kind: SourceKind, op: string, args: Row, ws: Workspace): SourceAnswer {
+/** Answers one operation of a fake source from the workspace. `brands` are the names ai-engines answers mention. */
+export function answerSource(kind: SourceKind, op: string, args: Row, ws: Workspace, brands: string[] = []): SourceAnswer {
   const fn = OPERATIONS[kind][op];
   if (!fn) return { isError: true, body: `unknown ${kind} operation ${op}` };
   try {
-    return { isError: false, body: fn(ws, args) };
+    return { isError: false, body: fn(ws, args, brands) };
   } catch (err) {
     if (err instanceof InputError) return { isError: true, body: { status: 400, detail: err.message } };
     throw err;

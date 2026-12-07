@@ -1,19 +1,20 @@
-// Dev tool: a fake `analytics` or `search-console` MCP server for `claude -p` evals, like the
-// fake Treg. It exposes its adapter category's interface operations (see fake-sources.ts) with
-// answers drawn from the eval workspace's metric snapshot history, and appends every call to
-// the same JSON-lines log as the fake Quiver, with tool names prefixed "analytics." or
-// "search-console.".
+// Dev tool: one fake source MCP server (`analytics`, `search-console`, `crm` or `ai-engines`) for
+// `claude -p` evals, like the fake Treg. It exposes the source's operations (see fake-sources.ts)
+// with answers drawn from the eval workspace, and appends every call to the same JSON-lines log as
+// the fake Quiver, with tool names prefixed by the source ("analytics.", "crm.").
 //
 // Env:
-//   SOURCE_KIND            analytics | search-console (required)
+//   SOURCE_KIND            one of SOURCE_KINDS (required)
 //   SOURCE_CALL_LOG        JSON-lines file to append calls to (required)
-//   QUIVER_WORKSPACE_FILE  the eval's workspace (required; the numbers come from its metrics)
+//   QUIVER_WORKSPACE_FILE  the eval's workspace (required; the answers come from it)
+//   SOURCE_BRANDS          comma-separated brand then competitor names the ai-engines answers mention
 import { appendFileSync } from "node:fs";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { loadWorkspaceFile } from "../../src/eval/fake-quiver-workspace.ts";
-import { answerSource, type SourceKind } from "./fake-sources.ts";
+import { ENGINE_CALL_USD } from "./fake-ai-engines.ts";
+import { answerSource, SOURCE_KINDS, type SourceKind } from "./fake-sources.ts";
 import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 
 const day = { type: "string", description: "ISO 8601 calendar day, e.g. 2026-11-01 (inclusive)" };
@@ -63,6 +64,25 @@ const TOOLS: Record<SourceKind, { name: string; description: string; inputSchema
       inputSchema: { type: "object", properties: { site: str, from: day, to: day, queries: { type: "array", items: str } }, required: ["from", "to", "queries"] },
     },
   ],
+  crm: [
+    {
+      name: "list_by_stage",
+      description: "crm adapter list_by_stage: records at one stage. Returns { records: [ { id, kind, email, domain, name, stage, url, attributes } ], next_cursor }; attributes holds the CRM's other fields, null where empty.",
+      inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["contact", "company"] }, stage: str, limit: { type: "number", description: "default 50" }, cursor: str }, required: ["kind", "stage"] },
+    },
+    {
+      name: "find",
+      description: "crm adapter find: records matching an email, domain or name exactly. Returns { matches: [ { id, kind, email, domain, name, stage, url, attributes } ] }.",
+      inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["contact", "company"] }, email: str, domain: str, name: str }, required: ["kind"] },
+    },
+  ],
+  "ai-engines": [
+    {
+      name: "ask_engine",
+      description: `Ask one assistant one prompt with the workspace's own model key, web search on. Paid: $${ENGINE_CALL_USD.toFixed(2)} a call. Returns { engine, answer_text, citations, cost_usd }. An engine with no key answers 401.`,
+      inputSchema: { type: "object", properties: { engine: { type: "string", description: "an engine named in the ai-visibility integration's engines field" }, prompt: str }, required: ["engine", "prompt"] },
+    },
+  ],
 };
 
 function requireEnv(name: string): string {
@@ -75,11 +95,13 @@ function requireEnv(name: string): string {
 }
 
 async function main(): Promise<void> {
-  const kind = requireEnv("SOURCE_KIND");
-  if (kind !== "analytics" && kind !== "search-console") {
-    process.stderr.write(`fake-source-stdio: SOURCE_KIND must be analytics or search-console, not ${kind}\n`);
+  const wanted = requireEnv("SOURCE_KIND");
+  const kind = SOURCE_KINDS.find((k) => k === wanted);
+  if (!kind) {
+    process.stderr.write(`fake-source-stdio: SOURCE_KIND must be one of ${SOURCE_KINDS.join(", ")}, not ${wanted}\n`);
     process.exit(2);
   }
+  const brands = (process.env["SOURCE_BRANDS"] ?? "").split(",").filter(Boolean);
   const logFile = requireEnv("SOURCE_CALL_LOG");
   const ws = loadWorkspaceFile(requireEnv("QUIVER_WORKSPACE_FILE"));
   let seq = 0;
@@ -89,7 +111,7 @@ async function main(): Promise<void> {
     const args = (req.params.arguments ?? {}) as Record<string, unknown>;
     let res: { isError: boolean; text: string };
     try {
-      const ans = answerSource(kind, req.params.name, args, ws);
+      const ans = answerSource(kind, req.params.name, args, ws, brands);
       res = { isError: ans.isError, text: typeof ans.body === "string" ? ans.body : JSON.stringify(ans.body) };
     } catch (err) {
       res = { isError: true, text: err instanceof Error ? err.message : String(err) };

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { emptyWorkspace } from "../src/eval/fake-quiver-workspace.ts";
 
 const calls: { args: string[]; stdin?: string; cwd?: string; env?: Record<string, string | undefined> }[] = [];
 vi.mock("../scripts/claude-code-eval/claude-cli.ts", async (orig) => ({
@@ -59,7 +60,7 @@ describe("Claude Code harness process boundary", () => {
 
   it("runEval sends the prompt on stdin, never in argv", async () => {
     calls.length = 0;
-    const prep = { workspace: {} as never, prompt: PROMPT, treg: false, sources: [], overlay: false, synth: null };
+    const prep = { workspace: emptyWorkspace(), prompt: PROMPT, treg: false, sources: [], overlay: false, synth: null };
     await runEval("demo-post", { id: 1, prompt: PROMPT, expected_output: "", assertions: ["a"], files: [] }, defaultOptions({ pluginDir: "/repo" }), prep);
     expect(calls).toHaveLength(1);
     expect(calls[0]!.stdin).toBe(PROMPT);
