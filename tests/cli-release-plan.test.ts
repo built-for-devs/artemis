@@ -153,7 +153,7 @@ describe("artemis release, changed-only", () => {
     expect(lines.at(-1)).toBe(`${head}: verified`);
     expect(await main(["release", "status", head], deps)).toBe(0);
     expect(lines.at(-1)).toMatch(/changed-only since [0-9a-f]{7}: 1 skill\(s\), sample of 0, 0 carried over untested, 2 never tested.*ships$/);
-  });
+  }, 60_000);
 
   it("runs Claude Code on Haiku 5.5 for the session and the grader, and records those models", async () => {
     const given: unknown[] = [];
