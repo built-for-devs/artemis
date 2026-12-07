@@ -84,7 +84,7 @@ The skeleton every run of this skill fills. Design mode fills sections 1 to 6; s
   |---|---|---|---|---|
 
   Followed by cleaning counts.
-- **Voice notes:** every percentage carries its n. Subgroups under 30 marked `thin`.
+- **Voice notes:** every percentage carries its n. Subgroups under 30 marked `thin`. Leave the section out in design mode.
 
 ## 8. Open answers
 
@@ -95,14 +95,14 @@ The skeleton every run of this skill fills. Design mode fills sections 1 to 6; s
   | Theme | Authors | Share of respondents | Quotes |
   |---|---|---|---|
 
-- **Voice notes:** quotes verbatim with stated role.
+- **Voice notes:** quotes verbatim with stated role. Leave the section out in design mode.
 
 ## 9. Hypotheses and follow-ups
 
 - **Purpose:** ties results to what the team believed.
 - **Length:** 80 to 250 words.
 - **Structure:** a table of hypotheses with signal and figure, a comparison with the last survey where questions match, and the tasks created.
-- **Voice notes:** contradictions first.
+- **Voice notes:** contradictions first. Leave the section out in design mode.
 
 ## Open decisions
 

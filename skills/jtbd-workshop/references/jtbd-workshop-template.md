@@ -65,7 +65,7 @@ The skeleton every run of this skill fills. Prepare mode fills sections 1 to 5; 
   | Job statement | Frequency (participants) | Importance (share of dots) | Evidence status | Evidence |
   |---|---|---|---|---|
 
-- **Voice notes:** statements in the participants' words, each with all three parts; "(outcome inferred)" after one whose outcome nobody stated. Evidence status is supported, team belief or contradicted.
+- **Voice notes:** statements in the participants' words, each with all three parts; "(outcome inferred)" after one whose outcome nobody stated. Evidence status is supported, team belief or contradicted. Leave the section out in prepare mode.
 
 ## 7. Forces
 
@@ -76,7 +76,7 @@ The skeleton every run of this skill fills. Prepare mode fills sections 1 to 5; 
   | Job | Push | Pull | Anxiety | Habit |
   |---|---|---|---|---|
 
-- **Voice notes:** each cell a short phrase from the notes. Leave a cell empty when the notes did not name it.
+- **Voice notes:** each cell a short phrase from the notes. Leave a cell empty when the notes did not name it. Leave the section out in prepare mode.
 
 ## 8. Proposed context updates
 
@@ -87,7 +87,7 @@ The skeleton every run of this skill fills. Prepare mode fills sections 1 to 5; 
   | Context field | Proposed value (complete) | Evidence | Why it clears the threshold |
   |---|---|---|---|
 
-- **Voice notes:** supported jobs only. Say "none cleared the threshold" in one line when empty.
+- **Voice notes:** supported jobs only. Say "none cleared the threshold" in one line when empty. Leave the section out in prepare mode.
 
 ## 9. Follow-ups
 
@@ -98,7 +98,7 @@ The skeleton every run of this skill fills. Prepare mode fills sections 1 to 5; 
   | Follow-up | Why | Owner | Task link |
   |---|---|---|---|
 
-- **Voice notes:** each row is a concrete action.
+- **Voice notes:** each row is a concrete action. Leave the section out in prepare mode.
 
 ## Open decisions
 

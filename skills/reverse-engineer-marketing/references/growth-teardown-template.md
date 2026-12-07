@@ -1,6 +1,6 @@
 # Growth teardown template
 
-The skeleton every run of `reverse-engineer-marketing` fills. Each section has four parts: **Purpose** (who reads it and what they do with it), **Length** (a word range), **Structure** (headings and tables, columns named, in order) and **Voice notes** (what the section must and must not do). It wraps the upstream `playbook-template.md`: that file gives the table layouts for the Content, Funnel, Page Families, Strongest Links, Inside the Product, What the Team Says, Hidden Signals and 14-Day Start blocks, which go inside the sections named below. Quick mode fills sections 1, 2, 3, 6 and 8 with five plays. Every claim carries a label: Observed (with a link), Inferred (with what it was reasoned from), or Not found.
+The skeleton every run of `reverse-engineer-marketing` fills. Each section has four parts: **Purpose** (who reads it and what they do with it), **Length** (a word range), **Structure** (headings and tables, columns named, in order) and **Voice notes** (what the section must and must not do). It wraps the upstream `playbook-template.md`: that file gives the table layouts for the Content, Funnel, Page Families, Strongest Links, Inside the Product, What the Team Says, Hidden Signals and 14-Day Start blocks, which go inside the sections named below. Every mode fills sections 1, 8 and 9 and **Open decisions**. Quick mode adds sections 2, 3 and 6, and gives five plays. Every claim carries a label: Observed (with a link), Inferred (with what it was reasoned from), or Not found.
 
 ## Title block
 
@@ -26,7 +26,7 @@ The skeleton every run of `reverse-engineer-marketing` fills. Each section has f
   |---|---|---|
 
   Rows: monthly visits (one vendor), brand share of search traffic, top page family's share of non-brand traffic, AI citations or share of voice, referring domains, data cost so far.
-- **Voice notes:** a metric whose tool was not connected reads `unavailable`; must not carry a bare number without its source and date.
+- **Voice notes:** a metric whose tool was not connected reads `unavailable`; must not carry a bare number without its source and date. Leave the section out in content and funnel hack modes.
 
 ## 3. The curve and the moves
 
@@ -38,7 +38,7 @@ The skeleton every run of `reverse-engineer-marketing` fills. Each section has f
   |---|---|---|---|---|---|---|
 
   Followed by the clusters: which moves overlap in time, and which outside events (funding, press, seasonality, category growth) overlap the same months.
-- **Voice notes:** credit the cluster, not the move nearest the jump; founder statements are labelled "reported" and checked against the data.
+- **Voice notes:** credit the cluster, not the move nearest the jump; founder statements are labelled "reported" and checked against the data. Leave the section out in content and funnel hack modes.
 
 ## 4. Funnel, inside the product and the team's claims
 
@@ -49,14 +49,14 @@ The skeleton every run of `reverse-engineer-marketing` fills. Each section has f
   | Stage | What the target does | Label | Link |
   |---|---|---|---|
 
-- **Voice notes:** every Stage 3 row names the decision that approved the action; must not describe an image that was not opened (mark it "not read").
+- **Voice notes:** every Stage 3 row names the decision that approved the action; must not describe an image that was not opened (mark it "not read"). Leave the section out in quick and content modes.
 
 ## 5. Hidden signals and content patterns
 
 - **Purpose:** the reader finds what the obvious sources miss.
 - **Length:** 150 to 400 words.
 - **Structure:** Hidden Signals as five labelled bullets (infrastructure, positioning shifts, page rollout, paid promotion, counters), then one Content block per channel with sample size, counted traits of the top third against the bottom third, formulas and one real example each.
-- **Voice notes:** rank within a channel only; a pixel is Inferred unless the ad library shows an ad.
+- **Voice notes:** rank within a channel only; a pixel is Inferred unless the ad library shows an ad. Leave the section out in quick and funnel hack modes.
 
 ## 6. Your gap and where they are weak
 
@@ -72,7 +72,7 @@ The skeleton every run of `reverse-engineer-marketing` fills. Each section has f
   | Theme | Count | Date range | Source | Lines up with a dated move | Play that exploits it |
   |---|---|---|---|---|---|
 
-- **Voice notes:** a theme needs five or more low reviews across more than one month; must not call one angry thread a weakness.
+- **Voice notes:** a theme needs five or more low reviews across more than one month; must not call one angry thread a weakness. Leave the section out in content and funnel hack modes.
 
 ## 7. What won't transfer and plays to skip
 
@@ -83,7 +83,7 @@ The skeleton every run of `reverse-engineer-marketing` fills. Each section has f
   | Play | Why skipped |
   |---|---|
 
-- **Voice notes:** a skipped play names the thing the workspace lacks.
+- **Voice notes:** a skipped play names the thing the workspace lacks. Leave the section out in quick, content and funnel hack modes.
 
 ## 8. Plays
 

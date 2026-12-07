@@ -66,14 +66,14 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|---|---|---|---|---|
 
   then a line for the guardrail and a line for the sample ratio check.
-- **Voice notes:** "not run" when design only. Numbers carry units. Exploratory metrics in one sentence, labelled exploratory.
+- **Voice notes:** numbers carry units. Exploratory metrics in one sentence, labelled exploratory. Leave the section out at design.
 
 ## 7. Call and next step
 
 - **Purpose:** the owner acts.
 - **Length:** 40 to 150 words.
 - **Structure:** the call (ship, keep control, inconclusive), what the number allows and does not, the learning proposed to context, the task with owner and the measure to watch.
-- **Voice notes:** no "winner" or "loser". State the interval.
+- **Voice notes:** no "winner" or "loser". State the interval. Leave the section out at design.
 
 ## Open decisions
 

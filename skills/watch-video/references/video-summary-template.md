@@ -35,28 +35,28 @@ The skeleton every watch-video summary fills. Each section has four parts: **Pur
 - **Purpose:** items to turn into Quiver tasks.
 - **Length:** 0 to 8 bullets.
 - **Structure:** `<item> [timestamp]`.
-- **Voice notes:** "none" when none.
+- **Voice notes:** "none" when none. Leave the section out in transcript mode.
 
 ## 5. Decisions flagged
 
 - **Purpose:** routing to `decide`.
 - **Length:** 0 to 5 bullets.
 - **Structure:** `<decision> [timestamp]`.
-- **Voice notes:** a decision made or raised in the video, not one the summary invents.
+- **Voice notes:** a decision made or raised in the video, not one the summary invents. Leave the section out in transcript mode.
 
 ## 6. Quotes worth keeping
 
 - **Purpose:** verbatim lines to cite in posts, talks and research.
 - **Length:** 0 to 8 bullets.
 - **Structure:** `"<verbatim>" [timestamp]`.
-- **Voice notes:** verbatim from the transcript, always with a timestamp.
+- **Voice notes:** verbatim from the transcript, always with a timestamp. Leave the section out in transcript mode.
 
 ## 7. Open questions
 
 - **Purpose:** what the video raised and did not answer.
 - **Length:** 0 to 5 bullets.
 - **Structure:** bullets.
-- **Voice notes:** questions, not critique.
+- **Voice notes:** questions, not critique. Leave the section out in transcript mode.
 
 ## 8. Multimodal observations (multimodal only)
 

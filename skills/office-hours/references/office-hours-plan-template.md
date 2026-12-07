@@ -1,6 +1,6 @@
 # Office hours plan template
 
-The skeleton every run of `office-hours` fills. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**. A plan run fills sections 1 to 5 and 8; a follow-up run fills sections 6 and 7 for one session.
+The skeleton every run of `office-hours` fills. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**. A plan run fills sections 1 to 5 and 8; a follow-up run fills sections 6 and 7 for one session in the same document. When there is no plan yet, the follow-up run also writes sections 1 to 5 and 8 from the notes and Quiver, with "not provided" where neither says.
 
 ## Title block
 
@@ -71,7 +71,7 @@ The skeleton every run of `office-hours` fills. Each section has four parts: **P
   | Date | Attendees | Questions | Answered live | Follow-ups | Feedback items | Research entry | Tasks |
   |---|---|---|---|---|---|---|---|
 
-- **Voice notes:** counts, with links in the last two columns.
+- **Voice notes:** counts, with links in the last two columns. Leave the section out until a session has been held.
 
 ## 7. Follow-up from the latest session
 
@@ -87,7 +87,7 @@ The skeleton every run of `office-hours` fills. Each section has four parts: **P
   | Task | Owner | Due |
   |---|---|---|
 
-- **Voice notes:** no names or quotes without consent. Answers state product facts only from docs, context or proof points.
+- **Voice notes:** no names or quotes without consent. Answers state product facts only from docs, context or proof points. Leave the section out until a session has been held.
 
 ## 8. Review test
 

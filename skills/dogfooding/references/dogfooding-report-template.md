@@ -43,7 +43,7 @@ The skeleton every run of this skill fills. Plan mode fills sections 1 to 3; rep
   | Person | Events logged | Days active | Stages touched | Tracker queried |
   |---|---|---|---|---|
 
-- **Voice notes:** counts only. Say when a participant logged nothing.
+- **Voice notes:** counts only. Say when a participant logged nothing. Leave the section out in plan mode.
 
 ## 5. Findings
 
@@ -55,7 +55,7 @@ The skeleton every run of this skill fills. Plan mode fills sections 1 to 3; rep
   |---|---|---|---|---|---|---|---|
 
   Tracker match is an issue link or `none`. Status is open, regression candidate or new.
-- **Voice notes:** a finding names a cause, not a symptom.
+- **Voice notes:** a finding names a cause, not a symptom. Leave the section out in plan mode.
 
 ## 6. Insider workarounds
 
@@ -73,7 +73,7 @@ The skeleton every run of this skill fills. Plan mode fills sections 1 to 3; rep
 - **Purpose:** the team protects what developers like.
 - **Length:** 40 to 120 words.
 - **Structure:** bullets from `works` rows with the event.
-- **Voice notes:** facts, not praise.
+- **Voice notes:** facts, not praise. Leave the section out in plan mode.
 
 ## 8. Hypotheses and follow-ups
 
@@ -84,7 +84,7 @@ The skeleton every run of this skill fills. Plan mode fills sections 1 to 3; rep
   | Task | Finding | Owner | Link |
   |---|---|---|---|
 
-- **Voice notes:** contradictions first.
+- **Voice notes:** contradictions first. Leave the section out in plan mode.
 
 ## Open decisions
 

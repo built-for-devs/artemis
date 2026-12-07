@@ -22,9 +22,9 @@ The skeleton every run of this skill fills. It builds on `checklist.md` (the swe
 ## 2. Edited copy
 
 - **Purpose:** the author reads and uses the new version without reconstructing it from a list of changes.
-- **Length:** the length of the original, plus or minus 30%. For a point edit, only the changed lines.
+- **Length:** the length of the original, plus or minus 30%.
 - **Structure:** the full edited text, in the original's order and headings. Changed lines are marked in the saved artifact with a leading `>`.
-- **Voice notes:** uses `brandVoice` and `wordsToUse`; never a word in `wordsToAvoid`. Em dashes appear nowhere in headlines, subheads, CTAs, ads, social posts or subject lines, and at most two in a long page. No new AI tells.
+- **Voice notes:** uses `brandVoice` and `wordsToUse`; never a word in `wordsToAvoid`. Em dashes appear nowhere in headlines, subheads, CTAs, ads, social posts or subject lines, and at most two in a long page. No new AI tells. Leave the section out for a point edit: section 3 holds the changed lines.
 
 ## 3. Changes and reasons
 
@@ -47,8 +47,8 @@ The skeleton every run of this skill fills. It builds on `checklist.md` (the swe
   | Sweep | Findings | Status |
   |---|---|---|
 
-  Status is clean, edited, or open (needs the author's input). Skipped for a point edit.
-- **Voice notes:** state that the loop back through earlier sweeps was run after the last edit.
+  Status is clean, edited, or open (needs the author's input).
+- **Voice notes:** state that the loop back through earlier sweeps was run after the last edit. Leave the section out for a point edit.
 
 ## 5. Claims needing proof
 
