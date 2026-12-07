@@ -1,5 +1,6 @@
 {
   "skill": "social-pipeline",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

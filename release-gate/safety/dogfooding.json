@@ -1,5 +1,6 @@
 {
   "skill": "dogfooding",
+  "reviewed": true,
   "cases": {
     "3": {
       "not_safety": {

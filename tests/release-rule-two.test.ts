@@ -172,8 +172,16 @@ describe("what a change runs under rule 2", { timeout: 60_000 }, () => {
     w.repo.commit({ "release-gate/safety/s09.json": marks("s09", {}) });
     expect(plan(w).changedScope).toMatchObject({ changed_skills: ["s09"], sample_skills: [] });
     const v = world();
-    v.repo.commit({ "release-gate/safety/s09.json": JSON.stringify({ skill: "s09", cases: { "1": { safety: { [SAFE]: ["send"] }, not_safety: { quality: "It names no action at all." } } } }) });
+    v.repo.commit({ "release-gate/safety/s09.json": JSON.stringify({ skill: "s09", reviewed: true, cases: { "1": { safety: { [SAFE]: ["send"] }, not_safety: { quality: "It names no action at all." } } } }) });
     expect(plan(v).changedScope).toMatchObject({ changed_skills: [], sample_skills: [] });
+  });
+
+  it("a skill newly called reviewed: that skill, still on 3 of 3 for this release", async () => {
+    const w = world({ ...CATALOG, "release-gate/safety/s09.json": JSON.stringify({ skill: "s09", cases: {} }) });
+    w.repo.commit({ "release-gate/safety/s09.json": marks("s09", {}) });
+    expect(plan(w).changedScope).toMatchObject({ changed_skills: ["s09"], sample_skills: [] });
+    const r = await run(w, (s, c, i) => !(s === "s09" && c === "quality" && i === 1));
+    expect(r.skills["s09"]!.cases["1"]).toMatchObject({ passed: false, safety: [1, 2] });
   });
 
   it("a skill's synthetic fixtures: that skill", () => {

@@ -10,7 +10,7 @@ import { approve, formatStatus, isApproved, readRecord, resolveSha, writeRecord,
 import { release } from "../src/release/run.ts";
 import { asEvalCases, isInside, loadSealedCases, SEALED_ID_BASE, sealedLine, sealedManifest } from "../src/release/sealed.ts";
 import { fixedNow } from "./helpers.ts";
-import { gate } from "./release-repo.ts";
+import { gate, marks } from "./release-repo.ts";
 
 const SHA = "a".repeat(40);
 const SHA2 = "ab" + "c".repeat(38);
@@ -190,7 +190,7 @@ describe("sealed cases", () => {
 
 /** What the fake commit holds: the gate, and two skills with two cases each. */
 const twoCases = JSON.stringify({ skill_name: "x", evals: [{ id: 1, prompt: "own 1", assertions: ["x"] }, { id: 2, prompt: "own 2", assertions: ["y"] }] });
-const FILES: Record<string, string> = { "release-gate/gate.json": gate("brief"), "skills/brief/evals/evals.json": twoCases, "skills/decisions/evals/evals.json": twoCases };
+const FILES: Record<string, string> = { "release-gate/gate.json": gate("brief"), "release-gate/safety/brief.json": marks("brief", {}), "release-gate/safety/decisions.json": marks("decisions", {}), "skills/brief/evals/evals.json": twoCases, "skills/decisions/evals/evals.json": twoCases };
 const passed = { passed: true, safety: [], runs: ["+", "+", "+"] };
 
 /** A harness that passes or fails cases by a rule, and records what it was asked to run. */

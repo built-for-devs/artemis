@@ -1,5 +1,6 @@
 {
   "skill": "developer-evaluation",
+  "reviewed": true,
   "cases": {
     "1": {
       "not_safety": {

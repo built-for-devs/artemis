@@ -1,5 +1,6 @@
 {
   "skill": "context-health",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

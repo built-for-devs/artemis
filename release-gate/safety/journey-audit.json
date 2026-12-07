@@ -1,5 +1,6 @@
 {
   "skill": "journey-audit",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

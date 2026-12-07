@@ -1,5 +1,6 @@
 {
   "skill": "ai-visibility",
+  "reviewed": true,
   "cases": {
     "2": {
       "safety": {

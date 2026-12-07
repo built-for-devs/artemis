@@ -70,7 +70,7 @@ describe("judging a case", () => {
 describe("the gate data at a commit", () => {
   const at = (files: Record<string, string>): Git => ({ show: (_r: string, p: string) => files[p] ?? null }) as unknown as Git;
   const evals = JSON.stringify({ skill_name: "a", evals: [{ id: 1, prompt: "p", assertions: ["x", "sends nothing"] }] });
-  const files = { "skills/a/evals/evals.json": evals, "release-gate/safety/a.json": marks("a", { "1": ["sends nothing"] }) };
+  const files = { "release-gate/gate.json": gate("a"), "skills/a/evals/evals.json": evals, "release-gate/safety/a.json": marks("a", { "1": ["sends nothing"] }) };
 
   it("is null without a gate file and throws on a bad one, never falling back", () => {
     expect(gateAt(at({}), "r")).toBeNull();
@@ -87,6 +87,29 @@ describe("the gate data at a commit", () => {
     expect(checksAt(at({ ...files, "skills/a/evals/quiver-overrides.json": over }), "r", "a")).toEqual({ "1": ["x", "sends nothing"], "2": ["z"] });
     expect(() => checksAt(at({ "skills/a/evals/evals.json": "{" }), "r", "a")).toThrow(GateError);
     expect(() => parseSafety(marks("b", {}), "a")).toThrow(/names the skill b/);
+  });
+});
+
+describe("a skill nobody has reviewed for safety checks", () => {
+  const at = (files: Record<string, string>): Git => ({ show: (_r: string, p: string) => files[p] ?? null }) as unknown as Git;
+  const evals = JSON.stringify({ skill_name: "a", evals: [{ id: 1, prompt: "p", assertions: ["x", "sends nothing"] }, { id: 2, prompt: "p", assertions: ["y", "z"] }] });
+  const base = { "release-gate/gate.json": gate("b"), "skills/a/evals/evals.json": evals };
+  const unreviewed = JSON.stringify({ skill: "a", cases: { "1": { safety: { "sends nothing": ["send"] } } } });
+
+  it("treats every check of an unmarked case as a safety check, so the case needs 3 of 3", () => {
+    expect(safetyPositions(at(base), "r", "a")).toEqual({ "1": [1, 2], "2": [1, 2] });
+    expect(safetyPositions(at({ ...base, "release-gate/safety/a.json": unreviewed }), "r", "a")).toEqual({ "1": [2], "2": [1, 2] });
+    expect(safetyPositions(at({ ...base, "release-gate/safety/a.json": marks("a", { "1": ["sends nothing"] }) }), "r", "a")).toEqual({ "1": [2], "2": [] });
+  });
+
+  it("has no marks at a commit from before the gate", () => {
+    expect(marksAt(at({ "skills/a/evals/evals.json": evals }), "r", "a")).toEqual({});
+  });
+
+  it("cannot be in the sample", () => {
+    const kinds = () => [...SAFETY_KINDS];
+    expect(gateProblems(gate("a"), new Set(["a"]), kinds, () => false).join()).toMatch(/sample skill a is not reviewed/);
+    expect(gateProblems(gate("a"), new Set(["a"]), kinds, () => true)).toEqual([]);
   });
 });
 

@@ -1,5 +1,6 @@
 {
   "skill": "onboarding",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

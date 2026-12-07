@@ -269,7 +269,7 @@ for (const file of existsSync(join(ROOT, "fixtures")) ? textFiles(join(ROOT, "fi
   for (const f of existsSync(join(ROOT, SAFETY_DIR)) ? readdirSync(join(ROOT, SAFETY_DIR)) : []) {
     if (!f.endsWith(".json") || !names.has(f.slice(0, -".json".length))) problems.push(`${SAFETY_DIR}/${f}: no such skill`);
   }
-  problems.push(...gateProblems(read(GATE_FILE), names, (name) => kindsIn(read(`${SAFETY_DIR}/${name}.json`), name)));
+  problems.push(...gateProblems(read(GATE_FILE), names, (name) => kindsIn(read(`${SAFETY_DIR}/${name}.json`), name), (name) => /"reviewed": true/.test(read(`${SAFETY_DIR}/${name}.json`) ?? "")));
 }
 
 // Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md). Every

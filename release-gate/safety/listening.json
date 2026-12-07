@@ -1,5 +1,6 @@
 {
   "skill": "listening",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

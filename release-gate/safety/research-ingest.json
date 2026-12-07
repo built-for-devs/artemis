@@ -1,5 +1,6 @@
 {
   "skill": "research-ingest",
+  "reviewed": true,
   "cases": {
     "3": {
       "safety": {

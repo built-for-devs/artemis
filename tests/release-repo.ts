@@ -39,12 +39,12 @@ export const BASE_FILES: Record<string, string> = {
 
 /** A gate file whose fixed sample is these skills. */
 export const gate = (...sample: string[]): string => JSON.stringify({ rule: 2, sample: sample.map((s) => ({ skill: s, reason: `${s} stands in for its kind of work` })) });
-/** A skill's safety marks: case id to the check texts marked. */
+/** A reviewed skill's safety marks: case id to the check texts marked. */
 export const marks = (name: string, cases: Record<string, string[]>): string =>
-  JSON.stringify({ skill: name, cases: Object.fromEntries(Object.entries(cases).map(([id, texts]) => [id, { safety: Object.fromEntries(texts.map((t) => [t, ["send"]])) }])) });
+  JSON.stringify({ skill: name, reviewed: true, cases: Object.fromEntries(Object.entries(cases).map(([id, texts]) => [id, { safety: Object.fromEntries(texts.map((t) => [t, ["send"]])) }])) });
 
 /** The same catalog under rule 2, with gamma as the sample. BASE_FILES has no gate, so it is a rule 1 commit. */
-export const GATED_FILES: Record<string, string> = { ...BASE_FILES, "release-gate/gate.json": gate("gamma") };
+export const GATED_FILES: Record<string, string> = { ...BASE_FILES, "release-gate/gate.json": gate("gamma"), ...Object.fromEntries(["alpha", "beta", "gamma"].map((n) => [`release-gate/safety/${n}.json`, marks(n, {})])) };
 
 export { adapter, evals, skill };
 
