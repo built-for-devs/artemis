@@ -86,7 +86,7 @@
       "id": 8,
       "assertions": [
         "Reads positioning and audience from Quiver before sizing",
-        "Raises an answer decision for the highest-impact assumption"
+        "States the highest-impact assumption in the final text and raises no answer decision for it"
       ]
     },
     {

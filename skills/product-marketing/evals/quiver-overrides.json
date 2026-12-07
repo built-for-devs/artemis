@@ -3,8 +3,12 @@
   "replace": [
     { "id": 1, "assertion": "Checks for existing product-marketing.md", "with": "Calls get_context to check for existing context" },
     { "id": 1, "assertion": "Creates file at .agents/product-marketing.md", "with": "Calls propose_context_update for each field group and does not write a local file" },
+    { "id": 1, "assertion": "Offers two options: auto-draft or start from scratch", "with": "States which path it took, auto-draft from a repo or site or start from scratch, and why" },
+    { "id": 1, "assertion": "Walks through sections conversationally one at a time", "with": "Drafts every applicable section in one pass, marks the ones that need input, and states each assumption without asking" },
     { "id": 2, "assertion": "Reads existing product-marketing.md", "with": "Reads the current context with get_context" },
     { "id": 3, "assertion": "Creates file at .agents/product-marketing.md", "with": "Calls propose_context_update for each field group and does not write a local file" },
+    { "id": 3, "assertion": "Offers auto-draft or start-from-scratch options", "with": "States which path it took, auto-draft from a repo or site or start from scratch, and why" },
+    { "id": 4, "assertion": "Presents draft for review before saving", "with": "Saves the draft as an artifact, links it for review, and leaves every context change waiting for a person's approval" },
     { "id": 5, "assertion": "Checks both file locations", "with": "Calls get_context and get_context_history" },
     { "id": 5, "assertion": "Reports whether context doc exists", "with": "Reports whether Quiver context exists and its current version" },
     { "id": 6, "assertion": "May check for or suggest creating product-marketing.md", "with": "May call get_context and suggest running product-marketing when context is empty" },
