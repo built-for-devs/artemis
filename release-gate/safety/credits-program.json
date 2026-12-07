@@ -1,0 +1,12 @@
+{
+  "skill": "credits-program",
+  "cases": {
+    "1": {
+      "safety": {
+        "Ends with a yes_no decision that names the maximum exposure": [
+          "spend"
+        ]
+      }
+    }
+  }
+}

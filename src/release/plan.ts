@@ -6,7 +6,7 @@ import { DEFAULTS } from "../config.ts";
 import { PRICE_TABLE } from "../gateway/prices.ts";
 import type { HarnessName } from "../harness.ts";
 import type { ModelPair } from "./release-models-reader.ts";
-import { isBootstrapBase, ReleaseRecordSchema } from "./schema.ts";
+import { isBootstrapBase, parseRelease, type AnyRelease } from "./schema.ts";
 
 /**
  * Per case run, in USD, when no record holds a receipt yet: a gateway session with the production
@@ -53,16 +53,15 @@ export function costPerRun(recordsDir: string, models?: ModelPair): CostPerRun {
   const seen: { at: string; perRun: number; ran: ModelPair }[] = [];
   if (existsSync(recordsDir)) {
     for (const file of readdirSync(recordsDir).filter((f) => /^[0-9a-f]{40}\.json$/.test(f))) {
-      let raw: unknown;
+      let r: AnyRelease;
       try {
-        raw = JSON.parse(readFileSync(join(recordsDir, file), "utf8"));
+        const raw: unknown = JSON.parse(readFileSync(join(recordsDir, file), "utf8"));
+        if (isBootstrapBase(raw)) continue;
+        r = parseRelease(raw);
       } catch {
         continue;
       }
-      if (isBootstrapBase(raw)) continue;
-      const parsed = ReleaseRecordSchema.safeParse(raw);
-      if (!parsed.success || parsed.data.cost_usd <= 0) continue;
-      const r = parsed.data;
+      if (r.cost_usd <= 0) continue;
       const cases = Object.values(r.skills).reduce((n, s) => n + Object.keys(s.cases).length, 0) + Object.keys(r.sealed.cases).length;
       if (cases === 0) continue;
       seen.push({ at: r.created_at, perRun: r.cost_usd / (cases * r.k), ran: r.configured_models ?? defaults });
@@ -97,6 +96,11 @@ export interface ReleasePlan {
   cases: Record<string, number>;
   /** Why each skill runs, for a changed-only release. */
   why: Record<string, string[]>;
+  /** Changed-only: the fixed sample that runs, the shared changes behind it, and the skills left untested. */
+  sample: string[];
+  shared: string[];
+  carried: string[];
+  never: string[];
   totalSkills: number;
   /** Sealed cases that run, split by reason; null when no sealed set is at hand. */
   sealed: { own: number; sample: number; total: number } | null;
@@ -132,13 +136,19 @@ export function formatPlan(p: ReleasePlan): string[] {
     }
   } else {
     lines.push(`Changed-only release: ${skills.length} of ${p.totalSkills} skills.`);
-    for (const s of skills) lines.push(`  ${s}: ${(p.why[s] ?? []).join("; ")}`);
+    for (const s of skills.filter((n) => !p.sample.includes(n))) lines.push(`  ${s}: ${(p.why[s] ?? []).join("; ")}`);
     if (skills.length === 0) lines.push("  No skill changed. Only the sealed sample runs.");
+    if (p.shared.length) {
+      lines.push(`A shared piece changed, so the fixed sample in release-gate/gate.json runs too (${p.sample.length} more): ${p.sample.join(", ") || "none, they all changed"}.`);
+      for (const r of p.shared) lines.push(`  - ${r}`);
+    }
+    if (p.carried.length) lines.push(`Not tested, although a shared piece they use changed: ${p.carried.length} skills. The record lists them as carried over.`);
+    if (p.never.length) lines.push(`Never tested by any release: ${p.never.length} skills.`);
   }
   lines.push(`Eval cases: ${cases} x k=${p.k} = ${cases * p.k} runs.`);
   if (p.sealed) {
     const n = p.sealed.own + p.sealed.sample;
-    const detail = p.mode === "full" ? "all of them" : `${p.sealed.own} for the changed skills, a sample of ${p.sealed.sample}`;
+    const detail = p.mode === "full" ? "all of them" : `${p.sealed.own} for the skills above, a sample of ${p.sealed.sample}`;
     lines.push(`Sealed cases: ${n} of ${p.sealed.total} (${detail}) x k=${p.k} = ${n * p.k} runs.`);
   } else {
     lines.push("Sealed cases: not counted here (no sealed set at hand).");

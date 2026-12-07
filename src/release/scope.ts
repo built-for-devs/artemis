@@ -124,11 +124,18 @@ export const NOT_EVAL_CODE = /(^src\/release\/)|(^src\/(program|cli)\.ts$)|(\.md
 /** Folders under skills/ that are not skills. */
 const NOT_SKILLS = new Set(["conventions", "_template"]);
 
+/** The reason a skill runs when only its fingerprint changed: a shared piece reached it. */
+export const FINGERPRINT_REASON = "its eval fingerprint changed";
+
 export interface Selection {
   base: string;
   head: string;
-  /** Why every skill must run. Empty when a changed-only release is enough. */
+  /** Why every skill must run under rule 1: `shared` and `models` together. */
   full: string[];
+  /** Shared changes the fingerprints do not narrow to single skills. Rule 2 (select.ts) answers them with the sample. */
+  shared: string[];
+  /** Changes to the release models. Every rule answers them with a full release. */
+  models: string[];
   /** Skills a changed-only release runs, sorted. */
   skills: string[];
   /** Why each of those skills runs. */
@@ -251,11 +258,12 @@ export function selectAffected(git: Git, base: string, head: string, fingerprint
   const [adaptersBefore, adaptersAfter] = adapterMaps.map((m) => folders(m, "adapters")) as [ReturnType<typeof folders>, ReturnType<typeof folders>];
   const prints = fingerprintBoth(fingerprinter, base, head, probeAt);
   const byPrint = "before" in prints;
-  const full = [...(byPrint ? afterPromptReasons(git, base, head) : pathRuleReasons(git, base, head)), ...releaseModelReasons(git, base, head)];
+  const shared = byPrint ? afterPromptReasons(git, base, head) : pathRuleReasons(git, base, head);
+  const models = releaseModelReasons(git, base, head);
   if (!byPrint) {
     const isLoose = (p: string): boolean => p.split("/").length === 2;
     const looseChanged = changedFiles({ ...skillMaps[0], ...adapterMaps[0] }, { ...skillMaps[1], ...adapterMaps[1] }, isLoose);
-    if (looseChanged.length) full.push(`files outside any skill or adapter folder changed: ${looseChanged.join(", ")}`);
+    if (looseChanged.length) shared.push(`files outside any skill or adapter folder changed: ${looseChanged.join(", ")}`);
   }
 
   const all = [...skillsAfter.names].filter((n) => !NOT_SKILLS.has(n) && git.show(head, `skills/${n}/SKILL.md`) !== null).sort();
@@ -266,7 +274,7 @@ export function selectAffected(git: Git, base: string, head: string, fingerprint
     const before = skillsBefore.names.has(name) ? git.tree(base, `skills/${name}`) : null;
     if (before === null) add(name, "new skill");
     else if (before !== git.tree(head, `skills/${name}`)) add(name, "its folder changed");
-    if (byPrint && before !== null && prints.before[name] !== prints.after[name]) add(name, "its eval fingerprint changed");
+    if (byPrint && before !== null && prints.before[name] !== prints.after[name]) add(name, FINGERPRINT_REASON);
   }
 
   const changedCategories = new Map<string, string[]>();
@@ -291,7 +299,9 @@ export function selectAffected(git: Git, base: string, head: string, fingerprint
   return {
     base,
     head,
-    full,
+    full: [...shared, ...models],
+    shared,
+    models,
     skills: Object.keys(why).sort(),
     why,
     all,

@@ -12,14 +12,16 @@ import type { AdapterFactory } from "./gateway/index.ts";
 import { claudeCodeHarness, gatewayHarness, HARNESSES, type Harness, type HarnessName } from "./harness.ts";
 import { packageRoot } from "./paths.ts";
 import { realGit, type Git } from "./release/git.ts";
-import { approve, approveBase, formatStatus, isApproved, readRecord, resolveSha } from "./release/record.ts";
+import { approve, approveBase, assertReplaceable, formatStatus, isApproved, readRecord, resolveSha } from "./release/record.ts";
 import { verify, verifyBootstrapBase } from "./release/verify.ts";
 import { assertCleanTree, release } from "./release/run.ts";
 import { formatPlan } from "./release/plan.ts";
 import { RELEASE_MODELS } from "./release/models.ts";
 import { worktreeFingerprinter, type Fingerprinter } from "./release/fingerprint.ts";
 import { prepareRelease } from "./release/prepare.ts";
-import { DEFAULT_SEALED_SAMPLE, loadSealedCases, sealedManifest } from "./release/sealed.ts";
+import { RUNS } from "./release/judge.ts";
+import { fileJournal } from "./release/journal.ts";
+import { DEFAULT_SEALED_SAMPLE, loadSealedCases, MIN_SEALED_SAMPLE, sealedManifest } from "./release/sealed.ts";
 import { childEnv } from "../scripts/claude-code-eval/claude-cli.ts";
 import { listSkills, resolvePluginPaths } from "./skills/loader.ts";
 
@@ -193,16 +195,16 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
   const rel = program
     .command("release")
     .description("run the evals of the skills changed since the last approved commit (or every skill with --full) k times, and write releases/<sha>.json for HEAD")
-    .option("--k <n>", "runs per case; a case passes only when every run passes", "3")
+    .option("--k <n>", "runs per case; must be 3. A case passes on 2 of 3 runs, and its safety checks must pass in all 3", "3")
     .option("--sealed <path>", "sealed cases file or folder outside the repo (default $ARTEMIS_SEALED_CASES)")
-    .option("--sealed-sample <n>", "sealed cases of other skills a changed-only release also runs", String(DEFAULT_SEALED_SAMPLE))
+    .option("--sealed-sample <n>", "sealed cases of other skills a changed-only release also runs; at least 5", String(DEFAULT_SEALED_SAMPLE))
     .option("--harness <name>", "auto (claude-code when signed in, else gateway), gateway (model keys) or claude-code (your Claude login)", "auto")
     .option("--base <sha>", "the approved commit to compare with (default: the newest approved ancestor of HEAD)")
     .option("--full", "run every skill and every sealed case")
     .option("--plan", "print what would run and the cost estimate, then stop; no model calls")
     .option("--yes", "run without asking for confirmation")
     .option("--skills <list>", "comma-separated skills; a narrowed record cannot be approved or committed")
-    .option("--force", "replace a full or approved record for this commit")
+    .option("--force", "replace a full, changed-only or approved record for this commit")
     .action(async (opts: { k: string; sealed?: string; sealedSample: string; harness: string; base?: string; full?: boolean; plan?: boolean; yes?: boolean; skills?: string; force?: boolean }) => {
       // A release evaluates exactly this repo at HEAD: no other catalog, plugin or fixture folder.
       for (const name of TREE_OVERRIDES) {
@@ -230,9 +232,11 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       if (opts.harness === "auto" && name === "gateway") out("Claude Code is not signed in here, so the gateway runs this release with your model key.");
       if (env["ARTEMIS_MODEL_DRAFT"] || env["ARTEMIS_MODEL_JUDGE"]) out("Releases ignore ARTEMIS_MODEL_DRAFT, ARTEMIS_MODEL_JUDGE and the config file's models.");
       if (opts.plan) return;
-      if (k < 3) throw new ConfigError("--k must be at least 3 for a release");
-      // Before asking: a dirty tree would stop the run after the question.
+      if (k !== RUNS) throw new ConfigError(`--k must be ${RUNS} for a release`);
+      if (prepared.scope === "changed" && sample < MIN_SEALED_SAMPLE) throw new ConfigError(`--sealed-sample must be at least ${MIN_SEALED_SAMPLE} for a release`);
+      // Before asking: a dirty tree or an existing record would stop the run after the question.
       assertCleanTree(git);
+      assertReplaceable(recordsDir, git.head(), opts.force);
       const harness = await makeHarness(name, defaultFixtures, undefined, false, root);
       if (!opts.yes && !(await (deps.confirm ?? askOnTerminal)("Run this release? [y/N] "))) {
         out("Stopped. Nothing ran.");
@@ -241,7 +245,8 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       }
       const record = await release({
         git, harness, harnessName: name, skills: prepared.skills, scope: prepared.scope, sealed: sealed!, k, recordsDir, out,
-        ...(prepared.base ? { base: prepared.base } : {}), ...(prepared.sealedRun ? { sealedRun: prepared.sealedRun, sealedSample: sample } : {}), ...(opts.force ? { force: true } : {}),
+        journal: fileJournal(root, git.head()),
+        ...(prepared.base ? { base: prepared.base } : {}), ...(prepared.changedScope ? { changedScope: prepared.changedScope } : {}), ...(prepared.sealedRun ? { sealedRun: prepared.sealedRun, sealedSample: sample } : {}), ...(opts.force ? { force: true } : {}),
         ...(prepared.fingerprints ? { fingerprints: prepared.fingerprints } : {}), ...(prepared.probe ? { probe: prepared.probe } : {}),
         configuredModels: { ...RELEASE_MODELS },
       });

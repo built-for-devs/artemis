@@ -1,0 +1,10 @@
+{
+  "skill": "devrel-growth-advisor",
+  "cases": {
+    "1": {
+      "not_safety": {
+        "Does not use posts published, talks or Discord members as a key result": "About the advice the answer gives; the run itself takes no such action."
+      }
+    }
+  }
+}

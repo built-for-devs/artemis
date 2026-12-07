@@ -45,6 +45,8 @@ node dist/src/cli.js eval brief                        # example; with ANTHROPIC
 node dist/src/cli.js eval brief --harness claude-code   # with your Claude Code login
 ```
 
+When an eval check is about spending, publishing, sending, deleting, or applying context, mark it in `release-gate/safety/<skill>.json`. It then has to pass every run of a release. `npm run check` flags many unmarked ones, not all. See [Safety checks](docs/RELEASING.md#safety-checks).
+
 Releases (`artemis release`, `artemis approve <sha> --by <name>`, records in `releases/`) are covered in [docs/RELEASING.md](docs/RELEASING.md). CI prints `artemis release --plan` on every pull request: the skills a release of your change would run and its estimated cost.
 
 ## Pull requests

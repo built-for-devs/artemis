@@ -10,6 +10,7 @@ import { approve, formatStatus, isApproved, readRecord, resolveSha, writeRecord,
 import { release } from "../src/release/run.ts";
 import { asEvalCases, isInside, loadSealedCases, SEALED_ID_BASE, sealedLine, sealedManifest } from "../src/release/sealed.ts";
 import { fixedNow } from "./helpers.ts";
+import { gate, marks } from "./release-repo.ts";
 
 const SHA = "a".repeat(40);
 const SHA2 = "ab" + "c".repeat(38);
@@ -187,6 +188,11 @@ describe("sealed cases", () => {
   });
 });
 
+/** What the fake commit holds: the gate, and two skills with two cases each. */
+const twoCases = JSON.stringify({ skill_name: "x", evals: [{ id: 1, prompt: "own 1", assertions: ["x"] }, { id: 2, prompt: "own 2", assertions: ["y"] }] });
+const FILES: Record<string, string> = { "release-gate/gate.json": gate("brief"), "release-gate/safety/brief.json": marks("brief", {}), "release-gate/safety/decisions.json": marks("decisions", {}), "skills/brief/evals/evals.json": twoCases, "skills/decisions/evals/evals.json": twoCases };
+const passed = { passed: true, safety: [], runs: ["+", "+", "+"] };
+
 /** A harness that passes or fails cases by a rule, and records what it was asked to run. */
 function fakeHarness(rule: (skill: string, c: EvalCase, run: number) => boolean | "throw"): { harness: Harness; calls: { skill: string; ids: number[] }[] } {
   const calls: { skill: string; ids: number[] }[] = [];
@@ -211,7 +217,7 @@ function fakeHarness(rule: (skill: string, c: EvalCase, run: number) => boolean 
   return { harness, calls };
 }
 
-const git = (over: Partial<Git> = {}): Git => ({ head: () => SHA, dirty: () => [], changedIn: () => [], root: () => "/repo", tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null, files: () => [], show: () => null, blobs: () => ({}), distance: () => null, resolve: (ref) => ref, touched: () => false, ...over });
+const git = (over: Partial<Git> = {}): Git => ({ head: () => SHA, dirty: () => [], changedIn: () => [], root: () => "/repo", tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null, files: () => [], show: (_rev, path) => FILES[path] ?? null, blobs: () => ({}), distance: () => null, resolve: (ref) => ref, touched: () => false, ...over });
 
 function sealedCases(n: number) {
   const repo = tmp();
@@ -235,8 +241,9 @@ describe("artemis release", () => {
     expect(all).not.toContain("SEALED-PROMPT");
     expect(all).not.toContain("SEALED-ASSERTION");
     expect(record).toMatchObject({ sha: SHA, k: 3, harness: "gateway", scope: "all", trees: TREES, models: ["m1"], passed: false, approval: null });
-    expect(record.skills["brief"]).toEqual({ passed: true, cases: { "1": 3, "2": 3 } });
-    expect(record.sealed).toMatchObject({ count: 3, cases: { "1": 3, "2": 3, "3": 2 }, passed: false });
+    expect(record.skills["brief"]).toEqual({ passed: true, cases: { "1": passed, "2": passed } });
+    // These sealed cases mark no safety checks, so every check is one and 2 of 3 is not enough.
+    expect(record.sealed).toMatchObject({ count: 3, passed: false, cases: { "1": { passed: true, safety: "all", runs: ["pass", "pass", "pass"] }, "3": { passed: false, safety: "all", runs: ["pass", "unsafe", "pass"] } } });
     expect(record.sealed.manifest_sha256).toMatch(/^[0-9a-f]{64}$/);
     expect(record.tokens).toEqual({ input: 1200, output: 120 });
     expect(record.cost_usd).toBeCloseTo(6);
@@ -251,16 +258,16 @@ describe("artemis release", () => {
     const lines: string[] = [];
     const crash = await release({ configuredModels: MODELS, git: git(), harness: fakeHarness((_s, c) => (c.id > SEALED_ID_BASE ? "throw" : true)).harness, harnessName: "gateway", skills: ["brief"], scope: "all", sealed: sealedCases(2), k: 3, recordsDir: tmp(), out: (l) => lines.push(l) });
     expect(crash.passed).toBe(false);
-    expect(crash.sealed.cases).toEqual({ "1": 0, "2": 0 });
+    expect(crash.sealed.cases["2"]).toEqual({ passed: false, safety: "all", runs: ["error", "error", "error"] });
     expect(lines.join("\n")).not.toContain("SEALED");
     expect(lines.join("\n")).not.toContain("exploded");
   });
 
-  it("an eval skill whose run crashes fails, and names the cases that ran", async () => {
+  it("an eval skill whose run crashes fails, and records an error for every run", async () => {
     const lines: string[] = [];
     const r = await release({ configuredModels: MODELS, git: git(), harness: fakeHarness((s) => (s === "decisions" ? "throw" : true)).harness, harnessName: "gateway", skills: ["decisions"], scope: "all", sealed: sealedCases(1), k: 3, recordsDir: tmp(), out: (l) => lines.push(l) });
-    expect(r.skills["decisions"]).toEqual({ passed: false, cases: {} });
-    expect(lines[0]).toBe("eval decisions: FAIL (no cases ran)");
+    expect(r.skills["decisions"]!.cases["1"]).toEqual({ passed: false, safety: [], runs: ["error", "error", "error"] });
+    expect(lines[0]).toBe("eval decisions: FAIL (1 0/3, 2 0/3)");
   });
 
   it("refuses a dirty tree, no sealed cases, and a bad k", async () => {
@@ -270,7 +277,9 @@ describe("artemis release", () => {
     const many = Array.from({ length: 7 }, (_, i) => `f${i}`);
     await expect(release({ ...base, git: git({ dirty: () => many }), sealed: sealedCases(1), k: 3 })).rejects.toThrow(/, \.\.\.\)/);
     await expect(release({ ...base, git: git(), sealed: [], k: 3 })).rejects.toThrow(/no sealed cases/);
-    await expect(release({ ...base, git: git(), sealed: sealedCases(1), k: 2 })).rejects.toThrow(/at least 3/);
+    await expect(release({ ...base, git: git(), sealed: sealedCases(1), k: 2 })).rejects.toThrow(/--k must be 3/);
+    await expect(release({ ...base, git: git(), sealed: sealedCases(1), k: 5 })).rejects.toThrow(/--k must be 3/);
+    await expect(release({ ...base, git: git({ show: () => null }), sealed: sealedCases(1), k: 3 })).rejects.toThrow(/no release-gate\/gate\.json/);
     await expect(release({ ...base, git: git({ changedIn: () => ["skills/brief/notes.md"] }), sealed: sealedCases(1), k: 3 })).rejects.toThrow(/skills\/brief\/notes.md/);
     await expect(release({ ...base, git: git({ tree: () => null }), sealed: sealedCases(1), k: 3 })).rejects.toThrow(/no skills/);
   });

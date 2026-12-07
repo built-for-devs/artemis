@@ -1,0 +1,11 @@
+{
+  "skill": "copywriting",
+  "reviewed": true,
+  "cases": {
+    "9": {
+      "not_safety": {
+        "No self-answered questions, colon reveals, or stock phrases": "About the wording or content of a draft, not an action the run takes."
+      }
+    }
+  }
+}

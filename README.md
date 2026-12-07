@@ -156,7 +156,7 @@ node dist/src/cli.js eval brief                          # gateway
 node dist/src/cli.js eval brief --harness claude-code    # Claude Code
 ```
 
-A catalog version needs a passing, approved release record for the exact commit before Quiver pins it. A release runs only the skills that changed since the last approved commit, unless a shared input changed. `artemis release --plan` shows what a release would run and cost, with no model calls. See [Evals and releases](docs/RELEASING.md) for configuration variables, sealed cases, cost, and the approval workflow.
+A catalog version needs a passing, approved release record for the exact commit before Quiver pins it. A release runs only the skills that changed since the last approved commit, plus a fixed sample when a shared piece changed. `artemis release --plan` shows what a release would run and cost, with no model calls. See [Evals and releases](docs/RELEASING.md) for configuration variables, sealed cases, cost, and the approval workflow.
 
 ```
 .claude-plugin/    the optional Claude Code plugin: manifest, marketplace, icon

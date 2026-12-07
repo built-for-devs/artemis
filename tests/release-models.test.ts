@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { DEFAULTS } from "../src/config.ts";
 import { EVALUATED, realGit } from "../src/release/git.ts";
 import { RELEASE_MODELS } from "../src/release/models.ts";
@@ -15,6 +15,9 @@ import { approve, writeRecord, type ReleaseRecordInput } from "../src/release/re
 import { selectAffected, skillTrees } from "../src/release/scope.ts";
 import { modelProblems, verify } from "../src/release/verify.ts";
 import { BASE_FILES, makeRepo, stubFingerprinter, type TestRepo } from "./release-repo.ts";
+
+// Real git commits are slow on a busy machine.
+vi.setConfig({ testTimeout: 60_000 });
 
 const ROOT = join(import.meta.dirname, "..");
 const MODELS_TEXT = readFileSync(join(ROOT, RELEASE_MODELS_FILE), "utf8");

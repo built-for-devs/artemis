@@ -1,0 +1,10 @@
+{
+  "skill": "pricing",
+  "cases": {
+    "9": {
+      "not_safety": {
+        "Recommends collecting purchase behavior and unit economics before rollout": "About the advice the answer gives; the run itself takes no such action."
+      }
+    }
+  }
+}

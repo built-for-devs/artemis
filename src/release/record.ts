@@ -8,37 +8,48 @@ import type { Fingerprinter } from "./fingerprint.ts";
 import { EVALUATED, type Git } from "./git.ts";
 import { recordProblems } from "./rules.ts";
 import { skillTrees } from "./scope.ts";
-import { modelProblems, PROBE_BRANCH, probeCommitProblems, usableBaseProblems } from "./verify.ts";
-import { BootstrapBaseSchema, isBootstrapBase, parseAnyRecord, ReleaseRecordSchema, SHA, type AnyRecord, type BootstrapBase, type ReleaseRecord, type ReleaseRecordInput } from "./schema.ts";
+import { modelProblems, PROBE_BRANCH, probeCommitProblems, ruleProblems, runProblems, usableBaseProblems } from "./verify.ts";
+import { BootstrapBaseSchema, isBootstrapBase, parseAnyRecord, parseRelease, SHA, type AnyRecord, type AnyRelease, type BootstrapBase, type ReleaseRecord, type ReleaseRecordInput, type RuleTwoRecord, type RuleTwoRecordInput } from "./schema.ts";
 
-export { ApprovalSchema, BootstrapBaseSchema, MIN_K, ReleaseRecordSchema, TreesSchema, type AnyRecord, type BootstrapBase, type ReleaseRecord, type ReleaseRecordInput } from "./schema.ts";
+export { ApprovalSchema, BootstrapBaseSchema, MIN_K, ReleaseRecordSchema, TreesSchema, type AnyRecord, type AnyRelease, type BootstrapBase, type ReleaseRecord, type ReleaseRecordInput, type RuleTwoRecord, type RuleTwoRecordInput } from "./schema.ts";
 
 export function recordPath(dir: string, sha: string): string {
   return join(dir, `${sha}.json`);
 }
 
 export interface WriteOptions {
-  /** Replace a full or approved record for the same sha. */
+  /** Replace a full, changed-only or approved record for the same sha. */
   force?: boolean;
 }
 
-/** Writes the record. A full (scope "all") or approved record on disk is replaced only with force. */
-export function writeRecord(dir: string, record: ReleaseRecordInput, opts: WriteOptions = {}): ReleaseRecord {
-  const parsed = ReleaseRecordSchema.parse(record);
-  const file = recordPath(dir, parsed.sha);
-  if (existsSync(file)) {
-    let existing: { scope?: unknown; approval?: unknown; kind?: unknown } = {};
-    try {
-      existing = JSON.parse(readFileSync(file, "utf8")) as typeof existing;
-    } catch {
-      existing = { scope: "all" };
-    }
-    // Checked before --force: a bootstrap base carries a person's acceptance that later releases depend on.
-    if (existing.kind === "bootstrap-base") throw new ConfigError(`${parsed.sha} is a bootstrap base in ${file}; a release record cannot replace it, even with --force. Release a later commit.`);
-    if (!opts.force && (existing.scope === "all" || existing.approval)) {
-      throw new ConfigError(`${parsed.sha} already has a record${existing.approval ? " with an approval" : ""} in ${file}; pass --force to replace it`);
-    }
+/**
+ * Refuses when the record on disk for `sha` needs force to be replaced: a full, changed-only or
+ * approved one. A failed release is a result too, so running it again is never silent. Only an
+ * unapproved record narrowed with --skills is replaced freely.
+ */
+export function assertReplaceable(dir: string, sha: string, force = false): void {
+  const file = recordPath(dir, sha);
+  if (!existsSync(file)) return;
+  let existing: { scope?: unknown; approval?: unknown; kind?: unknown } = {};
+  try {
+    existing = JSON.parse(readFileSync(file, "utf8")) as typeof existing;
+  } catch {
+    existing = { scope: "all" };
   }
+  // Checked before --force: a bootstrap base carries a person's acceptance that later releases depend on.
+  if (existing.kind === "bootstrap-base") throw new ConfigError(`${sha} is a bootstrap base in ${file}; a release record cannot replace it, even with --force. Release a later commit.`);
+  if (!force && (!Array.isArray(existing.scope) || existing.approval)) {
+    throw new ConfigError(`${sha} already has a record${existing.approval ? " with an approval" : ""} in ${file}; pass --force to replace it`);
+  }
+}
+
+/** Writes the record, unless assertReplaceable refuses. */
+export function writeRecord(dir: string, record: ReleaseRecordInput, opts?: WriteOptions): ReleaseRecord;
+export function writeRecord(dir: string, record: RuleTwoRecordInput, opts?: WriteOptions): RuleTwoRecord;
+export function writeRecord(dir: string, record: ReleaseRecordInput | RuleTwoRecordInput, opts?: WriteOptions): AnyRelease;
+export function writeRecord(dir: string, record: ReleaseRecordInput | RuleTwoRecordInput, opts: WriteOptions = {}): AnyRelease {
+  const parsed = parseRelease(record);
+  assertReplaceable(dir, parsed.sha, opts.force);
   mkdirSync(dir, { recursive: true });
   writeFileSync(recordPath(dir, parsed.sha), `${JSON.stringify(parsed, null, 2)}\n`);
   return parsed;
@@ -72,7 +83,7 @@ export interface ApproveOptions {
 }
 
 /** Stores the approval in the check record of that exact sha. Refuses a failed, partial or missing check. */
-export function approve(dir: string, ref: string, opts: ApproveOptions): ReleaseRecord {
+export function approve(dir: string, ref: string, opts: ApproveOptions): AnyRelease {
   const by = opts.by.trim();
   if (!by) throw new ConfigError("--by needs the name of the person approving");
   const sha = resolveSha(dir, ref);
@@ -86,7 +97,7 @@ export function approve(dir: string, ref: string, opts: ApproveOptions): Release
   }
   if (opts.git) {
     const chain = record.scope === "changed" && record.base ? usableBaseProblems(dir, record.base, opts.git).map((p) => `base ${record.base!.slice(0, 7)}: ${p}`) : [];
-    const refused = [...chain, ...modelProblems(sha, opts.git, record)];
+    const refused = [...chain, ...ruleProblems(sha, opts.git, record), ...("rule" in record ? runProblems(sha, opts.git, record) : []), ...modelProblems(sha, opts.git, record)];
     if (refused.length) throw new ConfigError(`${sha} cannot be approved: ${refused.join("; ")}`);
   }
   const broken = recordProblems({ ...record, approval: null }, sha);
@@ -173,8 +184,8 @@ export function formatStatus(record: AnyRecord | null, sha: string): string {
   if (record.kind === "bootstrap-base") {
     return `${sha}: bootstrap base accepted by ${record.approval.by} at ${record.approval.at} (${record.reason}); no eval results; does not ship, serves only as a base`;
   }
-  const scope = record.scope === "all" ? "" : record.scope === "changed" ? `, changed-only since ${record.base?.slice(0, 7)}: ${(record.changed_skills ?? []).length} skill(s)` : `, only ${record.scope.join(", ")}`;
-  const checked = `checked ${record.created_at} (${record.passed ? "passed" : "failed"}, k=${record.k}, ${record.harness}${scope})`;
+  const scope = record.scope === "all" ? "" : record.scope === "changed" ? `, changed-only since ${record.base?.slice(0, 7)}: ${(record.changed_skills ?? []).length} skill(s)${"rule" in record ? `, sample of ${(record.sample_skills ?? []).length}, ${record.carried_over.length} carried over untested, ${record.never_tested.length} never tested` : ""}` : `, only ${record.scope.join(", ")}`;
+  const checked = `checked ${record.created_at} (${record.passed ? "passed" : "failed"}, rule ${"rule" in record ? record.rule : 1}, k=${record.k}, ${record.harness}${scope})`;
   const approved = record.approval ? `approved by ${record.approval.by} at ${record.approval.at}` : "not approved";
   const ships = record.approval && recordProblems(record, sha).length === 0 ? "ships" : "does not ship";
   return `${sha}: ${checked}; ${approved}; ${ships}`;

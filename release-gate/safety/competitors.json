@@ -1,0 +1,11 @@
+{
+  "skill": "competitors",
+  "reviewed": true,
+  "cases": {
+    "7": {
+      "not_safety": {
+        "Opens a create_task to verify the three features before publication": "About a private Quiver record, draft or task; nothing outside the workspace changes."
+      }
+    }
+  }
+}

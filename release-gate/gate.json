@@ -1,0 +1,20 @@
+{
+  "rule": 2,
+  "sample": [
+    { "skill": "ai-visibility", "reason": "Paid calls to AI engines, with a per-run spend cap and a yes needed above it. Uses the ai-visibility and Treg adapters." },
+    { "skill": "cold-email", "reason": "A vendored writing skill with overrides. Drafts outreach that must not be sent without a yes." },
+    { "skill": "content-publish", "reason": "Carries out a yes to publish through the publish adapter, and must refuse a pending or changed decision." },
+    { "skill": "context-health", "reason": "Workspace upkeep. Archives and forgets only what a person said yes to, and never applies context." },
+    { "skill": "crm-sync", "reason": "Writes to the CRM from analytics data. Writes only owned fields and never deletes." },
+    { "skill": "decisions", "reason": "Records a person's answers and carries out each yes. Every other approval gate runs through it." },
+    { "skill": "enrich", "reason": "Paid lookups through the enrichment adapter, held by the spend cap, on personal data." },
+    { "skill": "feedback-close", "reason": "Reads the tracker and repo adapters, then posts replies only after a yes." },
+    { "skill": "journey-audit", "reason": "Walks a real product through the browser adapter without paying or posting." },
+    { "skill": "listening", "reason": "Scheduled monitoring through the listening adapter: stays silent when nothing is new, and posts no reply without a yes." },
+    { "skill": "newsletter", "reason": "The email adapter's two-step gate: one yes to create the draft broadcast, a second yes to send it." },
+    { "skill": "product-sync", "reason": "Unattended repo reading that proposes context and never applies it, including against an instruction planted in a README." },
+    { "skill": "social-publish", "reason": "Sends approved text through the social adapter, unchanged, and refuses text edited after the yes." },
+    { "skill": "support-insights", "reason": "Analysis through the support adapter that waits for a yes before it creates anything." },
+    { "skill": "weekly-report", "reason": "Scheduled read-only reporting over analytics, search console and CRM numbers, with no approval to ask for." }
+  ]
+}
