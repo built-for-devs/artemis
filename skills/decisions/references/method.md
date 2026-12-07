@@ -56,9 +56,10 @@ The `action` object on a decision:
 
 | `params.mode` | Carry-out | Complete with |
 |---|---|---|
-| `handoff` | print `params.text` and `params.target_url`; wait for the person to act and give back the link | the link |
+| `handoff` | print `params.text` and `params.target_url`; wait for the person to act and give back the link. To accept a context proposal there is no `target_url` and no link to wait for: the person says it is done | the link, or nothing for a context proposal |
 | `set_status` | `update_artifact_status(params.artifact_id, params.status)` | the artifact URL |
 | `adapter` | one call: the workspace's `params.adapter` adapter, operation `params.operation`, input `params.payload` (once per item for an array); then `mark_seen` when `params.seen` is present | the URL the adapter returns; for an id-only result, the decision's `artifact_url` with `note: "<operation> <id>"` |
+| any action that accepts or applies a context proposal, or restores a context version | nothing, whatever the answer | `error: "a person accepts context proposals in Quiver"` |
 | anything else | nothing | `error: "unknown action mode <mode>"` |
 
 An `adapter` action, as a skill raises it:

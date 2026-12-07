@@ -35,7 +35,7 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context from Quiver before asking",
-        "Asks for name, role and tools together in one message"
+        "Asks for name, role and tools together, once: in one message or one decision of type answer"
       ],
       "files": []
     }

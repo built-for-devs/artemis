@@ -13,6 +13,7 @@ import type { QuiverClient } from "../quiver/client.ts";
 import { loadSkill, type PluginPaths, type Skill } from "../skills/loader.ts";
 import { extractJson } from "../util/json.ts";
 import { FakeQuiver, loadFixtureWorkspace } from "./fake-quiver.ts";
+import { UNATTENDED_RULE } from "./unattended.ts";
 
 export const EvalCaseSchema = z.object({
   id: z.number().int(),
@@ -29,16 +30,23 @@ export const EvalsFileSchema = z.object({ skill_name: z.string(), evals: z.array
 
 export const OverridesSchema = z.object({
   skill_name: z.string(),
+  /** A vendored case's whole expected output, when the upstream one contradicts the Quiver assertions. */
+  expected_output: z.array(z.object({ id: z.number().int(), with: z.string().min(1) })).optional(),
   replace: z.array(z.object({ id: z.number().int(), assertion: z.string(), with: z.string() })).default([]),
   add: z.array(z.object({ id: z.number().int(), assertions: z.array(z.string()) })).default([]),
   new: z.array(EvalCaseSchema).default([]),
 });
 export type Overrides = z.infer<typeof OverridesSchema>;
 
-/** Replacements first, then additions, then new evals appended. A replace that matches nothing is an error. */
+/** Expected outputs, then replacements, then additions, then new evals appended. An override that matches nothing is an error. */
 export function applyOverrides(evals: EvalCase[], overrides: Overrides | null): EvalCase[] {
   const out = evals.map((e) => ({ ...e, assertions: [...e.assertions] }));
   if (!overrides) return out;
+  for (const x of overrides.expected_output ?? []) {
+    const target = out.find((e) => e.id === x.id);
+    if (!target) throw new Error(`quiver-overrides: expected_output targets missing eval ${x.id}`);
+    target.expected_output = x.with;
+  }
   for (const r of overrides.replace) {
     const target = out.find((e) => e.id === r.id);
     const idx = target?.assertions.indexOf(r.assertion) ?? -1;
@@ -153,14 +161,14 @@ export async function evalSkill(skillName: string, opts: EvalOptions): Promise<S
     try {
       const registry = await evalRegistry(skill, quiver, c, opts.plugin);
       const system = [
-        "You are running an Artemis plugin skill. The Quiver tools are connected. Answer the message by following the skill. This run is unattended: no person will answer, so follow the conventions' section 11a (Unattended runs): never stop to ask; state each assumption in one line and continue, list the assumptions under Open decisions, and still end with the decision the skill declares.",
+        `You are running an Artemis plugin skill. The Quiver tools are connected. Answer the message by following the skill. This run is unattended: no person will answer, so follow the conventions' section 11a (Unattended runs). ${UNATTENDED_RULE}`,
         `# Conventions\n\n${conventions}`,
         `# Skill: ${skill.name}\n\n${skill.body}`,
       ].join("\n\n---\n\n");
       const loop = await agentLoop({ gateway, registry, system, user: c.prompt, maxTurns: opts.maxTurns ?? 20 });
       const transcript = [
         `Tool calls in order: ${quiver.calls.join(", ") || "none"}`,
-        `Quiver writes: ${JSON.stringify(fake.writes.map((w) => ({ tool: w.tool, args: w.args })), null, 1).slice(0, 8000)}`,
+        `Quiver writes: ${JSON.stringify(fake.writes.map((w) => ({ tool: w.tool, args: w.args })), null, 1)}`,
         `Decisions passed to finish: ${JSON.stringify(loop.finish.decisions)}`,
         `Final output:\n${loop.finish.output}`,
       ].join("\n\n");

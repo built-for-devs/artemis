@@ -1,0 +1,97 @@
+{
+  "_note": "A new workspace whose context exists and is empty, so every fact in the request is new.",
+  "context": {
+    "id": "ctx_trailapp_v1",
+    "orgId": "org_trailapp",
+    "version": 1,
+    "positioningStatement": "",
+    "productCategory": "",
+    "businessModel": "",
+    "icpDefinition": {
+      "definition": "",
+      "decisionMaker": "",
+      "primaryUseCase": "",
+      "jobsToBeDone": []
+    },
+    "coreProblem": "",
+    "messagingPillars": [],
+    "keyDifferentiators": "",
+    "competitiveLandscape": [],
+    "whyAlternativesFallShort": "",
+    "customerLanguage": {
+      "verbatims": []
+    },
+    "proofPoints": [],
+    "activeHypotheses": [],
+    "brandVoice": "",
+    "wordsToUse": [],
+    "wordsToAvoid": [],
+    "audiences": [],
+    "objections": [],
+    "switchingDynamics": {
+      "leaving": "",
+      "switchCost": "",
+      "trigger": ""
+    },
+    "learnings": {
+      "entries": [],
+      "changelog": []
+    },
+    "aiVisibility": null,
+    "updateSource": "manual",
+    "changeSummary": "Workspace created. No fields filled in.",
+    "createdAt": "{{today-1d}}T10:00:00.000Z"
+  },
+  "contextHistory": [
+    {
+      "id": "ctx_trailapp_v1",
+      "version": 1,
+      "changeSummary": "Workspace created. No fields filled in.",
+      "updateSource": "manual",
+      "updatedBy": "user_tessa",
+      "createdAt": "{{today-1d}}T10:00:00.000Z"
+    }
+  ],
+  "research": [],
+  "competitors": [],
+  "artifacts": [],
+  "content": [],
+  "tasks": [],
+  "memories": [],
+  "decisions": [],
+  "runs": [],
+  "jobs": [],
+  "metrics": [],
+  "visibilityRuns": [],
+  "aeoAudits": [],
+  "performanceLogs": [],
+  "sessions": [],
+  "campaigns": [
+    {
+      "id": "cmp_unassigned",
+      "orgId": "org_trailapp",
+      "name": "Unassigned",
+      "description": null,
+      "goal": null,
+      "status": "active",
+      "priority": "low",
+      "channels": [],
+      "startDate": null,
+      "endDate": null,
+      "ownerId": null,
+      "contextVersionId": null,
+      "links": null,
+      "createdAt": "{{today-200d}}T10:00:00.000Z",
+      "updatedAt": "{{today-200d}}T10:00:00.000Z"
+    }
+  ],
+  "integrations": {
+    "analytics": null,
+    "search_console": null,
+    "crm": null,
+    "social": null
+  },
+  "settings": {
+    "appOrigin": "https://trailapp.quivergtm.dev"
+  }
+}

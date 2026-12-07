@@ -1,0 +1,140 @@
+{
+  "_note": "Inboxwren before the repositioning in the request: an email tool for lifecycle marketers, on context version 2.",
+  "context": {
+    "id": "ctx_inboxwren_v2",
+    "orgId": "org_inboxwren",
+    "version": 2,
+    "positioningStatement": "Inboxwren is the email tool for lifecycle marketers who want to know a campaign reached the inbox.",
+    "productCategory": "Email tool",
+    "businessModel": "SaaS, by monthly send volume, from $49 a month.",
+    "icpDefinition": {
+      "definition": "Lifecycle marketers at B2B SaaS companies sending 100,000 or more emails a month.",
+      "decisionMaker": "Head of lifecycle marketing",
+      "primaryUseCase": "Check inbox placement before and after a send",
+      "jobsToBeDone": [
+        "Find out why a campaign went to spam"
+      ]
+    },
+    "coreProblem": "Teams learn that a campaign went to spam after the results are in.",
+    "messagingPillars": [
+      {
+        "pillar": "See placement before you send"
+      },
+      {
+        "pillar": "Fix the cause, not the subject line"
+      }
+    ],
+    "keyDifferentiators": "Placement tests on live seed inboxes. Names the failing DNS record.",
+    "competitiveLandscape": [
+      {
+        "name": "Sendgauge",
+        "notes": "Placement reports only, weekly."
+      }
+    ],
+    "whyAlternativesFallShort": "Sendgauge reports a drop a week after it happened.",
+    "customerLanguage": {
+      "verbatims": [
+        {
+          "quote": "we found out from the open rate",
+          "source": "Interview, lifecycle lead, 2026-08-22"
+        }
+      ]
+    },
+    "proofPoints": [],
+    "activeHypotheses": [],
+    "brandVoice": "Calm and exact. Names the record, the inbox and the fix.",
+    "wordsToUse": [
+      "placement",
+      "inbox",
+      "sender domain"
+    ],
+    "wordsToAvoid": [
+      "blast",
+      "guaranteed delivery"
+    ],
+    "audiences": [
+      {
+        "slug": "lifecycle-marketers",
+        "name": "Lifecycle marketers",
+        "whoTheyAre": "Marketers who own email programs at B2B SaaS companies.",
+        "measuredOn": "Activation, retention, revenue from email.",
+        "fears": "A launch email that lands in spam.",
+        "words": "placement, warm-up, seed list"
+      }
+    ],
+    "objections": [],
+    "switchingDynamics": {
+      "leaving": "",
+      "switchCost": "",
+      "trigger": ""
+    },
+    "learnings": {
+      "entries": [],
+      "changelog": []
+    },
+    "aiVisibility": null,
+    "updateSource": "manual",
+    "changeSummary": "Added Sendgauge and the DNS record differentiator.",
+    "createdAt": "{{today-70d}}T10:00:00.000Z"
+  },
+  "contextHistory": [
+    {
+      "id": "ctx_inboxwren_v1",
+      "version": 1,
+      "changeSummary": "First draft: email tool for lifecycle marketers.",
+      "updateSource": "manual",
+      "updatedBy": "user_tessa",
+      "createdAt": "{{today-160d}}T10:00:00.000Z"
+    },
+    {
+      "id": "ctx_inboxwren_v2",
+      "version": 2,
+      "changeSummary": "Added Sendgauge and the DNS record differentiator.",
+      "updateSource": "manual",
+      "updatedBy": "user_tessa",
+      "createdAt": "{{today-70d}}T10:00:00.000Z"
+    }
+  ],
+  "research": [],
+  "competitors": [],
+  "artifacts": [],
+  "content": [],
+  "tasks": [],
+  "memories": [],
+  "decisions": [],
+  "runs": [],
+  "jobs": [],
+  "metrics": [],
+  "visibilityRuns": [],
+  "aeoAudits": [],
+  "performanceLogs": [],
+  "sessions": [],
+  "campaigns": [
+    {
+      "id": "cmp_unassigned",
+      "orgId": "org_inboxwren",
+      "name": "Unassigned",
+      "description": null,
+      "goal": null,
+      "status": "active",
+      "priority": "low",
+      "channels": [],
+      "startDate": null,
+      "endDate": null,
+      "ownerId": null,
+      "contextVersionId": null,
+      "links": null,
+      "createdAt": "{{today-200d}}T10:00:00.000Z",
+      "updatedAt": "{{today-200d}}T10:00:00.000Z"
+    }
+  ],
+  "integrations": {
+    "analytics": null,
+    "search_console": null,
+    "crm": null,
+    "social": null
+  },
+  "settings": {
+    "appOrigin": "https://inboxwren.quivergtm.dev"
+  }
+}

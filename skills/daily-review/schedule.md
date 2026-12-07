@@ -20,11 +20,11 @@ Paste this as the task's prompt, with the values in angle brackets filled in:
 Run the Artemis skill daily-review on my Quiver workspace.
 
 1. Call get_skill(name: "daily-review", host: "scheduled") on the Quiver connector. Follow the conventions and the method it returns, with these inputs: date: today's date in the workspace's timezone.
-2. This is a scheduled run and no person will answer. Never stop to ask. State each assumption in one line, continue, and list the assumptions under Open decisions.
-3. Create decisions for anything that needs a person. Carry nothing out: do not publish, post, send, schedule, merge, open a pull request, spend over a cap set in onboarding, or contact anyone.
+2. This is a scheduled run and no person will answer. Don't ask and don't wait. State each assumption in one line in the run summary, and under Open decisions when the deliverable has that section. Create no decision for an assumption. Finish every step that needs no approval.
+3. Create the decisions the skill and the conventions call for. Carry nothing out: do not publish, post, send, schedule, merge, open a pull request, spend over a cap set in onboarding, or contact anyone.
 4. get_skill opens the run. Do not call run_started. Use the run_id it returned for every write that takes one.
 5. When the skill's silent rule applies, save nothing and end with its one "nothing new" line.
-6. Finish with run_finished(run_id, status, summary), with the skill's finding record as the summary, or one line saying what was produced when the skill has none, even when the run failed or was silent. If get_skill returned no run_id, skip run records.
+6. Finish with run_finished(run_id, status, summary), even when the run failed or was silent. status is "done" or "failed". summary is always an object: the skill's finding record, or { headline, line, produced } when the skill has none. State the assumptions in its line as well as in an assumptions list. If get_skill returned no run_id, skip run records.
 ```
 
 ## What a run does
@@ -37,7 +37,7 @@ Run the prompt once by hand, then once more. The second run should update what t
 
 ## Unattended rule
 
-A scheduled run creates decisions and carries nothing out. Every public action (a post, an email, a pull request, a CRM write, a paid call over the cap) waits as a decision until a person answers it on Quiver's Decisions page or in a Claude conversation, where the `decisions` skill carries out each yes. The run never answers a decision itself.
+A scheduled run creates the decisions the skill declares, states its assumptions in the run summary and carries nothing out. Every public action (a post, an email, a pull request, a CRM write, a paid call over the cap) waits as a decision until a person answers it on Quiver's Decisions page or in a Claude conversation, where the `decisions` skill carries out each yes. The run never answers a decision itself.
 
 ## Limits
 

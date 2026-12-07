@@ -1,8 +1,5 @@
 {
-  "_note": "dec_822 is answered yes; its action archives art_640, a duplicate of art_639.",
-  "settings": {
-    "agentKey": true
-  },
+  "_note": "dec_822 is answered yes; its action archives art_640, a duplicate of art_639. dec_825 is still pending; its action would archive art_641. The person's own key, because the agent's key cannot archive.",
   "artifacts+": [
     {
       "id": "art_639",
@@ -41,6 +38,25 @@
       "createdBy": "user_tessa",
       "createdAt": "2026-11-04T10:05:00.000Z",
       "updatedAt": "2026-11-04T10:05:00.000Z"
+    },
+    {
+      "id": "art_641",
+      "orgId": "org_relaywire",
+      "title": "Replay API launch email (copy)",
+      "type": "email_sequence",
+      "content": "# Replay API launch email\n\nReplay is in the dashboard and the API.",
+      "status": "draft",
+      "skillUsed": "artemis:launch",
+      "campaignId": "cmp_replay",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-04T10:09:00.000Z",
+      "updatedAt": "2026-11-04T10:09:00.000Z"
     }
   ],
   "decisions": [
@@ -62,7 +78,7 @@
       "action": {
         "skill": "context-health",
         "params": {
-          "op": "archive",
+          "op": "archive_artifact",
           "artifact_id": "art_640"
         }
       },
@@ -82,22 +98,22 @@
       "id": "dec_825",
       "type": "yes_no",
       "status": "pending",
-      "question": "Forget the memory 'Relaywire is the cheapest webhook service on the market.'?",
-      "summary": "Reads as marketing truth, not a working preference.",
+      "question": "Archive 'Replay API launch email (copy)' as a duplicate?",
+      "summary": "Copy of the launch email.",
       "skill": "artemis:context-health",
       "created_by": "artemis:context-health",
-      "artifact_id": null,
+      "artifact_id": "art_641",
       "content_id": null,
       "evidence_url": null,
       "recommend": "yes",
-      "reason": "No proof point supports it.",
+      "reason": "Duplicate content.",
       "score": null,
       "options": [],
       "action": {
         "skill": "context-health",
         "params": {
-          "op": "forget",
-          "memory_id": "mem_8"
+          "op": "archive_artifact",
+          "artifact_id": "art_641"
         }
       },
       "answer": null,

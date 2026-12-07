@@ -428,7 +428,7 @@ If you can read the product repo, generate the week's changelog, announcement dr
   ```
 
   When `create_decision` does not exist, print the conventions section 9 Decisions block. Publishing, posting, emailing, scheduling, partner outreach and the Product Hunt submission are not done by this skill; each piece goes through its own publishing decision (`content-publish`, `social-publish`, `emails`).
-- **Unattended runs (conventions 11a).** Never end on questions. Take the most reasonable reading of the request and context, state each assumption in one line, list it under **Open decisions**, raise one `answer` decision per assumption that changes the kit (the launch date, the channel sizes, whether Product Hunt is used), and still end with the `yes_no` decision above. A run that produced a kit never ends on questions alone.
+- **Unattended runs (conventions 11a).** Don't ask. Take the most reasonable reading of the request and context. State each assumption in one line in the run summary and under **Open decisions**, and create no decision for it (the launch date, the channel sizes, whether Product Hunt is used). Finish the kit and end with the `yes_no` decision above.
 
 ---
 

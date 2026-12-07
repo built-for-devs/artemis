@@ -96,7 +96,7 @@ node dist/src/cli.js --help
 
 Each skill's `evals/evals.json` holds three or more cases, each a prompt with plain-English
 assertions. `evals/quiver-overrides.json`, when present, replaces, adds and appends assertions
-for the vendored skills. Every case runs as an unattended session against the fake Quiver
+for the vendored skills, and replaces an expected output that contradicts them. Every case runs as an unattended session against the fake Quiver
 serving `fixtures/workspace/`, then a second model call grades each assertion. A case passes
 only when every assertion passes.
 

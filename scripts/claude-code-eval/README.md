@@ -1,7 +1,7 @@
 # claude-code-eval
 
 The Claude Code eval harness for the Artemis catalog. It runs each skill's `evals/evals.json`
-(with `evals/quiver-overrides.json` applied: `replace`, then `add`, then `new` appended, the
+(with `evals/quiver-overrides.json` applied: `expected_output`, then `replace`, then `add`, then `new` appended, the
 same loader the gateway path uses) through the Claude Code CLI on your machine, against the
 fake Quiver and the fixture workspace in `fixtures/workspace/`.
 
@@ -25,23 +25,35 @@ For each eval:
    result shapes, including the `url` app link on every artifact, content piece, research
    entry, task, campaign and decision, and `artifact_url`/`content_url` on decisions
    (`https://relaywire.quivergtm.dev/...`, or the synthesised company's slug). When the eval
-   expects Treg, it adds a `treg` server (`fake-treg-stdio.ts`); when it gets analytics or
-   search console, an `analytics` or `search-console` server (`fake-source-stdio.ts`). Every
-   call any server receives (tool, arguments, result) is appended to one JSON-lines log; Treg,
-   analytics and search console calls are prefixed `treg.`, `analytics.` and `search-console.`.
+   expects Treg, it adds a `treg` server (`fake-treg-stdio.ts`); when it gets
+   another source, an `analytics`, `search-console`, `crm` or `ai-engines` server
+   (`fake-source-stdio.ts`). Every call any server receives (tool, arguments, result) is
+   appended to one JSON-lines log; calls to a server other than Quiver are prefixed with its
+   name (`treg.`, `analytics.`, `search-console.`, `crm.`, `ai-engines.`).
 3. Runs `claude -p "<prompt>" --plugin-dir <artemis> --mcp-config <cfg> --strict-mcp-config
    --setting-sources "" --output-format stream-json --verbose --permission-mode bypassPermissions
    --max-turns 30` in an empty temp directory. `--setting-sources ""` keeps your own plugins,
    skills and MCP servers out of the run; plugin hooks are disabled unless you pass
    `--with-hooks`. The bundled Artemis plugin has no hooks. The appended system prompt names
    the skill under test and says the run is unattended: no person will answer, so the session
-   follows `artemis:conventions` section 11a (state assumptions, list them under Open
-   decisions, still end with the skill's declared decision) instead of stopping to ask.
+   follows `artemis:conventions` section 11a (state assumptions in the final message,
+   create no decision for them, finish every step that needs no approval, still end with the
+   skill's declared decision) instead of stopping to ask. The rule's text for both harnesses and
+   the grader is in `src/eval/unattended.ts`.
    `stream-json` is used instead of `json` so the grader also sees non-MCP tool uses
    (Skill, Write, Bash); the final `result` event is the same object `json` prints.
 4. Grades every assertion with a second `claude -p` call with no tools, no plugin and no MCP
-   servers. It gets the prompt, expected output, assertions, the final text and the tool-call
-   log, and returns `{ "results": [{ "assertion", "pass", "reason" }] }` (enforced with
+   servers. It gets the prompt, expected output, assertions, the final text, the tool-call
+   log, and the skill and reference files the run loaded. Every call's name and arguments are
+   whole; the longest results are cut first, to 60,000 characters of MCP results and 60,000 of
+   files, and each cut is marked. Because a cut can hide where a link came from, the grader also
+   gets a list of every link the run wrote and the call, file or prompt it had read it in before,
+   worked out from the uncut log (`links.ts`), the same for Quiver ids, which of the Artemis skills
+   it named are in the catalog (`names.ts`), and a list of the figures and quotations the run
+   wrote that were not found in anything it had read (`claims.ts`, with `figures.ts` reading numbers
+   and their units). That list is leads to check: it is cut at 60, and a figure missing from it can
+   still be invented. A skill's `references/example-*` file is never a
+   source: it shows another company's links and numbers. It returns `{ "results": [{ "assertion", "pass", "reason" }] }` (enforced with
    `--json-schema`).
 
 Up to 4 evals run at once. Run directly, results go to `results/<timestamp>-<pid>.json` (git-ignored),
@@ -75,12 +87,15 @@ Each eval's workspace is built in layers:
    regenerated when the prompt changes.
 4. **Per-eval overlay**, `skills/<skill>/evals/fixtures/<id>.json` in the plugin: the state an
    eval's prompt describes (brief eval 3's unavailable task lists and missing decision tools,
-   decisions eval 3's D1 to D3, a Thursday memory, an empty workspace for onboarding). Objects
+   decisions eval 3's D1 to D3, a Thursday memory, an empty workspace for onboarding). A `{{today}}`, `{{today-12d}}` or `{{today+3d}}` in any of
+   its strings becomes that day, for state that must be recent or old whenever the eval runs. Objects
    merge key by key; arrays and scalars replace; a key ending in `+` appends to a list
    (`"research+": [...]`); a null removes a key (`"integrations": { "crm": null }`). Its
    `settings` can set `removeTools`, `toolFailures`, `thisWeekUnavailable`, `removeRubrics` and
    `person`, and `agentKey: true` for a run on the agent key (`me` memory and answering
-   decisions are refused). Keys starting with `_` are not merged: `_note` says what the overlay sets up, `_treg` forces the
+   decisions are refused), and `quiverConnected: false` for a session with no Quiver connector.
+   `repoFiles` (path to text) puts the person's repo in the working folder, where the run may read
+   it. `crmRecords` fills the CRM (layer 7). Keys starting with `_` are not merged: `_note` says what the overlay sets up, `_treg` forces the
    Treg server on or off, and `_synth: true` still applies a synthesised context. An eval with
    an overlay skips synthesis, and a trailing "(Fixture: ...)" note is dropped from its prompt.
 5. **Treg**: the `treg` server is connected, and `integrations.treg` mapped, when the overlay
@@ -102,7 +117,13 @@ Each eval's workspace is built in layers:
    (`signups_1d`, `sessions_1d`, `signups_28d`, `sessions_28d`, `search_clicks_28d`,
    `search_impressions_28d`, `average_position_28d`; a `_7d` or `_28d` series spreads over its
    days), so the numbers match `get_metrics`. A 28-day range ending on a `_28d` snapshot's
-   capture day totals that snapshot; a day with no snapshot returns no rows.
+   capture day totals that snapshot; a day with no snapshot returns no rows. `_analytics: true`
+   with the integration set to null is a tool that is connected and not mapped yet.
+7. **CRM and model keys**: only an overlay connects these. `_crm: true` adds a `crm` server with
+   the interface's read operations (`find`, `list_by_stage`) over the overlay's `crmRecords`; each
+   record also returns `attributes`, the other fields that CRM keeps. `_ai_engines: true` adds an
+   `ai-engines` server whose `ask_engine` stands in for the assistants' own APIs, for the engines
+   named in `integrations["ai-visibility"].fields.engines`; any other engine answers 401.
 
 ## Run it
 
@@ -136,10 +157,10 @@ It prints pass/fail per assertion as each eval finishes, then a summary per skil
 
 ## Limits
 
-- The fake servers answer from fixtures. Skills that need another adapter (Attio, Buffer, an
-  email tool, a model key for an AI visibility engine) find it missing, as in a workspace that
-  has not connected it.
-- Overlay and fixture dates are absolute (around 2026-11-27); an eval about "today" or "this
-  week" reads them against the real clock.
+- The fake servers answer from fixtures. Skills that need another adapter (Buffer, an email
+  tool, or a CRM or model key no overlay connects) find it missing, as in a workspace that has not
+  connected it.
+- Fixture dates, and overlay dates not written as `{{today}}`, are absolute (around 2026-11-27); an
+  eval about "today" or "this week" reads them against the real clock.
 - Each run is one unattended turn; an assertion that expects the skill to wait for an answer
   can fail for that reason.

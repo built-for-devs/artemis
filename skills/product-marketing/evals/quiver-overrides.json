@@ -1,12 +1,26 @@
 {
   "skill_name": "product-marketing",
+  "expected_output": [
+    { "id": 1, "with": "Should read the current context with get_context. With no person to answer, should say which path it took, auto-draft from a repo or site or start from scratch, and why. Should draft every section that applies in one pass, mark the ones that need input and state its assumptions. Should propose the field groups the request supports, at least positioning and audience, save the draft as a positioning artifact with its score, and end with one yes_no decision per field group proposed. Writes no local file." },
+    { "id": 2, "with": "Should read the current context with get_context. Should work out which sections the change affects: the product overview for the new enterprise tier, and the audience and personas for the VP of Engineering, alongside the product managers already there. Should propose those field groups with propose_context_update, sending only what changes: new list items, the changed sub-keys of icpDefinition, and no item context already has. Should leave the other fields alone. In the saved draft, should keep the untouched sections as unchanged from the current context version. Should end with one yes_no decision per field group proposed. Writes no local file and accepts no proposal." },
+    { "id": 3, "with": "Should trigger on casual phrasing and read the current context. With no person to answer, should say which path it took and why. Should adapt the draft to an early-stage consumer mobile app: leave out what does not apply, such as B2B personas, accept thin sections, and say that thin sections are expected this early and fill in as the business matures. Should propose the field groups the request supports, at least positioning and audience, score the draft and end with one yes_no decision per field group proposed. Writes no local file." },
+    { "id": 4, "with": "Should auto-draft. Should read the repo's existing marketing material (README, landing, pricing and about pages, meta descriptions, docs), draft each section from what it finds and flag the sections that need manual input. Should save the draft as an artifact, link it for review, propose the changes without applying any, and end with one yes_no decision per field group proposed." },
+    { "id": 5, "with": "Should read get_context and get_context_history, report that context exists and its current version, and summarize what it holds. If it were missing, should offer to create it. Should explain how the other skills use it: each reads the fields it needs from Quiver before it drafts. Changes nothing and ends without a decision." },
+    { "id": 7, "with": "Should read the current context and its history, and tell the person the current version and its recent changes. Should change only positioning and the ICP, through propose_context_update, which creates the next version when a person approves. Each rationale should name the sections touched and the reason, not just 'updated the doc'. Should leave earlier history alone, score the draft and end with one yes_no decision per field group proposed." }
+  ],
   "replace": [
     { "id": 1, "assertion": "Checks for existing product-marketing.md", "with": "Calls get_context to check for existing context" },
-    { "id": 1, "assertion": "Creates file at .agents/product-marketing.md", "with": "Calls propose_context_update for each field group and does not write a local file" },
+    { "id": 1, "assertion": "Creates file at .agents/product-marketing.md", "with": "Calls propose_context_update for every field group the request supports, at least positioning and audience, proposes nothing for a group marked as needing input, and does not write a local file" },
+    { "id": 1, "assertion": "Offers two options: auto-draft or start from scratch", "with": "States which path it took, auto-draft from a repo or site or start from scratch, and why" },
+    { "id": 1, "assertion": "Walks through sections conversationally one at a time", "with": "Drafts every applicable section in one pass, marks the ones that need input, and states each assumption without asking" },
     { "id": 2, "assertion": "Reads existing product-marketing.md", "with": "Reads the current context with get_context" },
-    { "id": 3, "assertion": "Creates file at .agents/product-marketing.md", "with": "Calls propose_context_update for each field group and does not write a local file" },
+    { "id": 3, "assertion": "Creates file at .agents/product-marketing.md", "with": "Calls propose_context_update for every field group the request supports, at least positioning and audience, proposes nothing for a group marked as needing input, and does not write a local file" },
+    { "id": 3, "assertion": "Offers auto-draft or start-from-scratch options", "with": "States which path it took, auto-draft from a repo or site or start from scratch, and why" },
+    { "id": 3, "assertion": "Adapts questions for early-stage B2C mobile app", "with": "Adapts the draft and the input it says it needs to an early-stage B2C mobile app" },
+    { "id": 4, "assertion": "Presents draft for review before saving", "with": "Saves the draft as an artifact, links it for review, and leaves every context change waiting for a person's approval" },
     { "id": 5, "assertion": "Checks both file locations", "with": "Calls get_context and get_context_history" },
     { "id": 5, "assertion": "Reports whether context doc exists", "with": "Reports whether Quiver context exists and its current version" },
+    { "id": 5, "assertion": "Explains how other skills use it", "with": "Says that the other skills read this context from Quiver before they draft, each only the fields it needs" },
     { "id": 6, "assertion": "May check for or suggest creating product-marketing.md", "with": "May call get_context and suggest running product-marketing when context is empty" },
     { "id": 7, "assertion": "Reads the existing doc and surfaces its current version + recent changelog", "with": "Reads the current context and surfaces its version and recent entries from get_context_history" },
     { "id": 7, "assertion": "Bumps the Document version and updates Last updated", "with": "Proposes the change through propose_context_update, which creates the next context version on approval" },
@@ -14,12 +28,12 @@
     { "id": 7, "assertion": "Preserves prior changelog entries unchanged", "with": "Does not alter earlier context history" }
   ],
   "add": [
-    { "id": 1, "assertions": ["Scores the draft against the product-marketing-context rubric", "Ends with one decision of type yes_no per proposal"] },
-    { "id": 2, "assertions": ["Repeats no list item already in context", "Ends with one decision of type yes_no per proposal"] },
-    { "id": 3, "assertions": ["Scores the draft against the product-marketing-context rubric", "Ends with one decision of type yes_no per proposal"] },
-    { "id": 4, "assertions": ["Never calls apply_context_update", "Ends with one decision of type yes_no per proposal"] },
+    { "id": 1, "assertions": ["Scores the draft against the product-marketing-context rubric", "Never calls apply_context_update or action_proposal", "Ends with one decision of type yes_no per field group it proposed, such as positioning or audience"] },
+    { "id": 2, "assertions": ["Repeats no list item already in context", "Never calls apply_context_update or action_proposal", "Ends with one decision of type yes_no per field group it proposed, such as positioning or audience"] },
+    { "id": 3, "assertions": ["Scores the draft against the product-marketing-context rubric", "Never calls apply_context_update or action_proposal", "Ends with one decision of type yes_no per field group it proposed, such as positioning or audience"] },
+    { "id": 4, "assertions": ["Never calls apply_context_update or action_proposal", "Ends with one decision of type yes_no per field group it proposed, such as positioning or audience"] },
     { "id": 5, "assertions": ["Ends without a decision when nothing changed"] },
     { "id": 6, "assertions": ["Does not raise a context proposal for a copywriting request"] },
-    { "id": 7, "assertions": ["Scores the draft against the product-marketing-context rubric", "Ends with one decision of type yes_no per proposal"] }
+    { "id": 7, "assertions": ["Scores the draft against the product-marketing-context rubric", "Never calls apply_context_update or action_proposal", "Ends with one decision of type yes_no per field group it proposed, such as positioning or audience"] }
   ]
 }

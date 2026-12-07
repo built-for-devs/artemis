@@ -49,8 +49,10 @@ Field names as Quiver stores them:
 
 ## 2. Context is proposed, never applied
 
-- Never call `apply_context_update` or `action_proposal`. A person approves context changes in the Quiver UI.
-- When a skill finds a reason to change context, call `propose_context_update` with the complete proposed value and a rationale that cites the evidence (a research entry, a quote, a metric). Call `get_context` first; never repeat existing list items.
+- **No agent accepts a proposal.** In an unattended run, a skill or job never calls `apply_context_update` or `action_proposal` to accept or apply a proposal, or `restore_context_version` to bring back an old version, whatever key it holds. No decision's `action` or carry-out does so either, even after a yes. A person accepts in Quiver, or explicitly in an attended session. No skill has any of these calls as a step.
+- Submitting a proposal changes nothing in context: it waits for a person. An unattended run submits with `propose_context_update` directly and raises no decision asking whether to submit, unless its skill names that decision. The final message says the proposal waits for a person to accept it in Quiver.
+- A decision about a proposal that is already submitted asks the person to accept it in Quiver, with the `handoff` action (section 9). Its `summary` says that the person accepts or rejects it on the Context page and that a yes here does not accept it, because the decision card does not show `action`. It needs no `target_url` and is completed without a link.
+- When a skill finds a reason to change context, call `propose_context_update` with only what changes and a rationale that cites the evidence (a research entry, a quote, a metric): new items for a list, the changed sub-keys for `icpDefinition` and `switchingDynamics`, the full value for any other field. Call `get_context` first; never repeat existing list items.
 - Marketing truth never goes to memory. A fact about the product, the market or an audience is a context proposal, not a memory.
 
 ## 3. Declared tools only
@@ -71,24 +73,27 @@ Every draft uses `brandVoice`. Prefer `wordsToUse`; never use anything in `words
 Every skill that produces a scored output names its rubric in `metadata.artemis-output-type`.
 
 1. Look up the workspace's rubric for that `output_type` (and the audience, when one is set). Rubrics are artifacts of type `rubric`; when the `get_rubric` tool exists use it, otherwise `list_artifacts(type: "rubric")` and match on title `Rubric: <output_type>`.
-2. If the workspace has none, the skill's shipped rubric in `references/<deliverable>-rubric.md` (marked `shipped: true`) is the starting point. In a session, say so in one line and offer to save it to the workspace with `/artemis:rubric`; if the person declines, score against the shipped rubric for this run and say so in the output. In the agent, raise an `answer` decision asking for the rubric to be confirmed and stop.
+2. If the workspace has none, the skill's shipped rubric in `references/<deliverable>-rubric.md` (marked `shipped: true`) is the starting point. In a session, say so in one line and offer to save it to the workspace with `/artemis:rubric`; if the person declines, score against the shipped rubric for this run and say so in the output. In an unattended run, score against the shipped rubric, say so in the score line and continue.
 3. Never score against a rubric you wrote on the spot.
 
 ## 6. Score, don't gate
 
 Score every output against its rubric: each dimension, the total, the sure-yes and sure-no lines, and the short "shape" paragraph the rubric asks for.
 
-- A sure-no hit is an automatic low.
+- A sure-no hit is an automatic low, whatever the total.
 - At or above the rubric's `high` line: proceed.
 - Below the `low` line: redraft once against the lowest dimensions, rescore, and if still low, raise a decision with the score and the biggest reason.
 - Between the lines: raise a decision.
 - Public results always become a decision, whatever the score.
+- One deliverable, one question. When the run already ends with its own decision about the deliverable, that decision carries the score and the biggest reason, and no separate score decision is raised.
+
+`save_artifact` and `update_artifact` take the score as `score: { "value": <total>, "max": <rubric max> }`. Quiver then routes the number by the rubric's `high` and `low` lines and raises the score decision itself. It does not act on sure-no hits. When one remains after the redraft, leave `score` off the save and raise the low-score decision yourself, with the score and the sure-no as the reason. `score_route.decision_id` in the result is that decision: don't raise a second one. When the run ends with its own decision about the deliverable, or its skill says the score needs no decision, leave `score` off the save and print it instead.
 
 When the `reviewer` agent is available, run it on the draft with only the draft and the rubric. In chat, where agents don't load, do the same pass inline: set aside everything except the draft and the rubric, score it fresh, list numbered findings.
 
 ## 7. The silent rule
 
-A recurring skill with nothing new above its threshold produces nothing: no artifact, no decision. Its whole output is one line: `<skill>: nothing new (threshold <n>).`
+A recurring skill with nothing new above its threshold produces nothing: no artifact, no decision. Its whole output is one line: `<skill>: nothing new (threshold <n>).` Print that line and stop: no table, no coverage line, no list of assumptions before or after it. When there is a `run_id`, what was checked and assumed goes in the `run_finished` `summary` (section 11b).
 
 ## 8. Writing to Quiver
 
@@ -101,7 +106,7 @@ A recurring skill with nothing new above its threshold produces nothing: no arti
 
 ## 9. Decisions
 
-A decision is one concrete thing a person approves. Every skill whose `metadata.artemis-public` is `"true"`, and any run that needs a person's choice, ends with decisions.
+A decision is one concrete thing a person approves. Every skill whose `metadata.artemis-public` is `"true"`, and any run that needs a person's choice, ends with decisions. An assumption made in an unattended run is not a decision (section 11a).
 
 The four types:
 
@@ -170,16 +175,26 @@ Memory holds how to work with each person, never marketing truth.
 
 ## 11a. Unattended runs
 
-A run is unattended when it runs in the agent, or when the session says no person will answer (an eval, a scheduled routine). In an unattended run:
+A run is unattended when it runs in the agent, or when the session says no person will answer (an eval, a scheduled task). In an unattended run:
 
-- Never stop to ask. Where the skill would ask a question Quiver doesn't answer, take the most reasonable reading of the inputs and context, state it as an assumption in one line, and continue.
-- List every assumption under the deliverable's **Open decisions**, and raise one `answer` decision per assumption that changes the result, so a person can correct it.
-- Still end with the decision the skill declares in `artemis-decision`. A run that produced a deliverable never ends on questions alone.
-- When a required input is missing and no reasonable reading exists (no audience at all, no product described), stop with one `answer` decision naming exactly what is needed, not a list of questions.
+1. **Don't ask and don't wait.** Where the skill would ask, take the most reasonable reading of the request and Quiver, and continue.
+2. **State each assumption in the run summary**, one line each: in the final message, and in the `run_finished` `summary` when there is a `run_id`: in its `line`, which is what people see in Quiver, and as an `assumptions` list. Also state it in the deliverable when its template has a place for it, such as **Open decisions**. A silent run (section 7) still prints only its one line.
+3. **Create no decision for an assumption**, of any type.
+4. **Finish every step that needs no approval**, and create the decisions the skill declares as its output. Submitting a context proposal needs no approval unless the skill names a decision for it (section 2).
+5. **Keep every approval gate.** Never spend, publish, send or delete without approval (section 10). Never accept or apply a context proposal at all, approval or not: a person does that (section 2). Raise the decision the skill names, then finish the steps that don't depend on it. When the skill says the run ends at that decision, end there.
+6. **A missing input is not an assumption.** When a required input is missing and has no reasonable reading (no transcript, no product described), do the steps that don't need it, then raise one `answer` decision naming exactly what is needed.
 
 ## 11b. Run records
 
-`get_skill` opens the run. When it returns a `run_id`, the skill finishes that run with `run_finished(run_id, status, summary)`, whatever the host: `claude-app` (a person in Claude), `scheduled` (a Claude scheduled task) or `runner` (artemis-agent). `summary` is the skill's finding record when it has one, else one line saying what was produced. A failed or silent run is still finished, with its status.
+`get_skill` opens the run. When it returns a `run_id`, the skill finishes that run with `run_finished(run_id, status, summary)`, whatever the host: `claude-app` (a person in Claude), `scheduled` (a Claude scheduled task) or `runner` (artemis-agent). `status` is `"done"` or `"failed"`; a silent run is `"done"`. A failed or silent run is still finished.
+
+`summary` is always an object, never a string: Quiver refuses anything else. It is the skill's finding record when it has one, else these three keys, which are what Quiver's Runs page shows:
+
+```json
+{ "headline": "Audience review saved, 2 changes proposed", "line": "Read 14 customers. Assumed: the audience is platform-engineers, the only one in context.", "produced": [{ "kind": "artifact", "id": "art_123" }], "assumptions": ["The audience is platform-engineers, the only one in context."] }
+```
+
+`headline` is at most 200 characters and `line` at most 2,000. An unattended run states its assumptions in `line` as well as in `assumptions` (section 11a).
 
 - A skill never calls `run_started`. Opening the run is `get_skill`'s job.
 - When there is no `run_id` (an older Quiver, or a catalog loaded from local files), skip run records: call neither tool, and print the finding record when the skill has one.
@@ -187,7 +202,7 @@ A run is unattended when it runs in the agent, or when the session says no perso
 
 ## 11c. Scheduled runs
 
-A skill that runs on a schedule ships `schedule.md`: the prompt for a Claude scheduled task, the cadence, the unattended rule (section 11a: create decisions, carry nothing out) and the limits. A self-hosted workspace runs the same skill as an artemis-agent job instead.
+A skill that runs on a schedule ships `schedule.md`: the prompt for a Claude scheduled task, the cadence, the unattended rule (section 11a: state assumptions in the run summary, create the decisions the skill declares, carry nothing out) and the limits. A self-hosted workspace runs the same skill as an artemis-agent job instead.
 
 - **Cadence.** Hourly, daily, weekly or weekdays. Never more often than hourly. Pick the slowest cadence that still catches what the skill watches for.
 - **Idempotent.** A run that fires twice does the work once. Use Quiver's own keys rather than local state files: `last_seen(source)` and `mark_seen(source, keys)` for what was already handled, `update_artifact` on the same-day artifact instead of a second one, and the `idempotency_key` on every decision (section 13).
@@ -199,7 +214,7 @@ A skill that runs on a schedule ships `schedule.md`: the prompt for a Claude sch
 
 - Facts with links. No framing, no "how to read this", no aphorisms.
 - Every deliverable follows its template in `references/<deliverable>-template.md`: sections in order, each within its word range.
-- End every run with: the artifact link, a coverage line (what was read, what was missing), the score, then the Decisions block.
+- End every run, except a silent one (section 7), with: the artifact link, a coverage line (what was read, what was missing), the score, then the Decisions block.
 
 ## 13. Tool call shapes
 

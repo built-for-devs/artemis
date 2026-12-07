@@ -72,7 +72,7 @@ The skeleton every run of this skill fills. Plan mode fills sections 1 to 6; syn
   | Task | Completed unaided | Completed with hint | Failed | Median time |
   |---|---|---|---|---|
 
-- **Voice notes:** counts out of the number of sessions.
+- **Voice notes:** counts out of the number of sessions. Leave the section out in plan mode.
 
 ## 8. Findings
 
@@ -84,14 +84,14 @@ The skeleton every run of this skill fills. Plan mode fills sections 1 to 6; syn
   |---|---|---|---|---|---|
 
   Followed by `watch` items seen in one session.
-- **Voice notes:** a finding names a cause. Verbatim quotes with role.
+- **Voice notes:** a finding names a cause. Verbatim quotes with role. Leave the section out in plan mode.
 
 ## 9. Hypotheses and follow-ups
 
 - **Purpose:** ties results to what the team believed.
 - **Length:** 60 to 200 words.
 - **Structure:** a table of active hypotheses with supported, contradicted or silent, then a list of follow-ups.
-- **Voice notes:** contradictions first.
+- **Voice notes:** contradictions first. Leave the section out in plan mode.
 
 ## Open decisions
 

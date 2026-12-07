@@ -32,9 +32,9 @@ function slug(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "");
 }
 
-/** An answer to a question that names some of the brands, chosen by the question's hash. */
-function answerFor(question: string, brands: string[]): { text: string; named: string[]; sources: Row[] } {
-  const h = hash(question);
+/** An answer to a question that names some of the brands, chosen by the hash of the question (and the engine, when given). */
+export function answerFor(question: string, brands: string[], engine = ""): { text: string; named: string[]; sources: Row[] } {
+  const h = hash(engine + question);
   const named = brands.filter((_, i) => ((h >> i) & 1) === 1).slice(0, 3);
   const list = named.length ? named : brands.slice(1, 2);
   const text = list.length

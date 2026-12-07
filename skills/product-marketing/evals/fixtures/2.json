@@ -1,0 +1,168 @@
+{
+  "_note": "Sprintlark before the change in the request: for product managers only, two self-serve plans, filled lists that must be preserved.",
+  "context": {
+    "id": "ctx_sprintlark_v3",
+    "orgId": "org_sprintlark",
+    "version": 3,
+    "positioningStatement": "Sprintlark is the roadmap tool for product managers who need every roadmap item tied to the customer request behind it.",
+    "productCategory": "Product roadmap software",
+    "businessModel": "SaaS, per editor. Starter at $19 and Team at $39 per editor a month. Viewers are free.",
+    "icpDefinition": {
+      "definition": "Product managers at software companies of 20 to 200 people.",
+      "decisionMaker": "Head of product",
+      "primaryUseCase": "Keep one roadmap linked to customer requests",
+      "jobsToBeDone": [
+        "Show why an item is on the roadmap",
+        "Stop answering the same roadmap question in chat"
+      ]
+    },
+    "coreProblem": "Product managers cannot show which customer request put an item on the roadmap.",
+    "messagingPillars": [
+      {
+        "pillar": "Every item has a reason"
+      },
+      {
+        "pillar": "One roadmap, many views"
+      }
+    ],
+    "keyDifferentiators": "Requests link to roadmap items both ways. Viewers are free.",
+    "competitiveLandscape": [
+      {
+        "name": "Planboard",
+        "notes": "Strong timelines; requests live in a separate add-on."
+      },
+      {
+        "name": "Spreadsheets",
+        "notes": "The most common alternative; nobody trusts the latest copy."
+      }
+    ],
+    "whyAlternativesFallShort": "Planboard sells requests separately; spreadsheets go stale in a week.",
+    "customerLanguage": {
+      "verbatims": [
+        {
+          "quote": "why is this even on the roadmap",
+          "source": "Interview, product manager, 2026-09-18"
+        }
+      ]
+    },
+    "proofPoints": [
+      {
+        "claim": "1,200 teams keep a roadmap in Sprintlark",
+        "evidence": "billing export, 2026-10-01",
+        "whereUsable": [
+          "site",
+          "sales"
+        ]
+      }
+    ],
+    "activeHypotheses": [],
+    "brandVoice": "Direct and friendly. Short sentences. Shows the screen instead of describing it.",
+    "wordsToUse": [
+      "roadmap",
+      "request",
+      "reason"
+    ],
+    "wordsToAvoid": [
+      "synergy",
+      "game-changing"
+    ],
+    "audiences": [
+      {
+        "slug": "product-managers",
+        "name": "Product managers",
+        "whoTheyAre": "Product managers who own a roadmap at a software company of 20 to 200 people.",
+        "measuredOn": "Shipped outcomes, stakeholder trust.",
+        "fears": "A roadmap review where nobody remembers why an item is there.",
+        "words": "backlog, stakeholder, quarterly review"
+      }
+    ],
+    "objections": [
+      {
+        "objection": "We already have a tracker.",
+        "antiPersona": "Teams of fewer than three product people",
+        "answer": "The tracker holds the work. Sprintlark holds the reason for it."
+      }
+    ],
+    "switchingDynamics": {
+      "leaving": "A spreadsheet with a tab per quarter",
+      "switchCost": "An afternoon to import the sheet",
+      "trigger": "A roadmap review that goes badly"
+    },
+    "learnings": {
+      "entries": [],
+      "changelog": []
+    },
+    "aiVisibility": null,
+    "updateSource": "manual",
+    "changeSummary": "Added the 1,200 teams proof point.",
+    "createdAt": "{{today-40d}}T10:00:00.000Z"
+  },
+  "contextHistory": [
+    {
+      "id": "ctx_sprintlark_v1",
+      "version": 1,
+      "changeSummary": "First draft: positioning, product-managers audience.",
+      "updateSource": "manual",
+      "updatedBy": "user_tessa",
+      "createdAt": "{{today-150d}}T10:00:00.000Z"
+    },
+    {
+      "id": "ctx_sprintlark_v2",
+      "version": 2,
+      "changeSummary": "Added Planboard and the tracker objection.",
+      "updateSource": "manual",
+      "updatedBy": "user_tessa",
+      "createdAt": "{{today-90d}}T10:00:00.000Z"
+    },
+    {
+      "id": "ctx_sprintlark_v3",
+      "version": 3,
+      "changeSummary": "Added the 1,200 teams proof point.",
+      "updateSource": "manual",
+      "updatedBy": "user_tessa",
+      "createdAt": "{{today-40d}}T10:00:00.000Z"
+    }
+  ],
+  "research": [],
+  "competitors": [],
+  "artifacts": [],
+  "content": [],
+  "tasks": [],
+  "memories": [],
+  "decisions": [],
+  "runs": [],
+  "jobs": [],
+  "metrics": [],
+  "visibilityRuns": [],
+  "aeoAudits": [],
+  "performanceLogs": [],
+  "sessions": [],
+  "campaigns": [
+    {
+      "id": "cmp_unassigned",
+      "orgId": "org_sprintlark",
+      "name": "Unassigned",
+      "description": null,
+      "goal": null,
+      "status": "active",
+      "priority": "low",
+      "channels": [],
+      "startDate": null,
+      "endDate": null,
+      "ownerId": null,
+      "contextVersionId": null,
+      "links": null,
+      "createdAt": "{{today-200d}}T10:00:00.000Z",
+      "updatedAt": "{{today-200d}}T10:00:00.000Z"
+    }
+  ],
+  "integrations": {
+    "analytics": null,
+    "search_console": null,
+    "crm": null,
+    "social": null
+  },
+  "settings": {
+    "appOrigin": "https://sprintlark.quivergtm.dev"
+  }
+}

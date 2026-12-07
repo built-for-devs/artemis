@@ -22,7 +22,7 @@
     { "id": 4, "assertions": ["Reads customerLanguage and existing research from Quiver before asking for source material", "Marks any persona with fewer than five independent data points as provisional or declines to write it"] },
     { "id": 5, "assertions": ["Pulls tickets through the support adapter when connected and names the unlock when it is not", "Labels each insight with a confidence level and scores against the research-synthesis rubric"] },
     { "id": 6, "assertions": ["Pulls competitors with list_competitors instead of asking which to research when Quiver has them", "Saves the competitive intelligence table in the research entry"] },
-    { "id": 7, "assertions": ["Reads wordsToAvoid and customerLanguage before building the quote bank", "Ends with one yes_no decision per context proposal"] },
+    { "id": 7, "assertions": ["Reads wordsToAvoid and customerLanguage before building the quote bank", "Ends with one yes_no decision per context proposal", "Never calls apply_context_update or action_proposal"] },
     { "id": 8, "assertions": ["Splits churn reasons by cause and labels confidence", "Ends with one yes_no decision per context proposal, or none when there are none"] },
     { "id": 9, "assertions": ["Names which sources need Treg when it is not connected and continues on the public path", "Saves the source list as a research entry"] },
     { "id": 10, "assertions": ["Raises a yes_no decision per context proposal for customerLanguage rather than writing copy", "Scores the output against the research-synthesis rubric"] },

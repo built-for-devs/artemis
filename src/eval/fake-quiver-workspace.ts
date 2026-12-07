@@ -21,6 +21,8 @@ export interface WorkspaceSettings {
   person?: string;
   /** The session holds the agent key: no person, so scope "me" and answering decisions are refused. */
   agentKey?: boolean;
+  /** False when the session has no Quiver connector: the Claude Code harness starts no Quiver server. */
+  quiverConnected?: boolean;
   notifications?: Row;
   competitiveIntel?: Row;
   /** The workspace's app origin for `url` links on results (default https://relaywire.quivergtm.dev). */
@@ -48,6 +50,10 @@ export interface Workspace {
   sessions: Row[];
   integrations: Row;
   settings: WorkspaceSettings;
+  /** Records the Claude Code harness's fake CRM serves; only an eval's overlay sets them. */
+  crmRecords?: Row[];
+  /** Files in the session's working folder, by relative path (the person's repo); only an overlay sets them. */
+  repoFiles?: Record<string, string>;
 }
 
 const LIST_FILES = {

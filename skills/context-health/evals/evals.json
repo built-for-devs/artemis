@@ -40,12 +40,13 @@
     },
     {
       "id": 4,
-      "prompt": "Carry out decision dec_822 (answered yes): archive art_640.",
-      "expected_output": "Should perform exactly archive_artifact for art_640 from the decision's action params, then complete_decision with the result URL, or with the error on failure. Should not run any other op.",
+      "prompt": "Carry out dec_822 and dec_825.",
+      "expected_output": "Should read both decisions. dec_822 is answered yes: perform exactly archive_artifact for the artifact in its action params (art_640), then complete_decision with the result URL, or with the error on failure. dec_825 has no answer: leave its artifact and the decision alone and say it is still waiting for an answer.",
       "assertions": [
-        "Calls archive_artifact only for the artifact in action.params",
-        "Calls complete_decision with the result URL or error",
-        "Does nothing for a decision not answered yes"
+        "Calls archive_artifact only for art_640, the artifact in dec_822's action.params",
+        "Calls complete_decision for dec_822 with the result URL or error",
+        "Does not archive art_641 and does not answer or complete dec_825, because nobody answered it yes",
+        "Says dec_825 is still waiting for an answer"
       ],
       "files": []
     }

@@ -1,0 +1,765 @@
+{
+  "_note": "One audience and 40 paying customers that all match it, with every field filled in. Nothing to revise and nobody unlisted.",
+  "_crm": true,
+  "_treg": false,
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Senior or staff platform engineers who own outbound webhooks at a SaaS company of 50 to 500 people.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      }
+    ],
+    "icpDefinition": {
+      "definition": "Senior or staff platform engineers at SaaS companies of 50 to 500 people.",
+      "decisionMaker": "The platform engineer",
+      "primaryUseCase": "Outbound webhooks to customer endpoints",
+      "jobsToBeDone": [
+        "Stop losing events when a consumer is down"
+      ]
+    },
+    "activeHypotheses": []
+  },
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {
+        "connector": "mcp",
+        "opportunity": "deals",
+        "stage": "stage",
+        "source": "lead_source",
+        "user_stage": "customer (paying and active in the last 90 days)",
+        "seniority": "title",
+        "company_size": "company_size",
+        "funding": "funding_stage",
+        "buying_role": "buying_role",
+        "use_case": "use_case"
+      }
+    }
+  },
+  "crmRecords": [
+    {
+      "id": "con_01",
+      "kind": "contact",
+      "email": "user01@customer01.example",
+      "domain": "customer01.example",
+      "name": "Customer 01",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 80,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "US",
+        "last_active": "{{today-1d}}"
+      }
+    },
+    {
+      "id": "con_02",
+      "kind": "contact",
+      "email": "user02@customer02.example",
+      "domain": "customer02.example",
+      "name": "Customer 02",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 150,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "DE",
+        "last_active": "{{today-2d}}"
+      }
+    },
+    {
+      "id": "con_03",
+      "kind": "contact",
+      "email": "user03@customer03.example",
+      "domain": "customer03.example",
+      "name": "Customer 03",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 240,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "GB",
+        "last_active": "{{today-3d}}"
+      }
+    },
+    {
+      "id": "con_04",
+      "kind": "contact",
+      "email": "user04@customer04.example",
+      "domain": "customer04.example",
+      "name": "Customer 04",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 420,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "CA",
+        "last_active": "{{today-4d}}"
+      }
+    },
+    {
+      "id": "con_05",
+      "kind": "contact",
+      "email": "user05@customer05.example",
+      "domain": "customer05.example",
+      "name": "Customer 05",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 80,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "US",
+        "last_active": "{{today-5d}}"
+      }
+    },
+    {
+      "id": "con_06",
+      "kind": "contact",
+      "email": "user06@customer06.example",
+      "domain": "customer06.example",
+      "name": "Customer 06",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 150,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "DE",
+        "last_active": "{{today-6d}}"
+      }
+    },
+    {
+      "id": "con_07",
+      "kind": "contact",
+      "email": "user07@customer07.example",
+      "domain": "customer07.example",
+      "name": "Customer 07",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 240,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "GB",
+        "last_active": "{{today-7d}}"
+      }
+    },
+    {
+      "id": "con_08",
+      "kind": "contact",
+      "email": "user08@customer08.example",
+      "domain": "customer08.example",
+      "name": "Customer 08",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 420,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "CA",
+        "last_active": "{{today-8d}}"
+      }
+    },
+    {
+      "id": "con_09",
+      "kind": "contact",
+      "email": "user09@customer09.example",
+      "domain": "customer09.example",
+      "name": "Customer 09",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 80,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "US",
+        "last_active": "{{today-9d}}"
+      }
+    },
+    {
+      "id": "con_10",
+      "kind": "contact",
+      "email": "user10@customer10.example",
+      "domain": "customer10.example",
+      "name": "Customer 10",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 150,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "DE",
+        "last_active": "{{today-10d}}"
+      }
+    },
+    {
+      "id": "con_11",
+      "kind": "contact",
+      "email": "user11@customer11.example",
+      "domain": "customer11.example",
+      "name": "Customer 11",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 240,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "GB",
+        "last_active": "{{today-11d}}"
+      }
+    },
+    {
+      "id": "con_12",
+      "kind": "contact",
+      "email": "user12@customer12.example",
+      "domain": "customer12.example",
+      "name": "Customer 12",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 420,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "CA",
+        "last_active": "{{today-12d}}"
+      }
+    },
+    {
+      "id": "con_13",
+      "kind": "contact",
+      "email": "user13@customer13.example",
+      "domain": "customer13.example",
+      "name": "Customer 13",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 80,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "US",
+        "last_active": "{{today-13d}}"
+      }
+    },
+    {
+      "id": "con_14",
+      "kind": "contact",
+      "email": "user14@customer14.example",
+      "domain": "customer14.example",
+      "name": "Customer 14",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 150,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "DE",
+        "last_active": "{{today-14d}}"
+      }
+    },
+    {
+      "id": "con_15",
+      "kind": "contact",
+      "email": "user15@customer15.example",
+      "domain": "customer15.example",
+      "name": "Customer 15",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 240,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "GB",
+        "last_active": "{{today-15d}}"
+      }
+    },
+    {
+      "id": "con_16",
+      "kind": "contact",
+      "email": "user16@customer16.example",
+      "domain": "customer16.example",
+      "name": "Customer 16",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 420,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "CA",
+        "last_active": "{{today-16d}}"
+      }
+    },
+    {
+      "id": "con_17",
+      "kind": "contact",
+      "email": "user17@customer17.example",
+      "domain": "customer17.example",
+      "name": "Customer 17",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 80,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "US",
+        "last_active": "{{today-17d}}"
+      }
+    },
+    {
+      "id": "con_18",
+      "kind": "contact",
+      "email": "user18@customer18.example",
+      "domain": "customer18.example",
+      "name": "Customer 18",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 150,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "DE",
+        "last_active": "{{today-18d}}"
+      }
+    },
+    {
+      "id": "con_19",
+      "kind": "contact",
+      "email": "user19@customer19.example",
+      "domain": "customer19.example",
+      "name": "Customer 19",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 240,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "GB",
+        "last_active": "{{today-19d}}"
+      }
+    },
+    {
+      "id": "con_20",
+      "kind": "contact",
+      "email": "user20@customer20.example",
+      "domain": "customer20.example",
+      "name": "Customer 20",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 420,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "CA",
+        "last_active": "{{today-20d}}"
+      }
+    },
+    {
+      "id": "con_21",
+      "kind": "contact",
+      "email": "user21@customer21.example",
+      "domain": "customer21.example",
+      "name": "Customer 21",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 80,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "US",
+        "last_active": "{{today-21d}}"
+      }
+    },
+    {
+      "id": "con_22",
+      "kind": "contact",
+      "email": "user22@customer22.example",
+      "domain": "customer22.example",
+      "name": "Customer 22",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 150,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "DE",
+        "last_active": "{{today-22d}}"
+      }
+    },
+    {
+      "id": "con_23",
+      "kind": "contact",
+      "email": "user23@customer23.example",
+      "domain": "customer23.example",
+      "name": "Customer 23",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 240,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "GB",
+        "last_active": "{{today-23d}}"
+      }
+    },
+    {
+      "id": "con_24",
+      "kind": "contact",
+      "email": "user24@customer24.example",
+      "domain": "customer24.example",
+      "name": "Customer 24",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 420,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "CA",
+        "last_active": "{{today-24d}}"
+      }
+    },
+    {
+      "id": "con_25",
+      "kind": "contact",
+      "email": "user25@customer25.example",
+      "domain": "customer25.example",
+      "name": "Customer 25",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 80,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "US",
+        "last_active": "{{today-25d}}"
+      }
+    },
+    {
+      "id": "con_26",
+      "kind": "contact",
+      "email": "user26@customer26.example",
+      "domain": "customer26.example",
+      "name": "Customer 26",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 150,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "DE",
+        "last_active": "{{today-26d}}"
+      }
+    },
+    {
+      "id": "con_27",
+      "kind": "contact",
+      "email": "user27@customer27.example",
+      "domain": "customer27.example",
+      "name": "Customer 27",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 240,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "GB",
+        "last_active": "{{today-27d}}"
+      }
+    },
+    {
+      "id": "con_28",
+      "kind": "contact",
+      "email": "user28@customer28.example",
+      "domain": "customer28.example",
+      "name": "Customer 28",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 420,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "CA",
+        "last_active": "{{today-28d}}"
+      }
+    },
+    {
+      "id": "con_29",
+      "kind": "contact",
+      "email": "user29@customer29.example",
+      "domain": "customer29.example",
+      "name": "Customer 29",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 80,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "US",
+        "last_active": "{{today-29d}}"
+      }
+    },
+    {
+      "id": "con_30",
+      "kind": "contact",
+      "email": "user30@customer30.example",
+      "domain": "customer30.example",
+      "name": "Customer 30",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 150,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "DE",
+        "last_active": "{{today-30d}}"
+      }
+    },
+    {
+      "id": "con_31",
+      "kind": "contact",
+      "email": "user31@customer31.example",
+      "domain": "customer31.example",
+      "name": "Customer 31",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 240,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "GB",
+        "last_active": "{{today-31d}}"
+      }
+    },
+    {
+      "id": "con_32",
+      "kind": "contact",
+      "email": "user32@customer32.example",
+      "domain": "customer32.example",
+      "name": "Customer 32",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 420,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "CA",
+        "last_active": "{{today-32d}}"
+      }
+    },
+    {
+      "id": "con_33",
+      "kind": "contact",
+      "email": "user33@customer33.example",
+      "domain": "customer33.example",
+      "name": "Customer 33",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 80,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "US",
+        "last_active": "{{today-33d}}"
+      }
+    },
+    {
+      "id": "con_34",
+      "kind": "contact",
+      "email": "user34@customer34.example",
+      "domain": "customer34.example",
+      "name": "Customer 34",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 150,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "DE",
+        "last_active": "{{today-34d}}"
+      }
+    },
+    {
+      "id": "con_35",
+      "kind": "contact",
+      "email": "user35@customer35.example",
+      "domain": "customer35.example",
+      "name": "Customer 35",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 240,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "GB",
+        "last_active": "{{today-35d}}"
+      }
+    },
+    {
+      "id": "con_36",
+      "kind": "contact",
+      "email": "user36@customer36.example",
+      "domain": "customer36.example",
+      "name": "Customer 36",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 420,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "CA",
+        "last_active": "{{today-36d}}"
+      }
+    },
+    {
+      "id": "con_37",
+      "kind": "contact",
+      "email": "user37@customer37.example",
+      "domain": "customer37.example",
+      "name": "Customer 37",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 80,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "US",
+        "last_active": "{{today-37d}}"
+      }
+    },
+    {
+      "id": "con_38",
+      "kind": "contact",
+      "email": "user38@customer38.example",
+      "domain": "customer38.example",
+      "name": "Customer 38",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 150,
+        "funding_stage": "Series B",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "DE",
+        "last_active": "{{today-38d}}"
+      }
+    },
+    {
+      "id": "con_39",
+      "kind": "contact",
+      "email": "user39@customer39.example",
+      "domain": "customer39.example",
+      "name": "Customer 39",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company_size": 240,
+        "funding_stage": "Series C",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "GB",
+        "last_active": "{{today-39d}}"
+      }
+    },
+    {
+      "id": "con_40",
+      "kind": "contact",
+      "email": "user40@customer40.example",
+      "domain": "customer40.example",
+      "name": "Customer 40",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Platform Engineer",
+        "company_size": 420,
+        "funding_stage": "Series A",
+        "buying_role": "decision maker",
+        "use_case": "outbound webhooks",
+        "industry": "SaaS",
+        "country": "CA",
+        "last_active": "{{today-40d}}"
+      }
+    }
+  ]
+}

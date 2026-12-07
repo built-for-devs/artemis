@@ -35,9 +35,9 @@
     {
       "id": "art_setup_today",
       "orgId": "org_relaywire",
-      "title": "Artemis setup summary",
+      "title": "Artemis setup: Relaywire {{today}}",
       "type": "other",
-      "content": "# Artemis setup (2026-11-27)\n\n- Context: 6 versions, 2 audiences.\n- Rubrics: content-draft, content-strategy.\n- Decisions: no notification webhook.",
+      "content": "# Artemis setup ({{today}})\n\n- Context: 6 versions, 2 audiences.\n- Rubrics: content-draft, content-strategy.\n- Decisions: no notification webhook.",
       "status": "approved",
       "skillUsed": "artemis:onboarding",
       "campaignId": "cmp_unassigned",
@@ -46,10 +46,13 @@
       "version": 1,
       "parentArtifactId": null,
       "score": null,
-      "tags": [],
+      "tags": [
+        "artemis",
+        "onboarding"
+      ],
       "createdBy": "user_tessa",
-      "createdAt": "2026-11-27T08:30:00.000Z",
-      "updatedAt": "2026-11-27T08:30:00.000Z"
+      "createdAt": "{{today}}T00:05:00.000Z",
+      "updatedAt": "{{today}}T00:05:00.000Z"
     }
   ]
 }

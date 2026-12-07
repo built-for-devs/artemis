@@ -9,6 +9,7 @@ Rules:
 - The situation is an event or condition, not a persona ("when a deploy fails at night", not "as a DevOps engineer").
 - The motivation is progress, not a feature ("find the failing request", not "use search").
 - The outcome is what changes for the developer ("get back to sleep", "ship before the freeze").
+- All three parts are always written. An outcome nobody stated is the closest reading of the notes, followed by "(outcome inferred)". An inferred outcome is a question to validate, never evidence.
 - Use words from the notes and `customerLanguage`. Do not tidy them into marketing words.
 
 Worked example. Notes: "paged, no idea which service", "tracing across five repos", "just want to know where it broke". Job: "When a service pages me and I don't know which one broke, I want to see the failing request across all services, so I can fix it before the customer notices."
@@ -24,6 +25,13 @@ Worked example. Notes: "paged, no idea which service", "tracing across five repo
 | 55 to 70 | Force mapping on the top jobs: push, pull, anxiety, habit | force maps |
 | 70 to 80 | Vote: importance (dots) and satisfaction with current solutions | votes |
 | 80 to 90 | Close: what we believe, what we need to check | follow-ups |
+
+When customers and team both attend, minutes 10 to 35 run as two rounds and the rest stays the same:
+
+| Minutes | Step | Output |
+|---|---|---|
+| 10 to 25 | Round 1, customers only: silent writing, then share. The team listens and writes nothing | customer notes |
+| 25 to 35 | Round 2, team only: silent writing in a second colour, then share. Cluster the customers' notes first, then place the team's beside them | team notes, clusters |
 
 At 60 minutes, cut force mapping to one job and skip satisfaction voting.
 

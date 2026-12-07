@@ -14,9 +14,9 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { FakeQuiver, loadFixtureWorkspace, loadWorkspaceFile } from "../../src/eval/fake-quiver.ts";
 import { packageRoot } from "../../src/paths.ts";
+import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 
 const REPO_ROOT = packageRoot();
-const MAX_LOGGED_RESULT = 4000;
 
 interface CallLogEntry {
   seq: number;
@@ -63,7 +63,7 @@ async function main(): Promise<void> {
     } catch (err) {
       res = { isError: true, text: err instanceof Error ? err.message : String(err) };
     }
-    logCall(logFile, { seq, at: new Date().toISOString(), tool, args, ok: !res.isError, result: res.text.slice(0, MAX_LOGGED_RESULT) });
+    logCall(logFile, { seq, at: new Date().toISOString(), tool, args, ok: !res.isError, result: cutText(res.text, MAX_LOGGED_RESULT) });
     return { ...(res.isError ? { isError: true } : {}), content: [{ type: "text" as const, text: res.text }] };
   });
 

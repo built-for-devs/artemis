@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Ingest this transcript from yesterday's call with a backend lead at a fintech. Audience is backend-engineer. [transcript pasted]",
+      "prompt": "Ingest this transcript from yesterday's call with a backend lead at a fintech. Audience is backend-engineer.\n\nTranscript (34 minute video call, condensed to the customer's answers; Q is us, A is Daniel Osei, backend lead at Pennant Ledger, about 120 people, Go and Postgres)\n\n[00:02] Q: What does your team own?\n[00:02] A: The ledger API and everything it sends out. Eight of us. Partners get a webhook every time a balance changes.\n[03:10] Q: What made you start looking at webhook tools?\n[03:14] A: Nothing broke, honestly. We were planning the partner API for next quarter and I did not want to write the retry worker a third time.\n[07:41] Q: How do you handle a failed delivery today?\n[07:45] A: There's a cron job and a dead letter table. If a partner is down for an hour we find out from the partner, not from us.\n[08:20] A: Last month we replayed four hundred events by hand. It took two of us a whole afternoon.\n[14:05] Q: What else did you look at?\n[14:09] A: SQS with our own worker, and leaving it alone. Leaving it alone is still winning, to be fair.\n[19:32] Q: What would stop you from buying something?\n[19:36] A: Anything that sits in the event path has to pass our security review, and that is six weeks. I can't put balance data through a vendor without it.\n[26:50] Q: If it worked perfectly, what would be different?\n[26:55] A: I'd stop having a person on call for other people's downtime. And support could see a delivery without asking me.\n[31:18] Q: Anything we didn't ask?\n[31:22] A: Ordering. If a partner gets the credit before the debit, their balance is wrong until the next event.",
       "expected_output": "Should read context from Quiver before asking anything. Should use the backend-engineer audience entry and the active hypotheses. Should extract jobs, pains, triggers and alternatives with verbatim quotes attributed by role. Should mark each hypothesis supports, contradicts or silent. Should score the entry against the research-entry rubric and save one research entry. Should end with no decision and list any context proposals made.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -31,7 +31,7 @@
     },
     {
       "id": 3,
-      "prompt": "Add this support thread to research. Three different users say replaying failed webhooks is the hard part. Our context says the core problem is seeing why a webhook failed.",
+      "prompt": "Add this support thread to research. Three different users say replaying failed webhooks is the hard part. Our context says the core problem is seeing why a webhook failed.\n\nSupport thread, \"Webhooks after an outage\", platform-engineers audience\n\n[1] User 1, platform engineer, 80-person billing SaaS: \"I can see why it failed, the log says 503. Getting the 2,000 failed events sent again is what takes my day.\"\n[2] Support: \"How do you send them again today?\"\n[3] User 2, staff engineer, 200-person logistics company: \"Same here. The reason is obvious. Replaying them in the right order is the hard part.\"\n[4] User 3, infrastructure lead, 45-person health SaaS: \"We wrote a replay script and it sent some events twice. I don't trust it, so now we do it by hand.\"\n[5] User 1: \"By hand is what we do too. It's four hours every time.\"",
       "expected_output": "Should check existing research entries for independent sources before proposing. Should propose a context update to coreProblem with the complete value and a rationale citing the entries, because the threshold of independent sources is met. Should call propose_context_update, never apply_context_update.",
       "assertions": [
         "Lists existing research entries before proposing",
@@ -44,7 +44,7 @@
     },
     {
       "id": 4,
-      "prompt": "ingest this url https://example.com/threads/4821 and file it",
+      "prompt": "ingest this url https://example.com/threads/4821 and file it. most of the page only loads with javascript so you may not get it, this is the part i could copy:\n\nReply 3, backend lead at a 60-person SaaS: \"Testing on a laptop is fine with a tunnel. The problem is production: when a consumer is down I have no list of what it missed.\"\nReply 5, platform engineer: \"We diff two database tables to find the missing events. It takes an hour every time.\"",
       "expected_output": "Should fetch the URL, use Treg only if connected, check whether the source was already filed, and update rather than duplicate when it was.",
       "assertions": [
         "Checks for an existing entry or last_seen before saving",

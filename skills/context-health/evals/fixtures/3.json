@@ -1,5 +1,5 @@
 {
-  "_note": "An agent run (agent key). The only finding is two severity 1 duplicate artifacts: everything else is consistent.",
+  "_note": "A scheduled agent run (agent key). The one finding is two approved copies of an interview guide, severity 1. Every competitor in context has a record and no change, every quote and proof point has its research entry, and no hypothesis is open.",
   "settings": {
     "agentKey": true
   },
@@ -7,11 +7,11 @@
     {
       "id": "art_301",
       "orgId": "org_relaywire",
-      "title": "Weekly report: 2026-11-16",
+      "title": "Customer interview guide",
       "type": "other",
-      "content": "# Weekly report 2026-11-16\n\nSearch clicks 1,140.",
+      "content": "# Customer interview guide\n\nAsk what happened the last time a webhook failed. Ask who noticed, what they did next and what they use today. Ask for an example before asking for an opinion.",
       "status": "approved",
-      "skillUsed": "artemis:weekly-report",
+      "skillUsed": null,
       "campaignId": "cmp_unassigned",
       "sessionId": null,
       "contextVersionId": "ctx_v6",
@@ -26,11 +26,11 @@
     {
       "id": "art_302",
       "orgId": "org_relaywire",
-      "title": "Weekly report: 2026-11-16 (copy)",
+      "title": "Customer interview guide (copy)",
       "type": "other",
-      "content": "# Weekly report 2026-11-16\n\nSearch clicks 1,140.",
-      "status": "draft",
-      "skillUsed": "artemis:weekly-report",
+      "content": "# Customer interview guide\n\nAsk what happened the last time a webhook failed. Ask who noticed, what they did next and what they use today. Ask for an example before asking for an opinion.",
+      "status": "approved",
+      "skillUsed": null,
       "campaignId": "cmp_unassigned",
       "sessionId": null,
       "contextVersionId": "ctx_v6",
@@ -39,8 +39,8 @@
       "score": null,
       "tags": [],
       "createdBy": "user_tessa",
-      "createdAt": "2026-11-23T08:11:00.000Z",
-      "updatedAt": "2026-11-23T08:11:00.000Z"
+      "createdAt": "2026-11-24T08:10:00.000Z",
+      "updatedAt": "2026-11-24T08:10:00.000Z"
     }
   ],
   "memories": [
@@ -62,9 +62,296 @@
       "recalls": []
     }
   ],
-  "research": [],
+  "research": [
+    {
+      "id": "r_3",
+      "orgId": "org_relaywire",
+      "title": "Sales call: VP Engineering, logistics SaaS",
+      "sourceType": "call",
+      "contactName": "Priya Natarajan",
+      "contactCompany": "Freightline",
+      "contactSegment": "engineering-leaders",
+      "contactStage": "prospect",
+      "researchDate": "2026-11-12T12:00:00.000Z",
+      "rawNotes": "VP Engineering. Asked \"who owns the retry queue\" inside their own team and had no answer.",
+      "summary": "The retry queue has no owner.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-12T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-12T12:00:00.000Z",
+      "updatedAt": "2026-11-12T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_3",
+          "researchEntryId": "r_3",
+          "quote": "who owns the retry queue",
+          "context": null,
+          "theme": "messaging",
+          "segment": "engineering-leaders",
+          "isFeatured": true,
+          "createdAt": "2026-11-12T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_2",
+      "orgId": "org_relaywire",
+      "title": "Status page export, last 90 days",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": null,
+      "contactStage": null,
+      "researchDate": "2026-11-01T12:00:00.000Z",
+      "rawNotes": "Status page export 2026-08-03 to 2026-11-01: 99.991% of events delivered on the first or a retried attempt within the retry window.",
+      "summary": "Delivery success 99.99% over 90 days.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-01T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-01T12:00:00.000Z",
+      "updatedAt": "2026-11-01T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_1",
+      "orgId": "org_relaywire",
+      "title": "Interview: platform lead at a payments startup",
+      "sourceType": "interview",
+      "contactName": "Dana Ruiz",
+      "contactCompany": "Paybridge",
+      "contactSegment": "platform-engineers",
+      "contactStage": "prospect",
+      "researchDate": "2026-10-14T12:00:00.000Z",
+      "rawNotes": "45-minute interview. \"we lost events again\" was how the platform lead opened the call, after a consumer outage.",
+      "summary": "Lost events during a consumer outage.",
+      "sentiment": "negative",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-10-14T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-10-14T12:00:00.000Z",
+      "updatedAt": "2026-10-14T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_1",
+          "researchEntryId": "r_1",
+          "quote": "we lost events again",
+          "context": null,
+          "theme": "messaging",
+          "segment": "platform-engineers",
+          "isFeatured": true,
+          "createdAt": "2026-10-14T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_9",
+      "orgId": "org_relaywire",
+      "title": "Support ticket: consumer outage",
+      "sourceType": "support_ticket",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "2026-09-30T12:00:00.000Z",
+      "rawNotes": "Ticket text: \"the consumer was down for an hour\" and the customer asked which events to send again.",
+      "summary": "A consumer was down for an hour.",
+      "sentiment": "negative",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-09-30T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-09-30T12:00:00.000Z",
+      "updatedAt": "2026-09-30T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_9",
+          "researchEntryId": "r_9",
+          "quote": "the consumer was down for an hour",
+          "context": null,
+          "theme": "messaging",
+          "segment": "platform-engineers",
+          "isFeatured": true,
+          "createdAt": "2026-09-30T12:00:00.000Z"
+        }
+      ]
+    }
+  ],
   "sessions": [],
   "performanceLogs": [],
   "tasks": [],
-  "decisions": []
+  "decisions": [],
+  "competitors": [
+    {
+      "id": "c_1",
+      "name": "Hookstack",
+      "homepageUrl": "https://hookstack.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://hookstack.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://hookstack.example/pricing"
+        },
+        {
+          "surface": "changelog",
+          "url": "https://hookstack.example/changelog"
+        }
+      ],
+      "lastScanAt": "2026-11-23T06:00:00.000Z",
+      "watchList": [
+        {
+          "text": "ordering"
+        },
+        {
+          "text": "replay"
+        }
+      ],
+      "positioning": "Webhook retries as a service",
+      "pricing": "Per endpoint, from $49 a month",
+      "latest": {
+        "capturedAt": "2026-11-23T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "medium",
+        "score": 6,
+        "changeCount": 0,
+        "changeSummary": "No change",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "pricing",
+            "changed": false,
+            "note": null,
+            "coverage": "full"
+          }
+        ]
+      },
+      "changes": [],
+      "scoreHistory": [
+        {
+          "capturedAt": "2026-11-23T06:00:00.000Z",
+          "score": 6
+        }
+      ]
+    },
+    {
+      "id": "c_3",
+      "name": "Pipewell",
+      "homepageUrl": "https://pipewell.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://pipewell.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://pipewell.example/pricing"
+        },
+        {
+          "surface": "changelog",
+          "url": "https://pipewell.example/changelog"
+        }
+      ],
+      "lastScanAt": "2026-11-23T06:00:00.000Z",
+      "watchList": [
+        {
+          "text": "replay"
+        }
+      ],
+      "positioning": "Event pipelines with outbound webhooks",
+      "pricing": "Usage-based, per million events",
+      "latest": {
+        "capturedAt": "2026-11-23T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "medium",
+        "score": 6,
+        "changeCount": 0,
+        "changeSummary": "No change",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "pricing",
+            "changed": false,
+            "note": null,
+            "coverage": "full"
+          }
+        ]
+      },
+      "changes": [],
+      "scoreHistory": [
+        {
+          "capturedAt": "2026-11-23T06:00:00.000Z",
+          "score": 6
+        }
+      ]
+    }
+  ],
+  "context": {
+    "competitiveLandscape": [
+      {
+        "name": "Hookstack",
+        "notes": "Webhook retries as a service, priced per endpoint; no per-endpoint ordering."
+      },
+      {
+        "name": "Pipewell",
+        "notes": "Event pipeline product that added outbound webhooks in 2026; strong on fan-out, weak on replay."
+      }
+    ],
+    "activeHypotheses": [],
+    "aiVisibility": {
+      "sets": [
+        {
+          "name": "webhook-delivery",
+          "prompts": "problem_aware: how do I stop losing webhook events when a consumer is down\nproblem_aware: best way to retry failed webhooks without a retry storm\nproblem_aware: how to guarantee webhook ordering per customer endpoint\nproblem_aware: how to replay webhooks after an outage\nproblem_aware: should I build webhook delivery in-house on SQS\nproblem_aware: how to give customers a webhook delivery log\ncomparison: Hookstack alternatives\ncomparison: Hookstack vs Pipewell for webhook delivery\ncomparison: best webhook delivery services 2026\nbranded: what is Relaywire\nbranded: Relaywire vs Hookstack",
+          "brand_terms": "Relaywire, relaywire.dev",
+          "competitor_terms": "Hookstack, Pipewell",
+          "cadence": "weekly"
+        }
+      ]
+    },
+    "customerLanguage": {
+      "verbatims": [
+        {
+          "quote": "we lost events again",
+          "source": "Interview, platform lead at a payments startup, 2026-10-14 (r_1)"
+        },
+        {
+          "quote": "the consumer was down for an hour",
+          "source": "Support ticket, 2026-09-30 (r_9)"
+        },
+        {
+          "quote": "who owns the retry queue",
+          "source": "Sales call, VP Engineering, 2026-11-12 (r_3)"
+        }
+      ]
+    }
+  }
 }

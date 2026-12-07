@@ -47,6 +47,30 @@ For each of the six posts, note three things: sentence length, the stance (teach
 
 Rubric edits: one sure-yes line and one sure-no line per rubric, at most, and only when a post shows it directly. "Opens with the command the reader runs" is a line; "is engaging" is not.
 
+Saved form: Quiver stores a rubric as one JSON object and refuses Markdown. Turn the shipped file into this shape, with every dimension and line kept:
+
+```json
+{
+  "output_type": "launch-kit",
+  "shipped": false,
+  "high": 8,
+  "low": 5,
+  "dimensions": [
+    {
+      "name": "Runnable example",
+      "scored": "Whether the reader can run the command as written.",
+      "guide": { "0": "No command appears.", "2": "A command appears but needs a flag the post never names.", "4": "The command runs as written; output isn't shown.", "5": "The command runs and the expected output follows it." },
+      "maps_to": "First Value"
+    }
+  ],
+  "sure_yes": ["Opens with the command the reader runs."],
+  "sure_no": ["Uses a word from `wordsToAvoid`."],
+  "shape_prompt": "<the Shape section>"
+}
+```
+
+Add `"audience": "<slug>"` only when the rubric is for one audience.
+
 ## Step 5: integrations config
 
 `set_integrations` takes the whole mapping for one category and tool, every value a string. Example for a CRM whose person said yes to auto-sync:

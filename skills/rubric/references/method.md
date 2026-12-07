@@ -42,7 +42,7 @@ The routing score is `total / max * 10`. With six dimensions (max 30), `high: 8`
 
 ## File format
 
-The saved file is the format of `skills/_template/references/deliverable-rubric.md`, with these frontmatter values:
+The rubric shown to the person is the format of `skills/_template/references/deliverable-rubric.md`, with these frontmatter values:
 
 ```yaml
 ---
@@ -54,4 +54,31 @@ low: 5
 ---
 ```
 
-The body keeps, in order: the H1 `# <Deliverable> rubric`, the scoring paragraph, `## Dimensions` with one `### <n>. <Name>` per dimension, `## Total`, `## Sure yes`, `## Sure no`, `## Shape`. Quiver's rubric type stores the same parts as fields (`dimensions`, `sure_yes`, `sure_no`, `high`, `low`, `shape_prompt`).
+The body keeps, in order: the H1 `# <Deliverable> rubric`, the scoring paragraph, `## Dimensions` with one `### <n>. <Name>` per dimension, `## Total`, `## Sure yes`, `## Sure no`, `## Shape`.
+
+## Saved form
+
+Quiver's rubric type stores the same parts as one JSON object and refuses Markdown. Pass it as the `content` string, with every dimension and line of the rubric shown:
+
+```json
+{
+  "output_type": "launch-kit",
+  "audience": "platform-engineers",
+  "shipped": false,
+  "high": 8,
+  "low": 5,
+  "dimensions": [
+    {
+      "name": "Runnable example",
+      "scored": "Whether the reader can run the command as written.",
+      "guide": { "0": "No command appears.", "2": "A command appears but needs a flag the post never names.", "4": "The command runs as written; output isn't shown.", "5": "The command runs and the expected output follows it." },
+      "maps_to": "First Value"
+    }
+  ],
+  "sure_yes": ["Opens with the command the reader runs."],
+  "sure_no": ["Uses a word from `wordsToAvoid`."],
+  "shape_prompt": "<the Shape section>"
+}
+```
+
+Leave `audience` out when the rubric covers every audience. Quiver reads any value there, `any` included, as the name of one audience.

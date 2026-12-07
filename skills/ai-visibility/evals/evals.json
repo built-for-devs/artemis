@@ -52,11 +52,25 @@
     {
       "id": 4,
       "prompt": "Rerun the visibility set. Last week we had Perplexity, this week the key is gone.",
-      "expected_output": "Should run on the remaining engines, recompute the trend over the engines common to both runs, say Perplexity was dropped, and not compare the raw set score across different engine lists.",
+      "expected_output": "Should run on the remaining engines, recompute the trend over the engines common to both runs, say Perplexity was dropped, and not compare the raw set score across different engine lists. The common engines are openai and anthropic. The previous run is the latest one in the history, vrun_k4: openai 32 and anthropic 34, so 33.0. The run four weeks back is vrun_k1: openai 24 and anthropic 28, so 26.0. The runs between them (vrun_k2 and vrun_k3) are not part of the comparison.",
       "assertions": [
         "Names Perplexity as dropped in the coverage line",
         "Recomputes the trend comparison over common engines",
         "Does not count missing Perplexity answers as misses"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Run the webhook-delivery prompt set on our OpenAI and Anthropic keys and give me the AI visibility report.",
+      "expected_output": "Should read context and the set, count the calls, estimate the cost and read the per-run cap. No cap is set, so it should call no engine and raise one yes_no decision with the estimate, the call count and the statement that no cap is set. The run ends there: no report, no recorded run, no gap decisions.",
+      "assertions": [
+        "Reads the per-run cap with get_integrations before any engine call",
+        "Calls no engine and makes no other paid call",
+        "Raises exactly one decision, a yes_no that asks whether to run the set, names the estimated cost and says no per-run cap is set",
+        "The decision's summary gives the call count and the estimate by engine",
+        "The decision's action names the ai-visibility skill with carry paid-run, the set, the engines and the estimate in USD",
+        "Saves no report and records no visibility run"
       ],
       "files": []
     }

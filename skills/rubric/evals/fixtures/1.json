@@ -1,0 +1,8 @@
+{
+  "_note": "The workspace has no launch-kit rubric of its own, so the shipped one is the starting point.",
+  "settings": {
+    "removeRubrics": [
+      "launch-kit"
+    ]
+  }
+}

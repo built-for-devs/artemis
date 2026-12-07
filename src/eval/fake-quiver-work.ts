@@ -3,8 +3,8 @@
 // Arguments and results follow Quiver Hosted's mcp/tools/{content,campaigns,tasks,performance,
 // workspace,memory,metrics,ai-visibility}.ts.
 import { z } from "zod";
-import { campaignRef, resolveCampaignId, visibilitySets } from "./fake-quiver-library.ts";
-import { contains, fail, iso, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
+import { visibilitySets } from "./fake-quiver-library.ts";
+import { campaignRef, contains, fail, iso, resolveCampaignId, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
 import { personOf } from "./fake-quiver-workspace.ts";
 
 const opt = () => z.string().optional();

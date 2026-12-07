@@ -36,8 +36,8 @@ Question: "What are backend engineers hiring a managed job queue to do?"
 | Minutes | Step | Output | Cut at 60 minutes |
 |---|---|---|---|
 | 10 | Frame | question | no |
-| 10 | Silent writing | notes | no |
-| 15 | Share and cluster | clusters | no |
+| 15 | Round 1, customers: silent writing, then share | customer notes | no |
+| 10 | Round 2, team: silent writing, share, cluster | team notes, clusters | no |
 | 20 | Job statements | statements | no |
 | 15 | Forces | maps for top job | one job only |
 | 10 | Vote | dots | skip satisfaction |

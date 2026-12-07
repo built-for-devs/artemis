@@ -21,7 +21,7 @@ The team reference is one artifact that answers "who do I ask, who reviews this,
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `brandVoice`, `wordsToAvoid`.
-2. **Lists.** `list_artifacts` filtered to the tag `team-reference` for the one existing reference, the tag `vendor-tracker` for tool owners, and `type: "rubric"` for the output types that have rubrics; `list_decisions(since)` for the last 90 days, whose answerers show who actually reviews what; `list_tasks` for assignees.
+2. **Lists.** `list_artifacts(limit: 100)` for the one existing reference (list rows carry no tags: match the title "Team reference" or `skill_used` `artemis:team-reference`, then read it with `get_artifact`) and the vendor tracker (`artemis:vendor-tracker`) for tool owners, and `list_artifacts(type: "rubric", limit: 100)` for the output types that have rubrics; `list_decisions(since)` for the last 90 days, whose answerers show who actually reviews what; `list_tasks` for assignees.
 3. **Adapters.** None. Every row comes from the person, from Quiver records, or from both. The connected adapters and scheduled jobs are read from what the workspace's integrations configuration and the performance log show; if neither is readable, list them as "ask the workspace owner" rather than guessing.
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 5. **Rubric.** `get_rubric(output_type: "team-reference")`; else offer `references/team-reference-rubric.md` (conventions, section 5).
@@ -31,11 +31,11 @@ The team reference is one artifact that answers "who do I ask, who reviews this,
 
 Load `references/method.md` for the row formats, the reviewer inference and the stale rule.
 
-1. **Find the reference.** The one artifact tagged `team-reference`. If none exists, create it from the template with the first rows the person gives. If two exist, stop and ask which to keep.
+1. **Find the reference.** The one artifact from intake step 2. If none exists, create it from the template with the first rows the person gives. If two exist, stop and ask which to keep.
 2. **Apply the change.** Edit only the named rows. Set `last confirmed` to the run date on a row the person states or confirms. Never set it on an inferred row.
 3. **Infer reviewers.** For each output type with decisions in the last 90 days, the people who answered them and how often. Show "inferred" beside the name. A person who answered at least 80% of the type's decisions, with at least three decisions, is the inferred primary reviewer.
 4. **Check tools and links.** Each tool row has a name, purpose, owner, link and access note. Owners from the vendor register where the tool is in it. Leave a link blank rather than guess one.
-5. **Mark stale rows.** A row not confirmed within 90 days is marked "stale" and listed under gaps.
+5. **Mark stale rows.** A row is stale when `last confirmed` is over 90 days old or blank. A row this run inferred or added from Quiver records is blank, so it is stale too. Mark each "stale" and list it under gaps.
 6. **Open tasks.** For each stale row, one `create_task` to its owner: "Confirm the team reference row for <item>", priority low. For a row with no owner, one task to the workspace owner. No duplicates.
 7. **Score, save.** Fill `references/team-reference-template.md`, score against the rubric, `update_artifact` on the reference (or `save_artifact` the first time).
 

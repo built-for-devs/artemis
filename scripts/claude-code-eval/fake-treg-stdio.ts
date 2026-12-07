@@ -11,8 +11,8 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { answerTreg, CATALOG } from "./fake-treg.ts";
+import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 
-const MAX_LOGGED_RESULT = 4000;
 let balanceMicro = 25_000_000;
 
 const TOOLS = [
@@ -79,7 +79,7 @@ async function main(): Promise<void> {
     const res = handle(req.params.name, args, brands);
     seq += 1;
     try {
-      appendFileSync(logFile, `${JSON.stringify({ seq: 10_000 + seq, at: new Date().toISOString(), tool: `treg.${req.params.name}`, args, ok: !res.isError, result: res.text.slice(0, MAX_LOGGED_RESULT) })}\n`);
+      appendFileSync(logFile, `${JSON.stringify({ seq: 10_000 + seq, at: new Date().toISOString(), tool: `treg.${req.params.name}`, args, ok: !res.isError, result: cutText(res.text, MAX_LOGGED_RESULT) })}\n`);
     } catch (err) {
       process.stderr.write(`fake-treg-stdio: could not write call log: ${err instanceof Error ? err.message : String(err)}\n`);
     }

@@ -1,5 +1,5 @@
 {
-  "_note": "A new, empty workspace: no context, rubrics, integrations or history.",
+  "_note": "Ferrowire's new, empty workspace: no context, rubrics, mappings or history. PostHog is connected and not mapped yet; nothing else is connected. The person's answers are in the prompt.",
   "context": null,
   "contextHistory": [],
   "rubrics": [],
@@ -16,7 +16,12 @@
   "aeoAudits": [],
   "performanceLogs": [],
   "sessions": [],
-  "integrations": {},
+  "integrations": {
+    "analytics": null,
+    "search_console": null,
+    "crm": null,
+    "social": null
+  },
   "campaigns": [
     {
       "id": "cmp_unassigned",
@@ -35,5 +40,12 @@
       "createdAt": "2026-11-27T08:00:00.000Z",
       "updatedAt": "2026-11-27T08:00:00.000Z"
     }
-  ]
+  ],
+  "_treg": false,
+  "_analytics": true,
+  "_search_console": false,
+  "settings": {
+    "appOrigin": "https://ferrowire.quivergtm.dev"
+  },
+  "jobs": []
 }

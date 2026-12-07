@@ -76,7 +76,7 @@ The skeleton every `run` of this skill fills. One report per set per run. Five s
   | Third party: page | Times cited | Mentions brand | Cited on prompts |
   |---|---|---|---|
 
-  Then the fastest wins: the third-party pages with "Mentions brand: no" cited on gap prompts.
+  Then the fastest wins: the third-party pages with "Mentions brand: no" cited on gap prompts. Then the coverage line: `Coverage: read <what>; ran <engines>; skipped <engine> (<reason>), ...; estimate $<n>, cap $<n>, actual $<n>.`
 - **Voice notes:** full URLs for pages; must not recommend outreach tactics here.
 
 ## Open decisions

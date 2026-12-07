@@ -18,7 +18,7 @@
     },
     {
       "id": 2,
-      "prompt": "we did a sticky note session, now what. notes are in the doc i pasted",
+      "prompt": "we did a sticky note session, now what. notes are in the doc i pasted\n\nPlatform engineers session, tuesday, 60 minutes. Two customers (A: platform lead, payments. B: staff engineer, logistics) and two of us (Marco, Ana).\n\nCustomers' notes:\n- A: a consumer went down and we only heard about it from the customer\n- A: i want to know before they do\n- B: when an endpoint is down i babysit the retry queue all night\n- B: i'd like to go to sleep and have it catch up by itself\n- A: we keep the old cron job because everyone knows how it breaks\n- B: after an outage i have to work out which events to send again\n\nOur notes:\n- Marco: they want a badge on their status page that says powered by us\n- Ana: platform teams want to look modern to candidates\n\nDots (customers only): knowing before the customer 3, catching up after an outage 3, badge 0, looking modern 0",
       "expected_output": "Should trigger on casual phrasing, detect synthesise mode and continue the existing workshop artifact if one exists. Should cluster by job, write job statements, mark evidence status and propose context only from supported jobs.",
       "assertions": [
         "Triggers on casual phrasing",

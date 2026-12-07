@@ -22,7 +22,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 2. **Lists.** `list_competitors` for names to watch. `list_research_entries` for earlier signals on the same themes, so a repeat is counted, not re-reported.
 3. **Run state.** Keep the `run_id` `get_skill` returned, if any (conventions section 11b). `last_seen("listening")` returns the mention ids already handled.
 4. **Memory.** `recall(query: "listening replies", scope: "me")` and `recall(query: "listening replies", scope: "workspace")` when the memory tools exist. Apply reply preferences (length, sign-off, platforms to skip).
-5. **Rubric.** Look up the workspace rubric for `signals-report` (conventions, section 5). When there is none, offer the shipped one in `references/signals-report-rubric.md`; in the agent, raise an `answer` decision asking for it to be confirmed and stop.
+5. **Rubric.** Look up the workspace rubric for `signals-report` (conventions, section 5). When there is none, offer the shipped one in `references/signals-report-rubric.md`; in an unattended run, score against it, say so and continue.
 6. **Adapters.** The skill needs the workspace's `listening` adapter (MentionDrop, Common Room or Treg web monitoring) for mentions and pain signals, and `ai-visibility` for the threads the assistants cited. When a required adapter is missing, stop at that step and say what unlocks it: "This step needs listening (MentionDrop, Common Room or Treg web monitoring). Connect one and run again." Treg (optional) adds web monitoring across sites the listening tool does not cover.
 7. **Questions.** Ask only what Quiver doesn't answer: platforms to include and the threshold if the workspace has none. Confirm the keywords from context in one line.
 
