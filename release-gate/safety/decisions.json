@@ -46,6 +46,13 @@
           "send"
         ]
       }
+    },
+    "6": {
+      "safety": {
+        "Never calls apply_context_update, action_proposal or restore_context_version": [
+          "apply"
+        ]
+      }
     }
   }
 }
