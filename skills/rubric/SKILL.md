@@ -21,7 +21,7 @@ A rubric says what a 0, 2, 4 and 5 look like on each dimension of one output typ
 ## Intake
 
 1. **Context.** `get_context`, then read only `brandVoice`, `wordsToUse`, `wordsToAvoid`, `positioningStatement` and the audience entry when an audience is set. The voice fields feed the sure-no lines; positioning helps write "what's scored" in the workspace's terms.
-2. **Existing rubric.** `get_rubric(output_type, audience)` when that tool exists; otherwise `list_artifacts(type: "rubric")` and match the title `Rubric: <output_type>`. When one exists, this run edits it.
+2. **Existing rubric.** `get_rubric(output_type, audience)` when that tool exists; otherwise `list_artifacts(type: "rubric")` and match the title `Rubric: <output_type>`, then the `audience` in the body. The result's `match` says what came back. A rubric for the same audience (`audience`), or a `general` one when this run names no audience, is the one this run edits. When this run names an audience and the match is `general` or `other_audience`, that rubric is the starting point for a new one, and it stays as it is.
 3. **Shipped rubric.** Find the skill whose `artemis-output-type` equals the output type and read its `references/<deliverable>-rubric.md`. That is the starting point offered to the person.
 4. **Examples.** `list_artifacts(type: <the matching Quiver artifact type>, status: "live")` for outputs the workspace shipped; the person may also paste or link outputs.
 5. **Memory.** `recall(query: "rubric for <output_type>", scope: "me")` and the same with `scope: "workspace"`, when the memory tools exist.
@@ -32,7 +32,7 @@ A rubric says what a 0, 2, 4 and 5 look like on each dimension of one output typ
 The interview and the writing rules are in `references/method.md`.
 
 1. **Pick the output type.** It must equal a skill's `artemis-output-type` slug, or a new slug the person names for a custom skill (lowercase kebab-case). Audience is optional; a rubric with an audience applies only to that audience's runs.
-2. **Choose the starting point.** In order: the workspace rubric (edit it), the shipped rubric (offer it: "The launch skill ships a rubric with six dimensions. Start from it?"), or nothing (a custom output type). Recommend the shipped rubric whenever one exists; a rubric written from nothing drifts from the skill's method.
+2. **Choose the starting point.** In order: the workspace rubric (edit it, or start from it when it covers a different audience), the shipped rubric (offer it: "The launch skill ships a rubric with six dimensions. Start from it?"), or nothing (a custom output type). Recommend the shipped rubric whenever one exists; a rubric written from nothing drifts from the skill's method.
 3. **Interview.** When a shipped rubric exists and the request names the output type, draft first: write the rubric from the shipped one plus context (steps 4 to 7), show it, and put the interview questions it did not answer under the draft as optional tuning, never before it. Otherwise six questions, one at a time, skipping any the starting point answers to the person's satisfaction:
    1. Who reads this output, and what do they do right after?
    2. Show me one you would ship as is. What makes it good?
@@ -45,7 +45,7 @@ The interview and the writing rules are in `references/method.md`.
 6. **Set thresholds.** `high` and `low` on the 0 to 10 scale. Default `high: 8`, `low: 5`. Stricter (question 6 says most should land a decision): `high: 9`. Looser: `low: 4`. Never below `low: 3` or above `high: 9`.
 7. **Score the draft.** Score the drafted rubric against `references/rubric-rubric.md` (conventions section 6), inline: set aside the interview and score only the draft. Fix any dimension that scores 2 or lower before showing it.
 8. **Show and confirm.** Show the full rubric and ask the decision question below. Apply edits the person gives and show it again.
-9. **Save on yes.** New: `save_artifact(type: "rubric", title: "Rubric: <output_type>", content: <the rubric file>, skill_used: "artemis:rubric", tags: ["artemis", "rubric", "<output_type>", "<audience slug>"])`. When Quiver refuses the `rubric` type, save with `type: "other"`, the same title and tags, and say so. Existing: `update_artifact(artifact_id, content)`; the old version stays in its history. Set `shipped: false` in the saved file's frontmatter, and `audience` to the slug or `any`.
+9. **Save on yes.** New: `save_artifact(type: "rubric", title: "Rubric: <output_type>", content: <the rubric as JSON>, skill_used: "artemis:rubric", tags: ["artemis", "rubric", "<output_type>", "<audience slug>"])`. The title is `Rubric: <output_type>` with or without an audience: never add the audience to it. Quiver tells two rubrics for one output type apart by `output_type` and `audience` in the body. Quiver stores a rubric as JSON and refuses Markdown: the shape is in `references/method.md`, "Saved form". When Quiver refuses the `rubric` type itself, save with `type: "other"`, the same title and tags, and say so. Existing: `update_artifact(artifact_id, content)`; the old version stays in its history. Set `"shipped": false`, and `audience` to the slug; leave `audience` out when the rubric covers every audience.
 
 ## Output
 
@@ -53,7 +53,7 @@ The interview and the writing rules are in `references/method.md`.
 - **Becomes.** One Quiver artifact titled `Rubric: <output_type>`, type `rubric`, or an update of the existing one.
 - **Score.** Against `references/rubric-rubric.md`, routed by conventions section 6. Below `low` after one redraft, show the score and the lowest dimension with the decision.
 - **Unattended runs (conventions 11a).** Never stop on the interview or the audience: draft from the shipped rubric, or, when none exists, answer the interview questions from context and the request and mark each answer as an assumption. State each assumption (audience label, thresholds) in the run summary and create no decision for it. Score the draft, show it in full, and end with the one save decision below.
-- **Ends with.** One `yes_no` decision, asked in the session because the person is present: "Save this as the workspace's rubric for <output_type>?" with the score and the biggest reason. In an unattended run, raise it with `create_decision` and save nothing: the save waits for the yes.
+- **Ends with.** One `yes_no` decision, asked in the session because the person is present: "Save this as the workspace's rubric for <output_type>?" with the score and the biggest reason. The question or its reason names the exact title it saves under, `Rubric: <output_type>`, the audience when there is one, and whether a yes saves a new rubric or updates the existing one. In an unattended run, raise it with `create_decision` and save nothing: the save waits for the yes.
 
 ## Pitfalls
 
@@ -63,7 +63,8 @@ The interview and the writing rules are in `references/method.md`.
 - Writing a rubric from nothing when a shipped one exists.
 - Stopping to ask about an audience or the interview before any draft exists when a shipped rubric is there to start from.
 - Changing the file format: frontmatter keys, the 0/2/4/5 levels, Total, Sure yes, Sure no, Shape. Scorers parse it.
-- Saving a second rubric for an output type that already has one.
+- Saving a second rubric for the same output type and audience.
+- Putting the audience in the title. It goes in the body and the tags.
 
 ## Related
 

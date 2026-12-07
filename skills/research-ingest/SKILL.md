@@ -48,6 +48,7 @@ When a step needs an adapter that is missing, stop at that step and name what un
 - **Becomes.** One research entry: `save_research_entry` with the audience, source URL or reference, the themes, quotes, sentiment and hypothesis signals from the template. Same-day rerun of the same source: `update_research_entry`.
 - **Context.** Proposals go through `propose_context_update`; a person approves them in Quiver. In an agent run without `propose_context_update` (an agent job has it only with the propose permission), the proposed wording goes into the entry's section 6 and the run raises one `yes_no` decision: "Propose these context updates from <source>?" A person carries a yes out in a session.
 - **Score.** Against the rubric, routed by conventions section 6. Below the `low` line, redraft once from the source and rescore.
+- **Unattended runs (conventions 11a).** A missing role or no word on names is an assumption, not a question: store "role not stated", leave names out, and say so in the summary. When there is no source to read at all, or the source cannot be fetched and nothing was pasted, save nothing and raise one `answer` decision. It asks for the transcript or text, names the audience from context the entry will be filed under, and asks whether names may be stored (roles only until then).
 - **Ends with.** No decision in a session. The run ends with the research entry link, the coverage line (source read in full or in part, adapters missing), the score, and the list of context proposals made.
 
 ## Pitfalls

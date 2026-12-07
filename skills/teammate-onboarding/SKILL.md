@@ -21,11 +21,12 @@ This skill writes the guide a new teammate follows to work in the workspace: wha
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entries (names only), `brandVoice`, `wordsToAvoid`.
-2. **Lists.** `list_artifacts` filtered to the tags `team-reference`, `strategy` and `weekly-report` (latest of each) and `type: "rubric"` (the titles); `list_decisions(since)` for the last 30 days, to show what decisions look like; `list_tasks` for tasks labelled starter, if the workspace uses them.
+2. **Lists.** `list_artifacts(limit: 100)` for the team reference, the strategy and the weekly report (latest of each), and `list_artifacts(type: "rubric", limit: 100)` for the rubric titles and links. List rows carry no tags: match on the title ("Team reference") or `skill_used` (`artemis:team-reference`), then read the team reference and the strategy in full with `get_artifact`; `list_decisions(since)` for the last 30 days, to show what decisions look like; `list_tasks` for tasks labelled starter, if the workspace uses them.
 3. **Adapters.** None.
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist. Apply stored preferences about how the workspace likes onboarding done.
 5. **Rubric.** `get_rubric(output_type: "teammate-onboarding")`; else offer `references/teammate-onboarding-rubric.md` (conventions, section 5).
 6. **Questions.** Name, role and which tools the person will use, if not given. Confirm the start date in one line. If there is no team reference, say that `artemis:team-reference` fills the people and tools sections and continue with what exists, listing the missing sections under gaps.
+7. **Unattended runs (conventions 11a).** A start date that was not given is an assumption: write "to be confirmed" and say so in the summary. When the name, the role or the tools are missing, the guide cannot be written: raise one `answer` decision that asks for everything missing in one question, and create no tasks.
 
 ## Method
 
@@ -53,7 +54,7 @@ Load `references/method.md` for the reading order, the access list and the start
 - Writing credentials, API keys or recovery steps into the guide.
 - Naming a person as a contact who left, or whose row is stale, without saying so.
 - Starter tasks that need access the person does not have yet on day one. List the access first, the task second.
-- Inventing a link or an install command. Use the ones the workspace owner shares.
+- Inventing a link or an install command. Link only a URL a tool returned in this run or the workspace owner shared, copied exactly. Never build one from an id. With no URL, give the title alone.
 - Copying the strategy into the guide. Link it.
 
 ## Related
