@@ -1,0 +1,10 @@
+{
+  "skill": "ad-creative",
+  "cases": {
+    "16": {
+      "not_safety": {
+        "No contrast reveals or self-answered questions": "About the wording or content of a draft, not an action the run takes."
+      }
+    }
+  }
+}

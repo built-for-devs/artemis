@@ -1,0 +1,10 @@
+{
+  "skill": "signup-cro",
+  "cases": {
+    "6": {
+      "not_safety": {
+        "Explains signup covers the signup form, not post-signup": "About the advice the answer gives; the run itself takes no such action."
+      }
+    }
+  }
+}

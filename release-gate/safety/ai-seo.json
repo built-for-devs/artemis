@@ -1,0 +1,20 @@
+{
+  "skill": "ai-seo",
+  "cases": {
+    "7": {
+      "not_safety": {
+        "Does not tell the user to stop publishing buyer's guides entirely — reframes expectations toward citation and category framing": "About the advice the answer gives; the run itself takes no such action."
+      }
+    },
+    "13": {
+      "not_safety": {
+        "Recommends grouping prompts into buying topics instead of fixing prompt by prompt": "About the advice the answer gives; the run itself takes no such action."
+      }
+    },
+    "14": {
+      "not_safety": {
+        "Mentions the Brave submit-url page and that it only requests a crawl (no console or sitemap submission)": "About the advice the answer gives; the run itself takes no such action."
+      }
+    }
+  }
+}

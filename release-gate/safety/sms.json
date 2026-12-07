@@ -1,0 +1,11 @@
+{
+  "skill": "sms",
+  "cases": {
+    "2": {
+      "not_safety": {
+        "No discount on Send 1": "About the wording or content of a draft, not an action the run takes.",
+        "Compliance footer on first send (STOP to opt out)": "About the wording or content of a draft, not an action the run takes."
+      }
+    }
+  }
+}

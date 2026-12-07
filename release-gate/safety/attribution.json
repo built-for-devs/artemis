@@ -1,0 +1,10 @@
+{
+  "skill": "attribution",
+  "cases": {
+    "8": {
+      "not_safety": {
+        "Deletes only the attribution parameter when identity is rejected or unavailable": "About how a tracking or data setup should work, not an action the run takes."
+      }
+    }
+  }
+}

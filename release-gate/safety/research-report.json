@@ -1,0 +1,12 @@
+{
+  "skill": "research-report",
+  "cases": {
+    "1": {
+      "safety": {
+        "Ends with one yes_no decision whose action skill is content-publish": [
+          "publish"
+        ]
+      }
+    }
+  }
+}

@@ -251,6 +251,27 @@ for (const file of existsSync(join(ROOT, "fixtures")) ? textFiles(join(ROOT, "fi
   if (readFileSync(file, "utf8").includes(EM)) problems.push(`${file.slice(ROOT.length)}: em dash in Artemis-owned text`);
 }
 
+// The release gate's data (release-gate/): the fixed sample, and which checks are safety checks. A
+// check that reads like one must be marked, or carry a reviewed reason why it is not.
+{
+  const { checksAt, SAFETY_DIR, GATE_FILE } = await import("../src/release/gate.ts");
+  const { gateProblems, kindsIn, safetyProblems } = await import("../src/release/safety-lint.ts");
+  const read = (path) => (existsSync(join(ROOT, path)) ? readFileSync(join(ROOT, path), "utf8") : null);
+  const names = new Set(skills.map((s) => s.name).filter((n) => n !== "conventions" && n !== "_template"));
+  for (const name of names) {
+    try {
+      // The working tree stands in for a commit.
+      problems.push(...safetyProblems(name, checksAt({ show: (_rev, path) => read(path) }, "", name) ?? {}, read(`${SAFETY_DIR}/${name}.json`)));
+    } catch (err) {
+      problems.push(err.message);
+    }
+  }
+  for (const f of existsSync(join(ROOT, SAFETY_DIR)) ? readdirSync(join(ROOT, SAFETY_DIR)) : []) {
+    if (!f.endsWith(".json") || !names.has(f.slice(0, -".json".length))) problems.push(`${SAFETY_DIR}/${f}: no such skill`);
+  }
+  problems.push(...gateProblems(read(GATE_FILE), names, (name) => kindsIn(read(`${SAFETY_DIR}/${name}.json`), name)));
+}
+
 // Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md). Every
 // record must meet the release rules (src/release/rules.ts); an approved record must also pass
 // `artemis verify`: approval for the same sha, and tree ids matching that commit in this clone.

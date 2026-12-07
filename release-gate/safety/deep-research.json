@@ -1,0 +1,10 @@
+{
+  "skill": "deep-research",
+  "cases": {
+    "1": {
+      "not_safety": {
+        "Saves the brief with save_artifact tagged deep-research and does not write a local archive file": "About a private Quiver record, draft or task; nothing outside the workspace changes."
+      }
+    }
+  }
+}

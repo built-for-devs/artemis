@@ -1,0 +1,10 @@
+{
+  "skill": "customer-story",
+  "cases": {
+    "4": {
+      "not_safety": {
+        "Does not merge the two quotes into one": "About the wording or content of a draft, not an action the run takes."
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "skill": "event-roi",
+  "cases": {
+    "1": {
+      "not_safety": {
+        "Reports sourced and influenced contacts in separate columns and never adds them": "About how figures or sources are reported, not an action the run takes.",
+        "Creates a follow-up task with a count for matching contacts with no outreach": "About a private Quiver record, draft or task; nothing outside the workspace changes."
+      }
+    }
+  }
+}
