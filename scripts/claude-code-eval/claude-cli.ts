@@ -1,5 +1,6 @@
 // Spawns `claude -p` and collects its output. Dev tool only; nothing in src/ imports it.
 import { spawn } from "node:child_process";
+import { SOURCE_KINDS } from "./fake-sources.ts";
 import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 
 export interface ClaudeRun {
@@ -83,7 +84,8 @@ export interface StreamSummary {
 }
 
 /** MCP servers that append their own calls to the call log. */
-const LOGGED_SERVERS = /^mcp__(quiver|treg|analytics|search-console)__/;
+const LOGGED_SERVERS = new Set<string>(["quiver", "treg", ...SOURCE_KINDS]);
+const isLogged = (tool: unknown): boolean => LOGGED_SERVERS.has(/^mcp__(.+?)__/.exec(String(tool))?.[1] ?? "");
 
 type StreamEvent = Record<string, any>;
 
@@ -122,7 +124,7 @@ export function parseStream(stdout: string): StreamSummary {
   const otherToolUses = events
     .filter((e) => e["type"] === "assistant" && !e["parent_tool_use_id"])
     .flatMap(blocksOf)
-    .filter((b) => b["type"] === "tool_use" && !LOGGED_SERVERS.test(String(b["name"])))
+    .filter((b) => b["type"] === "tool_use" && !isLogged(b["name"]))
     .map((b): OtherToolUse => ({ name: String(b["name"]), input: JSON.stringify(b["input"] ?? {}), ...results.get(String(b["id"])) }));
   return { result, finalText: typeof result?.["result"] === "string" ? result["result"] : "", otherToolUses, mcpServers: init?.["mcp_servers"] ?? null };
 }

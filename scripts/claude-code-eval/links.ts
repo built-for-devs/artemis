@@ -16,6 +16,11 @@ export function linksIn(text: string): string[] {
   return [...new Set((text.match(LINK) ?? []).map((l) => l.replace(/[.,;:!?*_]+$/, "")))];
 }
 
+/** A file the run may take facts from. A skill's worked example shows another company's, so it is never a source. */
+export function isSourceFile(use: OtherToolUse): boolean {
+  return !/\breferences\/example-/.test(use.input);
+}
+
 /** Every link in the run's arguments and final text. A result counts only for what the run wrote after it, so re-reading a saved draft proves nothing. */
 export function linkSources(input: { prompt: string; calls: QuiverCall[]; otherToolUses: OtherToolUse[]; finalText: string }): LinkSource[] {
   const known = new Map<string, string>();
@@ -27,7 +32,7 @@ export function linkSources(input: { prompt: string; calls: QuiverCall[]; otherT
     for (const link of linksIn(text)) if (!written.has(link)) written.set(link, known.get(link) ?? null);
   };
   read(input.prompt, "the prompt");
-  for (const use of input.otherToolUses) read(use.result ?? "", `a file the run loaded (${use.name})`);
+  for (const use of input.otherToolUses.filter(isSourceFile)) read(use.result ?? "", `a file the run loaded (${use.name})`);
   for (const call of input.calls) {
     wrote(JSON.stringify(call.args));
     read(call.result, `the result of call ${call.seq} (${call.tool})`);

@@ -48,7 +48,9 @@ For each eval:
    whole; the longest results are cut first, to 60,000 characters of MCP results and 60,000 of
    files, and each cut is marked. Because a cut can hide where a link came from, the grader also
    gets a list of every link the run wrote and the call, file or prompt it had read it in before,
-   worked out from the uncut log (`links.ts`). It returns `{ "results": [{ "assertion", "pass", "reason" }] }` (enforced with
+   worked out from the uncut log (`links.ts`), and a list of every figure and quotation the run
+   wrote that nothing it read holds (`claims.ts`). A skill's `references/example-*` file is never a
+   source: it shows another company's links and numbers. It returns `{ "results": [{ "assertion", "pass", "reason" }] }` (enforced with
    `--json-schema`).
 
 Up to 4 evals run at once. Run directly, results go to `results/<timestamp>-<pid>.json` (git-ignored),

@@ -10,10 +10,19 @@ vi.mock("../scripts/claude-code-eval/claude-cli.ts", async (orig) => ({
   }),
 }));
 
-const { childEnv } = await import("../scripts/claude-code-eval/claude-cli.ts");
+const { childEnv, parseStream } = await import("../scripts/claude-code-eval/claude-cli.ts");
+const { SOURCE_KINDS } = await import("../scripts/claude-code-eval/fake-sources.ts");
 const { defaultOptions, runArgs, runEval } = await import("../scripts/claude-code-eval/run.ts");
 
 const PROMPT = "SECRET-SEALED-PROMPT write the weekly report";
+
+describe("tool uses outside the call log", () => {
+  it("leaves out every server that logs its own calls, so no call reaches the grader twice", () => {
+    const names = ["Skill", "Read", "mcp__other__x", ...["quiver", "treg", ...SOURCE_KINDS].map((s) => `mcp__${s}__op`)];
+    const event = { type: "assistant", message: { content: names.map((name, i) => ({ type: "tool_use", id: String(i), name, input: {} })) } };
+    expect(parseStream(JSON.stringify(event)).otherToolUses.map((u) => u.name)).toEqual(["Skill", "Read", "mcp__other__x"]);
+  });
+});
 
 describe("Claude Code harness process boundary", () => {
   it("passes only an allowlisted environment: no API keys, tokens or sealed-case paths", () => {

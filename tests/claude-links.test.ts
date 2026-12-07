@@ -26,6 +26,14 @@ describe("where a run's links came from", () => {
     expect(formatLinks(input)).toContain("not in the prompt, a loaded file or any earlier result");
   });
 
+  it("does not count a skill's worked example as a source", () => {
+    const example = { name: "Read", input: '{"file_path":"/repo/skills/brief/references/example-brackish.md"}', ok: true, result: "https://brackish.dev/post" };
+    const method = { ...example, input: '{"file_path":"/repo/skills/brief/references/method.md"}' };
+    const input = run([], "https://brackish.dev/post");
+    expect(linkSources({ ...input, otherToolUses: [example] })[0]!.source).toBeNull();
+    expect(linkSources({ ...input, otherToolUses: [method] })[0]!.source).toBe("a file the run loaded (Read)");
+  });
+
   it("says when the log itself was cut, and shows a source the grader's shortened results hide", () => {
     expect(formatLinks(run([call(1, "x", {}, "abc...(cut: 9 more characters)")], "https://q.dev/z"))).toContain("the kept part of any earlier result");
     const long = `${"a ".repeat(45_000)}https://q.dev/late`;
