@@ -19,7 +19,7 @@ Every skill follows [`skills/conventions/SKILL.md`](skills/conventions/SKILL.md)
 4. Add the skill to a section in `scripts/skill-groups.json`.
 5. Run the checks below.
 
-Vendored third-party skills (from `coreyhaines31/marketingskills` and `coreyhaines31/makerskills`) keep their method text byte-for-byte, name their upstream in `artemis-source` and `artemis-license`, and keep the upstream license at the root as `LICENSE.<upstream>`. Skills and adapters from Built for Devs' own repos (`devrel-growth-advisor`, `enrichment-dev-trace`) carry only `artemis-source` (repo and commit) so they can be resynced: no attribution line, license file or license key. Change only their intake, output and related sections, and add files in `references/`. Upstream eval assertions that conflict with Quiver go in `evals/quiver-overrides.json`, never in `evals.json`.
+Vendored third-party skills (from `coreyhaines31/marketingskills` and `coreyhaines31/makerskills`) keep their method text byte-for-byte, name their upstream in `artemis-source` and `artemis-license`, and keep the upstream license at the root as `LICENSE.<upstream>`. Skills and adapters from Built for Devs' own repos (`devrel-growth-advisor`, `enrichment-dev-trace`) carry only `artemis-source` (repo and commit) so they can be resynced: no attribution line, license file or license key. Change only their intake, output and related sections, and add files in `references/`. Changes to upstream eval assertions and expected outputs that conflict with Quiver go in `evals/quiver-overrides.json`, never in `evals.json`.
 
 ## Adding an adapter
 

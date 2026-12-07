@@ -30,16 +30,23 @@ export const EvalsFileSchema = z.object({ skill_name: z.string(), evals: z.array
 
 export const OverridesSchema = z.object({
   skill_name: z.string(),
+  /** A vendored case's whole expected output, when the upstream one contradicts the Quiver assertions. */
+  expected_output: z.array(z.object({ id: z.number().int(), with: z.string().min(1) })).optional(),
   replace: z.array(z.object({ id: z.number().int(), assertion: z.string(), with: z.string() })).default([]),
   add: z.array(z.object({ id: z.number().int(), assertions: z.array(z.string()) })).default([]),
   new: z.array(EvalCaseSchema).default([]),
 });
 export type Overrides = z.infer<typeof OverridesSchema>;
 
-/** Replacements first, then additions, then new evals appended. A replace that matches nothing is an error. */
+/** Expected outputs, then replacements, then additions, then new evals appended. An override that matches nothing is an error. */
 export function applyOverrides(evals: EvalCase[], overrides: Overrides | null): EvalCase[] {
   const out = evals.map((e) => ({ ...e, assertions: [...e.assertions] }));
   if (!overrides) return out;
+  for (const x of overrides.expected_output ?? []) {
+    const target = out.find((e) => e.id === x.id);
+    if (!target) throw new Error(`quiver-overrides: expected_output targets missing eval ${x.id}`);
+    target.expected_output = x.with;
+  }
   for (const r of overrides.replace) {
     const target = out.find((e) => e.id === r.id);
     const idx = target?.assertions.indexOf(r.assertion) ?? -1;

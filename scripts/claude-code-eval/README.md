@@ -1,7 +1,7 @@
 # claude-code-eval
 
 The Claude Code eval harness for the Artemis catalog. It runs each skill's `evals/evals.json`
-(with `evals/quiver-overrides.json` applied: `replace`, then `add`, then `new` appended, the
+(with `evals/quiver-overrides.json` applied: `expected_output`, then `replace`, then `add`, then `new` appended, the
 same loader the gateway path uses) through the Claude Code CLI on your machine, against the
 fake Quiver and the fixture workspace in `fixtures/workspace/`.
 

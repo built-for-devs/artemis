@@ -22,6 +22,13 @@ describe("quiver-overrides", () => {
     expect(applyOverrides(base, null)).toEqual(base);
   });
 
+  it("replaces an expected output and leaves the assertions alone", () => {
+    const out = applyOverrides(base, { skill_name: "x", expected_output: [{ id: 1, with: "Reads Quiver." }], replace: [], add: [], new: [] });
+    expect(out[0]).toEqual({ ...base[0], expected_output: "Reads Quiver." });
+    expect(out.slice(1)).toEqual(base.slice(1));
+    expect(() => applyOverrides(base, { skill_name: "x", expected_output: [{ id: 9, with: "y" }], replace: [], add: [], new: [] })).toThrow(/missing eval 9/);
+  });
+
   it("fails loudly when an override does not match", () => {
     expect(() => applyOverrides(base, { skill_name: "x", replace: [{ id: 1, assertion: "nope", with: "y" }], add: [], new: [] })).toThrow(/no assertion/);
     expect(() => applyOverrides(base, { skill_name: "x", replace: [], add: [{ id: 9, assertions: [] }], new: [] })).toThrow(/missing eval 9/);
