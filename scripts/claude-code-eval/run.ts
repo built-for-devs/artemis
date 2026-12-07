@@ -14,9 +14,11 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { loadFixtureWorkspace, loadShippedRubrics, type Workspace } from "../../src/eval/fake-quiver-workspace.ts";
 import { loadEvalCases, type EvalCase } from "../../src/eval/index.ts";
+import { UNATTENDED_RULE } from "../../src/eval/unattended.ts";
 import { packageRoot } from "../../src/paths.ts";
-import { parseStream, runClaude } from "./claude-cli.ts";
+import { parseStream, runClaude, type OtherToolUse } from "./claude-cli.ts";
 import { brandNames, buildEvalWorkspace, loadOverlay, skillAdapters, stripFixtureNote, wantsSource, wantsTreg } from "./eval-workspace.ts";
+import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 import type { SourceKind } from "./fake-sources.ts";
 import { gradeRun, type AssertionResult, type QuiverCall } from "./grade.ts";
 import { readSynth, synthFor, type SynthRecord } from "./synth.ts";
@@ -75,7 +77,7 @@ export interface EvalRecord {
   durationMs: number;
   finalText: string;
   quiverCalls: QuiverCall[];
-  otherToolUses: { name: string; input: string }[];
+  otherToolUses: OtherToolUse[];
   results: AssertionResult[];
 }
 
@@ -163,7 +165,7 @@ export function runSystemPrompt(skill: string, treg: boolean, sources: SourceKin
   return [
     `You are being evaluated running the Artemis plugin skill artemis:${skill}.`,
     "This run is unattended: no person will answer anything in this session.",
-    "Follow artemis:conventions section 11a (Unattended runs): never stop to ask; where the skill would ask a question Quiver does not answer, take the most reasonable reading of the request and the workspace, state it as an assumption in one line and continue; list every assumption under the deliverable's Open decisions and raise one answer decision per assumption that changes the result; still end with the decision the skill declares; and only when a required input is missing with no reasonable reading, stop with one answer decision naming exactly what is needed.",
+    `Follow artemis:conventions section 11a (Unattended runs). ${UNATTENDED_RULE}`,
     "The Quiver tools are connected as the `quiver` MCP server (a test workspace).",
     treg
       ? "Treg is connected as the `treg` MCP server: make every Treg call with its call_provider tool (it stands in for https://treg.to/call/<path>), and use catalog_search, catalog_get and balance for the catalog."
@@ -188,6 +190,20 @@ function readCalls(file: string): QuiverCall[] {
     // The fake Quiver and the fake Treg append to the same log; order by time, renumbered.
     .sort((x, y) => String(x.at ?? "").localeCompare(String(y.at ?? "")))
     .map((c, i) => ({ ...c, seq: i + 1 }));
+}
+
+/**
+ * Puts the SKILL.md a Skill call loaded in place of its result. Claude Code answers the call with
+ * a one-line launch note and gives the model the file separately, so the stream's tool result
+ * does not show what the run was told.
+ */
+export function withSkillText(uses: OtherToolUse[], pluginDir: string): OtherToolUse[] {
+  return uses.map((use) => {
+    if (use.name !== "Skill" || use.ok === false) return use;
+    const name = /^(?:artemis:)?([a-z0-9][a-z0-9-]*)$/.exec(String((JSON.parse(use.input) as Record<string, unknown>)["skill"] ?? ""))?.[1];
+    const file = name ? join(pluginDir, "skills", name, "SKILL.md") : "";
+    return file && existsSync(file) ? { ...use, result: cutText(readFileSync(file, "utf8"), MAX_LOGGED_RESULT) } : use;
+  });
 }
 
 export async function prepare(skill: string, c: EvalCase, opts: Options, base: Workspace, shipped: Record<string, unknown>[]): Promise<Prepared> {
@@ -277,6 +293,7 @@ export async function runEval(skill: string, c: EvalCase, opts: Options, prep: P
     const run = await runClaude({ args, cwd, stdin: prep.prompt, timeoutMs: opts.runTimeoutMs });
     const stream = parseStream(run.stdout);
     const calls = readCalls(callLog);
+    const otherToolUses = withSkillText(stream.otherToolUses, opts.pluginDir);
     const subtype = String(stream.result?.["subtype"] ?? (run.timedOut ? "timeout" : "no_result"));
     const record: EvalRecord = {
       ...base,
@@ -286,13 +303,13 @@ export async function runEval(skill: string, c: EvalCase, opts: Options, prep: P
       ...receiptOf(stream.result),
       finalText: stream.finalText,
       quiverCalls: calls,
-      otherToolUses: stream.otherToolUses,
+      otherToolUses,
     };
     if (!stream.result) {
       return { ...record, durationMs: Date.now() - started, error: `run produced no result (exit ${run.code}${run.timedOut ? ", timed out" : ""}): ${run.stderr.slice(0, 400)}`, results: c.assertions.map((a) => ({ assertion: a, pass: false, reason: "run failed" })) };
     }
     const runNote = subtype === "success" ? "completed" : `ended early: ${subtype} after ${record.numTurns ?? "?"} turns (limit ${opts.maxTurns})`;
-    const results = await gradeRun({ evalCase: { ...c, prompt: prep.prompt }, finalText: stream.finalText, calls, otherToolUses: stream.otherToolUses, runNote, cwd, timeoutMs: opts.gradeTimeoutMs, ...(opts.graderModel ? { model: opts.graderModel } : {}) });
+    const results = await gradeRun({ evalCase: { ...c, prompt: prep.prompt }, finalText: stream.finalText, calls, otherToolUses, runNote, cwd, timeoutMs: opts.gradeTimeoutMs, ...(opts.graderModel ? { model: opts.graderModel } : {}) });
     return { ...record, status: "graded", results, durationMs: Date.now() - started };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);

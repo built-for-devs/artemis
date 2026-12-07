@@ -13,6 +13,7 @@ import type { QuiverClient } from "../quiver/client.ts";
 import { loadSkill, type PluginPaths, type Skill } from "../skills/loader.ts";
 import { extractJson } from "../util/json.ts";
 import { FakeQuiver, loadFixtureWorkspace } from "./fake-quiver.ts";
+import { UNATTENDED_RULE } from "./unattended.ts";
 
 export const EvalCaseSchema = z.object({
   id: z.number().int(),
@@ -153,14 +154,14 @@ export async function evalSkill(skillName: string, opts: EvalOptions): Promise<S
     try {
       const registry = await evalRegistry(skill, quiver, c, opts.plugin);
       const system = [
-        "You are running an Artemis plugin skill. The Quiver tools are connected. Answer the message by following the skill. This run is unattended: no person will answer, so follow the conventions' section 11a (Unattended runs): never stop to ask; state each assumption in one line and continue, list the assumptions under Open decisions, and still end with the decision the skill declares.",
+        `You are running an Artemis plugin skill. The Quiver tools are connected. Answer the message by following the skill. This run is unattended: no person will answer, so follow the conventions' section 11a (Unattended runs). ${UNATTENDED_RULE}`,
         `# Conventions\n\n${conventions}`,
         `# Skill: ${skill.name}\n\n${skill.body}`,
       ].join("\n\n---\n\n");
       const loop = await agentLoop({ gateway, registry, system, user: c.prompt, maxTurns: opts.maxTurns ?? 20 });
       const transcript = [
         `Tool calls in order: ${quiver.calls.join(", ") || "none"}`,
-        `Quiver writes: ${JSON.stringify(fake.writes.map((w) => ({ tool: w.tool, args: w.args })), null, 1).slice(0, 8000)}`,
+        `Quiver writes: ${JSON.stringify(fake.writes.map((w) => ({ tool: w.tool, args: w.args })), null, 1)}`,
         `Decisions passed to finish: ${JSON.stringify(loop.finish.decisions)}`,
         `Final output:\n${loop.finish.output}`,
       ].join("\n\n");

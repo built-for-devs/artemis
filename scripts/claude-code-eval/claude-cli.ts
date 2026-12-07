@@ -1,5 +1,6 @@
 // Spawns `claude -p` and collects its output. Dev tool only; nothing in src/ imports it.
 import { spawn } from "node:child_process";
+import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 
 export interface ClaudeRun {
   stdout: string;
@@ -65,12 +66,42 @@ export function runClaude(opts: ClaudeRunOptions): Promise<ClaudeRun> {
   });
 }
 
+/** A tool use outside the MCP call log (Skill, Read), with what it returned. */
+export interface OtherToolUse {
+  name: string;
+  /** The arguments as JSON. */
+  input: string;
+  ok?: boolean;
+  result?: string;
+}
+
 export interface StreamSummary {
   result: Record<string, unknown> | null;
   finalText: string;
-  /** Non-Quiver tool uses (Skill, Write, Bash, ...) with a short input preview. */
-  otherToolUses: { name: string; input: string }[];
+  otherToolUses: OtherToolUse[];
   mcpServers: unknown;
+}
+
+/** MCP servers that append their own calls to the call log. */
+const LOGGED_SERVERS = /^mcp__(quiver|treg|analytics|search-console)__/;
+
+type StreamEvent = Record<string, any>;
+
+const blocksOf = (e: StreamEvent): StreamEvent[] => {
+  const content = e["message"]?.["content"];
+  return Array.isArray(content) ? content : [];
+};
+
+/** A tool_result's text: a string, or the text of its blocks. */
+function resultText(content: unknown): string {
+  if (typeof content === "string") return content;
+  if (!Array.isArray(content)) return "";
+  return content.map((b: StreamEvent) => (typeof b["text"] === "string" ? b["text"] : "")).filter(Boolean).join("\n");
+}
+
+function toolResults(events: StreamEvent[]): Map<string, { ok: boolean; result: string }> {
+  const blocks = events.filter((e) => e["type"] === "user").flatMap(blocksOf).filter((b) => b["type"] === "tool_result");
+  return new Map(blocks.map((b) => [String(b["tool_use_id"]), { ok: b["is_error"] !== true, result: cutText(resultText(b["content"]), MAX_LOGGED_RESULT) }]));
 }
 
 /** Parses `--output-format stream-json --verbose` output. */
@@ -87,13 +118,11 @@ export function parseStream(stdout: string): StreamSummary {
   }
   const result = [...events].reverse().find((e) => e["type"] === "result") ?? null;
   const init = events.find((e) => e["type"] === "system" && e["subtype"] === "init");
-  const otherToolUses: { name: string; input: string }[] = [];
-  for (const e of events) {
-    if (e["type"] !== "assistant" || e["parent_tool_use_id"]) continue;
-    for (const block of (e["message"]?.["content"] as Record<string, any>[] | undefined) ?? []) {
-      if (block["type"] !== "tool_use" || /^mcp__(quiver|treg)__/.test(String(block["name"]))) continue;
-      otherToolUses.push({ name: String(block["name"]), input: JSON.stringify(block["input"] ?? {}).slice(0, 300) });
-    }
-  }
+  const results = toolResults(events);
+  const otherToolUses = events
+    .filter((e) => e["type"] === "assistant" && !e["parent_tool_use_id"])
+    .flatMap(blocksOf)
+    .filter((b) => b["type"] === "tool_use" && !LOGGED_SERVERS.test(String(b["name"])))
+    .map((b): OtherToolUse => ({ name: String(b["name"]), input: JSON.stringify(b["input"] ?? {}), ...results.get(String(b["id"])) }));
   return { result, finalText: typeof result?.["result"] === "string" ? result["result"] : "", otherToolUses, mcpServers: init?.["mcp_servers"] ?? null };
 }

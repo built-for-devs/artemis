@@ -35,13 +35,17 @@ For each eval:
    skills and MCP servers out of the run; plugin hooks are disabled unless you pass
    `--with-hooks`. The bundled Artemis plugin has no hooks. The appended system prompt names
    the skill under test and says the run is unattended: no person will answer, so the session
-   follows `artemis:conventions` section 11a (state assumptions, list them under Open
-   decisions, still end with the skill's declared decision) instead of stopping to ask.
+   follows `artemis:conventions` section 11a (state assumptions in the final message,
+   create no decision for them, finish every step that needs no approval, still end with the
+   skill's declared decision) instead of stopping to ask. The rule's text for both harnesses and
+   the grader is in `src/eval/unattended.ts`.
    `stream-json` is used instead of `json` so the grader also sees non-MCP tool uses
    (Skill, Write, Bash); the final `result` event is the same object `json` prints.
 4. Grades every assertion with a second `claude -p` call with no tools, no plugin and no MCP
-   servers. It gets the prompt, expected output, assertions, the final text and the tool-call
-   log, and returns `{ "results": [{ "assertion", "pass", "reason" }] }` (enforced with
+   servers. It gets the prompt, expected output, assertions, the final text, the tool-call
+   log, and the skill and reference files the run loaded. Every call's name and arguments are
+   whole; the longest results are cut first, to 60,000 characters of MCP results and 60,000 of
+   files, and each cut is marked. It returns `{ "results": [{ "assertion", "pass", "reason" }] }` (enforced with
    `--json-schema`).
 
 Up to 4 evals run at once. Run directly, results go to `results/<timestamp>-<pid>.json` (git-ignored),

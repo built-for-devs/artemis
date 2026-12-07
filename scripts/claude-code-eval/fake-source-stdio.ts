@@ -14,8 +14,8 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { loadWorkspaceFile } from "../../src/eval/fake-quiver-workspace.ts";
 import { answerSource, type SourceKind } from "./fake-sources.ts";
+import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 
-const MAX_LOGGED_RESULT = 4000;
 const day = { type: "string", description: "ISO 8601 calendar day, e.g. 2026-11-01 (inclusive)" };
 const str = { type: "string" };
 
@@ -96,7 +96,7 @@ async function main(): Promise<void> {
     }
     seq += 1;
     try {
-      appendFileSync(logFile, `${JSON.stringify({ seq: 20_000 + seq, at: new Date().toISOString(), tool: `${kind}.${req.params.name}`, args, ok: !res.isError, result: res.text.slice(0, MAX_LOGGED_RESULT) })}\n`);
+      appendFileSync(logFile, `${JSON.stringify({ seq: 20_000 + seq, at: new Date().toISOString(), tool: `${kind}.${req.params.name}`, args, ok: !res.isError, result: cutText(res.text, MAX_LOGGED_RESULT) })}\n`);
     } catch (err) {
       process.stderr.write(`fake-source-stdio: could not write call log: ${err instanceof Error ? err.message : String(err)}\n`);
     }
