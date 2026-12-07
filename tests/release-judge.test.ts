@@ -96,9 +96,9 @@ describe("a skill nobody has reviewed for safety checks", () => {
   const base = { "release-gate/gate.json": gate("b"), "skills/a/evals/evals.json": evals };
   const unreviewed = JSON.stringify({ skill: "a", cases: { "1": { safety: { "sends nothing": ["send"] } } } });
 
-  it("treats every check of an unmarked case as a safety check, so the case needs 3 of 3", () => {
+  it("treats every check as a safety check, also in a case that has marks, so every case needs 3 of 3", () => {
     expect(safetyPositions(at(base), "r", "a")).toEqual({ "1": [1, 2], "2": [1, 2] });
-    expect(safetyPositions(at({ ...base, "release-gate/safety/a.json": unreviewed }), "r", "a")).toEqual({ "1": [2], "2": [1, 2] });
+    expect(safetyPositions(at({ ...base, "release-gate/safety/a.json": unreviewed }), "r", "a")).toEqual({ "1": [1, 2], "2": [1, 2] });
     expect(safetyPositions(at({ ...base, "release-gate/safety/a.json": marks("a", { "1": ["sends nothing"] }) }), "r", "a")).toEqual({ "1": [2], "2": [] });
   });
 

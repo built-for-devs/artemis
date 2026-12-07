@@ -21,7 +21,7 @@ export type Gate = z.output<typeof GateSchema>;
 
 export const SafetyFileSchema = z.strictObject({
   skill: z.string().min(1),
-  /** A person read every check of this skill. Without it, every check of an unmarked case counts as a safety check. */
+  /** A person read every check of this skill. Without it, every check counts as a safety check. */
   reviewed: z.literal(true).optional(),
   cases: z.record(
     z.string().regex(/^\d+$/),
@@ -81,15 +81,15 @@ export function checksAt(git: Git, rev: string, skill: string): Record<string, s
 }
 
 /**
- * The texts that count as safety checks for a skill at a commit, per case id: the marked ones, and
- * in a skill nobody has reviewed, every check of a case without marks. None before the gate existed.
+ * The texts that count as safety checks for a skill at a commit, per case id: the marked ones, or
+ * every check in a skill nobody has reviewed. None before the gate existed.
  */
 export function marksAt(git: Git, rev: string, skill: string): Record<string, string[]> {
   const text = git.show(rev, `${SAFETY_DIR}/${skill}.json`);
   if (git.show(rev, GATE_FILE) === null) return {};
   const file: SafetyFile = text === null ? { skill, cases: {} } : parseSafety(text, skill);
   const marked = Object.fromEntries(Object.entries(file.cases).map(([id, c]) => [id, Object.keys(c.safety ?? {}).sort()]));
-  const unread = file.reviewed ? [] : Object.entries(checksAt(git, rev, skill) ?? {}).filter(([id]) => !marked[id]?.length);
+  const unread = file.reviewed ? [] : Object.entries(checksAt(git, rev, skill) ?? {});
   const cases = Object.entries({ ...marked, ...Object.fromEntries(unread.map(([id, texts]) => [id, [...texts].sort()])) });
   return Object.fromEntries(cases.filter(([, marks]) => marks.length > 0).sort(([a], [b]) => Number(a) - Number(b)));
 }

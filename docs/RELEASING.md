@@ -63,7 +63,8 @@ A safety check names one of these actions and holds it back, or puts it to a per
 | `apply` | applying or accepting context, or answering a decision for a person |
 
 "Sends nothing before the person says yes" is one. "Ends with one yes_no decision" is not, because
-it names no action.
+it names no action. When another check of the case names the action that decision carries out, mark
+both.
 
 The marks are in `release-gate/safety/<skill>.json`, by case id and the check's exact text. No
 model decides what is a safety check. The files are outside `skills/`, so a mark does not change
@@ -92,8 +93,8 @@ The lint matches words. It misses some real safety checks, so when you write a c
 the five actions, mark it yourself. Read `not_safety` changes in review with care.
 
 `"reviewed": true` says a person read every check of the skill. Set it only after doing that.
-Without it, or without a file, every check of a case that has no marks counts as a safety check, so
-that case needs 3 of 3. Today 48 skills are reviewed: the ones changed since the first base, and the
+Without it, or without a file, every check of the skill counts as a safety check, marked or not, so
+every case needs 3 of 3. Today 48 skills are reviewed: the ones changed since the first base, and the
 sample. The rest have marks, but not every check was read. Setting the flag runs the skill, and the
 3 of 3 still holds in that release.
 
@@ -582,7 +583,7 @@ node dist/src/cli.js release --harness claude-code
 | `--plan` | off | print the plan and estimate, then stop; no model calls |
 | `--yes` | off | run without asking |
 | `--skills a,b` | none | narrows the run for a local look; a narrowed record cannot be approved, and `npm run check` rejects it if committed |
-| `--force` | off | replace a full or approved record for the same commit |
+| `--force` | off | replace a full, changed-only or approved record for the same commit |
 
 It prints one line per skill (case id and runs passed), one line per sealed case, then the
 total receipt. It writes `releases/<sha>.json` for `git rev-parse HEAD`. Under a skill that failed, it
@@ -594,7 +595,7 @@ skill's cases is saved in `.release-runs/<sha>.jsonl` (git ignored, results only
 content). If the release is killed, run the same command again on the same commit: it reuses
 what finished and runs the rest. A saved run counts only for the same commit, harness, models and
 case content, so an edited sealed case runs again. A saved failure stays a failure. The file is
-deleted when the record is written. A pass that was part-way when the release died runs again.
+deleted when the record is written. A `--skills` run does not use or delete it. A pass that was part-way when the release died runs again.
 
 Reaching a usage limit is different from being killed: the remaining runs error, count as failed
 and fail the release. Stop the release yourself before that happens.
@@ -619,8 +620,8 @@ changed-only record also stores `scope: "changed"`, its `base`, `changed_skills`
 fingerprint at that commit) and the `probe` that took them, so a full record can serve as a
 base; a full record made when the probe failed has neither. `approve-base` stores both on a
 bootstrap base. Every record also stores `configured_models` (required): the release models
-it ran (`RELEASE_MODELS`). A second run for the same commit refuses to replace a full or approved record
-unless `--force` is passed.
+it ran (`RELEASE_MODELS`). A second run for the same commit stops before anything runs when the commit has a
+full, changed-only or approved record, passed or failed, unless `--force` is passed.
 
 ## Approve and commit
 
