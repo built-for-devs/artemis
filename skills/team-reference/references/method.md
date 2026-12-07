@@ -28,7 +28,7 @@ Worked example: `blog-post` has 10 answered decisions, 9 by Dara Okafor and 1 by
 
 ## Stale rule
 
-A row is stale when `last confirmed` is more than 90 days before the run date, or blank. A stale row stays in the table, marked "stale", and is listed under gaps.
+A row is stale when `last confirmed` is more than 90 days before the run date, or blank ("not confirmed" counts as blank). A stale row stays in the table, marked "stale", and is listed under gaps.
 
 ## Access notes
 

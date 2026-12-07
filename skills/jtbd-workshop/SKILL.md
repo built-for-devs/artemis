@@ -40,7 +40,7 @@ Load `references/method.md` for the job statement format, the clustering rules a
 **Synthesise mode**
 
 6. **Transcribe.** Turn the notes into a list, one idea per line, tagged with who wrote it (role) and which round.
-7. **Cluster by job, not topic.** Group notes by the progress the developer wants. Name each cluster as a job statement: "When <situation>, I want to <motivation>, so I can <outcome>." The situation comes from the notes, in the participants' words. Write every job with all three parts, team beliefs included. When nobody stated the outcome, write the closest reading of the notes and add "(outcome inferred)" after the statement.
+7. **Cluster by job, not topic.** Group notes by the progress the developer wants. Name each cluster as a job statement: "When <situation>, I want to <motivation>, so I can <outcome>." The situation comes from the notes, in the participants' words. Finish all three parts of every job, team beliefs included: no "so I can ..." left open. An outcome nobody stated is your closest reading of the notes, followed by "(outcome inferred)".
 8. **Check each job against the evidence.** For each job, count independent sources in the research list plus this workshop. A job with only workshop support from the team is `team belief`; a job with participant or research support is `supported`. Do not merge the two.
 9. **Map forces.** For each supported job, write push, pull, anxiety and habit from the notes and `switchingDynamics`.
 10. **Rank.** By frequency (how many participants named it) and importance (the participant vote). Show both, never a single blended number.
@@ -51,7 +51,7 @@ Load `references/method.md` for the job statement format, the clustering rules a
 
 - **Deliverable.** Follows `references/jtbd-workshop-template.md`, every section in order and within its word range. Match the specificity of `references/example-kestrel-queue.md`, not its lengths or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "JTBD workshop: <audience> <YYYY-MM-DD>", skill_used: "artemis:jtbd-workshop", tags: ["artemis", "jtbd-workshop", "<audience slug>"])`; the same artifact is updated with `update_artifact` when synthesise mode runs. A research entry for the synthesis.
-- **Score.** Against the rubric, routed by conventions section 6. Prepare mode scores sections 1 to 5; synthesise mode scores the whole.
+- **Score.** Against the rubric. Prepare mode scores sections 1 to 5; synthesise mode scores the whole. Never pass `score` to the save, because Quiver would raise a second decision: print it in prepare mode, and put it on the decision in synthesise mode.
 - **Ends with.** In synthesise mode, one `yes_no` decision: "Propose these <n> context updates from the <audience> workshop?", with the score, the biggest reason and the evidence link. A yes calls `propose_context_update` once per field; a person approves in Quiver. In an agent run without `propose_context_update` (an agent job has it only with the propose permission), the wording stays in section 8 and a person carries the yes out in a session. Prepare mode ends with no decision.
 
 ## Pitfalls

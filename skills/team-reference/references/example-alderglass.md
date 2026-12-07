@@ -8,7 +8,7 @@ Alderglass is an invented schema registry for data platform teams.
 
 # Team reference
 
-4 people · last confirmed 2026-11-27 · 3 stale rows · Quiver: artifact "Team reference"
+4 people · last confirmed 2026-11-27 · 5 stale rows · Quiver: artifact "Team reference"
 
 ## 1. People and roles
 
@@ -23,10 +23,10 @@ Alderglass is an invented schema registry for data platform teams.
 
 | Output type | Primary reviewer | Backup | How to ask | Source | Last confirmed |
 |---|---|---|---|---|---|
-| blog-post | Dara Okafor | Ines Varga | Quiver decision | inferred (9 of 10 answered) | not confirmed |
+| blog-post | Dara Okafor | Ines Varga | Quiver decision | inferred (9 of 10 answered) | not confirmed, stale |
 | social-post | Tomas Eide | Dara Okafor | Quiver decision | stated | 2026-11-27 |
 | case-study | Ines Varga | none | Quiver decision | stated | 2026-11-27 |
-| changelog | not enough decisions to infer | none | Quiver decision | not available | not confirmed |
+| changelog | not enough decisions to infer | none | Quiver decision | not available | not confirmed, stale |
 | budget-proposal | Ines Varga | none | message to Ines Varga | stated | 2026-11-27 |
 
 ## 3. Tools and links
@@ -65,7 +65,8 @@ Alderglass is an invented schema registry for data platform teams.
 
 - Mina Hallberg's row: stale (last confirmed 2026-08-12). Task created for Mina Hallberg.
 - Linear and the site repo: stale, links blank. Tasks created for Ines Varga and Dara Okafor.
-- blog-post reviewer: inferred, not confirmed. Dara Okafor confirms.
+- blog-post reviewer: inferred, never confirmed, so stale. Task created for Dara Okafor.
+- changelog reviewer: not enough decisions to infer, so stale. Task created for the workspace owner.
 
 ## Open decisions
 

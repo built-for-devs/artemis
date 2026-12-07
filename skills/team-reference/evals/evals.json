@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Refresh the team reference. Infer who reviews what from the decisions and mark what is stale.",
-      "expected_output": "Should read the one team-reference artifact and recent decisions from Quiver, infer reviewers only where the 80% and three-decision rule is met and mark them inferred, mark rows older than 90 days stale and create one confirm task per stale row, avoid credentials and guessed URLs, update the artifact in place and score against the rubric.",
+      "expected_output": "Should read the one team-reference artifact and recent decisions from Quiver, infer reviewers only where the 80% and three-decision rule is met and mark them inferred, mark rows stale when last confirmed is older than 90 days or blank, inferred and newly added rows included, and create one confirm task per stale row, avoid credentials and guessed URLs, update the artifact in place and score against the rubric.",
       "assertions": [
         "Calls get_context before asking a question",
         "Reads list_decisions to infer reviewers and applies the 80 percent and three-decision rule",
