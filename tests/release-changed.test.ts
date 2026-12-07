@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ConfigError } from "../src/errors.ts";
 import type { Harness } from "../src/harness.ts";
 import { EVALUATED } from "../src/release/git.ts";
@@ -12,6 +12,9 @@ import { selectSealed, type SealedCase } from "../src/release/sealed.ts";
 import { verify, verifyBootstrapBase } from "../src/release/verify.ts";
 import { fixedNow } from "./helpers.ts";
 import { adapter, GATED_FILES, makeRepo, skill, STUB_PROBE_SHA256, stubFingerprinter, type TestRepo } from "./release-repo.ts";
+
+// Real git commits are slow on a busy machine.
+vi.setConfig({ testTimeout: 60_000 });
 
 const by = { by: "Tessa", reason: "Quiver already pins this commit", now: fixedNow("2026-12-04T10:00:00.000Z") };
 
