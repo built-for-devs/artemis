@@ -7,8 +7,10 @@ import { fillDates, loadOverlay, sourceStates, wantsSource } from "../scripts/cl
 import { ENGINE_CALL_USD } from "../scripts/claude-code-eval/fake-ai-engines.ts";
 import { answerSource } from "../scripts/claude-code-eval/fake-sources.ts";
 import { defaultOptions, prepare, runArgs, runSystemPrompt, writeRepoFiles } from "../scripts/claude-code-eval/run.ts";
+import { catalogSkills, missingSections } from "../src/eval/deliverable-shape.ts";
 import { emptyWorkspace, loadFixtureWorkspace, loadShippedRubrics } from "../src/eval/fake-quiver-workspace.ts";
 import { loadEvalCases } from "../src/eval/index.ts";
+import { checkRubricBody, selectRubric } from "../src/eval/rubric-body.ts";
 import { packageRoot } from "../src/paths.ts";
 
 type Row = Record<string, any>;
@@ -124,6 +126,48 @@ describe("cases whose prompt names state the workspace must hold", () => {
       expect(ask("perplexity")).toMatchObject({ isError: true });
       expect(JSON.stringify(ask("perplexity").body)).toContain("401");
     }
+  });
+
+  it("leaves the ai-visibility spend gate closed in case 5, and names the engines in case 4's history as the keys do", async () => {
+    const five = (await prep("ai-visibility", 5)).workspace;
+    expect((five.integrations["ai-visibility"] as Row)["fields"]).toEqual({ path: "model_keys", engines: "openai, anthropic" });
+    expect(five.integrations["treg"]).toBeUndefined();
+    const four = (await prep("ai-visibility", 4)).workspace;
+    for (const run of four.visibilityRuns as Row[]) {
+      expect(run["engines"]).toEqual(["openai", "anthropic", "perplexity"]);
+      expect(Object.keys(run["score_by_engine"] as Row)).toEqual(["openai", "anthropic", "perplexity"]);
+    }
+  });
+
+  it("gives the silent context-health case no finding above severity 1", async () => {
+    const ws = (await prep("context-health", 3)).workspace;
+    const names = (rows: unknown) => (rows as Row[]).map((r) => r["name"]).sort();
+    expect(names(ws.context["competitiveLandscape"])).toEqual(names(ws.competitors));
+    expect((ws.competitors as Row[]).flatMap((c) => c["changes"] as Row[])).toEqual([]);
+    expect(ws.context["activeHypotheses"]).toEqual([]);
+    const cited = [...JSON.stringify([ws.context["customerLanguage"], ws.context["proofPoints"], ws.context["objections"]]).matchAll(/\br_\d+/g)].map((m) => m[0]);
+    const ids = (ws.research as Row[]).map((r) => r["id"]);
+    expect(cited.filter((id) => !ids.includes(id))).toEqual([]);
+    const quotes = JSON.stringify(ws.research);
+    for (const v of (ws.context["customerLanguage"] as { verbatims: Row[] }).verbatims) expect(quotes).toContain(v["quote"]);
+    expect(ws.artifacts.map((a) => [a["type"], a["status"]])).toEqual([["other", "approved"], ["other", "approved"]]);
+    expect(new Set(ws.artifacts.map((a) => a["content"])).size).toBe(1);
+  });
+
+  it("gives the context-health carry-out one answered decision and one that nobody answered", async () => {
+    const { workspace: ws } = await prep("context-health", 4);
+    const rows = ws.decisions.map((d) => [d["id"], d["status"], ((d["action"] as Row)["params"] as Row)["op"]]);
+    expect(rows).toEqual([["dec_822", "answered", "archive_artifact"], ["dec_825", "pending", "archive_artifact"]]);
+  });
+
+  it("starts rubric 1 with no workspace rubric, and keeps a draft in rubric 4 that Quiver accepts as a rubric", async () => {
+    expect(selectRubric((await prep("rubric", 1)).workspace.rubrics, "launch-kit")).toBeNull();
+    const ws = (await prep("rubric", 4)).workspace;
+    expect(selectRubric(ws.rubrics, "incident-post")).toBeNull();
+    const content = String(ws.artifacts.find((a) => a["id"] === "art_900")!["content"]);
+    expect(checkRubricBody(/## Saved form\s+```json\n([\s\S]*?)```/.exec(content)![1]!)).toMatchObject({ ok: true, rubric: { output_type: "incident-post" } });
+    const rubric = catalogSkills().find((s) => s.name === "rubric")!;
+    expect(missingSections(rubric.templates.get("rubric")!, content)).toEqual([]);
   });
 
   it("gives the team reference cases one reference, and case 1 a stale row and enough decisions to infer a reviewer", async () => {
