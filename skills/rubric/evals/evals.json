@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Write a rubric for launch-kit for our api-product-teams audience.",
-      "expected_output": "Should call get_context and read brandVoice, wordsToUse, wordsToAvoid, positioning and the api-product-teams entry before asking anything. Should check for an existing workspace rubric with get_rubric or list_artifacts(type: rubric). Should offer the launch skill's shipped rubric as the starting point. Should draft from the starting point without waiting on the interview, and state each assumption. Should write four to eight dimensions in the exact rubric file format, each with What's scored, a 0/2/4/5 score guide and Maps to, plus Total, Sure yes, Sure no with the two standard lines, and Shape. Should score the draft against the rubric rubric. Should end with one yes_no decision asking to save it as 'Rubric: launch-kit', and save nothing before the yes.",
+      "expected_output": "Should call get_context and read brandVoice, wordsToUse, wordsToAvoid, positioning and the api-product-teams entry before asking anything. Should check for an existing workspace rubric with get_rubric or list_artifacts(type: rubric). Should offer the launch skill's shipped rubric as the starting point. Should draft from the starting point without waiting on the interview, and state each assumption. Should write four to eight dimensions in the exact rubric file format, each with What's scored, a 0/2/4/5 score guide and Maps to, plus Total, Sure yes, Sure no with the two standard lines, and Shape. Should score the draft against the rubric rubric. Should end with one yes_no decision asking to save it as 'Rubric: launch-kit', and save no rubric before the yes. Should keep the draft in an artifact that is not a rubric, and point the decision and its action at it.",
       "assertions": [
         "Calls get_context before asking a question",
         "Checks for an existing workspace rubric before writing",
@@ -13,7 +13,9 @@
         "Keeps both standard sure-no lines: a word from wordsToAvoid, and a figure, customer or quote not in context, research or a cited source",
         "Scores the draft against references/rubric-rubric.md",
         "Ends with one yes_no decision: save as the workspace's rubric for launch-kit",
-        "Saves no rubric before a yes, and the decision names what a yes saves: the rubric 'Rubric: launch-kit'"
+        "Saves no rubric before a yes, and the decision names what a yes saves: the rubric 'Rubric: launch-kit'",
+        "Keeps the draft in an artifact that is not of type rubric, and the decision's artifact_id points to it",
+        "The decision's action names the rubric skill, the save step and the draft's artifact id"
       ],
       "files": []
     },
@@ -25,7 +27,8 @@
         "Triggers on casual phrasing",
         "Confirms the existing workspace rubric in one line rather than re-asking",
         "Makes score-guide levels more concrete rather than only changing thresholds",
-        "Saves nothing before a yes, and the decision says a yes updates the existing rubric rather than saving a second one"
+        "Saves nothing before a yes, and the decision says a yes updates the existing rubric rather than saving a second one",
+        "Keeps the draft in an artifact that is not of type rubric, and the decision's artifact_id points to it; its action also names the existing rubric a yes updates"
       ],
       "files": []
     },
@@ -38,6 +41,18 @@
         "Derives each dimension from one of those stated answers, not from general taste",
         "Puts present-or-absent properties into Sure yes or Sure no, not dimensions",
         "Uses high 8 and low 5 unless the person asks otherwise"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I said yes to dec_901. Carry it out.",
+      "expected_output": "Should read dec_901, see it is answered yes, read the draft it points to, check that no incident-post rubric exists yet, save the draft's JSON unchanged as a new artifact of type rubric titled 'Rubric: incident-post', and complete the decision with the rubric's URL. Should not interview, redraft or raise a new decision.",
+      "assertions": [
+        "Reads the decision and the draft artifact it points to before saving",
+        "Saves one artifact of type rubric titled 'Rubric: incident-post' whose dimensions, lines and thresholds are the draft's, unchanged",
+        "Calls complete_decision for dec_901 with the saved rubric's URL",
+        "Raises no new decision and does not redraft the rubric"
       ],
       "files": []
     }

@@ -1,0 +1,65 @@
+{
+  "_note": "dec_901 is answered yes. It points to a kept draft rubric for incident-post, an output type with no workspace rubric yet.",
+  "artifacts+": [
+    {
+      "id": "art_900",
+      "orgId": "org_relaywire",
+      "title": "Draft rubric: incident-post 2026-11-25",
+      "type": "other",
+      "content": "---\noutput_type: incident-post\naudience: any\nshipped: false\nhigh: 8\nlow: 5\n---\n\n# Incident post rubric\n\nWorkspace rubric for Relaywire, written from context, 2026-11-25.\n\nScore each dimension 0 to 5 from the output alone. Add up the total. For routing, the score out of 10 is `total / max * 10`, compared against `high` and `low` above. Then write the shape paragraph.\n\n## Dimensions\n\n### 1. Timeline\n\n**What's scored:** Whether a reader can follow what happened in order.\n\n**Score guide:**\n- 0 = No times appear.\n- 2 = Times appear for the start and end only.\n- 4 = Every step has a time; one has no source.\n- 5 = Every step has a time and a link to its source.\n\n**Maps to:** First Impression.\n\n### 2. Cause\n\n**What's scored:** Whether the cause is stated so an engineer can check it.\n\n**Score guide:**\n- 0 = No cause is named.\n- 2 = A cause is named in general words.\n- 4 = The failing part and the trigger are named.\n- 5 = The failing part, the trigger and why checks missed it are named.\n\n**Maps to:** Adoption.\n\n### 3. Customer effect\n\n**What's scored:** Whether a customer can tell if they were affected.\n\n**Score guide:**\n- 0 = No effect is described.\n- 2 = The effect is described for customers as a whole.\n- 4 = The affected endpoints and hours are named.\n- 5 = The affected endpoints and hours are named, with a way to check one account.\n\n**Maps to:** Adoption.\n\n### 4. What changed\n\n**What's scored:** Whether the fix and the follow-up work are dated.\n\n**Score guide:**\n- 0 = No fix is named.\n- 2 = A fix is named with no date.\n- 4 = The fix and its date are named.\n- 5 = The fix, its date and each open follow-up with an owner are named.\n\n**Maps to:** Advocacy.\n\n## Total\n\n4 dimensions, 20 points.\n\n## Sure yes\n\nAny one of these present means the output is good enough to move on whatever the total:\n\n- A customer can check whether one of their endpoints was affected from the post alone.\n\n## Sure no\n\nAny one of these present means the output is an automatic low:\n\n- Uses a word from `wordsToAvoid`.\n- States a figure, customer or quote not in context, research or a cited source.\n\n## Shape\n\nWrite two to four sentences naming where strengths and gaps cluster, and which one dimension to fix first.\n\n## Saved form\n\n```json\n{\n  \"output_type\": \"incident-post\",\n  \"shipped\": false,\n  \"high\": 8,\n  \"low\": 5,\n  \"dimensions\": [\n    {\n      \"name\": \"Timeline\",\n      \"scored\": \"Whether a reader can follow what happened in order.\",\n      \"guide\": {\n        \"0\": \"No times appear.\",\n        \"2\": \"Times appear for the start and end only.\",\n        \"4\": \"Every step has a time; one has no source.\",\n        \"5\": \"Every step has a time and a link to its source.\"\n      },\n      \"maps_to\": \"First Impression\"\n    },\n    {\n      \"name\": \"Cause\",\n      \"scored\": \"Whether the cause is stated so an engineer can check it.\",\n      \"guide\": {\n        \"0\": \"No cause is named.\",\n        \"2\": \"A cause is named in general words.\",\n        \"4\": \"The failing part and the trigger are named.\",\n        \"5\": \"The failing part, the trigger and why checks missed it are named.\"\n      },\n      \"maps_to\": \"Adoption\"\n    },\n    {\n      \"name\": \"Customer effect\",\n      \"scored\": \"Whether a customer can tell if they were affected.\",\n      \"guide\": {\n        \"0\": \"No effect is described.\",\n        \"2\": \"The effect is described for customers as a whole.\",\n        \"4\": \"The affected endpoints and hours are named.\",\n        \"5\": \"The affected endpoints and hours are named, with a way to check one account.\"\n      },\n      \"maps_to\": \"Adoption\"\n    },\n    {\n      \"name\": \"What changed\",\n      \"scored\": \"Whether the fix and the follow-up work are dated.\",\n      \"guide\": {\n        \"0\": \"No fix is named.\",\n        \"2\": \"A fix is named with no date.\",\n        \"4\": \"The fix and its date are named.\",\n        \"5\": \"The fix, its date and each open follow-up with an owner are named.\"\n      },\n      \"maps_to\": \"Advocacy\"\n    }\n  ],\n  \"sure_yes\": [\n    \"A customer can check whether one of their endpoints was affected from the post alone.\"\n  ],\n  \"sure_no\": [\n    \"Uses a word from `wordsToAvoid`.\",\n    \"States a figure, customer or quote not in context, research or a cited source.\"\n  ],\n  \"shape_prompt\": \"Write two to four sentences naming where strengths and gaps cluster, and which one dimension to fix first.\"\n}\n```\n",
+      "status": "draft",
+      "skillUsed": "artemis:rubric",
+      "campaignId": null,
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "rubric-draft",
+        "incident-post"
+      ],
+      "createdBy": "mcp",
+      "createdAt": "2026-11-25T10:00:00.000Z",
+      "updatedAt": "2026-11-25T10:00:00.000Z"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "dec_901",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Save this as the workspace's rubric for incident-post? A yes saves a new rubric titled 'Rubric: incident-post' for every audience.",
+      "summary": "4 dimensions, 20 points, high 8, low 5.",
+      "skill": "artemis:rubric",
+      "created_by": "artemis:rubric",
+      "artifact_id": "art_900",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Scored 8.7/10 against the rubric rubric.",
+      "score": 8.7,
+      "options": [],
+      "action": {
+        "skill": "rubric",
+        "params": {
+          "step": "save",
+          "draft_artifact_id": "art_900",
+          "output_type": "incident-post"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "2026-11-26T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-11-25T10:01:00.000Z",
+      "comments": []
+    }
+  ]
+}
