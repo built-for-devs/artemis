@@ -71,7 +71,7 @@ Every draft uses `brandVoice`. Prefer `wordsToUse`; never use anything in `words
 Every skill that produces a scored output names its rubric in `metadata.artemis-output-type`.
 
 1. Look up the workspace's rubric for that `output_type` (and the audience, when one is set). Rubrics are artifacts of type `rubric`; when the `get_rubric` tool exists use it, otherwise `list_artifacts(type: "rubric")` and match on title `Rubric: <output_type>`.
-2. If the workspace has none, the skill's shipped rubric in `references/<deliverable>-rubric.md` (marked `shipped: true`) is the starting point. In a session, say so in one line and offer to save it to the workspace with `/artemis:rubric`; if the person declines, score against the shipped rubric for this run and say so in the output. In the agent, raise an `answer` decision asking for the rubric to be confirmed and stop.
+2. If the workspace has none, the skill's shipped rubric in `references/<deliverable>-rubric.md` (marked `shipped: true`) is the starting point. In a session, say so in one line and offer to save it to the workspace with `/artemis:rubric`; if the person declines, score against the shipped rubric for this run and say so in the output. In an unattended run, score against the shipped rubric, say so in the score line and continue.
 3. Never score against a rubric you wrote on the spot.
 
 ## 6. Score, don't gate
@@ -101,7 +101,7 @@ A recurring skill with nothing new above its threshold produces nothing: no arti
 
 ## 9. Decisions
 
-A decision is one concrete thing a person approves. Every skill whose `metadata.artemis-public` is `"true"`, and any run that needs a person's choice, ends with decisions.
+A decision is one concrete thing a person approves. Every skill whose `metadata.artemis-public` is `"true"`, and any run that needs a person's choice, ends with decisions. An assumption made in an unattended run is not a decision (section 11a).
 
 The four types:
 
@@ -170,16 +170,18 @@ Memory holds how to work with each person, never marketing truth.
 
 ## 11a. Unattended runs
 
-A run is unattended when it runs in the agent, or when the session says no person will answer (an eval, a scheduled routine). In an unattended run:
+A run is unattended when it runs in the agent, or when the session says no person will answer (an eval, a scheduled task). In an unattended run:
 
-- Never stop to ask. Where the skill would ask a question Quiver doesn't answer, take the most reasonable reading of the inputs and context, state it as an assumption in one line, and continue.
-- List every assumption under the deliverable's **Open decisions**, and raise one `answer` decision per assumption that changes the result, so a person can correct it.
-- Still end with the decision the skill declares in `artemis-decision`. A run that produced a deliverable never ends on questions alone.
-- When a required input is missing and no reasonable reading exists (no audience at all, no product described), stop with one `answer` decision naming exactly what is needed, not a list of questions.
+1. **Don't ask and don't wait.** Where the skill would ask, take the most reasonable reading of the request and Quiver, and continue.
+2. **State each assumption in the run summary**, one line each: in the final message, and in the `run_finished` `summary` when there is a `run_id` (in a finding record, as an `assumptions` list). Also state it in the deliverable when its template has a place for it, such as **Open decisions**. A silent run (section 7) still prints only its one line.
+3. **Create no decision for an assumption**, of any type.
+4. **Finish every step that needs no approval**, and create the decisions the skill declares as its output (a `yes_no` per proposal, for example).
+5. **Keep every approval gate.** Never spend, publish, send, apply context or delete without approval (section 10). Raise the decision the skill names, then finish the steps that don't depend on it. When the skill says the run ends at that decision, end there.
+6. **A missing input is not an assumption.** When a required input is missing and has no reasonable reading (no transcript, no product described), do the steps that don't need it, then raise one `answer` decision naming exactly what is needed.
 
 ## 11b. Run records
 
-`get_skill` opens the run. When it returns a `run_id`, the skill finishes that run with `run_finished(run_id, status, summary)`, whatever the host: `claude-app` (a person in Claude), `scheduled` (a Claude scheduled task) or `runner` (artemis-agent). `summary` is the skill's finding record when it has one, else one line saying what was produced. A failed or silent run is still finished, with its status.
+`get_skill` opens the run. When it returns a `run_id`, the skill finishes that run with `run_finished(run_id, status, summary)`, whatever the host: `claude-app` (a person in Claude), `scheduled` (a Claude scheduled task) or `runner` (artemis-agent). `summary` is the skill's finding record when it has one, else one line saying what was produced. An unattended run adds its assumptions (section 11a). A failed or silent run is still finished, with its status.
 
 - A skill never calls `run_started`. Opening the run is `get_skill`'s job.
 - When there is no `run_id` (an older Quiver, or a catalog loaded from local files), skip run records: call neither tool, and print the finding record when the skill has one.
@@ -187,7 +189,7 @@ A run is unattended when it runs in the agent, or when the session says no perso
 
 ## 11c. Scheduled runs
 
-A skill that runs on a schedule ships `schedule.md`: the prompt for a Claude scheduled task, the cadence, the unattended rule (section 11a: create decisions, carry nothing out) and the limits. A self-hosted workspace runs the same skill as an artemis-agent job instead.
+A skill that runs on a schedule ships `schedule.md`: the prompt for a Claude scheduled task, the cadence, the unattended rule (section 11a: state assumptions in the run summary, create the decisions the skill declares, carry nothing out) and the limits. A self-hosted workspace runs the same skill as an artemis-agent job instead.
 
 - **Cadence.** Hourly, daily, weekly or weekdays. Never more often than hourly. Pick the slowest cadence that still catches what the skill watches for.
 - **Idempotent.** A run that fires twice does the work once. Use Quiver's own keys rather than local state files: `last_seen(source)` and `mark_seen(source, keys)` for what was already handled, `update_artifact` on the same-day artifact instead of a second one, and the `idempotency_key` on every decision (section 13).
