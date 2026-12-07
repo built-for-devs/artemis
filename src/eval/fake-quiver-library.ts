@@ -2,7 +2,8 @@
 // competitors, sessions and the integrations config. Arguments and results follow Quiver
 // Hosted's mcp/tools/{context,research,artifacts,rubrics,competitors,sessions,integrations}.ts.
 import { z } from "zod";
-import { contains, fail, iso, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
+import { artifactTools } from "./fake-quiver-artifacts.ts";
+import { campaignRef, contains, fail, iso, resolveCampaignId, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
 
 const CONTEXT_FIELDS = [
   "positioningStatement", "productCategory", "businessModel", "icpDefinition", "coreProblem", "messagingPillars",
@@ -10,12 +11,6 @@ const CONTEXT_FIELDS = [
   "activeHypotheses", "brandVoice", "wordsToUse", "wordsToAvoid", "audiences", "objections", "switchingDynamics",
   "learnings", "aiVisibility",
 ];
-const ARTIFACT_TYPES = [
-  "copywriting", "email_sequence", "cold_email", "social_content", "launch_strategy", "content_strategy", "positioning",
-  "messaging", "ad_creative", "competitor_analysis", "seo", "cro", "ab_test", "landing_page", "one_pager", "pitch_deck",
-  "rubric", "other",
-] as const;
-const ARTIFACT_STATUSES = ["draft", "review", "approved", "live", "archived"] as const;
 const SOURCE_TYPES = ["call", "interview", "survey", "review", "forum", "support_ticket", "social", "common_room", "other"];
 const CONTACT_STAGES = ["prospect", "customer", "churned", "never_converted"];
 const THEMES = ["pricing", "onboarding", "competitor_mention", "feature_gap", "messaging", "icp_fit", "other"];
@@ -33,80 +28,6 @@ export function visibilitySets(context: Row): Row[] {
   const raw = context["aiVisibility"] as Row | Row[] | null | undefined;
   if (Array.isArray(raw)) return raw;
   return Array.isArray(raw?.["sets"]) ? (raw["sets"] as Row[]) : [];
-}
-
-export function campaignRef(ctx: StoreCtx, id: unknown): Row | null {
-  const c = ctx.ws.campaigns.find((x) => x["id"] === id);
-  return c ? { id: c["id"], name: c["name"] } : null;
-}
-
-/** Quiver's resolveCampaignId: an exact id, else a case-insensitive partial name match, else the default campaign. */
-export function resolveCampaignId(ctx: StoreCtx, id?: string, name?: string, fallbackToDefault = false): string | undefined {
-  if (id) {
-    if (!ctx.ws.campaigns.some((c) => c["id"] === id)) fail(`No campaign found with ID '${id}'.`);
-    return id;
-  }
-  if (name) {
-    const hits = ctx.ws.campaigns.filter((c) => contains(c["name"], name));
-    if (hits.length === 0) fail(`No campaign found matching '${name}'.`);
-    return String(hits[0]!["id"]);
-  }
-  if (!fallbackToDefault) return undefined;
-  const unassigned = ctx.ws.campaigns.find((c) => c["name"] === "Unassigned");
-  return unassigned ? String(unassigned["id"]) : undefined;
-}
-
-/** Workspace rubrics stored as artifacts of type rubric, like Quiver Hosted stores them. */
-export function rubricArtifacts(ctx: StoreCtx): Row[] {
-  return ctx.ws.rubrics.map((r) => {
-    const audience = r["audience"] ? `, ${String(r["audience"])}` : "";
-    return {
-      id: String(r["artifact_id"] ?? `art_rubric_${String(r["output_type"])}${r["audience"] ? `_${String(r["audience"])}` : ""}`),
-      title: String(r["title"] ?? `Rubric: ${String(r["output_type"])}${audience}`),
-      type: "rubric",
-      status: "approved",
-      content: JSON.stringify(r, null, 2),
-      skillUsed: "artemis:rubric",
-      campaignId: null,
-      createdBy: "onboarding",
-      createdAt: String(r["created_at"] ?? "2026-09-01T09:00:00.000Z"),
-      updatedAt: String(r["created_at"] ?? "2026-09-01T09:00:00.000Z"),
-    };
-  });
-}
-
-function allArtifacts(ctx: StoreCtx): Row[] {
-  return [...ctx.ws.artifacts, ...rubricArtifacts(ctx)].sort((a, b) => iso(b["createdAt"]).localeCompare(iso(a["createdAt"])));
-}
-
-function artifactDetail(ctx: StoreCtx, a: Row): Row {
-  return {
-    ...a,
-    campaign: campaignRef(ctx, a["campaignId"]),
-    performanceLogs: ctx.ws.performanceLogs.filter((p) => p["artifactId"] === a["id"]).slice(0, 5),
-  };
-}
-
-function rubricTool(ctx: StoreCtx): ToolSpec {
-  return {
-    description:
-      'Get the scoring rubric for an output type: dimensions with what a 0, 2, 4 and 5 look like, sure_yes and sure_no lines, high and low thresholds, and the shape_prompt for the summary paragraph. The audience-specific rubric comes first, then one for every audience, then any other for that output type. When none exists, ask for one (save_artifact with type "rubric") rather than scoring without it.',
-    input: z.object({ output_type: z.string().trim().min(1).max(64), audience: z.string().trim().max(64).optional() }),
-    handler: (a) => {
-      const type = String(a["output_type"]).toLowerCase();
-      const wanted = a["audience"] ? String(a["audience"]).toLowerCase() : null;
-      const arts = rubricArtifacts(ctx);
-      const candidates = ctx.ws.rubrics.map((r, i) => ({ r, art: arts[i]! })).filter((x) => String(x.r["output_type"]).toLowerCase() === type);
-      const aud = (r: Row) => (r["audience"] && r["audience"] !== "any" ? String(r["audience"]).toLowerCase() : null);
-      const pick =
-        (wanted ? candidates.find((x) => aud(x.r) === wanted) && { ...candidates.find((x) => aud(x.r) === wanted)!, match: "audience" } : undefined) ??
-        (candidates.find((x) => aud(x.r) === null) ? { ...candidates.find((x) => aud(x.r) === null)!, match: "general" } : undefined) ??
-        (candidates[0] ? { ...candidates[0], match: "other_audience" } : undefined);
-      if (!pick) fail(`No rubric for output type '${String(a["output_type"])}'. Create one with save_artifact (type "rubric") or in the Quiver app before scoring.`);
-      const { source_file: _s, artifact_id: _a, title: _t, created_at: _c, ...body } = pick.r;
-      return { artifact_id: pick.art["id"], title: pick.art["title"], match: pick.match, ...body };
-    },
-  };
 }
 
 function contextTools(ctx: StoreCtx): Record<string, ToolSpec> {
@@ -347,111 +268,6 @@ function researchTools(ctx: StoreCtx): Record<string, ToolSpec> {
         return `Deleted quote ${String(a["quote_id"])}.`;
       },
     },
-  };
-}
-
-function artifactTools(ctx: StoreCtx): Record<string, ToolSpec> {
-  const own = (id: string): Row => ctx.ws.artifacts.find((x) => x["id"] === id) ?? fail(`No artifact found with ID '${id}'.`);
-  return {
-    list_artifacts: {
-      description: "List artifacts with optional filtering.",
-      input: z.object({ campaign_id: opt(), campaign_name: opt(), type: opt(), status: z.enum(ARTIFACT_STATUSES).optional(), limit: z.number().optional().default(20) }),
-      handler: (a) => {
-        const campaignId = resolveCampaignId(ctx, a["campaign_id"], a["campaign_name"]);
-        return allArtifacts(ctx)
-          .filter((x) => (!campaignId || x["campaignId"] === campaignId) && (!a["type"] || x["type"] === a["type"]) && (!a["status"] || x["status"] === a["status"]))
-          .slice(0, Number(a["limit"] ?? 20))
-          .map((x) => ({ id: x["id"], title: x["title"], type: x["type"], status: x["status"], campaign: campaignRef(ctx, x["campaignId"])?.["name"], skill_used: x["skillUsed"] ?? null, created_at: x["createdAt"] }));
-      },
-    },
-    get_artifact: {
-      description: "Get the full content and metadata of a specific artifact including its performance log entries.",
-      input: z.object({ artifact_id: opt(), title: opt() }),
-      handler: (a) => {
-        if (!a["artifact_id"] && !a["title"]) fail("Provide either artifact_id or title.");
-        if (a["artifact_id"]) return artifactDetail(ctx, allArtifacts(ctx).find((x) => x["id"] === a["artifact_id"]) ?? fail(`No artifact found with ID '${String(a["artifact_id"])}'.`));
-        const hits = allArtifacts(ctx).filter((x) => contains(x["title"], String(a["title"])));
-        if (hits.length === 0) fail(`No artifact found matching '${String(a["title"])}'.`);
-        if (hits.length > 1) return `Found ${hits.length} artifacts matching '${String(a["title"])}': ${hits.slice(0, 5).map((x) => `${String(x["title"])} (${String(x["id"])})`).join(", ")}${hits.length > 5 ? ` … and ${hits.length - 5} more` : ""}. Provide the artifact_id.`;
-        return artifactDetail(ctx, hits[0]!);
-      },
-    },
-    save_artifact: {
-      description: "Save a new artifact to the artifact library. A rubric's content is the rubric JSON (see get_rubric).",
-      input: z.object({ title: z.string(), type: z.enum(ARTIFACT_TYPES), content: z.string(), campaign_id: opt(), campaign_name: opt(), tags: z.array(z.string()).optional(), skill_used: opt() }),
-      handler: (a) => {
-        ctx.write("save_artifact", a);
-        if (a["type"] === "rubric") {
-          let body: Row;
-          try {
-            body = JSON.parse(String(a["content"]).replace(/^```(?:json)?\s*\n|\n```\s*$/g, "")) as Row;
-          } catch {
-            fail("A rubric body is JSON: output_type, dimensions, sure_yes, sure_no, high, low, shape_prompt.");
-          }
-          if (!Array.isArray(body["dimensions"]) || !body["output_type"]) fail("output_type is a slug matching the skill output, e.g. \"content-draft\"; dimensions needs at least one dimension.");
-        }
-        const now = ctx.now().toISOString();
-        const row: Row = {
-          id: ctx.id("art"), title: a["title"], type: a["type"], content: a["content"], status: "draft", skillUsed: a["skill_used"] ?? null,
-          campaignId: resolveCampaignId(ctx, a["campaign_id"], a["campaign_name"], true) ?? null, sessionId: null, contextVersionId: ctx.ws.context["id"] ?? null,
-          version: 1, parentArtifactId: null, score: null, tags: a["tags"] ?? [], createdBy: "mcp", createdAt: now, updatedAt: now,
-        };
-        if (a["type"] === "rubric") ctx.ws.rubrics.unshift({ ...(JSON.parse(String(a["content"])) as Row), artifact_id: row["id"], title: a["title"], created_at: now });
-        else ctx.ws.artifacts.push(row);
-        return row;
-      },
-    },
-    update_artifact: {
-      description: "Update an artifact's content, title, tags, score or campaign. The artifact is edited in place, it keeps its ID and its status, and the previous content is saved to its version history.",
-      input: z.object({
-        artifact_id: z.string(), title: opt(), content: opt(), tags: z.array(z.string()).optional(),
-        score: z.object({ value: z.number(), max: z.number(), rubric_output_type: z.string(), reason: z.string().optional(), sure_no_hits: z.array(z.string()).optional() }).optional(),
-        campaign_id: opt(), campaign_name: opt(),
-      }),
-      handler: (a) => {
-        ctx.write("update_artifact", a);
-        const x = own(String(a["artifact_id"]));
-        for (const k of ["title", "content", "tags"]) if (a[k] !== undefined) x[k] = a[k];
-        if (a["score"]) x["score"] = { ...(a["score"] as Row), scored_by: "mcp", scored_at: ctx.now().toISOString() };
-        const campaignId = resolveCampaignId(ctx, a["campaign_id"], a["campaign_name"]);
-        if (campaignId) x["campaignId"] = campaignId;
-        if (a["content"] !== undefined) x["version"] = Number(x["version"] ?? 1) + 1;
-        x["updatedAt"] = ctx.now().toISOString();
-        return artifactDetail(ctx, x);
-      },
-    },
-    update_artifact_status: {
-      description: "Update the status of an artifact. When set to live, automatically creates a close-the-loop reminder.",
-      input: z.object({ artifact_id: z.string(), status: z.enum(ARTIFACT_STATUSES) }),
-      handler: (a) => {
-        ctx.write("update_artifact_status", a);
-        const x = own(String(a["artifact_id"]));
-        x["status"] = a["status"];
-        x["updatedAt"] = ctx.now().toISOString();
-        return x;
-      },
-    },
-    archive_artifact: {
-      description: "Archive an artifact by ID. Sets status to 'archived'. The artifact remains in the database and can be filtered out of list results.",
-      input: z.object({ artifact_id: z.string() }),
-      handler: (a) => {
-        ctx.write("archive_artifact", a);
-        const x = ctx.ws.artifacts.find((y) => y["id"] === a["artifact_id"]) ?? fail(`Artifact ${String(a["artifact_id"])} not found.`);
-        x["status"] = "archived";
-        return `Archived artifact '${String(x["title"])}' (${String(x["id"])}).`;
-      },
-    },
-    delete_artifact: {
-      description: "Permanently delete an artifact. Child versions and linked performance logs/content pieces are detached (FK nulled). This cannot be undone.",
-      input: z.object({ artifact_id: z.string() }),
-      handler: (a) => {
-        ctx.write("delete_artifact", a);
-        const x = ctx.ws.artifacts.find((y) => y["id"] === a["artifact_id"]) ?? fail(`Artifact '${String(a["artifact_id"])}' not found.`);
-        ctx.ws.artifacts = ctx.ws.artifacts.filter((y) => y !== x);
-        return `Deleted artifact '${String(x["title"])}' (${String(x["id"])}).`;
-      },
-    },
-    get_rubric: rubricTool(ctx),
   };
 }
 

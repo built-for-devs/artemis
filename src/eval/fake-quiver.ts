@@ -14,7 +14,7 @@ import { libraryTools } from "./fake-quiver-library.ts";
 import { appUrl, DEFAULT_APP_ORIGIN, withAppLinks } from "./fake-quiver-links.ts";
 import { fail, type Handler, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
 import { workTools } from "./fake-quiver-work.ts";
-import { personOf, type Workspace } from "./fake-quiver-workspace.ts";
+import { normalizeRubric, personOf, type Workspace } from "./fake-quiver-workspace.ts";
 
 export { loadFixtureWorkspace, loadShippedRubrics, loadWorkspaceFile, mergeOverlay, withShippedRubrics, type Workspace } from "./fake-quiver-workspace.ts";
 export type { ToolSpec } from "./fake-quiver-types.ts";
@@ -53,6 +53,23 @@ export interface ToolResult {
   isError: boolean;
   text: string;
 }
+
+const MAX_JSON_BYTES = 16 * 1024;
+const fitsCap = (v: unknown): boolean => Buffer.byteLength(JSON.stringify(v) ?? "") <= MAX_JSON_BYTES;
+
+/** The finding run_finished takes. Quiver Hosted refuses anything but an object, and keeps extra keys. Its Runs page shows `headline`, `line` and `produced`. */
+const runFinding = z
+  .object({
+    headline: z.string().max(200).optional(),
+    line: z.string().max(2000).optional(),
+    noted: z.array(z.object({ metric: z.string().max(200), value: z.number().nullable().optional(), delta: z.number().nullable().optional(), range: z.string().max(50).optional() }).loose()).max(100).optional(),
+    produced: z.array(z.object({ kind: z.string().max(50) }).loose()).max(200).optional(),
+    delivered: z.array(z.string().max(100)).max(20).optional(),
+    cost_usd: z.number().min(0).optional(),
+    failed_step: z.string().max(200).nullable().optional(),
+  })
+  .loose()
+  .refine(fitsCap, "summary is over 16 KB serialized");
 
 const DECISION_TYPES = ["yes_no", "pick_one", "answer", "yes_with_changes"] as const;
 const JOB = z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/, 'A job is a lowercase slug, e.g. "weekly-report"');
@@ -113,7 +130,8 @@ export class FakeQuiver {
   readonly tools: Record<string, ToolSpec>;
 
   constructor(ws: Workspace, opts: FakeQuiverOptions = {}) {
-    this.ws = structuredClone({ ...emptyLists(), ...ws });
+    const given = structuredClone({ ...emptyLists(), ...ws });
+    this.ws = { ...given, rubrics: given.rubrics.map(normalizeRubric) };
     this.runs = this.ws.runs as unknown as FakeRun[];
     this.decisions = this.ws.decisions as unknown as FakeDecision[];
     this.metrics = this.ws.metrics;
@@ -259,7 +277,7 @@ export class FakeQuiver {
       },
       run_finished: {
         description: "Finish a running run: status done or failed, cost in USD, the finding as summary ({ headline, line, noted, produced, delivered, cost_usd, failed_step }), and on failure the failed_step and error.",
-        input: z.object({ run_id: z.string().min(1), status: z.enum(["done", "failed"]), cost: z.number().min(0).optional(), summary: z.unknown().optional(), failed_step: z.string().max(200).optional(), error: z.string().max(5000).optional(), decisions_created: z.number().int().min(0).optional(), log_url: z.string().optional() }),
+        input: z.object({ run_id: z.string().min(1), status: z.enum(["done", "failed"]), cost: z.number().min(0).optional(), summary: runFinding.optional(), failed_step: z.string().max(200).optional(), error: z.string().max(5000).optional(), decisions_created: z.number().int().min(0).optional(), log_url: z.string().optional() }),
         handler: (a) => {
           const r = this.runs.find((x) => x.id === a["run_id"]) ?? fail(`no run ${String(a["run_id"])}`);
           Object.assign(r, { status: a["status"], summary: a["summary"], cost: a["cost"], error: a["error"], failed_step: a["failed_step"], decisions_created: a["decisions_created"], log_url: a["log_url"], finished_at: this.now().toISOString() });
