@@ -54,7 +54,9 @@ low: 5
 ---
 ```
 
-The body keeps, in order: the H1 `# <Deliverable> rubric`, the scoring paragraph, `## Dimensions` with one `### <n>. <Name>` per dimension, `## Total`, `## Sure yes`, `## Sure no`, `## Shape`. ## Saved form
+The body keeps, in order: the H1 `# <Deliverable> rubric`, the scoring paragraph, `## Dimensions` with one `### <n>. <Name>` per dimension, `## Total`, `## Sure yes`, `## Sure no`, `## Shape`.
+
+## Saved form
 
 Quiver's rubric type stores the same parts as one JSON object and refuses Markdown. Pass it as the `content` string, with every dimension and line of the rubric shown:
 
