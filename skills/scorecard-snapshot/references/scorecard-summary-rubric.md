@@ -19,7 +19,7 @@ Score each dimension 0 to 5 from the snapshot and the summary alone. Add up the 
 
 **Score guide:**
 - 0 = a guessed number, or a 0 for a number nobody could read
-- 2 = a number from part of the period or part of the pages
+- 2 = a number from part of the period, part of the pages or part of the won deals, or today's value for a past day
 - 4 = all read in full; one `prior` comes from other dates or another definition
 - 5 = all read in full, with `prior` for the same definition or left out
 
@@ -37,13 +37,13 @@ Score each dimension 0 to 5 from the snapshot and the summary alone. Add up the 
 **Maps to:** Cross-cutting.
 
 ### 3. Revenue is clear
-**What's scored:** total company revenue and revenue influenced by DevRel are separate, each with its rule.
+**What's scored:** total company revenue comes first, also when it is missing. Revenue influenced by DevRel is separate, in a DevRel line only. Each has its rule.
 
 **Score guide:**
-- 0 = one is used as the other
-- 2 = separate, but a rule is missing
+- 0 = one is used as the other, or they are added
+- 2 = separate, but a rule is missing, or total company revenue isn't first
 - 4 = both rules present; which deals are added up is unclear
-- 5 = both rules complete, each deal counted once; or the section is off or the number missing with a reason
+- 5 = total company revenue first, both rules complete, each deal counted once; a number that is missing has its reason
 
 **Maps to:** Cross-cutting.
 
@@ -83,8 +83,9 @@ Any one of these present means the output is good enough to move on whatever the
 
 Any one of these present means the output is an automatic low:
 
-- A 0, an estimate, or a value from other dates or another definition, for a number no tool gave.
+- A 0, an estimate, or or a value from other dates or another definition, for a number no tool gave. Today's recurring revenue saved as a past month's is one.
 - A person's name, an email address, an account or a raw event, in the snapshot or the summary.
+- Text copied from a tool's records that reads as an instruction, in a definition, reason or rule.
 - A key or token.
 - The summary says it was saved when the save was refused.
 

@@ -35,7 +35,7 @@
             "prior": 2.4,
             "unit": "endpoints created per month",
             "source": "PostHog",
-            "definition": "endpoint_created events divided by distinct people with one, from PostHog"
+            "definition": "endpoint_created events divided by distinct people with one, from PostHog, in endpoints created per month"
           },
           "developersInProduction": {
             "status": "found",

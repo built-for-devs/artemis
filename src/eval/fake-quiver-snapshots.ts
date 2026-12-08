@@ -6,7 +6,8 @@
 //
 // The tools exist only in a workspace that has a `gtmSnapshots` list. The base fixture has none, so
 // no other skill's evals see them; an overlay sets the list (with `captured_at: "now"` for a row saved
-// today, UTC), and a gateway eval of a skill that
+// today, UTC, or "on-save" for one a person saves just before this run's first save: the reads don't
+// show it until then), and a gateway eval of a skill that
 // names save_gtm_snapshot in `artemis-quiver-tools` starts with an empty one.
 import { z } from "zod";
 import { fail, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
@@ -164,9 +165,12 @@ function refusal(there: Row, v: Row, sameDates: boolean): string {
 
 export function snapshotTools(ctx: StoreCtx): Record<string, ToolSpec> {
   if (!ctx.ws.gtmSnapshots) return {};
-  ctx.ws.gtmSnapshots = ctx.ws.gtmSnapshots.map((s) => (s["captured_at"] === "now" ? { ...s, captured_at: ctx.now().toISOString() } : s));
   const rows = (): Row[] => ctx.ws.gtmSnapshots ?? [];
-  const newestFirst = (p: unknown): Row[] => rows().filter((s) => !p || s["period"] === p).sort((a, b) => Date.parse(String(b["captured_at"])) - Date.parse(String(a["captured_at"])));
+  const capture = (mark: string): void => {
+    ctx.ws.gtmSnapshots = rows().map((s) => (s["captured_at"] === mark ? { ...s, captured_at: ctx.now().toISOString() } : s));
+  };
+  capture("now");
+  const newestFirst = (p: unknown): Row[] => rows().filter((s) => s["captured_at"] !== "on-save" && (!p || s["period"] === p)).sort((a, b) => Date.parse(String(b["captured_at"])) - Date.parse(String(a["captured_at"])));
   return {
     save_gtm_snapshot: {
       description: SAVE_DESCRIPTION,
@@ -180,6 +184,7 @@ export function snapshotTools(ctx: StoreCtx): Record<string, ToolSpec> {
         if (Date.parse(v.period_start) > Date.parse(capturedAt) + DAY_MS) fail("period_start: The period had not started at captured_at. Send the period the numbers are for.");
         if (v.run_id && !ctx.ws.runs.some((r) => r["id"] === v.run_id && r["status"] === "running")) fail(`No open run '${v.run_id}'. Leave run_id out.`);
         const savedBy = personOf(ctx.ws.settings) ?? `${AGENT}tok_1`;
+        capture("on-save");
         const there = rows().find((s) => s["period"] === v.period && utcDay(s["captured_at"]) === utcDay(capturedAt));
         if (there) {
           const sameDates = there["period_start"] === v.period_start && there["period_end"] === v.period_end;
@@ -198,7 +203,7 @@ export function snapshotTools(ctx: StoreCtx): Record<string, ToolSpec> {
       handler: (a) => {
         if (a["id"] !== undefined && a["period"]) fail("Send id or period, not both.");
         if (a["id"] === undefined) return { snapshot: newestFirst(a["period"])[0] ?? null };
-        return { snapshot: rows().find((s) => s["id"] === a["id"]) ?? fail(`No GTM snapshot '${String(a["id"])}' in this workspace. Find ids with list_gtm_snapshots, or leave id out for the latest.`) };
+        return { snapshot: newestFirst(undefined).find((s) => s["id"] === a["id"]) ?? fail(`No GTM snapshot '${String(a["id"])}' in this workspace. Find ids with list_gtm_snapshots, or leave id out for the latest.`) };
       },
     },
     list_gtm_snapshots: {

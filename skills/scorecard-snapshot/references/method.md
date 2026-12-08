@@ -22,7 +22,7 @@ These are defaults to show at setup. The company's answer, once saved, wins. Eve
 |---|---|---|
 | `totalRevenue` | Monthly recurring revenue on the last day of the period, before tax | a billing or finance tool |
 
-It is the whole company's. It needs `currency` and `definition`. Other common choices: cash received in the period, or the value of deals won. Show which one it is. If the money is in several currencies and the tool gives no converted total, it is missing.
+It is the whole company's. It needs `currency` and `definition`. Never add influenced revenue to it: those deals are already in it. Other common choices: cash received in the period, or the value of deals won. Show which one it is. Recurring revenue is a number for one day: it is found only when the tool gives it for that date or has a dated history. Else it is missing: "Stripe only gives today's recurring revenue". The same goes for `prior` (leave it out) and for past periods. Don't work back from today's value. If the money is in several currencies and the tool gives no converted total, it is missing.
 
 ### journey
 
@@ -40,7 +40,7 @@ The fields are `discovery`, `firstImpression`, `onboardingSetup`, `firstValue`, 
 |---|---|---|
 | `activeDevelopers` | distinct people who did the core job in the period | `analytics`: `query_events`, `total_users` |
 | `newDevelopers` | distinct people who signed up in the period | `analytics`: `query_events`, `total_users` |
-| `usagePerDeveloper` | core-job events divided by active developers, with `unit`, e.g. "jobs run per month" | `analytics`: `total_events` / `total_users` |
+| `usagePerDeveloper` | core-job events divided by active developers, with `unit`, e.g. "jobs run per month", and the same unit at the end of the definition | `analytics`: `total_events` / `total_users` |
 | `developersInProduction` | distinct people with a production event in the period | `analytics`: `query_events` with a filter |
 | `retention` | share of the prior period's active developers who were active again in this one, 0 to 100 | an analytics query tool or a warehouse |
 
@@ -59,10 +59,12 @@ Don't add up daily or weekly users: the same person is in several days. Read the
 
 - `members_active` has a start date and no end date, so it can't count a finished period. Use `read_channels` and keep the messages inside the dates.
 - Quiver feedback records are `list_research_entries(product_signal: true)` rows whose `productNote` starts with `feedback;`, read in full as conventions section 13 says.
-- **`revenueInfluenced`** needs `currency`, `attributionRule` and `dealCount`. The attribution rule holds the whole rule, with what counts as DevRel work. Match people to deals with the join rules and the coverage threshold in `artemis:revenue-influence` (its `references/method.md`). Below that threshold it is missing: "Only 3 in 10 deals could be matched to what people read".
+- **`revenueInfluenced`** needs `currency`, `attributionRule` and `dealCount`. The attribution rule holds the whole rule, with what counts as DevRel work. Match people to deals with the join rules in `artemis:revenue-influence` (its `references/method.md`), but not its coverage threshold.
+- **Every won deal has to be checked.** List all deals won in the period (not those created in it). A deal is checked when its contacts or account could be looked up in every source of DevRel touches the rule names, whether or not a touch was found. Found only when all were checked, and then 0 is a real 0. Otherwise it is missing, with both counts: "3 of 5 won deals could be checked for DevRel work". The same holds for `prior`: leave it out when the prior period's won deals couldn't all be checked. No won deals at all is a real 0 from 0 deals.
+- **One currency.** When the won deals that count are in several currencies, it is missing unless the source gives a converted total: "The deals are in USD and EUR, and HubSpot gives no converted total". Never convert or add them yourself.
 - The `crm` adapters read contacts and companies, not deals. Deals need the CRM's own read tool. Without one this number is missing: "The CRM connection can't read deals".
 - `byTouchpoint` is optional: the kind of work ("Workshops"), never a person, an account or a deal. Each deal is in one row, its first touch, so the rows never add up to more than `value`.
-- `topContent` and `shippedFeedbackItems` are optional lists of at most 10. Send them when the company asked for them at setup or the last snapshot has them, and read them again each time. Leave the list out when it can't be read. A title that names a customer or a person is left out.
+- `topContent` and `shippedFeedbackItems` are optional lists of at most 10. Send them when the company asked for them at setup or the last snapshot has them, and read them again each time. Leave the list out when it can't be read, and say so in the summary when the last snapshot had it. Cut the query string and the fragment (`?` or `#` and all after it) from each link. A title that names a customer or a person is left out.
 
 ## What the adapters can't count
 
@@ -80,6 +82,18 @@ These need another read-only tool, named in the definition. With none, the numbe
 | Tracker items by date | `tracker` has no dated counts |
 
 Settle this at setup, so that a number isn't defined in a way no connected tool can read.
+
+## The setup question
+
+For a first run with nobody there. Quiver refuses a question over 500 characters, and a `summary` or a serialized `action` over 10,000. Stay under 9,000 for both.
+
+- `create_decision(type: "answer", skill: "artemis:scorecard-snapshot", idempotency_key: "scorecard-snapshot:setup:<period>")`.
+- `question`: "Is this setup for the <period> scorecard right? Answer yes, or say what to change."
+- `summary`: the whole setup. The page shows it as plain text, so write one line per number, not a Markdown table: `revenue.totalRevenue | <definition> | <source> | target: <n or none>`. First a line with the period, the sections that are on and the currency. Every number of every section that is on has a line, also one that will be missing. Then both money rules in full, what counts as DevRel work and which deals are added up. Last: "Everyone in the workspace can see the snapshot, revenue included."
+- `action`: `{ "skill": "scorecard-snapshot", "params": { "period": "<period>", "setup": "<the summary's text, word for word>" } }`. The agent hands `params` and the answer to the next run, and not the summary.
+- Keep each drafted definition under 200 characters. All 20 numbers then fit. If it is still too long, shorten definitions. Never leave a number out or write "as discussed".
+
+The next run uses these lines as they are, plus only what the answer changes.
 
 ## Reading rules
 
@@ -99,7 +113,7 @@ A reason is one plain sentence of at most 300 characters. It says what is in the
 | Instead of | Write |
 |---|---|
 | "N/A" | "No billing tool is connected" |
-| "Error 403" | "PostHog refused the connection; reconnect it" |
+| the tool's own error text | "PostHog refused the connection; reconnect it" |
 | "Not enough data" | "No event for this stage in the tracking plan" |
 
 ## The save
@@ -115,7 +129,7 @@ The call for a monthly run with only two sections on:
     "product": {
       "activeDevelopers": { "status": "found", "value": 1840, "prior": 1712, "target": 2000, "source": "PostHog", "definition": "Distinct people with job_completed in the period, from PostHog, staff excluded" },
       "newDevelopers": { "status": "found", "value": 0, "prior": 12, "source": "PostHog", "definition": "Distinct people with signup_completed in the period, from PostHog" },
-      "usagePerDeveloper": { "status": "found", "value": 212.4, "prior": 205.1, "unit": "jobs run per month", "source": "PostHog", "definition": "job_completed events divided by distinct people with one, from PostHog" },
+      "usagePerDeveloper": { "status": "found", "value": 212.4, "prior": 205.1, "unit": "jobs run per month", "source": "PostHog", "definition": "job_completed events divided by distinct people with one, from PostHog, in jobs run per month" },
       "developersInProduction": { "status": "missing", "reason": "PostHog has never recorded production_deployed", "target": 400, "definition": "Distinct people with production_deployed in the period, from PostHog" },
       "retention": { "status": "missing", "reason": "No connected tool can compare two months of users", "definition": "Share of last month's active developers who were active again, from the warehouse" }
     },
@@ -127,8 +141,9 @@ The call for a monthly run with only two sections on:
 ```
 
 - `found` takes `value` and `source`, and can have `prior`, `target` and `definition`. `missing` takes `reason`, and can have `target` and `definition`. It never has `value`, `prior` or `source`.
-- Only `usagePerDeveloper` needs `unit`.
-- A missing money number with a target still needs `currency`.
+- Found numbers that need more: `totalRevenue` needs `currency` and `definition`; `revenueInfluenced` needs `currency`, `attributionRule` and `dealCount`. `usagePerDeveloper` needs `unit`. Quiver doesn't require the other definitions, but always send them: the next run depends on them.
+- A missing `usagePerDeveloper` can't have `unit`. Its definition ends with the unit; read it back from there when the number is found again.
+- A missing money number keeps its `currency`. With a target it must have one.
 - Leave a section out to turn it off. Never send an empty one.
 - Fields that aren't listed are refused, and so is text with an email address or a line break.
 
@@ -136,7 +151,7 @@ The call for a monthly run with only two sections on:
 
 Pick one, by this order:
 
-1. Take the found numbers that have a `prior`. Leave out counts whose prior is under 30: they jump by chance.
+1. Take the found numbers that have a `prior`, without `revenueInfluenced`: it belongs in the DevRel line only. Leave out counts whose prior is under 30: they jump by chance.
 2. Work out the change as a share of the prior. For percentages use points instead, and count 10 points like 10%.
 3. Take the largest, up or down.
 

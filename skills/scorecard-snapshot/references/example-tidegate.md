@@ -14,9 +14,9 @@ Saved to Quiver, snapshot gtm_41.
 
 19 of 20 numbers, in revenue, journey, product and DevRel.
 
-- Revenue: $84,200 monthly recurring, $81,900 the month before, target $90,000
+- Total company revenue: $84,200 monthly recurring, $81,900 the month before, target $90,000
 - Active developers: 1,840, from 1,712, target 2,000
-- Revenue influenced by DevRel: $64,000 from 5 deals, from $51,000, target $75,000
+- DevRel: $64,000 influenced revenue from 5 of the 9 deals won, from $51,000, target $75,000
 
 ## What is missing
 
@@ -30,9 +30,11 @@ Time to first value fell to 38 minutes from 52, a drop of 27%.
 
 Score: 9.2/10 against the shipped rubric
 
-## The call behind it
+The summary ends here. A saved run prints no JSON.
 
-The run saved this with `save_gtm_snapshot`. It is not part of the summary.
+## Behind the summary, not printed
+
+What the run sent to `save_gtm_snapshot`. All 9 deals won in November could be checked for DevRel work, and 5 match the rule.
 
 ```json
 {
@@ -56,7 +58,7 @@ The run saved this with `save_gtm_snapshot`. It is not part of the summary.
     "product": {
       "activeDevelopers": { "status": "found", "value": 1840, "prior": 1712, "target": 2000, "source": "PostHog", "definition": "Distinct people with job_completed in the period, from PostHog, staff excluded" },
       "newDevelopers": { "status": "found", "value": 940, "prior": 905, "target": 1000, "source": "PostHog", "definition": "Distinct people with signup_completed in the period, from PostHog" },
-      "usagePerDeveloper": { "status": "found", "value": 212.4, "prior": 205.1, "unit": "jobs run per month", "source": "PostHog", "definition": "job_completed events divided by distinct people with one, from PostHog, staff excluded" },
+      "usagePerDeveloper": { "status": "found", "value": 212.4, "prior": 205.1, "unit": "jobs run per month", "source": "PostHog", "definition": "job_completed events divided by distinct people with one, from PostHog, staff excluded, in jobs run per month" },
       "developersInProduction": { "status": "found", "value": 366, "prior": 341, "target": 400, "source": "PostHog", "definition": "Distinct people with job_completed where environment is production, from PostHog" },
       "retention": { "status": "found", "value": 71.5, "prior": 70.2, "target": 75, "source": "PostHog", "definition": "Share of last month's active developers who were active again this month, from a PostHog query" }
     },

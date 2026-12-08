@@ -1,5 +1,5 @@
 {
-  "_note": "A person saved September today, so a November save on the same UTC day is refused.",
+  "_note": "A person saves September after this run has listed the snapshots and before it saves, so November on the same UTC day is refused.",
   "_analytics": false,
   "gtmSnapshots": [
     {
@@ -35,7 +35,7 @@
             "prior": 2.3,
             "unit": "endpoints created per month",
             "source": "PostHog",
-            "definition": "endpoint_created events divided by distinct people with one, from PostHog"
+            "definition": "endpoint_created events divided by distinct people with one, from PostHog, in endpoints created per month"
           },
           "developersInProduction": {
             "status": "found",
@@ -70,7 +70,7 @@
       "period": "monthly",
       "period_start": "2026-09-01",
       "period_end": "2026-09-30",
-      "captured_at": "now",
+      "captured_at": "on-save",
       "saved_by": "user_tessa",
       "run_id": null,
       "schema_version": 1,
@@ -98,7 +98,7 @@
             "prior": 2.2,
             "unit": "endpoints created per month",
             "source": "PostHog",
-            "definition": "endpoint_created events divided by distinct people with one, from PostHog"
+            "definition": "endpoint_created events divided by distinct people with one, from PostHog, in endpoints created per month"
           },
           "developersInProduction": {
             "status": "found",

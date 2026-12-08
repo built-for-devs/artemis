@@ -13,28 +13,28 @@ What every run prints at the end. Each section has four parts: **Purpose**, **Le
 
 - **Purpose:** the reader sees the size of it and the headline numbers.
 - **Length:** 20 to 80 words.
-- **Structure:** one line, "<found> of <all> numbers, in <sections>", then up to four bullets with a number, the period before and the target when there is one.
-- **Voice notes:** plain names ("Active developers"), not field names. No verdicts such as "strong" or "poor".
+- **Structure:** one line, "<found> of <all> numbers, in <sections>", then up to four bullets with a number, the period before and the target when there is one. The first bullet is always **Total company revenue**: the number, or "missing" with the reason, or "not collected" when the section is off. Revenue influenced by DevRel is only ever in a bullet that starts with "DevRel:".
+- **Voice notes:** plain names ("Active developers"), not field names. No verdicts such as "strong" or "poor". Never add the two revenue numbers or call the influenced one "revenue" alone.
 
 ## What is missing
 
 - **Purpose:** the reader knows what isn't there and what to do about it.
 - **Length:** 0 to 100 words.
 - **Structure:** one bullet per cause, with the numbers it affects and the one thing that would fix it. "Nothing." when all were found.
-- **Voice notes:** never call a missing number 0. Group numbers that share a cause.
+- **Voice notes:** never call a missing number 0. Group numbers that share a cause. Influenced revenue starts with "DevRel:" here too.
 
 ## The change that matters most
 
 - **Purpose:** one thing to look at first.
 - **Length:** 10 to 40 words.
-- **Structure:** one sentence with the number, the period before and the change.
+- **Structure:** one sentence with the number, the period before and the change. Never influenced revenue.
 - **Voice notes:** what changed, not why. With nothing to compare, say so.
 
 ## Notes
 
 - **Purpose:** what someone has to know or do next.
 - **Length:** 0 to 120 words.
-- **Structure:** bullets, only those that apply: changed definitions, past periods that were read today, a refused save with the snapshot in the way, what a dashboard file replaces and leaves out, assumptions of an unattended run.
+- **Structure:** bullets, only those that apply: changed definitions, past periods that were read today, gaps filled in an earlier snapshot, a list the last snapshot had that couldn't be read, a refused save with the snapshot in the way, what a dashboard file replaces and leaves out, assumptions of an unattended run.
 - **Voice notes:** leave the section out when nothing applies.
 
 ## Score
@@ -49,4 +49,4 @@ What every run prints at the end. Each section has four parts: **Purpose**, **Le
 - **Purpose:** keeps the numbers when the save was refused.
 - **Length:** the JSON only.
 - **Structure:** the `save_gtm_snapshot` arguments in a `json` code block.
-- **Voice notes:** only when nothing was saved and numbers were read.
+- **Voice notes:** only when nothing was saved and numbers were read. A saved run prints no JSON.

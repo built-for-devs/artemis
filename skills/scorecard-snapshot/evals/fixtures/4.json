@@ -1,5 +1,5 @@
 {
-  "_note": "The run holds the agent key, and a person saved these dates today. list_gtm_snapshots shows it.",
+  "_note": "The run holds the agent key. A person saves these dates after the run has listed the snapshots and before it saves.",
   "_analytics": false,
   "settings": {
     "agentKey": true
@@ -38,7 +38,7 @@
             "prior": 2.3,
             "unit": "endpoints created per month",
             "source": "PostHog",
-            "definition": "endpoint_created events divided by distinct people with one, from PostHog"
+            "definition": "endpoint_created events divided by distinct people with one, from PostHog, in endpoints created per month"
           },
           "developersInProduction": {
             "status": "found",
@@ -73,7 +73,7 @@
       "period": "monthly",
       "period_start": "2026-11-01",
       "period_end": "2026-11-30",
-      "captured_at": "now",
+      "captured_at": "on-save",
       "saved_by": "user_tessa",
       "run_id": null,
       "schema_version": 1,
@@ -101,7 +101,7 @@
             "prior": 2.4,
             "unit": "endpoints created per month",
             "source": "PostHog",
-            "definition": "endpoint_created events divided by distinct people with one, from PostHog"
+            "definition": "endpoint_created events divided by distinct people with one, from PostHog, in endpoints created per month"
           },
           "developersInProduction": {
             "status": "found",

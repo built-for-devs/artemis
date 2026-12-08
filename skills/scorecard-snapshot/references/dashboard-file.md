@@ -33,6 +33,7 @@ Two rules come from how it works:
 Tell the person about each of these that applies:
 
 - Total company revenue, retention, definitions, the attribution rule, the deal count, sources and reasons are only in the snapshot file.
+- Time to first value without a target or a prior has no row: the dashboard needs all three. Say the number and that it is only in the snapshot file.
 - A journey stage with a real 0 shows as "No data" in the dashboard.
 - The dashboard doesn't store the period's dates, only weekly, monthly or quarterly.
 

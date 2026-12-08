@@ -66,6 +66,15 @@ describe("fake Scorecard tools", () => {
     expect(await q.callTool("save_gtm_snapshot", november())).toMatchObject({ isError: true, text: expect.stringContaining("is in the way") });
   });
 
+  it("hides an on-save row until a save is tried, then refuses that save", async () => {
+    const there = { ...november(), id: "gtm_r", captured_at: "on-save", saved_by: "user_tessa" };
+    const q = fake({ gtmSnapshots: [there], settings: { agentKey: true } });
+    const listed = async () => JSON.parse((await q.callTool("list_gtm_snapshots", {})).text).snapshots;
+    expect(await listed()).toEqual([]);
+    expect(await q.callTool("save_gtm_snapshot", november())).toMatchObject({ isError: true, text: expect.stringContaining("an agent key cannot replace it") });
+    expect(await listed()).toMatchObject([{ id: "gtm_r", captured_at: NOW.toISOString() }]);
+  });
+
   it("saves a percentage under 1 with a warning", async () => {
     const people = { status: "missing", reason: "No tool" };
     const product = { activeDevelopers: people, newDevelopers: people, usagePerDeveloper: people, developersInProduction: people, retention: { status: "found", value: 0.712, source: "PostHog" } };
@@ -104,7 +113,7 @@ describe("scorecard-snapshot", () => {
     for (const c of loadEvalCases(dir)) {
       const data = loadOverlay(join(repo.skills, ".."), "scorecard-snapshot", c.id, NOW)!.data as Partial<Workspace>;
       for (const { id: _id, saved_by: _by, run_id: _run, schema_version: _v, ...saved } of (data.gtmSnapshots ?? []) as Row[]) {
-        const row = saved["captured_at"] === "now" ? { ...saved, captured_at: NOW.toISOString() } : saved;
+        const row = ["now", "on-save"].includes(saved["captured_at"]) ? { ...saved, captured_at: NOW.toISOString() } : saved;
         expect(gtmSnapshotSchema.safeParse(row).error?.issues ?? []).toEqual([]);
       }
       const names = (await evalRegistry(skill, await fake().connect(), c, repo)).names();
