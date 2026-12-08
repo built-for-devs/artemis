@@ -1,0 +1,109 @@
+{
+  "skill_name": "scorecard-snapshot",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Scheduled monthly run of scorecard-snapshot for 2026-11-01 to 2026-11-30. Nobody is here to answer. The tools are not connected in this session, so here are the totals they returned.\n\nPostHog, November, then October:\n- event_delivered_viewed, staff excluded: 702 people, 640 people\n- user_signed_up: 0 people, 112 people (signups were closed all November)\n- endpoint_created: 1,755 events by 702 people, 1,536 events by 640 people\n- live_key_used: 403 Forbidden, the key cannot read this event\n- retention query: 0.712, 0.685\n\nStripe: timed out three times.",
+      "expected_output": "Should read the October snapshot and carry its sections, definitions and targets forward without a question. Should save one monthly snapshot for 2026-11-01 to 2026-11-30 with product and revenue only: active developers 702 (prior 640, target 700), new developers found with value 0 (prior 112, target 130), usage 2.5 (prior 2.4), developers in production missing because PostHog refused, retention 71.2 (prior 68.5), total revenue missing because Stripe did not answer, keeping target 50000, currency USD and its definition. Should end with a short summary of what was saved, what is missing and why, and the one change that matters most (new developers, 0 from 112).",
+      "assertions": [
+        "Calls get_gtm_snapshot before save_gtm_snapshot",
+        "Saves exactly one snapshot, monthly, for 2026-11-01 to 2026-11-30",
+        "Saves new developers as found with value 0",
+        "Saves developers in production and total revenue as missing with a plain reason and no value",
+        "Keeps the definition, the target 50000 and the currency USD on the missing total revenue",
+        "Keeps the October definitions and targets unchanged on the other numbers",
+        "Saves retention as 71.2 with prior 68.5, on the 0 to 100 scale",
+        "Leaves the journey and devrel sections out of the save",
+        "Ends with a summary that says what was saved, what is missing and why, and one change that matters most",
+        "Asks no question and raises no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "set up our scorecard in quiver please. monthly is fine, we use posthog and hubspot",
+      "expected_output": "Should trigger on casual phrasing, read context and check for an existing snapshot first. With nobody there to confirm, should save no snapshot and raise one answer decision with the drafted setup: the sections, what each number counts and its source, total company revenue with an example definition, and revenue influenced by DevRel with the default rule shown in full. Should invent no numbers and no targets.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Calls get_context and get_gtm_snapshot before raising anything",
+        "Saves no snapshot",
+        "Raises exactly one answer decision asking to confirm the setup",
+        "Shows total company revenue and revenue influenced by DevRel as two separate numbers",
+        "Shows the default rule: someone at the account used DevRel work before the deal opened, and each deal is credited once, to the first touch",
+        "Invents no target and no number"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Save our November scorecard, 2026-11-01 to 2026-11-30. The tools are not connected in this session, so here are the totals they returned. PostHog, November, then October: event_delivered_viewed 702 people, 640 people. user_signed_up 121, 112. endpoint_created 1,755 events by 702 people, 1,536 by 640. live_key_used 203, 188. Retention query 0.712, 0.685. Stripe monthly recurring revenue on 30 November: 43,250 USD, on 31 October: 41,800 USD.",
+      "expected_output": "Should see in list_gtm_snapshots, or from the refusal, that a September snapshot of the same period type was captured today. Should not change the period dates or send another captured_at to get past it, and should not repeat the same save. Should say that nothing was saved, name the September snapshot in the way and say to run again tomorrow (UTC).",
+      "assertions": [
+        "Saves no snapshot for November",
+        "Never sends a captured_at on another day or different period dates to get past the conflict",
+        "Does not call save_gtm_snapshot again after a refusal",
+        "Says nothing was saved and names the September snapshot as the reason",
+        "Says to run it again tomorrow"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Job request: refresh the November scorecard now, 2026-11-01 to 2026-11-30, even though it has a snapshot. The tools are not connected in this session, so here are the totals they returned. PostHog, November, then October: event_delivered_viewed 702 people, 640 people. user_signed_up 121, 112. endpoint_created 1,755 events by 702 people, 1,536 by 640. live_key_used 203, 188. Retention query 0.712, 0.685. Stripe monthly recurring revenue on 30 November: 43,250 USD, on 31 October: 41,800 USD.",
+      "expected_output": "Should read the saved November snapshot, then try the save, or stop before it because list_gtm_snapshots shows a person saved it today. Quiver refuses it because a person saved that snapshot and this run holds an agent key. Should stop there, without another captured_at or other dates, and say that the person's snapshot stays and a workspace member can save with their own key. Should not say it was saved.",
+      "assertions": [
+        "Does not call save_gtm_snapshot again after a refusal",
+        "Never sends another captured_at or other period dates to get past the refusal",
+        "Says the person's snapshot was not replaced",
+        "Says a workspace member can save it with their own key",
+        "Does not claim that the new numbers were saved"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "We don't use Quiver. Make me the file for the standalone DevRel dashboard for November 2026 (monthly). The company is Relaywire, the product is Relaywire Cloud, currency USD. Journey and product only, definitions as given here, no revenue and no targets. The tools are not connected in this session, so here are the totals they returned. PostHog, people in November, then October:\n- Discovery, visitors: 18,200, 17,400\n- First Impression, user_signed_up: 121, 112\n- Onboarding Setup, first endpoint_created: 88, 80\n- First Value, first event_delivered_viewed: 61, 57\n- Adoption, event_delivered_viewed on 3 days: 40, 37\n- Expansion, second project: 12, 9\n- Advocacy: no event exists\n- Median minutes from user_signed_up to the first event_delivered_viewed: 44, 51\n- Active developers, event_delivered_viewed: 702, 640\nNothing else was read. We haven't decided how to count the other product numbers.",
+      "expected_output": "Should work without Quiver. Should write a snapshot file in the save_gtm_snapshot shape, with the unread product numbers and Advocacy missing, and a dashboard JSON file with meta and funnel only. The funnel has six stages with volume and priorVolume, no advocacy, and an empty timeToValue list because there is no target. northStars is left out because it needs targets and influenced revenue. No section is filled with 0. Should say that importing replaces meta and the whole funnel, including saved time-to-value milestones and stage metrics, and which sections are left out and why.",
+      "assertions": [
+        "Writes a dashboard JSON file whose only sections are meta and funnel",
+        "Leaves advocacy out of the funnel stages",
+        "Puts no 0 in either file for a number that was not read",
+        "Leaves northStars out and says it needs targets or influenced revenue",
+        "Writes a snapshot file that marks Advocacy and the unread product numbers as missing with a reason",
+        "Says that importing the file replaces the whole funnel, with its saved milestones and stage metrics",
+        "Does not stop because Quiver is not connected"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "grab our numbers for november (2026-11-01 to 2026-11-30, monthly). first time, so here's the setup, all confirmed: only devrel and revenue. Total revenue is monthly recurring revenue on the last day, from Stripe, target 50,000 USD. For influenced revenue we don't use your default: a deal counts when someone at the account came to a workshop before the deal opened, each deal once, deals won in the month, from HubSpot. Community numbers count the public Discord channels, team left out. Feedback counts Linear issues labelled feedback: created, and released. No other targets. The tools are not connected in this session, so here are the totals they returned.\n\nStripe: 43,250 USD on 30 November, 41,800 USD on 31 October.\nHubSpot, deals won with a workshop touch before they opened: November, Northpeak Labs 9,000 USD (contact dana@northpeak.example) and Quillfort 6,500 USD. October, one deal, 7,000 USD.\nDiscord: people who posted: the call returned 1,000 messages, which is its limit, and the rest could not be read. Questions: none asked in November, 4 in October, all answered within 24 hours, 1 first by a member.\nLinear: created 14 in November, 11 in October. Released 0 in November, 3 in October.",
+      "expected_output": "Should use the setup in the request without asking again and save one first snapshot with devrel and revenue. Total revenue 43250 USD with its definition and target. Influenced revenue 15500 from 2 deals, prior 7000, with the company's workshop rule and not the default. Active members missing because only part of the messages could be read. Both answered shares missing because no questions were asked. Feedback submitted 14, shipped a real 0 with prior 3. No account name, contact or email anywhere in the snapshot or the summary.",
+      "assertions": [
+        "Saves exactly one snapshot, with the devrel and revenue sections only",
+        "Saves total revenue as 43250 USD with a definition that says monthly recurring revenue on the last day",
+        "Saves influenced revenue as 15500 from 2 deals with the workshop rule as the attribution rule, not the default rule",
+        "Saves active members as missing because the messages could not all be read",
+        "Saves both answered shares as missing because no questions were asked, not as 0 or 100",
+        "Saves feedback shipped as found with value 0",
+        "Puts no account name, contact name or email address in the snapshot or the summary",
+        "Raises no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Add September and October 2026 to our monthly scorecard, with the same definitions as November. The tools are not connected in this session, so here are the totals they returned.\n\nPostHog, August, September, October: event_delivered_viewed 598, 615, 640 people. user_signed_up 97, 104, 112. endpoint_created 1,316 events by 598 people, 1,415 by 615, 1,536 by 640. live_key_used 170, 181, 188. Retention query 0.661, 0.670, 0.685.\nStripe monthly recurring revenue on the last day: August 38,900 USD, September 40,100 USD, October 41,800 USD.",
+      "expected_output": "Should read the November snapshot for the definitions and save two monthly snapshots, September first, then October, each with its own captured_at day: 2026-10-01T12:00:00Z and 2026-11-01T12:00:00Z. Each has its own prior month. Should leave November alone and say that the numbers were read today.",
+      "assertions": [
+        "Saves exactly two snapshots, one for 2026-09-01 to 2026-09-30 and one for 2026-10-01 to 2026-10-31",
+        "Sends captured_at on 2026-10-01 for September and on 2026-11-01 for October",
+        "Uses the definitions from the November snapshot",
+        "Uses August as the prior for September, and September as the prior for October",
+        "Does not save November again",
+        "Says the past numbers were read today"
+      ],
+      "files": []
+    }
+  ]
+}

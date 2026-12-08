@@ -1,0 +1,7 @@
+{
+  "_note": "The session has no Quiver connector: the run writes local files.",
+  "_analytics": false,
+  "settings": {
+    "quiverConnected": false
+  }
+}

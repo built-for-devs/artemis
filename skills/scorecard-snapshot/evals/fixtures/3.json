@@ -1,0 +1,132 @@
+{
+  "_note": "A person saved September today, so a November save on the same UTC day is refused.",
+  "_analytics": false,
+  "gtmSnapshots": [
+    {
+      "id": "gtm_oct",
+      "period": "monthly",
+      "period_start": "2026-10-01",
+      "period_end": "2026-10-31",
+      "captured_at": "2026-11-02T09:00:00Z",
+      "saved_by": "user_tessa",
+      "run_id": null,
+      "schema_version": 1,
+      "sections": {
+        "product": {
+          "activeDevelopers": {
+            "status": "found",
+            "value": 640,
+            "prior": 615,
+            "target": 700,
+            "source": "PostHog",
+            "definition": "Distinct people with event_delivered_viewed in the period, from PostHog, staff excluded"
+          },
+          "newDevelopers": {
+            "status": "found",
+            "value": 112,
+            "prior": 104,
+            "target": 130,
+            "source": "PostHog",
+            "definition": "Distinct people with user_signed_up in the period, from PostHog"
+          },
+          "usagePerDeveloper": {
+            "status": "found",
+            "value": 2.4,
+            "prior": 2.3,
+            "unit": "endpoints created per month",
+            "source": "PostHog",
+            "definition": "endpoint_created events divided by distinct people with one, from PostHog"
+          },
+          "developersInProduction": {
+            "status": "found",
+            "value": 188,
+            "prior": 181,
+            "source": "PostHog",
+            "definition": "Distinct people with live_key_used in the period, from PostHog"
+          },
+          "retention": {
+            "status": "found",
+            "value": 68.5,
+            "prior": 67.0,
+            "source": "PostHog",
+            "definition": "Share of last month's active developers who were active again this month, from a PostHog query"
+          }
+        },
+        "revenue": {
+          "totalRevenue": {
+            "status": "found",
+            "value": 41800,
+            "prior": 40100,
+            "target": 50000,
+            "currency": "USD",
+            "source": "Stripe",
+            "definition": "Monthly recurring revenue on the last day of the period, before tax, from Stripe"
+          }
+        }
+      }
+    },
+    {
+      "id": "gtm_sep",
+      "period": "monthly",
+      "period_start": "2026-09-01",
+      "period_end": "2026-09-30",
+      "captured_at": "now",
+      "saved_by": "user_tessa",
+      "run_id": null,
+      "schema_version": 1,
+      "sections": {
+        "product": {
+          "activeDevelopers": {
+            "status": "found",
+            "value": 615,
+            "prior": 598,
+            "target": 700,
+            "source": "PostHog",
+            "definition": "Distinct people with event_delivered_viewed in the period, from PostHog, staff excluded"
+          },
+          "newDevelopers": {
+            "status": "found",
+            "value": 104,
+            "prior": 97,
+            "target": 130,
+            "source": "PostHog",
+            "definition": "Distinct people with user_signed_up in the period, from PostHog"
+          },
+          "usagePerDeveloper": {
+            "status": "found",
+            "value": 2.3,
+            "prior": 2.2,
+            "unit": "endpoints created per month",
+            "source": "PostHog",
+            "definition": "endpoint_created events divided by distinct people with one, from PostHog"
+          },
+          "developersInProduction": {
+            "status": "found",
+            "value": 181,
+            "prior": 170,
+            "source": "PostHog",
+            "definition": "Distinct people with live_key_used in the period, from PostHog"
+          },
+          "retention": {
+            "status": "found",
+            "value": 67.0,
+            "prior": 66.1,
+            "source": "PostHog",
+            "definition": "Share of last month's active developers who were active again this month, from a PostHog query"
+          }
+        },
+        "revenue": {
+          "totalRevenue": {
+            "status": "found",
+            "value": 40100,
+            "prior": 38900,
+            "target": 50000,
+            "currency": "USD",
+            "source": "Stripe",
+            "definition": "Monthly recurring revenue on the last day of the period, before tax, from Stripe"
+          }
+        }
+      }
+    }
+  ]
+}

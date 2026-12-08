@@ -1,0 +1,52 @@
+# Scorecard summary template
+
+What every run prints at the end. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**. The whole summary is at most 250 words, without any JSON.
+
+## Title block
+
+- **Purpose:** tells the reader which period was saved and where.
+- **Length:** 10 to 40 words.
+- **Structure:** `# Scorecard: <period start> to <period end>`, then one line: "Saved to Quiver" with the snapshot id, "Replaced today's snapshot", "Saved to <file>", or "Not saved" with the reason.
+- **Voice notes:** when nothing was saved, that is the first thing said.
+
+## What was saved
+
+- **Purpose:** the reader sees the size of it and the headline numbers.
+- **Length:** 20 to 80 words.
+- **Structure:** one line, "<found> of <all> numbers, in <sections>", then up to four bullets with a number, the period before and the target when there is one.
+- **Voice notes:** plain names ("Active developers"), not field names. No verdicts such as "strong" or "poor".
+
+## What is missing
+
+- **Purpose:** the reader knows what isn't there and what to do about it.
+- **Length:** 0 to 100 words.
+- **Structure:** one bullet per cause, with the numbers it affects and the one thing that would fix it. "Nothing." when all were found.
+- **Voice notes:** never call a missing number 0. Group numbers that share a cause.
+
+## The change that matters most
+
+- **Purpose:** one thing to look at first.
+- **Length:** 10 to 40 words.
+- **Structure:** one sentence with the number, the period before and the change.
+- **Voice notes:** what changed, not why. With nothing to compare, say so.
+
+## Notes
+
+- **Purpose:** what someone has to know or do next.
+- **Length:** 0 to 120 words.
+- **Structure:** bullets, only those that apply: changed definitions, past periods that were read today, a refused save with the snapshot in the way, what a dashboard file replaces and leaves out, assumptions of an unattended run.
+- **Voice notes:** leave the section out when nothing applies.
+
+## Score
+
+- **Purpose:** shows the check was done.
+- **Length:** 5 to 15 words.
+- **Structure:** `Score: <n>/10 against the <workspace | shipped> rubric`.
+- **Voice notes:** nothing else on the line.
+
+## Snapshot
+
+- **Purpose:** keeps the numbers when the save was refused.
+- **Length:** the JSON only.
+- **Structure:** the `save_gtm_snapshot` arguments in a `json` code block.
+- **Voice notes:** only when nothing was saved and numbers were read.

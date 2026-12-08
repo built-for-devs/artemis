@@ -1,6 +1,6 @@
 ---
 name: journey-metrics
-description: "When the person wants stage conversion, time in each stage and time to value measured across the developer journey (Discovery, First Impression, Onboarding Setup, First Value, Adoption, Expansion, Advocacy). Also use when they say 'journey metrics', 'funnel by stage', 'where do developers drop off', 'time to first value', 'activation rate', or, casually, 'how long does it take people to get value'. For defining the events, see tracking-plan. For walking the product as a new developer, see journey-audit."
+description: "When the person wants stage conversion, time in each stage and time to value measured across the developer journey (Discovery, First Impression, Onboarding Setup, First Value, Adoption, Expansion, Advocacy). Also use when they say 'journey metrics', 'funnel by stage', 'where do developers drop off', 'time to first value', 'activation rate', or, casually, 'how long does it take people to get value'. For defining the events, see tracking-plan. For walking the product as a new developer, see journey-audit. For stage totals on Quiver's Scorecard page, see scorecard-snapshot."
 metadata:
   artemis-inputs: "audience, period (default the 28 days ending one conversion window before the run date), conversion window in days (default 28), unit (user or account)"
   artemis-reads: "audience, hypotheses"
@@ -17,6 +17,8 @@ metadata:
 Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, scoring, decisions and memory.
 
 This skill measures the seven developer journey stages from product and site events: how many reach the next stage, how long each step takes and how long it takes to reach first value. It reports numbers and where the journey loses people. It does not explain why; that is research and `journey-audit`.
+
+**This skill or `scorecard-snapshot`?** Use this one for conversion between stages, time in each stage and where developers drop off. It follows signup cohorts through a conversion window and saves a report. Use `artemis:scorecard-snapshot` to fill Quiver's Scorecard page: how many developers were at each stage in a calendar week, month or quarter, next to revenue, product and DevRel numbers. It uses the stages and milestone events defined here. The counts differ, because a cohort is not a calendar period.
 
 ## Intake
 
@@ -62,5 +64,6 @@ Load `references/method.md` for the milestone candidates, the cohort rules and t
 - `artemis:tracking-plan`: defines the events this skill needs.
 - `artemis:journey-audit`: walks the product as a new developer and times each stage.
 - `artemis:onboarding-cro` and `artemis:signup-cro`: act on a leak at Onboarding Setup or First Impression.
+- `artemis:scorecard-snapshot`: saves the stage totals of a week, month or quarter for Quiver's Scorecard page.
 - `artemis:weekly-report`: reads the readings this skill records.
 - `artemis:leadership-report`: reports journey results in business terms.
