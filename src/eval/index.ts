@@ -124,13 +124,20 @@ const GradeSchema = z.object({ results: z.array(z.object({ assertion: z.string()
 
 const EVAL_SCOPES = ["quiver.read", "quiver.saveArtifact", "quiver.saveContent", "quiver.research", "quiver.tasks", "quiver.logPerformance", "quiver.metrics", "quiver.memory"];
 
+/** Scopes a skill's eval gets only when its `artemis-quiver-tools` names the tool. */
+const OPT_IN_SCOPES: readonly (readonly [tool: string, scope: string])[] = [
+  ["propose_context_update", "quiver.propose"],
+  ["save_gtm_snapshot", "quiver.snapshots"],
+];
+
 /**
- * The scopes a skill's eval runs with: EVAL_SCOPES, plus quiver.propose only for a skill whose
- * `artemis-quiver-tools` names propose_context_update (as the agent grants it only to jobs and
- * skills that ask). Every other skill gets exactly EVAL_SCOPES.
+ * The scopes a skill's eval runs with: EVAL_SCOPES, plus each opt-in scope whose tool the skill's
+ * `artemis-quiver-tools` names (as the agent grants quiver.propose only to jobs and skills that
+ * ask). Every other skill gets exactly EVAL_SCOPES.
  */
 export function evalScopes(skill: Pick<Skill, "contract">): readonly string[] {
-  return skill.contract.quiverTools?.includes("propose_context_update") ? [...EVAL_SCOPES, "quiver.propose"] : EVAL_SCOPES;
+  const asked = OPT_IN_SCOPES.filter(([tool]) => skill.contract.quiverTools?.includes(tool)).map(([, scope]) => scope);
+  return asked.length ? [...EVAL_SCOPES, ...asked] : EVAL_SCOPES;
 }
 
 /** The tools one eval case runs with: the skill's eval scopes, minus the case's `remove_tools`. */
@@ -152,7 +159,9 @@ export async function evalSkill(skillName: string, opts: EvalOptions): Promise<S
   const skill = await loadSkill(skillName, opts.plugin);
   const conventions = (await loadSkill("conventions", opts.plugin)).body;
   const cases = opts.cases ?? loadEvalCases(skill.dir);
-  const ws = loadFixtureWorkspace(opts.fixtureDir);
+  const base = loadFixtureWorkspace(opts.fixtureDir);
+  // The fake serves the Scorecard tools only in a workspace with a snapshot list.
+  const ws = evalScopes(skill).includes("quiver.snapshots") ? { ...base, gtmSnapshots: base.gtmSnapshots ?? [] } : base;
   const gateway = new Gateway({ config: opts.config, ...(opts.adapterFactory ? { adapterFactory: opts.adapterFactory } : {}) });
   const results: CaseResult[] = [];
   for (const c of cases) {

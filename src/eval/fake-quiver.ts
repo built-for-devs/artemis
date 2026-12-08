@@ -13,6 +13,7 @@ import { connectTransport } from "../quiver/transport.ts";
 import { libraryTools } from "./fake-quiver-library.ts";
 import { appUrl, DEFAULT_APP_ORIGIN, withAppLinks } from "./fake-quiver-links.ts";
 import { fail, type Handler, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
+import { snapshotTools } from "./fake-quiver-snapshots.ts";
 import { workTools } from "./fake-quiver-work.ts";
 import { normalizeRubric, personOf, type Workspace } from "./fake-quiver-workspace.ts";
 
@@ -346,7 +347,7 @@ export class FakeQuiver {
 
   private buildTools(): Record<string, ToolSpec> {
     const ctx = this.ctx();
-    return { ...withAppLinks({ ...libraryTools(ctx), ...workTools(ctx) }, () => this.appOrigin), ...this.decisionTools(), ...this.runTools() };
+    return { ...withAppLinks({ ...libraryTools(ctx), ...workTools(ctx) }, () => this.appOrigin), ...this.decisionTools(), ...this.runTools(), ...snapshotTools(ctx) };
   }
 
   // Mirrors Quiver Hosted's run_started: { run_id, expired_run_ids } or
