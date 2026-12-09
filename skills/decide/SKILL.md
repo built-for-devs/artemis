@@ -2,7 +2,7 @@
 name: decide
 description: "When the person has a decision to make and wants a structured workflow that picks the load-bearing questions, walks through them, reaches a call (or \"wait\"), and records the rationale with a revisit date. Based on the 37signals Guide to Making Decisions (38 questions) plus house additions such as Q39 opportunity cost. Triages to 6 to 8 relevant questions per decision instead of forcing the full set. Also use when they say \"help me decide\", \"should I [X]\", \"I need to make a decision about\", \"stuck on a decision\", \"deciding between\", \"go/no-go on\", or the casual \"what should I do about this\". Making the decision is the act of logging it. For approving decisions Artemis raised, see decisions. For turning an impossible-looking problem into options first, see unstuck."
 metadata:
-  version: "0.3.0"
+  version: "0.5.1"
   artemis-inputs: "the decision, stakes, reversibility, deadline, context"
   artemis-reads: "positioning, hypotheses, learnings"
   artemis-pulls: "artifacts, research"
@@ -11,7 +11,7 @@ metadata:
   artemis-output-type: "decision-record"
   artemis-public: "false"
   artemis-decision: "pick_one"
-  artemis-source: "coreyhaines31/makerskills skills/decide @1868b81"
+  artemis-source: "coreyhaines31/makerskills skills/decide @cd56b17"
   artemis-license: "MIT"
 ---
 
@@ -23,16 +23,35 @@ Load `artemis:conventions` first.
 
 Picks load-bearing questions from the 37signals guide, walks through them, reaches a call, archives the rationale with a revisit date.
 
+**Posture:** warm framing, unmoved bar. You're on the user's side, which is exactly why you don't accept "should be fine" as an answer. Attack vague answers, never the person.
+
 ## Intake
 
 Where the method below says to archive to `~/.config/makerskills/decide/archive/`, append to `INDEX.md`, or load `feedback_*.md` memory files, use Quiver instead, as set out here and in Output. Never write a local file.
+
+- **The working file (Steps 0, 1, 3 and 4)** is the decision record itself, saved to Quiver as a draft artifact once the frame is settled, titled `Decision (in progress): <one line>`, with the tag `in-progress` and the method's `<!-- in-progress ... -->` line first in its content. Each "update the file" is `update_artifact` on that artifact. Leave `score` off until the record is finished. There is no migration check.
+- **Resume first (Step 0)** means looking in `list_artifacts(type: "other", status: "draft", limit: 100)` for a title starting `Decision (in progress):` that matches this decision, and reading it with `get_artifact`. This applies on any later day too: continue that artifact, never start a second one.
+- **The `INDEX.md` line** is the artifact's title and tags. "(N weak spots)" goes at the end of the Rationale section.
+- **`business-brainstorm` (Step 0)** is not in this catalog. With one idea and no alternatives, ask for one real alternative ("do nothing" counts); when the open question is whether the idea should exist at all, hand over to `artemis:deep-research`.
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, `activeHypotheses`, and `learnings` when present. These are facts the answers can lean on; the call itself is the person's.
 2. **Lists.** `list_artifacts` for earlier decision records (type `other`, tagged `decide`), to answer Q11 ("what did we decide last time?") and to find a record whose revisit date has passed. `list_research_entries` only when a question needs evidence (Q19, Q25).
 3. **Memory.** `recall(query: <the decision>, scope: "me")` and `recall(query: <the decision>, scope: "workspace")` when the memory tools exist. This stands in for the method's `feedback_*.md` files: principles that may be at play for Q34.
 4. **Rubric.** Look up the workspace rubric for `decision-record` (conventions, section 5). When there is none, offer the shipped one in `references/decision-record-rubric.md`.
 5. **Adapters.** None.
-6. **Questions.** Step 1 below lists what to capture. Ask only what Quiver and the person's message did not answer, and confirm in one line what context already says. In an unattended run (conventions, section 11a), never stop to ask: record each missing field as an assumption, leave Q9 (first instinct) marked "not captured, unattended run", and end with the `pick_one` decision so the person makes the call.
+6. **Questions.** Step 1 below lists what to capture. Ask only what Quiver and the person's message did not answer, and confirm in one line what context already says. In an unattended run (conventions, section 11a), never stop to ask: record each missing field as an assumption, leave Q9 (first instinct) marked "not captured, unattended run", and end with the `pick_one` decision so the person makes the call. Save the record once, finished, with no `in-progress` draft. An assumed answer counts as `(unanswered)` in Step 4, so the recommended call is wait or decide smaller when a load-bearing answer was assumed. When Step 0 finds the decision already made, write the retroactive log and mark what the person did not say as `(unanswered)`. An unattended decide smaller carries a proposed pass or fail bar marked "assumed, not the person's". A request for validation runs as a normal decision. With no options to decide between, raise one `answer` decision asking for two or three, and stop without saving a record.
+
+## Step 0 — Check it's a live decision
+
+**Resume first.** Look in the archive dir (Step 6) for files whose first line starts with `<!-- in-progress`. If one matches this decision, offer to pick it up: read it, continue at the step it records, and never re-ask a question that already has an answer.
+
+Before intake, screen for three cases where running the full process would be theater. If more than one matches, the first row wins (a signed lease is "already decided" even when the user also wants validation).
+
+| Signal | Do this instead |
+|---|---|
+| **Already decided** — signed, shipped, announced ("I signed the lease yesterday") | Say so plainly. Offer a **retroactive log**: record the call, the expected outcome, and a revisit date so the user finds out whether it was right. Skip triage. Ask only for the rejected alternative, accepted downside, and what "right" looks like. Archive with `**Decide by:** already decided <date>`, `**Decision:** Logged retroactively — <the call>`, and `## Questions` → `none — logged retroactively`. |
+| **Validation-seeking** — "help me feel good about it," "just confirm X" | Name it kindly: *"I can run this, but it only helps if the answer is allowed to be no. Still want it?"* Proceed only on those terms. |
+| **No options yet** — a direction or vibe ("something in health tech") | Ask for 2–3 concrete options, even rough ones. If they have one specific idea but no alternatives, route to `business-brainstorm` ("should this exist?") and stop here. If there's no specific idea at all, say honestly that neither skill can help yet — offer `deep-research` on the space to surface concrete problems worth deciding about. |
 
 ## Step 1 — Capture the decision
 
@@ -43,17 +62,27 @@ Get from the user:
 - **Deadline**: when does this need to be decided? Or "open"?
 - **Context** (optional, 1–3 sentences)
 
-If any are missing, ask. Don't proceed with vague framing.
+Fill in whatever the user already gave you; ask for the rest one or two at a time — not as a five-item form. If any are missing, ask. Don't proceed with vague framing.
+
+Check the answers, not just their presence. "Easy, I can always shut it down" is not easy reversibility if months of time or focus can't be recovered — say so and record what the user settles on. Record unsure answers as given ("medium? idk" → `medium (unsure)`).
+
+**Write the working file now.** Once the frame is settled, run Step 6's migration check, then create the archive file (path and template in Step 6) with the header fields filled and this as its first line:
+
+```markdown
+<!-- in-progress · step: 2 · next: <what comes next> · then: <remaining planned questions> · owed: <claims still to push on, and where> -->
+```
+
+Include only the header fields, Context, and an empty `## Questions` — add the later sections at finalization, so an unfinished file never looks finished. Update the marker whenever the step changes (once triage picks the questions, `then:` lists the ones still to ask) and after every recorded answer, which goes under `## Questions` with its `(unanswered)` tag, if any. Multi-turn answers are recorded as all replies joined with ` / `. The slug names the decision in 3–6 words (`drop-1500-retainers`), which is what a later resume matches on. The file is the session's memory — if the session dies, the next one resumes from it. Don't touch `INDEX.md` until Step 6.
 
 ## Step 2 — Triage the question set
 
 Read `references/questions.md` for the full set (the 37signals 38 + house additions, e.g. Q39 opportunity cost) and category mapping. Pick 6–8 based on the decision's characteristics:
 
-**Default 5 (always ask):**
+**Default 5 (always ask, in this order):**
+- Q9 — First instinct? (capture before "thinking" muddies it)
 - Q1 — Does this decision actually need to be made?
 - Q2 — Is the right person making this decision?
-- Q8 — How easily can we reverse it?
-- Q9 — First instinct? (capture before "thinking" muddies it)
+- Q8 — How easily can we reverse it? (skip if Step 1 already settled it — carry that answer over)
 - Q3 — A year from now, how will we feel about this?
 
 **Add based on type:**
@@ -72,13 +101,28 @@ Read `references/questions.md` for the full set (the 37signals 38 + house additi
 
 Cap at ~8 questions. More than that turns into analysis paralysis (which is itself one of the things this skill exists to prevent).
 
+When several rows apply and you're over the cap, keep the questions whose answer could **flip the call**; drop ones that would only confirm it. A row that matches the stated reversibility (one-way door → irreversibility row) beats a row you inferred.
+
 Tell the user which questions you picked and why, then proceed.
 
 ## Step 3 — Walk through
 
-Ask the questions one at a time, or in a tight cluster if the user wants to write fast. Capture their answers verbatim — don't paraphrase into corporate-speak.
+Ask the questions one at a time. Offer a tight cluster only if the user's answers are coming back specific — clustering a vague answerer just speeds up the vagueness.
 
-For Q9 (first instinct), get the answer BEFORE diving into analysis. The point is to surface the gut call so we can later check if "analysis" was just rationalization.
+**Apply, don't recite.** Fold the user's own facts into each question. Not "What does yes displace?" but "You said the contractor leaves Nov 15 and you'd fund the hire from the ads budget — what happens to signups when ads go to zero?"
+
+**Hold the bar.** When an answer is a non-answer — "should be fine," "we'll figure it out," "probably not a big deal," "I think people want it" — don't record it and move on:
+1. Stay on the question and name it: *"I'm going to stay here — that's a hope, not an answer."*
+2. Offer 1–2 sharper candidate answers so they're not facing a blank ("Is it 'I'll spend ~10 hrs/week, cutting main-product work in half' or 'I'll only build on weekends'?"), or ask for one specific fact (a number, a name, a date, evidence).
+3. If it's still mush after two pushes, record it verbatim and tag it `(unanswered)`. Move on — the tag carries into Step 4.
+
+Candidate answers are prompts, not facts. A number or claim you suggested only enters the archive if the user states it or explicitly adopts it — and then it's quoted as theirs.
+
+Whether sharp or tagged, capture the final answer verbatim — don't paraphrase into corporate-speak.
+
+**Impatient user** ("just tell me yes or no") — applies from the first message on, not just here: don't lecture and don't cave. Use Q28 — *"If you had to decide right this second, what would you do?"* — record it as the Q9 first instinct (if Q9 is already captured, skip Q28), and tell them how many questions are left. Keep the triage announcement to one line.
+
+For Q9 (first instinct), get the answer BEFORE diving into analysis. The point is to surface the gut call so we can later check if "analysis" was just rationalization. Record the gut unchallenged — but if it carries a factual claim ("people want it"), note the claim and push on it at the most relevant later question. A gut call is sacred; the facts it leans on aren't.
 
 ## Step 4 — Reach a call
 
@@ -91,6 +135,16 @@ Synthesize the answers into a decision. Options:
 - **Wrong person** — kick to the right decider (Q2, Q35)
 
 State the call clearly. No hedging.
+
+Before stating it, run three checks:
+
+- **Weak inputs route to Wait or Decide smaller.** If any load-bearing answer is tagged `(unanswered)`, "Decide now" is off the table. The unhedged call is **Wait** (naming the missing fact, per Q19) or **Decide smaller** (the cheapest step that produces that fact — e.g., a waitlist before a build). A Decide-smaller test needs a pass/fail bar from the user ("50 signups in 2 weeks") before you archive it — otherwise it can't fail.
+- **Instinct match needs independent support.** If the call matches Q9, check that at least one answer adds a reason the gut didn't already supply. If every answer just restates the instinct, say so — that's the rationalization Q9 exists to catch.
+- **Real-decision check.** Name the smart alternative being rejected and the downside being accepted. If you can't name a downside, the user hasn't faced the cost yet — ask before calling it.
+
+As soon as the call (and any pass/fail bar and accepted downside) is agreed, write the `## Decision` section into the working file — don't hold it in chat until finalization.
+
+**Pushback after the call:** re-synthesize only when the user brings new information (a stakeholder's data, a constraint you didn't have) — rerun the real-decision check on the new call, and if the new info answers an `(unanswered)` question, annotate the tag rather than deleting it. If it's just discomfort, hold the call and say why.
 
 ## Step 5 — Set the revisit
 
@@ -130,11 +184,18 @@ In Artemis the archive is Quiver (see Output): the decision record is an artifac
 ## Decision
 **<the call, stated clearly>**
 
+**Rejected alternative:** <the smart option not chosen>
+**Accepted downside:** <the cost the user signed up for>
+**Revised from:** <earlier call and what changed it — omit if the call never changed>
+
 ## Rationale
-<2–3 sentences synthesizing the answers>
+<2–3 sentences synthesizing the answers. Quote — don't paraphrase — any answer tagged (unanswered); never upgrade "should be fine" into "low risk.">
+
+## Weak spots
+<answers tagged (unanswered) or unsure, verbatim — or "none">
 
 ## Expected outcome
-<what should be true if this was right, by <date>>
+<what should be true if this was right, by <date> — built from the user's own signals; don't invent targets they didn't state>
 
 ## Revisit
 **<YYYY-MM-DD>** — <what to look for>
@@ -142,6 +203,8 @@ In Artemis the archive is Quiver (see Output): the decision record is an artifac
 ## Source
 Questions adapted from [The 37signals Guide to Making Decisions](https://37signals.com/how-we-make-decisions)
 ```
+
+If the entry has weak spots, end the rationale with `(N weak spots)` so a future grep doesn't read a mush-based call as a confident one.
 
 ## Step 7 — Surface
 
@@ -153,17 +216,18 @@ Show the decision record in the session with its Quiver link, and the revisit ta
 ## Notes on quality
 
 - **Don't ask all 38.** The point of triage is to skip questions that don't apply. Eight relevant questions > thirty-eight padded ones.
-- **Don't soften the call.** "Probably yes, lean toward, maybe should" wastes the skill. Pick.
+- **Don't soften the call.** "Probably yes, lean toward, maybe should" wastes the skill. Pick. On weak inputs, the honest pick is Wait or Decide smaller — not a confident yes.
+- **Don't soften the bar either.** Recording "should be fine" verbatim without pushing first is the most common failure. Warm tone, unmoved bar.
 - **The first instinct (Q9) is sacred.** Always capture it before analysis. If the final call differs from the first instinct, the rationale needs to explain why — that's the whole point of the question.
 - **Archive every decision, even small ones.** The compounding value comes from being able to search "what did I decide about pricing last year" — and that requires writing them down even when they feel obvious in the moment.
 
 ## Output
 
-- **Deliverable.** Follows `references/decision-record-template.md`: title block, context, the questions applied with verbatim answers, the call, rationale, expected outcome, revisit. Match the specificity of `references/example-lanternwork.md`, not its decision, questions or dates.
-- **Becomes.** One artifact: `save_artifact(type: "other", title: "Decision: <one line> <YYYY-MM-DD>", skill_used: "artemis:decide", tags: ["artemis", "decide", "<call slug: decide-now | decide-smaller | wait | dont-decide | wrong-person>"])`. A same-day rerun on the same decision is `update_artifact`. The revisit is `create_task(title: "Revisit decision: <one line>", description: "<what to look for> <artifact url>", priority: "medium", due_date: <revisit date>)`. A fact the decision settles about the product, market or an audience is a `propose_context_update`, never a memory.
+- **Deliverable.** Follows `references/decision-record-template.md`: title block, context, the questions applied with verbatim answers, the call with its rejected alternative and accepted downside, rationale, weak spots, expected outcome, revisit. Match the specificity of `references/example-lanternwork.md`, not its decision, questions or dates.
+- **Becomes.** One artifact: `save_artifact(type: "other", title: "Decision: <one line> <YYYY-MM-DD>", skill_used: "artemis:decide", tags: ["artemis", "decide", "<call slug: decide-now | decide-smaller | wait | dont-decide | wrong-person | logged>"])`. `logged` is for a call made before the session (Step 0). When the session has an `in-progress` draft, finish that artifact with `update_artifact` instead: full content without the `in-progress` line, the final title, and the call slug in place of the `in-progress` tag. A same-day rerun on the same decision is `update_artifact`. The revisit is `create_task(title: "Revisit decision: <one line>", description: "<what to look for> <artifact url>", priority: "medium", due_date: <revisit date>)`. A fact the decision settles about the product, market or an audience is a `propose_context_update`, never a memory.
 - **Revisit run.** When the person asks to revisit, or a decision record's revisit date has passed, read the record, ask what happened against the expected outcome, and `update_artifact` with an `## Outcome` section. A record whose call proved wrong raises a context proposal when it changes a fact in context.
-- **Score.** Against the `decision-record` rubric, routed by conventions section 6. A call stated with hedging ("lean toward", "probably") or a missing Q9 in an attended run is an automatic low.
-- **Ends with.** One `pick_one` decision: "Which call on <the decision>?", `options` being the calls Step 4 left standing (keys `decide-now`, `decide-smaller`, `wait`, `dont-decide`, `wrong-person`, or the named alternatives when the call is between two), `recommend` being the synthesised call, with the score, the biggest reason and the evidence link (the research entry or metric the call relied on, else the artifact). In an attended run where the person has already made the call in the session, the decision is still raised with the person's call as `recommend`, so the log and the Decisions page agree.
+- **Score.** Against the `decision-record` rubric, routed by conventions section 6. A call stated with hedging ("lean toward", "probably") or a missing Q9 in an attended run is an automatic low. A retroactive log (Step 0) skips the questions, so a missing Q9 does not count against it, and question triage and first instinct score 4.
+- **Ends with.** One `pick_one` decision: "Which call on <the decision>?", `options` being the calls Step 4 left standing (keys `decide-now`, `decide-smaller`, `wait`, `dont-decide`, `wrong-person`, or the named alternatives when the call is between two), `recommend` being the synthesised call, with the score, the biggest reason and the evidence link (the research entry or metric the call relied on, else the artifact). In an attended run where the person has already made the call in the session, the decision is still raised with the person's call as `recommend`, so the log and the Decisions page agree. A retroactive log has no call left to make: its `pick_one` asks "Keep <the call> as logged, or reopen it?" with the options `keep` and `reopen`, recommending `keep`.
 
 ## Related
 

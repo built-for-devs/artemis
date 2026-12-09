@@ -2,7 +2,7 @@
 name: deep-research
 description: "When the person wants multi-source, multi-step research on a topic: competitor research before a sales call, market research for a new business idea, positioning angles, due diligence on a partnership or podcast guest, a tech decision (which database, which auth), or any 'I need to actually understand X'. Plans the sources, runs discovery passes, checks for contradictions and gaps, and returns a cited brief saved to Quiver. Also use when they say 'research X', 'investigate X', 'do a deep dive on X', 'look into X', 'what's actually happening with X', 'due diligence on X', 'validate this market', or the casual 'can you dig into this for me'. Differs from a one-shot search: this is multi-pass with verification. For public developer signals filed as research entries, see signal-mining. For one transcript or document, see research-ingest."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   artemis-inputs: "question, decision it informs (optional), sources to prioritize or avoid (optional)"
   artemis-reads: "positioning, audience, competitors, hypotheses"
   artemis-pulls: "research, competitors, artifacts"
@@ -11,7 +11,7 @@ metadata:
   artemis-output-type: "research-brief"
   artemis-public: "false"
   artemis-decision: "none"
-  artemis-source: "coreyhaines31/makerskills skills/deep-research @1868b81"
+  artemis-source: "coreyhaines31/makerskills skills/deep-research @cd56b17"
   artemis-license: "MIT"
 ---
 
@@ -25,13 +25,13 @@ Plans, executes, and synthesizes research from multiple sources. Archives the ou
 
 ## Intake
 
-Where this skill's method mentions memory under `~/.claude/memory/`, Notion, `/last30days`, `agent-browser` or the archive under `~/.config/makerskills/deep-research/archive/`, use the Quiver and adapter equivalents below. Never read or write a local file.
+Where this skill's method mentions the agent's memory or a local memory folder, Notion, `/last30days`, `agent-browser`, `curl` with `defuddle`, or the archive under `~/.config/makerskills/deep-research/archive/`, use the Quiver and adapter equivalents below. Never read or write a local file.
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `competitiveLandscape`, `whyAlternativesFallShort`, `activeHypotheses`. These frame the question; they are never cited as findings about the outside world.
 2. **Lists.** `list_research_entries` and `list_competitors` for what the workspace already knows on the topic, and `list_artifacts` for earlier research briefs (type `other`, tagged `deep-research`). These replace the "Memory" and "Research archive" rows of the source menu in Step 2. An earlier brief on the same question is read first, and the new brief says what changed.
 3. **Memory.** `recall(query: <the question>, scope: "me")` and `recall(query: <the question>, scope: "workspace")` when the memory tools exist. Apply what comes back to how the research is run (sources the person distrusts, length), never as a finding.
 4. **Rubric.** Look up the workspace rubric for `research-brief` (conventions, section 5). When there is none, offer the shipped one in `references/research-brief-rubric.md`.
-5. **Adapters.** The source menu maps to: web search and fetch from the session's own tools; the `browser` adapter (optional) for auth-walled or JavaScript-heavy pages in place of `agent-browser`; the `listening` adapter or `treg` (both optional) for recent Reddit, X, YouTube and Hacker News talk in place of `/last30days`. Notion is read only when the session has a Notion connector. A missing optional source is named in the brief's Sources section, never guessed around.
+5. **Adapters.** The source menu maps to: web search and fetch from the session's own tools (in place of `curl` with `defuddle`); the `browser` adapter (optional) for auth-walled or JavaScript-heavy pages in place of `agent-browser`; the `listening` adapter or `treg` (both optional) for recent Reddit, X, YouTube and Hacker News talk in place of `/last30days`. Notion is read only when the session has a Notion connector. A missing optional source is named in the brief's Sources section, never guessed around.
 6. **Questions.** Ask only what Quiver and the message did not answer, per Step 1 below. Confirm in one line when context already names the decision ("Context lists Bolt Runners as the main competitor. Researching them for the pricing call?").
 
 ## Step 1 — Frame the question
@@ -47,17 +47,17 @@ Output: `**Research question:** <one sentence>`
 
 Pick from this menu based on the question type. Note which sources you'll hit and why.
 
-| Source | When to use | Tool |
+| Source | When to use | How (tool names vary by agent) |
 |---|---|---|
-| Web search (Google) | Authoritative articles, docs, official statements | `WebSearch` |
-| `/last30days` | What people are *actually saying* right now — Reddit, X, YouTube, HN, web recency | `Skill({skill: "last30days", args: "<topic>"})` |
-| Specific URLs | When the user hands over starting URLs | `WebFetch` |
-| Browsable pages (auth-walled, JS-heavy) | Pricing pages, product tours, profiles | `agent-browser` via the `compound-engineering:agent-browser` skill |
-| Memory | Prior research / decisions / context the user already captured | grep `~/.claude/memory/` |
+| Web search (Google) | Authoritative articles, docs, official statements | Your agent's web search (e.g. `WebSearch` in Claude Code) |
+| `/last30days` | What people are *actually saying* right now — Reddit, X, YouTube, HN, web recency | The `last30days` skill, if installed. Otherwise skip it and note the gap |
+| Specific URLs | When the user hands over starting URLs | Your agent's URL fetch (e.g. `WebFetch`), or `curl` + `defuddle` |
+| Browsable pages (auth-walled, JS-heavy) | Pricing pages, product tours, profiles | `agent-browser` CLI (any agent with a shell) |
+| Memory | Prior research / decisions / context the user already captured | your agent's memory, or grep `${MAKERSKILLS_MEMORY:-${MAKERSKILLS_CONFIG:-$HOME/.config/makerskills}/memory}/` |
 | Notion | If the topic touches a known Notion workspace | Direct Notion API (key in `$NOTION_API_KEY`, see `reference_notion_api.md`) |
 | Research archive | Prior `/deep-research` runs that touched this topic | grep `${MAKERSKILLS_CONFIG:-$HOME/.config/makerskills}/deep-research/archive/` |
 
-Run discovery passes **in parallel** where possible. Sequential only when one source needs another's output (e.g., agent-browser a URL discovered by WebSearch).
+Run discovery passes **in parallel** where possible. Sequential only when one source needs another's output (e.g., agent-browser a URL discovered by web search).
 
 ## Step 3 — Execute discovery
 

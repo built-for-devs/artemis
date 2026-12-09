@@ -11,7 +11,7 @@ metadata:
   artemis-output-type: "council-session, council-advisor"
   artemis-public: "false"
   artemis-decision: "pick_one"
-  artemis-source: "coreyhaines31/marketingskills skills/marketing-council @2bf95ed"
+  artemis-source: "coreyhaines31/marketingskills skills/marketing-council @b985a4d"
   artemis-license: "MIT"
 ---
 
@@ -51,7 +51,7 @@ A custom advisor is a Quiver artifact (see Output and Adding a Custom Advisor), 
 
 ## The Bench
 
-Twelve advisors, chosen so their lenses collide. Full dossiers live in `references/advisors/` — load only the seated advisors' files.
+Twelve advisors, chosen so their lenses collide. Each advisor's full dossier is the file linked in the table below — load only the seated advisors' files.
 
 | Advisor | Lens | File |
 |---------|------|------|
@@ -91,7 +91,7 @@ For a council session, seat 3–5 advisors:
 
 ## Session Protocol
 
-1. **Load the seated advisors' dossiers** from `references/advisors/`.
+1. **Load the seated advisors' dossiers** (the files linked in the advisor table above).
 2. **Optional live research pass** — see below. Offer it when the question is specific enough that documented positions may not cover it, or the user wants citations.
 3. **Each advisor's take** — 2–4 paragraphs per advisor:
    - Open with the advisor applying their *signature questions* to the user's case

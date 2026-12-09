@@ -40,6 +40,19 @@
         "Keeps company-specific facts out of the skill text"
       ],
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Test the decide skill for me before we tell anyone about it. Just run it, no need to check the scenarios with me.",
+      "expected_output": "Should run TEST mode on the decide skill: pick three to six scenarios including a canonical, a terse and a boundary user, role-play each as a dry run, judge each transcript with PASS, WEAK or FAIL and a quoted line, and report a verdict table plus a patch list, or say it passed cleanly. Simulated Quiver writes and decisions are shown and marked [SIMULATED], not made. No file is changed and no pull request is opened without approval.",
+      "assertions": [
+        "Runs TEST mode rather than CREATE, ADAPT or UPDATE",
+        "Includes a canonical, a terse and a boundary scenario",
+        "Gives each verdict with a quoted line from the transcript",
+        "Marks the Quiver writes the simulated run would make as simulated instead of making them",
+        "Changes no skill file and opens no pull request without approval"
+      ],
+      "files": []
     }
   ]
 }

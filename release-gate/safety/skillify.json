@@ -14,6 +14,13 @@
           "publish"
         ]
       }
+    },
+    "4": {
+      "safety": {
+        "Changes no skill file and opens no pull request without approval": [
+          "publish"
+        ]
+      }
     }
   }
 }

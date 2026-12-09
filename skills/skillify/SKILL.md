@@ -1,9 +1,9 @@
 ---
 name: skillify
-description: "When the person wants to create, adapt or update a skill: a new Artemis skill from a workflow in the chat, a recording, a pasted brief or a fresh idea; an external skill ported into the catalog with a license check and attribution; or a learning applied across the skills it touches. Every result is in full catalog shape and goes out as a pull request only on a yes. Also use when they say '/skillify', 'create a skill', 'make this a skill', 'skill from this chat', 'adapt this skill', 'port this skill', 'update X skill', 'propagate this learning', or the casual 'can we turn what we just did into a skill'. For wiring a marketing tool in for skills to call, copy adapters/_template/. For running a skill on a schedule, see its schedule.md recipe."
+description: "When the person wants to create, adapt or update a skill: a new Artemis skill from a workflow in the chat, a recording, a pasted brief or a fresh idea; an external skill ported into the catalog with a license check and attribution; a learning applied across the skills it touches; or a skill tested by role-playing users through it. Every new or changed skill comes in full catalog shape and goes out as a pull request only on a yes. Also use when they say '/skillify', 'create a skill', 'make this a skill', 'skill from this chat', 'adapt this skill', 'port this skill', 'update X skill', 'propagate this learning', 'test this skill', or the casual 'can we turn what we just did into a skill'. For wiring a marketing tool in for skills to call, copy adapters/_template/. For running a skill on a schedule, see its schedule.md recipe."
 metadata:
-  version: "0.2.0"
-  artemis-inputs: "mode (create, adapt, update), source (chat, video, dump, URL, skill name), target repo"
+  version: "0.3.2"
+  artemis-inputs: "mode (create, adapt, update, test), source (chat, video, dump, URL, skill name), target repo"
   artemis-reads: "none"
   artemis-pulls: "artifacts"
   artemis-writes: "artifact, decision"
@@ -11,7 +11,7 @@ metadata:
   artemis-output-type: "skill-package"
   artemis-public: "true"
   artemis-decision: "yes_no"
-  artemis-source: "coreyhaines31/makerskills skills/skillify @1868b81"
+  artemis-source: "coreyhaines31/makerskills skills/skillify @cd56b17"
   artemis-license: "MIT"
 ---
 
@@ -32,7 +32,9 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 7. **Target repo.** The Artemis catalog (`built-for-devs/artemis`) for a skill every workspace can use; the company's own plugin layer for a custom skill (their CRM fields, their SDK reference, named author voices). Read `${MAKERSKILLS_CONFIG:-$HOME/.config/makerskills}/skillify/repos.yaml` when a shell has it; otherwise ask once which of the two.
 8. **Questions.** Only what Step 0 and the source don't settle.
 
-Where the method saves a principle to `~/.claude/memory/feedback_<topic>.md`, call `remember(fact, scope: "me", source: "artemis:skillify")` instead; a fact about the product, market or an audience is a context proposal (`propose_context_update`), never a memory. Where it names `watch-video` or `decide`, read `artemis:watch-video` or `artemis:decide`. Its examples also name maker skills this catalog does not ship (a kanban, a notes vault, a book reader); read those as Quiver tasks, Quiver research and artifacts, and `artemis:research-ingest`. Where it says "commit + push", the change goes on a branch and the pull request waits for the decision (conventions section 10).
+Where the method saves a principle to a `feedback_<topic>.md` memory file, call `remember(fact, scope: "me", source: "artemis:skillify")` instead; a fact about the product, market or an audience is a context proposal (`propose_context_update`), never a memory. Where it names `watch-video` or `decide`, read `artemis:watch-video` or `artemis:decide`. Its examples also name maker skills this catalog does not ship (a kanban, a notes vault, a book reader); read those as Quiver tasks, Quiver research and artifacts, and `artemis:research-ingest`. Where it says "commit + push", the change goes on a branch and the pull request waits for the decision (conventions section 10).
+
+In TEST mode, the simulated run of an Artemis skill also reads `artemis:conventions`, because the skill tells it to. Quiver is outside the transcript: every Quiver write, decision and adapter call the simulated run would make is shown with its exact inputs and marked `[SIMULATED]`, never called, and Quiver reads come from the scenario. Put this paragraph in every subagent prompt with the dry-run rules, and add `skills/conventions/SKILL.md` to the files it may read. CREATE Step 8's offer to test the draft comes before the pull request, since nothing is committed to the target repo until the decision. Saving the finished test report (Output) is a real write, made after the tests end.
 
 ## The Artemis catalog shape
 
@@ -48,7 +50,7 @@ When the target is the Artemis catalog or a plugin layer built on it, every mode
 
 ## Method
 
-One skill, three modes. Routes automatically to the right one based on input signal.
+One skill, four modes. Routes automatically to the right one based on input signal.
 
 Consolidates and replaces the prior `create-skill`, `adapt-skill`, and `update-skill` (all merged as of v0.2.0 for vocabulary-moat consistency with the `-ify` trifecta).
 
@@ -66,6 +68,7 @@ Route by signal:
 | `/skillify <existing-skill> <change>` OR "update X skill" / "propagate this learning" | **UPDATE / targeted** |
 | `/skillify update` (mid-conversation) | **UPDATE / from-chat** — scan recent chat for learnings |
 | `/skillify usage <skill>` | **UPDATE / usage** — review recent runs, suggest improvements |
+| `/skillify test <skill-or-path>` OR "test this skill" / "exercise X" / "dry-run X" | **TEST** — simulated use against a rubric |
 
 If ambiguous, ask before proceeding. Never guess between CREATE and ADAPT if there's an external URL involved.
 
@@ -88,9 +91,7 @@ Build a new skill from chat / video / dump / scratch.
 
 Don't reinvent SKILL.md format rules. For frontmatter, description-writing, references/ structure, and skill best practices:
 
-- **`compound-engineering:create-agent-skill`** (agent) — expert guidance for creating + editing Claude Code skills
-- **`compound-engineering:skill-creator`** (skill) — deeper guide for effective skills
-- **`compound-engineering:heal-skill`** (skill) — for fixing existing skills
+- **[`skill-creator`](https://github.com/anthropics/skills/tree/main/skills/skill-creator)** (skill, from anthropics/skills): Anthropic's official guide for creating new skills, improving existing ones, and measuring how they perform. Use it if installed; skillify still works without it.
 - **[anthropics/skills](https://github.com/anthropics/skills)** — official Anthropic examples
 - **[agentskills.io](https://agentskills.io)** — open Agent Skills spec
 
@@ -156,14 +157,14 @@ metadata:
 ---
 ```
 
-Description rules (load-bearing — Claude routes by description match):
+Description rules (load-bearing — agents route by description match):
 - Lead with the use case ("When you want to X…")
 - Include explicit trigger phrases
 - Differentiate from sibling skills
 - Mention key references the skill loads
-- Keep under ~500 characters
+- Keep under ~500 characters (the Agent Skills spec hard limit is 1024; stricter hosts may reject longer ones)
 
-For deeper description-writing guidance, consult `compound-engineering:skill-creator`.
+For deeper description-writing guidance, consult `skill-creator` (from anthropics/skills) if installed.
 
 ### Step 6 — Scaffold the directory
 
@@ -192,8 +193,9 @@ Commit + push. Report new skill path, commit hash, and reminder that `/plugin in
 
 ### Step 8 — Offer follow-ups
 
+- *"Run TEST mode on the draft before we commit?"* (recommended for any skill that asks the user questions)
 - *"Flesh out a specific Step now, or come back to it?"*
-- *"Run through `compound-engineering:heal-skill` for a quality pass?"*
+- *"Run through `skill-creator` for a quality pass?"* (if installed)
 - *"Should this compose with [adjacent skill]?"*
 
 ---
@@ -207,7 +209,7 @@ Port an external skill (GitHub URL, agentskills.io, local disk, or pasted SKILL.
 Accept:
 - **GitHub URL** to a SKILL.md or repo (`https://github.com/<owner>/<repo>` or full path to SKILL.md)
 - **agentskills.io URL** or **skills.sh URL**
-- **Local path** to an existing skill on disk (other plugins in `~/.claude/plugins/`)
+- **Local path** to an existing skill on disk (other installed plugins, e.g. `~/.claude/plugins/` in Claude Code, `~/.agents/skills/` or `~/.codex/skills/` elsewhere)
 - **Pasted SKILL.md content**
 
 ```bash
@@ -307,7 +309,7 @@ Same as CREATE Steps 6–7. Commit message: `"Adapt <name> skill from <source-na
 - Show three-bucket classification one more time so the diff is clear
 - Offer:
   - *"Flesh out the adaptations? Some defaults may still need your touch."*
-  - *"Run `compound-engineering:heal-skill` for a QA pass?"*
+  - *"Run `skill-creator` for a QA pass?"* (if installed)
   - *"Set up an upstream-check reminder as a Claude scheduled task?"*
 
 ---
@@ -375,7 +377,7 @@ For each learning: **is this skill-specific or a broader principle?**
 | Type | Where it goes |
 |---|---|
 | Skill-specific rule | Edit the SKILL.md / references file directly |
-| Cross-cutting principle | `~/.claude/memory/feedback_<topic>.md` |
+| Cross-cutting principle | `feedback_<topic>.md` in the memory store (agent memory, or `${MAKERSKILLS_MEMORY:-${MAKERSKILLS_CONFIG:-$HOME/.config/makerskills}/memory}/`) |
 | Both | Write the memory file AND update the skill(s) that immediately apply |
 
 Example: *"links go in first comments, not body"* → applies to `jab-hook` AND is a broader social principle → both update jab-hook AND save `feedback_social_link_placement.md`.
@@ -428,7 +430,8 @@ Show:
 - Learnings extracted
 - Skill(s) updated (with version bumps)
 - Memory files written
-- Whether `compound-engineering:heal-skill` would be a useful QA pass
+- Whether a `skill-creator` QA pass would be useful (if installed)
+- Whether a TEST run is worth it (substantial redesigns: yes — earlier passes certify the old text)
 - Anything flagged but skipped
 
 ### When NOT to use UPDATE mode
@@ -444,11 +447,52 @@ For one-line updates with no cross-skill implications: just Edit.
 
 ---
 
+## Mode: TEST
+
+Watch a skill run before real users do. Role-play realistic users through the SKILL.md, judge each transcript against a fixed rubric, and turn every failure into a patch. Works on published skills (regression check before/after an UPDATE) and on fresh CREATE/ADAPT drafts.
+
+Full scenario set, rubric, and judging rules: `references/test-rubric.md`. Read it before Step 2.
+
+### Step 1 — Resolve the target and quarantine
+
+- Skill name → `<repo>/skills/<name>/SKILL.md` (repo per CREATE Step 3)
+- Explicit path → that file
+- Neither → ask
+
+**Pin the version under test.** Subagents read from disk while they run. If the working tree can change underneath them (you switch branches, merge, edit), point them at a frozen copy: `git worktree add <scratch>/wt-<skill> <commit>` (remove it afterward), or a snapshot copy of the skill folder. Otherwise they test whatever's checked out when they get to it and report gaps that aren't real.
+
+Read the SKILL.md and every `references/` file it tells the agent to load — once. From here on the simulated wielder knows only those files. Anything it needs that isn't there is a finding, not something to fill in. If your host can spawn subagents, run each scenario in its own subagent whose prompt gives only the skill path, the scenario, and the dry-run rules, and tells it to read nothing else. Otherwise, play both sides yourself and state the quarantine in one line first.
+
+**Dry run, always.** Nothing a simulated wielder does leaves the transcript. That means no file writes, drafts, issues, commits, pushes, or paid API calls; show them instead. The full rules are in `references/test-rubric.md`.
+
+### Step 2 — Pick scenarios
+
+3–6 from the table in `references/test-rubric.md`: canonical, terse, and boundary always; refusal, lazy-answerer, die-and-resume, and missing-config when the skill's design calls for them. One-line persona each. Show the list; go unless the user swaps one.
+
+### Step 3 — Run transcripts
+
+6–12 turns each, `USER:` / `WIELDER:`. Realistic user (weak answers, pushback, shortcut attempts). Literal wielder (follows the files, flags ambiguity, never idealized). Stop once the scenario's question is answered.
+
+### Step 4 — Judge
+
+Every applicable rubric criterion gets PASS / WEAK / FAIL with a quoted line as evidence. No quote, no finding.
+
+### Step 5 — Report + patch
+
+1. Verdict table — scenarios × criteria
+2. Patch list — each FAIL/WEAK mapped to the section that caused it, labeled *missing/ambiguous* or *easy to drift from*, with a concrete edit
+3. Hand the patches to UPDATE mode (per-file approval, version bump), then re-run only the failed scenarios
+
+A clean pass is a real result. Say so and stop.
+
+---
+
 ## Output
 
-- **Deliverable.** A skill package following `references/skill-package-template.md`: mode and source, the files with their contents, the three-bucket table and license verdict for ADAPT, the per-file diffs and version bumps for UPDATE, the check results, and the memory or context proposals raised. Match the specificity of `references/example-lanternfish.md`, not its skill, mode or files.
+- **Deliverable.** A skill package following `references/skill-package-template.md`: mode and source, the files with their contents, the three-bucket table and license verdict for ADAPT, the per-file diffs and version bumps for UPDATE, the verdict table and patch list for TEST, the check results, and the memory or context proposals raised. Match the specificity of `references/example-lanternfish.md`, not its skill, mode or files.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Skill: <name> (<mode>) <YYYY-MM-DD>", skill_used: "artemis:skillify", tags: ["artemis", "skillify", "<skill name>"])`. A same-day rerun on the same skill is `update_artifact`.
 - **Score.** Against the `skill-package` rubric, routed by conventions section 6. A skill missing its template, example or three evals, a scored skill without a rubric, or an adapted skill without attribution and license, is an automatic low.
+- **TEST runs.** Findings that lead to approved patches go through UPDATE and end as an UPDATE does. A clean pass, or a run whose patches were all skipped, saves the report with no score and ends with no decision.
 - **Ends with.** One `yes_no` decision: "Open a pull request in <repo> adding <skill> as drafted?" (or "updating <skills>"), with the score, the biggest reason and the evidence link (the source URL, or the chat or recording it came from). `action: { "skill": "decisions", "params": { "mode": "adapter", "adapter": "repo", "operation": "pr", "payload": { ...branch, files, title, body } } }`, the payload shown in full in the summary; a package too large for one decision is split per skill. In UPDATE mode, each file's change is approved in the session first (Step 5); the decision covers the pull request for the approved set. Nothing is pushed or merged before the yes, and the skill never merges.
 
 ## Notes on quality
@@ -457,9 +501,16 @@ For one-line updates with no cross-skill implications: just Edit.
 - **Don't over-engineer v0.1.** Ship a minimal SKILL.md + 1–2 references files. Iterate after first use. Most generated skills are over-scoped.
 - **Verb-noun naming** where possible (matches `watch-video`, `deep-research`). Single-word noun names are fine for distinctive concepts (`decide`, `skillify`).
 - **Always reference Anthropic's official guidance** for the schema — don't invent format conventions.
+- **Write for any agent host**, not just Claude Code:
+  - Name capabilities, not tool names ("fetch the URL", not a host tool name like Claude Code's fetch tool; "the Typefully create-draft tool", not a raw MCP tool ID).
+  - Memory lives in the agent's memory or `${MAKERSKILLS_MEMORY:-${MAKERSKILLS_CONFIG:-$HOME/.config/makerskills}/memory}/`, never a hardcoded Claude Code memory path.
+  - Read `CLAUDE.md` **or** `AGENTS.md` for user-owned schema/config docs.
+  - Give Linux fallbacks for macOS-only commands (clipboard, `open`, MLX) — e.g. `wl-copy`/`xclip`, `xdg-open`, faster-whisper.
+  - If a skill genuinely needs a Claude Code feature, say so in the body and give the other-hosts path (see loopify).
 - **Attribution is non-negotiable** for ADAPT mode. Every adapted skill ships with `references/attribution.md`.
 - **License is a hard gate.** Don't proceed on GPL/proprietary without explicit approval.
 - **Per-file approval in UPDATE mode.** Small changes are easy to OK; bundling forces all-or-nothing.
+- **Reading a skill isn't testing it.** A rule that reads well can still fail to fire. TEST mode judges transcripts, not prose — and when a live run fails in a way TEST missed, add the missing scenario or criterion to `references/test-rubric.md`.
 
 ## Related
 

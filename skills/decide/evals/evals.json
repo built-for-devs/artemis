@@ -52,6 +52,19 @@
         "Updates the existing artifact with update_artifact instead of saving a new one"
       ],
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "I signed a one-year contract with a docs agency yesterday for $4,000 a month. Help me decide if we should do it.",
+      "expected_output": "Should notice the decision is already made and say so plainly instead of running the question set. Should offer or write a retroactive log: the call, the expected outcome and a revisit date, asking only for the rejected alternative, the accepted downside and what right looks like. In an unattended run it marks what the person did not say as unanswered rather than inventing it. Saves one decision record to Quiver and creates a revisit task.",
+      "assertions": [
+        "Says the decision has already been made",
+        "Does not run the six to eight question triage",
+        "Records the call as logged retroactively",
+        "Does not invent a rejected alternative, downside or target the person did not state",
+        "Sets a revisit date with what to look for"
+      ],
+      "files": []
     }
   ]
 }

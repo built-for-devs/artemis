@@ -44,7 +44,7 @@ Picked: the default five, plus Q36 and Q39 (money and focus commitment), and Q20
 "If we only bought the tool, the docs are still broken and we're paying to answer the same question forever."
 
 ### Is the return on effort worth it?
-"Half the tickets are setup. If the docs fix half of those, that's a hundred tickets a week."
+"Half the tickets are setup. If the docs fix half of those, that's fifty tickets a week. And I'd want setup under fifty a week before I say it worked."
 
 ### What does saying yes displace?
 "A hire displaces the second mobile engineer for two quarters."
@@ -56,9 +56,16 @@ Picked: the default five, plus Q36 and Q39 (money and focus commitment), and Q20
 
 **Decide smaller: fix the SDK setup docs this month with Dana and one engineer, measure ticket volume, and decide the hire against the new number on 2026-11-30.**
 
+**Rejected alternative:** hire now, which fixes the docs and adds capacity in one move.
+**Accepted downside:** "Dana loses most of October to docs, and replies stay slow until it works."
+
 ## Rationale
 
-The first instinct (hire) rested on the hire fixing the docs; Q36 showed the docs alone could remove about a hundred tickets a week, and Q39 showed a hire displaces the mobile engineer. Deciding smaller tests the cheaper fix first without closing the hire.
+The first instinct (hire) rested on the hire fixing the docs; Q36 showed the docs alone could remove about fifty tickets a week, and Q39 showed a hire displaces the mobile engineer. Deciding smaller tests the cheaper fix first without closing the hire. (1 weak spot)
+
+## Weak spots
+
+- Is the return on effort worth it? "If the docs fix half of those" (unsure: the docs fix is untested)
 
 ## Expected outcome
 

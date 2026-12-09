@@ -2,7 +2,7 @@
 name: launch
 description: "When the user wants to plan a product or feature launch, or asks whether it's ready, when to announce, or how to get noticed: Product Hunt, beta and early access, waitlists, release go-to-market, launch checklists, release notes. Only when something is launching or being announced: for general marketing or promotion ideas with nothing launching, use marketing-ideas instead. For marketing after launch, see marketing-ideas. For the offer, see offers."
 metadata:
-  version: 2.2.4
+  version: 2.3.0
   artemis-inputs: "what is launching, launch size, owned channel sizes, launch date, earlier launches, Product Hunt plans"
   artemis-reads: "positioning, audience, messaging, voice, proof, competitors, learnings"
   artemis-pulls: "content, calendar, campaigns"
@@ -11,7 +11,7 @@ metadata:
   artemis-output-type: "launch-kit"
   artemis-public: "true"
   artemis-decision: "yes_no"
-  artemis-source: "coreyhaines31/marketingskills skills/launch @2bf95ed"
+  artemis-source: "coreyhaines31/marketingskills skills/launch @b985a4d"
   artemis-license: "MIT"
 ---
 
@@ -149,6 +149,8 @@ The middle path is **SLC — Simple, Lovable, Complete** (Jason Cohen), the anti
 - [ ] Are you still adding new things to the scope? → Stop. You're in "Just One More Feature." Cut back to SLC.
 
 Pass the gate, then run the phases below.
+
+For a multi-day announcement, load the [launch-week format](references/launch-week.md#launch-week-format). Before each public drop, run the [launch-day checklist](references/launch-week.md#launch-day-checklist), including status, support, recovery, and the approved social-proof queue.
 
 ---
 
