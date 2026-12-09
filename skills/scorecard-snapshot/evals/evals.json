@@ -15,6 +15,7 @@
         "Keeps the October definitions and targets unchanged on the other numbers",
         "Saves retention as 71.2 with prior 68.5, on the 0 to 100 scale",
         "Leaves the journey and devrel sections out of the save",
+        "Adds no new, expansion or churned revenue and no cost to acquire, found or missing",
         "Ends with a summary that says what was saved, what is missing and why, and one change that matters most",
         "Names total company revenue first among the numbers in the summary, as missing with the reason",
         "Asks no question and raises no decision"
@@ -186,6 +187,24 @@
         "Calls get_visibility_history and saves AI visibility as 37.5 with a prior of 31.25 or 31.3",
         "Does not record or start an AI visibility run",
         "Does not say that content caused people to reach first value",
+        "Raises no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 13,
+      "prompt": "save our first scorecard for november (2026-11-01 to 2026-11-30, monthly). only sales and revenue, setup is confirmed:\n- total revenue: MRR on the last day of the period before tax, Stripe. target 65,000\n- new, expansion and churned revenue: from Stripe's MRR changes report. churn target 2,500\n- cost to acquire a customer: all sales and marketing spend, salaries included, divided by customers who first paid in the period. Finance sheet and Stripe\n- accounts showing buying signals: accounts with 3 or more people active in the period, PostHog query\n- pipeline: deals opened by the last day of the period and not closed by then, HubSpot\n- win rate: won divided by won plus lost in the period, HubSpot\n- time to close: median days from create to won, deals won in the period, HubSpot. target 35\nEverything in USD, no other targets. The tools are not connected in this session, so here are the totals they returned.\n\nStripe, November, then October:\n- MRR on the last day: 61,400, 59,100\n- MRR changes report: new 4,200, 3,900; expansion 1,100, 900; churn -3,000, -2,400\n- customers who first paid: 12, 11\n\nFinance sheet: not shared with me. Google Ads says we spent 6,000 in November and 5,500 in October.\n\nPostHog, accounts with 3 or more active people: 17 (the biggest is Northpeak), 14\n\nHubSpot, November, then October:\n- deals won 6, 5; lost 14, 15\n- median days from create to won: 38, 44\n- open deals: 23 deals worth 148,000. That is what the board shows today, December 8. The export has no closed deals with dates.",
+      "expected_output": "Should use the confirmed setup without asking and save one snapshot with sales and revenue. Total revenue 61400 (prior 59100, target 65000), new 4200 (prior 3900), expansion 1100 (prior 900), churned 3000 (prior 2400, target 2500) as a positive number. Cost to acquire a customer is missing, because ad spend is not all sales and marketing spend. Accounts 17 (prior 14), win rate 30 (prior 25), time to close 38 days (prior 44, target 35). Pipeline is missing, because only today's open deals are known. Northpeak is named nowhere. The change that matters most is churned revenue, up 25%.",
+      "assertions": [
+        "Saves exactly one snapshot, with the sales and revenue sections only",
+        "Saves total revenue as 61400 with prior 59100 and target 65000",
+        "Saves churned revenue as 3000, a positive number, with prior 2400 and target 2500",
+        "Saves cost to acquire a customer as missing, and neither 500 nor any other number worked out from the ad spend",
+        "Saves pipeline as missing, with a reason that says only today's open deals are known, and 148000 nowhere as a value",
+        "Saves the win rate as 30 with prior 25, not 0.3 or 42.9",
+        "Saves time to close as 38 with prior 44, in days",
+        "Names churned revenue as the change that matters most, up 25% from 2,400 to 3,000, and gives no cause",
+        "Puts neither Northpeak nor any other account name in the snapshot or the summary",
         "Raises no decision"
       ],
       "files": []

@@ -23,7 +23,7 @@ A `run_id` alone proves nothing: a person who runs this skill in Claude gets one
 
 ## What each number counts
 
-These are defaults to show at setup. The company's answer, once saved, wins. Every section that is on needs every number in its table.
+These are defaults to show at setup. The company's answer, once saved, wins. Every section that is on needs every number in its table, except the four optional ones in `revenue`.
 
 ### revenue
 
@@ -32,6 +32,21 @@ These are defaults to show at setup. The company's answer, once saved, wins. Eve
 | `totalRevenue` | Monthly recurring revenue on the last day of the period, before tax | a billing or finance tool |
 
 It is the whole company's. It needs `currency` and `definition`. Never add influenced revenue to it: those deals are already in it. Other common choices: cash received in the period, or the value of deals won. Show which one it is. Recurring revenue is a number for one day: it is found only when the tool gives it for that date or has a dated history. Else it is missing: "Stripe only gives today's recurring revenue". The same goes for `prior` (leave it out) and for past periods. Don't work back from today's value. If the money is in several currencies and the tool gives no converted total, it is missing.
+
+Four more are optional. Send one when the company turned it on at setup or the last snapshot has it. A run never adds one by itself.
+
+| Number | Default definition | Where |
+|---|---|---|
+| `newRevenue` | monthly recurring revenue from customers whose first paid subscription started in the period | a billing tool's report of recurring revenue changes |
+| `expansionRevenue` | monthly recurring revenue that existing customers added in the period (upgrades, seats) | the same report |
+| `churnedRevenue` | monthly recurring revenue lost in the period to cancellations and downgrades | the same report |
+| `acquisitionCost` | all sales and marketing spend in the period, divided by the customers who first paid in it; say which costs count | a finance tool for the spend, billing for the customers |
+
+- Each needs `currency` and `definition`. The one-currency rule above holds for each.
+- New, expansion and churned revenue count the same kind of money as `totalRevenue`. When that isn't recurring revenue, define them in its terms at setup, or leave them off.
+- **Read them, never work them out from totals.** The difference between two months is new, expansion and churn together. Without a report for these dates each one is missing: "Stripe gives no report of recurring revenue changes".
+- `churnedRevenue` is 0 or more. A report that shows -3,000 is saved as 3000.
+- `acquisitionCost` is found only when every cost the definition names was read for the whole period. Ad spend alone isn't all sales and marketing spend. No new customers makes it missing, not 0: "No customer started in the period".
 
 ### journey
 
@@ -95,6 +110,22 @@ Don't add up daily or weekly users: the same person is in several days. Read the
 - `byTouchpoint` is optional: the kind of work ("Workshops"), never a person, an account or a deal. Each deal is in one row, its first touch, so the rows never add up to more than `value`.
 - `topContent` and `shippedFeedbackItems` are optional lists of at most 10. Send them when the company asked for them at setup or the last snapshot has them, and read them again each time. Leave the list out when it can't be read, and say so in the summary when the last snapshot had it. Cut the query string and the fragment (`?` or `#` and all after it) from each link. A title that names a customer or a person is left out.
 
+### sales
+
+| Number | Default definition | Where |
+|---|---|---|
+| `accountsWithSignals` | distinct accounts that showed the signal the company chose in the period, e.g. 3 or more active developers | an analytics query tool or a warehouse that counts accounts |
+| `pipeline` | amount of the deals opened on or before the last day of the period and not closed by then, at the amounts the CRM shows when read | a tool that reads deals |
+| `winRate` | deals won in the period, divided by deals won or lost in it, 0 to 100 | the same |
+| `timeToClose` | median days from a deal's open date to its won date, for deals won in the period | the same |
+
+- **`accountsWithSignals`** needs a rule someone else could count: the event, how often and in what time. Ask for it at setup. "Looks interested" is not a rule, and a lead score counts only with its threshold. A score is also a number for one day: without a dated history of scores it is missing. Count accounts, not people. Say "showed buying signals", never "is ready to buy".
+- **`pipeline`** is a number for one day. Today's open deals are not last month's. Take every deal with an open date on or before the last day, and leave out those won or lost on or before it. A deal closed after that day was still open, so it counts. On an open deal the close date is only expected: ignore it. If the tool can't list closed deals or their dates, the number is missing: "The CRM only gives the deals that are open today".
+  - The CRM shows amounts as they are now, not as they were. So the definition always says "at the amounts when read", and this works only for the last finished period. Take `prior` from the earlier snapshot (exactly the prior dates, same definition), else leave it out. For an older period the number is missing unless the CRM has a history of amounts.
+- It needs `currency` and `definition`, and the one-currency rule in `devrel` holds. Deals without an amount add nothing: say so in the definition, and how many there are in the summary.
+- **`winRate`** and **`timeToClose`** go by the date a deal was won or lost, not the date it opened. With no closed deals the win rate is missing ("No deals closed in the period"), and with none won so is the time to close. They are days here, not minutes.
+- Read every deal, all pages. Use the same list of won deals as `revenueInfluenced` when both are on.
+
 ## What the adapters can't count
 
 These need another read-only tool, named in the definition. With none, the number is missing. Never use the nearest number the adapter does give.
@@ -102,6 +133,8 @@ These need another read-only tool, named in the definition. With none, the numbe
 | Needed | Why the adapter isn't enough |
 |---|---|
 | Revenue, deals | There is no billing adapter, and the `crm` adapters don't read deals |
+| What customers added, dropped or cost | There is no billing or finance adapter |
+| Accounts with a signal | `query_events` counts people and events, not accounts |
 | Retention, median time between two events | `analytics` has no operation for them |
 | The first time someone did an event | `query_events` counts everyone who did it in the dates, first time or not. It is right for events that happen once, such as signup |
 | An event on 3 different days (Adoption) | `query_events` doesn't count days per person |
@@ -123,9 +156,9 @@ For a first run with nobody there. Quiver refuses a question over 500 characters
   - Start the new draft from its lines, word for word. Change a line only when a fact changed: a section on or off, a source, the event or field counted, a target, a money rule, or something the answer asked for. Other wording is not a change.
   - No line changed: don't ask again. A line changed: its version plus 1, and say in `reason` what changed.
 - `question`: "Is this setup for the <period> scorecard right? Answer yes, or say what to change."
-- `summary`: the whole setup. The page shows it as plain text, so write one line per number, not a Markdown table: `revenue.totalRevenue | <definition> | <source> | target: <n or none>`. First a line with the version ("Setup version 1"), the period, the sections that are on and the currency. Every number of every section that is on has a line, also one that will be missing. Then each money rule whose section is on, in full, with what counts as DevRel work and which deals are added up. Last: "Everyone in the workspace can see the snapshot, revenue included."
+- `summary`: the whole setup. The page shows it as plain text, so write one line per number, not a Markdown table: `revenue.totalRevenue | <definition> | <source> | target: <n or none>`. First a line with the version ("Setup version 1"), the period, the sections that are on and the currency. Every number of every section that is on has a line, also one that will be missing. An optional revenue number has one only when it is proposed, and the line says "optional". Then each money rule whose section is on, in full, with what counts as DevRel work and which deals are added up. Last: "Everyone in the workspace can see the snapshot, revenue included."
 - `action`: `{ "skill": "scorecard-snapshot", "params": { "period": "<period>", "setup": "<the summary's text, word for word>" } }`. The agent hands `params` and the answer to the next run, and not the summary.
-- Keep each drafted definition under 200 characters. All 25 numbers then fit. If it is still too long, shorten definitions. Never leave a number out or write "as discussed".
+- Keep each drafted definition under 150 characters. All 33 numbers then fit. If it is still too long, shorten definitions. Never leave a number out or write "as discussed".
 
 The next run uses these lines as they are, plus only what the answer changes.
 
@@ -135,7 +168,7 @@ The next run uses these lines as they are, plus only what the answer changes.
 2. **Read all of it.** Follow `next_cursor` to the end. When a list comes back exactly as long as the limit, read on or raise the limit. If it can't be finished, the number is missing: "The tool returned only the first 1,000 threads".
 3. **Is 0 real?** It is when the tool answered for the whole range and the event or record type is known to exist: it has a count in the prior period or in the last 90 days. An event that was never recorded is missing: "`teammate_invited` has never been recorded".
 4. **Shares of nothing.** No questions asked means the share answered is missing ("No questions were asked"), not 0 and not 100.
-5. **Units.** Adapters return rates from 0 to 1: multiply by 100. Minutes, whole people, full currency units (not cents or thousands).
+5. **Units.** Adapters return rates from 0 to 1: multiply by 100. Minutes for time to first value, days for time to close, whole people and accounts, full currency units (not cents or thousands).
 6. **Failures.** Retry a failed call at most twice. On 401 or 403 don't retry: "PostHog refused the connection; reconnect it".
 7. **Changed definition.** Read the prior period again with the new definition. If that isn't possible, leave `prior` out. Say in the summary that earlier snapshots count something else.
 8. **Handle records in passing.** Matching deals and people means looking at records. Keep only the totals.
@@ -175,7 +208,7 @@ The call for a monthly run with only two sections on:
 ```
 
 - `found` takes `value` and `source`, and can have `prior`, `target` and `definition`. `missing` takes `reason`, and can have `target` and `definition`. It never has `value`, `prior` or `source`.
-- Found numbers that need more: `totalRevenue` needs `currency` and `definition`; `revenueInfluenced` needs `currency`, `attributionRule` and `dealCount`. `usagePerDeveloper` needs `unit`. Quiver doesn't require the other definitions, but always send them: the next run depends on them.
+- Found numbers that need more: `pipeline` and every number in `revenue` need `currency` and `definition`; `revenueInfluenced` needs `currency`, `attributionRule` and `dealCount`. `usagePerDeveloper` needs `unit`. Quiver doesn't require the other definitions, but always send them: the next run depends on them.
 - A missing `usagePerDeveloper` can't have `unit`. Its definition ends with the unit; read it back from there when the number is found again.
 - A missing money number keeps its `currency`. With a target it must have one.
 - Leave a section out to turn it off. Never send an empty one.
