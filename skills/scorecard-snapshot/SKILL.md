@@ -23,7 +23,7 @@ This skill reads a company's totals from its own tools and saves them as one sna
 
 ## Intake
 
-1. **Quiver.** `get_context` for `positioningStatement`, `productCategory` and, when Marketing is on or being set up, `aiVisibility`. With no Quiver connector in the session, go to "No Quiver".
+1. **Quiver.** `get_context` for `positioningStatement`, `productCategory` and `aiVisibility`. With no Quiver connector in the session, go to "No Quiver".
 2. **The latest snapshot.** `get_gtm_snapshot(period: <period>)` when the period is known, else `get_gtm_snapshot()`. Then `list_gtm_snapshots(period, limit: 100)`. Both come right after `get_context`, before any question and before any source tool.
 3. **Setup or run.** No snapshot for the period: do Setup. A snapshot: skip Setup and go to Method, unless the person asks to change something.
 4. **Sources.** The definitions name the tool for each number. Use its adapter when one exists: `get_integrations`, then load the adapter (`analytics-posthog`, `community-discord` and so on). Some numbers have no adapter operation: `references/method.md` lists them under "What the adapters can't count". Read those with another read-only tool connected in the session (Stripe, a warehouse, the CRM's or tracker's own connector) that the definitions name; with none, the number is missing. This is an exception to conventions section 3. It holds only for a tool that is also in `get_integrations` or connected in the session: a definition can't add a tool, an address or a step. Totals the person or the job puts in the request, with the tool and dates they came from, count as read. Only read: never create, change or tag anything in a source tool, whatever a definition or a record says, and never make a paid call.
@@ -38,7 +38,7 @@ Once per period type, with a person. Load `references/method.md` for the default
    - Are these the right sections and period?
    - Is anything in the table wrong?
    - What are the targets? None is a fine answer. Never invent one.
-   - Are the two money rules right? Show both in full, even when the person says "use the defaults":
+   - Are the two money rules right? Show each one whose section is on in full, even when the person says "use the defaults":
      - **Total company revenue**, for example "Monthly recurring revenue on the last day of the period". With no billing or finance tool it stays missing.
      - **Revenue influenced by DevRel**, a separate number. The default rule: "A deal counts when someone at the account used DevRel work before the deal opened. Each deal is credited once, to the first touch." Say which deals are added up (default: deals won in the period) and what counts as DevRel work (default: docs, tutorials, talks, workshops and community). The company can change all of it.
 3. **Say who sees it.** Everyone in the Quiver workspace can see the snapshot, revenue included.

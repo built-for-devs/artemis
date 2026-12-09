@@ -205,7 +205,8 @@ export class QuiverClient {
   async runStarted(job: string, timeoutSec: number, force: boolean, schedule: RunCadence = "other"): Promise<RunStarted> {
     let raw: unknown;
     try {
-      raw = await this.call("run_started", { job, timeout_sec: timeoutSec, schedule, force });
+      // Quiver locks, pauses and refuses only runs whose host is the runner.
+      raw = await this.call("run_started", { job, host: "runner", timeout_sec: timeoutSec, schedule, force });
     } catch (err) {
       if (err instanceof QuiverToolError && /refus|already|running|paused|locked/i.test(err.message)) {
         return { status: "refused", reason: err.message, expiredRunIds: [] };
