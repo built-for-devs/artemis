@@ -38,7 +38,7 @@ Once per period type, with a person. Load `references/method.md` for the default
    - Are these the right sections and period?
    - Is anything in the table wrong?
    - What are the targets? None is a fine answer. Never invent one.
-   - Are the two money rules right? Show each one whose section is on in full, even when the person says "use the defaults":
+   - Are the money rules right? Show each one whose section is on in full, even when the person says "use the defaults":
      - **Total company revenue**, for example "Monthly recurring revenue on the last day of the period". With no billing or finance tool it stays missing.
      - **Revenue influenced by DevRel**, a separate number. The default rule: "A deal counts when someone at the account used DevRel work before the deal opened. Each deal is credited once, to the first touch." Say which deals are added up (default: deals won in the period) and what counts as DevRel work (default: docs, tutorials, talks, workshops and community). The company can change all of it.
 3. **Say who sees it.** Everyone in the Quiver workspace can see the snapshot, revenue included.
@@ -47,7 +47,7 @@ Once per period type, with a person. Load `references/method.md` for the default
 
 **Nobody there to confirm** (conventions section 11a). Use the first of these that exists:
 
-1. **The request** gives the sections, sources and both money rules that apply.
+1. **The request** gives the sections, sources and the money rules that apply.
 2. **An answered setup question**, as `setup` and `answer` in the run's input, or in Quiver: `list_decisions(status: "answered", limit: 200)`, then `"done"`, for this skill and period. Use the setup lines word for word, plus only the changes the answer asks for. Any other number, definition, rule or target stays as it was shown. "No", a question, or changes you can't read (an input of only "yes_with_changes": read the note with `get_decision`) is not a yes: save nothing and say so.
 3. **Neither:** save nothing, because the first definitions become the base of every comparison. Raise one `answer` decision as "The setup question" in `references/method.md` says, and end. If one is pending, or was answered no and the setup hasn't changed since, raise no second one and say so in one line.
 
@@ -88,7 +88,7 @@ Load `references/method.md` for the dates, the reading rules and the save shape.
 
 For people who don't use Quiver. This is an exception to conventions section 1, which stops without Quiver. If Quiver is connected and fails, it is not this case: stop and report the error.
 
-1. Run Setup and Method the same way. The snapshot is a local file, `scorecard/<period>-<period_end>.snapshot.json`, with exactly the arguments of `save_gtm_snapshot`. Use `period_end` in the name only when it is a real date written YYYY-MM-DD. The latest file takes the place of `get_gtm_snapshot`: among files named `<period>-YYYY-MM-DD.snapshot.json` for this period, the one with the latest date in its name, not the one changed last. Its `period` and `period_end` must match its name and it must parse; if not, name the file and ask, or with nobody there stop. The next run carries its definitions forward. With nobody there, no earlier file and no full setup in the request, write no file: print the drafted setup table and both money rules, and end.
+1. Run Setup and Method the same way. The snapshot is a local file, `scorecard/<period>-<period_end>.snapshot.json`, with exactly the arguments of `save_gtm_snapshot`. Use `period_end` in the name only when it is a real date written YYYY-MM-DD. The latest file takes the place of `get_gtm_snapshot`: among files named `<period>-YYYY-MM-DD.snapshot.json` for this period, the one with the latest date in its name, not the one changed last. Its `period` and `period_end` must match its name and it must parse; if not, name the file and ask, or with nobody there stop. The next run carries its definitions forward. With nobody there, no earlier file and no full setup in the request, write no file: print the drafted setup table and the money rules that apply, and end.
 2. Load `references/dashboard-file.md` and write `scorecard/<period>-<period_end>.dashboard.json` for the standalone dashboard, with the sections that can be filled in full. If none can, write no dashboard file and say why.
 3. Before the person imports it, say which sections the file replaces, what they lose in each, and which sections are left out and why.
 4. Say that the files hold company numbers: keep them out of public repos and out of the dashboard's `public/` folder.
