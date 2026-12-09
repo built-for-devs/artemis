@@ -207,7 +207,10 @@ only when every assertion passes.
 A case may set `remove_tools` (a list of Quiver tool names) to run without those tools, for
 example a job that lacks the propose permission. The gateway leaves them out of that case; the
 Claude Code harness uses the same case's fixture overlay (`settings.removeTools`). A skill's
-evals get `propose_context_update` only when its `artemis-quiver-tools` metadata lists it.
+evals get `propose_context_update` only when its `artemis-quiver-tools` metadata lists it. The
+Scorecard tools (`save_gtm_snapshot` and its two reads) work the same way on the gateway, with no
+saved snapshot. On the Claude Code harness they exist when the case's overlay has a
+`gtmSnapshots` list.
 
 ### With model keys (the gateway, the default)
 

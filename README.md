@@ -76,7 +76,7 @@ The [skill catalog](docs/SKILLS.md) is generated from skill frontmatter. On Quiv
 | Activation and conversion | `tracking-plan`, `signup-cro`, `onboarding-cro`, `lifecycle-email`, `prospect-scan`, `pql` |
 | Revenue | `sales-kit`, `case-study`, `outreach`, `rfp-answers`, `expansion-plays`, `churn-watch` |
 | Partnerships | `co-marketing`, `integrations-marketing`, `marketplace-listings`, `partner-program` |
-| Measurement and ops | `strategy`, `daily-review`, `weekly-report`, `marketing-audit`, `leadership-report`, `experiments`, `devrel-growth-advisor` |
+| Measurement and ops | `strategy`, `daily-review`, `weekly-report`, `scorecard-snapshot`, `marketing-audit`, `leadership-report`, `experiments`, `devrel-growth-advisor` |
 | Maker and operator | `decide`, `deep-research`, `skillify`, `watch-video` |
 
 Each skill is a folder:

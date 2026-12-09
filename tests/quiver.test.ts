@@ -77,12 +77,15 @@ describe("eval scopes: quiver.propose only for skills that opt in", () => {
     const { join } = await import("node:path");
     const names = readdirSync(repo.skills).filter((n) => !n.startsWith("_") && existsSync(join(repo.skills, n, "SKILL.md")));
     const optedIn: string[] = [];
+    const snapshots: string[] = [];
     for (const name of names) {
       const scopes = evalScopes(await loadSkill(name, repo));
       if (scopes.includes("quiver.propose")) optedIn.push(name);
+      else if (scopes.includes("quiver.snapshots")) snapshots.push(name);
       else expect(scopes).toEqual(MAIN_EVAL_SCOPES);
     }
     expect(optedIn.sort()).toEqual(["context-proposal", "product-sync"]);
+    expect(snapshots).toEqual(["scorecard-snapshot"]);
   });
 
   it("product-sync and context-proposal opt in and get propose_context_update, never apply", async () => {

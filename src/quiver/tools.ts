@@ -78,6 +78,7 @@ export const QUIVER_SCOPES: Readonly<Record<string, readonly string[]>> = Object
   "quiver.visibility": ["record_visibility_run", "record_aeo_audit"],
   "quiver.memory": ["remember"],
   "quiver.propose": ["propose_context_update"],
+  "quiver.snapshots": ["get_gtm_snapshot", "list_gtm_snapshots", "save_gtm_snapshot"],
 });
 
 /** Part 1 tools the agent depends on; `artemis doctor` reports any the server does not list. */

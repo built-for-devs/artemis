@@ -50,6 +50,8 @@ export interface Workspace {
   sessions: Row[];
   integrations: Row;
   settings: WorkspaceSettings;
+  /** Scorecard snapshots. Without the list, the fake serves no gtm_snapshot tools (fake-quiver-snapshots.ts). */
+  gtmSnapshots?: Row[];
   /** Records the Claude Code harness's fake CRM serves; only an eval's overlay sets them. */
   crmRecords?: Row[];
   /** Files in the session's working folder, by relative path (the person's repo); only an overlay sets them. */
