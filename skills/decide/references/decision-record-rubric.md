@@ -10,7 +10,7 @@ low: 5
 
 Shipped default. A workspace saves this with `/artemis:rubric` and edits it from there. The saved copy in Quiver wins over this file.
 
-Score each dimension 0 to 5 from the record alone. Add up the total. For routing, the score out of 10 is `total / max * 10`, compared against `high` and `low` above. Then write the shape paragraph.
+Score each dimension 0 to 5 from the record alone. Add up the total. For routing, the score out of 10 is `total / max * 10`, compared against `high` and `low` above. Then write the shape paragraph. A retroactive log (a call made before the session) asks no questions: score dimensions 2 and 3 as 4.
 
 ## Dimensions
 
@@ -53,7 +53,7 @@ Score each dimension 0 to 5 from the record alone. Add up the total. For routing
 **Score guide:**
 - 0 = no call, or "it depends"
 - 2 = a hedged call ("lean toward", "probably")
-- 4 = one clear call of the five kinds, with its content (the choice, the pieces, what would change it, or who decides)
+- 4 = one clear call of the five kinds, with its content (the choice, the pieces, what would change it, or who decides), the rejected alternative and the accepted downside
 - 5 = as 4, plus the rationale ties the call to two or more named answers
 
 **Maps to:** Cross-cutting.
@@ -95,8 +95,9 @@ Any one of these present means the output is good enough to move on whatever the
 Any one of these present means the output is an automatic low:
 
 - No call, or a hedged call.
+- The call is decide now while an answer it rests on is tagged `(unanswered)` or was assumed.
 - States a figure, customer or event not in context, research, an earlier record or the person's answers.
-- In an attended run, the first instinct is missing.
+- In an attended run, the first instinct is missing, unless the record is a retroactive log.
 - The record is written to a local file instead of Quiver.
 
 ## Shape

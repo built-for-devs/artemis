@@ -26,13 +26,13 @@ The skeleton every decision record fills. Each section has four parts: **Purpose
 - **Purpose:** shows which load-bearing questions were applied and what the person actually said.
 - **Length:** 150 to 500 words (six to eight questions).
 - **Structure:** one line naming the questions picked and why (the triage), then for each question `### <the question text>` and the answer. Q9 (first instinct) comes first among the answers.
-- **Voice notes:** the heading is the question text, not "Q3". Answers are verbatim from the person, not paraphrased. In an unattended run, an answer not given is marked "assumed: <the reading>", never invented.
+- **Voice notes:** the heading is the question text, not "Q3". Answers are verbatim from the person, not paraphrased. An answer still vague after two pushes is kept word for word and tagged `(unanswered)`. A retroactive log has one line here: "none, logged retroactively". In an unattended run, an answer not given is marked "assumed: <the reading>", never invented.
 
 ## Decision
 
 - **Purpose:** the call, impossible to misread.
-- **Length:** 5 to 30 words.
-- **Structure:** one bold line: the call, which is one of decide now (with the choice), decide smaller (with the pieces), wait (with what would change the answer), don't decide, or wrong person (with who).
+- **Length:** 25 to 100 words.
+- **Structure:** one bold line: the call, which is one of decide now (with the choice), decide smaller (with the pieces and the pass or fail bar), wait (with what would change the answer), don't decide, or wrong person (with who). A call made before the session reads "Logged retroactively: <the call>". Then `**Rejected alternative:**` (the smart option not chosen), `**Accepted downside:**` (the cost the person signed up for) and, only when the call changed, `**Revised from:**` (the earlier call and what changed it).
 - **Voice notes:** no "lean toward", "probably" or "maybe". When the call differs from the first instinct, the rationale says why.
 
 ## Rationale
@@ -40,7 +40,14 @@ The skeleton every decision record fills. Each section has four parts: **Purpose
 - **Purpose:** the reasoning a person checks at the revisit.
 - **Length:** 40 to 100 words.
 - **Structure:** two or three sentences synthesizing the answers, naming the questions that carried the call.
-- **Voice notes:** ties back to the answers above; introduces no new facts.
+- **Voice notes:** ties back to the answers above; introduces no new facts. An `(unanswered)` answer is quoted, never upgraded ("should be fine" is not "low risk"). When there are weak spots, ends with "(N weak spots)".
+
+## Weak spots
+
+- **Purpose:** the reader sees which parts of the call rest on a hope.
+- **Length:** 1 to 80 words.
+- **Structure:** a list of the answers tagged `(unanswered)`, assumed or unsure, word for word, or "none".
+- **Voice notes:** quotes only, no commentary.
 
 ## Expected outcome
 

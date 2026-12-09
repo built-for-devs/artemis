@@ -28,7 +28,7 @@ Contract: `artemis-reads: "audience, proof"`, `artemis-pulls: "research"`, `arte
 
 (file contents follow in fences)
 
-## 5. Checks
+## 6. Checks
 
 | Check | Result |
 |---|---|
@@ -36,7 +36,7 @@ Contract: `artemis-reads: "audience, proof"`, `artemis-pulls: "research"`, `arte
 | `npm run catalog` | not run: the custom layer has no catalog doc |
 | `artemis eval sdk-gap-review` | 3 of 3 cases passed |
 
-## 6. Memory and context
+## 7. Memory and context
 
 - `remember("Lanternfish SDK reviews cover Python, Go and Node", scope: "me")` was declined: it is a fact about the product, so a context proposal adds "SDKs: Python, Go, Node" to `proofPoints` instead.
 

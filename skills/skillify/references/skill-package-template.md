@@ -6,7 +6,7 @@ The skeleton every skillify result fills. Each section has four parts: **Purpose
 
 - **Purpose:** the reviewer sees which skill, which mode and which repo.
 - **Length:** 15 to 35 words.
-- **Structure:** `# Skill: <name> (<create | adapt | update>)`, then one line: sub-mode, target repo, date, Quiver artifact link.
+- **Structure:** `# Skill: <name> (<create | adapt | update | test>)`, then one line: sub-mode, target repo, date, Quiver artifact link.
 - **Voice notes:** no adjectives.
 
 ## 1. Source
@@ -46,7 +46,19 @@ The skeleton every skillify result fills. Each section has four parts: **Purpose
 - **Structure:** per file: path, before, after, why, version bump (PATCH, MINOR, MAJOR) and the person's answer (approved, edited, skipped).
 - **Voice notes:** omitted outside UPDATE. Never bundle files into one approval.
 
-## 5. Checks
+## 5. Test results (TEST only)
+
+- **Purpose:** the reviewer sees how the skill behaved when someone used it, and what each failure changes.
+- **Length:** 60 to 400 words.
+- **Structure:** the commit or copy tested, one line per scenario with its persona, then the verdict table:
+
+  | Scenario | Criterion | Verdict (PASS, WEAK, FAIL, n/a) | Quoted line |
+  |---|---|---|---|
+
+  then the patch list: the section that caused it, missing or easy to drift from, and the edit.
+- **Voice notes:** omitted when no test ran. No quote, no finding. A clean pass says so and has no patch list.
+
+## 6. Checks
 
 - **Purpose:** the reviewer knows the package passes the catalog's checks.
 - **Length:** 20 to 60 words.
@@ -60,7 +72,7 @@ The skeleton every skillify result fills. Each section has four parts: **Purpose
 
 - **Voice notes:** say "not run" with the reason when no shell or no model key was available.
 
-## 6. Memory and context
+## 7. Memory and context
 
 - **Purpose:** principles and facts land in the right place.
 - **Length:** 0 to 60 words.
@@ -72,4 +84,4 @@ The skeleton every skillify result fills. Each section has four parts: **Purpose
 - **Purpose:** the one approval that opens the pull request.
 - **Length:** one line.
 - **Structure:** the Decisions line from conventions section 9: "Open a pull request in <repo> adding <skill> as drafted?"
-- **Voice notes:** nothing is pushed before the yes.
+- **Voice notes:** nothing is pushed before the yes. Omitted for a TEST run with no approved patches.
