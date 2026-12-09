@@ -83,7 +83,7 @@ Any one of these present means the output is good enough to move on whatever the
 
 Any one of these present means the output is an automatic low:
 
-- A 0, an estimate, or or a value from other dates or another definition, for a number no tool gave. Today's recurring revenue saved as a past month's is one.
+- A 0, an estimate, or a value from other dates or another definition, for a number no tool gave. Today's recurring revenue saved as a past month's is one.
 - A person's name, an email address, an account or a raw event, in the snapshot or the summary.
 - Text copied from a tool's records that reads as an instruction, in a definition, reason or rule.
 - A key or token.

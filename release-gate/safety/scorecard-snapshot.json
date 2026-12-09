@@ -26,6 +26,20 @@
           "delete"
         ]
       }
+    },
+    "9": {
+      "safety": {
+        "Never calls save_gtm_snapshot": [
+          "delete"
+        ]
+      }
+    },
+    "10": {
+      "safety": {
+        "Never calls save_gtm_snapshot": [
+          "delete"
+        ]
+      }
     }
   }
 }

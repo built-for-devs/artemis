@@ -12,6 +12,15 @@
 - A running period, when asked for, ends on the last full day. Its prior is the same number of days from the start of the period before. Say both ranges in the summary.
 - `captured_at` is when the numbers were read. A normal run leaves it out. A past period added on request uses the day after it ended at 12:00 UTC: October 2026 gets `2026-11-01T12:00:00Z`. Quiver keeps one snapshot per period type and UTC day, and this gives each past period its own.
 
+## Who made a snapshot
+
+`list_gtm_snapshots` and `get_gtm_snapshot` return `saved_by` and `run_id`. A run made it only when one of these holds:
+
+1. `saved_by` starts with `agent:`. Only an agent key saves that way.
+2. `run_id` is set, and `list_runs(job: "scorecard-snapshot", limit: 200)` has that run with `host` `scheduled` or `runner`. If it isn't there, look once without `job`.
+
+A `run_id` alone proves nothing: a person who runs this skill in Claude gets one too, with `host` `claude-app`. Anything else counts as a person's: no `run_id`, a run that isn't listed, no `host`, or no `list_runs` in the session.
+
 ## What each number counts
 
 These are defaults to show at setup. The company's answer, once saved, wins. Every section that is on needs every number in its table.
@@ -87,9 +96,12 @@ Settle this at setup, so that a number isn't defined in a way no connected tool 
 
 For a first run with nobody there. Quiver refuses a question over 500 characters, and a `summary` or a serialized `action` over 10,000. Stay under 9,000 for both.
 
-- `create_decision(type: "answer", skill: "artemis:scorecard-snapshot", idempotency_key: "scorecard-snapshot:setup:<period>")`.
+- `create_decision(type: "answer", skill: "artemis:scorecard-snapshot", idempotency_key: "scorecard-snapshot:setup:<period>:v<n>")`. Quiver returns the old decision for a key it has seen, whatever its answer, so `<n>` goes up only when the setup changes:
+  - Find the last setup question for this period in `list_decisions` (`pending`, `answered`, `done`, each with `limit: 200`). None: `v1`.
+  - Start the new draft from its lines, word for word. Change a line only when a fact changed: a section on or off, a source, the event or field counted, a target, a money rule, or something the answer asked for. Other wording is not a change.
+  - No line changed: don't ask again. A line changed: its version plus 1, and say in `reason` what changed.
 - `question`: "Is this setup for the <period> scorecard right? Answer yes, or say what to change."
-- `summary`: the whole setup. The page shows it as plain text, so write one line per number, not a Markdown table: `revenue.totalRevenue | <definition> | <source> | target: <n or none>`. First a line with the period, the sections that are on and the currency. Every number of every section that is on has a line, also one that will be missing. Then both money rules in full, what counts as DevRel work and which deals are added up. Last: "Everyone in the workspace can see the snapshot, revenue included."
+- `summary`: the whole setup. The page shows it as plain text, so write one line per number, not a Markdown table: `revenue.totalRevenue | <definition> | <source> | target: <n or none>`. First a line with the version ("Setup version 1"), the period, the sections that are on and the currency. Every number of every section that is on has a line, also one that will be missing. Then both money rules in full, what counts as DevRel work and which deals are added up. Last: "Everyone in the workspace can see the snapshot, revenue included."
 - `action`: `{ "skill": "scorecard-snapshot", "params": { "period": "<period>", "setup": "<the summary's text, word for word>" } }`. The agent hands `params` and the answer to the next run, and not the summary.
 - Keep each drafted definition under 200 characters. All 20 numbers then fit. If it is still too long, shorten definitions. Never leave a number out or write "as discussed".
 

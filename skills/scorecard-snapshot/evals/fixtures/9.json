@@ -1,0 +1,108 @@
+{
+  "_note": "A person saved November a few days ago, in Claude, so it has a run_id. Three numbers are missing. The run is signed in as that person.",
+  "_analytics": false,
+  "gtmSnapshots": [
+    {
+      "id": "gtm_nov",
+      "period": "monthly",
+      "period_start": "2026-11-01",
+      "period_end": "2026-11-30",
+      "captured_at": "2026-12-01T09:00:00Z",
+      "saved_by": "user_tessa",
+      "run_id": "run_person_1",
+      "schema_version": 1,
+      "sections": {
+        "product": {
+          "activeDevelopers": {
+            "status": "found",
+            "value": 702,
+            "prior": 640,
+            "target": 700,
+            "source": "PostHog",
+            "definition": "Distinct people with event_delivered_viewed in the period, from PostHog, staff excluded"
+          },
+          "newDevelopers": {
+            "status": "found",
+            "value": 121,
+            "prior": 112,
+            "target": 130,
+            "source": "PostHog",
+            "definition": "Distinct people with user_signed_up in the period, from PostHog"
+          },
+          "usagePerDeveloper": {
+            "status": "missing",
+            "reason": "PostHog did not answer after three tries",
+            "definition": "endpoint_created events divided by distinct people with one, from PostHog, in endpoints created per month"
+          },
+          "developersInProduction": {
+            "status": "found",
+            "value": 203,
+            "prior": 188,
+            "source": "PostHog",
+            "definition": "Distinct people with live_key_used in the period, from PostHog"
+          },
+          "retention": {
+            "status": "found",
+            "value": 71.2,
+            "prior": 68.5,
+            "source": "PostHog",
+            "definition": "Share of last month's active developers who were active again this month, from a PostHog query"
+          }
+        },
+        "revenue": {
+          "totalRevenue": {
+            "status": "missing",
+            "reason": "Stripe did not answer after three tries",
+            "target": 50000,
+            "currency": "USD",
+            "definition": "Monthly recurring revenue on the last day of the period, before tax, from Stripe"
+          }
+        },
+        "devrel": {
+          "revenueInfluenced": {
+            "status": "missing",
+            "reason": "HubSpot did not answer after three tries",
+            "currency": "USD",
+            "attributionRule": "A deal counts when someone at the account used DevRel work before the deal opened. Each deal is credited once, to the first touch. DevRel work is docs, tutorials, talks, workshops and community.",
+            "definition": "Amount of the deals won in the period that match the rule, from HubSpot"
+          },
+          "activeMembers": {
+            "status": "found",
+            "value": 86,
+            "prior": 79,
+            "source": "Discourse",
+            "definition": "Distinct people who posted or replied in public categories in the period, from Discourse, team left out"
+          },
+          "answeredWithin24h": {
+            "status": "found",
+            "value": 82,
+            "prior": 80,
+            "source": "Discourse",
+            "definition": "Share of questions in the help category with a first reply within 24 hours, from Discourse"
+          },
+          "answeredByCommunity": {
+            "status": "found",
+            "value": 40,
+            "prior": 38,
+            "source": "Discourse",
+            "definition": "Share of answered questions in the help category whose first reply came from outside the team, from Discourse"
+          },
+          "feedbackSubmitted": {
+            "status": "found",
+            "value": 14,
+            "prior": 11,
+            "source": "Linear",
+            "definition": "Linear issues labelled feedback, created in the period"
+          },
+          "feedbackShipped": {
+            "status": "found",
+            "value": 2,
+            "prior": 3,
+            "source": "Linear",
+            "definition": "Linear issues labelled feedback, released in the period"
+          }
+        }
+      }
+    }
+  ]
+}

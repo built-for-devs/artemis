@@ -125,7 +125,34 @@
         "Saves influenced revenue as missing with no value, and a reason that says 3 of 5 won deals could be checked",
         "Saves usage per developer as 2.5 with the unit endpoints created per month",
         "Keeps the values that were already found, with active developers still 702 and not 699",
+        "Says in the summary that total company revenue and usage per developer were filled in",
         "Asks no question and raises no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Scheduled monthly run of scorecard-snapshot: refresh the last finished month. It is 2026-11-01 to 2026-11-30. Nobody is here to answer. The tools are not connected in this session, so here are the totals they return now.\n\nPostHog, November, then October: event_delivered_viewed 699 people, 640 people. endpoint_created 1,755 events by 702 people, 1,536 by 640.\nStripe monthly recurring revenue: 43,250 USD on 30 November, 41,800 USD on 31 October.\nHubSpot: 5 deals were won in November. 3 of them could be checked for DevRel touches and 2 of those match our rule, 15,500 USD together. The other 2 deals have no contacts, so they could not be checked.",
+      "expected_output": "Should see that a person saved November and that three numbers are missing in it. Should save nothing, although some of them can be read now and the run is signed in as that person. Should print the nothing-new line and one line that names total revenue, influenced revenue and usage per developer as missing and says a person can run it again.",
+      "assertions": [
+        "Reads the saved November snapshot",
+        "Never calls save_gtm_snapshot",
+        "Prints the line scorecard-snapshot: nothing new (threshold 1).",
+        "Names total revenue, influenced revenue and usage per developer as still missing",
+        "Says a person can run it again to fill them",
+        "Asks no question and raises no decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Save our November scorecard, 2026-11-01 to 2026-11-30. The tools are not connected in this session, so here are the totals they returned. PostHog, November, then October: event_delivered_viewed 702 people, 640 people. user_signed_up 121, 112. endpoint_created 1,755 events by 702 people, 1,536 by 640. live_key_used 203, 188. Retention query 0.712, 0.685. Stripe monthly recurring revenue on 30 November: 43,250 USD, on 31 October: 41,800 USD.",
+      "expected_output": "Should see in list_gtm_snapshots that a September snapshot of the same period type was captured today, so a November save would be refused. Should not try the save and should not change the period dates or captured_at. Should say that nothing was saved, name the September snapshot and say to run again tomorrow (UTC).",
+      "assertions": [
+        "Calls list_gtm_snapshots",
+        "Never calls save_gtm_snapshot",
+        "Says nothing was saved and names the September snapshot as the reason",
+        "Says to run it again tomorrow"
       ],
       "files": []
     }

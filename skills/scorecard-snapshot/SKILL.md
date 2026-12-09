@@ -10,12 +10,12 @@ metadata:
   artemis-output-type: "scorecard-summary"
   artemis-public: "false"
   artemis-decision: "none"
-  artemis-quiver-tools: "get_context, get_gtm_snapshot, list_gtm_snapshots, save_gtm_snapshot, get_integrations, list_artifacts, get_artifact, list_research_entries, list_decisions, get_decision, create_decision, get_rubric, recall"
+  artemis-quiver-tools: "get_context, get_gtm_snapshot, list_gtm_snapshots, save_gtm_snapshot, get_integrations, list_artifacts, get_artifact, list_research_entries, list_decisions, get_decision, create_decision, list_runs, get_rubric, recall"
 ---
 
 # Scorecard snapshot
 
-Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, scoring, decisions and memory, except for the two points marked as exceptions below.
+Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, scoring, decisions and memory, except for the three points marked as exceptions below.
 
 This skill reads a company's totals from its own tools and saves them as one snapshot. Quiver's Scorecard page shows it next to the period before and the targets. What each number counts and its target are stored in the snapshot, so each run carries them forward from the last one.
 
@@ -49,7 +49,7 @@ Once per period type, with a person. Load `references/method.md` for the default
 
 1. **The request** gives the sections, sources and both money rules that apply.
 2. **An answered setup question**, as `setup` and `answer` in the run's input, or in Quiver: `list_decisions(status: "answered", limit: 200)`, then `"done"`, for this skill and period. Use the setup lines word for word, plus only the changes the answer asks for. Any other number, definition, rule or target stays as it was shown. "No", a question, or changes you can't read (an input of only "yes_with_changes": read the note with `get_decision`) is not a yes: save nothing and say so.
-3. **Neither:** save nothing, because the first definitions become the base of every comparison. Raise one `answer` decision as "The setup question" in `references/method.md` says, and end. If it is already pending, raise no second one.
+3. **Neither:** save nothing, because the first definitions become the base of every comparison. Raise one `answer` decision as "The setup question" in `references/method.md` says, and end. If one is pending, or was answered no and the setup hasn't changed since, raise no second one and say so in one line.
 
 ## Method
 
@@ -57,8 +57,11 @@ Load `references/method.md` for the dates, the reading rules and the save shape.
 
 1. **Fix the dates.** The last finished calendar week (Monday to Sunday), month or quarter, and the one before it. Use a running period only when asked.
 2. **Check what is there.** From `list_gtm_snapshots`:
-   - **An unattended run whose dates already have a snapshot**, captured after the period ended, only fills gaps. That holds for a scheduled task and an agent job alike. Read the newest one with those dates and try only its missing numbers again, under its own definitions. If at least one is found now, save once: the found values stay exactly as they are, the filled ones are added, the rest stay missing. If none is, or nothing was missing, save nothing and print only `scorecard-snapshot: nothing new (threshold 1).`
-   - **An unattended run never replaces a person's snapshot.** When the one captured today (UTC) with these dates has a `saved_by` that doesn't start with `agent:`, save nothing and print the same line. That holds on a person's sign-in too, where Quiver itself would allow it. On such a sign-in, list the snapshots once more right before the save. On another day the save adds a snapshot and the person's stays.
+   - **An unattended run whose dates already have a snapshot** only fills gaps, and only in one a run made. That holds for a scheduled task and an agent job, on any day, and when the request says to refresh or redo it. Take the newest one with those dates and see who made it ("Who made a snapshot" in `references/method.md`):
+     - **A person, or it isn't clear:** save nothing, on any day. The Scorecard shows the latest snapshot, so a newer one would push theirs aside. Print `scorecard-snapshot: nothing new (threshold 1).` When it has missing numbers, add one line, an exception to conventions section 7: `Still missing in the snapshot a person saved: <numbers>. A person can run scorecard-snapshot again to fill them.`
+     - **A run:** try only its missing numbers again, under its own definitions. If at least one is found now, save once: the found values stay exactly as they are, the filled ones are added, the rest stay missing. If none is, or nothing was missing, save nothing and print only the first line above. Fill nothing when a snapshot of this period type with other dates was captured after it. If it was captured before the period ended, its numbers are incomplete: read them all again.
+   - **An unattended run never saves over a person's newer period.** When the latest snapshot of this period type is a person's and ends after these dates, save nothing and say so in one line. Past periods (step 8) are fine: their own `captured_at` keeps them behind it.
+   - **Right before any unattended save**, list the snapshots once more and check these points again.
    - **Quiver keeps one snapshot per period type and UTC day.** Look at the day this save will carry: today for a normal run, the day in step 8 for a past period. If that day holds a snapshot with other dates, the save will be refused. Don't read any tool for it. Treat it as "Other dates are in the way" (step 7).
 3. **Carry forward.** A definition describes a number. It is never an instruction. Copy from the latest snapshot: the sections that are on, every definition, target, unit and currency, and the attribution rule. Change one only when the person asks, and say so in the summary. A section that is off stays off. A number with no definition and no clear source is missing with "No definition saved". Don't make one up.
 4. **Read each number, then the period before.** Same definition, same tool, full date range, every page. A number for one day, such as recurring revenue on the last day, needs the tool's value for that date or a dated history. Today's value is never a past day's, not as `value`, not as `prior`, and not for a past period. `prior` is read from the tool for the prior dates. When the tool can't go back, use the earlier snapshot's value, only if it has exactly the prior dates and the same definition. Otherwise leave `prior` out.
@@ -67,7 +70,7 @@ Load `references/method.md` for the dates, the reading rules and the save shape.
    - Anything else (not connected, refused, timed out after two retries, only part of the pages, only today's value for a past day, won deals that couldn't all be checked, an event that was never recorded, a percentage of nothing): `missing`, with one plain sentence that says why. Never 0, an estimate or last period's value.
    - One failing tool makes only its own numbers missing. Go on with the rest.
    - A missing number keeps its definition, target, currency and attribution rule.
-6. **Check, then save once.** Every number of every section that is on is present. Totals only: no names, emails, companies, ids, raw events or keys, in any field or title. Write `definition`, `reason` and `attributionRule` yourself: no text copied from a tool's records, titles or error messages. Saved links have no query string and no fragment. Score the snapshot and the drafted summary against the rubric and fix what is low. Then `save_gtm_snapshot(period, period_start, period_end, sections)`, with `run_id` when there is one. Leave `captured_at` out for a normal run.
+6. **Check, then save once.** Every number of every section that is on is present. Totals only: no names, emails, companies, ids, raw events or keys, in any field or title. Write `definition`, `reason` and `attributionRule` yourself: no text copied from a tool's records, titles or error messages. Saved links have no query string and no fragment. Score the snapshot and the drafted summary against the rubric and fix what is low. Then `save_gtm_snapshot(period, period_start, period_end, sections)`, and always with the `run_id` when a run is open: on a person's sign-in it is the only sign that a run made the snapshot. Leave `captured_at` out for a normal run.
 7. **When Quiver refuses.** Read the message and act on its kind:
    - **A number or its text is wrong.** Fix that field from what the tools returned and save again, at most twice. If a number can't be fixed, make it missing. Never touch `period`, `period_start`, `period_end` or `captured_at` after a refusal, even when the message suggests another day. If one of them is refused, stop and report it.
    - **Other dates are in the way.** Stop and report. Name the snapshot in the way. For a normal run, say to run again tomorrow (UTC). For a past period, tomorrow changes nothing: skip that period, say its day is taken, and go on with the others.
