@@ -93,6 +93,16 @@ describe("fake Scorecard tools", () => {
     expect(warned.warnings).toEqual([expect.stringContaining("save again with 37.5")]);
   });
 
+  const sales = (over: Row = {}): Row => ({ accountsWithSignals: gone, pipeline: gone, winRate: gone, timeToClose: gone, ...over });
+  const dollars = { status: "found", value: 10, currency: "USD", source: "Stripe", definition: "From the report" };
+
+  it("takes sales, and the optional revenue numbers", async () => {
+    const sections = { sales: sales({ pipeline: dollars, winRate: { status: "found", value: 0.3, source: "HubSpot" } }), revenue: { ...revenue(), churnedRevenue: dollars, acquisitionCost: gone } };
+    const saved = JSON.parse((await fake().callTool("save_gtm_snapshot", november({ sections }))).text);
+    expect(saved.sections_on).toEqual(["sales", "revenue"]);
+    expect(saved.warnings).toEqual([expect.stringMatching(/^sales\.winRate\.value .*save again with 30/)]);
+  });
+
   it("says who ran each run, a person when it isn't recorded", async () => {
     const run = (id: string, host?: string): Row => ({ id, job: "scorecard-snapshot", status: "done", started_at: NOW.toISOString(), lock_until: NOW.toISOString(), ...(host ? { host } : {}) });
     const listed = JSON.parse((await fake({ runs: [run("a", "scheduled"), run("b")] }).callTool("list_runs", { job: "scorecard-snapshot" })).text) as Row;
@@ -104,6 +114,10 @@ describe("fake Scorecard tools", () => {
     ["channels that add up to more than the signups", november({ sections: { marketing: marketing({ signups: signups(10, ["Docs", 6], ["Search", 5]) }) } })],
     ["a channel listed twice", november({ sections: { marketing: marketing({ signups: signups(10, ["Docs", 1], ["docs", 1]) }) } })],
     ["marketing without all its numbers", november({ sections: { marketing: { signups: signups(10) } } })],
+    ["sales without all its numbers", november({ sections: { sales: { winRate: gone } } })],
+    ["pipeline without a definition", november({ sections: { sales: sales({ pipeline: { ...dollars, definition: undefined } }) } })],
+    ["churn below 0", november({ sections: { revenue: { ...revenue(), churnedRevenue: { ...dollars, value: -10 } } } })],
+    ["new revenue without the total", november({ sections: { revenue: { newRevenue: dollars } } })],
     ["a value on a missing number", november({ sections: { revenue: { totalRevenue: { status: "missing", reason: "No tool", value: 0 } } } })],
     ["null for a number", november({ sections: { revenue: revenue({ value: null }) } })],
     ["revenue without a definition", november({ sections: { revenue: revenue({ definition: undefined }) } })],

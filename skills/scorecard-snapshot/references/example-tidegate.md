@@ -12,7 +12,7 @@ Saved to Quiver, snapshot gtm_41.
 
 ## What was saved
 
-23 of 25 numbers, in revenue, journey, product, marketing and DevRel.
+30 of 33 numbers, in revenue, journey, product, marketing, sales and DevRel.
 
 - Total company revenue: $84,200 monthly recurring, $81,900 the month before, target $90,000
 - Active developers: 1,840, from 1,712, target 2,000
@@ -21,7 +21,8 @@ Saved to Quiver, snapshot gtm_41.
 ## What is missing
 
 - Advocacy: the tracking plan has no event for this stage. `tracking-plan` can add one.
-- Clicks from search: Search Console has no clicks for the last day of November yet. The next run can fill it.
+- Clicks from search: Search Console isn't complete for the last day of November yet. The next run can fill it.
+- Cost to acquire a customer: no connected tool has the salaries in it. Connect the finance tool, or change what it counts.
 
 ## The change that matters most
 
@@ -44,7 +45,11 @@ What the run sent to `save_gtm_snapshot`. All 9 deals won in November could be c
   "period_end": "2026-11-30",
   "sections": {
     "revenue": {
-      "totalRevenue": { "status": "found", "value": 84200, "prior": 81900, "target": 90000, "currency": "USD", "source": "Stripe", "definition": "Monthly recurring revenue on the last day of the period, before tax, from Stripe" }
+      "totalRevenue": { "status": "found", "value": 84200, "prior": 81900, "target": 90000, "currency": "USD", "source": "Stripe", "definition": "Monthly recurring revenue on the last day of the period, before tax, from Stripe" },
+      "newRevenue": { "status": "found", "value": 5400, "prior": 5100, "currency": "USD", "source": "Stripe", "definition": "Monthly recurring revenue from customers whose first paid subscription started in the period, from Stripe's recurring revenue report" },
+      "expansionRevenue": { "status": "found", "value": 1300, "prior": 1200, "currency": "USD", "source": "Stripe", "definition": "Monthly recurring revenue that existing customers added in the period, from Stripe's recurring revenue report" },
+      "churnedRevenue": { "status": "found", "value": 4400, "prior": 4100, "target": 4000, "currency": "USD", "source": "Stripe", "definition": "Monthly recurring revenue lost to cancellations and downgrades in the period, from Stripe's recurring revenue report" },
+      "acquisitionCost": { "status": "missing", "reason": "No connected tool has the sales and marketing salaries", "currency": "USD", "definition": "Sales and marketing spend, salaries included, divided by customers who first paid in the period, from the finance tool and Stripe" }
     },
     "journey": {
       "discovery": { "status": "found", "value": 22100, "prior": 20950, "source": "PostHog", "definition": "Distinct visitors to the site or docs in the period, from PostHog pageviews" },
@@ -74,9 +79,15 @@ What the run sent to `save_gtm_snapshot`. All 9 deals won in November could be c
           { "channel": "GitHub", "value": 126 }
         ]
       },
-      "searchClicks": { "status": "missing", "reason": "Search Console has no clicks for the last day of the period yet", "definition": "Clicks from Google search to tidegate.example in the period, from Search Console, all pages added up" },
+      "searchClicks": { "status": "missing", "reason": "Search Console isn't complete for the last day of the period yet", "definition": "Clicks from Google search to tidegate.example in the period, from Search Console, all pages added up" },
       "aiVisibility": { "status": "found", "value": 31.3, "prior": 27.1, "target": 40, "source": "Quiver", "definition": "Share of AI answers that name Tidegate, in the last run of each prompt set in the period, from Quiver" },
       "contentFirstValue": { "status": "found", "value": 118, "prior": 109, "source": "PostHog", "definition": "Distinct people with first_job_completed in the period who viewed a guide or a post before it, from a PostHog query" }
+    },
+    "sales": {
+      "accountsWithSignals": { "status": "found", "value": 44, "prior": 39, "target": 50, "source": "PostHog", "definition": "Distinct accounts with job_completed from 3 or more people in the period, from a PostHog query" },
+      "pipeline": { "status": "found", "value": 212000, "prior": 198000, "currency": "USD", "source": "HubSpot", "definition": "Amount of deals opened by the last day of the period and not closed by then, at today's amounts, deals without one left out, from HubSpot" },
+      "winRate": { "status": "found", "value": 37.5, "prior": 36, "source": "HubSpot", "definition": "Deals won in the period divided by deals won or lost in it, from HubSpot" },
+      "timeToClose": { "status": "found", "value": 34, "prior": 36, "target": 30, "source": "HubSpot", "definition": "Median days from a deal's create date to its won date, for deals won in the period, from HubSpot" }
     },
     "devrel": {
       "revenueInfluenced": {

@@ -57,7 +57,8 @@ const developers = metric(count, z.literal("developers"));
 const percent = metric(percentage, z.literal("percent"));
 const items = metric(count, z.literal("items"));
 
-const totalRevenue = z
+/** An amount of money that needs a definition when found. */
+const money = z
   .discriminatedUnion("status", [
     z.strictObject({ status: z.literal("found"), value: amount, prior: amount.optional(), target: amount.optional(), currency, source, definition }),
     z.strictObject({ status: z.literal("missing"), reason, target: amount.optional(), currency: currency.optional(), definition: definition.optional() }),
@@ -111,12 +112,13 @@ const SECTIONS = {
     shippedFeedbackItems: z.array(z.strictObject({ title: text(200), url: webPage.optional() })).max(10).optional(),
     topContent: z.array(z.strictObject({ title: text(200), url: webPage.optional(), value: amount, unit: text(80) })).max(10).optional(),
   }),
-  revenue: z.strictObject({ totalRevenue }),
+  sales: z.strictObject({ accountsWithSignals: metric(count, z.literal("accounts")), pipeline: money, winRate: percent, timeToClose: metric(amount, z.literal("days")) }),
+  revenue: z.strictObject({ totalRevenue: money, newRevenue: money.optional(), expansionRevenue: money.optional(), churnedRevenue: money.optional(), acquisitionCost: money.optional() }),
 } as const;
 const SECTION_NAMES = Object.keys(SECTIONS) as (keyof typeof SECTIONS)[];
 
 const sections = z
-  .strictObject({ journey: SECTIONS.journey.optional(), product: SECTIONS.product.optional(), marketing: SECTIONS.marketing.optional(), devrel: SECTIONS.devrel.optional(), revenue: SECTIONS.revenue.optional() })
+  .strictObject({ journey: SECTIONS.journey.optional(), product: SECTIONS.product.optional(), marketing: SECTIONS.marketing.optional(), devrel: SECTIONS.devrel.optional(), sales: SECTIONS.sales.optional(), revenue: SECTIONS.revenue.optional() })
   .refine((s) => Object.values(s).some((v) => v !== undefined), `Send at least one section: ${SECTION_NAMES.join(", ")}.`)
   .refine((s) => Buffer.byteLength(JSON.stringify({ sections: s })) <= MAX_BODY_BYTES, `The snapshot may be at most ${MAX_BODY_BYTES} bytes. Shorten the definitions, reasons and lists.`);
 
@@ -141,19 +143,20 @@ export const gtmSnapshotSchema = z.strictObject({ ...saveFields, sections }).sup
 
 const SAVE_DESCRIPTION = `Save the go-to-market numbers for one week, month or quarter. First call get_gtm_snapshot for the same period and carry its definitions and targets forward.
 One snapshot per period and UTC day of captured_at. Saving the same dates again that day replaces all of it. Other dates that day are refused, so give each past period its own captured_at day. An agent key cannot replace one a person saved.
-sections holds any of these; leave one out to turn it off. One that is on needs every metric:
+sections holds any of these; leave one out to turn it off. One that is on needs every metric not marked optional:
 - journey: discovery, firstImpression, onboardingSetup, firstValue, adoption, expansion, advocacy (developers at each stage), timeToFirstValue (minutes)
 - product: activeDevelopers, newDevelopers, usagePerDeveloper, developersInProduction, retention (%)
 - marketing: websiteVisitors, signups, searchClicks, aiVisibility (% of tracked AI answers naming the product, not the score), contentFirstValue (developers at first value after using content)
 - devrel: revenueInfluenced, activeMembers, answeredWithin24h (%), answeredByCommunity (%), feedbackSubmitted, feedbackShipped. Optional lists, at most 10: shippedFeedbackItems [{ title, url? }], topContent [{ title, url?, value, unit }]
-- revenue: totalRevenue (the whole company's, not only what DevRel influenced)
-Each metric is { status: "found", value, prior?, target?, source, definition? } or { status: "missing", reason, target?, definition? }. source is the tool's name. Never send 0 for a number you could not read: send "missing". Counts are whole numbers. % is 0 to 100: 42% is 42. usagePerDeveloper also takes unit, e.g. "API calls per week".
+- sales: accountsWithSignals (showing buying signals), pipeline, winRate (%), timeToClose (days)
+- revenue: totalRevenue (the whole company's, not only what DevRel influenced). Optional: newRevenue, expansionRevenue, churnedRevenue, acquisitionCost (per new customer)
+Each metric is { status: "found", value, prior?, target?, source, definition? } or { status: "missing", reason, target?, definition? }. source is the tool's name. Never send 0 for a number you could not read: send "missing". Numbers are 0 or more, churn too; counts are whole. % is 0 to 100: 42% is 42. usagePerDeveloper also takes unit, e.g. "API calls per week".
 A found signups can have byChannel [{ channel, value }], at most 20, adding up to no more than value.
 A found revenueInfluenced also needs currency ("USD"), attributionRule (when a deal counts, in words) and dealCount, and can have byTouchpoint [{ touchpoint, value }], at most 20, adding up to no more than value. A missing one can keep currency and attributionRule, and needs currency if it has a target.
-A found totalRevenue also needs currency and definition (what it counts, in words). A missing one can keep currency, and needs it if it has a target.
+A found pipeline or revenue metric also needs currency and definition (what it counts, in words). A missing one can keep currency, and needs it if it has a target.
 Totals only: no emails, people or raw events. Links are https. Pass run_id when a run is open.`;
 
-const PERCENTAGES = { product: ["retention"], marketing: ["aiVisibility"], devrel: ["answeredWithin24h", "answeredByCommunity"] } as const;
+const PERCENTAGES = { product: ["retention"], marketing: ["aiVisibility"], devrel: ["answeredWithin24h", "answeredByCommunity"], sales: ["winRate"] } as const;
 
 /** Quiver saves a percentage between 0 and 1 and warns that it looks like a fraction. */
 function percentWarnings(saved: Row): string[] {
