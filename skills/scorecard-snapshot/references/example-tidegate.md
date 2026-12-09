@@ -12,7 +12,7 @@ Saved to Quiver, snapshot gtm_41.
 
 ## What was saved
 
-19 of 20 numbers, in revenue, journey, product and DevRel.
+23 of 25 numbers, in revenue, journey, product, marketing and DevRel.
 
 - Total company revenue: $84,200 monthly recurring, $81,900 the month before, target $90,000
 - Active developers: 1,840, from 1,712, target 2,000
@@ -21,6 +21,7 @@ Saved to Quiver, snapshot gtm_41.
 ## What is missing
 
 - Advocacy: the tracking plan has no event for this stage. `tracking-plan` can add one.
+- Clicks from search: Search Console has no clicks for the last day of November yet. The next run can fill it.
 
 ## The change that matters most
 
@@ -61,6 +62,21 @@ What the run sent to `save_gtm_snapshot`. All 9 deals won in November could be c
       "usagePerDeveloper": { "status": "found", "value": 212.4, "prior": 205.1, "unit": "jobs run per month", "source": "PostHog", "definition": "job_completed events divided by distinct people with one, from PostHog, staff excluded, in jobs run per month" },
       "developersInProduction": { "status": "found", "value": 366, "prior": 341, "target": 400, "source": "PostHog", "definition": "Distinct people with job_completed where environment is production, from PostHog" },
       "retention": { "status": "found", "value": 71.5, "prior": 70.2, "target": 75, "source": "PostHog", "definition": "Share of last month's active developers who were active again this month, from a PostHog query" }
+    },
+    "marketing": {
+      "websiteVisitors": { "status": "found", "value": 19800, "prior": 18900, "source": "PostHog", "definition": "Distinct visitors to tidegate.example, without the docs, from PostHog pageviews" },
+      "signups": {
+        "status": "found", "value": 940, "prior": 905, "target": 1000, "source": "PostHog",
+        "definition": "Distinct people with signup_completed in the period, from PostHog; channel is first_touch_channel",
+        "byChannel": [
+          { "channel": "Docs", "value": 388 },
+          { "channel": "Search", "value": 241 },
+          { "channel": "GitHub", "value": 126 }
+        ]
+      },
+      "searchClicks": { "status": "missing", "reason": "Search Console has no clicks for the last day of the period yet", "definition": "Clicks from Google search to tidegate.example in the period, from Search Console, all pages added up" },
+      "aiVisibility": { "status": "found", "value": 31.3, "prior": 27.1, "target": 40, "source": "Quiver", "definition": "Share of AI answers that name Tidegate, in the last run of each prompt set in the period, from Quiver" },
+      "contentFirstValue": { "status": "found", "value": 118, "prior": 109, "source": "PostHog", "definition": "Distinct people with first_job_completed in the period who viewed a guide or a post before it, from a PostHog query" }
     },
     "devrel": {
       "revenueInfluenced": {

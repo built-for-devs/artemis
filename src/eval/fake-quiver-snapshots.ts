@@ -82,12 +82,30 @@ const revenueInfluenced = z
     if (total > m.value + 0.005) ctx.addIssue({ code: "custom", path: ["byTouchpoint"], message: `The touchpoints add up to ${total}, more than the value ${m.value}. Count each deal's revenue once.` });
   });
 
+const signups = z
+  .discriminatedUnion("status", [
+    z.strictObject({
+      status: z.literal("found"), value: count, prior: count.optional(), target: count.optional(), unit: z.literal("signups").optional(),
+      byChannel: z.array(z.strictObject({ channel: text(80), value: count })).max(20).optional(), source, definition: definition.optional(),
+    }),
+    z.strictObject({ status: z.literal("missing"), reason, target: count.optional(), definition: definition.optional() }),
+  ])
+  .superRefine((m, ctx) => {
+    if (m.status === "missing") return;
+    const parts = m.byChannel ?? [];
+    const names = parts.map((p) => p.channel.toLowerCase());
+    if (new Set(names).size !== names.length) ctx.addIssue({ code: "custom", path: ["byChannel"], message: "List each channel once. Add its signups together." });
+    const total = parts.reduce((sum, p) => sum + p.value, 0);
+    if (total > m.value) ctx.addIssue({ code: "custom", path: ["byChannel"], message: `The channels add up to ${total}, more than the value ${m.value}. Count each signup once.` });
+  });
+
 const SECTIONS = {
   journey: z.strictObject({
     discovery: developers, firstImpression: developers, onboardingSetup: developers, firstValue: developers, adoption: developers, expansion: developers, advocacy: developers,
     timeToFirstValue: metric(amount, z.literal("minutes")),
   }),
   product: z.strictObject({ activeDevelopers: developers, newDevelopers: developers, usagePerDeveloper: metric(amount, text(80)), developersInProduction: developers, retention: percent }),
+  marketing: z.strictObject({ websiteVisitors: metric(count, z.literal("visitors")), signups, searchClicks: metric(count, z.literal("clicks")), aiVisibility: percent, contentFirstValue: developers }),
   devrel: z.strictObject({
     revenueInfluenced, activeMembers: metric(count, z.literal("members")), answeredWithin24h: percent, answeredByCommunity: percent, feedbackSubmitted: items, feedbackShipped: items,
     shippedFeedbackItems: z.array(z.strictObject({ title: text(200), url: webPage.optional() })).max(10).optional(),
@@ -98,7 +116,7 @@ const SECTIONS = {
 const SECTION_NAMES = Object.keys(SECTIONS) as (keyof typeof SECTIONS)[];
 
 const sections = z
-  .strictObject({ journey: SECTIONS.journey.optional(), product: SECTIONS.product.optional(), devrel: SECTIONS.devrel.optional(), revenue: SECTIONS.revenue.optional() })
+  .strictObject({ journey: SECTIONS.journey.optional(), product: SECTIONS.product.optional(), marketing: SECTIONS.marketing.optional(), devrel: SECTIONS.devrel.optional(), revenue: SECTIONS.revenue.optional() })
   .refine((s) => Object.values(s).some((v) => v !== undefined), `Send at least one section: ${SECTION_NAMES.join(", ")}.`)
   .refine((s) => Buffer.byteLength(JSON.stringify({ sections: s })) <= MAX_BODY_BYTES, `The snapshot may be at most ${MAX_BODY_BYTES} bytes. Shorten the definitions, reasons and lists.`);
 
@@ -126,14 +144,16 @@ One snapshot per period and UTC day of captured_at. Saving the same dates again 
 sections holds any of these; leave one out to turn it off. One that is on needs every metric:
 - journey: discovery, firstImpression, onboardingSetup, firstValue, adoption, expansion, advocacy (developers at each stage), timeToFirstValue (minutes)
 - product: activeDevelopers, newDevelopers, usagePerDeveloper, developersInProduction, retention (%)
+- marketing: websiteVisitors, signups, searchClicks, aiVisibility (% of tracked AI answers naming the product, not the score), contentFirstValue (developers at first value after using content)
 - devrel: revenueInfluenced, activeMembers, answeredWithin24h (%), answeredByCommunity (%), feedbackSubmitted, feedbackShipped. Optional lists, at most 10: shippedFeedbackItems [{ title, url? }], topContent [{ title, url?, value, unit }]
 - revenue: totalRevenue (the whole company's, not only what DevRel influenced)
 Each metric is { status: "found", value, prior?, target?, source, definition? } or { status: "missing", reason, target?, definition? }. source is the tool's name. Never send 0 for a number you could not read: send "missing". Counts are whole numbers. % is 0 to 100: 42% is 42. usagePerDeveloper also takes unit, e.g. "API calls per week".
+A found signups can have byChannel [{ channel, value }], at most 20, adding up to no more than value.
 A found revenueInfluenced also needs currency ("USD"), attributionRule (when a deal counts, in words) and dealCount, and can have byTouchpoint [{ touchpoint, value }], at most 20, adding up to no more than value. A missing one can keep currency and attributionRule, and needs currency if it has a target.
 A found totalRevenue also needs currency and definition (what it counts, in words). A missing one can keep currency, and needs it if it has a target.
 Totals only: no emails, people or raw events. Links are https. Pass run_id when a run is open.`;
 
-const PERCENTAGES = { product: ["retention"], devrel: ["answeredWithin24h", "answeredByCommunity"] } as const;
+const PERCENTAGES = { product: ["retention"], marketing: ["aiVisibility"], devrel: ["answeredWithin24h", "answeredByCommunity"] } as const;
 
 /** Quiver saves a percentage between 0 and 1 and warns that it looks like a fraction. */
 function percentWarnings(saved: Row): string[] {

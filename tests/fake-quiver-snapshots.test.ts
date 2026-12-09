@@ -82,7 +82,28 @@ describe("fake Scorecard tools", () => {
     expect(saved.warnings).toEqual([expect.stringContaining("save again with 71.2")]);
   });
 
+  const gone = { status: "missing", reason: "No tool" };
+  const marketing = (over: Row = {}): Row => ({ websiteVisitors: gone, searchClicks: gone, aiVisibility: gone, contentFirstValue: gone, signups: { status: "found", value: 10, source: "PostHog" }, ...over });
+  const signups = (value: number, ...parts: [string, number][]): Row => ({ status: "found", value, source: "PostHog", byChannel: parts.map(([channel, v]) => ({ channel, value: v })) });
+
+  it("takes marketing, with signups by channel", async () => {
+    const saved = JSON.parse((await fake().callTool("save_gtm_snapshot", november({ sections: { marketing: marketing({ signups: signups(10, ["Docs", 6], ["Search", 3]) }) } }))).text);
+    expect(saved.sections_on).toEqual(["marketing"]);
+    const warned = JSON.parse((await fake().callTool("save_gtm_snapshot", november({ sections: { marketing: marketing({ aiVisibility: { status: "found", value: 0.375, source: "Quiver" } }) } }))).text);
+    expect(warned.warnings).toEqual([expect.stringContaining("save again with 37.5")]);
+  });
+
+  it("says who ran each run, a person when it isn't recorded", async () => {
+    const run = (id: string, host?: string): Row => ({ id, job: "scorecard-snapshot", status: "done", started_at: NOW.toISOString(), lock_until: NOW.toISOString(), ...(host ? { host } : {}) });
+    const listed = JSON.parse((await fake({ runs: [run("a", "scheduled"), run("b")] }).callTool("list_runs", { job: "scorecard-snapshot" })).text) as Row;
+    const runs = (Array.isArray(listed) ? listed : listed["runs"]) as Row[];
+    expect(Object.fromEntries(runs.map((r) => [r["id"], r["host"]]))).toEqual({ a: "scheduled", b: "claude-app" });
+  });
+
   it.each([
+    ["channels that add up to more than the signups", november({ sections: { marketing: marketing({ signups: signups(10, ["Docs", 6], ["Search", 5]) }) } })],
+    ["a channel listed twice", november({ sections: { marketing: marketing({ signups: signups(10, ["Docs", 1], ["docs", 1]) }) } })],
+    ["marketing without all its numbers", november({ sections: { marketing: { signups: signups(10) } } })],
     ["a value on a missing number", november({ sections: { revenue: { totalRevenue: { status: "missing", reason: "No tool", value: 0 } } } })],
     ["null for a number", november({ sections: { revenue: revenue({ value: null }) } })],
     ["revenue without a definition", november({ sections: { revenue: revenue({ definition: undefined }) } })],

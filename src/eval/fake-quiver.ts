@@ -27,6 +27,8 @@ export interface FakeRun {
   started_at: string;
   finished_at?: string;
   lock_until: string;
+  /** Who runs it. Quiver Hosted returns it, and a run without one is a person in Claude. */
+  host?: "claude-app" | "scheduled" | "runner";
   error?: string;
   failed_step?: string;
   summary?: unknown;
@@ -91,7 +93,7 @@ export function summarizeDecision(d: Row, origin: string = DEFAULT_APP_ORIGIN): 
 
 function summarizeRun(r: FakeRun): Row {
   return {
-    id: r.id, job: r.job, status: r.status, started_at: r.started_at, finished_at: r.finished_at ?? null, lock_until: r.lock_until, failed_step: r.failed_step ?? null,
+    id: r.id, job: r.job, host: r.host ?? "claude-app", status: r.status, started_at: r.started_at, finished_at: r.finished_at ?? null, lock_until: r.lock_until, failed_step: r.failed_step ?? null,
     error: r.error ?? null, cost_usd: r.cost ?? 0, decisions_created: r.decisions_created ?? 0, summary: r.summary ?? null, log_url: r.log_url ?? null,
   };
 }
@@ -370,7 +372,7 @@ export class FakeQuiver {
     if (!force && cadenced && this.runs.some((r) => r.job === job && r.status === "done" && (r.finished_at ?? "").startsWith(today))) {
       return { refused: true, reason: "already_ran_today", expired_run_ids: expiredIds, lock_expired_decision_ids: [] };
     }
-    const run: FakeRun = { id: this.id("run"), job, status: "running", started_at: now.toISOString(), lock_until: new Date(now.getTime() + (timeoutSec + 300) * 1000).toISOString() };
+    const run: FakeRun = { id: this.id("run"), job, status: "running", host: "runner", started_at: now.toISOString(), lock_until: new Date(now.getTime() + (timeoutSec + 300) * 1000).toISOString() };
     this.runs.push(run);
     return { run_id: run.id, expired_run_ids: expiredIds, lock_expired_decision_ids: [] };
   }

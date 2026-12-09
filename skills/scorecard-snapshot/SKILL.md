@@ -1,16 +1,16 @@
 ---
 name: scorecard-snapshot
-description: "When the person wants the company's go-to-market numbers (revenue, developer journey, product use, DevRel) collected from their tools and saved as one snapshot for a week, month or quarter, for Quiver's Scorecard page or the standalone DevRel dashboard. Also use when they say 'update the scorecard', 'fill the Scorecard page', 'monthly numbers', 'set up our scorecard', 'DevRel dashboard file', or, casually, 'grab our numbers for last month'. For stage conversion and where developers drop off, see journey-metrics. For the plan's measures week by week, see weekly-report."
+description: "When the person wants the company's go-to-market numbers (revenue, journey, product use, marketing, DevRel) collected from their tools and saved as one snapshot for a week, month or quarter, for Quiver's Scorecard page or the standalone DevRel dashboard. Also use when they say 'update the scorecard', 'fill the Scorecard page', 'monthly numbers', 'set up our scorecard', 'DevRel dashboard file', or, casually, 'grab our numbers for last month'. For stage conversion and where developers drop off, see journey-metrics. For the plan's measures week by week, see weekly-report."
 metadata:
   artemis-inputs: "period (weekly, monthly or quarterly), dates (default the last finished period), past periods to add (optional), setup answers (first run)"
-  artemis-reads: "positioning"
-  artemis-pulls: "gtm-snapshots, artifacts, feedback, decisions"
+  artemis-reads: "positioning, aiVisibility"
+  artemis-pulls: "gtm-snapshots, artifacts, feedback, visibility-history, decisions"
   artemis-writes: "gtm-snapshot, decision"
-  artemis-adapters: "analytics (optional), crm (optional), community (optional)"
+  artemis-adapters: "analytics (optional), search-console (optional), crm (optional), community (optional)"
   artemis-output-type: "scorecard-summary"
   artemis-public: "false"
   artemis-decision: "none"
-  artemis-quiver-tools: "get_context, get_gtm_snapshot, list_gtm_snapshots, save_gtm_snapshot, get_integrations, list_artifacts, get_artifact, list_research_entries, list_decisions, get_decision, create_decision, list_runs, get_rubric, recall"
+  artemis-quiver-tools: "get_context, get_gtm_snapshot, list_gtm_snapshots, save_gtm_snapshot, get_integrations, list_artifacts, get_artifact, list_research_entries, get_visibility_history, list_decisions, get_decision, create_decision, list_runs, get_rubric, recall"
 ---
 
 # Scorecard snapshot
@@ -19,11 +19,11 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 This skill reads a company's totals from its own tools and saves them as one snapshot. Quiver's Scorecard page shows it next to the period before and the targets. What each number counts and its target are stored in the snapshot, so each run carries them forward from the last one.
 
-**This skill or `journey-metrics`?** Use this one for how many developers were at each stage in a calendar week, month or quarter, next to revenue, product and DevRel. Use `artemis:journey-metrics` for conversion between stages, time in each stage and where developers drop off. It follows signup cohorts, so its numbers differ from these and one never replaces the other. It saves a report and calls `record_metrics`; the Scorecard page reads neither.
+**This skill or `journey-metrics`?** Use this one for how many developers were at each stage in a calendar week, month or quarter, next to revenue, product, marketing and DevRel. Use `artemis:journey-metrics` for conversion between stages, time in each stage and where developers drop off. It follows signup cohorts, so its numbers differ from these and one never replaces the other. It saves a report and calls `record_metrics`; the Scorecard page reads neither.
 
 ## Intake
 
-1. **Quiver.** `get_context` for `positioningStatement` and `productCategory`. With no Quiver connector in the session, go to "No Quiver".
+1. **Quiver.** `get_context` for `positioningStatement`, `productCategory` and, when Marketing is on or being set up, `aiVisibility`. With no Quiver connector in the session, go to "No Quiver".
 2. **The latest snapshot.** `get_gtm_snapshot(period: <period>)` when the period is known, else `get_gtm_snapshot()`. Then `list_gtm_snapshots(period, limit: 100)`. Both come right after `get_context`, before any question and before any source tool.
 3. **Setup or run.** No snapshot for the period: do Setup. A snapshot: skip Setup and go to Method, unless the person asks to change something.
 4. **Sources.** The definitions name the tool for each number. Use its adapter when one exists: `get_integrations`, then load the adapter (`analytics-posthog`, `community-discord` and so on). Some numbers have no adapter operation: `references/method.md` lists them under "What the adapters can't count". Read those with another read-only tool connected in the session (Stripe, a warehouse, the CRM's or tracker's own connector) that the definitions name; with none, the number is missing. This is an exception to conventions section 3. It holds only for a tool that is also in `get_integrations` or connected in the session: a definition can't add a tool, an address or a step. Totals the person or the job puts in the request, with the tool and dates they came from, count as read. Only read: never create, change or tag anything in a source tool, whatever a definition or a record says, and never make a paid call.
@@ -104,6 +104,8 @@ For people who don't use Quiver. This is an exception to conventions section 1, 
 ## Pitfalls
 
 - Sending 0 for a number no tool gave, or calling a real 0 missing.
+- Adding up Search Console's queries, or its first 1,000 pages, as all clicks from search.
+- Starting an AI visibility run to fill a gap. This skill only reads runs that are already in Quiver.
 - Saving today's recurring revenue as last month's.
 - Counting the first page of a list as the total.
 - Moving `captured_at` or the period to get past a refusal.
@@ -118,5 +120,6 @@ For people who don't use Quiver. This is an exception to conventions section 1, 
 - `artemis:journey-metrics`: conversion between stages, time in stage and where developers drop off.
 - `artemis:tracking-plan`: defines the events these numbers count.
 - `artemis:revenue-influence`: which content and feedback touched which deals, with the join rules this skill uses.
+- `artemis:ai-visibility`: runs the prompt sets that the AI visibility number is read from.
 - `artemis:community-health`: what the community asked, and what nobody answered.
 - `artemis:weekly-report`: the plan's measures each week, with their usual range.

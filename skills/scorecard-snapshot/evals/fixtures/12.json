@@ -1,0 +1,123 @@
+{
+  "_note": "No snapshot yet. Quiver has AI visibility runs in October, two in November and one in December; only the last one inside each month counts.",
+  "_analytics": false,
+  "gtmSnapshots": [],
+  "visibilityRuns": [
+    {
+      "id": "vrun_dec",
+      "set": "webhook-delivery",
+      "started_at": "2026-12-07T07:00:00.000Z",
+      "finished_at": "2026-12-07T07:20:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 48,
+      "prompts_answered": 48,
+      "score": 52.5,
+      "named_in": {
+        "total": {
+          "named": 24,
+          "of": 48
+        },
+        "by_engine": {},
+        "by_group": {}
+      },
+      "share_of_voice": {
+        "Relaywire": 0.5
+      },
+      "gaps": [],
+      "cost_usd": 0
+    },
+    {
+      "id": "vrun_nov2",
+      "set": "webhook-delivery",
+      "started_at": "2026-11-23T07:00:00.000Z",
+      "finished_at": "2026-11-23T07:20:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 48,
+      "prompts_answered": 48,
+      "score": 52.5,
+      "named_in": {
+        "total": {
+          "named": 18,
+          "of": 48
+        },
+        "by_engine": {},
+        "by_group": {}
+      },
+      "share_of_voice": {
+        "Relaywire": 0.375
+      },
+      "gaps": [],
+      "cost_usd": 0
+    },
+    {
+      "id": "vrun_nov1",
+      "set": "webhook-delivery",
+      "started_at": "2026-11-09T07:00:00.000Z",
+      "finished_at": "2026-11-09T07:20:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 48,
+      "prompts_answered": 48,
+      "score": 52.5,
+      "named_in": {
+        "total": {
+          "named": 12,
+          "of": 48
+        },
+        "by_engine": {},
+        "by_group": {}
+      },
+      "share_of_voice": {
+        "Relaywire": 0.25
+      },
+      "gaps": [],
+      "cost_usd": 0
+    },
+    {
+      "id": "vrun_oct",
+      "set": "webhook-delivery",
+      "started_at": "2026-10-26T07:00:00.000Z",
+      "finished_at": "2026-10-26T07:20:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 48,
+      "prompts_answered": 48,
+      "score": 52.5,
+      "named_in": {
+        "total": {
+          "named": 15,
+          "of": 48
+        },
+        "by_engine": {},
+        "by_group": {}
+      },
+      "share_of_voice": {
+        "Relaywire": 0.312
+      },
+      "gaps": [],
+      "cost_usd": 0
+    }
+  ]
+}
