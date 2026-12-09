@@ -28,6 +28,10 @@ Saved to Quiver, snapshot gtm_41.
 
 Time to first value fell to 38 minutes from 52, a drop of 27%.
 
+## Notes
+
+- Pipeline leaves out 3 open deals that have no amount in HubSpot.
+
 ## Score
 
 Score: 9.2/10 against the shipped rubric
@@ -85,7 +89,7 @@ What the run sent to `save_gtm_snapshot`. All 9 deals won in November could be c
     },
     "sales": {
       "accountsWithSignals": { "status": "found", "value": 44, "prior": 39, "target": 50, "source": "PostHog", "definition": "Distinct accounts with job_completed from 3 or more people in the period, from a PostHog query" },
-      "pipeline": { "status": "found", "value": 212000, "prior": 198000, "currency": "USD", "source": "HubSpot", "definition": "Amount of deals opened by the last day of the period and not closed by then, at today's amounts, deals without one left out, from HubSpot" },
+      "pipeline": { "status": "found", "value": 212000, "prior": 198000, "currency": "USD", "source": "HubSpot", "definition": "Amount of deals opened by the last day of the period and not closed by then, at the amounts when read, deals without one left out, from HubSpot" },
       "winRate": { "status": "found", "value": 37.5, "prior": 36, "source": "HubSpot", "definition": "Deals won in the period divided by deals won or lost in it, from HubSpot" },
       "timeToClose": { "status": "found", "value": 34, "prior": 36, "target": 30, "source": "HubSpot", "definition": "Median days from a deal's create date to its won date, for deals won in the period, from HubSpot" }
     },

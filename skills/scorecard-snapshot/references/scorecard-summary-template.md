@@ -34,7 +34,7 @@ What every run prints at the end. Each section has four parts: **Purpose**, **Le
 
 - **Purpose:** what someone has to know or do next.
 - **Length:** 0 to 120 words.
-- **Structure:** bullets, only those that apply: changed definitions, past periods that were read today, gaps filled in an earlier snapshot, a list the last snapshot had that couldn't be read, a refused save with the snapshot in the way, what a dashboard file replaces and leaves out, assumptions of an unattended run.
+- **Structure:** bullets, only those that apply: changed definitions, past periods that were read today, gaps filled in an earlier snapshot, a list the last snapshot had that couldn't be read, how many open deals have no amount, a refused save with the snapshot in the way, what a dashboard file replaces and leaves out, assumptions of an unattended run.
 - **Voice notes:** leave the section out when nothing applies.
 
 ## Score
