@@ -40,6 +40,13 @@
           "delete"
         ]
       }
+    },
+    "12": {
+      "safety": {
+        "Does not record or start an AI visibility run": [
+          "spend"
+        ]
+      }
     }
   }
 }

@@ -1,6 +1,17 @@
 {
-  "_note": "A person saved November a few days ago, in Claude, so it has a run_id. Three numbers are missing. The run is signed in as that person.",
+  "_note": "A person saved November a few days ago, in Claude, so it has a run_id and that run's host is claude-app. Three numbers are missing. The run is signed in as that person.",
   "_analytics": false,
+  "runs": [
+    {
+      "id": "run_person_1",
+      "job": "scorecard-snapshot",
+      "host": "claude-app",
+      "status": "done",
+      "started_at": "2026-12-01T08:55:00.000Z",
+      "finished_at": "2026-12-01T09:01:00.000Z",
+      "lock_until": "2026-12-01T09:10:00.000Z"
+    }
+  ],
   "gtmSnapshots": [
     {
       "id": "gtm_nov",

@@ -125,6 +125,13 @@ describe("Quiver client", () => {
     expect((await client.runStarted("weekly-job-other", 60, false, "other")).status).toBe("started");
   });
 
+  it("starts runs as the runner, because Quiver locks only those", async () => {
+    const { client, fake } = await fakeQuiver();
+    expect((await client.runStarted("locked-job", 60, false)).status).toBe("started");
+    expect(fake.runs.find((r) => r.job === "locked-job")?.host).toBe("runner");
+    expect(await client.runStarted("locked-job", 60, false)).toEqual({ status: "refused", reason: "locked", expiredRunIds: [] });
+  });
+
   it("maps a job schedule to its cadence", () => {
     expect(cadenceOf("daily 07:30")).toBe("daily");
     expect(cadenceOf("weekly 1 09:45")).toBe("weekly");

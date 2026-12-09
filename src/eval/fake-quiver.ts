@@ -26,7 +26,9 @@ export interface FakeRun {
   status: "running" | "done" | "failed";
   started_at: string;
   finished_at?: string;
-  lock_until: string;
+  lock_until: string | null;
+  /** Who runs it. Quiver Hosted returns it, and a run without one is a person in Claude. */
+  host?: "claude-app" | "scheduled" | "runner";
   error?: string;
   failed_step?: string;
   summary?: unknown;
@@ -91,7 +93,7 @@ export function summarizeDecision(d: Row, origin: string = DEFAULT_APP_ORIGIN): 
 
 function summarizeRun(r: FakeRun): Row {
   return {
-    id: r.id, job: r.job, status: r.status, started_at: r.started_at, finished_at: r.finished_at ?? null, lock_until: r.lock_until, failed_step: r.failed_step ?? null,
+    id: r.id, job: r.job, host: r.host ?? "claude-app", status: r.status, started_at: r.started_at, finished_at: r.finished_at ?? null, lock_until: r.lock_until, failed_step: r.failed_step ?? null,
     error: r.error ?? null, cost_usd: r.cost ?? 0, decisions_created: r.decisions_created ?? 0, summary: r.summary ?? null, log_url: r.log_url ?? null,
   };
 }
@@ -272,9 +274,14 @@ export class FakeQuiver {
     };
     return {
       run_started: {
-        description: 'Start a run of a job and take its lock (timeout_sec plus five minutes). Returns { run_id } or { refused: true, reason }: "paused" when the job is paused, "locked" when another run of it is still running with an unexpired lock (force never overrides either), "already_ran_today" when a daily or weekly job already finished a run today (UTC; force overrides).',
-        input: z.object({ job: JOB, timeout_sec: z.number().int().min(1).max(86_400), schedule: z.enum(["daily", "weekly", "other"]).optional(), force: z.boolean().optional() }),
-        handler: (a) => this.runStarted(String(a["job"]), Number(a["timeout_sec"] ?? 600), Boolean(a["force"]), typeof a["schedule"] === "string" ? a["schedule"] : undefined),
+        description: 'Start a run of a job. host is who runs it: "claude-app" (the default) and "scheduled" runs are recorded and never locked or refused. Only a "runner" run takes the job\'s lock (timeout_sec, required, plus five minutes) and can be refused: { refused: true, reason } with "paused" when the job is paused, "locked" when another runner run of it is still running with an unexpired lock (force never overrides either), "already_ran_today" when a daily or weekly job already finished a runner run today (UTC; force overrides). Returns { run_id, host } when started.',
+        input: z.object({ job: JOB, host: z.enum(["claude-app", "scheduled", "runner"]).optional(), timeout_sec: z.number().int().min(1).max(86_400).optional(), schedule: z.enum(["daily", "weekly", "other"]).optional(), force: z.boolean().optional() }),
+        handler: (a) => {
+          const host = (a["host"] ?? "claude-app") as NonNullable<FakeRun["host"]>;
+          if (host !== "runner") return this.recordUnlockedRun(String(a["job"]), host);
+          if (a["timeout_sec"] === undefined) fail("timeout_sec is required for a runner run");
+          return { ...this.runStarted(String(a["job"]), Number(a["timeout_sec"]), Boolean(a["force"]), typeof a["schedule"] === "string" ? a["schedule"] : undefined), host };
+        },
       },
       run_finished: {
         description: "Finish a running run: status done or failed, cost in USD, the finding as summary ({ headline, line, noted, produced, delivered, cost_usd, failed_step }), and on failure the failed_step and error.",
@@ -350,15 +357,22 @@ export class FakeQuiver {
     return { ...withAppLinks({ ...libraryTools(ctx), ...workTools(ctx) }, () => this.appOrigin), ...this.decisionTools(), ...this.runTools(), ...snapshotTools(ctx) };
   }
 
-  // Mirrors Quiver Hosted's run_started: { run_id, expired_run_ids } or
+  /** A person's or a scheduled task's run: recorded, with no lock and no refusal. */
+  private recordUnlockedRun(job: string, host: NonNullable<FakeRun["host"]>): Record<string, unknown> {
+    const run: FakeRun = { id: this.id("run"), job, status: "running", host, started_at: this.now().toISOString(), lock_until: null };
+    this.runs.push(run);
+    return { run_id: run.id, host, expired_run_ids: [], lock_expired_decision_ids: [] };
+  }
+
+  // Mirrors Quiver Hosted's run_started for a runner: { run_id, expired_run_ids } or
   // { refused: true, reason: "paused" | "locked" | "already_ran_today", expired_run_ids }.
   runStarted(job: string, timeoutSec: number, force: boolean, schedule?: string): Record<string, unknown> {
     const now = this.now();
     if (this.paused.has(job)) return { refused: true, reason: "paused", paused_reason: this.paused.get(job), expired_run_ids: [], lock_expired_decision_ids: [] };
     let expired: string | undefined;
-    const running = this.runs.find((r) => r.job === job && r.status === "running");
+    const running = this.runs.find((r) => r.job === job && r.host === "runner" && r.status === "running");
     if (running) {
-      if (Date.parse(running.lock_until) > now.getTime()) return { refused: true, reason: "locked", running_run_id: running.id, lock_until: running.lock_until, expired_run_ids: [], lock_expired_decision_ids: [] };
+      if (running.lock_until !== null && Date.parse(running.lock_until) > now.getTime()) return { refused: true, reason: "locked", running_run_id: running.id, lock_until: running.lock_until, expired_run_ids: [], lock_expired_decision_ids: [] };
       running.status = "failed";
       running.error = "lock expired";
       running.finished_at = now.toISOString();
@@ -367,10 +381,10 @@ export class FakeQuiver {
     const today = now.toISOString().slice(0, 10);
     const cadenced = schedule === "daily" || schedule === "weekly" || this.dailyJobs.has(job);
     const expiredIds = expired ? [expired] : [];
-    if (!force && cadenced && this.runs.some((r) => r.job === job && r.status === "done" && (r.finished_at ?? "").startsWith(today))) {
+    if (!force && cadenced && this.runs.some((r) => r.job === job && r.host === "runner" && r.status === "done" && (r.finished_at ?? "").startsWith(today))) {
       return { refused: true, reason: "already_ran_today", expired_run_ids: expiredIds, lock_expired_decision_ids: [] };
     }
-    const run: FakeRun = { id: this.id("run"), job, status: "running", started_at: now.toISOString(), lock_until: new Date(now.getTime() + (timeoutSec + 300) * 1000).toISOString() };
+    const run: FakeRun = { id: this.id("run"), job, status: "running", host: "runner", started_at: now.toISOString(), lock_until: new Date(now.getTime() + (timeoutSec + 300) * 1000).toISOString() };
     this.runs.push(run);
     return { run_id: run.id, expired_run_ids: expiredIds, lock_expired_decision_ids: [] };
   }

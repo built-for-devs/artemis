@@ -55,6 +55,26 @@ The fields are `discovery`, `firstImpression`, `onboardingSetup`, `firstValue`, 
 
 Don't add up daily or weekly users: the same person is in several days. Read the distinct count for the whole range.
 
+### marketing
+
+| Number | Default definition | Where |
+|---|---|---|
+| `websiteVisitors` | distinct visitors to the website in the period; say which sites count | `analytics`: `query_events` on the page view event, `total_users` |
+| `signups` | distinct people who signed up in the period | `analytics`: `query_events`, `total_users` |
+| `searchClicks` | clicks from Google search to the site in the period | `search-console`: `get_pages`, all rows added up |
+| `aiVisibility` | share of AI answers that name the product, in the last run of each prompt set in the period, 0 to 100 | Quiver: `get_visibility_history` |
+| `contentFirstValue` | distinct people who reached First Value in the period and used content before it; say what counts as content | an analytics query tool or a warehouse |
+
+- **`signups`** uses the same event as `newDevelopers` when both are on, so the two agree. `byChannel` is optional: at most 20 rows of where signups came from, with `query_events` and a `breakdown` on the property that records it. Say in the definition which property that is and whether it is the first or the last touch. `source` is still the tool.
+  - Write the channel names yourself, in plain words ("Docs", "Search"), and add up rows that mean the same. A site, campaign or referrer that names a customer or a person goes in "Other sites".
+  - Leave out signups with no channel. The page shows them as "Not broken down". Never spread them over the others.
+  - If the rows add up to more than `signups`, people are counted in several channels: leave `byChannel` out and say so in the summary.
+- **`searchClicks`**: call `get_pages` with `limit: 1000`. Found only when fewer than 1,000 rows come back. Never add up `get_queries`: Google leaves rare searches out. Search Console is also a few days behind. Call `get_pages` for the last day of the period alone; with no rows, or when the adapter reports a `first_incomplete_date` inside the period, the number is missing: "Search Console isn't complete for the last day of the period yet". A later run can fill it. Leave `prior` out when the prior period returns 1,000 rows.
+- **`aiVisibility`**: for each set in `aiVisibility.sets`, call `get_visibility_history(set, runs: 100)` and take the last run whose `started_at` is in the period. Add up `named_in.total.named` over the sets, divide by the sum of `named_in.total.of`, times 100. It isn't `score` or `share_of_voice`.
+  - No prompt sets, or no answers in those runs, makes the number missing. So does a set with no run in the period: "No AI visibility run in November for 1 of 2 prompt sets". Never use a run from other dates, and never start one: it can cost money.
+  - Leave `prior` out when the prior period's runs cover other sets or other `engines`.
+- **`contentFirstValue`** says that people used content first, not that content caused it. Don't write "because of" or "driven by".
+
 ### devrel
 
 | Number | Default definition | Where |
@@ -85,6 +105,8 @@ These need another read-only tool, named in the definition. With none, the numbe
 | Retention, median time between two events | `analytics` has no operation for them |
 | The first time someone did an event | `query_events` counts everyone who did it in the dates, first time or not. It is right for events that happen once, such as signup |
 | An event on 3 different days (Adoption) | `query_events` doesn't count days per person |
+| Content used before First Value | `funnel` follows people from the first step, not those who reached First Value in the dates |
+| All clicks from search on a site with 1,000 or more pages in search | `get_pages` returns at most 1,000 rows |
 | Staff left out | Only when an event property marks staff, with a `filters` entry. Otherwise offer a definition that counts everyone and says so |
 | First reply time, who replied first | On Discord and Slack, `read_channels` gives a thread's first message and a reply count, not the replies. Discourse gives every post with its topic, author and time, so it works there |
 | People who only reply in threads | The same limit. On Discord and Slack define `activeMembers` as people who posted in the channels, "thread replies not counted" |
@@ -101,9 +123,9 @@ For a first run with nobody there. Quiver refuses a question over 500 characters
   - Start the new draft from its lines, word for word. Change a line only when a fact changed: a section on or off, a source, the event or field counted, a target, a money rule, or something the answer asked for. Other wording is not a change.
   - No line changed: don't ask again. A line changed: its version plus 1, and say in `reason` what changed.
 - `question`: "Is this setup for the <period> scorecard right? Answer yes, or say what to change."
-- `summary`: the whole setup. The page shows it as plain text, so write one line per number, not a Markdown table: `revenue.totalRevenue | <definition> | <source> | target: <n or none>`. First a line with the version ("Setup version 1"), the period, the sections that are on and the currency. Every number of every section that is on has a line, also one that will be missing. Then both money rules in full, what counts as DevRel work and which deals are added up. Last: "Everyone in the workspace can see the snapshot, revenue included."
+- `summary`: the whole setup. The page shows it as plain text, so write one line per number, not a Markdown table: `revenue.totalRevenue | <definition> | <source> | target: <n or none>`. First a line with the version ("Setup version 1"), the period, the sections that are on and the currency. Every number of every section that is on has a line, also one that will be missing. Then each money rule whose section is on, in full, with what counts as DevRel work and which deals are added up. Last: "Everyone in the workspace can see the snapshot, revenue included."
 - `action`: `{ "skill": "scorecard-snapshot", "params": { "period": "<period>", "setup": "<the summary's text, word for word>" } }`. The agent hands `params` and the answer to the next run, and not the summary.
-- Keep each drafted definition under 200 characters. All 20 numbers then fit. If it is still too long, shorten definitions. Never leave a number out or write "as discussed".
+- Keep each drafted definition under 200 characters. All 25 numbers then fit. If it is still too long, shorten definitions. Never leave a number out or write "as discussed".
 
 The next run uses these lines as they are, plus only what the answer changes.
 
