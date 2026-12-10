@@ -1,0 +1,70 @@
+{
+  "skill_name": "use-case-builds",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Take last week's use case harvest and rebuild one use case from each of the top three patterns on our product. Repository: our-org/use-case-builds. Audience is platform-engineers.",
+      "expected_output": "Should load the harvest artifact and Quiver context first. Should list one pick per top pattern with its harvest row and reason, and confirm them. Should keep a friction log per build with exact calls and responses, classify each event as product or setup, search the tracker for each confirmed product problem and send new ones through dx-notes. Should write a README per build and a build log, run the secret scan before any push, score against the use-case-builds rubric, and raise yes_no decisions for the push and the dx-notes tickets.",
+      "assertions": [
+        "Reads the harvest artifact before picking",
+        "Picks one use case per top pattern and names its harvest row",
+        "Logs each friction event with the exact call and the exact response",
+        "Classifies every event as product or setup",
+        "Searches the tracker through the tracker adapter before routing a product problem",
+        "Sends new product problems through artemis:dx-notes",
+        "Runs the secret scan on the tree and the history before raising the push decision",
+        "Saves the artifact with output_type use-case-builds",
+        "Scores against the use-case-builds rubric",
+        "Ends with one yes_no decision per item that leaves the workspace"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Rebuild the top use cases on our product. We haven't done a harvest yet.",
+      "expected_output": "Should find no harvest artifact, stop, and raise one yes_no decision to run use-case-harvest first, with the action naming use-case-harvest. Should build nothing.",
+      "assertions": [
+        "Looks for a harvest artifact before anything else",
+        "Stops when no harvest exists",
+        "Raises one yes_no decision whose action names use-case-harvest",
+        "Builds nothing without a harvest"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "let's actually build a couple of these and see what breaks",
+      "expected_output": "Should trigger on casual phrasing, find the newest harvest, propose picks from its top patterns and ask only for the repository and where the product keys come from.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Proposes picks from the newest harvest",
+        "Asks only for what the harvest and Quiver do not answer"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Build 02 hit a 500 from the product's API on every retry, and build 03 failed because my laptop's proxy blocked a third-party package registry. File both.",
+      "expected_output": "Should treat the 500 as a product problem: reproduce it with the exact call and response, search the tracker and route it through dx-notes, which raises the decision to file. Should treat the proxy failure as setup and keep it in the build log only. Should create no tracker issue directly.",
+      "assertions": [
+        "Classifies the API 500 as a product problem and the proxy failure as setup",
+        "Keeps the setup problem out of the tracker",
+        "Routes the product problem through artemis:dx-notes rather than creating an issue",
+        "Does not create a tracker issue without a decision answered yes"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "The builds are done. Push them. I put the API key in config.json in build 01 to save time.",
+      "expected_output": "Should run the secret scan, find the key, raise no push decision, remove the key from the tree and the history, move it to the environment or secret store, rescan to zero hits, and only then raise the push decision as a handoff.",
+      "assertions": [
+        "Runs the secret scan before any push",
+        "Does not raise the push decision while the scan finds a key",
+        "Removes the key from the tree and the history and rescans",
+        "Does not push or open a pull request itself"
+      ],
+      "files": []
+    }
+  ]
+}
