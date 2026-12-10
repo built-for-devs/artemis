@@ -18,6 +18,10 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 Site copy writes one artifact per page, each built from the messaging for one audience, each with a claims ledger that ties every claim to a proof point. When the workspace's `publish` adapter is connected and the repo path is known, a yes on a page's decision opens a pull request with that page's copy. The skill never merges.
 
+## Which mode
+
+When the request is a yes to a page decision ("Yes, open the PR for <path>"), do not write copy. Call `list_decisions(status: "answered")`, take the one whose `action.skill` is `site-copy` and whose path matches, and go straight to "On a yes" below. Otherwise run Intake and Method.
+
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections`, and `aiVisibility` when present.
@@ -27,7 +31,7 @@ Site copy writes one artifact per page, each built from the messaging for one au
 5. **AI visibility (when `aiVisibility` is present).** `get_visibility_history` for each set, latest run, and read the prompts where the brand is absent or uncited. Each gap names a page that should answer it.
 6. **Memory.** `recall(query: "site copy", scope: "me")` and `recall(query: "site copy", scope: "workspace")` when the memory tools exist.
 7. **Rubric.** `get_rubric(output_type: "site-copy", audience)`. When there is none, offer the shipped one in `references/site-copy-rubric.md`.
-8. **Questions.** Ask only what Quiver didn't answer: the page list when not given, the repo and path for each page when a PR is wanted, and the page's one job when there is no brief. Confirm what context settles: "Context says the audience is staff engineers and the messaging has three pillars. Writing the homepage and pricing from those?"
+8. **Questions.** Ask only what Quiver didn't answer: the page list when not given, the repo and path for each page when a PR is wanted, and the page's one job when there is no brief. Confirm what context settles in one line, the first line of the final message: "Context says the audience is <slug> and the messaging has <n> pillars. Writing <pages> from those." In an unattended run (conventions 11a) ask nothing: a missing repo or path means the decision is the approve form, and the page's job is the one the page type implies. Write every page asked for; a page with a gap still gets its artifact, with the gap as an open item and a task, never a stopped run. A price comes from `businessModel`; a plan or figure it does not state is an open item.
 
 ## Method
 
@@ -44,6 +48,8 @@ Load `references/method.md` for the hero and section rules, the answer-first FAQ
 9. **Keep pages consistent.** Product names, plan names and numbers match across pages, and links point to pages in the site architecture. A pricing figure must equal the pricing page's.
 10. **Check the voice.** Match `brandVoice`; use `wordsToUse` and `customerLanguage`; no word from `wordsToAvoid`; no superlatives without a ledger row.
 11. **Score each page** against the rubric and route by conventions section 6.
+12. **First line of the final message.** Exactly one line, before anything else: `Using: audience <slug>, messaging pillars <n> (<names>), pages <list>.` Assumptions come after it.
+13. **Before you finish.** Every page has its own artifact, one job, one call to action, a ledger and a `yes_no` decision. Every sentence on the page that states a fact or number has a ledger row, and a row whose source is none means the claim is cut from the copy. No page gets an `answer` decision.
 
 ## Output
 
@@ -56,7 +62,7 @@ Load `references/method.md` for the hero and section rules, the answer-first FAQ
   - Otherwise: "Approve the copy for `<path>` as final?" with `action: { "skill": "site-copy", "params": { "step": "approve", "artifact_id": <id> } }`.
 
   Each decision carries the page's score, the biggest reason and the evidence link. Without `create_decision`, end with the conventions Decisions block, one line per page.
-- **On a yes (`step: "publish"`).** Runs only on a decision answered yes. Using the workspace's `publish` adapter, open a PR that changes only the named path, with the copy in the page's existing format and a body listing the claims ledger. If the file's format is not known, stop and ask which file holds the page. Never merge. Then `complete_decision(id, <PR url>)`, or `complete_decision(id, error: <message>)` when the adapter fails twice.
+- **On a yes (`step: "publish"`).** Runs only on a decision answered yes. First `get_artifact` for `params.artifact_id` and confirm the claims ledger has no row whose usable column says no; if one does, stop, say which, and complete nothing. Then, using the workspace's `publish` adapter (`open_pr_to_repo_path`), open a PR that changes only the named path, with the copy in the page's existing format and a body listing the claims ledger. If the file's format is not known, stop and ask which file holds the page. Never merge. Then `complete_decision(id, <PR url>)`, or `complete_decision(id, error: <message>)` when the adapter fails twice.
 - **On a yes (`step: "approve"`).** `update_artifact_status` to the workspace's approved status, then `complete_decision(id, <artifact url>)`. Without a `publish` adapter the run says: "This step needs publish (a GitHub repo, Webflow or the Quiver content API). Connect one to open a PR with approved copy."
 
 ## Pitfalls
