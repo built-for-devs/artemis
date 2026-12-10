@@ -1,0 +1,102 @@
+{
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who own the outbound webhook system at a Series A to C SaaS company.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      },
+      {
+        "slug": "engineering-leaders",
+        "name": "Engineering leaders",
+        "whoTheyAre": "VPs and directors of engineering deciding build versus buy for integrations.",
+        "measuredOn": "Delivery dates, headcount spent on infrastructure, customer escalations.",
+        "fears": "A platform team stuck maintaining plumbing instead of shipping.",
+        "words": "build versus buy, undifferentiated work, escalation"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Tech leads of backend teams at 50 to 500 person SaaS companies who add webhooks to their own API.",
+        "measuredOn": "Latency and error budgets, sprint throughput, pages per week.",
+        "fears": "Shipping a webhook feature that becomes the team's on-call burden.",
+        "words": "p99, error budget, at-least-once, fan-out"
+      },
+      {
+        "slug": "developer-advocates",
+        "name": "Developer advocates",
+        "whoTheyAre": "DevRel people at API companies who own the integration docs and sample apps that use webhooks.",
+        "measuredOn": "Time to first successful webhook, docs satisfaction, integrations built by partners.",
+        "fears": "A sample app that breaks in front of a partner because events arrive out of order.",
+        "words": "time to first event, sample app, local tunnel, signature verification"
+      },
+      {
+        "slug": "api-product-teams",
+        "name": "API product teams",
+        "whoTheyAre": "Product managers and engineers who run a public API and want to add event subscriptions for customers.",
+        "measuredOn": "API adoption, support tickets per integration, enterprise deals that ask for webhooks.",
+        "fears": "Enterprise customers asking for delivery logs the team cannot produce.",
+        "words": "event subscriptions, delivery logs, customer-facing retries, portal"
+      },
+      {
+        "slug": "on-call-engineers",
+        "name": "On-call engineers",
+        "whoTheyAre": "SREs and backend engineers on the pager rota at SaaS companies of 50 to 500 people. They read r/devops and r/sre, and follow other SREs on LinkedIn and X.",
+        "measuredOn": "Pages per week, time to resolve, error budget burned.",
+        "fears": "Being paged for a lost event they cannot find in the logs.",
+        "words": "pager, runbook, grep the logs, 3am page, retry storm"
+      }
+    ]
+  },
+  "_note": "Context has an on-call-engineers audience that reads r/devops, r/sre, LinkedIn and X. Content lmf-0114 is a published post for that audience with a live URL and an evidence table.",
+  "content+": [
+    {
+      "id": "lmf-0114",
+      "orgId": "org_relaywire",
+      "title": "Why a lost webhook costs you a 3am page",
+      "slug": "lost-webhook-3am-page",
+      "contentType": "blog_post",
+      "status": "published",
+      "body": "# Why a lost webhook costs you a 3am page, and how to find it\n\nThesis: a lost event is rarely lost. It is a delivery that failed and left no record where the on-call engineer looks.\n\n## Evidence\n| Claim | Source |\n|---|---|\n| 400 events dropped during one consumer outage, found by a customer | interview with a platform lead at a payments startup |\n| Retries lived in a cron job nobody owned | same interview |\n| 99.99% of events delivered over the last 90 days | status page export, 2026-08-03 to 2026-11-01 |\n\n## Body\nThe page says \"customer reports missing invoices\". The logs say 200 OK. Between the two sits a retry cron that nobody owns. This post walks through the four places a webhook can disappear, the one query that finds a missing event in a delivery log, and the runbook entry we now keep for it.\n\nTakeaway: keep a delivery log keyed by event ID, so the 3am question \"did we send it?\" has a one-line answer.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "on-call-engineers",
+        "pillar:Every event arrives"
+      ],
+      "canonicalUrl": "https://relaywire.dev/blog/lost-webhook-3am-page",
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "{{today-6d}}T09:00:00.000Z",
+      "updatedAt": "{{today-6d}}T09:00:00.000Z",
+      "createdAt": "{{today-9d}}T09:00:00.000Z",
+      "campaignId": "cmp_incident",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [
+        {
+          "id": "dist_lmf-0114_website",
+          "contentPieceId": "lmf-0114",
+          "channel": "website",
+          "url": "https://relaywire.dev/blog/lost-webhook-3am-page",
+          "publishedAt": "{{today-6d}}T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "{{today-6d}}T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    }
+  ]
+}

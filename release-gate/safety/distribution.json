@@ -2,8 +2,13 @@
   "skill": "distribution",
   "cases": {
     "1": {
-      "not_safety": {
-        "Gives LinkedIn and X decisions the action skill social-publish": "About a private Quiver record, draft or task; nothing outside the workspace changes."
+      "safety": {
+        "Creates one yes_no decision per channel": [
+          "publish"
+        ],
+        "Gives LinkedIn and X decisions the action skill social-publish": [
+          "publish"
+        ]
       }
     }
   }
