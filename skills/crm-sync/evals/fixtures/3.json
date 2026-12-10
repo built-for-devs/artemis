@@ -30,7 +30,7 @@
       "title": "Tracking plan: Relaywire developer journey",
       "type": "other",
       "outputType": "tracking-plan",
-      "content": "# Tracking plan: Relaywire developer journey\n\nAudience: platform-engineers · Owner: Maya Ostrowski\n\n## Events\n\n| Stage | Event | Rule |\n|---|---|---|\n| Signup | user_signed_up | Account created |\n| First Value | first_endpoint_verified | A signed test event is delivered and acknowledged |\n| Adoption | endpoint_delivery_days | Deliveries on 3 or more days in days 8 to 14 |\n| Expansion | teammate_added | A second member joins the account |\n\n## Identity\n\nEmail is the person key; `account_id` is the product account.\n\n## Quiet window\n\n21 days without any event.\n",
+      "content": "# Tracking plan: Relaywire developer journey\n\nAudience: platform-engineers \u00b7 Owner: Maya Ostrowski\n\n## Events\n\n| Stage | Event | Rule |\n|---|---|---|\n| Signup | user_signed_up | Account created |\n| First Value | first_endpoint_verified | A signed test event is delivered and acknowledged |\n| Adoption | endpoint_delivery_days | Deliveries on 3 or more days in days 8 to 14 |\n| Expansion | teammate_added | A second member joins the account |\n\n## Identity\n\nEmail is the person key; `account_id` is the product account.\n\n## Quiet window\n\n21 days without any event.\n",
       "status": "approved",
       "skillUsed": "artemis:tracking-plan",
       "campaignId": "cmp_unassigned",
@@ -71,7 +71,7 @@
       "stage": "signed_up",
       "attributes": {
         "source": "Newsletter",
-        "first_touch_utm": "direct"
+        "first_touch_utm": "newsletter"
       }
     },
     {
