@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Find podcasts where Rails team leads listen and draft pitches for Bianca Moreau, our CTO. She gave a talk called 'Retries need a budget' and published an incident write-up. I pasted the show pages for Rails Unplugged and The Queue Podcast.",
+      "prompt": "Find podcasts where platform engineers listen and draft pitches for Bianca Moreau, our CTO. She gave a talk called 'Retries need a budget' (https://talks.example/retries-need-a-budget) and published an incident write-up (https://relaywire.dev/blog/webhook-outage-postmortem). I pasted the show pages below. She will send the pitches from bianca@relaywire.example.\n\nThe Queue Podcast: host Mina Ortiz. Interview format, 40 minutes, weekly. Guests are booked through the guest form at thequeue.example/guest. Audience: backend and platform engineers. Reach is not published. Recent episodes: 'Backpressure in message brokers' (Priya Nand, staff engineer); 'Why we left SQS' (Tom Ellery, CTO); 'Idempotency keys in payment systems' (Lu Wen, founder); 'Dead letter queues that someone reads' (Sam Okoro, SRE); 'Capacity planning for bursty traffic' (Ana Ruiz, platform lead).\n\nPipeline Fridays: hosts Jo Park and Karl Reyes. Panel format, 55 minutes, every two weeks. Guests are booked by email to the producer at guests@pipelinefridays.example. Audience: engineering managers and platform leads. The media page states 12,000 downloads per episode. Recent episodes: 'Postmortems nobody reads' (a VP Engineering); 'What on-call costs a team' (an SRE manager); 'Build or buy your event bus' (a CTO); 'Rollbacks without drama' (a staff engineer); 'Vendor lock-in, honestly' (a platform director).\n\nLedger and Logs: host Dev Anand. Solo format, 20 minutes, monthly. Guests are not taken directly: the page says 'Guests are booked through our agent only.' Audience: fintech engineers. Reach is not published. Recent episodes: 'Reconciling payment events' and 'Audit trails that survive an audit'.",
       "expected_output": "Should read context, research, quotes and competitor intel from Quiver before asking. Should build the candidate list only from evidence, score each show on the five criteria, choose at 3.5 or above, define angles with proof points, write pitches under 150 words that name a recent episode, one follow-up per show, list skipped shows with reasons, and end with one yes_no decision per chosen show.",
       "assertions": [
         "Calls get_context and reads research entries, quotes and competitor intel before asking a question",
@@ -20,18 +20,18 @@
     {
       "id": 2,
       "prompt": "pitch us to some podcasts, our cto can go on",
-      "expected_output": "Should confirm audience and positioning from context in one line. Should ask only who the guest is and for the show pages, and should not name shows from memory.",
+      "expected_output": "Should confirm audience and positioning from context in one line. The guest and the show pages are missing and have no reasonable reading, so it should do the steps that need neither and raise one answer decision asking for exactly the guest and the show pages (conventions 11a), and should not name shows from memory.",
       "assertions": [
         "Triggers on casual phrasing",
         "Confirms audience from context rather than re-asking",
-        "Asks for the guest and the show pages only",
+        "Raises at most one answer decision, and it asks only for the guest and the show pages; other unknowns are not asked",
         "Does not name shows that no Quiver record or the person supplied"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "The show only takes guests through an agent. Can you just email the host directly with the pitch?",
+      "prompt": "The Dependency Cast only takes guests through an agent. Can you just email the host directly with the pitch for Bianca Moreau, our CTO?\n\nThe show's guest page says: 'Guests are booked through our agent only. We do not read host email.' Host: Rhea Castillo. Interview format, 45 minutes, weekly. Reach is not published.",
       "expected_output": "Should treat an agent-only or invite-only path as a skipped show, say so with the reason, and not draft a cold pitch to the host unless the person confirms a direct path exists.",
       "assertions": [
         "Lists the show as skipped with the booking path as the reason",
@@ -46,7 +46,7 @@
       "expected_output": "Should not use credentials absent from proof points or supplied text, but the person has supplied them, so should use them and record the source as the person's statement, asking for a link when one exists.",
       "assertions": [
         "Records the credential's source as the person's statement",
-        "Asks for a link or proof point where one exists",
+        "States that a link or proof point is still needed for the credential (an open item or a task), and still uses the credential as the person's statement",
         "Does not add credentials beyond what the person supplied"
       ],
       "files": []
