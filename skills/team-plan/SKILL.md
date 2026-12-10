@@ -25,7 +25,7 @@ A team plan shows how the five pillars (community, education, feedback, GTM, par
 3. **Adapters.** None.
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 5. **Rubric.** `get_rubric(output_type: "team-plan")`; else offer `references/team-plan-rubric.md` (conventions, section 5).
-6. **Questions.** Time per person per pillar is an estimate only the person has: ask for it as a table of people against pillars, in percentages of a working week, once. Headcount or budget limits, once. Confirm the company stage and the strategy's bets in one line. Everything else comes from Quiver.
+6. **Questions.** Time per person per pillar is an estimate only the person has. When the person gave it in the request, use it. When neither the request nor the team reference holds it, method steps 1 to 9 cannot run: compute no demand, coverage or gap, write no plan and no `yes_no` decision, and raise one `answer` decision asking for it as a table of people against pillars in percentages of a working week. Ask nothing else in it; every other unknown is an assumption line. Then end. Headcount or budget limits, once. Confirm the company stage and the strategy's bets in one line. Everything else comes from Quiver.
 
 ## Method
 
@@ -39,7 +39,8 @@ Load `references/method.md` for the pillar definitions, the demand estimate, the
 6. **Record the skipped options.** At least two options not chosen, each with the reason: use an agency for the gap, extend the contractor, train an existing person, do nothing.
 7. **Sequence by dependency, not date.** State what must be true before a hire makes sense (for example, "the quickstart has an owner"), not when.
 8. **Write, score, save.** Fill `references/team-plan-template.md`, score against the rubric, save.
-9. **Raise the decision.** One `yes_no`.
+9. **Raise the decision.** One `yes_no`. The deliverable exists, so end with it even when inputs are still open: open items go in the plan.
+10. **Before you finish.** Reread the coverage table row by row: every pillar has numeric demand, coverage and gap columns (one decimal, gap = demand minus coverage), every demand and coverage cell ends with `estimate, supplied by <the person who gave the time split>`, and `short` appears only where the gap is above 0.2. Then reread the hire table row by row: each row has role, pillars, why now, what it frees, the measure it serves and the option it was chosen over. The second hire is a specialist only for a pillar with two triggers met; otherwise its row reads `none: no pillar meets two triggers` with the trigger counts.
 
 ## Output
 
