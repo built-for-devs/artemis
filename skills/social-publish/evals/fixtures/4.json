@@ -1,0 +1,81 @@
+{
+  "_note": "An answered yes decision for an X post. Only LinkedIn is connected as the social tool.",
+  "_adapters": [
+    "social"
+  ],
+  "integrations": {
+    "social": {
+      "tool": "linkedin",
+      "fields": {
+        "api_version": "202611",
+        "accounts": {
+          "linkedin": "urn:li:organization:104522"
+        }
+      }
+    }
+  },
+  "artifacts+": [
+    {
+      "id": "art_sp_4",
+      "orgId": "org_relaywire",
+      "title": "Social week: backend-engineers 2026-11-30",
+      "type": "other",
+      "outputType": "social-week",
+      "content": "# Social week: backend-engineers 2026-11-30\n\n## p3 (X)\n\nMost webhook failures are not the receiver being down. They are ordering. Replay re-sends a window in order. https://relaywire.dev/blog/replay-api?utm_source=x&utm_medium=social&utm_campaign=replay-launch&utm_content=p3",
+      "status": "approved",
+      "skillUsed": "artemis:social",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "social",
+        "backend-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-28T10:00:00.000Z",
+      "updatedAt": "2026-11-28T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_8f3a30",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Post p3 to X?",
+      "summary": "Approved opening line: \"Most webhook failures are not the receiver being down.\" X, posted now.",
+      "skill": "artemis:social",
+      "created_by": "artemis:social",
+      "artifact_id": "art_sp_4",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "On the launch week plan.",
+      "score": 8.1,
+      "options": [],
+      "action": {
+        "skill": "social-publish",
+        "params": {
+          "artifact_id": "art_sp_4",
+          "post_id": "p3",
+          "platform": "x",
+          "mode": "post"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "2026-11-29T16:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-11-28T11:00:00.000Z",
+      "comments": []
+    }
+  ]
+}
