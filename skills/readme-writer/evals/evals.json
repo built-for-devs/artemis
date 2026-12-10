@@ -9,7 +9,7 @@
         "Calls get_context before asking a question",
         "Uses the backend-engineers audience entry",
         "Looks up the readme rubric before scoring",
-        "Reads the manifest, CI workflows and source through the repo adapter",
+        "Reads the product source (repo adapter or checkout): the manifest, CI workflows and source, before writing",
         "Compares at least two first-success options and records why others were skipped",
         "Confirms every command and flag against a repo file and line",
         "Leaves out any command it cannot confirm and raises it under Open decisions",

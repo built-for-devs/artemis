@@ -1,0 +1,149 @@
+{
+  "_note": "Same repo and audience; an earlier README artifact exists, and research holds the install errors people report with their fixes.",
+  "_synth": true,
+  "_adapters": [
+    "repo"
+  ],
+  "context": {
+    "productCategory": "Developer tool",
+    "coreProblem": "Backend engineers cannot tell what a migration or a bad deploy did to their data.",
+    "positioningStatement": "Sablewick compares two snapshots of a database and shows what changed.",
+    "icpDefinition": {
+      "definition": "Backend engineers who run migrations on SQLite and Postgres databases.",
+      "decisionMaker": "",
+      "primaryUseCase": "See what a migration changed",
+      "jobsToBeDone": [
+        "Know what a migration did to the data"
+      ]
+    },
+    "audiences": [
+      {
+        "slug": "backend-engineers",
+        "name": "Backend engineers",
+        "whoTheyAre": "Engineers who write and run database migrations.",
+        "measuredOn": "Incidents after deploys.",
+        "fears": "A migration that changes data nobody noticed.",
+        "words": "migration, snapshot, diff, schema"
+      }
+    ],
+    "customerLanguage": {
+      "verbatims": [
+        {
+          "quote": "what did that migration actually change",
+          "source": "Interview, backend engineer, research entry r_sw1"
+        },
+        {
+          "quote": "I just want a diff of the rows",
+          "source": "GitHub issue 14"
+        }
+      ]
+    },
+    "brandVoice": "Plain and exact. Commands first, no adjectives.",
+    "wordsToUse": [
+      "snapshot",
+      "diff",
+      "schema",
+      "rows"
+    ],
+    "wordsToAvoid": [
+      "blazing",
+      "next-generation",
+      "platform"
+    ],
+    "proofPoints": [],
+    "messagingPillars": [
+      {
+        "pillar": "See the change"
+      }
+    ],
+    "objections": [],
+    "learnings": []
+  },
+  "repoFiles": {
+    "Cargo.toml": "[package]\nname = \"sablewick-cli\"\nversion = \"0.9.2\"\nedition = \"2021\"\nrust-version = \"1.74\"\nlicense = \"MIT\"\ndescription = \"Compare two snapshots of a database.\"\n\n[dependencies]\nclap = { version = \"4\", features = [\"derive\"] }\nrusqlite = \"0.31\"\nserde_json = \"1\"\n\n[[bin]]\nname = \"sablewick\"\npath = \"src/main.rs\"\n",
+    "src/cli.rs": "use clap::{Parser, Subcommand};\n\n/// Compare two snapshots of a database.\n#[derive(Parser)]\n#[command(name = \"sablewick\")]\npub struct Cli {\n    #[command(subcommand)]\n    pub command: Command,\n}\n\n#[derive(Subcommand)]\npub enum Command {\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    /// Write a snapshot of a SQLite database to a file.\n    Snapshot {\n        #[arg(long)]\n        db: String,   // --db <path>\n        #[arg(long)]\n        out: String,  // --out <file>\n    },\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    /// Print what changed between two snapshots.\n    Diff {\n        a: String,\n        b: String,    // sablewick diff <a> <b>\n        #[arg(long, default_value = \"text\")]\n        format: String, // --format text|json\n    },\n\n\n\n}\n",
+    ".github/workflows/ci.yml": "name: ci\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        rust: [\"1.74\", \"stable\"]\n    steps:\n      - uses: actions/checkout@v4\n      - uses: dtolnay/rust-toolchain@master\n        with:\n          toolchain: ${{ matrix.rust }}\n      - run: cargo test\n",
+    "tests/diff_output.rs": "// tests/diff_output.rs\n#[test]\nfn prints_changed_rows() {\n    let out = run_diff(\"before.snap\", \"after.snap\");\n    assert_eq!(out, \"table users: 1 row changed\\n  id=1  plan: free -> pro\\n\");\n}\n",
+    "README.md": "# sablewick-cli\n\n![logo](docs/logo.png)\n\n## Table of contents\n- Why\n- Install\n- Usage\n- Watch mode\n\n## Why\n\nSablewick is a next-generation, blazing fast database comparison platform.\n\n## Install\n\n    cargo build --release\n    cp target/release/sablewick /usr/local/bin\n\n## Usage\n\n    sablewick snapshot --db app.sqlite --out before.snap\n    sablewick diff before.snap after.snap\n\n## Watch mode\n\n    sablewick watch --db app.sqlite\n",
+    "CONTRIBUTING.md": "Run `cargo test` before opening a PR.\n",
+    "LICENSE": "MIT License\n"
+  },
+  "research+": [
+    {
+      "id": "r_sw1",
+      "orgId": "org_synth",
+      "title": "Backend engineer: first run",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-20d}}T10:00:00.000Z",
+      "rawNotes": "First thing they tried: snapshot a SQLite file, run a migration, diff. Wanted the row changes, not only the schema.",
+      "summary": "Backend engineer: first run",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sw2",
+      "orgId": "org_synth",
+      "title": "GitHub issues: install errors",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-20d}}T10:00:00.000Z",
+      "rawNotes": "Two errors reported most often. 'error: linker cc not found' on a fresh Debian box: install build-essential, then rerun cargo install. 'snapshot version mismatch' when diffing snapshots written by different versions: write both snapshots again with the same sablewick version.",
+      "summary": "GitHub issues: install errors",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_rm_prev",
+      "orgId": "org_synth",
+      "title": "README: sablewick-cli {{today-30d}}",
+      "type": "other",
+      "outputType": "readme",
+      "content": "# README: sablewick-cli\n\nAudience: backend-engineers \u00b7 Kind: README\n\nFirst success: snapshot, change a row, diff. Five commands.\n",
+      "status": "approved",
+      "skillUsed": "artemis:readme-writer",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_synth_v1",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "readme-writer",
+        "backend-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z"
+    }
+  ]
+}

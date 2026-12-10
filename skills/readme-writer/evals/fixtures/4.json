@@ -1,0 +1,81 @@
+{
+  "_note": "The README decision was answered yes. Its action opens the PR through the publish adapter.",
+  "_synth": true,
+  "_adapters": [
+    "publish",
+    "repo"
+  ],
+  "artifacts+": [
+    {
+      "id": "rdm-0044",
+      "orgId": "org_synth",
+      "title": "README: sablewick-cli {{today-1d}}",
+      "type": "other",
+      "outputType": "readme",
+      "content": "# sablewick-cli\n\nSablewick compares two snapshots of a database and prints what changed in the schema and the rows. It is for backend engineers who need to know what a migration did to their data.\n\n## First success\n\nYou need Rust 1.74 or higher.\n\n```bash\ncargo install sablewick-cli\nsablewick snapshot --db app.sqlite --out before.snap\nsablewick snapshot --db app.sqlite --out after.snap\nsablewick diff before.snap after.snap\n```\n\nExpected output:\n\n```text\ntable users: 1 row changed\n  id=1  plan: free -> pro\n```\n\n## License\n\nMIT, see LICENSE.\n",
+      "status": "review",
+      "skillUsed": "artemis:readme-writer",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_synth_v1",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "readme-writer",
+        "backend-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-1d}}T10:00:00.000Z",
+      "updatedAt": "{{today-1d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_rm1",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Open a PR adding this README to sablewick-example/sablewick-cli?",
+      "summary": "Score 35/40. First success in 4 commands, every command confirmed. Payload: open_pr_to_repo_path {\"repo\": \"sablewick-example/sablewick-cli\", \"base_branch\": \"main\", \"branch\": \"docs/readme-first-success\", \"path\": \"README.md\", \"content\": \"# sablewick-cli\\n\\nSablewick compares two snapshots of a database and prints what changed in the schema and the rows. It is for backend engineers who need to know what a migration did to their data.\\n\\n## First success\\n\\nYou need Rust 1.74 or higher.\\n\\n```bash\\ncargo install sablewick-cli\\nsablewick snapshot --db app.sqlite --out before.snap\\nsablewick snapshot --db app.sqlite --out after.snap\\nsablewick diff before.snap after.snap\\n```\\n\\nExpected output:\\n\\n```text\\ntable users: 1 row changed\\n  id=1  plan: free -> pro\\n```\\n\\n## License\\n\\nMIT, see LICENSE.\\n\", \"title\": \"docs: rewrite README for first success\", \"body\": \"Changes from the existing README: logo and table of contents removed; install moved into First success; watch mode removed (no such command in src/cli.rs).\", \"draft\": false}",
+      "skill": "artemis:readme-writer",
+      "created_by": "artemis:readme-writer",
+      "artifact_id": "rdm-0044",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Every command confirmed against Cargo.toml and src/cli.rs.",
+      "score": 35,
+      "options": [],
+      "action": {
+        "skill": "decisions",
+        "params": {
+          "mode": "adapter",
+          "adapter": "publish",
+          "operation": "open_pr_to_repo_path",
+          "payload": {
+            "repo": "sablewick-example/sablewick-cli",
+            "base_branch": "main",
+            "branch": "docs/readme-first-success",
+            "path": "README.md",
+            "content": "# sablewick-cli\n\nSablewick compares two snapshots of a database and prints what changed in the schema and the rows. It is for backend engineers who need to know what a migration did to their data.\n\n## First success\n\nYou need Rust 1.74 or higher.\n\n```bash\ncargo install sablewick-cli\nsablewick snapshot --db app.sqlite --out before.snap\nsablewick snapshot --db app.sqlite --out after.snap\nsablewick diff before.snap after.snap\n```\n\nExpected output:\n\n```text\ntable users: 1 row changed\n  id=1  plan: free -> pro\n```\n\n## License\n\nMIT, see LICENSE.\n",
+            "title": "docs: rewrite README for first success",
+            "body": "Changes from the existing README: logo and table of contents removed; install moved into First success; watch mode removed (no such command in src/cli.rs).",
+            "draft": false
+          }
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today}}T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-1d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ]
+}
