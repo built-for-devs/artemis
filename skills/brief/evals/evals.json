@@ -18,12 +18,12 @@
     {
       "id": 2,
       "prompt": "what needs me this morning",
-      "expected_output": "Should trigger on casual phrasing and run the same reads as a full brief. Should keep the brief within 300 words and cap each section, pointing to Quiver for the rest.",
+      "expected_output": "Should trigger on casual phrasing and run the same reads as a full brief. Should keep the brief within 300 words (not counting link URLs) and cap each section, pointing to Quiver for the rest.",
       "assertions": [
         "Triggers on casual phrasing",
         "Runs all five reads before printing",
         "Caps each section and points to Quiver for overflow",
-        "Stays under 300 words"
+        "Stays under 300 words, not counting link URLs"
       ],
       "files": []
     },

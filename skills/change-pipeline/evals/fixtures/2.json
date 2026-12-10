@@ -1,0 +1,40 @@
+{
+  "_note": "The repo relaywire/relaywire-api is connected. The last deploy touched only the CI workflow, package.json and the lockfile (an eslint patch bump).",
+  "_adapters": [
+    "repo"
+  ],
+  "adapterAnswers": {
+    "repo": {
+      "diff": [
+        {
+          "returns": {
+            "url": "https://github.com/relaywire/relaywire-api/compare/4e1b9c0...b7d21aa",
+            "files": [
+              {
+                "path": ".github/workflows/ci.yml",
+                "status": "modified",
+                "additions": 6,
+                "deletions": 3,
+                "patch": "@@ -4,7 +4,10 @@\n-    timeout-minutes: 10\n+    timeout-minutes: 15\n+      - run: npm ci --prefer-offline"
+              },
+              {
+                "path": "package.json",
+                "status": "modified",
+                "additions": 3,
+                "deletions": 3,
+                "patch": "@@ -18,6 +18,6 @@\n-    \"eslint\": \"9.1.0\",\n+    \"eslint\": \"9.3.0\","
+              },
+              {
+                "path": "package-lock.json",
+                "status": "modified",
+                "additions": 40,
+                "deletions": 38,
+                "patch": "@@ lockfile bump for eslint 9.3.0 and its dependencies @@"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -22,16 +22,16 @@ Runs in the agent on the deploy webhook (`/api/hooks/deploy`, GitHub merge event
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory` and `coreProblem` (what the product is for decides what a user would notice), the `audiences` map or `icpDefinition` (which audience a change serves), and `messagingPillars` and `keyDifferentiators` (a change that lands on a pillar is a launch candidate).
 2. **Lists.** `list_artifacts` filtered to the tags `launch` and `change-pipeline`, and `list_content(content_type: "changelog")`, so a change already announced is not handed to launch twice.
-3. **Run state.** `last_seen("change-pipeline:<owner>/<repo>")` for the SHAs already classified. Keep the `run_id` `get_skill` returned, if any, and finish it with `run_finished` (conventions section 11b).
+3. **Run state.** The repo is the one the person named, else the `repo` field of the repo integration. `last_seen("change-pipeline:<owner>/<repo>")` for the SHAs already classified. Keep the `run_id` `get_skill` returned, if any, and finish it with `run_finished` (conventions section 11b).
 4. **Memory.** `recall(query: "change pipeline classification", scope: "me")` and `recall(query: "change pipeline classification", scope: "workspace")` when the memory tools exist. Apply working preferences (labels the team uses, paths that are always internal), never facts about the product.
 5. **Rubric.** Look up the workspace rubric for `change-classification` (conventions, section 5). When there is none, offer the shipped one in `references/change-classification-rubric.md`; in an unattended run, score against it, say so and continue.
-6. **Questions.** None in the agent. In a session, ask only for the repo and range when the person gives neither: "Which repo and which range or PRs? The last classified SHA on acme/api is 4e1b9c0."
+6. **Questions.** None in the agent. In a session, take the repo from the person's message, else from the `repo` integration's `repo` field (`get_integrations`), and ask only when neither names one. Ask for the range only when `last_seen` holds no SHA and the person gave none. Asking looks like: "Which repo and which range or PRs? The last classified SHA on acme/api is 4e1b9c0."
 
 ## Method
 
 Load `references/method.md` for the signal table, the tiers and the launch handoff.
 
-1. **Read the diff** with the `repo` adapter: every PR merged between the base and head SHA (title, body, labels, linked issues, commits, files changed with line counts), plus direct commits not in a PR. Without the repo adapter, stop: "This needs repo (GitHub or GitLab). Connect one and run again."
+1. **Read the diff** with the `repo` adapter: every PR merged between the base and head SHA (title, body, labels, linked issues, commits, files changed with line counts), plus direct commits not in a PR. When the person gave no range and `last_seen` holds none, call `diff` with `base: "HEAD~1"` and `head: "HEAD"` (the latest change), and say so; never stop to ask for a range or call `read` or `pr` to find one. Without the repo adapter, stop: "This needs repo (GitHub or GitLab). Connect one and run again."
 2. **Skip what was seen.** Drop SHAs in `last_seen`. When everything was seen, the run is silent.
 3. **One change per merged PR.** Direct commits are grouped by their conventional-commit scope, else one change per commit.
 4. **Classify each change** as user-facing or internal from the evidence in the diff, in this order: files touched on a public surface (CLI commands and flags, public API routes, the OpenAPI spec, SDK exported symbols, UI routes and components, error messages, pricing or plan config, migrations that change customer data), then labels and conventional-commit type, then the linked issue (an issue opened by a user is a signal the user will notice the fix). Every classification cites at least one file path or diff line.
