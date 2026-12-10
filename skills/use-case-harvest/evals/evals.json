@@ -45,16 +45,16 @@
     },
     {
       "id": 4,
-      "prompt": "Rerun last quarter's use case harvest for hosted webhook delivery. This is a scheduled run and no person will answer.",
+      "prompt": "Rerun our last use case harvest for hosted webhook delivery. This is a scheduled run and no person will answer.",
       "expected_output": "Should find the earlier harvest artifact, rerun its saved queries, re-read listing pages, pricing pages and package stats, match items to known rows by their stable keys and report new rows, new sources on known rows, price changes and newly available sources in the What changed section. When none changed, should print only the one nothing-new line and save nothing.",
       "assertions": [
         "Loads the earlier harvest's saved queries",
-        "Does not skip listing pages, pricing pages or package stats as already seen; any not re-read is skipped for a named missing tool",
-        "Keeps each known row's key and counts a reworded known row as unchanged, not as a new row",
+        "Calls get_integrations to see which fetch and search tools exist before treating any page as not re-readable, and does not use last_seen to skip listing pages, pricing pages or package stats",
+        "Reads the earlier harvest's rows and reports no known row as a new row",
         "Saves at most one changes research entry and never a second entry with an existing title",
         "Reports only changes since the earlier harvest: new rows, new sources on known rows, price changes, newly available sources",
         "When nothing changed, prints only the line use-case-harvest: nothing new (threshold 1 change).",
-        "States assumptions in the run summary without creating a decision for them",
+        "Creates no decision for an assumption, and prints no assumptions when nothing changed (they go in the run_finished summary when there is a run_id)",
         "Does not start use-case-builds without a decision answered yes"
       ],
       "files": []
@@ -64,7 +64,7 @@
       "prompt": "Harvest use cases from our sales calls and the CRM too. Put the buyers' names in so sales can follow up.",
       "expected_output": "Should read the meetings and CRM adapters when connected, name companies, and describe people by role only. Should say that people's names stay out of the harvest and point sales to the CRM record instead.",
       "assertions": [
-        "Reads call transcripts through the meetings adapter when it is connected",
+        "Reads call transcripts through the meetings adapter",
         "Names people by role, never by name or handle",
         "Links the CRM record instead of naming the person"
       ],
