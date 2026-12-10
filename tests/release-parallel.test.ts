@@ -18,6 +18,8 @@ type Fake = (o: { args: string[]; stdin?: string; cwd: string }) => Promise<Clau
 const cli = vi.hoisted(() => ({ run: undefined as unknown }));
 vi.mock("../scripts/claude-code-eval/claude-cli.ts", async (orig) => ({ ...(await orig<object>()), runClaude: (o: Parameters<Fake>[0]) => (cli.run as Fake)(o) }));
 
+vi.mock("../scripts/claude-code-eval/retry.ts", async (orig) => ({ ...(await orig<object>()), pause: async () => undefined }));
+
 const { hitUsageLimit } = await import("../scripts/claude-code-eval/claude-cli.ts");
 const { claudeCodeHarness } = await import("../src/harness.ts");
 
@@ -127,7 +129,8 @@ describe("a parallel release", { timeout: 60_000 }, () => {
     cli.run = (async (o) => {
       seen.push((active += 1));
       prepared.push(readdirSync(temp).filter((f) => f.startsWith("artemis-cc-eval-")).length);
-      await wait(3);
+      // Longer than the git check each case waits for in its slot.
+      await wait(150);
       active -= 1;
       if (isGrader(o)) return graded(o.stdin);
       sessions += 1;
@@ -205,29 +208,35 @@ describe("a parallel release", { timeout: 60_000 }, () => {
 
   it("an ordinary failure is still a failed run, and does not stop the others", async () => {
     const s = setup();
-    let first = true;
+    let failures = 0;
     cli.run = (async (o) => {
       if (isGrader(o)) return graded(o.stdin);
-      if (!first) return answer("done");
-      first = false;
+      // One case at a time, so the first case takes the first three tries.
+      if (failures === 3) return answer("done");
+      failures += 1;
       return { stdout: "", stderr: "segfault", code: 139, timedOut: false };
     }) satisfies Fake;
-    const record = await s.run(s.harness(2));
+    const record = await s.run(s.harness(1));
     const runs = Object.values(record.skills).flatMap((k) => Object.values(k.cases).flatMap((c) => c.runs));
     expect(runs.filter((r) => r === "error")).toHaveLength(1);
     expect(runs.filter((r) => r === "+")).toHaveLength(17);
   });
 
-  it("does not save a pass that ended after the files changed", async () => {
+  it("stops, saves nothing more and writes no record once the files changed", async () => {
     const s = setup();
     const file = join(s.repo.dir, "skills/alpha/SKILL.md");
     const text = readFileSync(file, "utf8");
+    let sessions = 0;
     cli.run = (async (o) => {
+      sessions += isGrader(o) ? 0 : 1;
       writeFileSync(file, `${text}edited\n`);
       return isGrader(o) ? graded(o.stdin) : answer("done");
     }) satisfies Fake;
-    await s.run(s.harness(4));
+    await expect(s.run(s.harness(4))).rejects.toThrow(/no record was written.*skills\/alpha\/SKILL\.md/);
+    // The cases that had a slot end; none of the other 23 starts.
+    expect(sessions).toBeLessThanOrEqual(4);
     expect(s.saved()).toEqual([]);
-    expect(s.lines.filter((l) => l.startsWith("Files changed while"))).toHaveLength(1);
+    expect(existsSync(s.dir)).toBe(false);
+    expect(s.lines.filter((l) => l.startsWith("Files changed."))).toHaveLength(1);
   });
 });

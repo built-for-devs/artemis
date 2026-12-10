@@ -409,7 +409,7 @@ describe("a finished release is not re-rolled", { timeout: 60_000 }, () => {
     void release({ git: w.repo.git, harness: dying, harnessName: "claude-code", skills: p.skills, scope: p.scope, base: p.base!, changedScope: p.changedScope!, sealed: SEALED, sealedRun: p.sealedRun!, sealedSample: 5, fingerprints: p.fingerprints!, probe: p.probe!, k: 3, recordsDir: w.dir, out: () => undefined, configuredModels: MODELS, journal: fileJournal(w.repo.dir) });
     const file = join(w.repo.dir, JOURNAL_FILE);
     const saved = () => (existsSync(file) ? readFileSync(file, "utf8") : "");
-    await expect.poll(() => saved().trim().split("\n").length).toBe(18);
+    await expect.poll(() => saved().trim().split("\n").length, { timeout: 25_000 }).toBe(18);
     const before = saved();
     const narrowCalls: string[] = [];
     await narrowed(w, ["s06"], { calls: narrowCalls });
@@ -434,9 +434,9 @@ describe("resuming a stopped release", { timeout: 60_000 }, () => {
       return harnessFor(w.repo, (_s, c) => c !== "quality", calls)(n, cases);
     };
     void release({ git: w.repo.git, harness: dying, harnessName: "claude-code", skills: p.skills, scope: p.scope, base: p.base!, changedScope: p.changedScope!, sealed: SEALED, sealedRun: p.sealedRun!, sealedSample: 5, fingerprints: p.fingerprints!, probe: p.probe!, k: 3, recordsDir: w.dir, out: () => undefined, configuredModels: MODELS, journal: fileJournal(w.repo.dir) });
-    await expect.poll(() => calls.length).toBe(18);
+    await expect.poll(() => calls.length, { timeout: 25_000 }).toBe(18);
     const file = join(w.repo.dir, JOURNAL_FILE);
-    await expect.poll(() => (existsSync(file) ? readFileSync(file, "utf8").trim().split("\n").length : 0)).toBe(18);
+    await expect.poll(() => (existsSync(file) ? readFileSync(file, "utf8").trim().split("\n").length : 0), { timeout: 25_000 }).toBe(18);
 
     // .release-runs/ is gitignored in the real repo.
     writeFileSync(join(w.repo.dir, ".git", "info", "exclude"), `${JOURNAL_DIR}/\n`);

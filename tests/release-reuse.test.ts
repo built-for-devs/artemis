@@ -40,13 +40,13 @@ function world() {
     const list = cases ?? (JSON.parse(repo.git.show("HEAD", `skills/${name}/evals/evals.json`)!) as { evals: { id: number; assertions: string[] }[] }).evals;
     return { cases: list.map((c) => ({ id: c.id, results: c.assertions.map((assertion) => ({ assertion, pass: !failing.has(name), reason: "r" })) })), receipt: { models: ["m"], inputTokens: 1, outputTokens: 1, costUsd: 0.1 } };
   };
-  const full = (over: { prints?: boolean } = {}) => {
+  const full = ({ prints, now, ...over }: { prints?: boolean; force?: boolean; now?: Date; claudeVersion?: string; harness?: Harness } = {}) => {
     calls.length = 0;
     lines.length = 0;
     // The stub reads only the skill's own folder, so the other inputs below are the key's own work.
     const p = stubFingerprinter(repo)(repo.git.head());
     if (!p.ok) throw new Error(p.reason);
-    return release({ git: repo.git, harness, harnessName: "claude-code", skills: ["alpha", "beta", "gamma"], scope: "all", sealed: [{ number: 1, skill: "alpha", prompt: "SECRET", assertions: ["SECRET"], expected_output: "" }], k: 3, recordsDir: dir, out: (l) => lines.push(l), configuredModels: MODELS, journal: fileJournal(repo.dir), ...(over.prints === false ? {} : { fingerprints: p.skills, probe: p.probe }) });
+    return release({ git: repo.git, harness, harnessName: "claude-code", skills: ["alpha", "beta", "gamma"], scope: "all", sealed: [{ number: 1, skill: "alpha", prompt: "SECRET", assertions: ["SECRET"], expected_output: "" }], k: 3, recordsDir: dir, out: (l) => lines.push(l), configuredModels: MODELS, journal: fileJournal(repo.dir), ...(now ? { now: () => now } : {}), ...over, ...(prints === false ? {} : { fingerprints: p.skills, probe: p.probe }) });
   };
   return { repo, dir, lines, calls, failing, harness, full };
 }
@@ -108,6 +108,56 @@ describe("reusing passes across commits", { timeout: 120_000 }, () => {
     expect(await change({ "docs/ADAPTERS.md": "new\n" })).toEqual(["beta"]);
     // Every skill's description is listed to every Claude Code session.
     expect(await change({ "skills/gamma/SKILL.md": skill("gamma", "crm, treg (optional)").replace("wants gamma", "asks for gamma") })).toEqual(EVERYTHING);
+  });
+
+  it("reruns for a top-level doc a skill names, and only sealed passes for the sealed-case code", async () => {
+    const w = world();
+    w.failing.add("gamma");
+    w.repo.commit({ "CONTRIBUTING.md": "one\n", "src/release/sealed.ts": "export const s = 1;\n", "skills/alpha/SKILL.md": `${skill("alpha", "none")}\nSee \`CONTRIBUTING.md\`.\n` });
+    await w.full();
+    w.repo.commit({ "CONTRIBUTING.md": "two\n" });
+    await w.full();
+    expect(ran(w.calls)).toEqual(["alpha", "alpha:sealed"]);
+    w.repo.commit({ "README.md": "# other\n" });
+    await w.full();
+    expect(ran(w.calls)).toEqual([]);
+    w.repo.commit({ "src/release/sealed.ts": "export const s = 2;\n" });
+    await w.full();
+    expect(ran(w.calls)).toEqual(["alpha:sealed"]);
+  });
+
+  it("reruns a skill whose fixtures hold {{today}} on another local day, with or without fingerprints", async () => {
+    const w = world();
+    w.failing.add("gamma");
+    w.repo.commit({ "skills/beta/evals/fixtures/1.json": '{"at":"{{today-2d}}"}\n' });
+    for (const prints of [true, false]) {
+      await w.full({ prints, force: true, now: new Date(2026, 11, 1, 0, 5) });
+      await w.full({ prints, force: true, now: new Date(2026, 11, 1, 23, 55) });
+      expect(ran(w.calls)).toEqual([]);
+      await w.full({ prints, force: true, now: new Date(2026, 11, 2, 0, 5) });
+      expect(ran(w.calls)).toEqual(["beta"]);
+    }
+  });
+
+  it("keeps the Claude Code version with each pass and shows it, but does not key on it", async () => {
+    const w = world();
+    w.failing.add("gamma");
+    const from = w.repo.git.head();
+    await w.full({ claudeVersion: "2.1.1" });
+    expect(w.lines).toContain("Claude Code 2.1.1 ran these evals.");
+    const head = w.repo.commit({ "docs/OTHER.md": "new\n" });
+    await w.full({ claudeVersion: "2.1.2" });
+    expect(w.calls).toEqual([]);
+    expect(w.lines.some((l) => l.startsWith(`Reused finished runs from commit ${from.slice(0, 7)} (same inputs; Claude Code 2.1.1): `))).toBe(true);
+    expect(JSON.parse(readFileSync(join(w.dir, `${head}.reused.json`), "utf8"))).toMatchObject({ reused: [{ commit: from, claude_code: ["2.1.1"] }] });
+  });
+
+  it("says why a run could not run, except for a sealed one", async () => {
+    const w = world();
+    await w.full({ harness: async (name, cases) => { throw new Error(`${name} ${cases ? "SECRET" : "broke"}`); } });
+    expect(w.lines.filter((l) => l.includes("could not run"))).toHaveLength(9);
+    expect(w.lines).toContain("eval beta: run 2 could not run: beta broke");
+    expect(w.lines.join("\n")).not.toContain("SECRET");
   });
 
   it("without fingerprints, passes count for their own commit only", async () => {

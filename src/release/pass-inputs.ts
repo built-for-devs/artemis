@@ -15,11 +15,37 @@ import { adapterCategories, adapterCategory, afterPromptState, NOT_EVAL_CODE } f
 
 const hash = (v: unknown): string => createHash("sha256").update(JSON.stringify(v)).digest("hex");
 
-/** Folders and files Claude Code loads from a plugin's root besides the ones its manifest names. */
-const PLUGIN_PARTS = ["commands", "agents", "hooks", "output-styles", "workflows", "monitors", "bin", ".mcp.json", ".lsp.json", "settings.json", "CLAUDE.md", "connectors"] as const;
+/**
+ * Every path a run or its key reads, in one list, so the key and the check that files stay put
+ * (guard.ts) cannot differ. `whole`: any change to it counts for every skill; the others are
+ * counted in part, below. `named`: its files also count for a skill whose text names them.
+ */
+const INPUTS: readonly { path: string; whole?: boolean; named?: boolean }[] = [
+  { path: "skills" },
+  { path: "skills/conventions", whole: true },
+  { path: "skills/_template", whole: true },
+  { path: "adapters" },
+  { path: "fixtures", whole: true },
+  { path: "src", named: true },
+  { path: "scripts", named: true },
+  { path: "docs", named: true },
+  { path: "release-gate", named: true },
+  { path: ".claude-plugin" },
+  { path: "package.json" },
+  { path: "package-lock.json" },
+  // What Claude Code loads from a plugin's root besides what its manifest names.
+  ...["commands", "agents", "hooks", "output-styles", "workflows", "monitors", "bin", ".mcp.json", ".lsp.json", "settings.json", "CLAUDE.md"].map((path) => ({ path, whole: true })),
+  { path: "connectors", whole: true, named: true },
+];
+
+/** INPUTS and the top-level docs as git pathspecs. */
+export const READ_PATHSPECS: readonly string[] = [...INPUTS.map((i) => i.path), ":(glob)*.md"];
 
 /** Files of this repo, outside skills/ and adapters/, that a text names by path. */
-const DOC_PATH = /\b(?:docs|connectors|scripts|src|release-gate)\/[\w./-]*\w/g;
+const DOC_PATH = new RegExp(`\\b(?:${INPUTS.filter((i) => i.named).map((i) => i.path).join("|")})\\/[\\w./-]*\\w`, "g");
+
+/** Whether a text names a top-level doc, such as README.md. A skill's own or another repo's README.md counts too. */
+const namesFile = (text: string, file: string): boolean => new RegExp(`(?<![\\w-])${file.replaceAll(".", "\\.")}(?![\\w-])`).test(text);
 
 /** SKILL.md frontmatter without its `metadata` block, which Claude Code does not show the model. */
 function frontmatter(md: string | null): string {
@@ -37,8 +63,8 @@ export function names(text: string, name: string): boolean {
   return new RegExp(`(?:artemis:|(?:skills|adapters|\\.\\.)/)${name}(?![\\w-])|\`/?${name}\`|\\*\\*${name}\\*\\*|(?<![\\w-])${name}\`? skill\\b`, "i").test(text);
 }
 
-/** Hashes the inputs of one skill's passes; `extra` is text its runs also see (sealed cases). Null without a fingerprint. */
-export type PassInputs = (skill: string, extra?: string) => string | null;
+/** Hashes the inputs of one skill's passes; `sealed` is the text of the sealed cases they run, if any. Null without a fingerprint. */
+export type PassInputs = (skill: string, sealed?: string) => string | null;
 
 export function passInputs(git: Git, sha: string, fingerprints: Record<string, string> | undefined): PassInputs {
   if (!fingerprints) return () => null;
@@ -65,16 +91,21 @@ export function passInputs(git: Git, sha: string, fingerprints: Record<string, s
     outside: afterPromptState(git, sha),
     code: Object.entries(git.blobs(sha, "src") ?? {}).filter(([p]) => !NOT_EVAL_CODE.test(p) && p !== "src/config.ts"),
     encoding: tree("src/release/judge.ts"),
-    trees: ["fixtures", "skills/conventions", "skills/_template", ...PLUGIN_PARTS].map((p) => [p, tree(p)]),
+    trees: INPUTS.filter((i) => i.whole).map((i) => [i.path, tree(i.path)]),
     loose: [loose(skillFiles), loose(adapterFiles)],
     listing: [...skills.map((n) => [n, frontmatter(git.show(sha, `skills/${n}/SKILL.md`))]), ...adapters.map((n) => [n, frontmatter(adapterMd.get(n) ?? null)])],
   });
-  return (skill, extra = "") => {
+  const rootDocs = (git.files(sha, ".") ?? []).filter((p) => /^[^/]+\.md$/.test(p));
+  // A sealed pass saves pass, fail or unsafe, and this file decides which checks make it unsafe.
+  const sealedCode = tree("src/release/sealed.ts");
+  return (skill, sealed) => {
     const print = fingerprints[skill];
     if (!print) return null;
-    const text = [textOf(`skills/${skill}`), conventions, extra].join("\n");
+    const text = [textOf(`skills/${skill}`), conventions, sealed ?? ""].join("\n");
     const categories = new Set(adapterCategories(git.show(sha, `skills/${skill}/SKILL.md`)));
-    const docs = [...new Set(text.match(DOC_PATH) ?? [])].sort();
+    // A case can connect an adapter category the skill does not declare (eval-workspace.ts, `_adapters`).
+    for (const [, list] of text.matchAll(/"_adapters"\s*:\s*\[([^\]]*)\]/g)) for (const [, kind] of list!.matchAll(/"([^"]+)"/g)) categories.add(kind!);
+    const docs = [...new Set([...(text.match(DOC_PATH) ?? []), ...rootDocs.filter((f) => namesFile(text, f))])].sort();
     return hash({
       shared,
       print,
@@ -82,19 +113,12 @@ export function passInputs(git: Git, sha: string, fingerprints: Record<string, s
       skills: skills.filter((n) => n !== skill && names(text, n)).map((n) => [n, folder(`skills/${n}`)]),
       adapters: adapters.filter((n) => categories.has(adapterCategory(adapterMd.get(n) ?? null) ?? "") || names(text, n)).map((n) => [n, folder(`adapters/${n}`)]),
       docs: docs.map((p) => [p, tree(p)]),
+      ...(sealed === undefined ? {} : { sealedCode }),
     });
   };
 }
 
-/** The paths a pass reads, for treeMatches. */
-const READ_PATHS = ["skills", "adapters", "fixtures", "src", "scripts", "connectors", "docs", ".claude-plugin", "package.json", "package-lock.json"] as const;
-
-/**
- * Whether the working tree still holds what `sha` holds. A release runs for hours; a pass that
- * ran while files were edited must not be saved as a result of the commit.
- */
-export function treeMatches(git: Git, sha: string): boolean {
-  if (git.dirty().some((p) => READ_PATHS.some((r) => p === r || p.startsWith(`${r}/`)))) return false;
-  const head = git.head();
-  return head === sha || READ_PATHS.every((p) => git.tree(head, p) === git.tree(sha, p));
+/** Whether a skill's evals or fixtures hold a `{{today}}` date, so its runs read other data each day. */
+export function usesToday(git: Git, sha: string, skill: string, sealed = ""): boolean {
+  return [sealed, ...(git.files(sha, `skills/${skill}/evals`) ?? []).map((p) => git.show(sha, p) ?? "")].some((text) => text.includes("{{today"));
 }

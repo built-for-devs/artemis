@@ -10,7 +10,8 @@ import { GATE_FILE, gateAt } from "./gate.ts";
 import { RUNS } from "./judge.ts";
 import { evaluate, type Evaluated, type PassOptions } from "./passes.ts";
 import { assertReplaceable, writeRecord, type RuleTwoRecord } from "./record.ts";
-import { reusedLines, writeReused } from "./reused.ts";
+import { READ_PATHSPECS } from "./pass-inputs.ts";
+import { reusedLines, writeReused, type ReusedPass } from "./reused.ts";
 import { skillTrees, upstreamOf } from "./scope.ts";
 import { MIN_SEALED_SAMPLE, sealedLine, sealedManifest, type SealedCase } from "./sealed.ts";
 
@@ -41,7 +42,6 @@ export interface ReleaseOptions extends PassOptions {
   probe?: { version: number; sha256: string; commit: string };
   k: number;
   recordsDir: string;
-  now?: () => Date;
   /** Replace a full, changed-only or approved record for the same commit. */
   force?: boolean;
 }
@@ -51,9 +51,9 @@ export function assertCleanTree(git: Git): void {
   const list = (paths: string[]): string => `${paths.slice(0, 5).join(", ")}${paths.length > 5 ? ", ..." : ""}`;
   const dirty = git.dirty();
   if (dirty.length) throw new ConfigError(`the working tree has uncommitted changes (${list(dirty)}); commit or stash them so the record matches the commit`);
-  // Ignored files under the evaluated folders would be read by the evals but are not in the commit.
-  const extra = git.changedIn(EVALUATED);
-  if (extra.length) throw new ConfigError(`the evaluated folders hold files that are not in the commit (${list(extra)}); remove them so the record matches the commit`);
+  // Ignored files where a run can read them are not in the commit.
+  const extra = git.changedIn(READ_PATHSPECS);
+  if (extra.length) throw new ConfigError(`the folders a run can read hold files that are not in the commit (${list(extra)}); remove them so the record matches the commit`);
 }
 
 /** What a record and a --runs-only run both need of the commit: a gate, and no skill its upstream repo tests. */
@@ -84,6 +84,12 @@ function printSealed(out: (line: string) => void, cases: Evaluated["sealed"]): v
   for (const number of Object.keys(cases).map(Number).sort((a, b) => a - b)) out(sealedLine(number, cases[String(number)]!.runs.filter((r) => r === "pass").length, RUNS));
 }
 
+/** Which saved runs were reused, and the Claude Code versions behind all of the runs. */
+function printProvenance(out: (line: string) => void, sha: string, reused: ReusedPass[], claude: string[]): void {
+  for (const line of reusedLines(reused, sha)) out(line);
+  if (claude.length) out(`Claude Code ${claude.join(", ")} ran these evals.`);
+}
+
 const spent = (r: Evaluated["receipt"]): string => `${r.inputTokens} in / ${r.outputTokens} out tokens, $${r.costUsd.toFixed(4)}`;
 
 export interface RunsOnlyOptions extends PassOptions {
@@ -105,9 +111,9 @@ export function assertRunsOnly(opts: Pick<RunsOnlyOptions, "git" | "skills" | "s
 export async function runsOnly(opts: RunsOnlyOptions): Promise<boolean> {
   assertRunsOnly(opts);
   const sha = opts.git.head();
-  const { skills, sealed, receipt, reused } = await evaluate(opts, sha, opts.skills, opts.sealed);
+  const { skills, sealed, receipt, reused, claude } = await evaluate(opts, sha, opts.skills, opts.sealed);
   printSealed(opts.out, sealed);
-  for (const line of reusedLines(reused, sha)) opts.out(line);
+  printProvenance(opts.out, sha, reused, claude);
   const count = (what: string, results: { passed: boolean }[]): string[] => (results.length ? [`${results.filter((r) => r.passed).length} of ${results.length} ${what} passed`] : []);
   opts.out(`runs only at ${sha}: ${[...count("skills", Object.values(skills)), ...count("sealed cases", Object.values(sealed))].join(", ")}; ${spent(receipt)}. No record was written; a release with the same inputs reuses these runs.`);
   return [...Object.values(skills), ...Object.values(sealed)].every((r) => r.passed);
@@ -127,9 +133,9 @@ export async function release(given: ReleaseOptions): Promise<RuleTwoRecord> {
     if (!id) throw new ConfigError(`commit ${sha} has no ${path}/ folder to evaluate`);
     trees[path] = id;
   }
-  const { skills, sealed: sealedCases, receipt, keys, reused } = await evaluate(opts, sha, opts.skills, toRun);
+  const { skills, sealed: sealedCases, receipt, keys, reused, claude } = await evaluate(opts, sha, opts.skills, toRun);
   printSealed(opts.out, sealedCases);
-  for (const line of reusedLines(reused, sha)) opts.out(line);
+  printProvenance(opts.out, sha, reused, claude);
   const sealedPassed = Object.values(sealedCases).every((c) => c.passed);
 
   const { changed_skills, sample_skills, shared_changes, carried_over = [], never_tested = [] } = opts.changedScope ?? {};

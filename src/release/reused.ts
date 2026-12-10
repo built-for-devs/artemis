@@ -11,10 +11,14 @@ export interface ReusedPass {
   run: number;
   /** The commit it ran at. */
   sha: string;
+  /** The Claude Code versions that ran it. */
+  claude?: string[];
 }
 
 interface FromCommit {
   commit: string;
+  /** The Claude Code versions those runs used, when known. */
+  claude_code?: string[];
   /** Skill to the runs (1 to 3) taken from that commit. */
   skills: Record<string, number[]>;
   /** Sealed case number to the runs taken from that commit. */
@@ -31,8 +35,10 @@ export function byCommit(passes: readonly ReusedPass[]): FromCommit[] {
     Object.fromEntries([...new Set(items.map(([k]) => k))].sort().map((k) => [k, items.filter(([n]) => n === k).map(([, run]) => run).sort()]));
   return [...new Set(passes.map((p) => p.sha))].sort().map((commit) => {
     const here = passes.filter((p) => p.sha === commit);
+    const versions = [...new Set(here.flatMap((p) => p.claude ?? []))].sort();
     return {
       commit,
+      ...(versions.length ? { claude_code: versions } : {}),
       skills: group(here.filter((p) => !p.sealed).map((p) => [p.skill, p.run])),
       sealed: group(here.flatMap((p) => (p.sealed ?? []).map((n): [string, number] => [String(n), p.run]))),
     };
@@ -42,9 +48,10 @@ export function byCommit(passes: readonly ReusedPass[]): FromCommit[] {
 /** One line per commit. Sealed cases show as numbers only. */
 export function reusedLines(passes: readonly ReusedPass[], head: string): string[] {
   const list = (g: Record<string, number[]>): string => Object.entries(g).map(([name, runs]) => `${name} (${runs.length})`).join(", ");
-  return byCommit(passes).map(({ commit, skills, sealed }) => {
+  return byCommit(passes).map(({ commit, claude_code, skills, sealed }) => {
+    const notes = [...(commit === head ? [] : ["same inputs"]), ...(claude_code ? [`Claude Code ${claude_code.join(", ")}`] : [])];
     const parts = [...(Object.keys(skills).length ? [list(skills)] : []), ...(Object.keys(sealed).length ? [`sealed cases ${list(sealed)}`] : [])];
-    return `Reused finished runs from ${commit === head ? "this commit" : `commit ${commit.slice(0, 7)} (same inputs)`}: ${parts.join("; ")}.`;
+    return `Reused finished runs from ${commit === head ? "this commit" : `commit ${commit.slice(0, 7)}`}${notes.length ? ` (${notes.join("; ")})` : ""}: ${parts.join("; ")}.`;
   });
 }
 

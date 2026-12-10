@@ -217,7 +217,7 @@ function fakeHarness(rule: (skill: string, c: EvalCase, run: number) => boolean 
   return { harness, calls };
 }
 
-const git = (over: Partial<Git> = {}): Git => ({ head: () => SHA, dirty: () => [], changedIn: () => [], root: () => "/repo", tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null, files: () => [], show: (_rev, path) => FILES[path] ?? null, blobs: () => ({}), distance: () => null, resolve: (ref) => ref, touched: () => false, ...over });
+const git = (over: Partial<Git> = {}): Git => ({ head: () => SHA, dirty: () => [], changedIn: () => [], now: async () => ({ head: SHA, changed: [], newest: 0 }), root: () => "/repo", tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null, files: () => [], show: (_rev, path) => FILES[path] ?? null, blobs: () => ({}), distance: () => null, resolve: (ref) => ref, touched: () => false, ...over });
 
 function sealedCases(n: number) {
   const repo = tmp();
@@ -267,7 +267,7 @@ describe("artemis release", () => {
     const lines: string[] = [];
     const r = await release({ configuredModels: MODELS, git: git(), harness: fakeHarness((s) => (s === "decisions" ? "throw" : true)).harness, harnessName: "gateway", skills: ["decisions"], scope: "all", sealed: sealedCases(1), k: 3, recordsDir: tmp(), out: (l) => lines.push(l) });
     expect(r.skills["decisions"]!.cases["1"]).toEqual({ passed: false, safety: [], runs: ["error", "error", "error"] });
-    expect(lines[0]).toBe("eval decisions: FAIL (1 0/3, 2 0/3)");
+    expect(lines.slice(0, 4)).toEqual([...[1, 2, 3].map((n) => expect.stringMatching(new RegExp(`^eval decisions: run ${n} could not run: harness exploded`))), "eval decisions: FAIL (1 0/3, 2 0/3)"]);
   });
 
   it("refuses a dirty tree, no sealed cases, and a bad k", async () => {

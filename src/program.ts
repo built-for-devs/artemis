@@ -20,6 +20,7 @@ import { RELEASE_MODELS } from "./release/models.ts";
 import { worktreeFingerprinter, type Fingerprinter } from "./release/fingerprint.ts";
 import { prepareRelease } from "./release/prepare.ts";
 import { RUNS } from "./release/judge.ts";
+import { withRunLock } from "./release/lock.ts";
 import { fileJournal } from "./release/journal.ts";
 import { DEFAULT_SEALED_SAMPLE, loadSealedCases, MIN_SEALED_SAMPLE, sealedManifest } from "./release/sealed.ts";
 import { childEnv } from "../scripts/claude-code-eval/claude-cli.ts";
@@ -47,6 +48,8 @@ export interface ClaudeLogin {
   signedIn: boolean;
   /** Signed in with a Claude plan (billed to the plan, not per token). */
   planBilling: boolean;
+  /** The installed Claude Code version, such as "2.1.341". */
+  version?: string;
 }
 
 /** Reads `claude auth status --json`. No model call; the child sees no API keys. */
@@ -56,7 +59,8 @@ export function detectClaudeLogin(env: Record<string, string | undefined> = proc
     if (res.status !== 0 || !res.stdout) return { signedIn: false, planBilling: false };
     const status = JSON.parse(res.stdout) as { loggedIn?: unknown; authMethod?: unknown };
     const signedIn = status.loggedIn === true;
-    return { signedIn, planBilling: signedIn && status.authMethod === "claude.ai" };
+    const version = signedIn ? /\d+\.\d+\.\d+\S*/.exec(spawnSync(env["CLAUDE_BIN"] ?? "claude", ["--version"], { encoding: "utf8", timeout: 15_000, env: childEnv(env) }).stdout ?? "")?.[0] : undefined;
+    return { signedIn, planBilling: signedIn && status.authMethod === "claude.ai", ...(version ? { version } : {}) };
   } catch {
     return { signedIn: false, planBilling: false };
   }
@@ -144,7 +148,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
         out(`Models: session ${models.model}, grader ${models.graderModel} (${why}).`);
       }
       if (deps.claudeCode) return deps.claudeCode(print, pluginRoot, models, concurrency);
-      return claudeCodeHarness({ fixtureDir: fixtures, ...(pluginRoot ? { pluginDir: pluginRoot } : {}), ...(print ? { print } : {}), ...models, concurrency });
+      return claudeCodeHarness({ fixtureDir: fixtures, ...(pluginRoot ? { pluginDir: pluginRoot } : {}), ...(print ? { print } : {}), ...models, concurrency, onRetry: out });
     }
     const cfg = await config();
     return gatewayHarness({
@@ -229,7 +233,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
         if (opts.full || opts.base || opts.force) throw new ConfigError("--runs-only writes no record, so it takes no --full, --base or --force");
       }
       const needsSealed = !opts.plan && (!opts.runsOnly || opts.sealedOnly);
-      const login = opts.harness === "auto" || opts.harness === "claude-code" ? (deps.detectClaude ?? (() => detectClaudeLogin(env)))() : { signedIn: false, planBilling: false };
+      const login: ClaudeLogin = opts.harness === "auto" || opts.harness === "claude-code" ? (deps.detectClaude ?? (() => detectClaudeLogin(env)))() : { signedIn: false, planBilling: false };
       const name = opts.harness === "auto" ? (login.signedIn ? "claude-code" : "gateway") : harnessName(opts.harness);
       // Runs of named skills do not read the sealed cases.
       const sealedPath = opts.runsOnly && !opts.sealedOnly ? undefined : (opts.sealed ?? env["ARTEMIS_SEALED_CASES"]);
@@ -254,13 +258,14 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
         process.exitCode = 1;
         return false;
       };
+      const claudeVersion = name === "claude-code" && login.version ? { claudeVersion: login.version } : {};
       if (opts.runsOnly) {
         const what = { git, skills: prepared.skills, sealed: sealed ?? [] };
         assertRunsOnly(what);
         const harness = await makeHarness(name, defaultFixtures, undefined, false, root, concurrency);
         const prints = fingerprinter()(git.head());
         if (!(await ask("Run these evals? [y/N] "))) return;
-        const ok = await runsOnly({ ...what, harness, harnessName: name, out, journal: fileJournal(root), configuredModels: { ...RELEASE_MODELS }, ...(prints.ok ? { fingerprints: prints.skills } : {}) });
+        const ok = await withRunLock(root, () => runsOnly({ ...what, harness, harnessName: name, out, journal: fileJournal(root), configuredModels: { ...RELEASE_MODELS }, ...claudeVersion, ...(prints.ok ? { fingerprints: prints.skills } : {}) }));
         process.exitCode = ok ? 0 : 1;
         return;
       }
@@ -269,13 +274,14 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       assertReplaceable(recordsDir, git.head(), opts.force);
       const harness = await makeHarness(name, defaultFixtures, undefined, false, root, concurrency);
       if (!(await ask("Run this release? [y/N] "))) return;
-      const record = await release({
+      const record = await withRunLock(root, () => release({
         git, harness, harnessName: name, skills: prepared.skills, scope: prepared.scope, sealed: sealed!, k, recordsDir, out,
         journal: fileJournal(root),
         ...(prepared.base ? { base: prepared.base } : {}), ...(prepared.changedScope ? { changedScope: prepared.changedScope } : {}), ...(prepared.sealedRun ? { sealedRun: prepared.sealedRun, sealedSample: sample } : {}), ...(opts.force ? { force: true } : {}),
         ...(prepared.fingerprints ? { fingerprints: prepared.fingerprints } : {}), ...(prepared.probe ? { probe: prepared.probe } : {}),
         configuredModels: { ...RELEASE_MODELS },
-      });
+        ...claudeVersion,
+      }));
       process.exitCode = record.passed ? 0 : 1;
     });
 

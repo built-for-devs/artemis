@@ -41,6 +41,12 @@ export class UsageLimitError extends ArtemisError {
 
 export const isUsageLimit = (err: unknown): err is UsageLimitError => err instanceof UsageLimitError;
 
+/** Files a release reads changed while it ran, so its results would not be the commit's. */
+export class TreeChangedError extends ArtemisError {}
+
+/** An error that ends the whole release, not one run: nothing new may start after it. */
+export const stopsRelease = (err: unknown): boolean => isUsageLimit(err) || err instanceof TreeChangedError;
+
 export class SpendCapError extends ArtemisError {
   readonly scope: "job" | "day";
   readonly capUsd: number;

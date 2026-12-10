@@ -44,7 +44,7 @@ export function overlayPath(pluginDir: string, skill: string, id: number): strin
 const pad = (n: number): string => String(n).padStart(2, "0");
 
 /** The local calendar day `days` from now: the day the run itself is told it is. */
-function localDay(now: Date, days: number): string {
+export function localDay(now: Date, days: number): string {
   const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days, 12);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }

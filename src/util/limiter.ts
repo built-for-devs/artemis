@@ -5,6 +5,8 @@ export interface Limiter {
   run<T>(fn: () => Promise<T>): Promise<T>;
   /** Starts nothing new: everything still waiting, and anything asked later, fails with `reason`. */
   stop(reason: Error): void;
+  /** Throws the reason once stopped. Work that holds a slot calls it before it starts anything again. */
+  check(): void;
 }
 
 export function limiter(max: number): Limiter {
@@ -27,6 +29,9 @@ export function limiter(max: number): Limiter {
     },
     stop(reason) {
       stopped ??= reason;
+    },
+    check() {
+      if (stopped) throw stopped;
     },
   };
 }

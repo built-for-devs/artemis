@@ -639,8 +639,30 @@ plan's usage limit sooner.
 or in its grading, no further case starts. The release waits for the runs in progress to end, writes
 no record, and exits 1. A pass the limit cut short is not saved and does not count as a failure.
 Run the same command again after the limit resets: it runs only the rest. The limit is read from
-the CLI's own error result, so a skill that writes about limits does not set it off. Any other
-error in a run is still a failed run.
+the CLI's own error result, so a skill that writes about limits does not set it off.
+
+**Brief failures are tried again inside the run.** On Claude Code, two things get at most 2 more
+tries each, after a wait of 5 and then 20 seconds:
+
+- *The run*, when the process died or the API failed (a lost connection, a 5xx, an overload) before
+  the model gave a result. It starts over in a fresh temporary folder. Any result from the model
+  stands, the turn limit included, and so does a run that reached our own timeout.
+- *The grading*, when the grader call failed, timed out or gave output that does not parse. It gets
+  the same transcript. A completed grade is never asked for again, whatever it says.
+
+A 429 counts as brief only when the CLI says it is "not your usage limit". Any other 429 stops the
+release, because it cannot be told from the plan's. Each retry prints a line (a sealed case shows
+its number only), and the eval record counts them in `retries` and `gradeRetries`. What still
+fails after that is a failed run.
+
+**One release at a time.** A release or `--runs-only` holds a lock in `.release-runs/` while it runs,
+and a second one in the same repo refuses to start. A lock left by a process that died is cleared.
+
+**Leave the repo alone while it runs.** Runs read the working tree. A release checks HEAD and every
+path a run can read before each case starts and after each pass. When one changed, even if it was
+put back, no further case starts, nothing more is saved, no record is written and it exits 1. Go
+back to the commit and run the same command again: it reuses the runs saved before the change.
+Work in another worktree meanwhile.
 
 ### Finished runs are reused
 
@@ -651,8 +673,9 @@ continues, and how a fix to one skill does not run the others again.
 
 **A record may hold runs made at an earlier commit with identical inputs.** The release prints the
 skills and the commit, and writes them to `releases/<sha>.reused.json` next to the record. Commit
-that file with the record. It is not a record: `verify`, `approve` and `npm run check` do not read
-it. The record's receipt counts reused runs at what they cost when they ran.
+that file with the record. **Reuse is listed only in that sidecar, and the gate does not read it**:
+the record does not mention reuse, and `verify`, `approve` and `npm run check` ignore the file.
+Whoever approves should read it. The record's receipt counts reused runs at what they cost when they ran.
 
 A saved pass counts only when all of these are the same:
 
@@ -665,16 +688,21 @@ A saved pass counts only when all of these are the same:
 - the folder of every other skill that the skill, its sealed cases or the conventions name, since a
   Claude Code run can load it. Skills named only by one of those are not followed further;
 - the adapters in the categories the skill declares, the adapters it names, and the files under
-  `docs/`, `connectors/`, `scripts/`, `src/` and `release-gate/` it names by path.
+  `docs/`, `connectors/`, `scripts/`, `src/` and `release-gate/` it names by path;
+- the top-level docs it names, such as `README.md` and `CONTRIBUTING.md`;
+- what Claude Code loads from the plugin's root (`commands/`, `agents/`, `hooks/`, `.mcp.json`,
+  `settings.json`, `CLAUDE.md` and the like);
+- the local calendar day, for a skill whose evals or fixtures use `{{today}}`;
+- `src/release/sealed.ts`, for sealed passes.
 
-Not counted, because the commit does not hold it: the version of the `claude` CLI, the day a run
-was made, and a change the provider makes to a model behind the same name.
+Not counted: the version of the `claude` CLI, which updates itself, and a change the provider makes to
+a model behind the same name. The CLI version is saved with each pass, printed, and listed in the
+sidecar with the commit.
 
-When the commit cannot be fingerprinted, a saved pass counts for that commit only. When files
-change while a release runs, the passes that end after that are not saved.
+When the commit cannot be fingerprinted, a saved pass counts for that commit only.
 
-**A finished pass stands, whatever its result.** A failed run, an errored one too, is reused like any
-other until something the skill depends on changes. Stopping, `--force`, a new commit or a new
+**A finished pass stands, whatever its result.** A failed run, also one that still failed after its
+retries, is reused like any other until something the skill depends on changes. Stopping, `--force`, a new commit or a new
 release does not re-roll it. A failed record keeps its passes. A passed record ends the passes it
 used, so the release after it runs them afresh. A release narrowed with `--skills` neither uses nor
 saves passes, unless it is `--runs-only`.
@@ -700,8 +728,9 @@ A release evaluates exactly this repository at HEAD. It refuses before any model
 cannot prove that:
 
 - Uncommitted or untracked changes outside `releases/` stop it.
-- Untracked or ignored files inside `skills/`, `adapters/` or `fixtures/` stop it, because the
-  evals would read files the commit does not hold.
+- Ignored files where a run can read them (`skills/`, `adapters/`, `fixtures/`, `src/`, `scripts/`,
+  `docs/`, the plugin's other folders) stop it, because the commit does not hold them.
+  `scripts/claude-code-eval/results/` is allowed.
 - `ARTEMIS_SKILLS_DIR` and `ARTEMIS_PLUGIN_DIR` stop it (unset them; they are for `eval` only).
   It has no `--fixtures` flag: it always reads `skills/`, `adapters/` and `fixtures/workspace/`
   of the repo it runs in, which must be the git root.
