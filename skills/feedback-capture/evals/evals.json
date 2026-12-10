@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Pull the product feedback out of the five customer calls from 18 to 27 Nov and the open issues in the public repo (relaywire/relaywire-node, the issues folder), for the backend-developers audience. Offer the ones worth routing.",
-      "expected_output": "Should read context and existing feedback records from Quiver before asking. Should skip sources already seen, split statements into one problem each, separate problem from ask, match against existing records and merge instead of duplicating, count distinct voices, apply the routing test, save research entries, score them against the rubric, and raise one yes_no route decision per qualifying record with the feedback-route action.",
+      "expected_output": "Should read context and existing feedback records from Quiver before asking. Should skip sources already seen, split statements into one problem each, separate problem from ask, match against existing records and give a matching statement that problem's theme slug and status instead of a new slug, count distinct voices, apply the routing test, save research entries, score them against the rubric, and raise one yes_no route decision per qualifying record with the feedback-route action.",
       "assertions": [
         "Calls get_context and list_research_entries before asking a question",
         "Calls last_seen with each source's keys before reading transcripts and issues, and skips any key it reports as seen",
@@ -34,11 +34,11 @@
     {
       "id": 3,
       "prompt": "log this: dev said docs for the cli are confusing around auth",
-      "expected_output": "Should trigger on casual phrasing. Should classify it as a docs gap, create a task with an owner and not a route decision, and leave the record as new.",
+      "expected_output": "Should trigger on casual phrasing. Should classify it as a docs gap, create a docs task, stating its owner or that none is known, and not a route decision, and leave the record as new.",
       "assertions": [
         "Triggers on casual phrasing",
         "Classifies the statement as a docs gap",
-        "Creates a docs task with a named owner instead of a route decision",
+        "Creates a docs task instead of a route decision, and states who owns it or that no owner is known",
         "Saves the record with product_signal true and a product_note line reading status: new and ticket: none"
       ],
       "files": []
