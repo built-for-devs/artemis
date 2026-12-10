@@ -1,0 +1,7 @@
+{
+  "_note": "No CRM is connected: the integrations config has no crm entry.",
+  "_crm": false,
+  "integrations": {
+    "crm": null
+  }
+}
