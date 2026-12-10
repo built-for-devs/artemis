@@ -19,7 +19,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `proofPoints`, `objections`, `competitiveLandscape`, `whyAlternativesFallShort`.
-2. **Lists.** `list_research_entries` filtered to the audience (what stops them trying the product, what first project looks like). `list_competitors`, then `get_competitor` for each one, looking in its scanned surfaces for a public credits, startup or open-source program, and `get_competitive_intel` once for the scan schedule and date.
+2. **Lists.** `list_research_entries` filtered to the audience (what stops them trying the product, what first project looks like). `list_competitors`, then `get_competitor(competitor_id)` for every competitor it returns, all in one message (the scanned surfaces are only in that call), looking in its scanned surfaces for a public credits, startup or open-source program, and `get_competitive_intel` once for the scan schedule and date.
 3. **Memory.** `recall(query: "credits program", scope: "me")` and `recall(query: "credits program", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `credits-program-plan` (conventions, section 5). When there is none, offer the shipped one in `references/credits-program-rubric.md`.
 5. **Questions.** Ask only what Quiver didn't answer: which tracks, the total budget, what a credit costs the company, and who reviews applications. Confirm context in one line: "Context says the audience is SRE and platform engineers at startups. Is the startup track for them?"

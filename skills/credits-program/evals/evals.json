@@ -3,13 +3,14 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Design a credits program for startups and open-source projects. Audience is platform-engineers. Budget is 1,000 and a credit costs us 0.003. The startup track gives 5,000 credits per grant and we can review 20 approvals. The open-source track gives 2,000 credits per grant and we can review 15 approvals.",
+      "prompt": "Design a credits program for startups and open-source projects. Audience is platform-engineers. Budget is 1,000 and a credit costs us 0.003. The startup track gives 5,000 credits per grant and we can review 20 approvals. For open source we haven't decided the grant size yet; we can review 15 approvals.",
       "expected_output": "Should read context, research and competitor intel from Quiver first, give each track a goal, compute maximum exposure from the stated cost and budget, write checkable eligibility, an application flow with messages, an expiry path, and end with a yes_no decision naming the maximum exposure.",
       "assertions": [
         "Calls get_context before asking a question",
         "Uses the platform-engineers audience entry",
         "Reads competitor programs through get_competitor and get_competitive_intel and cites the source of each program it compares",
-        "Computes maximum exposure per track and in total from the given cost and budget",
+        "Computes maximum exposure for the startup track from the given cost, grant size and approvals, and checks it against the budget",
+        "Leaves the open-source grant size and its exposure as to be set and suggests no figure for it",
         "Every eligibility criterion has a way to check it",
         "Includes an expiry and conversion path",
         "Scores against the credits-program-plan rubric",
