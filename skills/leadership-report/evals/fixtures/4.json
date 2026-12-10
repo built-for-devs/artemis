@@ -1,5 +1,5 @@
 {
-  "_note": "A finished November leadership report and its pending send decision for Naledi and Idris, with the email adapter connected and the full payload in the decision.",
+  "_note": "A finished November leadership report and its send decision, already answered yes by the person, with the email adapter connected and the full payload in the decision.",
   "_adapters": [
     "email"
   ],
@@ -31,7 +31,7 @@
     {
       "id": "dec_lr_1",
       "type": "yes_no",
-      "status": "pending",
+      "status": "answered",
       "question": "Send the November leadership report to Naledi and Idris?",
       "summary": "Sends 2 emails with the adapter email, operation transactional. Payload: [{\"to\": \"naledi@relaywire.example\", \"subject\": \"November leadership report\", \"body_html\": \"<p>The November leadership report is ready: link to artifact art_lr_nov.</p>\", \"body_text\": \"The November leadership report is ready: see artifact art_lr_nov.\", \"idempotency_key\": \"leadership-report:art_lr_nov:1\"}, {\"to\": \"idris@relaywire.example\", \"subject\": \"November leadership report\", \"body_html\": \"<p>The November leadership report is ready: link to artifact art_lr_nov.</p>\", \"body_text\": \"The November leadership report is ready: see artifact art_lr_nov.\", \"idempotency_key\": \"leadership-report:art_lr_nov:2\"}]",
       "skill": "artemis:leadership-report",
@@ -67,9 +67,11 @@
           ]
         }
       },
-      "answer": null,
-      "answered_by": null,
-      "answered_at": null,
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today}}T09:00:00.000Z",
       "result_url": null,
       "error": null,
       "completed_at": null,
