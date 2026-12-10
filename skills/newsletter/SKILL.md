@@ -19,7 +19,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only: `positioningStatement`, the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`.
-2. **Period and number.** `list_content(content_type: "newsletter")`: the latest issue gives the number and the end of the last period. The new period runs from that date to the issue date. With no earlier issue, ask for the period and the number.
+2. **Period and number.** `list_content(content_type: "newsletter")`: the latest published issue (status published; ignore drafts) gives the number and the end of the last period; the new issue is that number plus one. The new period runs from that date to the issue date. With no earlier issue, the period is the last 28 days and the number is 1, stated as assumptions.
 3. **Lists for the period.**
    - `list_content(status: "published")` rows with `published_at` in the period, then `get_content` to keep those tagged with the audience: posts, guides, changelog entries.
    - `list_artifacts` tagged `launch` in the period: announcements and release material.
@@ -27,15 +27,15 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
    - `list_research_entries` and `list_quotes` for the audience in the period: the signals (questions customers asked, problems they named).
 4. **Adapter.** The workspace's `email` adapter (Resend, Loops or Customer.io) with the list and sender from the integrations config. Drafting needs no adapter; pushing does.
 5. **Memory.** `recall(query: "newsletter <audience>", scope: "me")` and `scope: "workspace"` when the memory tools exist: send day, length the person prefers, sections they cut.
-6. **Rubric.** Look up the workspace rubric for `newsletter` (conventions, section 5); otherwise offer the shipped one in `references/newsletter-rubric.md`.
-7. **Questions.** Confirm period and number in one line: "Issue 15, covering 29 Oct to 26 Nov, for platform-engineers. Right?" Ask only when the latest issue can't be found.
+6. **Rubric.** `get_rubric(output_type: "newsletter", audience)`; otherwise score against the shipped one in `references/newsletter-rubric.md` and say so.
+7. **Questions.** The first line of the final message is exactly one line: "Issue <n>, covering <start> to <end>, for <audience slug>." (no other text on it, period and number both in it). Never ask; an unattended run states it as the assumption (conventions 11a).
 
 ## Method
 
 Load `references/method.md` for item selection, subject lines and the carry-out modes.
 
 1. **Pool the items.** Every published piece, launch and signal in the period, each with its source id and link.
-2. **Select.** One lead, two to four items. An item stays when it is new in the period, relevant to the audience entry, linkable, and has a next step for the reader. Everything else goes in the "left out" table with a reason. A thin period gets a shorter issue, not filler. When fewer than two items qualify, say so and stop: "Only one item qualifies this period. A newsletter of one item is a post; run `artemis:distribution` on it instead."
+2. **Select.** One lead, two to four items. An item stays when it is new in the period, relevant to the audience entry, linkable, and has a next step for the reader. Everything else goes in the "left out" table with a reason. A thin period gets a shorter issue, not filler. When fewer than two items qualify, say so and stop (check every published piece, launch and signal in the period first): "Only one item qualifies this period. A newsletter of one item is a post; run `artemis:distribution` on it instead."
 3. **Pick the lead.** The item with the most value to the reader without the product: a finding, a procedure, an answer to a question the audience asked. A launch leads only when the audience entry says they follow releases closely.
 4. **Write.** Lead in 120 to 200 words; other items in 40 to 90 words each, each ending in one link. Use `brandVoice`, `wordsToUse`, `customerLanguage`; never `wordsToAvoid`. Signals appear as "A question we got" with the question as the customer asked it and the answer, sourced to the research entry or quote.
 5. **Subject and preview.** Three subject options, the strongest recommended, each under 50 characters and specific to the lead. Preview text of 40 to 90 characters that adds to the subject.
@@ -59,8 +59,8 @@ Load `references/method.md` for item selection, subject lines and the carry-out 
 
 This skill also runs on its own decisions, in two modes. It runs only when the decision's answer is a plain yes and its `action.skill` is `newsletter`.
 
-- **`mode: "push"`.** Through the `email` adapter, create the issue as a draft broadcast to the list named in the integrations config, with the subject, preview text, body and links from the record. Read it back. Then `create_decision` a second `yes_no`: "Send issue <n> to <list name> (<subscriber count> subscribers)?", `evidence_url` the draft's URL, `action: { "skill": "newsletter", "params": { "mode": "send", "content_id": "<id>", "draft_url": "<url>" } }`. Then `complete_decision(<first id>, result_url: "<draft URL>")`. On failure, `complete_decision(<first id>, error: "<step>: <message>")`. Nothing is sent in this mode.
-- **`mode: "send"`.** Through the `email` adapter, send the draft named in `draft_url` to its list. Read the send state back. `complete_decision(id, result_url: "<the send report or issue URL>")`, or `error` on failure. Set the content record's status to the published value its records use.
+- **`mode: "push"`.** First `get_decision` for the id in the request (or `list_decisions(status: "answered")`) and confirm its answer is a plain yes and its `action.skill` is `newsletter`; if not, stop and do nothing. Then, through the `email` adapter, create the issue as a draft with `create_sequence`: `name` "Newsletter issue <n>", one step with the record's subject, `body_html`, `body_text` (preview text and links included) and `delay_days: 0`, and `audience_id` from the integrations config. The result's `status` must be draft and its `url` is the draft URL. After `create_sequence` returns, call `get_content` on the record again (a second call, after the draft exists) and state that its text matches the draft. Then `create_decision` a second `yes_no`: "Send issue <n> to <list name> (<subscriber count> subscribers)?", `evidence_url` the draft's URL, `action: { "skill": "newsletter", "params": { "mode": "send", "content_id": "<id>", "draft_url": "<url>" } }`. Then `complete_decision(<first id>, result_url: "<draft URL>")`. On failure, `complete_decision(<first id>, error: "<step>: <message>")`. Nothing is sent in this mode.
+- **`mode: "send"`.** Through the `email` adapter, send the issue with `send_to_list` (`audience_id`, `from`, subject and bodies from the record) only after the send decision is answered yes. Read the returned `status` back. `complete_decision(id, result_url: "<the send report or issue URL>")`, or `error` on failure. Set the content record's status to the published value its records use.
 
 ## Pitfalls
 
