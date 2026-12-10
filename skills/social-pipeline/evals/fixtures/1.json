@@ -145,11 +145,11 @@
     {
       "id": "cnt_ci3",
       "orgId": "org_relaywire",
-      "title": "Social slot: duplicate runs from retried pushes",
+      "title": "Social slot: retry storms after a CI outage",
       "slug": "cnt-ci3",
       "contentType": "social_thread",
       "status": "draft",
-      "body": "Slot brief. Audience: ci-owners. Angle: a retried delivery with the same event id should not start a second build. Evidence to use: cnt_2.",
+      "body": "Slot brief. Audience: ci-owners. Angle: backoff alone does not stop a retry storm; it also needs jitter and per-endpoint limits. Evidence to use: cnt_2.",
       "excerpt": null,
       "metaTitle": null,
       "metaDescription": null,
