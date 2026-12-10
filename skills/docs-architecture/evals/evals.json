@@ -3,13 +3,13 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Design the information architecture for our docs site for the platform-engineers audience. The docs are in the ferrule/docs repo under /content and the sidebar is /content/sidebar.json. Tell me what's missing.",
+      "prompt": "Design the information architecture for our docs site for the platform-engineers audience. The docs are in the relaywire/docs repo under /content and the sidebar is /content/sidebar.json. Tell me what's missing.",
       "expected_output": "Should read context and research from Quiver first, inventory the repo, build a job list with sources, map jobs to pages, design at most seven sections in journey order, write a gap table with priorities, include redirects, score against the docs-architecture rubric and end with one yes_no decision.",
       "assertions": [
         "Calls get_context before asking a question",
         "Uses the platform-engineers audience entry",
         "Looks up the docs-architecture rubric before scoring",
-        "Inventories pages through the repo adapter, including pages missing from navigation",
+        "Reads the docs source (repo adapter or checkout) and inventories pages, including pages missing from navigation",
         "Lists jobs in the audience's words with a research source or an assumed label",
         "Proposes at most seven top-level sections and at most three levels of navigation",
         "Gives each gap row an action, job, stage, priority, owner and effort",

@@ -1,0 +1,63 @@
+{
+  "_note": "A saved docs architecture artifact with a gap table of five non-Keep rows and a redirect table, and its yes_no decision already answered yes. The carry-out is the run.",
+  "artifacts+": [
+    {
+      "id": "art_da_1",
+      "orgId": "org_relaywire",
+      "title": "Docs architecture: Relaywire 2026-12-08",
+      "type": "other",
+      "content": "# Docs architecture: Relaywire 2026-12-08\n\nAudience: platform-engineers \u00b7 2026-12-08 \u00b7 Owner: docs \u00b7 relaywire/docs /content \u00b7 Quiver: art_da_1\n\n## 1. Summary\n\n15 pages found, 12 jobs listed: 5 served, 4 partly served, 3 unserved.\n\n| Action | Pages |\n|---|---|\n| Keep | 8 |\n| Create | 2 |\n| Rewrite | 1 |\n| Move | 1 |\n| Merge | 1 |\n| Delete | 1 |\n\n## 4. Gaps and changes\n\n| Action | Page | Job | Stage | Priority | Owner | Effort |\n|---|---|---|---|---|---|---|\n| Create | Replay from the dashboard: a guide for a failed deploy | replay events after a bad deploy | First Value | P1 | docs | M |\n| Create | Troubleshooting: events never reach localhost | get a webhook to my laptop | Onboarding Setup | P1 | docs | S |\n| Rewrite | Quickstart: send your first event | get a webhook to my laptop | Onboarding Setup | P1 | docs | S |\n| Move | content/pricing-limits.md to /reference/limits | find the limits for my plan | Expansion | P3 | docs | S |\n| Merge | Signature verification in Node into Verify webhook signatures | check a webhook came from Relaywire | Onboarding Setup | P2 | SDK | S |\n| Delete | Setup (legacy) | none | none | P2 | docs | S |\n| Keep | How retries work | understand retries | Adoption | none | docs | none |\n\n## 5. Redirects\n\n| Old path | New path | Action |\n|---|---|---|\n| /pricing-limits | /reference/limits | Move |\n| /guides/node-signature-verification | /guides/verify-signatures | Merge |\n| /guides/old-webhook-setup | /quickstart | Delete |\n",
+      "status": "review",
+      "skillUsed": "artemis:docs-architecture",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "docs-architecture",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-12-08T10:00:00.000Z",
+      "updatedAt": "2026-12-08T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_da_1",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Adopt this docs structure and create one task per Create, Rewrite, Move, Merge, Split or Delete row?",
+      "summary": "15 pages, 6 changes: 2 Create, 1 Rewrite, 1 Move, 1 Merge, 1 Delete, and 3 redirects.",
+      "skill": "artemis:docs-architecture",
+      "created_by": "artemis:docs-architecture",
+      "artifact_id": "art_da_1",
+      "content_id": null,
+      "evidence_url": "https://relaywire.quivergtm.dev/research/r_9",
+      "recommend": "yes",
+      "reason": "3 rows are P1 for Onboarding Setup and First Value.",
+      "score": 8.1,
+      "options": [],
+      "action": {
+        "skill": "docs-architecture",
+        "params": {
+          "artifact_id": "art_da_1"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "2026-12-09T10:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "2026-12-08T10:05:00.000Z",
+      "comments": []
+    }
+  ]
+}
