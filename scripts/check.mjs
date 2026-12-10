@@ -222,11 +222,37 @@ function textFiles(dir, out = []) {
   return out;
 }
 const EM = "\u2014";
+const CLAIMED = new Map();
+function textFilesAll(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) textFilesAll(path, out);
+    else out.push(path);
+  }
+  return out;
+}
 for (const item of [...skills, ...adapters]) {
   if (item.error) continue;
   const dir = join(ROOT, item.dir, item.name);
   const [repo, path] = String(item.data.metadata?.["artemis-source"] ?? "").split(" ");
   const upstream = UPSTREAM_LICENSES[repo] ? UPSTREAM[repo]?.files ?? {} : null;
+  // A release never runs a skill from an upstream that tests it (release-gate/gate.json), so the
+  // claim must hold: the upstream really has that skill at the pinned commit.
+  if (upstream && item.dir === "skills") {
+    if (!upstream[`${path}/SKILL.md`]) problems.push(`${item.dir}/${item.name}: artemis-source names ${repo} ${path}, which has no SKILL.md in scripts/upstream-files.json`);
+    else {
+      // Tied by content: a file other than SKILL.md byte-identical to upstream, or, when upstream
+      // ships only SKILL.md, the upstream skill's own name. One upstream skill, one of ours.
+      const others = Object.keys(upstream).filter((k) => k.startsWith(`${path}/`) && k !== `${path}/SKILL.md`);
+      const tied = others.length
+        ? textFilesAll(dir).some((f) => f !== join(dir, "SKILL.md") && upstream[`${path}/${f.slice(dir.length + 1)}`] === blobId(readFileSync(f)))
+        : path.split("/").pop() === item.name;
+      if (!tied) problems.push(`${item.dir}/${item.name}: nothing ties it to ${repo} ${path}: no file matches upstream byte for byte${others.length ? "" : ", and its name is not the upstream skill's"}`);
+      const key = `${repo} ${path}`;
+      if (CLAIMED.has(key)) problems.push(`${item.dir}/${item.name}: ${key} is already vendored as skills/${CLAIMED.get(key)}`);
+      else CLAIMED.set(key, item.name);
+    }
+  }
   if (upstream && UPSTREAM[repo]?.ships_evals) {
     const want = upstream[`${path}/evals/evals.json`];
     const file = join(dir, "evals", "evals.json");
@@ -254,7 +280,7 @@ for (const file of existsSync(join(ROOT, "fixtures")) ? textFiles(join(ROOT, "fi
 // The release gate's data (release-gate/): the fixed sample, and which checks are safety checks. A
 // check that reads like one must be marked, or carry a reviewed reason why it is not.
 {
-  const { checksAt, SAFETY_DIR, GATE_FILE } = await import("../src/release/gate.ts");
+  const { checksAt, SAFETY_DIR, GATE_FILE, sourceRepo } = await import("../src/release/gate.ts");
   const { gateProblems, kindsIn, safetyProblems } = await import("../src/release/safety-lint.ts");
   const read = (path) => (existsSync(join(ROOT, path)) ? readFileSync(join(ROOT, path), "utf8") : null);
   const names = new Set(skills.map((s) => s.name).filter((n) => n !== "conventions" && n !== "_template"));
@@ -269,7 +295,14 @@ for (const file of existsSync(join(ROOT, "fixtures")) ? textFiles(join(ROOT, "fi
   for (const f of existsSync(join(ROOT, SAFETY_DIR)) ? readdirSync(join(ROOT, SAFETY_DIR)) : []) {
     if (!f.endsWith(".json") || !names.has(f.slice(0, -".json".length))) problems.push(`${SAFETY_DIR}/${f}: no such skill`);
   }
-  problems.push(...gateProblems(read(GATE_FILE), names, (name) => kindsIn(read(`${SAFETY_DIR}/${name}.json`), name), (name) => /"reviewed": true/.test(read(`${SAFETY_DIR}/${name}.json`) ?? "")));
+  let tested = [];
+  try {
+    tested = JSON.parse(read(GATE_FILE) ?? "{}").upstream_tested ?? [];
+  } catch {
+    // gateProblems reports a gate file that is not JSON.
+  }
+  const isUpstream = (name) => tested.includes(sourceRepo(read(`skills/${name}/SKILL.md`) ?? "") ?? "");
+  problems.push(...gateProblems(read(GATE_FILE), names, (name) => kindsIn(read(`${SAFETY_DIR}/${name}.json`), name), (name) => /"reviewed": true/.test(read(`${SAFETY_DIR}/${name}.json`) ?? ""), isUpstream));
 }
 
 // Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md). Every

@@ -100,16 +100,23 @@ function passedProblems(r: ReleaseRecord): string[] {
 const listed = (names: readonly string[]): string => `${names.slice(0, 10).join(", ")}${names.length > 10 ? `, and ${names.length - 10} more` : ""}`;
 const sameSet = (a: readonly string[], b: readonly string[]): boolean => [...a].sort().join() === [...b].sort().join();
 
-/** Rule 2: which skills ran, which did not, and whether the lists agree with each other. */
+/** Rules 2 and 3: which skills ran, which did not, and whether the lists agree with each other. */
 function ruleTwoScope(r: RuleTwoRecord): string[] {
   const problems: string[] = [];
-  const lists = { changed_skills: r.changed_skills ?? [], sample_skills: r.sample_skills ?? [], carried_over: r.carried_over, never_tested: r.never_tested };
+  const upstream = r.upstream_skills ?? [];
+  const lists = { changed_skills: r.changed_skills ?? [], sample_skills: r.sample_skills ?? [], carried_over: r.carried_over, never_tested: r.never_tested, upstream_skills: upstream };
   for (const [name, list] of Object.entries(lists)) if (new Set(list).size !== list.length) problems.push(`${name} lists a skill twice`);
   const ran = Object.keys(r.skills);
   for (const name of ["carried_over", "never_tested"] as const) {
     const both = r[name].filter((s) => ran.includes(s));
     if (both.length) problems.push(`${name} names ${listed(both)}, which this release ran`);
+    const up = r[name].filter((s) => upstream.includes(s));
+    if (up.length) problems.push(`${name} names ${listed(up)}, which upstream_skills lists`);
   }
+  if (r.rule === 3 && !r.upstream_skills) problems.push("a rule 3 record has no upstream_skills");
+  if (r.rule === 2 && r.upstream_skills) problems.push("upstream_skills belongs only to rule 3");
+  const ranUpstream = ran.filter((s) => upstream.includes(s));
+  if (ranUpstream.length) problems.push(`upstream_skills names ${listed(ranUpstream)}, which this release ran; a rule 3 release never runs them`);
   if (r.scope === "changed") {
     if (!r.base) problems.push('scope is "changed", but the record names no base');
     else if (r.base === r.sha) problems.push("the base is the record's own sha");

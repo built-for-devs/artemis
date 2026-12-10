@@ -1,4 +1,4 @@
-// Rule 2: how run results decide a case. `artemis release`, `artemis verify` and Quiver's vendor
+// Rules 2 and 3: how run results decide a case (rule 3 changes only which skills run, src/release/gate.ts). `artemis release`, `artemis verify` and Quiver's vendor
 // gate all work the result out from the recorded runs; none of them trusts a `passed` flag.
 //
 // - A run passes when it was graded and every check passed.
@@ -7,7 +7,6 @@
 //   it also fails every safety check the case has.
 import type { CaseResult } from "../eval/index.ts";
 
-export const RULE = 2;
 /** Runs per case under rule 2. Fixed, so a release cannot pick a k that suits it. */
 export const RUNS = 3;
 export const PASSES_NEEDED = 2;

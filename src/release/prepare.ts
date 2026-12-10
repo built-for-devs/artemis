@@ -7,7 +7,7 @@ import type { Git } from "./git.ts";
 import type { ModelPair } from "./release-models-reader.ts";
 import { isApprovedBase } from "./record.ts";
 import { costPerRun, type ReleasePlan } from "./plan.ts";
-import { findBase, selectAffected } from "./scope.ts";
+import { findBase, selectAffected, upstreamOf } from "./scope.ts";
 import { GATE_FILE, gateAt } from "./gate.ts";
 import type { ChangedScope } from "./run.ts";
 import { selectSealed, type SealedCase } from "./sealed.ts";
@@ -70,11 +70,15 @@ export function prepareRelease(input: PrepareInput): Prepared {
   const head = input.git.head();
   if (!gateAt(input.git, head)) throw new ConfigError(`this commit has no ${GATE_FILE}, so there is no rule to release it under`);
   const base = input.only ? null : resolveBase(input, head);
+  // Rule 3: skills vendored from a repo that tests them never run, in any mode. A changed-only
+  // release works its list out with the base (selectRuleTwo); a full one from HEAD alone.
+  const fullUpstream = new Set(upstreamOf(input.git, head));
+  const shipped = input.every.filter((n) => !fullUpstream.has(n));
   let note: string | undefined;
   let mode: "full" | "changed" = "full";
   let fullReasons: string[] = [];
   let two: RuleTwoSelection | undefined;
-  let skills = input.only ?? input.every;
+  let skills = input.only ?? shipped;
   let fingerprints: Record<string, string> | undefined;
   let probe: ProbeId | undefined;
   let compared: ReleasePlan["compared"];
@@ -102,17 +106,23 @@ export function prepareRelease(input: PrepareInput): Prepared {
     const prints = input.fingerprinter(head);
     if (prints.ok) [fingerprints, probe] = [prints.skills, prints.probe];
   }
+  const upstream = two?.upstream ?? [...fullUpstream].sort();
+  const skip = new Set(upstream);
   const cases = Object.fromEntries(skills.map((s) => [s, caseIds(input.git, head, s)?.length ?? 0]));
   let sealedRun: number[] | undefined;
   let sealed: ReleasePlan["sealed"] = null;
   if (input.sealed) {
+    const held = [...new Set(input.sealed.filter((c) => skip.has(c.skill)).map((c) => c.skill))];
+    if (held.length && !input.planOnly) throw new ConfigError(`the sealed set holds cases for ${held.join(", ")}, vendored from a repo that tests ${held.length === 1 ? "it" : "them"} (upstream_tested in ${GATE_FILE}); move those cases out of the set`);
+    // --plan counts only the cases a release could run; the release itself refuses the set above.
+    const usable = input.sealed.filter((c) => !skip.has(c.skill));
     if (mode === "changed") {
-      sealedRun = selectSealed(input.sealed, skills, input.sample, head);
+      sealedRun = selectSealed(usable, skills, input.sample, head);
       const mine = new Set(skills);
-      const own = input.sealed.filter((c) => mine.has(c.skill)).length;
-      sealed = { own, sample: sealedRun.length - own, total: input.sealed.length };
+      const own = usable.filter((c) => mine.has(c.skill)).length;
+      sealed = { own, sample: sealedRun.length - own, total: usable.length };
     } else {
-      sealed = { own: input.sealed.length, sample: 0, total: input.sealed.length };
+      sealed = { own: usable.length, sample: 0, total: usable.length };
     }
   }
   const plan: ReleasePlan = {
@@ -127,6 +137,7 @@ export function prepareRelease(input: PrepareInput): Prepared {
     shared: two?.shared ?? [],
     carried: two?.carried ?? [],
     never: two?.never ?? [],
+    upstream,
     totalSkills: input.every.length,
     sealed,
     k: input.k,

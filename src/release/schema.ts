@@ -86,13 +86,14 @@ export type ReleaseRecordInput = z.input<typeof ReleaseRecordSchema>;
 const position = z.number().int().positive();
 
 /**
- * A release record under rule 2 (src/release/judge.ts). It holds every run, so pass and fail can
+ * A release record under rule 2 or 3 (src/release/judge.ts, src/release/gate.ts). It holds every run, so pass and fail can
  * be worked out again, and says which skills ran, which did not, and why. Strict: an unknown
  * field is an error.
  */
 export const RuleTwoRecordSchema = z.strictObject({
   kind: z.literal("release").optional(),
-  rule: z.literal(2),
+  /** 2, or 3: rule 2 plus `upstream_skills`. */
+  rule: z.union([z.literal(2), z.literal(3)]),
   sha: z.string().regex(SHA, "sha must be a full 40-character commit id"),
   created_at: z.string(),
   k: z.literal(3),
@@ -109,6 +110,8 @@ export const RuleTwoRecordSchema = z.strictObject({
   carried_over: z.array(z.string()),
   /** Skills no release has ever run: they came with the bootstrap base. */
   never_tested: z.array(z.string()),
+  /** Rule 3 only: skills not run because the upstream repo they are vendored from tests them. */
+  upstream_skills: z.array(z.string()).optional(),
   trees: TreesSchema,
   skill_trees: SkillTreesSchema,
   fingerprints: FingerprintsSchema.optional(),

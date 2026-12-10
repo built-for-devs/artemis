@@ -9,13 +9,13 @@
 import { existsSync, readFileSync } from "node:fs";
 import { EVALUATED, type Git } from "./git.ts";
 import { checksAt, GATE_FILE, gateAt, safetyPositions } from "./gate.ts";
-import { ERROR_RUN, RULE } from "./judge.ts";
+import { ERROR_RUN } from "./judge.ts";
 import { recordPath } from "./record.ts";
 import { recordProblems } from "./rules.ts";
 import { SHA, isBootstrapBase, ruleOf, RuleTwoRecordSchema, type RuleTwoRecord } from "./schema.ts";
 import type { Fingerprinter } from "./fingerprint.ts";
 import { RELEASE_MODELS_FILE, releaseModelsAt, sameModel } from "./release-models-reader.ts";
-import { selectAffected } from "./scope.ts";
+import { selectAffected, upstreamOf } from "./scope.ts";
 import { baseFacts, selectRuleTwo } from "./select.ts";
 import { sealedSafety, selectSealed } from "./sealed.ts";
 
@@ -159,7 +159,7 @@ const message = (err: unknown): string => (err instanceof Error ? err.message : 
 export function ruleProblems(sha: string, git: Git, raw: unknown): string[] {
   let want: number;
   try {
-    want = gateAt(git, sha) ? RULE : 1;
+    want = gateAt(git, sha)?.rule ?? 1;
   } catch (err) {
     return [message(err)];
   }
@@ -226,6 +226,26 @@ function ruleTwoChangedProblems(dir: string, sha: string, git: Git, r: RuleTwoRe
   return problems;
 }
 
+/**
+ * Rule 3: the record's upstream_skills are exactly the skills its commit's gate says a release never
+ * runs. Adds any mismatch to `problems` and returns the list the commit gives.
+ */
+function upstreamProblems(sha: string, git: Git, r: RuleTwoRecord, problems: string[]): string[] {
+  let want: string[];
+  try {
+    want = upstreamOf(git, sha, r.scope === "changed" ? r.base : undefined);
+  } catch (err) {
+    problems.push(message(err));
+    return [];
+  }
+  const got = r.upstream_skills ?? [];
+  const missing = want.filter((s) => !got.includes(s));
+  const extra = got.filter((s) => !want.includes(s));
+  if (missing.length) problems.push(`upstream_skills leaves out ${missing.join(", ")}, vendored from a repo in upstream_tested at that commit`);
+  if (extra.length) problems.push(`upstream_skills names ${extra.join(", ")}, which no repo in upstream_tested at that commit tests`);
+  return want;
+}
+
 /** A bootstrap base: valid, accepted by a named person, and its tree ids match the commit. */
 export function verifyBootstrapBase(dir: string, sha: string, git: Git, fingerprinter?: Fingerprinter): Verdict {
   const { raw, problem } = readJson(dir, sha);
@@ -271,14 +291,14 @@ function baseProblems(dir: string, base: string, git: Git, seen: Set<string>, fi
 }
 
 /** The commit's skills and cases have results: every shipped skill for a full release, every case of each recorded skill. */
-function coverageProblems(sha: string, git: Git, skills: Record<string, { cases?: Record<string, unknown> }>, full: boolean, casesChecked = false): string[] {
+function coverageProblems(sha: string, git: Git, skills: Record<string, { cases?: Record<string, unknown> }>, full: boolean, casesChecked = false, upstream: readonly string[] = []): string[] {
   const problems: string[] = [];
   if (full) {
     const files = git.files(sha, "skills");
     if (files === null) problems.push(`commit ${sha} not found in this clone`);
     else {
       const shipped = new Set(files.map((f) => /^skills\/([a-z0-9][a-z0-9-]*)\/SKILL\.md$/.exec(f)?.[1]).filter((n): n is string => Boolean(n) && n !== "conventions"));
-      const missing = [...shipped].filter((n) => !(n in skills)).sort();
+      const missing = [...shipped].filter((n) => !(n in skills) && !upstream.includes(n)).sort();
       if (missing.length) problems.push(`the record has no results for ${missing.length} skill(s) at that commit: ${missing.slice(0, 10).join(", ")}${missing.length > 10 ? ", ..." : ""}`);
     }
   }
@@ -321,7 +341,7 @@ function changedProblems(sha: string, base: string, git: Git, changed: string[],
 
 function sealedProblems(raw: unknown, sha: string, sealedAtHand?: SealedAtHand): string[] {
   const r = raw as { scope?: unknown; changed_skills?: string[]; skills?: Record<string, unknown>; sealed?: { count?: number; manifest_sha256?: string; run?: number[]; sample?: number; cases?: Record<string, unknown> } };
-  const ruleTwo = ruleOf(raw) === RULE;
+  const ruleTwo = ruleOf(raw) !== 1;
   const sealed = r.sealed;
   const problems: string[] = [];
   if (!sealed || !sealed.count) problems.push("the record has no sealed-case results");
@@ -333,6 +353,9 @@ function sealedProblems(raw: unknown, sha: string, sealedAtHand?: SealedAtHand):
     const got = [...(sealed.run ?? [])].sort((a, b) => a - b);
     if (want.join(",") !== got.join(",")) problems.push(`the record ran sealed case(s) ${got.join(", ") || "none"}; the changed skills and a sample of ${sealed.sample ?? 0} give ${want.join(", ") || "none"}`);
   }
+  const upstream = (r as { upstream_skills?: string[] }).upstream_skills ?? [];
+  const held = [...new Set((sealedAtHand.cases ?? []).filter((c) => upstream.includes(c.skill)).map((c) => c.skill))];
+  if (held.length) problems.push(`the sealed set at hand holds cases for ${held.join(", ")}, which upstream_skills lists; a rule 3 release never runs them`);
   if (ruleTwo) {
     for (const c of sealedAtHand.cases ?? []) {
       const got = (sealed.cases?.[String(c.number)] as { safety?: string } | undefined)?.safety;
@@ -360,7 +383,8 @@ function verifyChain(dir: string, sha: string, git: Git, sealedAtHand: SealedAtH
   problems.push(...prints.problems);
   const notes = [...prints.notes];
   const changed = record.scope === "changed";
-  problems.push(...coverageProblems(sha, git, record.skills ?? {}, !changed, ruleTwo?.success));
+  const upstream = ruleTwo?.success && ruleTwo.data.rule === 3 ? upstreamProblems(sha, git, ruleTwo.data, problems) : [];
+  problems.push(...coverageProblems(sha, git, record.skills ?? {}, !changed, ruleTwo?.success, upstream));
   if (changed && record.base && SHA.test(record.base)) {
     if (ruleTwo?.success) problems.push(...ruleTwoChangedProblems(dir, sha, git, ruleTwo.data, fingerprinter));
     // Rule 1, and any record that claims another rule but does not parse as it.
