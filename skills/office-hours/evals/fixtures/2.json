@@ -1,0 +1,28 @@
+{
+  "_note": "An existing office hours plan for platform-engineers with one session already in the log; hosts Femi Adeyemi and Louisa Park.",
+  "artifacts+": [
+    {
+      "id": "art_oh_plan",
+      "orgId": "org_relaywire",
+      "title": "Office hours plan: Platform engineers {{today-21d}}",
+      "type": "other",
+      "content": "# Office hours plan: Platform engineers {{today-21d}}\n\nAudience: platform-engineers \u00b7 {{today-21d}} \u00b7 Owner: Femi Adeyemi \u00b7 Weekly, 30 minutes \u00b7 Quiver: art_oh_plan\n\n## 1. Purpose and demand\n\nDemand: 21 questions in 28 days needed a live answer (community health report art_oh_ch). Hosts: Femi Adeyemi (3 hours a week), Louisa Park (2).\n\n## 2. Format and cadence\n\nOpen Q&A, weekly, Thursdays 16:00 UTC on the Discord stage. Notes only, no recording.\n\n## 5. Session log\n\n| Date | Attendees | Questions | Classes | Open items | Research entry | Recap post |\n|---|---|---|---|---|---|---|\n| {{today-14d}} | 9 | 14 | 11 answered, 2 needs follow-up, 1 docs gap | 2 | r_oh_s1 | posted |\n",
+      "status": "approved",
+      "skillUsed": "artemis:office-hours",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "office-hours",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-21d}}",
+      "updatedAt": "{{today-21d}}"
+    }
+  ]
+}
