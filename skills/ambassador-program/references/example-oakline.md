@@ -45,7 +45,7 @@ Cohort size: min(6, 5 * 60 / 20 = 15) = 6.
 | Benefit | Cost to the team | Budget or hours source | Consent or disclosure needed |
 |---|---|---|---|
 | Early access to betas | none direct | n/a | disclosure line when posting |
-| Direct channel with an engineer | 2 hours per week of Amira Haddad's time | engineering lead to confirm | none |
+| Direct channel with an engineer | 2 hours per week of Amira Haddad's time | hours named by the person | none |
 | Named listing on the Stewards page | none | n/a | written consent per person |
 | One conference ticket per Steward per year, up to 6 | 500 USD each, 3,000 USD total | person's budget | disclosure line when posting |
 
@@ -57,6 +57,8 @@ Cohort size: min(6, 5 * 60 / 20 = 15) = 6.
 | Review | Priya Natarajan | checks the criteria against forum history | within 5 working days |
 | Decide | Priya Natarajan | sends accept or "a decline that says what would help" | same day as the review |
 | Welcome | Priya Natarajan | sends the welcome message and adds the private channel | within 1 working day of accept |
+
+Owner time: 6 applications a week x 20 minutes + 2 welcomes x 30 minutes + a monthly call of 90 minutes (about 25 minutes a week) = 3.1 hours of 5 per week.
 
 Application fields:
 
