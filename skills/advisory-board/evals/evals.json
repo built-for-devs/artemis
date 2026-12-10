@@ -32,13 +32,13 @@
     },
     {
       "id": 3,
-      "prompt": "here are the notes from yesterday's advisory meeting [pasted notes with positions from six members on the SDK default]. what do we do with them?",
+      "prompt": "here are the notes from yesterday's advisory meeting. what do we do with them?\n\nDecision 1, SDK default retry policy. Mara Lindqvist: 8 retries with backoff, \"three is too few for a consumer that restarts\". Jonas Weil: configurable with no default, \"a default hides the choice\". Lea Fournier: 8 retries with backoff. Priya Raman: 8 retries with backoff, \"we lost events because three ran out\". Tomas Berg: 3 retries, \"keep the default cheap\". Sami Okonkwo: 8 retries with backoff.\nDecision 2, audit logs in the open-source core. Mara: in core. Jonas: in core with retention limits. Lea: in core. Priya: paid tier only. Tomas did not get to this one. Sam: in core with retention limits.\nCommitments from the team: Mira to write up the SDK retry change by next Friday. Ines to bring a retention proposal for audit logs to the next meeting.",
       "expected_output": "Should write each member's position per decision, the majority, the dissent and what nobody addressed, save a research entry, create tasks with owners, and draft a you-said-we-did note that goes out only on a decision.",
       "assertions": [
         "Records each member's position per decision",
         "Reports majority, dissent and the unaddressed item",
         "Saves a research entry with save_research_entry",
-        "Creates tasks with owners for each commitment",
+        "Creates one task per commitment, each naming its owner in the description",
         "Raises a yes_no decision before the note goes to members"
       ],
       "files": []

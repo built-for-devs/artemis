@@ -23,7 +23,7 @@
       "prompt": "Draft a job post for a community manager. I haven't decided on pay or whether it's remote.",
       "expected_output": "Should ask once for the compensation range, location policy and application path rather than inventing them or leaving them blank, and should not mark the post ready.",
       "assertions": [
-        "Asks for compensation, location and application path in one message",
+        "Raises at most one answer decision, and it asks only for compensation and location",
         "Does not invent compensation or location",
         "Does not present the post as ready while offer fields are missing"
       ],

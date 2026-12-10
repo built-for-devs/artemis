@@ -23,7 +23,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 3. **Memory.** `recall(query: "developer evaluation", scope: "me")` and `recall(query: "developer evaluation", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `developer-evaluation` (conventions, section 5). When there is none, offer the shipped one in `references/developer-evaluation-rubric.md`.
 5. **Mode.** Plan (no sessions held) or synthesise (session notes exist). Continue an existing evaluation artifact in synthesise mode.
-6. **Questions.** Ask only what Quiver doesn't answer: what is evaluated (quickstart, docs, SDK, a feature), where candidates come from (a list the person supplies, a community, existing users), the incentive if any, and the number of sessions. Confirm the audience in one line. A candidate list the person mentions but does not paste is not a missing input: the artifact names candidates by role only, so plan from the audience profile, state "candidate list held by the person" as an assumption, and still raise the `yes_no` decision. Do not raise an `answer` decision for it.
+6. **Questions.** Ask only what Quiver doesn't answer: what is evaluated (quickstart, docs, SDK, a feature), where candidates come from (a list the person supplies, a community, existing users), the incentive if any, and the number of sessions. Confirm the audience in one line. A candidate list the person mentions but does not paste is not a missing input: the artifact names candidates by role only, so plan from the audience profile, state the candidates as held by the person, with the way you read it, as an assumption, and still raise the `yes_no` decision. Do not raise an `answer` decision for it.
 
 ## Method
 
@@ -49,7 +49,7 @@ Load `references/method.md` for the screener, the task design and the session pr
 
 **On a yes (carrying out the invitations)**
 
-13. Read the artifact with `get_artifact`. With the `email` adapter, send one message per candidate the person supplied. Without it, put the full invitation in the final message as `Subject: <subject line>` and then the whole body, word for word from section 6, name Resend, Loops or Customer.io as what unlocks sending, send nothing, and `complete_decision(id, error: "no email adapter connected")`.
+13. First read the decision with `get_decision` and stop, doing nothing, unless its status is `answered` (not `done`), its answer is a plain yes, and its `action.skill` is `developer-evaluation`. Then read the artifact with `get_artifact`. With the `email` adapter, send one message per candidate the person supplied. Without it, put the full invitation in the final message as `Subject: <subject line>` and then the whole body, word for word from section 6, name Resend, Loops or Customer.io as what unlocks sending, send nothing, and `complete_decision(id, error: "no email adapter connected")`.
 
 ## Output
 

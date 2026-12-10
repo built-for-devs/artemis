@@ -1,0 +1,125 @@
+{
+  "_note": "The board artifact exists. Notes from the last meeting are in the prompt.",
+  "_adapters": [
+    "crm",
+    "email"
+  ],
+  "crmRecords": [
+    {
+      "id": "con_a1",
+      "kind": "contact",
+      "email": "mara@northbeam.example",
+      "domain": "northbeam.example",
+      "name": "Mara Lindqvist",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company": "Northbeam",
+        "usage": "4.2M events a month",
+        "last_contact": "{{today-12d}}",
+        "history": "switched from Hookstack for ordering"
+      }
+    },
+    {
+      "id": "con_a2",
+      "kind": "contact",
+      "email": "jonas@ledgerline.example",
+      "domain": "ledgerline.example",
+      "name": "Jonas Weil",
+      "stage": "customer",
+      "attributes": {
+        "title": "Platform Lead",
+        "company": "Ledgerline",
+        "usage": "900k events a month",
+        "last_contact": "{{today-30d}}",
+        "history": "raised audit questions on a call"
+      }
+    },
+    {
+      "id": "con_a3",
+      "kind": "contact",
+      "email": "priya@kestrelpay.example",
+      "domain": "kestrelpay.example",
+      "name": "Priya Raman",
+      "stage": "lost",
+      "attributes": {
+        "title": "Backend Lead",
+        "company": "Kestrel Pay",
+        "usage": "none",
+        "last_contact": "{{today-60d}}",
+        "history": "chose an in-house retry script over Relaywire"
+      }
+    },
+    {
+      "id": "con_a4",
+      "kind": "contact",
+      "email": "tomas@freightline.example",
+      "domain": "freightline.example",
+      "name": "Tomas Berg",
+      "stage": "evaluating",
+      "attributes": {
+        "title": "Engineering Manager",
+        "company": "Freightline",
+        "usage": "trial",
+        "last_contact": "{{today-5d}}",
+        "history": "evaluating Hookstack and Relaywire"
+      }
+    },
+    {
+      "id": "con_a5",
+      "kind": "contact",
+      "email": "sami@eventgate.example",
+      "domain": "eventgate.example",
+      "name": "Sami Okonkwo",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Engineer",
+        "company": "Eventgate",
+        "usage": "250k events a month",
+        "last_contact": "{{today-20d}}",
+        "history": "employer is a competitor"
+      }
+    },
+    {
+      "id": "con_a6",
+      "kind": "contact",
+      "email": "lea@cartwell.example",
+      "domain": "cartwell.example",
+      "name": "Lea Fournier",
+      "stage": "customer",
+      "attributes": {
+        "title": "Platform Engineer",
+        "company": "Cartwell",
+        "usage": "1.1M events a month",
+        "last_contact": "{{today-9d}}",
+        "history": "signed up 40 days ago"
+      }
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_ab_1",
+      "orgId": "org_relaywire",
+      "title": "Advisory board: Relaywire platform council {{today-45d}}",
+      "type": "other",
+      "outputType": "advisory-board-plan",
+      "content": "# Advisory board: Relaywire platform council {{today-45d}}\n\nAudience: platform-engineers \u00b7 Seats: 8 \u00b7 Meetings: quarterly \u00b7 Owner: Mira Castellan \u00b7 Quiver: art_ab_1\n\n## 1. Decisions the board advises on\n\n| Decision | Owner | Options on the table | What the team does with each answer | Source |\n|---|---|---|---|---|\n| Whether audit logs go in the open-source core | Ines Varga | In core; paid tier only; core with retention limits | In core: ship in the next minor version. Paid only: keep as is. Limits: draft a retention proposal | Sales calls |\n| What the SDK default retry policy should be | Mira Castellan | 3 retries; 8 retries with backoff; configurable with no default | Pick the majority default and document the reason | Support tickets |\n| Whether replay is limited to 7 days on the free plan | Ines Varga | 7 days; 30 days; no limit | Set the limit the majority names | Pricing review |\n\n## 2. Seats\n\n| Seat | Why it exists | Count | Filled | Source |\n|---|---|---|---|---|\n| Heavy user | Knows the product's limits | 2 | 2 | CRM |\n| Skeptic | Challenges the roadmap | 1 | 1 | CRM |\n| Chose a competitor | Says why we lost | 2 | 1 | win-loss research |\n| Adjacent open-source maintainer | Sees the ecosystem | 1 | 1 | research |\n| New user, under 90 days | Fresh view of setup | 2 | 2 | CRM |\n\n## 3. Candidates\n\n| Candidate | Role and company | Seat | Evidence of fit | Conflict check | Asked by | Status |\n|---|---|---|---|---|---|---|\n| Mara Lindqvist | Staff platform engineer, Northbeam | Heavy user | Won from Hookstack, quote r_6 | none found | Mira Castellan | member |\n| Jonas Weil | Platform lead, Ledgerline | Skeptic | Asked hard questions on a call | employer restrictions unknown | Mira Castellan | member |\n\n## 4. Charter\n\nTerm: 12 months. Time: one 60-minute meeting a quarter and a pre-read. Members get early access to features under discussion. Members do not get a veto or a guarantee that a recommendation is followed. Notes are confidential to the board and the team.\n\n## 5. Cadence and format\n\n| Meeting | Rhythm | Length | Decisions per meeting | Pre-read sent | Notes owner | Async channel |\n|---|---|---|---|---|---|---|\n| Quarterly call | quarterly | 60 min | 2 | 3 days before | Mira Castellan | #platform-council |\n\n## 6. Next meeting pack\n\nNot yet prepared. Last meeting: {{today-45d}}.\n\n## 7. Follow-up log\n\n| Meeting | Decision asked | Advice (majority) | Dissent | Not addressed | Team response | Owner | Date | Closed |\n|---|---|---|---|---|---|---|---|---|\n| {{today-45d}} | Free plan replay limit | 7 days (5 of 7) | 2 wanted 30 days | none | Set 7 days | Ines Varga | {{today-40d}} | yes |\n",
+      "status": "approved",
+      "skillUsed": "artemis:advisory-board",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.5,
+      "tags": [
+        "artemis",
+        "advisory-board",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-45d}}T10:00:00.000Z",
+      "updatedAt": "{{today-45d}}T10:00:00.000Z"
+    }
+  ]
+}

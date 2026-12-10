@@ -1,0 +1,51 @@
+{
+  "_note": "A team plan (education is the short pillar and the first hire) and a team reference exist, both approved. The base Strategy artifact holds the measures and bets.",
+  "artifacts+": [
+    {
+      "id": "art_tp_1",
+      "orgId": "org_relaywire",
+      "title": "Team plan: H2 2026",
+      "type": "other",
+      "outputType": "team-plan",
+      "content": "# Team plan: H2 2026\n\nPeople counted: 3 \u00b7 Pillars: education, community, feedback, GTM, partnerships \u00b7 Limit given: one hire \u00b7 Owner: Ines Varga \u00b7 Quiver: art_tp_1\n\n## 1. Coverage by pillar\n\n| Pillar | Demand (of a person) | Coverage | Gap | Who covers it | Owned measures | State |\n|---|---|---|---|---|---|---|\n| education | 0.9 (estimate, Ines Varga) | 0.2 (estimate, Ines Varga) | 0.7 | Mira Castellan, in spare hours | none | short |\n| GTM | 1.2 (estimate, Ines Varga) | 1.1 (estimate, Ines Varga) | 0.1 | Mira Castellan, Ines Varga | Sign-ups, Open pipeline | covered |\n| community | 0.4 (estimate, Ines Varga) | 0.4 (estimate, Ines Varga) | 0.0 | Daniel Okoye | none | single point |\n| feedback | 0.3 (estimate, Ines Varga) | 0.3 (estimate, Ines Varga) | 0.0 | Ines Varga | none | covered |\n| partnerships | 0.1 (estimate, Ines Varga) | 0.1 (estimate, Ines Varga) | 0.0 | Ines Varga | none | covered |\n\n## 2. Specialise triggers\n\n| Pillar | Demand over 0.6 | Measure off range | Skill missing | Slow handoff | Triggers met | Specialise |\n|---|---|---|---|---|---|---|\n| education | yes (0.9, estimate, Ines Varga) | yes (Search clicks below the pro rata line in the strategy) | yes (technical writing at depth, named by Ines Varga) | no evidence | 3 | yes |\n| GTM | no | no evidence | no | no evidence | 0 | no |\n\n## 3. Hires, ranked\n\n| Rank | Role | Pillars | Why this one | What it frees | Measure it serves | Cost range | Condition before hiring | Chosen over |\n|---|---|---|---|---|---|---|---|---|\n| 1 | Developer Education Engineer | education | Three triggers met in education; the quickstart and docs have no owner and Search clicks is behind the strategy line | Mira Castellan's spare hours for GTM | Search clicks, Sign-ups | EUR 75,000 to 95,000 (as supplied by Ines Varga) | Strategy bet 1 stays approved | a content agency, extending the docs contractor |\n\n## 4. Options not chosen\n\n| Option | Pillar | Why not |\n|---|---|---|\n| Content agency | education | Quickstart and docs need a person who can run the product; handoffs would take over a week each |\n| Extend the docs contractor | education | A single point of failure and no ownership of the quickstart path |\n\n## 5. Interim coverage\n\n| Gap | Held by | Scope | Vendor register row |\n|---|---|---|---|\n| Quickstart fixes | Mira Castellan | two pages a month | none |\n",
+      "status": "approved",
+      "skillUsed": "artemis:team-plan",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.6,
+      "tags": [
+        "artemis",
+        "team-plan"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z"
+    },
+    {
+      "id": "art_tr_1",
+      "orgId": "org_relaywire",
+      "title": "Team reference",
+      "type": "other",
+      "outputType": "team-reference",
+      "content": "# Team reference\n\n3 people \u00b7 Last confirmed {{today-30d}} \u00b7 0 stale rows \u00b7 Quiver: art_tr_1\n\n## 1. People and roles\n\n| Name | Role | Pillar | Owns | Reach them | Time zone | Last confirmed |\n|---|---|---|---|---|---|---|\n| Ines Varga | Head of Marketing | GTM, feedback, partnerships | Strategy, the weekly report, approvals for public output | Slack @ines | Europe/Berlin | {{today-30d}} |\n| Mira Castellan | Developer Marketing Manager | GTM, education (spare hours) | Content, launches, the quickstart when time allows | Slack @tessa | Europe/London | {{today-30d}} |\n| Daniel Okoye | Community Manager | community | Forum, Discord, events | Slack @daniel | America/New_York | {{today-30d}} |\n\n## 2. Who reviews what\n\n| Output type | Primary reviewer | Backup | How to ask | Source | Last confirmed |\n|---|---|---|---|---|---|\n| job-post | Ines Varga | none | Quiver decision | Ines Varga | {{today-30d}} |\n| docs and quickstart | Mira Castellan | Ines Varga | Slack thread | Ines Varga | {{today-30d}} |\n\n## 3. Tools and links\n\n| Tool | Purpose | Owner | Link | Access | Last confirmed |\n|---|---|---|---|---|---|\n| Docs site | developer docs | Mira Castellan | https://docs.relaywire.dev | edit | {{today-30d}} |\n\n## 6. Gaps\n\n- Education pillar has no owner. Confirm with Ines Varga.\n",
+      "status": "approved",
+      "skillUsed": "artemis:team-reference",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.6,
+      "tags": [
+        "artemis",
+        "team-reference"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z"
+    }
+  ]
+}
