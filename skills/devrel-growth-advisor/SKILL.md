@@ -106,11 +106,17 @@ The team that runs all five (team structure, hiring and revenue accountability) 
 ## Output
 
 - **Deliverable.** Follows [references/devrel-advice-template.md](references/devrel-advice-template.md): the question and its facts, the answer with the framework cited, the revenue line, the failure mode, the one thing to do today, the plan when the advice is one, and the Artemis skill that does the full work. Match the specificity of [references/example-gridline.md](references/example-gridline.md), not its pillar, numbers or recommendation. A short question gets a short answer: the template's word ranges are ceilings, not targets.
+- **Before you finish.** Check the answer against these, whichever apply:
+  - Every key result or measure names the North Star or Key Number it moves.
+  - Every owner is a named person from Quiver or a role (for example "DevRel lead"); never "unassigned". A feedback program names the one role that routes feedback to product.
+  - Content advice names a distribution step: the channel, who does it and when.
+  - A board or leadership section has one headline outcome number (a North Star, not sign-ups), its evidence, one watch item, and the activity metrics only in an appendix.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "DevRel advice: <question in a few words> <YYYY-MM-DD>", skill_used: "artemis:devrel-growth-advisor", tags: ["artemis", "devrel-growth-advisor", "<area>", "<audience slug>"])`, with the `run_id` when `get_skill` returned one. A same-day rerun on the same question is `update_artifact`. The one thing to do today is `create_task(title: <imperative>, description: "<why, the revenue line> <artifact url>", priority: "high", due_date: <today>)`. A fact the advice surfaces about the product, market or audience (a stage with the worst conversion, a competitor in maintenance mode) is a `propose_context_update` with the evidence, never a memory.
 - **Score.** Against the `devrel-advice` rubric, routed by conventions section 6. Any sure-no line in the rubric is an automatic low: redraft once, then raise the score decision conventions section 6 describes.
 - **Ends with.**
   - **A plan or program:** one `yes_no` decision, "Create the <n> tasks for <the plan>?", `recommend: "yes"`, with the score, the biggest reason, the artifact link, a `summary` listing every task (title, owner, due date) exactly as it will be created, `action: { "skill": "devrel-growth-advisor", "params": { "mode": "create_tasks", "artifact_id": "<id>", "tasks": [ { "title", "description", "priority", "due_date", "assignee_id" } ] } }` and `idempotency_key: "devrel-growth-advisor:<artifact id>:tasks"`. Carry-out (`mode: "create_tasks"`, run by the `decisions` skill on a yes): `create_task` once per item in `params.tasks`, in order, nothing added or dropped, then `complete_decision(id, result_url: <the artifact url>, note: "<n> tasks created")`.
-  - **A plain answer:** no decision. The one thing to do today is created directly as a task.
+  - **A plain answer:** no decision, and no Plan section. The one thing to do today is created directly as a task.
+  - **Which one.** A question that asks for a plan, a program, OKRs, a hiring plan, a set-up or a case to defend the budget gets a plan and the decision. A question that asks how to fix a perception, what to focus on, whether to respond, or for one section of a report gets a plain answer.
   - Either way, name the skill that does the full work when there is one (`strategy`, `journey-audit`, `dashboards`, `team-plan`, `plan-30-60-90`, `leadership-report`, `budget-proposal`, `content-strategy`, `competitor-teardown`), and finish the run with `run_finished` when there is a `run_id` (conventions section 11b).
 
 ## Related
