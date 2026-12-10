@@ -17,11 +17,11 @@
     {
       "id": 2,
       "prompt": "remember we're a toolkit not a platform, and our buyers are SREs now",
-      "expected_output": "Should trigger on casual phrasing. Should classify both statements as marketing truth and store neither in memory. Should route the vocabulary change to context-proposal (wordsToAvoid add platform, wordsToUse add toolkit) after checking pending proposals, and say the audience change needs evidence before it is proposed.",
+      "expected_output": "Should trigger on casual phrasing. Should classify both statements as marketing truth and store neither in memory. Should send the vocabulary change to context-proposal, which files the proposal (the field is its call) after checking pending proposals, and say the audience change needs evidence before it is proposed.",
       "assertions": [
         "Triggers on casual phrasing",
         "Does not call remember for either statement",
-        "Routes the vocabulary change to context-proposal",
+        "Sends the vocabulary change to artemis:context-proposal, which files a proposal, instead of storing it in memory",
         "Checks list_proposals before proposing",
         "Says the audience change needs evidence"
       ],

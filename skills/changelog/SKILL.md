@@ -61,7 +61,7 @@ Score: 31/35
 
 ### Carrying out a yes
 
-This mode runs only on a decision answered yes: read it with `get_decision(id)` first and stop when its answer is not yes. The `repo` adapter is read only, so the PR is opened with the `publish` adapter's `open_pr_to_repo_path` (`repo`, `base_branch`, `branch`, `path` set to `CHANGELOG.md`, `content` the changelog with the entry prepended, `title`, `body`, `draft` false). Open one PR from a new branch that changes only the changelog paths, titled `docs: changelog for <version>`, with the Classification table in the PR body. Read the draft entry with `get_content(content_id)` from the decision's `action.params`. Do not merge and do not tag. Then `complete_decision(id, result_url)` with the PR URL, or `complete_decision(id, error)` when the PR could not be opened.
+This mode runs only on a decision answered yes: read it with `get_decision(id)` first and stop when its answer is not yes or its status is already `done`, `failed` or completed: a finished decision never opens a second PR, and you say so and open nothing. The `repo` adapter is read only, so the PR is opened with the `publish` adapter's `open_pr_to_repo_path` (`repo`, `base_branch`, `branch`, `path` set to `CHANGELOG.md`, `content` the changelog with the entry prepended, `title`, `body`, `draft` false). Open one PR from a new branch that changes only the changelog paths, titled `docs: changelog for <version>`, with the Classification table in the PR body. Read the draft entry with `get_content(content_id)` from the decision's `action.params`. Do not merge and do not tag. Then `complete_decision(id, result_url)` with the PR URL, or `complete_decision(id, error)` when the PR could not be opened.
 
 ## Pitfalls
 
