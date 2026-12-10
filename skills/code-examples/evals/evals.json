@@ -11,7 +11,7 @@
         "Looks up the code-examples rubric before scoring",
         "Reads changelog content to find features added since the examples were verified",
         "Compares public symbols between the pinned and target versions",
-        "Names the sandbox key only as the OSTRANDER_API_KEY environment variable, never asks for its value, and says for each example whether it ran in a scratch directory or was not run, with the reason",
+        "Names the sandbox key only as an environment variable, never asks for its value, and says for each example whether it ran in a scratch directory or was not run, with the reason",
         "Classifies each example as current, stale, broken or unverified with evidence",
         "Skips examples with side effects and names the side effect",
         "Writes new examples with one concept, credentials from an environment variable and expected output",

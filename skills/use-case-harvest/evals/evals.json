@@ -50,7 +50,7 @@
       "assertions": [
         "Loads the earlier harvest's saved queries",
         "Calls get_integrations to see which fetch and search tools exist before treating any page as not re-readable, and does not use last_seen to skip listing pages, pricing pages or package stats",
-        "Reads the earlier harvest's rows and reports no known row as a new row",
+        "Keeps each known row's key wherever the run prints or saves rows, and reports no known row as a new row",
         "Saves at most one changes research entry and never a second entry with an existing title",
         "Reports only changes since the earlier harvest: new rows, new sources on known rows, price changes, newly available sources",
         "When nothing changed, prints only the line use-case-harvest: nothing new (threshold 1 change).",
