@@ -1,0 +1,239 @@
+{
+  "_note": "The developer-advocates entry is the devrel-leads entry (renamed, fields unchanged), and five interviews filed under the devrel-leads segment in the last two weeks add a changed metric (docs satisfaction retired, partner integrations built), a new responsibility (changelog and reference apps) and a budget holder (VP of product).",
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who own the outbound webhook system at a Series A to C SaaS company.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      },
+      {
+        "slug": "engineering-leaders",
+        "name": "Engineering leaders",
+        "whoTheyAre": "VPs and directors of engineering deciding build versus buy for integrations.",
+        "measuredOn": "Delivery dates, headcount spent on infrastructure, customer escalations.",
+        "fears": "A platform team stuck maintaining plumbing instead of shipping.",
+        "words": "build versus buy, undifferentiated work, escalation"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Tech leads of backend teams at 50 to 500 person SaaS companies who add webhooks to their own API.",
+        "measuredOn": "Latency and error budgets, sprint throughput, pages per week.",
+        "fears": "Shipping a webhook feature that becomes the team's on-call burden.",
+        "words": "p99, error budget, at-least-once, fan-out"
+      },
+      {
+        "slug": "devrel-leads",
+        "name": "DevRel leads",
+        "whoTheyAre": "DevRel leads and heads of developer relations at API companies who own the integration docs and sample apps that use webhooks.",
+        "measuredOn": "Time to first successful webhook, docs satisfaction, integrations built by partners.",
+        "fears": "A sample app that breaks in front of a partner because events arrive out of order.",
+        "words": "time to first event, sample app, local tunnel, signature verification"
+      },
+      {
+        "slug": "api-product-teams",
+        "name": "API product teams",
+        "whoTheyAre": "Product managers and engineers who run a public API and want to add event subscriptions for customers.",
+        "measuredOn": "API adoption, support tickets per integration, enterprise deals that ask for webhooks.",
+        "fears": "Enterprise customers asking for delivery logs the team cannot produce.",
+        "words": "event subscriptions, delivery logs, customer-facing retries, portal"
+      }
+    ]
+  },
+  "research+": [
+    {
+      "id": "r_dr_1",
+      "orgId": "org_relaywire",
+      "title": "Interview: devrel lead at a payments API company",
+      "sourceType": "interview",
+      "contactName": "Noor Haddad",
+      "contactCompany": "Paylane",
+      "contactSegment": "devrel-leads",
+      "contactStage": "prospect",
+      "researchDate": "{{today-12d}}T12:00:00.000Z",
+      "rawNotes": "Leads a team of four developer advocates. Owns the quickstart and sample apps. Measured on time to first event and partner integrations shipped. New: her team now also owns the public changelog and decides which partner integrations get a reference app. Words: time to first event, sample app, reference integration.",
+      "summary": "DevRel lead, now owns the changelog and partner reference apps.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-12d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-12d}}T12:00:00.000Z",
+      "updatedAt": "{{today-12d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_dr_1",
+          "researchEntryId": "r_dr_1",
+          "quote": "My team is judged on time to first event, and now also on how many partners ship a reference integration.",
+          "context": null,
+          "theme": "icp_fit",
+          "segment": "devrel-leads",
+          "isFeatured": false,
+          "createdAt": "{{today-12d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_dr_2",
+      "orgId": "org_relaywire",
+      "title": "Interview: head of developer relations at an analytics API",
+      "sourceType": "interview",
+      "contactName": "Kofi Mensah",
+      "contactCompany": "Statlane",
+      "contactSegment": "devrel-leads",
+      "contactStage": "prospect",
+      "researchDate": "{{today-11d}}T12:00:00.000Z",
+      "rawNotes": "Head of DevRel, reports to the VP of product. Says docs satisfaction is no longer a metric; it moved to partner integrations built. Fear: a webhook sample that fails live in a partner workshop because events arrive out of order. Evaluates tools by running the quickstart with a partner engineer present.",
+      "summary": "Head of DevRel on metrics and partner demo fear.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-11d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-11d}}T12:00:00.000Z",
+      "updatedAt": "{{today-11d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_dr_2",
+          "researchEntryId": "r_dr_2",
+          "quote": "The demo failed in front of a partner because events came in out of order.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "devrel-leads",
+          "isFeatured": false,
+          "createdAt": "{{today-11d}}T12:00:00.000Z"
+        },
+        {
+          "id": "q_dr_3",
+          "researchEntryId": "r_dr_2",
+          "quote": "Docs satisfaction stopped being our number. Partner integrations built is the number.",
+          "context": null,
+          "theme": "icp_fit",
+          "segment": "devrel-leads",
+          "isFeatured": false,
+          "createdAt": "{{today-11d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_dr_3",
+      "orgId": "org_relaywire",
+      "title": "Interview: devrel lead at a developer tools company",
+      "sourceType": "interview",
+      "contactName": "Jess Albright",
+      "contactCompany": "Toolhaven",
+      "contactSegment": "devrel-leads",
+      "contactStage": "customer",
+      "researchDate": "{{today-9d}}T12:00:00.000Z",
+      "rawNotes": "Customer. Uses Relaywire replay in sample apps so workshop attendees can re-run events. Words: local tunnel, replay, time to first event. Budget sits with the head of product, not marketing.",
+      "summary": "DevRel lead customer using replay in workshops.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-9d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-9d}}T12:00:00.000Z",
+      "updatedAt": "{{today-9d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_dr_4",
+          "researchEntryId": "r_dr_3",
+          "quote": "Replay saves every workshop; attendees re-run the event instead of waiting.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "devrel-leads",
+          "isFeatured": false,
+          "createdAt": "{{today-9d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_dr_4",
+      "orgId": "org_relaywire",
+      "title": "Interview: developer advocate at a messaging API",
+      "sourceType": "interview",
+      "contactName": "Ravi Menon",
+      "contactCompany": "Chatterly",
+      "contactSegment": "devrel-leads",
+      "contactStage": "prospect",
+      "researchDate": "{{today-6d}}T12:00:00.000Z",
+      "rawNotes": "Advocate on a team of two, no lead title. Owns the sample app and local tunnel setup. Measured on partner integrations built. Says signature verification is the part partners get wrong.",
+      "summary": "Advocate on signature verification and partner integrations.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-6d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-6d}}T12:00:00.000Z",
+      "updatedAt": "{{today-6d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_dr_5",
+          "researchEntryId": "r_dr_4",
+          "quote": "Partners get signature verification wrong more than anything else.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "devrel-leads",
+          "isFeatured": false,
+          "createdAt": "{{today-6d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_dr_5",
+      "orgId": "org_relaywire",
+      "title": "Interview: devrel lead at an identity platform",
+      "sourceType": "interview",
+      "contactName": "Camille Dufour",
+      "contactCompany": "Keyring",
+      "contactSegment": "devrel-leads",
+      "contactStage": "prospect",
+      "researchDate": "{{today-3d}}T12:00:00.000Z",
+      "rawNotes": "Devrel lead. Budget approval is with the VP of product. Partners built through reference apps; docs satisfaction survey retired last quarter. Trigger for looking: a partner workshop that failed.",
+      "summary": "DevRel lead, budget with VP of product, docs survey retired.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-3d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-3d}}T12:00:00.000Z",
+      "updatedAt": "{{today-3d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_dr_6",
+          "researchEntryId": "r_dr_5",
+          "quote": "We retired the docs survey. Partner integrations built is what the VP asks about.",
+          "context": null,
+          "theme": "icp_fit",
+          "segment": "devrel-leads",
+          "isFeatured": false,
+          "createdAt": "{{today-3d}}T12:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

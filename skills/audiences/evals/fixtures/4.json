@@ -1,0 +1,277 @@
+{
+  "_note": "The platform-security profile was drafted three days ago; the person answered the yes_no decision to propose it yes yesterday. Five research entries back it. Nothing is proposed or filed yet.",
+  "research+": [
+    {
+      "id": "r_sec_1",
+      "orgId": "org_relaywire",
+      "title": "Interview: security engineer at a payments company",
+      "sourceType": "interview",
+      "contactName": "Mira Castellan",
+      "contactCompany": "Orbitpay",
+      "contactSegment": "platform-engineers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-21d}}T12:00:00.000Z",
+      "rawNotes": "40-minute interview with a security engineer, not on the platform team. Their auditor asked for proof that every payment webhook arrived once and was signed. She owns the finding and has 60 days to close it. She does not care about the retry queue; she cares about the evidence trail and who can read the signing secrets. Her head of security signs off on any vendor that touches signing keys, and the platform team only gets a say on integration effort. Trigger: an audit finding on webhook signing secrets older than 90 days.",
+      "summary": "Security engineer closing an audit finding on webhook signing secrets and delivery proof.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-21d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-21d}}T12:00:00.000Z",
+      "updatedAt": "{{today-21d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_sec_1",
+          "researchEntryId": "r_sec_1",
+          "quote": "Our auditor wants audit evidence that every event arrived once and was signed.",
+          "context": null,
+          "theme": "icp_fit",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-21d}}T12:00:00.000Z"
+        },
+        {
+          "id": "q_sec_2",
+          "researchEntryId": "r_sec_1",
+          "quote": "The signing secret has not been rotated since the integration shipped, and that is the finding.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-21d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_sec_2",
+      "orgId": "org_relaywire",
+      "title": "Interview: staff engineer, platform security, health data",
+      "sourceType": "interview",
+      "contactName": "Tomas Veld",
+      "contactCompany": "Carewell",
+      "contactSegment": "platform-engineers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-18d}}T12:00:00.000Z",
+      "rawNotes": "Platform security group inside a health data company. They use the words blast radius and key rotation for the webhook problem and never mention retries or on-call. Job: shrink the blast radius if a signing secret leaks and show the compliance team evidence of rotation. Evaluators: two security engineers run the quickstart and read the signing docs. The head of security approves; a compliance officer can block. Platform engineers are consulted last.",
+      "summary": "Platform security staff engineer: blast radius of a leaked signing secret, rotation evidence.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-18d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-18d}}T12:00:00.000Z",
+      "updatedAt": "{{today-18d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_sec_3",
+          "researchEntryId": "r_sec_2",
+          "quote": "What is the blast radius if one signing secret leaks? That is the first question.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-18d}}T12:00:00.000Z"
+        },
+        {
+          "id": "q_sec_4",
+          "researchEntryId": "r_sec_2",
+          "quote": "Compliance needs audit evidence of every rotation, with dates.",
+          "context": null,
+          "theme": "icp_fit",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-18d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_sec_3",
+      "orgId": "org_relaywire",
+      "title": "Interview: head of security at a logistics SaaS",
+      "sourceType": "interview",
+      "contactName": "Ines Albrecht",
+      "contactCompany": "Haulmark",
+      "contactSegment": "engineering-leaders",
+      "contactStage": "prospect",
+      "researchDate": "{{today-14d}}T12:00:00.000Z",
+      "rawNotes": "Head of security, 400-person company. She approves anything that handles signing secrets and has blocked two tools that could not show rotation history. Her team files security reviews for new vendors; the review takes about three weeks. She says the platform team picks tools for reliability and she picks for evidence. Lists SOC 2 evidence collection as the recurring event.",
+      "summary": "Head of security who approves or blocks webhook tooling on rotation and evidence grounds.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-14d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-14d}}T12:00:00.000Z",
+      "updatedAt": "{{today-14d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_sec_5",
+          "researchEntryId": "r_sec_3",
+          "quote": "I block anything that cannot show me rotation history. The platform team picks for uptime; I pick for evidence.",
+          "context": null,
+          "theme": "icp_fit",
+          "segment": "engineering-leaders",
+          "isFeatured": false,
+          "createdAt": "{{today-14d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_sec_4",
+      "orgId": "org_relaywire",
+      "title": "Interview: security engineer at a lending startup",
+      "sourceType": "interview",
+      "contactName": "Priyanka Rao",
+      "contactCompany": "Lendmark",
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-9d}}T12:00:00.000Z",
+      "rawNotes": "Customer. Moved to Relaywire after a pen test flagged unsigned webhooks in their old self-built sender. She talks about blast radius and audit evidence. The platform lead was happy with the old retry cron; security drove the move. She ran the signing quickstart herself, then filed a security review with her head of security. Looks like a platform engineer by title in the CRM but does not carry the pager.",
+      "summary": "Customer whose security team drove the switch after a pen test finding.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-9d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-9d}}T12:00:00.000Z",
+      "updatedAt": "{{today-9d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_sec_6",
+          "researchEntryId": "r_sec_4",
+          "quote": "A pen test flagged unsigned webhooks, so security drove the switch, not platform.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-9d}}T12:00:00.000Z"
+        },
+        {
+          "id": "q_sec_7",
+          "researchEntryId": "r_sec_4",
+          "quote": "I do not carry the pager. I carry the audit.",
+          "context": null,
+          "theme": "icp_fit",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-9d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_sec_5",
+      "orgId": "org_relaywire",
+      "title": "Interview: platform engineer at a payments startup (on-call)",
+      "sourceType": "interview",
+      "contactName": "Dana Okoye",
+      "contactCompany": "Ledgerhill",
+      "contactSegment": "platform-engineers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-7d}}T12:00:00.000Z",
+      "rawNotes": "Platform engineer who owns the retry queue and the pager. Talks about retry storms, dead letter queues and on-call load. Has never been asked for audit evidence about webhooks. Decided by the head of platform. Gets little from signing and rotation features and would not pay for them.",
+      "summary": "Platform engineer on call for webhook retries, no audit pressure.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-7d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-7d}}T12:00:00.000Z",
+      "updatedAt": "{{today-7d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_sec_8",
+          "researchEntryId": "r_sec_5",
+          "quote": "Retry storms at 3am are the problem. Nobody has ever asked me for an audit trail.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-7d}}T12:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_aud_sec",
+      "orgId": "org_relaywire",
+      "title": "Audience: Platform security engineers {{today-3d}}",
+      "type": "other",
+      "outputType": "audience-profile",
+      "content": "# Audience: Platform security engineers\n\nSlug: platform-security \u00b7 {{today-3d}} \u00b7 Owner: Tessa \u00b7 Job: split from `platform-engineers` \u00b7 Research entries used: 5 \u00b7 Quiver: art_aud_sec\n\n## 1. What changed\n\nInterviews r_sec_1 to r_sec_5 show that `platform-engineers` holds two groups. Security engineers say \"blast radius\" and \"audit evidence\", are measured on findings closed and are approved by a head of security. Platform engineers say \"retry storm\" and \"on-call\". The new entry takes the first group; `platform-engineers` is unchanged.\n\n| Field | Current | Proposed | Grade |\n|---|---|---|---|\n| New entry `platform-security` | none | see section 9 | A |\n\n## 2. Evidence base\n\nFive research entries, five people. No interview with a compliance officer.\n\n| Source | Type | Person or role | Independent | Supports | Link |\n|---|---|---|---|---|---|\n| r_sec_1 | research entry | Security engineer, payments | yes | measured on, trigger, words | r_sec_1 |\n| r_sec_2 | research entry | Platform security staff engineer, health data | yes | words, evaluation | r_sec_2 |\n| r_sec_3 | research entry | Head of security, logistics SaaS | yes | decider, blocker | r_sec_3 |\n| r_sec_4 | research entry | Security engineer, lending, customer | yes | switch, anti-persona | r_sec_4 |\n| r_sec_5 | research entry | Platform engineer, payments | yes | anti-persona | r_sec_5 |\n\n## 3. Profile\n\n| Field | Statement | Grade | Evidence |\n|---|---|---|---|\n| Role and seniority | Security engineers and platform security staff, mid to staff level | A | r_sec_1, r_sec_2, r_sec_4 |\n| Measured on | Audit findings closed and rotation evidence | A | r_sec_1, r_sec_2 |\n| Fears | A leaked signing secret with a wide blast radius; an audit finding that stays open | A | r_sec_1, r_sec_2 |\n| How they find tools | Through the security review of a vendor | B | r_sec_3 |\n| Company size | 200 to 500 people | C | none |\n\n## 4. Jobs, triggers and switching\n\n| Trigger | Job | What they leave | Switch cost | Why anyway | Evidence |\n|---|---|---|---|---|---|\n| Audit finding on signing secrets older than 90 days | Close the finding with delivery and rotation evidence | A self-built sender | Three-week security review | A pen test flagged unsigned webhooks | r_sec_1, r_sec_4 |\n\n## 5. The words they use\n\n| Phrase | About | Source | Seen in n sources |\n|---|---|---|---|\n| \"audit evidence\" | outcome | q_sec_1, q_sec_4 | 2 |\n| \"blast radius\" | problem | q_sec_3, r_sec_4 | 2 |\n\n## 6. How they evaluate and buy\n\n| Role | What they do | Can block | Evidence |\n|---|---|---|---|\n| Security engineer | Runs the signing quickstart | no | r_sec_2, r_sec_4 |\n| Head of security | Approves vendors touching signing keys | yes | r_sec_3 |\n\n## 7. Anti-personas\n\n| Who | Looks like the audience because | Differs on | Objection | Evidence |\n|---|---|---|---|---|\n| On-call platform engineer | Same title in the CRM | Carries the pager, no audit pressure | none | r_sec_5 |\n\n## 8. Not proposed, to validate\n\n| Claim | Why not proposed | Task |\n|---|---|---|\n| Company size is 200 to 500 people | no source | Ask the five interviewees for company headcount |\n| A compliance officer can block a purchase | one mention, second hand | Interview two compliance officers about who signs off on rotation tooling |\n\n## 9. Proposed context block\n\n```json\n{\"slug\": \"platform-security\", \"name\": \"Platform security engineers\", \"whoTheyAre\": \"Security engineers and platform security staff at SaaS companies who own audit findings on webhook signing and delivery.\", \"measuredOn\": \"Audit findings closed and rotation evidence.\", \"fears\": \"A leaked signing secret with a wide blast radius; an audit finding that stays open.\", \"words\": \"audit evidence, blast radius, rotation history\"}\n```\n\nThe proposal targets `audiences` (complete map). Entries unchanged: platform-engineers, engineering-leaders, backend-leads, developer-advocates, api-product-teams.\n\n## Open decisions\n\n1. Propose the `platform-security` audience block to context as drafted? Recommend yes.\n",
+      "status": "draft",
+      "skillUsed": "artemis:audiences",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "audiences",
+        "platform-security"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-3d}}T10:00:00.000Z",
+      "updatedAt": "{{today-3d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_aud_1",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Propose the platform-security audience block to context as drafted?",
+      "summary": "Split from platform-engineers: 5 research entries, grade A on words, job and decider.",
+      "skill": "artemis:audiences",
+      "created_by": "artemis:audiences",
+      "artifact_id": "art_aud_sec",
+      "content_id": null,
+      "evidence_url": "https://app.quivergtm.dev/research/r_sec_1",
+      "recommend": "yes",
+      "reason": "Words, job and decider all differ; 5 independent people.",
+      "score": 8.1,
+      "options": [],
+      "action": {
+        "skill": "audiences",
+        "params": {
+          "step": "propose",
+          "artifact_id": "art_aud_sec"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today-1d}}T10:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-3d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ]
+}

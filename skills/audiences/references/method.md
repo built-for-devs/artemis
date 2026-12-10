@@ -54,7 +54,7 @@ The context field `audiences` is a map from slug to entry. The proposal's value 
 4. Validate that the JSON parses.
 5. Cite the research entry ids in the rationale and link the artifact.
 
-Entry keys used in the example: `slug`, `name`, `who`, `measuredOn`, `fears`, `words`. Match the keys of the workspace's own entries when they differ.
+Copy the key names of the workspace's own entries (most use `slug`, `name`, `whoTheyAre`, `measuredOn`, `fears`, `words`; the example uses `who`).
 
 ## Tasks for grade C
 

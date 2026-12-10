@@ -20,6 +20,7 @@ This skill writes or revises one audience block from research and quotes. Every 
 
 ## Intake
 
+0. **Route first.** When the message is a yes (or "go ahead") to proposing an audience block, skip everything below and follow "When the person answers yes". Do not redraft and do not raise a new decision.
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: the `audiences` map (every entry, so the new block can be compared and kept consistent), `icpDefinition` when there is no map, `positioningStatement`, `productCategory`, `coreProblem`, `messagingPillars`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections`, `switchingDynamics`, `learnings`.
 2. **Which job.** Decide from the input and the map: create (the slug is not in the map), revise (it is), split (one entry holds two groups), or merge (two entries are one group). If the person's wording is ambiguous, ask one question: "Is this a new audience or a revision of `<slug>`?"
 3. **Lists.** `list_research_entries(segment: <audience slug>)` (research entries carry the audience as `contact_segment`; they have no tags), then `get_research_entry` for each entry cited. For a new audience with no segment yet, list all entries and select those whose participants match the description. `list_quotes` for the same people. `list_competitors` only when competitor reviews name this group's complaints. `list_artifacts(type: "other")` titled "Audience" for an earlier profile.
@@ -49,8 +50,23 @@ Load `references/method.md` for the evidence grades, the split and merge tests a
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Audience: <name> <YYYY-MM-DD>", skill_used: "artemis:audiences", tags: ["artemis", "audiences", "<audience slug>"])`. A same-day rerun for the same audience calls `update_artifact`.
 - **Tasks.** One `create_task` per grade C statement worth validating, filed after the decision is answered yes: a dated, concrete request (for example, "Interview three security engineers about who signs off on rotation tooling").
 - **Context proposal.** After a yes: `get_context`, then `propose_context_update` on `audiences` with the complete map (the new or revised entry plus every other entry unchanged), or on `icpDefinition` when the workspace has no map, with a rationale citing the research entry ids and the artifact link. Never `apply_context_update`.
+- **Field diff.** Section 1 lists a row only for a field that changes, with its Current, Proposed, Evidence and Grade. An unchanged field gets no row. The complete map in section 9 still carries every entry.
 - **Score.** Against the rubric, routed by conventions section 6.
 - **Ends with.** One `yes_no` decision: "Propose the `<slug>` audience block to context as drafted?", with the score, the biggest reason and the strongest research link. `action: { "skill": "audiences", "params": { "step": "propose", "artifact_id": <id> } }`. On a yes, run the proposal and the tasks, then `complete_decision(id, result_url)` with the proposal link.
+
+## When the person answers yes
+
+A message that says yes to proposing an audience is the answer to the decision this skill raised. Do not redraft. In order:
+
+1. `list_decisions(status: "answered")`. Take the one whose `skill` is `artemis:audiences` and whose `action.params.step` is `propose`, and whose question names the audience in the message. Its `answer.choice` must be `yes`. When none matches, say so and stop.
+2. `get_artifact(id)` with its `action.params.artifact_id`. Read section 9 (the block) and section 8 (the claims to validate).
+3. `get_context`, then `propose_context_update` on `audiences` with the complete map: the block from section 9 plus every other entry copied unchanged. The rationale cites the research entry ids from section 2 and the artifact link.
+4. `create_task` for each row of section 8, dated and concrete.
+5. `complete_decision(id, result_url)` with the `url` the proposal returned (or the artifact `url` when it returns none). Never `apply_context_update`.
+
+## Final message
+
+The first line of the final message is: `Using: <job> of <slug>; current entry: <whoTheyAre of the entry in context, one line>; <n> research entries.` For a create, the current entry reads `none`. Then the artifact link, the score and the decision.
 
 ## Pitfalls
 
