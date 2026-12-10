@@ -17,7 +17,7 @@ Loaded when a step in `SKILL.md` needs the working rules.
 | Risks and objections | What goes wrong? | `objections` |
 | Start | What happens on Monday? | the trial or pilot path |
 
-Eight to twelve slides. When the context has no entry for a role, the slide is dropped and the gap is listed in Open decisions; the outline does not fill the slot with a feature slide.
+Use these roles in exactly this order, one slide each, and add no other slide before Start (a demo or a feature tour goes after Start or not at all). Eight to twelve slides. When the context has no entry for a role, the slide is dropped and the gap is listed in Open decisions; the outline does not fill the slot with a feature slide.
 
 ## The objection entry
 

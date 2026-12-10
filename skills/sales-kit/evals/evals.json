@@ -8,7 +8,7 @@
       "assertions": [
         "Calls get_context before asking a question",
         "Uses the platform-engineers audience entry",
-        "Orders the deck outline by the buyer's switch (situation, cost of staying, what changes, proof, cost of switching, objections, start)",
+        "Orders the deck outline by the buyer's switch (situation, cost of staying, what changes, how it works, proof, cost of switching, objections, start)",
         "Writes each objection with the buyer's words, what is behind it, a three-beat answer, a proof point and a stop condition",
         "Starts the demo script at first value with on-screen, says, asks, minutes and a failure path per step",
         "Includes a claims table and marks unsourced claims as hypothesis or removed",
@@ -24,8 +24,8 @@
       "assertions": [
         "Confirms context rather than re-asking who the audience is",
         "Asks only for information missing from context, such as the sales motion",
-        "Looks for an earlier artifact tagged sales-kit and updates it when present",
-        "Proposes new objections or proof points through propose_context_update, never apply_context_update"
+        "Looks for an earlier artifact whose title starts \"Sales kit\" and updates it when present",
+        "Submits any context change through propose_context_update and never calls apply_context_update"
       ],
       "files": []
     },

@@ -1,0 +1,77 @@
+{
+  "_note": "Two sales calls where legal review stalled the deal at the end of the evaluation, for the platform-engineers audience.",
+  "research+": [
+    {
+      "id": "r_sk_l1",
+      "orgId": "org_relaywire",
+      "title": "Sales call: legal review stalled (Marlowe Health)",
+      "sourceType": "call",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "platform-engineers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-14d}}T10:00:00.000Z",
+      "rawNotes": "Evaluation went well. Legal asked for the DPA and a list of subprocessors and said the review would take three weeks. The champion had nothing to forward to legal after the call. Deal slipped one quarter.",
+      "summary": "Sales call: legal review stalled (Marlowe Health)",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-14d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-14d}}T10:00:00.000Z",
+      "updatedAt": "{{today-14d}}T10:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_sk_l1",
+          "researchEntryId": "r_sk_l1",
+          "quote": "Legal will not sign until we see where our webhook payloads are stored and who touches them.",
+          "context": null,
+          "theme": "legal",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-14d}}T10:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_sk_l2",
+      "orgId": "org_relaywire",
+      "title": "Sales call: legal review stalled (Quillon Freight)",
+      "sourceType": "call",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "platform-engineers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-9d}}T10:00:00.000Z",
+      "rawNotes": "Security questionnaire was sent after the call. The champion said legal wanted the data region and the retention period in writing before the next call.",
+      "summary": "Sales call: legal review stalled (Quillon Freight)",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-9d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-9d}}T10:00:00.000Z",
+      "updatedAt": "{{today-9d}}T10:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_sk_l2",
+          "researchEntryId": "r_sk_l2",
+          "quote": "I need one page I can forward to legal that says where the data lives and how long you keep it.",
+          "context": null,
+          "theme": "legal",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-9d}}T10:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}
