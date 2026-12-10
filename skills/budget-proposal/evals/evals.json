@@ -8,7 +8,7 @@
       "assertions": [
         "Calls get_context before asking a question",
         "Reads the budget report, register, strategy and experiment artifacts",
-        "Shows what the last period bought before stating the ask",
+        "Opens the ask section with what the last period bought, before the tier table and the cap",
         "Gives each line a grow, hold, cut or new call with evidence",
         "Treats a move inside the usual range as not evidence",
         "Builds three cumulative tiers and marks where the cap falls",

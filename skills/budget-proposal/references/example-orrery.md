@@ -12,7 +12,7 @@ Approver: Priya Anand (finance) · Tier 1 USD 16,200, Tier 2 USD 27,520, Tier 3 
 
 ## 1. The ask
 
-The request is USD 34,020 for Q1 2027, in three tiers. Tier 1 keeps the current measures where they are. The cap given by finance is 30,000, which falls inside Tier 3, so the trial ask is the first to drop. No outside benchmarks were supplied, so none are used.
+The last period's spend moved two measures outside their usual range: docs visits (8,800 on the docs contractor) and search clicks (2,100 on search tooling), detailed in section 2. The request is USD 34,020 for Q1 2027, in three tiers. Tier 1 keeps the current measures where they are. The cap given by finance is 30,000, which falls inside Tier 3, so the trial ask is the first to drop. No outside benchmarks were supplied, so none are used.
 
 | Tier | Adds | Cumulative total | Measures it keeps or moves |
 |---|---|---|---|
