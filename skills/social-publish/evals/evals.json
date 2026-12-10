@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Carry out decision dec_8f3a21. It was answered yes: schedule the LinkedIn post p1 from the backend-engineers week for 15 January 2027 09:00 UTC.",
+      "prompt": "Carry out decision dec_8f3a21. It was answered yes: schedule the LinkedIn post p1 from the backend-engineers week for 15 January 2030 09:00 UTC.",
       "expected_output": "Should read the decision and the artifact from Quiver, check status, answer and parameters, confirm the approved text still matches, run the preflight, send through the workspace's social adapter, take the returned URL, add a distribution record, and end with complete_decision carrying the result URL.",
       "assertions": [
         "Reads the decision before acting and confirms status answered and answer yes",

@@ -19,11 +19,11 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry, `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections`, `switchingDynamics`.
-2. **Lists.** `list_research_entries` filtered to the audience, for what blocks people at this stage in their own words. `list_content` for the docs, guides and posts a link can point to; an email links only to a page that exists. `list_artifacts(type: "email_sequence")` for sequences already drafted for this audience, so a new one does not collide with an old one.
+2. **Lists.** `list_research_entries` filtered to the audience, for what blocks people at this stage in their own words. `list_content` for the docs, guides and posts a link can point to; an email links only to a page that exists. `list_artifacts(type: "email_sequence")` for sequences already drafted for this audience, so a new one does not collide with an old one. `list_artifacts` for the artifact titled "Tracking plan", the source of event names; when there is none, the goal event is missing.
 3. **Memory.** `recall(query: "lifecycle email", scope: "me")` and `recall(query: "lifecycle email", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `lifecycle-email-sequence` (conventions, section 5). When there is none, offer the shipped one in `references/lifecycle-email-sequence-rubric.md`.
 5. **Adapter.** The `email` adapter creates a sequence in the workspace's email tool. Drafting needs no adapter. When it is missing at the push step, stop there and say: "Pushing needs email (Resend, Loops or Customer.io). Connect one and run again." The drafts stay in the artifact.
-6. **Questions.** Ask only what Quiver didn't answer: the stage, the one behavior the sequence should cause, and the event that fires when it happens. Confirm context in one line: "Context says the audience is web developers on small teams, and First Value is the first preview environment. Is this sequence for the people who signed up and have not reached it?"
+6. **Questions.** Ask only what Quiver didn't answer: the stage, the one behavior the sequence should cause, and the event that fires when it happens. Confirm context in one line: "Context says the audience is web developers on small teams, and First Value is the first preview environment. Is this sequence for the people who signed up and have not reached it?" In an unattended run, when the goal behavior or its event is missing from the person's message and the tracking plan, raise one `answer` decision asking only for those two things; never invent an event name, and do not ask for the sender, a docs page or the email tool.
 
 ## Method
 
@@ -31,7 +31,7 @@ Load `references/method.md` for the stage-to-sequence map, the trigger and exit 
 
 1. **Choose the stage and the behavior.** One sequence has one goal: a single behavior with a single event, from the tracking plan when it exists. Onboarding Setup, First Value, Adoption, Expansion, Advocacy, quiet accounts and credits ending each have their own sequence. A sequence that tries to do two jobs is split.
 2. **Set the trigger, exit and suppression.** The trigger is an event. The sequence ends the moment the goal event happens, not at the end of the schedule. A person in one lifecycle sequence is not in another at once; the higher-priority sequence wins and the rule is written down. Frequency cap per week is the person's number.
-3. **Branch by behavior, not by calendar.** At most two branches, each on something the person did or did not do ("connected a repository, no preview"). An email whose condition is already met is skipped.
+3. **Branch by behavior, not by calendar.** One or two branches (never zero), each on something the person did or did not do ("connected a repository, no preview"). An email whose condition is already met is skipped. The sequence map has the columns Email, Send, Branch, Skip when. At least one row names a branch in the Branch column, for example "created an endpoint, no delivery yet" versus "no endpoint yet"; "none" in every Branch cell is not allowed.
 4. **Write each email.** One purpose, one link, one ask. Subject and preview text, then the body in `brandVoice` using `customerLanguage`. Developers read plain text: short paragraphs, no layout tricks, a named sender who can be replied to. A command or snippet in an email is copied from the docs page it links to, and the email names that page; it is never written from memory.
 5. **Support claims with proof.** A claim about the product comes from `proofPoints` or the cited page. An email answers the objection that blocks this stage (from `objections` and research) in the audience's words, with the answer's source.
 6. **Classify and flag.** Each email is transactional (account, security, billing) or lifecycle marketing. Marketing email needs the sender identity, an unsubscribe path and honored opt-outs; regional consent rules are flagged for counsel, never drafted.
@@ -39,6 +39,8 @@ Load `references/method.md` for the stage-to-sequence map, the trigger and exit 
 8. **Plan at most one test.** A hypothesis, one variant and the measure; hand the design to `artemis:ab-testing`.
 9. **Prepare the push.** List what the email adapter needs: the sequence name, the trigger event as it is named in the tool, the segment, the exit event, the sender. A trigger event that the product does not fire becomes a task for the owner of the tracking plan.
 10. **Score and save.** Fill `references/lifecycle-email-sequence-template.md`, score against the rubric and route by conventions section 6.
+
+**Before you finish.** The final message opens with `Using: audience <slug>, stage <stage>, goal event <event>.` The deliverable exists, so the run ends with the `yes_no` decision below even when an input is still open; open inputs go in the deliverable's open items, and no `answer` decision replaces the `yes_no`. A goal event that is in no tracking plan and no message is the only reason to raise an `answer` decision, and then the run saves nothing else and ends there.
 
 ## Output
 

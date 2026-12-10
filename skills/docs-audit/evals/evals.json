@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Audit our docs for the sre-engineers audience. Docs are in /docs of the lumenstack repo, source is the same repo, the quickstart is docs/quickstart.md. You can run the quickstart in a scratch dir with the sandbox key in LUMEN_SANDBOX_KEY.",
+      "prompt": "Audit our docs for the sre-engineers audience. Docs are in /docs of the relaywire repo, source is the same repo, the quickstart is docs/quickstart.md. You can run the quickstart in a scratch dir with the sandbox key in RELAYWIRE_SANDBOX_KEY.",
       "expected_output": "Should read context and research from Quiver first, fix scope and commit, score coverage by the seven stages, sample and verify claims against source, run the quickstart as written and record the clock, check freshness and findability, rank at most eight gaps, score the audit against the docs-audit rubric and end with one yes_no decision.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -12,7 +12,7 @@
         "States the docs path, source commit and product version",
         "Scores coverage across all seven journey stages with jobs in the audience's words",
         "Verifies sampled claims against source and reports the verified rate",
-        "Runs the quickstart in a scratch directory with the sandbox key and never asks for the key's value",
+        "Never asks for the sandbox key's value, and reports the quickstart time as not measured with step, command and prerequisite counts when it cannot run it",
         "Lists each wrong claim with page line, source line and a fix",
         "Ranks at most eight gaps with priority, owner and effort",
         "Ends with one decision of type yes_no"
@@ -32,7 +32,7 @@
     },
     {
       "id": 3,
-      "prompt": "grade our docs, how long does the quickstart take",
+      "prompt": "grade our docs in the relaywire repo (docs/quickstart.md is the quickstart), how long does the quickstart take",
       "expected_output": "Should trigger on casual phrasing. Should ask permission to run the quickstart, and without it report step counts and mark time not measured rather than estimate.",
       "assertions": [
         "Triggers on casual phrasing",

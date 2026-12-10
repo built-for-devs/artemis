@@ -1,0 +1,244 @@
+{
+  "_note": "Five customer calls through the meetings tool, three open issues in the public repo, and one earlier feedback record on the retry problem.",
+  "_adapters": [
+    "meetings",
+    "repo"
+  ],
+  "adapterAnswers": {
+    "meetings": {
+      "list": [
+        {
+          "returns": {
+            "meetings": [
+              {
+                "id": "mtg-2026-11-18-a11",
+                "title": "Customer call: logistics SaaS",
+                "started_at": "2026-11-18T15:00:00Z",
+                "duration_minutes": 30,
+                "participants": [
+                  {
+                    "name": "Relaywire rep",
+                    "email": "rep@relaywire.dev"
+                  },
+                  {
+                    "name": "Customer guest",
+                    "email": "guest1@customer1.example"
+                  }
+                ],
+                "url": "https://meetings.example/mtg-2026-11-18-a11"
+              },
+              {
+                "id": "mtg-2026-11-20-b22",
+                "title": "Customer call: billing startup",
+                "started_at": "2026-11-20T16:00:00Z",
+                "duration_minutes": 35,
+                "participants": [
+                  {
+                    "name": "Relaywire rep",
+                    "email": "rep@relaywire.dev"
+                  },
+                  {
+                    "name": "Customer guest",
+                    "email": "guest2@customer2.example"
+                  }
+                ],
+                "url": "https://meetings.example/mtg-2026-11-20-b22"
+              },
+              {
+                "id": "mtg-2026-11-24-c33",
+                "title": "Customer call: marketplace",
+                "started_at": "2026-11-24T14:00:00Z",
+                "duration_minutes": 40,
+                "participants": [
+                  {
+                    "name": "Relaywire rep",
+                    "email": "rep@relaywire.dev"
+                  },
+                  {
+                    "name": "Customer guest",
+                    "email": "guest3@customer3.example"
+                  }
+                ],
+                "url": "https://meetings.example/mtg-2026-11-24-c33"
+              },
+              {
+                "id": "mtg-2026-11-25-d44",
+                "title": "Customer call: health SaaS",
+                "started_at": "2026-11-25T17:00:00Z",
+                "duration_minutes": 25,
+                "participants": [
+                  {
+                    "name": "Relaywire rep",
+                    "email": "rep@relaywire.dev"
+                  },
+                  {
+                    "name": "Customer guest",
+                    "email": "guest4@customer4.example"
+                  }
+                ],
+                "url": "https://meetings.example/mtg-2026-11-25-d44"
+              },
+              {
+                "id": "mtg-2026-11-27-e55",
+                "title": "Customer call: devtools startup",
+                "started_at": "2026-11-27T15:30:00Z",
+                "duration_minutes": 30,
+                "participants": [
+                  {
+                    "name": "Relaywire rep",
+                    "email": "rep@relaywire.dev"
+                  },
+                  {
+                    "name": "Customer guest",
+                    "email": "guest5@customer5.example"
+                  }
+                ],
+                "url": "https://meetings.example/mtg-2026-11-27-e55"
+              }
+            ],
+            "next_cursor": null
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "when": {
+            "meeting_id": "mtg-2026-11-18-a11"
+          },
+          "returns": {
+            "meeting_id": "mtg-2026-11-18-a11",
+            "segments": [
+              {
+                "speaker": "Customer A (backend lead, 60-person logistics SaaS)",
+                "start_seconds": 120,
+                "text": "When our consumer scales down, your retries ignore Retry-After and hammer it again within seconds. We get a burst of 429s and the autoscaler thrashes."
+              },
+              {
+                "speaker": "Customer A (backend lead, 60-person logistics SaaS)",
+                "start_seconds": 300,
+                "text": "It blocks us from going to production on the new consumer. We are holding the rollout until this is fixed."
+              },
+              {
+                "speaker": "Relaywire rep",
+                "start_seconds": 420,
+                "text": "Understood, we will take that back to the team."
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "meeting_id": "mtg-2026-11-20-b22"
+          },
+          "returns": {
+            "meeting_id": "mtg-2026-11-20-b22",
+            "segments": [
+              {
+                "speaker": "Customer B (staff engineer, 40-person billing startup)",
+                "start_seconds": 90,
+                "text": "Replay is great but 30 days of retention is short for us. Auditors ask about events from a quarter ago. I would want 90 days."
+              },
+              {
+                "speaker": "Customer B (staff engineer, 40-person billing startup)",
+                "start_seconds": 500,
+                "text": "Everything else has been smooth. The delivery log answered a customer question in two minutes."
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "meeting_id": "mtg-2026-11-24-c33"
+          },
+          "returns": {
+            "meeting_id": "mtg-2026-11-24-c33",
+            "segments": [
+              {
+                "speaker": "Customer C (platform engineer, 200-person marketplace)",
+                "start_seconds": 60,
+                "text": "Your retry policy hits our service again right after it returns a 429 with Retry-After set. We wrote a workaround that pauses the endpoint by hand."
+              },
+              {
+                "speaker": "Customer C (platform engineer, 200-person marketplace)",
+                "start_seconds": 610,
+                "text": "I would like a retry button on the dashboard too, but the main thing is that retries respect the header."
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "meeting_id": "mtg-2026-11-25-d44"
+          },
+          "returns": {
+            "meeting_id": "mtg-2026-11-25-d44",
+            "segments": [
+              {
+                "speaker": "Customer D (backend developer, 45-person health SaaS)",
+                "start_seconds": 200,
+                "text": "We need the replay window to go back further than 30 days. A compliance review asks for 60."
+              },
+              {
+                "speaker": "Customer D (backend developer, 45-person health SaaS)",
+                "start_seconds": 640,
+                "text": "Also, I like the signing docs. Clear and short."
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "meeting_id": "mtg-2026-11-27-e55"
+          },
+          "returns": {
+            "meeting_id": "mtg-2026-11-27-e55",
+            "segments": [
+              {
+                "speaker": "Customer E (founding engineer, 25-person devtools startup)",
+                "start_seconds": 150,
+                "text": "The CLI docs are confusing around auth. I could not tell whether to use a token or login first."
+              },
+              {
+                "speaker": "Customer E (founding engineer, 25-person devtools startup)",
+                "start_seconds": 480,
+                "text": "Once it worked, setup took ten minutes."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "repoFiles": {
+    "issues/142.md": "# Issue 142: Retries ignore Retry-After\n\nOpened by a user at a 90-person fintech.\n\nOur endpoint returns 429 with Retry-After: 60 and Relaywire retries after 30 seconds anyway. This burns through the attempts. Expected: wait at least Retry-After. Workaround: we pause the endpoint during incidents.\n",
+    "issues/157.md": "# Issue 157: Allow replay further back than 30 days\n\nOpened by a user at a 120-person insurance SaaS.\n\nWe can only replay 30 days on the Team plan. We need 90 days for audits. Not blocking, but we export events nightly to keep a copy.\n",
+    "issues/161.md": "# Issue 161: Thanks for the signing docs\n\nOpened by a user at a 15-person startup.\n\nJust wanted to say the signing page saved us an afternoon.\n"
+  },
+  "research+": [
+    {
+      "id": "r_fb_prior",
+      "orgId": "org_relaywire",
+      "title": "Feedback: Retries ignore Retry-After",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-developers",
+      "contactStage": null,
+      "researchDate": "2026-11-05T10:00:00.000Z",
+      "rawNotes": "# Retries ignore Retry-After\n\nType: bug. Severity: annoys. Distinct voices: 1.\n\n## Problem\nRetries are sent again before the Retry-After time has passed, which burns attempts.\n\n## What they asked for\nWait for the header.\n\n## Who\nBackend developer, 70-person SaaS, segment backend-developers. Credit: anonymous.\n\nSource: pasted note, 2026-11-05.\n",
+      "summary": "Retries are sent before Retry-After has passed.",
+      "sentiment": "negative",
+      "productSignal": true,
+      "productNote": "feedback; status: new; ticket: none; theme: retries-ignore-retry-after",
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-05T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-05T10:00:00.000Z",
+      "updatedAt": "2026-11-05T10:00:00.000Z",
+      "quotes": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "_note": "An earlier Onboarding Setup sequence for backend-leads exists. There is no tracking plan, so the goal event for a new sequence is not recorded.",
+  "artifacts+": [
+    {
+      "id": "art_seq_prev",
+      "orgId": "org_relaywire",
+      "title": "Lifecycle email: backend-leads Onboarding Setup 2026-10-25",
+      "type": "email_sequence",
+      "content": "# Lifecycle email: backend-leads, Onboarding Setup\n\nGoal event: first_endpoint_created. Trigger: signed_up. Exit: first_endpoint_created.\n\n## Emails\n\n1. Day 0: Create your first endpoint\n2. Day 2: Stuck on the secret? (skip when first_endpoint_created fired)\n",
+      "status": "approved",
+      "skillUsed": "artemis:lifecycle-email",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "lifecycle-email",
+        "backend-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-10-25T10:00:00.000Z",
+      "updatedAt": "2026-10-25T10:00:00.000Z"
+    }
+  ]
+}

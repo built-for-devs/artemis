@@ -1,0 +1,83 @@
+{
+  "_note": "A tracking plan, a published quickstart page and an email tool.",
+  "_adapters": [
+    "email"
+  ],
+  "integrations": {
+    "email": {
+      "tool": "resend",
+      "fields": {
+        "from_address": "Relaywire <hello@relaywire.dev>"
+      }
+    }
+  },
+  "artifacts+": [
+    {
+      "id": "art_tp",
+      "orgId": "org_relaywire",
+      "title": "Tracking plan: Relaywire",
+      "type": "other",
+      "content": "# Tracking plan\n\n| Event | Fires when | Properties |\n|---|---|---|\n| signed_up | A new account is created | source, plan |\n| first_endpoint_created | The first endpoint is saved | endpoint_type |\n| first_delivery_succeeded | The first event is delivered and acknowledged by the customer's endpoint | endpoint_id, latency_ms |\n| replay_used | A replay window is started | window_hours |\n\nStages: Onboarding Setup ends at first_endpoint_created. First Value ends at first_delivery_succeeded.\n",
+      "status": "approved",
+      "skillUsed": "artemis:tracking-plan",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "tracking-plan"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-10T10:00:00.000Z",
+      "updatedAt": "2026-11-10T10:00:00.000Z"
+    }
+  ],
+  "content+": [
+    {
+      "id": "cnt_docs_qs",
+      "orgId": "org_relaywire",
+      "title": "Quickstart: send your first event",
+      "slug": "quickstart",
+      "contentType": "doc",
+      "status": "published",
+      "body": "# Quickstart\n\nInstall the CLI, log in, create an endpoint and send a test event.\n\n```\nrelaywire login --token $RELAYWIRE_TOKEN\nrelaywire endpoints create --url https://example.com/hook --events order.created --secret-env HOOK_SECRET\nrelaywire events send --endpoint <endpoint-id> --payload test.json\n```\n\nThe delivery shows as succeeded in `relaywire deliveries list`.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "backend-leads"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "2026-10-01T09:00:00.000Z",
+      "updatedAt": "2026-10-01T09:00:00.000Z",
+      "createdAt": "2026-10-01T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [
+        {
+          "id": "dist_qs_web",
+          "contentPieceId": "cnt_docs_qs",
+          "channel": "website",
+          "url": "https://relaywire.dev/docs/quickstart",
+          "publishedAt": "2026-10-01T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-10-01T09:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}
