@@ -88,6 +88,15 @@ export function parseLsTreeZ(out: string): Record<string, string> {
 
 const statusArgs = (paths: readonly string[]): string[] => ["status", "--porcelain", "-z", "--untracked-files=all", "--ignored=matching", "--", ...paths];
 
+/**
+ * The paths a status of `paths` found. For a pattern such as `:(glob)*.md`, git also lists every
+ * ignored folder it did not look into (node_modules/, dist/): those hold no match, so they go.
+ */
+function changedPaths(out: string, paths: readonly string[]): string[] {
+  const plain = paths.filter((p) => !p.startsWith(":"));
+  return parsePorcelainZ(out).filter((p) => !p.endsWith("/") || plain.some((q) => p === `${q}/` || p.startsWith(`${q}/`) || q.startsWith(p)));
+}
+
 async function treeNow(cwd: string, paths: readonly string[]): Promise<TreeNow> {
   // No optional locks: a status that refreshes the index would get in the way of the person's own git.
   const run = async (args: string[]): Promise<string> => (await promisify(execFile)("git", ["--no-optional-locks", ...args], { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })).stdout;
@@ -96,7 +105,7 @@ async function treeNow(cwd: string, paths: readonly string[]): Promise<TreeNow> 
   const times = await Promise.all(files.map((p) => stat(join(cwd, p)).then((s) => s.mtimeMs, () => 0)));
   // After the times, so a change made meanwhile shows here and not as a time alone.
   const [head, status] = await Promise.all([run(["rev-parse", "HEAD"]), run(statusArgs(paths))]);
-  return { head: head.trim(), changed: parsePorcelainZ(status), newest: times.reduce((a, b) => Math.max(a, b), 0) };
+  return { head: head.trim(), changed: changedPaths(status, paths), newest: times.reduce((a, b) => Math.max(a, b), 0) };
 }
 
 export function realGit(cwd: string): Git {
@@ -105,7 +114,7 @@ export function realGit(cwd: string): Git {
     head: () => raw(["rev-parse", "HEAD"]).trim(),
     now: (paths) => treeNow(cwd, paths),
     dirty: () => parsePorcelainZ(raw(["status", "--porcelain", "-z", "--untracked-files=all"])),
-    changedIn: (paths) => parsePorcelainZ(raw(statusArgs(paths))),
+    changedIn: (paths) => changedPaths(raw(statusArgs(paths)), paths),
     tree: (rev, path) => {
       try {
         return execFileSync("git", ["rev-parse", "--verify", "--quiet", `${rev}:${path}`], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() || null;

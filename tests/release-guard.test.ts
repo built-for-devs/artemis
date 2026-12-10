@@ -16,12 +16,14 @@ import { release } from "../src/release/run.ts";
 import { AFTER_PROMPT_CODE } from "../src/release/scope.ts";
 import { GATED_FILES, makeRepo, stubFingerprinter } from "./release-repo.ts";
 
-const FILES = { ...GATED_FILES, ".gitignore": `${JOURNAL_DIR}/\n*.log\nscripts/claude-code-eval/results/\n`, "commands/go.md": "go\n", "hooks/hooks.json": "{}\n" };
+const FILES = { ...GATED_FILES, ".gitignore": `${JOURNAL_DIR}/\n*.log\ndist/\nnode_modules/\nscripts/claude-code-eval/results/\n`, "commands/go.md": "go\n", "hooks/hooks.json": "{}\n" };
 const MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" };
 
 /** A release whose harness calls `during` on its `at`-th pass. */
 function world(during: (dir: string) => void, at = 5, journaled = true) {
   const repo = makeRepo(FILES);
+  // Every real checkout has these ignored folders, and no release may stop for them.
+  for (const path of ["dist/cli.js", "dist/README.md", "node_modules/zod/README.md"]) write(path)(repo.dir);
   let calls = 0;
   const harness: Harness = async (skill, cases) => {
     // One pass after another, so passes end before the change and after it.
@@ -51,6 +53,7 @@ describe("files that change during a release", { timeout: 60_000 }, () => {
   it.each<[string, (dir: string) => void, RegExp]>([
     ["a tracked file", write("skills/alpha/SKILL.md"), /skills\/alpha\/SKILL\.md/],
     ["an ignored file", write("skills/alpha/notes.log"), /skills\/alpha\/notes\.log/],
+    ["an ignored folder in a plugin folder", write("src/dist/x.js"), /src\/dist/],
     ["an untracked file in a plugin folder", write("commands/new.md"), /commands\/new\.md/],
     ["a top-level doc", write("README.md"), /README\.md/],
     ["HEAD, with the same files", commit, /HEAD moved/],
