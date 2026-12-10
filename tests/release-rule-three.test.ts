@@ -85,6 +85,8 @@ describe("which skills a repo upstream tests", () => {
     expect(sourceRepo(vendored("x", "coreyhaines31/makerskills"))).toBe("coreyhaines31/makerskills");
     expect(sourceRepo(skill("x", "none"))).toBeNull();
     expect(sourceRepo(`${skill("x", "none")}\nartemis-source: "coreyhaines31/marketingskills"\n`)).toBeNull();
+    const folded = skill("x", "none").replace('description: "When the person wants x."', 'description: >\n  When the person wants x.\n  artemis-source: coreyhaines31/marketingskills');
+    expect(sourceRepo(folded)).toBeNull();
   });
 
   it("lists them under rule 3 only, and refuses a gate that names a repo twice or badly", () => {
@@ -148,6 +150,45 @@ describe("a rule 3 release", { timeout: 60_000 }, () => {
     const held = sealedFor("own1", "up2", "own2", "own3", "own4", "mine");
     expect(() => plan(w, { sealed: held })).toThrow(/sealed set holds cases for up2/);
     expect(plan(w, { sealed: held, planOnly: true }).skills).toEqual(["own2"]);
+  });
+});
+
+describe("a skill that changes sides", { timeout: 60_000 }, () => {
+  it("an own skill that newly names a tested upstream still runs, once", async () => {
+    const w = world();
+    const head = w.repo.commit({ "skills/own3/SKILL.md": vendored("own3", UPSTREAM[0]!, "2") });
+    const r = await run(w);
+    expect([r.changed_skills, r.upstream_skills]).toEqual([["own3"], ["up1", "up2"]]);
+    approve(w.dir, head, { by: "Tessa", git: w.repo.git });
+    expect(check(w, head)).toEqual([]);
+    expect(tamper(w, head, (rec) => {
+      delete rec.skills["own3"];
+      rec.changed_skills = [];
+      rec.upstream_skills = ["own3", "up1", "up2"];
+    })).toEqual(expect.arrayContaining(["upstream_skills names own3, which no repo in upstream_tested at that commit tests"]));
+    w.repo.commit(edited("own1"));
+    // From now on own3 is tested upstream, so its sealed cases must leave the set.
+    expect(plan(w, { planOnly: true }).plan.upstream).toEqual(["own3", "up1", "up2"]);
+    expect(() => plan(w)).toThrow(/sealed set holds cases for own3/);
+  });
+
+  it("a skill no longer tested upstream counts as never tested until a release runs it", async () => {
+    const w = world();
+    const one = w.repo.commit(edited("own2"));
+    await run(w);
+    approve(w.dir, one, { by: "Tessa", git: w.repo.git });
+    w.repo.commit({ "release-gate/gate.json": JSON.stringify({ ...JSON.parse(gate3("own1")), upstream_tested: [UPSTREAM[0]] }) });
+    const s = plan(w).changedScope!;
+    expect(s.never_tested).toContain("up2");
+    expect(plan(w).plan.upstream).toEqual(["up1"]);
+  });
+
+  it("--plan counts only the sealed cases a release could run", () => {
+    const w = world();
+    w.repo.commit(edited("own2"));
+    const p = plan(w, { sealed: sealedFor("own1", "up2", "own2", "own3", "own4", "mine"), planOnly: true });
+    expect(p.plan.sealed?.total).toBe(5);
+    expect(p.sealedRun).not.toContain(2);
   });
 });
 

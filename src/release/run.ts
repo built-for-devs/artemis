@@ -148,7 +148,7 @@ function assertCanRelease(opts: ReleaseOptions): void {
   assertReplaceable(opts.recordsDir, opts.git.head(), opts.force);
   if (opts.sealed.length === 0) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
   if (gateAt(opts.git, opts.git.head()) === null) throw new ConfigError(`this commit has no ${GATE_FILE}, so there is no rule to release it under`);
-  const upstream = new Set(upstreamOf(opts.git, opts.git.head()));
+  const upstream = new Set(upstreamOf(opts.git, opts.git.head(), opts.scope === "changed" ? opts.base : undefined));
   const running = opts.skills.filter((s) => upstream.has(s));
   if (running.length) throw new ConfigError(`${running.join(", ")} ${running.length === 1 ? "is" : "are"} vendored from a repo that tests ${running.length === 1 ? "it" : "them"} (upstream_tested in ${GATE_FILE}); a release never runs ${running.length === 1 ? "it" : "them"}`);
   const sealedUpstream = [...new Set(opts.sealed.filter((c) => upstream.has(c.skill)).map((c) => c.skill))];
@@ -208,7 +208,7 @@ export async function release(given: ReleaseOptions): Promise<RuleTwoRecord> {
     ...(changed ? { base: opts.base, changed_skills, sample_skills, shared_changes } : {}),
     carried_over,
     never_tested,
-    ...(gate.rule === 3 ? { upstream_skills: upstreamOf(opts.git, sha) } : {}),
+    ...(gate.rule === 3 ? { upstream_skills: upstreamOf(opts.git, sha, changed ? opts.base : undefined) } : {}),
     trees,
     skill_trees: skillTrees(opts.git, sha),
     ...(opts.fingerprints ? { fingerprints: opts.fingerprints, ...(opts.probe ? { probe: opts.probe } : {}) } : {}),

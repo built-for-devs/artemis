@@ -28,6 +28,8 @@ export interface BaseFacts {
   probe?: string;
   carried: string[];
   never: string[];
+  /** Rule 3: the skills the base record did not run because they were tested upstream. */
+  upstream: string[];
 }
 
 export interface RuleTwoSelection {
@@ -47,19 +49,19 @@ export interface RuleTwoSelection {
 const NOT_SKILLS = new Set(["conventions", "_template"]);
 const MAX_CHAIN = 100;
 
-type RawRecord = { rule?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; skills?: Record<string, unknown>; skill_trees?: Record<string, string>; probe?: { sha256?: string }; carried_over?: string[]; never_tested?: string[] };
+type RawRecord = { rule?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; skills?: Record<string, unknown>; skill_trees?: Record<string, string>; probe?: { sha256?: string }; carried_over?: string[]; never_tested?: string[]; upstream_skills?: string[] };
 
 /** What the record of `sha` carries forward. Records from before rule 2 hold no lists, so theirs come from their own chain. Rule 3 records hold the same lists. */
 export function baseFacts(dir: string, sha: string, depth = 0): BaseFacts {
   const file = join(dir, `${sha}.json`);
-  if (depth > MAX_CHAIN || !existsSync(file)) return { carried: [], never: [] };
+  if (depth > MAX_CHAIN || !existsSync(file)) return { carried: [], never: [], upstream: [] };
   const raw = JSON.parse(readFileSync(file, "utf8")) as RawRecord;
   const probe = raw.probe?.sha256 ? { probe: raw.probe.sha256 } : {};
-  if (isBootstrapBase(raw)) return { ...probe, carried: [], never: Object.keys(raw.skill_trees ?? {}).filter((n) => !NOT_SKILLS.has(n)).sort() };
-  if (raw.rule === 2 || raw.rule === 3) return { ...probe, carried: raw.carried_over ?? [], never: raw.never_tested ?? [] };
-  if (raw.scope !== "changed" || !raw.base) return { ...probe, carried: [], never: [] };
+  if (isBootstrapBase(raw)) return { ...probe, carried: [], never: Object.keys(raw.skill_trees ?? {}).filter((n) => !NOT_SKILLS.has(n)).sort(), upstream: [] };
+  if (raw.rule === 2 || raw.rule === 3) return { ...probe, carried: raw.carried_over ?? [], never: raw.never_tested ?? [], upstream: raw.upstream_skills ?? [] };
+  if (raw.scope !== "changed" || !raw.base) return { ...probe, carried: [], never: [], upstream: [] };
   const ran = new Set(raw.changed_skills ?? []);
-  return { ...probe, carried: [], never: baseFacts(dir, raw.base, depth + 1).never.filter((n) => !ran.has(n)) };
+  return { ...probe, carried: [], never: baseFacts(dir, raw.base, depth + 1).never.filter((n) => !ran.has(n)), upstream: [] };
 }
 
 const blob = (git: Git, rev: string, path: string): string | null => git.blobs(rev, path)?.[path] ?? null;
@@ -83,7 +85,7 @@ function gateReasons(git: Git, base: string, head: string, sel: Selection, facts
 /** Applies rule 2 to a comparison of two commits. Throws GateError when a gate file cannot be read. */
 export function selectRuleTwo(git: Git, sel: Selection, facts: BaseFacts): RuleTwoSelection {
   const { base, head } = sel;
-  const upstream = upstreamAt(git, head, sel.all);
+  const upstream = upstreamAt(git, head, sel.all, base);
   const skip = new Set(upstream);
   const all = sel.all.filter((n) => !skip.has(n));
   const why: Record<string, string[]> = Object.fromEntries(Object.entries(sel.why).filter(([n]) => !skip.has(n)).map(([n, r]) => [n, [...r]]));
@@ -120,7 +122,8 @@ export function selectRuleTwo(git: Git, sel: Selection, facts: BaseFacts): RuleT
     sample,
     shared,
     carried,
-    never: left.filter((n) => facts.never.includes(n)),
+    // A skill the base skipped as upstream, and that is ours now, has never been run by a release.
+    never: left.filter((n) => facts.never.includes(n) || facts.upstream.includes(n)),
     upstream,
     why: Object.fromEntries(changed.map((n) => [n, why[n]!])),
   };

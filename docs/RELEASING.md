@@ -66,6 +66,17 @@ still run.
 - The sealed set may not hold their cases: `artemis release` refuses such a set, and `verify`
   with the set at hand reports it.
 - `artemis release --skills` refuses to run one.
+- The claim is checked. `npm run check` requires the skill's upstream path to have a `SKILL.md`
+  in `scripts/upstream-files.json`. A changed-only release also runs a skill that is in the base
+  but did not name a tested repo there, so changing `artemis-source` cannot skip a run. It counts
+  as upstream from the next release on.
+- A skill the base skipped as upstream that is ours at HEAD (its `artemis-source` changed, or its
+  repo left `upstream_tested`) goes into `never_tested` until a release runs it.
+- These skills do not count toward the reach of a shared change, so a change that reaches 20
+  skills, 8 of them upstream, reaches 12 and runs them all instead of the sample.
+- Without the sealed set at hand, `verify` cannot tell which skill a recorded sealed case belongs
+  to, so a sealed result for an upstream skill is found only with `--sealed`. Such a result is an
+  extra run and never hides a missing one.
 
 ### Safety checks
 

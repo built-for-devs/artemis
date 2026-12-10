@@ -351,7 +351,10 @@ export function skillTrees(git: Git, rev: string): Record<string, string> {
   return trees;
 }
 
-/** The catalog's skills at `rev` that a release never runs, because their upstream repo tests them (rule 3). Empty under rule 2. */
-export function upstreamOf(git: Git, rev: string): string[] {
-  return upstreamAt(git, rev, Object.keys(skillTrees(git, rev)).filter((n) => n !== "conventions" && n !== "_template"));
+/**
+ * The catalog's skills at `rev` that a release never runs, because their upstream repo tests them
+ * (rule 3). Empty under rule 2. A changed-only release passes its base (see upstreamAt).
+ */
+export function upstreamOf(git: Git, rev: string, base?: string): string[] {
+  return upstreamAt(git, rev, Object.keys(skillTrees(git, rev)).filter((n) => n !== "conventions" && n !== "_template"), base);
 }

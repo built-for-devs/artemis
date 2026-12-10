@@ -233,7 +233,7 @@ function ruleTwoChangedProblems(dir: string, sha: string, git: Git, r: RuleTwoRe
 function upstreamProblems(sha: string, git: Git, r: RuleTwoRecord, problems: string[]): string[] {
   let want: string[];
   try {
-    want = upstreamOf(git, sha);
+    want = upstreamOf(git, sha, r.scope === "changed" ? r.base : undefined);
   } catch (err) {
     problems.push(message(err));
     return [];

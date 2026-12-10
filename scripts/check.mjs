@@ -227,6 +227,9 @@ for (const item of [...skills, ...adapters]) {
   const dir = join(ROOT, item.dir, item.name);
   const [repo, path] = String(item.data.metadata?.["artemis-source"] ?? "").split(" ");
   const upstream = UPSTREAM_LICENSES[repo] ? UPSTREAM[repo]?.files ?? {} : null;
+  // A release never runs a skill from an upstream that tests it (release-gate/gate.json), so the
+  // claim must hold: the upstream really has that skill at the pinned commit.
+  if (upstream && item.dir === "skills" && !upstream[`${path}/SKILL.md`]) problems.push(`${item.dir}/${item.name}: artemis-source names ${repo} ${path}, which has no SKILL.md in scripts/upstream-files.json`);
   if (upstream && UPSTREAM[repo]?.ships_evals) {
     const want = upstream[`${path}/evals/evals.json`];
     const file = join(dir, "evals", "evals.json");

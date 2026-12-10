@@ -2,6 +2,7 @@
 // under and the fixed sample (release-gate/gate.json), and which checks are safety checks
 // (release-gate/safety/<skill>.json). It lives outside skills/ so that marking a check does not
 // change a skill's folder, and vendored evals.json files stay as upstream wrote them.
+import matter from "gray-matter";
 import { z } from "zod";
 import { applyOverrides, EvalsFileSchema, OverridesSchema } from "../eval/index.ts";
 import type { Git } from "./git.ts";
@@ -72,26 +73,43 @@ export function gateAt(git: Pick<Git, "show">, rev: string): Gate | null {
   return gate;
 }
 
-/** The upstream repo (`<owner>/<repo>`) a SKILL.md's `artemis-source` names, read from its frontmatter; null when it has none. */
+/**
+ * The upstream repo (`<owner>/<repo>`) a SKILL.md's `metadata.artemis-source` names, read as YAML
+ * the way the loader and scripts/check.mjs read it; null when it has none or the frontmatter does
+ * not parse.
+ */
 export function sourceRepo(skillMd: string): string | null {
-  const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(skillMd)?.[1];
-  if (!front) return null;
-  return /^\s*artemis-source:\s*["']?([^\s"']+)/m.exec(front)?.[1] ?? null;
+  let data: Record<string, unknown>;
+  try {
+    // A fresh options object, so gray-matter's cache never hands back another file's result.
+    data = matter(skillMd, {}).data as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+  const meta = data["metadata"];
+  const source = typeof meta === "object" && meta !== null ? (meta as Record<string, unknown>)["artemis-source"] : undefined;
+  return typeof source === "string" ? (source.trim().split(/\s+/)[0] || null) : null;
 }
 
 /**
  * The skills among `names` that a release does not run at `rev`, because the upstream repo they are
  * vendored from tests them (rule 3). Empty under rule 2 or without a gate file.
+ *
+ * With a `base`, a skill that is in the base but did not name one of those repos there still runs:
+ * an own skill cannot skip its evals by changing its `artemis-source`. It counts as upstream from
+ * the next release on, once a release has run it.
  */
-export function upstreamAt(git: Pick<Git, "show">, rev: string, names: readonly string[]): string[] {
+export function upstreamAt(git: Pick<Git, "show">, rev: string, names: readonly string[], base?: string): string[] {
   const gate = gateAt(git, rev);
   if (!gate || gate.rule !== 3) return [];
   const tested = new Set(gate.upstream_tested);
-  return names.filter((n) => {
-    const md = git.show(rev, `skills/${n}/SKILL.md`);
-    const repo = md === null ? null : sourceRepo(md);
+  const upstream = (at: string, n: string): boolean | null => {
+    const md = git.show(at, `skills/${n}/SKILL.md`);
+    if (md === null) return null;
+    const repo = sourceRepo(md);
     return repo !== null && tested.has(repo);
-  }).sort();
+  };
+  return names.filter((n) => upstream(rev, n) === true && (base === undefined || upstream(base, n) !== false)).sort();
 }
 
 export function parseSafety(text: string, skill: string): SafetyFile {
