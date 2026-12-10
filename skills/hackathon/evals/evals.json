@@ -25,7 +25,7 @@
       "assertions": [
         "Reads context and research before proposing a theme",
         "Proposes tracks tied to product surfaces",
-        "Rejects an open-ended theme with a reason",
+        "Proposes a specific theme with tracks rather than an open-ended one, and gives the reason a specific theme works",
         "Lists the goal, budget and dates as the inputs the person must supply, and proposes the theme and tracks instead of asking for them"
       ],
       "files": []
