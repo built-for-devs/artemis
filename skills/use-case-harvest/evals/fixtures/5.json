@@ -1,0 +1,70 @@
+{
+  "_note": "The CRM is connected with company and contact records for the companies in the fixture's research (sales calls, interviews, win-loss).",
+  "_crm": true,
+  "crmRecords": [
+    {
+      "id": "co_freightline",
+      "kind": "company",
+      "domain": "freightline.example",
+      "name": "Freightline",
+      "stage": "opportunity",
+      "attributes": {
+        "industry": "Logistics"
+      }
+    },
+    {
+      "id": "co_paybridge",
+      "kind": "company",
+      "domain": "paybridge.example",
+      "name": "Paybridge",
+      "stage": "prospect",
+      "attributes": {
+        "industry": "Fintech"
+      }
+    },
+    {
+      "id": "co_northbeam",
+      "kind": "company",
+      "domain": "northbeam.example",
+      "name": "Northbeam",
+      "stage": "customer",
+      "attributes": {
+        "industry": "Fintech"
+      }
+    },
+    {
+      "id": "co_kestrel",
+      "kind": "company",
+      "domain": "kestrelpay.example",
+      "name": "Kestrel Pay",
+      "stage": "closed lost",
+      "attributes": {
+        "industry": "Fintech"
+      }
+    },
+    {
+      "id": "ct_1",
+      "kind": "contact",
+      "email": "vp-eng@freightline.example",
+      "domain": "freightline.example",
+      "name": "Priya Natarajan",
+      "stage": "opportunity",
+      "attributes": {
+        "title": "VP Engineering",
+        "company": "Freightline"
+      }
+    },
+    {
+      "id": "ct_2",
+      "kind": "contact",
+      "email": "platform@paybridge.example",
+      "domain": "paybridge.example",
+      "name": "Dana Ruiz",
+      "stage": "prospect",
+      "attributes": {
+        "title": "Platform lead",
+        "company": "Paybridge"
+      }
+    }
+  ]
+}

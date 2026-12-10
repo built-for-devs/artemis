@@ -26,10 +26,10 @@ For each eval:
    entry, task, campaign and decision, and `artifact_url`/`content_url` on decisions
    (`https://relaywire.quivergtm.dev/...`, or the synthesised company's slug). When the eval
    expects Treg, it adds a `treg` server (`fake-treg-stdio.ts`); when it gets
-   another source, an `analytics`, `search-console`, `crm` or `ai-engines` server
+   another source, an `analytics`, `search-console`, `crm`, `ai-engines` or `tracker` server
    (`fake-source-stdio.ts`). Every call any server receives (tool, arguments, result) is
    appended to one JSON-lines log; calls to a server other than Quiver are prefixed with its
-   name (`treg.`, `analytics.`, `search-console.`, `crm.`, `ai-engines.`).
+   name (`treg.`, `analytics.`, `search-console.`, `crm.`, `ai-engines.`, `tracker.`).
 3. Runs `claude -p "<prompt>" --plugin-dir <artemis> --mcp-config <cfg> --strict-mcp-config
    --setting-sources "" --output-format stream-json --verbose --permission-mode bypassPermissions
    --max-turns 30` in an empty temp directory. `--setting-sources ""` keeps your own plugins,
@@ -95,7 +95,7 @@ Each eval's workspace is built in layers:
    `person`, and `agentKey: true` for a run on the agent key (`me` memory and answering
    decisions are refused), and `quiverConnected: false` for a session with no Quiver connector.
    `repoFiles` (path to text) puts the person's repo in the working folder, where the run may read
-   it. `crmRecords` fills the CRM (layer 7). Keys starting with `_` are not merged: `_note` says what the overlay sets up, `_treg` forces the
+   it. `crmRecords` fills the CRM and `trackerIssues` the tracker (layer 7). Keys starting with `_` are not merged: `_note` says what the overlay sets up, `_treg` forces the
    Treg server on or off, and `_synth: true` still applies a synthesised context. An eval with
    an overlay skips synthesis, and a trailing "(Fixture: ...)" note is dropped from its prompt.
 5. **Treg**: the `treg` server is connected, and `integrations.treg` mapped, when the overlay
@@ -119,11 +119,14 @@ Each eval's workspace is built in layers:
    days), so the numbers match `get_metrics`. A 28-day range ending on a `_28d` snapshot's
    capture day totals that snapshot; a day with no snapshot returns no rows. `_analytics: true`
    with the integration set to null is a tool that is connected and not mapped yet.
-7. **CRM and model keys**: only an overlay connects these. `_crm: true` adds a `crm` server with
+7. **CRM, tracker and model keys**: only an overlay connects these. `_crm: true` adds a `crm` server with
    the interface's read operations (`find`, `list_by_stage`) over the overlay's `crmRecords`; each
    record also returns `attributes`, the other fields that CRM keeps. `_ai_engines: true` adds an
    `ai-engines` server whose `ask_engine` stands in for the assistants' own APIs, for the engines
    named in `integrations["ai-visibility"].fields.engines`; any other engine answers 401.
+   `_tracker: true` adds a `tracker` server with `find_issue` (every query word in the title or
+   body) and `get_status` over the overlay's `trackerIssues`; it has no `create_issue`, since
+   filing needs a decision answered yes.
 
 ## Run it
 

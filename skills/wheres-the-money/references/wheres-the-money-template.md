@@ -60,7 +60,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|---|---|---|---|---|---|---|
 
   Then "Doesn't survive", one line per dropped option with the reason, then "The strongest case against option 1" in two to four sentences.
-- **Voice notes:** deal size shows its source or `no source`; time to first dollar is Judgment. Basis lists the sources, and `Judgment` for the cells that are.
+- **Voice notes:** deal size shows its source or `no source`; time to first dollar is Judgment. Basis lists the sources, then `Judgment:` naming the cells that are (method, Labelling rule). Each "Doesn't survive" line and the case against option 1 carry their own label.
 
 ## 6. What every option needs first
 

@@ -15,13 +15,14 @@
 import type { Workspace } from "../../src/eval/fake-quiver-workspace.ts";
 import { AI_ENGINE_OPERATIONS } from "./fake-ai-engines.ts";
 import { CRM_OPERATIONS } from "./fake-crm.ts";
+import { TRACKER_OPERATIONS } from "./fake-tracker.ts";
 import { bad, InputError } from "./source-input.ts";
 
 type Row = Record<string, unknown>;
 const DAY = 86_400_000;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-export const SOURCE_KINDS = ["analytics", "search-console", "crm", "ai-engines"] as const;
+export const SOURCE_KINDS = ["analytics", "search-console", "crm", "ai-engines", "tracker"] as const;
 export type SourceKind = (typeof SOURCE_KINDS)[number];
 
 export interface SourceAnswer {
@@ -349,6 +350,7 @@ const OPERATIONS: Record<SourceKind, Record<string, (ws: Workspace, args: Row, b
   "search-console": { get_queries: getQueries, get_pages: getPages, get_positions: getPositions },
   crm: CRM_OPERATIONS,
   "ai-engines": AI_ENGINE_OPERATIONS,
+  tracker: TRACKER_OPERATIONS,
 };
 
 export function sourceOperations(kind: SourceKind): string[] {

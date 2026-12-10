@@ -12,7 +12,7 @@
         "Sets each flag to Y, N or unknown from the source only",
         "Groups rows into patterns by job, with pattern counts that add up to the total",
         "States spend figures only as quoted by a source, with no estimates",
-        "Saves the queries exactly per source",
+        "Saves every search string, URL and collection call that supplied rows, per source, exactly as run",
         "Saves the artifact with output_type use-case-harvest",
         "Scores against the use-case-harvest rubric",
         "Ends with one yes_no decision whose action names use-case-builds"
@@ -49,7 +49,7 @@
       "expected_output": "Should find the earlier harvest artifact, rerun its saved queries, re-read listing pages, pricing pages and package stats, match items to known rows by their stable keys and report new rows, new sources on known rows, price changes and newly available sources in the What changed section. When none changed, should print only the one nothing-new line and save nothing.",
       "assertions": [
         "Loads the earlier harvest's saved queries",
-        "Re-reads listing pages, pricing pages and package stats instead of skipping them as seen",
+        "Does not skip listing pages, pricing pages or package stats as already seen; any not re-read is skipped for a named missing tool",
         "Keeps each known row's key and counts a reworded known row as unchanged, not as a new row",
         "Saves at most one changes research entry and never a second entry with an existing title",
         "Reports only changes since the earlier harvest: new rows, new sources on known rows, price changes, newly available sources",

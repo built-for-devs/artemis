@@ -18,7 +18,7 @@ type Row = Record<string, unknown>;
  *   _synth  true to still synthesise a company context (default: an overlay skips synthesis)
  *   _analytics, _search_console  true or false: connect that fake source server (default: decided
  *           from the skill's artemis-adapters and the eval text)
- *   _crm, _ai_engines  true: connect that fake source server (default: off, see OPT_IN_SOURCES)
+ *   _crm, _ai_engines, _tracker  true: connect that fake source server (default: off, see OPT_IN_SOURCES)
  *
  * A `{{today}}`, `{{today-12d}}` or `{{today+3d}}` in any of its strings becomes that calendar day, for
  * state that must be recent or old whenever the eval runs.
@@ -48,13 +48,13 @@ export function fillDates(text: string, now: Date): string {
 }
 
 /** The overlay key that connects each source or keeps it off. */
-const SOURCE_KEYS: Record<SourceKind, string> = { analytics: "_analytics", "search-console": "_search_console", crm: "_crm", "ai-engines": "_ai_engines" };
+const SOURCE_KEYS: Record<SourceKind, string> = { analytics: "_analytics", "search-console": "_search_console", crm: "_crm", "ai-engines": "_ai_engines", tracker: "_tracker" };
 
 /**
- * Sources only an overlay connects. Their data is written per eval (`crmRecords`, the engines in
+ * Sources only an overlay connects. Their data is written per eval (`crmRecords`, `trackerIssues`, the engines in
  * integrations["ai-visibility"]), so a skill that only declares the adapter finds them missing.
  */
-export const OPT_IN_SOURCES: ReadonlySet<SourceKind> = new Set<SourceKind>(["crm", "ai-engines"]);
+export const OPT_IN_SOURCES: ReadonlySet<SourceKind> = new Set<SourceKind>(["crm", "ai-engines", "tracker"]);
 
 export function loadOverlay(pluginDir: string, skill: string, id: number, now = new Date()): Overlay | null {
   const file = overlayPath(pluginDir, skill, id);
@@ -82,10 +82,11 @@ const SOURCE_NAMES: Record<SourceKind, string> = {
   "search-console": "search console|google search console|gsc",
   crm: "crm|attio|hubspot",
   "ai-engines": "model keys?",
+  tracker: "tracker|linear|jira|github issues",
 };
 
 /** The integrations key each source is recorded under in the fixture. */
-export const SOURCE_INTEGRATION_KEYS: Record<SourceKind, string[]> = { analytics: ["analytics"], "search-console": ["search_console", "search-console"], crm: ["crm"], "ai-engines": ["ai-visibility"] };
+export const SOURCE_INTEGRATION_KEYS: Record<SourceKind, string[]> = { analytics: ["analytics"], "search-console": ["search_console", "search-console"], crm: ["crm"], "ai-engines": ["ai-visibility"], tracker: ["tracker"] };
 
 /** True when the prompt says the source is missing ("no analytics", "PostHog isn't connected"). */
 export function promptRulesOut(kind: SourceKind, prompt: string): boolean {
@@ -149,6 +150,7 @@ export const SOURCE_INTEGRATIONS: Record<SourceKind, [string, Row]> = {
   "search-console": ["search_console", { tool: "google", fields: { connector: "mcp", property: "sc-domain:example.dev" } }],
   crm: ["crm", { tool: "attio", fields: { connector: "mcp" } }],
   "ai-engines": ["ai-visibility", { tool: "artemis", fields: { path: "model_keys" } }],
+  tracker: ["tracker", { tool: "github-issues", fields: { connector: "mcp", repo: "example/platform" } }],
 };
 
 export interface EvalWorkspaceInput {

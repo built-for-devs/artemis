@@ -45,7 +45,7 @@ Type split: hosted service 10, self-hosted library 3, unknown 1.
 
 | # | Key | Use case | Job | Buyer | Industry | Workflow | Pain | Who pays | Stack | Type | Serves | Retries | Signing | Replay | Volume | Source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | cartwell/order-events-to-merchants | Order events to merchants | Send order and refund events to merchant endpoints | Cartwell | Commerce | Events from the order service fan out to each merchant URL | "Merchants kept missing refunds when their server was down" | Cartwell / Hookstream / Scale plan | Hookstream SDK, Node | hosted service | customer-facing | Y | Y | unknown | Y | hookstream.example/customers/cartwell |
+| 1 | cartwell/order-events-to-merchants | Order events to merchants | Send order and refund events to merchant endpoints | Cartwell | Commerce | Events from the order service fan out to each merchant URL | "Merchants kept missing refunds when their server was down" | Cartwell / Hookstream / Scale plan | Hookstream SDK, Node | hosted service | customer-facing | Y ("retries until the merchant is back") | Y ("every payload is signed") | unknown | Y ("two million events a day") | hookstream.example/customers/cartwell |
 | 2 | ferrous-ci/build-status-to-customers | Build status to customers | Notify customer CI systems of build results | repo: ferrous-ci/notify | Developer tools | Worker posts build events through the SDK | unknown | unknown / Pipewell / unknown | pipewell (PyPI) | hosted service | customer-facing | unknown | unknown | unknown | unknown | github.example/ferrous-ci/notify |
 
 (Rows 3 to 7 follow the same columns.)
@@ -54,7 +54,7 @@ Type split: hosted service 10, self-hosted library 3, unknown 1.
 
 | # | Key | Use case | Job | Buyer | Industry | Workflow | Pain | Who pays | Stack | Type | Serves | Retries | Signing | Replay | Volume | Source |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 8 | prospect-regional-lender/billing-events-into-ledger | Billing events into the ledger | Receive payment events and write them to the ledger | prospect, regional lender | Fintech | Payment provider posts to an inbound URL; events verified and queued | "Our auditors want proof every event arrived once" | prospect / none chosen / unknown | self-built | self-hosted library | internal | Y | Y | Y | unknown | Quiver research entry r_88 |
+| 8 | prospect-regional-lender/billing-events-into-ledger | Billing events into the ledger | Receive payment events and write them to the ledger | prospect, regional lender | Fintech | Payment provider posts to an inbound URL; events verified and queued | "Our auditors want proof every event arrived once" | prospect / none chosen / unknown | self-built | self-hosted library | internal | Y ("we retry for a day") | Y ("we verify the signature first") | Y ("we replay from the queue") | unknown | Quiver research entry r_88 |
 
 (Rows 9 to 11 follow the same columns.)
 
@@ -103,13 +103,27 @@ Type split: hosted service 10, self-hosted library 3, unknown 1.
 
 ## 8. Queries
 
+**GitHub code search**
+
 ```text
-github code search:
 "@hookstream/sdk" filename:package.json
 "pipewell" filename:requirements.txt
 "pipewell" filename:pyproject.toml
-show hn: https://hn.algolia.com/api/v1/search?query=hookstream&tags=show_hn
 ```
+
+**Show HN and Product Hunt**
+
+```text
+https://hn.algolia.com/api/v1/search?query=hookstream&tags=show_hn
+```
+
+**Team's own evidence**
+
+```text
+list_research_entries(limit: 200)
+```
+
+(One block for each of the other used sources.)
 
 ## Open decisions
 

@@ -19,7 +19,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|---|---|---|---|
 
   One row for each of the ten sources in `references/method.md`, always.
-- **Voice notes:** a skipped source names exactly what would unlock it.
+- **Voice notes:** a skipped source names exactly what would unlock it and what it would add.
 
 ## 2. Patterns
 
@@ -41,7 +41,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | # | Key | Use case | Job | Buyer | Industry | Workflow | Pain | Who pays | Stack | Type | Serves | <flag columns> | Source |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
-- **Voice notes:** flags are `Y`, `N` or `unknown`, from the source only. People by role, never by name. Keys carry over unchanged from the earlier harvest.
+- **Voice notes:** flags are `unknown`, or `Y` or `N` followed by the source's words that set them (`Y ("retries when the merchant is down")`). People by role, never by name. Keys carry over unchanged from the earlier harvest.
 
 ## 4. Who pays
 
@@ -86,15 +86,15 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** on a rerun, the reader sees only what is new since the earlier harvest.
 - **Length:** 40 to 200 words.
-- **Structure:** the earlier harvest's link and date, then new rows by pattern (with their keys), new sources on known rows (by key), price changes (field, old, new, source, date read), and sources newly available. Items matched to a known row with doubt are listed under new sources, with a note.
+- **Structure:** the earlier harvest's link and date, then exactly four labelled lists, in this order, each `none` when empty: **New rows** (by pattern, with keys), **New sources on known rows** (by key), **Price changes** (vendor, field, old, new, source, date read), **Newly available sources**. The final message's change summary uses the same four lists. Items matched to a known row with doubt are listed under new sources, with a note. Only those four kinds go here: unchanged matches, carried keys and dropped items are counts in Coverage; competitor news and scope notes go in Signals or Open decisions. A correction to the earlier harvest (a miscount, a flag its source doesn't support) is one line in Coverage. Nothing else is a line in What changed, in the artifact or the final message.
 - **Voice notes:** leave the section out on a first run.
 
 ## 8. Queries
 
 - **Purpose:** the next run repeats this one exactly.
 - **Length:** 0 to 60 words of prose.
-- **Structure:** one fenced block per source with every query and URL pattern as run.
-- **Voice notes:** exact strings, no paraphrase.
+- **Structure:** for each source that was used, its name in bold, then its own fenced block (never one block for all sources), with every query, URL and collection call as run: search strings, fetched URLs, and the Quiver or adapter calls that supplied rows (`list_research_entries(limit: 200)`, `crm.find(kind: "company", name: "Freightline")`). Intake reads that supplied no rows (`get_rubric`, `recall`, `get_integrations`, `last_seen`) are left out.
+- **Voice notes:** exact strings and arguments, no paraphrase, no result notes beside them.
 
 ## Open decisions
 

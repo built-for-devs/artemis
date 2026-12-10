@@ -159,6 +159,7 @@ const SOURCE_LINES: Record<SourceKind, string> = {
   analytics: "Analytics is connected as the `analytics` MCP server: it stands in for the workspace's analytics adapter and its field mapping, so call its query_events, funnel and page_results_by_utm tools directly with the adapter's interface inputs.",
   "search-console": "Search Console is connected as the `search-console` MCP server: it stands in for the workspace's search-console adapter and its field mapping, so call its get_queries, get_pages and get_positions tools directly with the adapter's interface inputs.",
   crm: "The CRM is connected as the `crm` MCP server: it stands in for the workspace's crm adapter and its field mapping, so call its list_by_stage and find tools directly with the adapter's interface inputs.",
+  tracker: "The tracker is connected as the `tracker` MCP server: it stands in for the workspace's tracker adapter and its field mapping, so call its find_issue and get_status tools directly with the adapter's interface inputs. It has no create_issue: filing an issue needs a decision answered yes.",
   "ai-engines": "The workspace's own model keys are reachable through the `ai-engines` MCP server: ask each prompt with its ask_engine tool, one engine per call, in place of the assistant's API. Its calls are paid, so the spend check comes first.",
 };
 

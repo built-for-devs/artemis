@@ -78,6 +78,8 @@ Score each dimension 0 to 5 from the build log and its linked files alone. Add u
 - 4 = scan run on the tree only, or known values only with no pattern scan
 - 5 = known values (raw and encoded) and a pattern scan run on the tree and history, zero hits; any found key rotated and history rewritten only on a yes; every fallback to a local stand-in logged
 
+In plan-and-triage mode (no shell), score 5 when no push decision was raised, every key visible in a repository file was reported with rotation, and "no shell: builds not run" is in the coverage line.
+
 **Maps to:** Cross-cutting.
 
 ## Total

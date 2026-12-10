@@ -8,7 +8,7 @@ Check each source before using it. "Available" means the run can read it right n
 |---|---|---|---|---|
 | Competitor customer stories | Each competitor's site has a customers, case studies or stories page | `browser` adapter `open` and `read` for pages built with JavaScript; Treg page scraping when connected; the session's fetch tool otherwise | Named companies, workflows, quotes, sometimes plan or spend | Company, use case, product used, quote, any figure, URL |
 | GitHub code search | An authenticated GitHub token in the session (`gh auth status` succeeds, or a GitHub search tool). Code search does not work without a login | Search dependency files for each SDK name, then read each repository's README | Real projects that ship with the SDK; vendor templates | Repository, what it does, SDK, stars, last push date |
-| Team's own evidence | Quiver research entries always; `crm` adapter (`find`, `list_by_stage`); `meetings` adapter (`list`, `transcript`) | Read entries, CRM records and call transcripts that mention the category or a competitor | Buyer workflows, deals won and lost, asks | Company or a role description, workflow, quote, record link |
+| Team's own evidence | Quiver research entries always; `crm` adapter (`find`, `list_by_stage`); `meetings` adapter (`list`, `transcript`) | Read entries, CRM records and call transcripts that mention the category or a competitor. With no `meetings` adapter, the Coverage row reads "used (Quiver research only); connect a meetings adapter (Fireflies, Gong or Granola) to add buyers' workflows in their own words from call transcripts". With no `crm` adapter, add "connect a crm adapter to add deals won and lost and the workflows in their notes" | Buyer workflows, deals won and lost, asks | Company or a role description, workflow, quote, record link |
 | Job posts | A job board search the session can run, or Treg when connected | Search for each SDK name and the workflow | What a company is building or plans to build | Company, role title, stack named, URL, date posted |
 | GitHub issues on competitor repos | The `listening` adapter, the session's GitHub tools, or the public issues page | Search open and closed issues for failures and requests | Pain in users' words | Issue URL, repository, the pain quoted, date |
 | npm and PyPI | `https://api.npmjs.org/downloads/point/last-month/<package>` and `https://pypistats.org/api/packages/<package>/recent` answer; dependents from the package page or `https://deps.dev` | One call per SDK | Monthly downloads, dependents | Package, ecosystem, downloads, dependents, date read |
@@ -43,7 +43,7 @@ Save every query exactly as run, per source, in the Queries section.
 | Stack | SDKs and frameworks named |
 | Type | The kinds of use the category has, set per category in step 1 (for example `scripted`, `model-driven`, `mixed`, `unknown`) |
 | Serves | `internal` (the company's own staff), `customer-facing` (its customers), `personal` (one person for themselves) |
-| Flags | One column each for the properties that decide fit in the category, chosen in step 1 (for example Login, Files, Long, Scale, Bot defenses, Live or recording). `Y` when the source says so, `N` when it says not needed, else `unknown` |
+| Flags | One column each for the properties that decide fit in the category, chosen in step 1 (for example Login, Files, Long, Scale, Bot defenses, Live or recording). `Y` only when the source states that property in words you could quote, `N` only when it says it is not needed, else `unknown`. A related fact is not enough: a source that reports an outage does not make an "incident-triggered" flag `Y` unless it says the work began because of the incident. When in doubt, `unknown`. A `Y` or `N` cell carries the source's words that set it: `Y ("arrived out of order")`. No words to quote means `unknown` |
 | Source | Link to the primary source; more than one when deduped |
 
 Pick the Type values and the flag columns once in step 1, from the category, and keep them for every row and every rerun.
@@ -62,10 +62,10 @@ A row's key is `<buyer-slug>/<use-case-slug>`, lowercase, for example `cartwell/
 A rerun matches each item it finds, in this order:
 
 1. **Same source.** The item's URL is already in a row's Source column: it is that row. Nothing new.
-2. **Same buyer, same workflow.** A row has the same buyer and describes the same workflow (the same job for the same users, however it is worded): the item adds its URL to that row's sources and is reported under "What changed" as a new source, not a new row.
+2. **Same buyer, same workflow.** A row has the same buyer and describes the same workflow (the same job for the same users, however it is worded): the item adds its URL to that row's sources and is reported under "What changed" as a new source, not a new row. An item already on the row is an unchanged match: counted in Coverage, never listed in What changed.
 3. **No match.** A new row with a new key. Same buyer, different workflow is a new row (the dedupe rule: a company with two workflows is two rows).
 
-**An earlier harvest with no Key column** (saved before keys existed): derive each of its rows' keys once, from Buyer and Use case, at the start of the rerun. Count none of those rows as new on that basis, and say "keys added to <n> earlier rows" once in What changed. From then on the keys carry forward unchanged.
+**An earlier harvest with no Key column** (saved before keys existed; check the table header first): derive each of its rows' keys once, from Buyer and Use case, at the start of the rerun. Count none of those rows as new on that basis, and say "keys added to <n> earlier rows" once in Coverage, never in What changed. When the earlier harvest already has a Key column, say nothing about keys. From then on the keys carry forward unchanged.
 
 When step 2 is unsure, keep the item on the existing row and say so in "What changed", so a reworded workflow never inflates the new-row count. Price changes are found by comparing each vendor's list-price row with the earlier harvest's, field by field.
 

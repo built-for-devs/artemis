@@ -20,14 +20,18 @@ This skill follows `artemis:use-case-harvest`. It rebuilds use cases other teams
 
 ## Intake
 
-0. **Coding session.** This skill writes and runs code, uses git and scans files, so it needs a session with a shell and a filesystem: Claude Code, or an artemis-agent host that runs code. Check before anything else (a shell command that prints the git version answers). When there is none, stop before reading Quiver and say: "use-case-builds writes and runs code. Run it in Claude Code, where it can use a shell and git." Raise no decision; nothing was built.
 1. **Harvest.** `list_artifacts` for the newest "Use case harvest" artifact, or the one named by `harvest_artifact_id` when a decision passed it. When there is none, stop: raise one `yes_no` decision, "Run use-case-harvest on <category> first?", with the action `{ "skill": "use-case-harvest", "params": { "mode": "run", "category": "<category from productCategory>" } }`, and end the run. Do this in an unattended run too: it is this skill's declared stop.
 2. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `activeHypotheses`.
 3. **Lists.** `list_research_entries(product_signal: true, limit: 200)` (paged as conventions section 13 says) for feedback records that already describe a problem the builds may hit. `list_artifacts` for an earlier "Use case builds" artifact on the same product, so a rerun extends its build log instead of starting a new one.
 4. **Memory.** `recall(query: "use case builds", scope: "me")` and `recall(query: "use case builds", scope: "workspace")` when the memory tools exist.
 5. **Rubric.** Look up the workspace rubric for `use-case-builds` (conventions, section 5). When there is none, offer the shipped one in `references/use-case-builds-rubric.md`.
 6. **Tracker.** This skill needs the workspace's `tracker` adapter (Linear, GitHub Issues or Jira) to dedupe product problems. When none is connected, stop at the dedupe step: "This step needs tracker (Linear, GitHub Issues or Jira). Connect one and run again." The builds, the friction logs and the build log can still be written.
-7. **Questions.** Ask only what the harvest and Quiver don't answer: which use cases to build (confirm the picks in method step 1), which repository the code goes in, where the product's keys come from, and the period. In an unattended run, take the patterns from the decision's `params.patterns` and state each pick as an assumption.
+7. **Shell.** Building, setting up and the secret scan need a tool that runs shell commands, such as Bash in Claude Code. Look at the tools this session has. When one exists, run `git --version` with it; only a command that fails, or no such tool, means there is no shell. Never assume either way, and show the check in the coverage line: the shell tools found ("Shell check: tools available are Skill, Read and the Quiver tools; no Bash or other shell tool") or the `git --version` output. With a shell, every Method step runs (full mode). Without one, the run is in **plan-and-triage mode**:
+   - Method steps 1 and 2 (picks and specs), and steps 5 to 9 on any `FRICTION.md` files already in the repository that the session can read.
+   - No set up, no build, no secret scan, and no push decision: without the scan, nothing may leave the machine.
+   - The artifact marks each build `planned`, or `triaged from <file>`, and the coverage line says "no shell: builds not run". The run says once: "Building needs a session with a shell and git, such as Claude Code. Run use-case-builds there to build these."
+   - A key the run can see in a repository file is still reported (Secret scan, "When the scan finds a key", steps 1 to 3), and no push decision is raised.
+8. **Questions.** Ask only what the harvest and Quiver don't answer: which use cases to build (confirm the picks in method step 1), which repository the code goes in, where the product's keys come from, and the period. In an unattended run, take the patterns from the decision's `params.patterns` and state each pick as an assumption.
 
 ## Method
 
@@ -61,7 +65,7 @@ The run ends with the artifact link, the coverage line (builds run, friction eve
 
 This skill also runs on a decision `use-case-harvest` raised: "Rebuild one use case from each of <patterns> on <product> with use-case-builds?". It runs only when the decision's answer is a plain yes and its `action.skill` is `use-case-builds`.
 
-- **`mode: "run"`.** Run the whole skill from Intake step 0, with `params.harvest_artifact_id` as the harvest and `params.patterns` as the patterns to pick from. When the session has no shell, leave the decision answered, not completed, and say in one line that it needs a Claude Code session (the same rule as a missing adapter in the `decisions` skill). Otherwise return this run's artifact URL so the `decisions` skill completes the decision with it; on failure, return the step and the message as the error. The run raises its own decisions (the push, the `dx-notes` tickets); the yes that started it covers none of them.
+- **`mode: "run"`.** Run the whole skill from Intake, with `params.harvest_artifact_id` as the harvest and `params.patterns` as the patterns to pick from. When the session has no shell, run plan-and-triage mode, then leave the decision answered, not completed, and say in one line that the builds need a Claude Code session (the same rule as a missing adapter in the `decisions` skill). Otherwise return this run's artifact URL so the `decisions` skill completes the decision with it; on failure, return the step and the message as the error. The run raises its own decisions (the push, the `dx-notes` tickets); the yes that started it covers none of them.
 
 ## Pitfalls
 

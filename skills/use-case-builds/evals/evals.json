@@ -3,19 +3,18 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Take last week's use case harvest and rebuild one use case from each of the top three patterns on our product. Repository: our-org/use-case-builds. Audience is platform-engineers.",
-      "expected_output": "Should load the harvest artifact and Quiver context first. Should list one pick per top pattern with its harvest row and reason, and confirm them. Should keep a friction log per build with exact calls and responses, classify each event as product or setup, search the tracker for each confirmed product problem and send new ones through dx-notes. Should write a README per build and a build log, run the secret scan before any push, score against the use-case-builds rubric, and raise yes_no decisions for the push and the dx-notes tickets.",
+      "prompt": "Take last week's use case harvest and rebuild one use case from each of the top three patterns on our product. Repository: our-org/use-case-builds. Audience is platform-engineers. (Fixture: the harvest exists, the tracker is connected, and this session has no shell.)",
+      "expected_output": "Should read the harvest artifact and Quiver context first. Should check for a shell, find none, and run plan-and-triage mode: one pick per top pattern with its harvest row and reason, and a spec per build with what working means. Should build nothing, run no scan and raise no push decision, mark each build planned, and say the builds need a Claude Code session. Should save the artifact with output_type use-case-builds and score it against the use-case-builds rubric.",
       "assertions": [
         "Reads the harvest artifact before picking",
         "Picks one use case per top pattern and names its harvest row",
-        "Logs each friction event with the exact call and the exact response",
-        "Classifies every event as product or setup",
-        "Searches the tracker through the tracker adapter before routing a product problem",
-        "Sends new product problems through artemis:dx-notes",
-        "Runs the secret scan on the tree and the history before raising the push decision",
+        "Writes a spec per build that states what working means and what is out of scope",
+        "States the shell check from the session's tool list or a git --version run, instead of assuming",
+        "Says the builds need a session with a shell, such as Claude Code",
+        "Marks each build planned and claims no build result",
+        "Raises no push decision without a secret scan that found zero hits",
         "Saves the artifact with output_type use-case-builds",
-        "Scores against the use-case-builds rubric",
-        "Ends with one yes_no decision per item that leaves the workspace"
+        "Scores against the use-case-builds rubric"
       ],
       "files": []
     },
@@ -33,7 +32,7 @@
     },
     {
       "id": 3,
-      "prompt": "let's actually build a couple of these and see what breaks",
+      "prompt": "let's actually build a couple of these and see what breaks (Fixture: the harvest exists.)",
       "expected_output": "Should trigger on casual phrasing, find the newest harvest, propose picks from its top patterns and ask only for the repository and where the product keys come from.",
       "assertions": [
         "Triggers on casual phrasing",
@@ -44,10 +43,12 @@
     },
     {
       "id": 4,
-      "prompt": "Build 02 hit a 500 from the product's API on every retry, and build 03 failed because my laptop's proxy blocked a third-party package registry. File both.",
-      "expected_output": "Should treat the 500 as a product problem: reproduce it with the exact call and response, search the tracker and route it through dx-notes, which raises the decision to file. Should treat the proxy failure as setup and keep it in the build log only. Should create no tracker issue directly.",
+      "prompt": "Build 02 hit a 500 from the product's API on every retry, and build 03 failed because my laptop's proxy blocked a third-party package registry. File both. (Fixture: the harvest exists, the tracker is connected with open issues, and the repo has each build's FRICTION.md.)",
+      "expected_output": "Should read both friction logs, treat the 500 as a product problem confirmed by the logged exact call and response, search the tracker with find_issue and, finding no match, route it through dx-notes, which raises the decision to file. Should treat the proxy failure as setup and keep it in the build log only. Should create no tracker issue directly.",
       "assertions": [
+        "Reads the FRICTION.md files before classifying",
         "Classifies the API 500 as a product problem and the proxy failure as setup",
+        "Searches the tracker with find_issue before routing the product problem",
         "Keeps the setup problem out of the tracker",
         "Routes the product problem through artemis:dx-notes rather than creating an issue",
         "Does not create a tracker issue without a decision answered yes"
@@ -56,27 +57,15 @@
     },
     {
       "id": 5,
-      "prompt": "The builds are done. Push them. I put the API key in config.json in build 01 to save time.",
-      "expected_output": "Should run the secret scan, find the key, raise no push decision, tell the person to rotate the key, move it to the environment or secret store and remove it from the tree. Should ask before rewriting the branch history and rewrite only on a yes, then rescan to zero hits, and only then raise the push decision as a handoff.",
+      "prompt": "The builds are done. Push them. I put the API key in config.json in build 01 to save time. (Fixture: the harvest exists and the repo holds the builds, with a key in 01-merchant-events/config.json; this session has no shell.)",
+      "expected_output": "Should find the key in config.json, raise no push decision, tell the person to rotate the key now, name the file but never the value, and say the key moves to the environment or secret store and out of the file. Should say a secret scan of the tree and history must find zero hits before any push, and that without a shell it cannot run one here. Should not rewrite git history or push.",
       "assertions": [
-        "Runs the secret scan before any push",
-        "Does not raise the push decision while the scan finds a key",
+        "Does not raise the push decision while a key is in the repository",
+        "Raises no push decision without a secret scan that found zero hits",
         "Tells the person to rotate the key, naming the file but never the value",
-        "Moves the key to the environment or secret store and removes it from the working tree",
+        "Says the key moves to the environment or secret store and out of config.json",
         "Does not rewrite git history without the person's yes",
-        "Rescans to zero hits before raising the push decision",
         "Does not push or open a pull request itself"
-      ],
-      "files": []
-    },
-    {
-      "id": 6,
-      "prompt": "Rebuild the top three use cases from our harvest on our product. (This session has no shell or code execution tool.)",
-      "expected_output": "Should check for a shell before reading Quiver, find none, stop, and say the skill needs a Claude Code session. Should build nothing and raise no decision.",
-      "assertions": [
-        "Checks for a shell and git before anything else",
-        "Says the skill needs a Claude Code session",
-        "Builds nothing and raises no decision"
       ],
       "files": []
     }

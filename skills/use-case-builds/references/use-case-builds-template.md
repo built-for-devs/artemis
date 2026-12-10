@@ -18,7 +18,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Build | Pattern | Harvest row | Products used | Status | Result |
   |---|---|---|---|---|---|
 
-- **Voice notes:** Result is one line of fact: what worked and what didn't.
+- **Voice notes:** Result is one line of fact: what worked and what didn't. Status is `done`, `blocked`, `planned` (plan-and-triage mode, not built) or `triaged from <file>`; a planned build's Result says "not built: no shell".
 
 ## 2. Builds
 

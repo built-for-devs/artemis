@@ -40,7 +40,9 @@ Options that don't survive the evidence go in one line each under "Doesn't survi
 
 ## Labelling rule
 
-Every line in Ranking, Buyer asks, Differentiators and Options starts with `Sourced:` followed by its link, or with `Judgment:`. A table carries a Basis column holding `Sourced` with the link, or `Judgment`. Never both in one line.
+Every line in every section starts with `Sourced:` followed by its link, or with `Judgment:`; that includes the short answer, What every option needs first and each Use and Don't line of the readout (a Read line is itself a list of section links). Options under "Doesn't survive" and the strongest case against option 1 are labelled the same way. A table carries a Basis column holding `Sourced:` with the links and, when some cells of that row are judgment, `Judgment:` naming those cells ("Sourced: art_uch_1 rows 9, 10. Judgment: time to first dollar, 30-day test"). That Basis cell is the one place both labels appear together; a sentence never mixes them. An unattended run's assumptions are not analysis: they go in the run summary and Open decisions, each starting `Assumed:`, with no other label.
+
+A link is something a reader can open: a URL, or a Quiver reference with its id, such as `art_uch_1 row 3`, `art_uch_1 §4 Who pays`, `art_ucb_1 build 02`, `research r_6` or `context.keyDifferentiators`. A row number, a section name or "the builds" with no id is not a link. Every piece of evidence in the Differentiators table, for and against, carries its own link.
 
 ## Readout per team
 
