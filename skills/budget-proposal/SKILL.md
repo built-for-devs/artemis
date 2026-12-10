@@ -21,7 +21,7 @@ A budget proposal asks for a number and shows what the last number bought. Every
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `activeHypotheses`, `learnings`, `brandVoice`, `wordsToUse`, `wordsToAvoid`.
-2. **Lists.** `list_artifacts` filtered to the tags `strategy` (measures and bets), `budget` (the latest budget report), `budget-plan` (this period's plan), `vendor-tracker` (register) and `experiments`; `get_metrics(source, metric, since)` for each strategy measure over the last eight weeks; `get_performance_log`; `list_research_entries` for any benchmark entries the person saved.
+2. **Lists.** `list_artifacts(limit: 100)` (it filters by `type`, not by tag; `ab_test` lists experiments), then `get_artifact` on the newest of each by title: `Strategy: ...` (measures and bets), `Budget report: ...` (the latest budget report), `Budget plan: ...` (this period's plan), `Vendor register` (register) and every `Experiment: ...` read out; `get_metrics(source, metric, since)` for each strategy measure over the last eight weeks; `get_performance_log`; `list_research_entries` for any benchmark entries the person saved.
 3. **Adapters.** None.
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 5. **Rubric.** `get_rubric(output_type: "budget-proposal")`; else offer `references/budget-proposal-rubric.md` (conventions, section 5).
@@ -37,7 +37,7 @@ Load `references/method.md` for the line format, the funding tiers and the scena
 4. **Build tiers.** Tier 1 is the lines that keep the plan's measures where they are (holds and the contracts that cannot be cut). Tier 2 adds the grow lines. Tier 3 adds the new asks. Show the cumulative total at each tier. If the approver gave a cap, mark where it falls.
 5. **Write the cost of not funding.** For each tier above 1, name the measure that stays flat or the bet that stops, and what the strategy says about it. No forecast numbers unless an experiment or benchmark in Quiver supports them; otherwise "effect not estimated".
 6. **Add renewals.** Contracts renewing in the period, from the register, with notice-by dates. A renewal that is not proposed for renewal says so.
-7. **Write, score, save.** Fill `references/budget-proposal-template.md`, score against the rubric, save as an artifact.
+7. **Write, score, save.** Write what the last period bought first, then the ask. Fill `references/budget-proposal-template.md`, score against the rubric, save as an artifact.
 8. **Raise the decision.** One `yes_no`.
 
 ## Output

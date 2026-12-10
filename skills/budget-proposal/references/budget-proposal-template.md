@@ -6,14 +6,14 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** the approver sees what is asked, for what period.
 - **Length:** 20 to 50 words.
-- **Structure:** `# Budget proposal: <period>`, then one line: approver, total at each tier, currency, Quiver artifact link.
-- **Voice notes:** no tagline. The first number is the Tier 3 total.
+- **Structure:** `# Budget proposal: <period>`, then one line: approver, currency, Quiver artifact link.
+- **Voice notes:** no tagline, and no amounts: the ask comes after the results.
 
 ## 1. The ask
 
 - **Purpose:** the approver reads the request in one place.
 - **Length:** 60 to 140 words.
-- **Structure:** a short paragraph (the ask, the three tiers, the cap if there is one), then a table:
+- **Structure:** one opening sentence on what the last period bought (the measure that moved most and the spend behind it, from the results table below), then a short paragraph (the ask, the three tiers, the cap if there is one), then a table:
 
   | Tier | Adds | Cumulative total | Measures it keeps or moves |
   |---|---|---|---|
