@@ -25,14 +25,14 @@ An exec update turns the reports already in Quiver into a short note in business
 3. **Adapters.** None. If no report exists for the period, stop with: "No weekly or leadership report is saved for this period. Run `artemis:weekly-report` or `artemis:leadership-report` first." This skill does not read analytics itself.
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist. Apply stored preferences about the reader's format (length, plain text, no tables).
 5. **Rubric.** `get_rubric(output_type: "exec-update")`; else offer `references/exec-update-rubric.md` (conventions, section 5).
-6. **Questions.** The recipient and the period if not given. Confirm the format in one line: "A half-page update for Sam Whitlock, month of November. Right?" The decision the reader must make (an ask) only if the reports hold an open decision for them; otherwise do not invent one.
+6. **Questions.** The recipient and the period if not given. Confirm the format in one line: "A half-page update for Sam Whitlock, month of November. Right?" The decision the reader must make (an ask) only if the reports hold an open decision for them; otherwise do not invent one. In an unattended run, do not stop to ask: take the recipient and period from the request and Quiver (the newest saved reports, the current month), state each as a one-line assumption, and go on.
 
 ## Method
 
 Load `references/method.md` for the translation table from marketing terms to business terms and the one-pager layout.
 
 1. **Collect.** The saved reports for the period, the Strategy measures, spend, open decisions that need the reader. Nothing else.
-2. **Pick the three numbers.** The three that matter to this reader's role: for a CEO, pipeline, signups and cost; for a CFO, spend against plan and cost per result where both numbers exist; for a product lead, activation and feedback volume. Each number: the value, the change, the usual range, the link. If a measure moved inside its usual range, say it did not move.
+2. **Pick the three numbers.** The three that matter to this reader's role: for a CEO, pipeline, signups and cost; for a CFO, spend against plan and cost per result where both numbers exist; for a product lead, activation and feedback volume. Each number: the value, the change, the usual range, the link. If a measure moved inside its usual range, say it did not move. A spend number takes its change and usual range from the budget report's own history section; when it has none, write `none recorded` in those cells rather than leaving them empty. Every row of the table has all four cells filled.
 3. **Say what it means.** One sentence per number in business terms, using the table in `references/method.md`, and stating a cause only when a recorded event supports it.
 4. **Say what was done.** Up to four lines: what shipped, what was learned, what was decided. Each cites the artifact, decision or content.
 5. **Say what is at risk.** One to three lines: a measure behind plan, a renewal past notice, a failing job. From the reports, not from judgment.
@@ -40,7 +40,8 @@ Load `references/method.md` for the translation table from marketing terms to bu
 7. **Check the language.** No marketing jargon the reader would have to look up (CAC, MQL, AARRR) unless the reader used it in the workspace's earlier notes. Names of people and companies only where the reports name them. Remove any claim not in a linked report.
 8. **Fit the format.** An update is 150 to 300 words. A one-pager is 350 to 550 words and adds the measures table and the spend line. Hold to the length.
 9. **Write, score, save.** Fill `references/exec-update-template.md`, score against the rubric, save.
-10. **Raise the decision.** One `yes_no`.
+10. **Raise the decision.** One `yes_no`, even when inputs are still open: open items go in the deliverable.
+11. **Before you finish.** Reread the whole note, the risks and open decisions included, and replace every term in the translation table (`references/method.md`) with its business term, so `search clicks` reads "visits from search", `signups` "new accounts", `pipeline` "value of open deals". Then open the final message with exactly this line, with the slots filled: `Assumed: recipient <name or role>, format <update or one-pager>, period <period>.`
 
 ## Output
 
