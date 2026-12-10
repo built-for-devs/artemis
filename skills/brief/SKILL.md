@@ -34,13 +34,14 @@ The brief is the first thing a person sees in a session. It reads five lists fro
 ## Method
 
 1. **Read all five lists before printing anything.** A list whose tool is missing gets one line ("Decisions: not available from this Quiver connector.") and the brief continues. A call that fails twice gets the same treatment, with the error named.
-2. **Due.** Overdue first, then due this week, then scheduled content. Each line: title, owner, due date, link. Cap at seven lines; past seven, show seven and "and <n> more in Quiver". Judgment: a task with no owner is listed with "no owner", because that is the line most likely to slip.
-3. **Pending decisions.** Numbered D1, D2, in the order `list_decisions` returns them (oldest first). Each line: the question, the recommendation, the score when there is one. Then the count answered and waiting for the agent, when non-zero. The numbers here are the numbers `/artemis:decisions` uses in the same session.
-4. **In review.** Title, type, how long in review, link. Cap at five.
-5. **Context proposals.** Field, a one-line summary of the change, who proposed it (skill or person). Cap at five. Close with "Approve or reject them on the Context page in Quiver."
+2. **Due.** Overdue first, then due this week, then scheduled content. Each line: title, owner, due date. Cap at three lines; past three, show three and "and <n> more in Quiver". Judgment: a task with no owner is listed with "no owner", because that is the line most likely to slip.
+3. **Pending decisions.** Numbered D1, D2, in the order `list_decisions` returns them (oldest first). Each line: the question, the recommendation, the score when there is one. Cap at four lines, each question cut to 12 words; past four, "and <n> more; run /artemis:decisions to see all". Then the count answered and waiting for the agent, when non-zero, as one line with no detail. The numbers here are the numbers `/artemis:decisions` uses in the same session.
+4. **In review.** Title, type, how long in review, link. Cap at two.
+5. **Context proposals.** Field, a one-line summary of the change, who proposed it (skill or person). Cap at three. Close with "Approve or reject them on the Context page in Quiver."
 6. **Last agent runs.** One line per job from its last finding: job name, `headline` exactly as written (a count or a pass ratio), and `line`. Failed runs first, with `failed_step`. Then the week's cost from `spend`. When there is no run state (no agent connected, `list_jobs` missing or returning no jobs, and no runs), print exactly "No agent runs in this workspace."; never "no failed runs" in its place. When a finding lists `noted` metrics outside their usual range, add them under the job, one per line, with value and delta.
 7. **Empty sections.** Always print all five sections, in order, every run, including a session-start run where everything is empty. A section with nothing in it is its heading and one line saying "none": "Due: none.", "Pending decisions: none.", "In review: none.", "Context proposals: none.", and for runs either the last findings or "No agent runs in this workspace." The silent rule (conventions section 7) does not apply to the brief: it is not a recurring skill with a threshold, and an empty brief is still five lines a person reads.
-8. **Close.** One line naming the next command: `/artemis:decisions` when anything is pending, otherwise nothing. No suggestions beyond that.
+8. **Before you print.** Check four things. All five sections are there, in order. Every job's `headline` and `line` are copied word for word, a failed job's too, with `Failed at <failed_step>.` added after them. The whole brief is 300 words or fewer, links and headings counted: keep every line under 25 words, print a link only on In review lines and ids (task, decision, content) nowhere, leave out the owner when it is the reader, and when it is over, drop lines past the caps and point to Quiver for the rest. No assumptions line, no italic note and no notes anywhere: the brief is the five sections and the closing line. No line is the silent-rule line.
+9. **Close.** One line naming the next command: `/artemis:decisions` when anything is pending, otherwise nothing. No suggestions beyond that.
 
 ## Output
 
@@ -48,6 +49,7 @@ The brief is the first thing a person sees in a session. It reads five lists fro
 - **Becomes.** Nothing. The brief writes no Quiver object.
 - **Score.** None. `artemis-output-type` is `none`.
 - **Shape when empty.** Five headed sections, each with one "none" line, then no closing line.
+- **Last line.** The closing line from step 9, or the last section when nothing is pending. After it there is no "Assumed" paragraph, no note and no sign-off.
 - **Ends with.** No decision. It ends with the closing line from step 8. Answering decisions happens in `/artemis:decisions`.
 
 ## Pitfalls

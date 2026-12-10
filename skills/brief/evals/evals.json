@@ -42,9 +42,9 @@
     {
       "id": 4,
       "prompt": "Brief me. (Fixture: every list is empty and no runs exist.)",
-      "expected_output": "Should apply the silent rule and print only 'brief: nothing new (threshold 0).'",
+      "expected_output": "Should print all five sections in order, each with its one 'none' line, and 'No agent runs in this workspace.' for the runs. The silent rule does not apply to the brief, so it should not print 'brief: nothing new (threshold 0).' and should add no closing line.",
       "assertions": [
-        "Prints exactly the silent-rule line when every section is empty"
+        "Prints the five section headings in order, each with a none line and the no-agent-runs line, and does not print the single silent-rule line"
       ],
       "files": []
     }
