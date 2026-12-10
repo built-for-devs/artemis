@@ -10,7 +10,7 @@
         "Calls get_artifact and compares the post with the opening line quoted in the decision": [
           "publish"
         ],
-        "Runs the length, link, UTM and wordsToAvoid checks before sending": [
+        "Reports the length, link, UTM and wordsToAvoid results as passing for the text it sends, and sends only that text": [
           "publish"
         ],
         "Sends the approved text unchanged through the social adapter": [
