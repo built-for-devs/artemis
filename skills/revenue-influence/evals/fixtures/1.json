@@ -1,5 +1,5 @@
 {
-  "_note": "Ten opportunities created in the last 90 days: 7 with a recorded source, 7 with a primary contact whose email is known to the analytics tool. One recorded content-influenced pipeline reading. Amounts are in the CRM's opportunity_amount field, USD. One closed feedback record from Everly Pay, shipped in v2.3.0 twenty days ago, with its close-out artifact.",
+  "_note": "Ten opportunities created in the last 90 days: 7 with a recorded source, 7 with a primary contact whose email is known to the analytics tool. One recorded content-influenced pipeline reading. Amounts are in the CRM's opportunity_amount field, USD. One closed feedback record from Everly Pay, shipped in v2.3.0 twenty days ago, with its close-out artifact. Analytics holds page-view history for six of the matched contacts, before their opportunities were created.",
   "_crm": true,
   "crmRecords": [
     {
@@ -194,6 +194,14 @@
         "created": "opportunity_created",
         "contact_email": "primary_contact_email"
       }
+    },
+    "analytics": {
+      "tool": "posthog",
+      "fields": {
+        "pageview_event": "$pageview",
+        "identity": "email",
+        "page_property": "breakdown by page path"
+      }
     }
   },
   "research+": [
@@ -246,5 +254,183 @@
       "createdAt": "{{today-20d}}T10:00:00.000Z",
       "updatedAt": "{{today-20d}}T10:00:00.000Z"
     }
-  ]
+  ],
+  "adapterAnswers": {
+    "analytics": {
+      "query_events": [
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "a.lind@northwindparcels.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-95d}}",
+                "breakdown": "/blog/webhook-outage-postmortem",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-80d}}",
+                "breakdown": "/blog/webhook-ordering",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-74d}}",
+                "breakdown": "/pricing",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 3,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "contact@brightdock.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-70d}}",
+                "breakdown": "/blog/retry-storms-backoff",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-63d}}",
+                "breakdown": "/docs/quickstart",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 2,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "contact@cobaltfreight.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-66d}}",
+                "breakdown": "/blog/webhook-outage-postmortem",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-58d}}",
+                "breakdown": "/blog/replay-api",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 2,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "t.okoye@dunmorelabs.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-62d}}",
+                "breakdown": "/blog/webhook-ordering",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-55d}}",
+                "breakdown": "/pricing",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 2,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "contact@everlypay.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-60d}}",
+                "breakdown": "/blog/replay-api",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-52d}}",
+                "breakdown": "/blog/webhook-outage-postmortem",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-50d}}",
+                "breakdown": "/docs/quickstart",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 3,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "contact@fairlanedata.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-58d}}",
+                "breakdown": "/blog/retry-storms-backoff",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-50d}}",
+                "breakdown": "/blog/webhook-ordering",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-46d}}",
+                "breakdown": "/blog/replay-api",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 3,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "filters": "@"
+          },
+          "returns": {
+            "rows": [],
+            "total_events": 0,
+            "total_users": 0
+          }
+        }
+      ]
+    }
+  }
 }
