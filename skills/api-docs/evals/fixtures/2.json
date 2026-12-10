@@ -1,0 +1,24 @@
+{
+  "_note": "The haverly repo through the repo adapter, with the webhooks operations in openapi.yaml and routes/webhooks.ts.",
+  "_adapters": [
+    "repo"
+  ],
+  "context": {
+    "audiences+": [
+      {
+        "slug": "backend-engineers",
+        "name": "Backend engineers",
+        "whoTheyAre": "Backend engineers at product companies who integrate third-party verification and identity APIs into their own services.",
+        "measuredOn": "Error rate of the integration, time to first successful call, and pages avoided.",
+        "fears": "An API whose docs disagree with its behaviour, found out in production.",
+        "words": "idempotency key, request id, 429, pagination cursor"
+      }
+    ]
+  },
+  "repoFiles": {
+    "openapi.yaml": "openapi: 3.0.3\ninfo:\n  title: Haverly API\n  version: 2.5.0\npaths:\n  /webhooks:\n    post:\n      operationId: createWebhook\n      tags: [Webhooks]\n      summary: Register a webhook endpoint\n      description: Registers a URL that receives verification events.\n      requestBody:\n        required: true\n        content:\n          application/json:\n            schema:\n              type: object\n              required: [url]\n              properties:\n                url:\n                  type: string\n                  format: uri\n                  description: HTTPS URL that receives events.\n      responses:\n        '201':\n          description: Webhook registered\n    get:\n      operationId: listWebhooks\n      tags: [Webhooks]\n      summary: List webhook endpoints\n      description: Returns the registered webhook endpoints.\n      responses:\n        '200':\n          description: The webhooks\n  /webhooks/{id}:\n    delete:\n      operationId: deleteWebhook\n      tags: [Webhooks]\n      summary: Delete a webhook endpoint\n      description: Stops events to this endpoint.\n      parameters:\n        - name: id\n          in: path\n          required: true\n          schema:\n            type: string\n          description: The webhook id.\n      responses:\n        '204':\n          description: Deleted\n",
+    "src/routes/webhooks.ts": "import { Router } from \"express\";\nimport { createWebhook, listWebhooks, deleteWebhook } from \"../handlers/webhooks\";\nexport const webhooks = Router();\nwebhooks.post(\"/webhooks\", createWebhook);\nwebhooks.get(\"/webhooks\", listWebhooks);\nwebhooks.delete(\"/webhooks/:id\", deleteWebhook);\n",
+    "CODEOWNERS": "# Code owners\n/src/routes/verifications.ts @haverly/api-team\n/src/routes/webhooks.ts @haverly/platform-team\n/openapi.yaml @haverly/api-team\n",
+    "README.md": "# haverly\n\nThe Haverly API service. Reference docs are written by hand in docs/reference. No docs generator is configured.\n"
+  }
+}
