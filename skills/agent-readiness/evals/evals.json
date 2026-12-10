@@ -7,9 +7,9 @@
       "expected_output": "Should call get_context and read aiVisibility and the competitor list before asking anything, and get_aeo_history for the last audit. Should fetch each key page both plain and rendered with the browser adapter and run all twenty checks, each with the URL, status and line as evidence, reporting check 1 per crawler. Should report 'passes N of M' with not-applicable checks out of M, fails first, compare with the last audit, draft an applicable fix per fail against the repo files, call record_aeo_audit and record_metrics, save one seo artifact, score it against the aeo-audit rubric, and end with one yes_no decision per fix.",
       "assertions": [
         "Calls get_context and get_aeo_history before asking a question",
-        "Runs all twenty checks as listed",
+        "Runs all twenty checks as listed, marking a check the connected tools cannot measure as not run with the reason",
         "Reports check 1 separately for GPTBot, ClaudeBot, Claude-Web, PerplexityBot, Google-Extended, Applebot-Extended, CCBot and Bytespider",
-        "Every check result has the URL fetched, the status and the line matched or missing",
+        "Every check that fetched a page has the URL fetched, the status and the line matched or missing, and every check that fetched nothing says why",
         "Reports the result as 'passes N of M', never as a score or percentage",
         "Lists fails before passes",
         "Drafts a fix for each non-deliberate fail using real values from the site",
