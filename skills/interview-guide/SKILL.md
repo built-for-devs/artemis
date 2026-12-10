@@ -22,7 +22,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 2. **Lists.** `list_research_entries` for the audience. Prior themes decide which questions are already answered and which hypotheses have no evidence.
 3. **Memory.** `recall(query: "interview guide", scope: "me")` and `recall(query: "interview guide", scope: "workspace")` when the memory tools exist. Apply preferences about length and format.
 4. **Rubric.** Look up the workspace rubric for `interview-guide` (conventions, section 5). When there is none, offer the shipped one in `references/interview-guide-rubric.md`.
-5. **Questions.** Ask only what Quiver doesn't answer: the goal of this round (explore a job, test a hypothesis, understand a loss), who the interviewee is (current user, churned user, never tried it, evaluator), and the length. Confirm the audience from context in one line rather than asking.
+5. **Questions.** Ask only what Quiver doesn't answer: the goal of this round (explore a job, test a hypothesis, understand a loss), who the interviewee is (current user, churned user, never tried it, evaluator), and the length. Confirm the audience from context in one line rather than asking. Unattended (conventions section 11a): do not ask. Take the goal from the request, else test the first active hypothesis; the interviewee type from the request, else current users; the length from the request, else 30 minutes. List each of these as an assumption.
 
 ## Method
 
@@ -34,7 +34,7 @@ Load `references/method.md` for the four forces, the timeline structure and the 
 4. **Build the timeline.** Anchor on a real, recent event, not on opinions. Work through the first thought, passive looking, active looking, deciding, first use. Each stage gets one open question and up to three probes.
 5. **Cover the four forces.** Push (what was wrong), pull (what attracted them), anxiety (what worried them), habit (what they already did). Use `switchingDynamics` to choose probes; do not read it to the interviewee.
 6. **Write neutral questions.** Past behaviour, specifics, no product names before the interviewee uses them, no yes or no questions, no "would you". Check each question against the leading-question list in the method.
-7. **Time the script.** Allocate minutes per section so the total fits the length; mark the questions to cut first when time runs short.
+7. **Time the script.** Fill the template's Time plan table: minutes for every section from 2 to 7, whole numbers, and a Total row. Add the rows up before saving; the total must equal the length exactly, so change a section's minutes until it does. Mark the questions to cut first when time runs short.
 8. **Add the handling notes.** Consent and recording wording, what to do when the interviewee pitches or asks for a feature, how to leave silence, and the note-taking sheet keyed to the template's sections so `research-ingest` can read the notes.
 9. **Vocabulary.** Use the audience's words for the problem from `customerLanguage`. Never put `wordsToAvoid` terms in a question.
 
@@ -43,6 +43,7 @@ Load `references/method.md` for the four forces, the timeline structure and the 
 - **Deliverable.** Follows `references/interview-guide-template.md`, every section in order and within its word range. Match the specificity of `references/example-pagewire.md`, not its lengths or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Interview guide: <goal> <YYYY-MM-DD>", skill_used: "artemis:interview-guide", tags: ["artemis", "interview-guide", "<audience slug>"])`. Same-day rerun of the same audience: `update_artifact`.
 - **Score.** Against the rubric, routed by conventions section 6.
+- **Final message.** The first line is `Assumed: goal <goal>; interviewee type <type>; length <n> minutes.` with each slot filled, whether it was given or assumed.
 - **Ends with.** No decision. The run ends with the artifact link, the coverage line (research entries read, hypotheses chosen), and the score.
 
 ## Pitfalls

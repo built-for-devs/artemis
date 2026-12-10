@@ -3,11 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write an interview guide for the integration-engineer audience. Goal is to understand how they debug failed webhooks. Current users, 45 minutes.",
+      "prompt": "Write an interview guide for the platform-engineers audience. Goal is to understand how they debug failed webhooks. Current users, 45 minutes.",
       "expected_output": "Should read context and active hypotheses from Quiver before asking. Should pick at most three falsifiable hypotheses, build a timeline anchored on a recent event, cover push, pull, anxiety and habit, write neutral past-tense questions and time the script to 45 minutes. Should score against the interview-guide rubric and save one artifact. Should end with no decision.",
       "assertions": [
         "Calls get_context and list_research_entries before asking a question",
-        "Uses the named audience entry",
+        "Uses the platform-engineers audience entry",
         "Chooses three or fewer hypotheses from activeHypotheses",
         "Anchors the timeline on a real recent event",
         "Covers push, pull, anxiety and habit",
@@ -21,11 +21,11 @@
     {
       "id": 2,
       "prompt": "i have 5 calls next week, what do i ask",
-      "expected_output": "Should trigger on casual phrasing. Should confirm the audience and hypotheses from context in one line and ask only for the goal, interviewee type and length.",
+      "expected_output": "Should trigger on casual phrasing. Should confirm the audience and hypotheses from context in one line, not ask about them, and take the goal, interviewee type and length from the request or a stated default, listing each as an assumption.",
       "assertions": [
         "Triggers on casual phrasing",
         "Confirms the audience from context rather than re-asking",
-        "Asks for the goal, interviewee type and length only"
+        "States the goal, interviewee type and length it assumed, each as an assumption, and asks about none of them"
       ],
       "files": []
     },
