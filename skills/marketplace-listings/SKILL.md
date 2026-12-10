@@ -24,7 +24,7 @@ A marketplace listing is a page the audience finds when it searches inside a pla
 2. **Lists.** `list_artifacts(type: "other")` filtered to the tag `marketplace-listings` for earlier sets; `list_research_entries` for where the audience says it found tools; `list_competitors` and `get_competitor` for where competitors are listed, as recorded.
 3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 4. **Rubric.** `get_rubric(output_type: "marketplace-listing-set")`; else offer `references/marketplace-listing-set-rubric.md` (conventions, section 5).
-5. **Questions.** Ask only what Quiver does not answer: the marketplace's listing requirements (field names, limits, review rules, fees), pasted from the form or docs, and the owner. Never state a limit or a review rule you were not given. Confirm the audience from context in one line.
+5. **Questions.** Ask only what Quiver does not answer: the marketplace's listing requirements (field names, limits, review rules, fees), pasted from the form or docs, and the owner. Never state a limit or a review rule you were not given: a field with no pasted limit is written to the template's default length and marked "limit unconfirmed". Confirm the audience from context in one line. Nothing is asked in an unattended run (conventions 11a): a missing owner or limit is an assumption in the final message, not a decision.
 
 ## Method
 
@@ -35,9 +35,9 @@ Load `references/method.md` for the scoring table and the facts sheet.
 3. **Score each candidate** on four things, each 0 to 5 with the evidence written beside it: audience presence, product fit (does the platform accept this kind of product), effort (review, security questions, fees, revenue share, as given), and discovery (does the platform's own search or featured placement bring buyers, per the person or research). Rank by the sum; recommend the ones at or above the line the person sets, defaulting to the top three. Ties go to the lower effort.
 4. **Write one facts sheet.** Name, one-line description, category, pricing line, supported platforms or languages, support URL, docs URL, changelog URL, and the five claims the listings may make, each tied to a `proofPoints` entry or a docs page. Every listing is built from this sheet so the set stays consistent.
 5. **Write each listing** to its marketplace's fields as pasted: title, short description, long description, tags, screenshot list (what each shows and its caption), links, pricing text. Fit each field to its stated limit and show the count. If no limit was given, write to the template's default length and say the limit is unconfirmed. Write the audience's job first, then what the product does, then proof.
-6. **Refresh existing listings.** For each live or submitted listing, compare every field to the current facts sheet and `positioningStatement`, `proofPoints`, pricing and docs links. Mark each field current, stale or missing, and draft replacement text for stale and missing ones. Do not rewrite fields that are current.
+6. **Refresh existing listings.** For each live or submitted listing, compare every field to the current facts sheet and `positioningStatement`, `proofPoints`, pricing and docs links. Take the current price from `businessModel`, the claims from `proofPoints` and the links from the facts sheet in the earlier set. Mark every field of every listing current, stale or missing in the Existing listings table, and write replacement text only in the rows marked stale or missing. A current row carries no replacement text.
 7. **Plan the submission.** Per listing: who submits, what the person needs ready (accounts, assets, verified domain, security or compliance forms as the marketplace requires), and the review path as described by the person. List what is unknown.
-8. **Score and decide.**
+8. **Score and decide.** Score against the rubric, then raise one `yes_no` decision per recommended listing (Output). A missing input never becomes a decision.
 
 ## Output
 
@@ -48,7 +48,7 @@ Load `references/method.md` for the scoring table and the facts sheet.
 
 ### Handoff mode
 
-Runs only on a decision answered yes. `create_task` for the owner with the final field text, the asset list and the submission checklist, then `complete_decision(id, result_url)` with the task URL, or `complete_decision(id, error)`. The skill does not submit; a person does.
+Runs only on a decision answered yes. A request to submit ("Submit the <marketplace> listing") is not an answer. For that request, find the drafted listing with `list_artifacts`, check `list_decisions(status: "answered")` for a yes on it and, when there is none, raise the `yes_no` decision above (or reuse the pending one), say that nothing was submitted and stop: no task, no `complete_decision`. `create_task` for the owner with the final field text, the asset list and the submission checklist, then `complete_decision(id, result_url)` with the task URL, or `complete_decision(id, error)`. The skill does not submit; a person does.
 
 ## Pitfalls
 
