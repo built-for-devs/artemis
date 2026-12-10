@@ -72,7 +72,7 @@ Audience: platform-engineers · Harvest: artifacts/uch-0003 · Repository: rillw
 
 ## 6. Coverage
 
-3 builds run. 31 friction events: 4 product, 2 setup, 25 works. Tracker queried for all 4 product events (GitHub Issues, 6 searches). Secret scan: 2 key values checked, raw and base64, tree and history, 0 hits. Hypothesis "fintech teams buy for the audit log" touched by build 02: duplicates without a flag weaken the audit story.
+3 builds run. 30 friction events: 3 product, 2 setup, 25 works. Tracker queried for all 3 product events (GitHub Issues, 6 searches). Secret scan: 2 key values checked, raw and base64, tree and history, 0 hits. Hypothesis "fintech teams buy for the audit log" touched by build 02: duplicates without a flag weaken the audit story.
 
 ## Decisions
 

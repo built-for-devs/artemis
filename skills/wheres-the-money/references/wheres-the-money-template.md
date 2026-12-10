@@ -22,8 +22,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Length:** 40 to 150 words.
 - **Structure:** a table:
 
-  | Rank | Pattern | Rows | Named paying customers | Public figures | Compliance signals | Switching for price | Product fit | Decided by |
-  |---|---|---|---|---|---|---|---|---|
+  | Rank | Pattern | Rows | Named paying customers | Public figures | Compliance signals | Switching for price | Product fit | Decided by | Basis |
+  |---|---|---|---|---|---|---|---|---|---|
 
 - **Voice notes:** "Decided by" names the ranking line from `references/method.md`.
 
@@ -45,8 +45,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Length:** 60 to 250 words.
 - **Structure:** a table:
 
-  | Claim | Evidence for | Evidence against | Verdict |
-  |---|---|---|---|
+  | Claim | Evidence for | Evidence against | Verdict | Basis |
+  |---|---|---|---|---|
 
 - **Voice notes:** verdicts from the method table only; each piece of evidence linked.
 
@@ -56,11 +56,11 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Length:** 100 to 350 words.
 - **Structure:** a table, best first:
 
-  | # | Option | Who pays | Deal size | Time to first dollar | What the product lacks | 30-day test | Kills it |
-  |---|---|---|---|---|---|---|---|
+  | # | Option | Who pays | Deal size | Time to first dollar | What the product lacks | 30-day test | Kills it | Basis |
+  |---|---|---|---|---|---|---|---|---|
 
   Then "Doesn't survive", one line per dropped option with the reason, then "The strongest case against option 1" in two to four sentences.
-- **Voice notes:** deal size shows its source or `no source`; time to first dollar is Judgment.
+- **Voice notes:** deal size shows its source or `no source`; time to first dollar is Judgment. Basis lists the sources, and `Judgment` for the cells that are.
 
 ## 6. What every option needs first
 

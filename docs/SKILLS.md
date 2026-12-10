@@ -280,5 +280,5 @@ These skills ship a `schedule.md`: the prompt to paste into a Claude scheduled t
 | `product-sync` | weekly, wednesday | [schedule.md](../skills/product-sync/schedule.md) |
 | `scorecard-snapshot` | weekly, tuesday | [schedule.md](../skills/scorecard-snapshot/schedule.md) |
 | `social-pipeline` | weekly, thursday | [schedule.md](../skills/social-pipeline/schedule.md) |
-| `use-case-harvest` | weekly | [schedule.md](../skills/use-case-harvest/schedule.md) |
+| `use-case-harvest` | weekly, monday | [schedule.md](../skills/use-case-harvest/schedule.md) |
 | `weekly-report` | weekly, monday | [schedule.md](../skills/weekly-report/schedule.md) |

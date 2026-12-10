@@ -56,4 +56,4 @@ Pick the Type values and the flag columns once in step 1, from the category, and
 
 ## Rerun keys
 
-A row's key is the buyer, the workflow and the source URL, lowercased. A rerun compares keys with the earlier harvest. New keys are new rows; a known key with a new source adds the source to the existing row and is reported under "What changed" as a new source, not a new row.
+A row's key is the buyer and the workflow, lowercased. A rerun compares keys with the earlier harvest. New keys are new rows; a known key found through a new source URL adds the source to the existing row and is reported under "What changed" as a new source, not a new row. This matches the dedupe rule: the same buyer doing the same workflow is one row.

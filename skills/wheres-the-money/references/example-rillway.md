@@ -12,17 +12,21 @@ Audience: platform-engineers · Harvest: artifacts/uch-0003 · Builds: artifacts
 
 ## 1. The short answer
 
-Sourced (uch-0003, rows 9 and 10): fintech teams receiving payment events are the buyers with the clearest reason to pay: two Relayfox customer stories name an audit need. Sourced (uch-0003, Signals): the most named requirement is proof each event arrived once (5 rows). Judgment: the first test is a priced audit-log offer to fintech teams that receive payment events. Sourced (uch-0003, Who pays): the harvest holds one public spend figure, so the deal sizes below rest on list prices or have no source.
+Sourced: uch-0003, rows 9 and 10. Fintech teams receiving payment events are the buyers with the clearest reason to pay: two Relayfox customer stories name an audit need.
+
+Sourced: uch-0003, Signals. The most named requirement is proof each event arrived once (5 rows).
+
+Judgment: the first test is a priced audit-log offer to fintech teams that receive payment events.
+
+Sourced: uch-0003, Who pays. The harvest holds one public spend figure, so the deal sizes below rest on list prices or have no source.
 
 ## 2. Ranking
 
-| Rank | Pattern | Rows | Named paying customers | Public figures | Compliance signals | Switching for price | Product fit | Decided by |
-|---|---|---|---|---|---|---|---|---|
-| 1 | P2 Receiving and verifying events | 4 | 2 (Ledgerline, Brookvault) | 0 | 3 | 0 | works with a workaround (dedupe) | line 1: two named paying customers with a stated reason |
-| 2 | P1 Sending webhooks to customers | 7 | 1 (Cartwell) | 0 | 0 | 0 | works with a workaround (rate limits) | line 1 |
-| 3 | P3 Replaying events | 3 | 1 (Tallyhouse) | 1 | 0 | 2 | works | line 2 placed it above P1; demoted one place for switching for price (2 sources) |
-
-Basis: Sourced, uch-0003 and ucb-0002.
+| Rank | Pattern | Rows | Named paying customers | Public figures | Compliance signals | Switching for price | Product fit | Decided by | Basis |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | P2 Receiving and verifying events | 4 | 2 (Ledgerline, Brookvault) | 0 | 3 | 0 | works with a workaround (dedupe) | line 1: two named paying customers with a stated reason | Sourced: uch-0003 rows 8 to 11; ucb-0002 build 02 |
+| 2 | P1 Sending webhooks to customers | 7 | 1 (Cartwell) | 0 | 0 | 0 | works with a workaround (rate limits) | line 1 | Sourced: uch-0003 rows 1 to 7; ucb-0002 build 01 |
+| 3 | P3 Replaying events | 3 | 1 (Tallyhouse) | 1 | 0 | 2 | works | line 2 placed it above P1; demoted one place for switching for price (rows 12 and 14) | Sourced: uch-0003 rows 12 to 14; ucb-0002 build 03 |
 
 ## 3. What buyers ask for
 
@@ -30,27 +34,27 @@ Basis: Sourced, uch-0003 and ucb-0002.
 |---|---|---|---|---|
 | Proof each event arrived once | 5 | P2, P3 | 8, 9, 10 | Sourced: uch-0003 |
 | Retries when the receiver is down | 4 | P1 | 1, 3 | Sourced: uch-0003 |
-| Self-hosting for data isolation | 2 | P2 | 9, 13 | Sourced: uch-0003 |
+| Self-hosting for data isolation | 2 | P2, P3 | 9, 13 | Sourced: uch-0003 |
 
 No source names the delivery log's search speed, which the team assumed mattered.
 
 ## 4. Differentiators
 
-| Claim | Evidence for | Evidence against | Verdict |
-|---|---|---|---|
-| Replay by any filter | Build 03: replay by time range works (ucb-0002) | Hookstream and Pipewell list replay (uch-0003, prices table sources); CLI lacks endpoint filter (ucb-0002) | parity |
-| Signed delivery by default | Build 01: every signature verified (ucb-0002) | No buyer names signing as a reason to choose | unproven |
+| Claim | Evidence for | Evidence against | Verdict | Basis |
+|---|---|---|---|---|
+| Replay by any filter | Build 03: replay by time range works | Hookstream and Pipewell list replay; the CLI lacks an endpoint filter | parity | Sourced: ucb-0002 build 03; hookstream.example/pricing; pipewell.example/pricing |
+| Signed delivery by default | Build 01: every signature verified | Hookstream signs by default (row 1, Signing Y); no buyer names signing as a reason to choose | fails | Sourced: ucb-0002 build 01; uch-0003 row 1 |
 
 ## 5. Options
 
-| # | Option | Who pays | Deal size | Time to first dollar | What the product lacks | 30-day test | Kills it |
-|---|---|---|---|---|---|---|---|
-| 1 | Audit-log add-on for inbound payment events | Fintech platform teams (P2, rows 9, 10) | no source | Judgment: 60 to 90 days, assumes a contract template exists | Duplicate flag on retried events (rillway/platform#412) | Send a priced proposal to two fintech teams that match rows 9 and 10 | Both say they'd build it themselves |
-| 2 | Annual plan for high-volume senders | SaaS teams sending to customers (P1) | Sourced: Hookstream Scale is custom priced (hookstream.example/pricing) | Judgment: 30 days | Per-endpoint rate limits (D2) | Quote an annual plan to the 5 highest-volume accounts | Fewer than 2 reply |
+| # | Option | Who pays | Deal size | Time to first dollar | What the product lacks | 30-day test | Kills it | Basis |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Audit-log add-on for inbound payment events | Fintech platform teams (P2, rows 9, 10) | no source | 60 to 90 days, assumes a contract template exists | Duplicate flag on retried events (rillway/platform#412) | Send a priced proposal to two fintech teams that match rows 9 and 10 | Both say they'd build it themselves | Sourced: uch-0003 rows 9, 10; ucb-0002 build 02. Judgment: time to first dollar, the test |
+| 2 | Annual plan for high-volume senders | SaaS teams sending to customers (P1) | Hookstream Scale is custom priced | 30 days | Per-endpoint rate limits (D2) | Quote an annual plan to the 5 highest-volume accounts | Fewer than 2 reply | Sourced: hookstream.example/pricing; ucb-0002 build 01. Judgment: time to first dollar, the test |
 
-Doesn't survive: a replay-only product (parity with both named competitors).
+Doesn't survive: a replay-only product. Sourced: section 4, parity with both named competitors.
 
-The strongest case against option 1: Ledgerline and Brookvault already pay Relayfox for this, and neither story states a price. A team that can dedupe in its own handler may not pay for it.
+Judgment, the strongest case against option 1: Ledgerline and Brookvault already pay Relayfox for this, and neither story states a price. A team that can dedupe in its own handler may not pay for it.
 
 ## 6. What every option needs first
 

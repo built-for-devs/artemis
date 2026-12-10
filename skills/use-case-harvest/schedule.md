@@ -1,6 +1,7 @@
 ---
 skill: use-case-harvest
 cadence: weekly
+day: monday
 host: scheduled
 ---
 
@@ -31,7 +32,7 @@ Run the Artemis skill use-case-harvest on my Quiver workspace.
 
 ## What a run does
 
-Reruns the saved queries, keeps only rows whose key is new, updates the harvest with a What changed section, and raises the builds decision only when a new pattern appears.
+Reruns the saved queries, keeps new rows, new sources on known rows, price changes and newly available sources, updates the harvest with a What changed section, and raises the builds decision only when a new pattern appears.
 
 ## Before you rely on it
 

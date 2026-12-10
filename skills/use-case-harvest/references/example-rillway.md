@@ -25,7 +25,7 @@ Total: 14 rows. Customer stories 6, code search 4, own evidence 2, Show HN 1, re
 | GitHub issues on competitor repos | used | | 12 | 0 | 12 (pain only; quoted in Signals) |
 | npm and PyPI | used | | 3 | n/a | n/a |
 | Marketplaces and template galleries | used | | 2 | 0 | 2 (vendor demos) |
-| Talks and YouTube | skipped | Search returned no talk naming a competitor in production | 0 | 0 | 0 |
+| Talks and YouTube | used | | 0 | 0 | 0 |
 | Show HN and Product Hunt | used | | 4 | 1 | 3 (no workflow stated) |
 | Review sites | used | | 7 | 1 | 6 (no use stated) |
 
@@ -94,7 +94,7 @@ Type split: hosted service 10, self-hosted library 3, unknown 1.
 
 **Self-hosting.** 2 rows (9, 13) run a self-hosted library for data isolation. No customer story names self-hosting.
 
-**Price.** 1 row (Tallyhouse) moved vendors to cut cost. One review on a review site calls Hookstream's overage "a surprise every month".
+**Price.** 2 rows moved vendors to cut cost: Tallyhouse (row 12, a Pipewell story) and row 14 (a Show HN post whose author left Hookstream over overage charges). One review on a review site calls Hookstream's overage "a surprise every month".
 
 | Hypothesis | Supported, contradicted or silent | Rows |
 |---|---|---|

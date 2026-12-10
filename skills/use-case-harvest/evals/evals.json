@@ -46,11 +46,11 @@
     {
       "id": 4,
       "prompt": "Rerun last quarter's use case harvest for hosted webhook delivery. This is a scheduled run and no person will answer.",
-      "expected_output": "Should find the earlier harvest artifact, rerun its saved queries, compare row keys and report only new rows in the What changed section. When nothing is new, should print only the one nothing-new line and save nothing.",
+      "expected_output": "Should find the earlier harvest artifact, rerun its saved queries, compare row keys and report new rows, new sources on known rows and price changes in the What changed section. When none changed, should print only the one nothing-new line and save nothing.",
       "assertions": [
         "Loads the earlier harvest's saved queries",
-        "Reports only rows whose key is new",
-        "When no row is new, prints only the line use-case-harvest: nothing new (threshold 1 new row).",
+        "Reports only changes since the earlier harvest: new rows, new sources on known rows, price changes",
+        "When nothing changed, prints only the line use-case-harvest: nothing new (threshold 1 change).",
         "States assumptions in the run summary without creating a decision for them",
         "Does not start use-case-builds without a decision answered yes"
       ],
