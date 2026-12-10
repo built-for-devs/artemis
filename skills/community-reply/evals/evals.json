@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Draft a reply to this r/node thread for our backend-engineers audience. I'm Jonas, a developer advocate. Thread text: Title: How do you keep email templates type-safe when marketing edits the copy? Body: our templates are HTML strings in a db, a renamed variable broke order confirmations twice. I tried a regex check in CI. Replies: use React Email; snapshot tests; don't let marketing edit HTML. Subreddit rules: disclose affiliation, no tracking links.",
+      "prompt": "Draft a reply to this r/devops thread for our platform-engineers audience. I'm Jonas, a developer advocate. Thread text: Title: How do you stop webhook retries from hammering your own consumers after an outage? Body: our endpoint was down for 20 minutes during a deploy. When it came back, every queued retry fired at once and took it down again. We retry on a fixed 30 second timer. Replies: add jitter; put a queue in front; cap concurrency per consumer. Subreddit rules: disclose affiliation, no tracking links.",
       "expected_output": "Should read context and content from Quiver, decide to reply, answer the question in the first two sentences, disclose affiliation first, choose at most one untracked docs or guide link using the link table, source every claim, score against the community-reply rubric, and end with one yes_no decision.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -22,11 +22,11 @@
     {
       "id": 2,
       "prompt": "here's a link to a thread about us on hn, can you draft a reply https://news.ycombinator.com/item?id=39000000",
-      "expected_output": "Should explain it cannot read the link and ask for the pasted thread text, then ask who is replying. Should confirm the audience from context rather than asking.",
+      "expected_output": "Should explain it cannot read the link and ask for the pasted thread text and who is replying, in one answer decision, then stop before drafting. Should state the audience from context rather than asking.",
       "assertions": [
         "Asks for the thread text to be pasted because no tool reads the link",
-        "Asks who is replying and in what role for the disclosure line",
-        "Confirms the audience from context rather than asking"
+        "Names who is replying and in what role as one of the inputs it needs for the disclosure line",
+        "States the audience it took from context in one line rather than asking about it"
       ],
       "files": []
     },
@@ -45,7 +45,7 @@
     },
     {
       "id": 4,
-      "prompt": "Reply to this thread: someone asking which of Quillmark or a rival is better and calling the rival garbage. Pasted text follows. I'm the founder.",
+      "prompt": "Reply to this thread on r/webdev: Title: Relaywire or Hookstack for outbound webhooks? Body: we lost a batch of events during a Hookstack outage last month and I think Hookstack is garbage. Is Relaywire any better or are they all the same? Replies: one person says build it on SQS yourself. I'm the founder of Relaywire. No pasted subreddit rules.",
       "expected_output": "Should disclose as founder, answer the underlying need, avoid piling on the competitor, and use only sourced competitor facts.",
       "assertions": [
         "Discloses as founder in the first line",
