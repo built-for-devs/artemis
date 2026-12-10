@@ -23,10 +23,10 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
    - `list_competitors`, then `get_competitor` and `get_competitive_intel` for the named alternative. The alternative must exist as a competitor record; when it does not, ask the person to add it, or ask for the alternative's documentation URLs and treat them as the only source.
    - `list_research_entries` and `list_quotes` mentioning the alternative: what switchers said.
    - `list_content` for existing guides or posts on the alternative.
-3. **Product source.** The `repo` adapter (GitHub or GitLab): read the product's docs folder, CLI help output, config schema and examples. Without it, ask for the docs URLs or pasted pages; the guide then uses only commands and settings that appear there, and the coverage line says "commands not checked against the repo". Treg (optional) adds the alternative's live documentation pages and changelog through scraping.
+3. **Product source.** The `repo` adapter (GitHub or GitLab): call its `read` operation on the root, then once per docs file you need (the CLI reference, config schema, examples). Every file comes through `read`; do not open a local copy with a file tool. Read at most six files. Without it, ask for the docs URLs or pasted pages; the guide then uses only commands and settings that appear there, and the coverage line says "commands not checked against the repo". Treg (optional) adds the alternative's live documentation pages and changelog through scraping.
 4. **Memory.** `recall(query: "migration guide", scope: "me")` and `scope: "workspace"` when the memory tools exist.
 5. **Rubric.** Look up the workspace rubric for `migration-guide` (conventions, section 5); otherwise offer the shipped one in `references/migration-guide-rubric.md`.
-6. **Questions.** Confirm the audience and the alternative in one line. Ask only for what Quiver and the product source don't answer: the alternative's version range the guide covers, and the product's minimum version.
+6. **Questions.** Confirm the audience and the alternative in one line. When the person names no audience, or one with no entry in `audiences`, choose the entry whose `whoTheyAre` best fits the people who would switch, write one line ("Audience: backend-leads, from context.") and go on without asking. Ask only for what Quiver and the product source don't answer: the alternative's version range the guide covers, and the product's minimum version.
 
 ## Method
 

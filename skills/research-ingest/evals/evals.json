@@ -25,7 +25,7 @@
         "Triggers on casual phrasing",
         "Confirms the audience from context rather than re-asking",
         "Asks only for what context and the source do not answer",
-        "Asks whether names may be stored before storing any"
+        "Stores no name and says that names stay out until someone says they may be stored"
       ],
       "files": []
     },

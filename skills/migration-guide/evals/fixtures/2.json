@@ -1,0 +1,98 @@
+{
+  "_note": "Same as eval 1, but the repo is not connected, so the guide has to work from what the person gives or say the commands were not checked.",
+  "competitors+": [
+    {
+      "id": "c_dispatchly",
+      "name": "Dispatchly",
+      "homepageUrl": "https://dispatchly.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://dispatchly.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://dispatchly.example/pricing"
+        },
+        {
+          "surface": "docs",
+          "url": "https://dispatchly.example/docs"
+        }
+      ],
+      "lastScanAt": "{{today-9d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Hosted webhook sending with retries",
+      "pricing": "Per endpoint, from $29 a month",
+      "latest": {
+        "capturedAt": "{{today-9d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "low",
+        "score": 5,
+        "changeCount": 0,
+        "changeSummary": "No change",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "docs",
+            "coverage": "full",
+            "extracted": {
+              "export": "Endpoints are exported with `dispatchly export endpoints --json`: id, url, secret_ref, event_types, retry_policy. Event history is exported through the REST API, GET /v1/events?from=&to=, JSON, 90-day retention.",
+              "signing": "HMAC SHA-256 in the X-Dispatchly-Signature header.",
+              "retries": "Up to 8 attempts over 24 hours, exponential backoff. The retry policy can be set per endpoint.",
+              "ordering": "No ordering guarantee between events.",
+              "replay": "Failed events can be retried one at a time from the dashboard; there is no time-window replay."
+            }
+          }
+        ]
+      },
+      "changes": [],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-9d}}T06:00:00.000Z",
+          "score": 5
+        }
+      ]
+    }
+  ],
+  "research+": [
+    {
+      "id": "r_mg_1",
+      "orgId": "org_relaywire",
+      "title": "Interview: backend lead who moved from Dispatchly",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": "a 90-person SaaS",
+      "contactSegment": "backend-leads",
+      "contactStage": "customer",
+      "researchDate": "{{today-30d}}T10:00:00.000Z",
+      "rawNotes": "Moved 14 endpoints from Dispatchly after a customer reported out-of-order events. Took two afternoons. Ran both services side by side for a week. Had to rebuild the retry settings by hand because the policy is fixed here. Permission: anonymous.",
+      "summary": "Left Dispatchly over ordering; moved 14 endpoints in two afternoons.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z",
+      "quotes": [
+        {
+          "id": "r_mg_1_q1",
+          "researchEntryId": "r_mg_1",
+          "quote": "Two events for the same order arrived in the wrong order and we only found out from the customer.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "backend-leads",
+          "isFeatured": false,
+          "createdAt": "{{today-30d}}T10:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "_note": "Dispatchly is the alternative: a competitor record from a recent scan of its docs, a switcher interview, and the product's own docs in the repo. The repo adapter is connected.",
+  "_adapters": [
+    "repo"
+  ],
+  "competitors+": [
+    {
+      "id": "c_dispatchly",
+      "name": "Dispatchly",
+      "homepageUrl": "https://dispatchly.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://dispatchly.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://dispatchly.example/pricing"
+        },
+        {
+          "surface": "docs",
+          "url": "https://dispatchly.example/docs"
+        }
+      ],
+      "lastScanAt": "{{today-9d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Hosted webhook sending with retries",
+      "pricing": "Per endpoint, from $29 a month",
+      "latest": {
+        "capturedAt": "{{today-9d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "low",
+        "score": 5,
+        "changeCount": 0,
+        "changeSummary": "No change",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "docs",
+            "coverage": "full",
+            "extracted": {
+              "export": "Endpoints are exported with `dispatchly export endpoints --json`: id, url, secret_ref, event_types, retry_policy. Event history is exported through the REST API, GET /v1/events?from=&to=, JSON, 90-day retention.",
+              "signing": "HMAC SHA-256 in the X-Dispatchly-Signature header.",
+              "retries": "Up to 8 attempts over 24 hours, exponential backoff. The retry policy can be set per endpoint.",
+              "ordering": "No ordering guarantee between events.",
+              "replay": "Failed events can be retried one at a time from the dashboard; there is no time-window replay."
+            }
+          }
+        ]
+      },
+      "changes": [],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-9d}}T06:00:00.000Z",
+          "score": 5
+        }
+      ]
+    }
+  ],
+  "research+": [
+    {
+      "id": "r_mg_1",
+      "orgId": "org_relaywire",
+      "title": "Interview: backend lead who moved from Dispatchly",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": "a 90-person SaaS",
+      "contactSegment": "backend-leads",
+      "contactStage": "customer",
+      "researchDate": "{{today-30d}}T10:00:00.000Z",
+      "rawNotes": "Moved 14 endpoints from Dispatchly after a customer reported out-of-order events. Took two afternoons. Ran both services side by side for a week. Had to rebuild the retry settings by hand because the policy is fixed here. Permission: anonymous.",
+      "summary": "Left Dispatchly over ordering; moved 14 endpoints in two afternoons.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z",
+      "quotes": [
+        {
+          "id": "r_mg_1_q1",
+          "researchEntryId": "r_mg_1",
+          "quote": "Two events for the same order arrived in the wrong order and we only found out from the customer.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "backend-leads",
+          "isFeatured": false,
+          "createdAt": "{{today-30d}}T10:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "repoFiles": {
+    "README.md": "# Relaywire CLI and docs\n\nRelaywire delivers webhooks for you: every event is stored before the first attempt, retried, ordered per endpoint, and can be replayed.\n\nDocs: docs/cli.md, docs/endpoints.md, docs/signing.md, docs/replay.md, docs/import.md.\n\nMinimum CLI version for everything in these docs: 2.4.0. Check with `relaywire --version`.\n",
+    "docs/cli.md": "# CLI reference\n\n```\nrelaywire login --token $RELAYWIRE_TOKEN\nrelaywire endpoints list\nrelaywire endpoints create --url <url> --events <a,b> --secret-env <VAR>\nrelaywire endpoints pause <endpoint-id>\nrelaywire endpoints resume <endpoint-id>\nrelaywire endpoints delete <endpoint-id>\nrelaywire deliveries list --endpoint <endpoint-id> --status failed\nrelaywire events send --endpoint <endpoint-id> --payload <file.json>\nrelaywire replay --endpoint <endpoint-id> --from <ISO time> --to <ISO time>\nrelaywire export --endpoint <endpoint-id> --out <file.json>\n```\n\n`relaywire export` writes the endpoint's stored events and delivery log as JSON. Events are kept for 30 days on the Team plan and 90 days on Scale.\n",
+    "docs/endpoints.md": "# Endpoints\n\nAn endpoint is a destination URL plus the event types it receives. Each endpoint has its own queue, so ordering is per endpoint: events for one endpoint are delivered in the order they were accepted.\n\nRetry policy: up to 10 attempts over 24 hours, exponential backoff, starting at 30 seconds. The policy is fixed; it cannot be changed per endpoint.\n\nEvent types are called topics in the API and `--events` on the CLI.\n",
+    "docs/signing.md": "# Signing\n\nEvery delivery carries `Relaywire-Signature`, an HMAC SHA-256 of the raw body with the endpoint secret, hex encoded, plus `Relaywire-Timestamp`. Reject deliveries older than five minutes.\n\nSecrets are read from an environment variable at create time with `--secret-env`. They are never printed back.\n",
+    "docs/replay.md": "# Replay\n\n`relaywire replay --endpoint <id> --from <ISO time> --to <ISO time>` re-sends the stored events in that window in their original order. Replayed deliveries carry `Relaywire-Replay: true`.\n\nReplay is limited to the retention window of your plan.\n",
+    "docs/import.md": "# Import\n\n`relaywire endpoints create` takes one endpoint at a time. To create many, loop over a JSON array with your own script; there is no bulk import command and no importer for another vendor's export format.\n\nEvent history from another vendor cannot be imported. Only events sent to Relaywire are stored.\n"
+  }
+}

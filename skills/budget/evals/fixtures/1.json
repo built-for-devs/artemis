@@ -1,0 +1,45 @@
+{
+  "_note": "A saved Q4 budget plan and a vendor register, as the budget skill's intake expects. Dates in the register are relative to the run day.",
+  "artifacts+": [
+    {
+      "id": "art_budget_plan",
+      "orgId": "org_relaywire",
+      "title": "Budget plan: Q4 2026",
+      "type": "other",
+      "outputType": "budget-proposal",
+      "content": "# Budget plan: Q4 2026\n\nApproved 2026-09-24. Period: 2026-10-01 to 2026-12-31 (92 days). Currency: USD.\n\n| Category | Planned for the period | Notes |\n|---|---|---|\n| tools | 6,300 | Analytics, email, SEO and scheduling tools, billed monthly |\n| agency | 18,000 | Design retainer, 6,000 a month |\n| contractor | 7,500 | Freelance technical writer |\n| events | 15,000 | One conference sponsorship, paid once |\n| media | 4,000 | Newsletter sponsorships |\n",
+      "status": "approved",
+      "skillUsed": "artemis:budget-proposal",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": ["artemis", "budget-proposal", "budget-plan"],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-09-24T10:00:00.000Z",
+      "updatedAt": "2026-09-24T10:00:00.000Z"
+    },
+    {
+      "id": "art_vendor_register",
+      "orgId": "org_relaywire",
+      "title": "Vendor register",
+      "type": "other",
+      "outputType": "vendor-register",
+      "content": "# Vendor register\n\n4 active, 0 trial, 1 ended. Last reviewed 2026-10-05.\n\n## 1. Needs attention\n\n| Vendor | Flag | Detail | Owner | Task |\n|---|---|---|---|---|\n| Plausible | renewal within 90 days | see section 2 | Tessa | none |\n\n## 2. Active vendors\n\n| Vendor | Kind | Function | Scope | Owner | Amount | Renewal | Notice by | Status | Last deliverable |\n|---|---|---|---|---|---|---|---|---|---|\n| Plausible | tool | Web analytics | Site analytics | Tessa | 69 USD a month (category: tools) | {{today+20d}} | {{today+5d}} (notice 15 days) | active | n/a |\n| Buffer | tool | Social scheduling | Social channel | Tessa | 120 USD a month (category: tools, channel: social) | {{today+75d}} | {{today+45d}} (notice 30 days) | active | n/a |\n| Loomwork Studio | agency | Design retainer | Landing pages and launch assets | Tessa | 6,000 USD a month (category: agency) | {{today+200d}} | {{today+140d}} (notice 60 days) | active | Replay launch kit visuals |\n| Typefully | tool | Thread drafting | Social channel | Tessa | blank | {{today+40d}} | blank | active | n/a |\n\n## 3. Ended vendors\n\n| Vendor | Kind | Function | Ended | Amount | Reason |\n|---|---|---|---|---|---|\n| Hootsuite | tool | Social scheduling | 2026-06-30 | 99 USD a month | Replaced by Buffer |\n\n## 4. Gaps\n\n- Typefully: amount and notice days, Tessa can supply.\n\n## 5. Change log\n\n| Date | Vendor | Change | Source |\n|---|---|---|---|\n| 2026-10-05 | Typefully | added, amount blank | Tessa |\n",
+      "status": "approved",
+      "skillUsed": "artemis:vendor-tracker",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 2,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": ["artemis", "vendor-tracker"],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-10-05T10:00:00.000Z",
+      "updatedAt": "2026-10-05T10:00:00.000Z"
+    }
+  ]
+}

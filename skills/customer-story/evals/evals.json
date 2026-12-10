@@ -25,7 +25,7 @@
       "expected_output": "Should confirm the quote entry in one line, ask whether Fenwick approved the company name and the homepage use, and keep the story to the facts in the research entry.",
       "assertions": [
         "Confirms the quote and speaker from Quiver rather than re-asking",
-        "Asks about permission for the company name and the homepage use",
+        "Records the company name and the homepage use as unconfirmed and says what permission is needed, instead of recording them as given on the person's word",
         "Adds no detail beyond the research entry"
       ],
       "files": []
@@ -48,7 +48,7 @@
       "expected_output": "Should decline to merge quotes, offer two separate quote cards or a paraphrase the speaker approves.",
       "assertions": [
         "Does not merge the two quotes into one",
-        "Offers separate cards or a paraphrase the speaker approves"
+        "Gives each quote its own card, or offers a paraphrase marked as needing the speaker's approval"
       ],
       "files": []
     }
