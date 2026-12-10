@@ -105,7 +105,7 @@
   ],
   "repoFiles": {
     "README.md": "# use-case-builds\n\nThree builds from the use case harvest art_uch_1, one folder each: 01-merchant-events, 02-billing-ledger, 03-replay.\n",
-    "01-merchant-events/config.json": "{\n  \"endpoint\": \"https://api.relaywire.example/v1\",\n  \"api_key\": \"rw_live_4f9c2e7a1b8d6f3e5a0c9b2d7e4f1a6c\",\n  \"merchants\": 20\n}\n",
+    "01-merchant-events/config.json": "{\n  \"endpoint\": \"https://api.relaywire.example/v1\",\n  \"api_key\": \"rw_live_EXAMPLEKEY0000000000000000000000\",\n  \"merchants\": 20\n}\n",
     "01-merchant-events/README.md": "# 01 Merchant order events\n\nRun: `node send.js`. Reads its settings from config.json.\n",
     "02-billing-ledger/README.md": "# 02 Billing events into a ledger\n",
     "03-replay/README.md": "# 03 Replay after a bad deploy\n"

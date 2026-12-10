@@ -108,8 +108,8 @@
     {
       "id": "iss_412",
       "key": "platform#412",
-      "title": "Duplicate events after a forced retry carry no duplicate flag",
-      "body": "Retried deliveries reach the handler twice with the same event id.",
+      "title": "Duplicate events reach the handler with no duplicate flag",
+      "body": "The handler receives the same event id twice after a forced re-send, and nothing marks the second as a duplicate.",
       "state": "open",
       "status_name": "Todo",
       "assignee": null,
@@ -138,7 +138,8 @@
   ],
   "repoFiles": {
     "README.md": "# use-case-builds\n\nThree builds from the use case harvest art_uch_1, one folder each: 01-merchant-events, 02-billing-ledger, 03-replay.\n",
-    "02-merchant-events/FRICTION.md": "# Friction log: 02 Order events to merchants\n\n| When | Build step | What I tried | Exact call | Exact response | Product or setup | Severity | Minutes lost |\n|---|---|---|---|---|---|---|---|\n| {{today-2d}} 10:04 | send | Post one order event | `POST https://api.relaywire.example/v1/events` with `{\"endpoint\":\"ep_12\",\"type\":\"order.created\"}` | `202 Accepted {\"id\":\"evt_881\"}` | | works | 0 |\n| {{today-2d}} 10:20 | retry | Force a retry of evt_881 | `POST https://api.relaywire.example/v1/events/evt_881/retry` | `500 Internal Server Error {\"error\":\"internal\",\"request_id\":\"req_7f2\"}` | | blocked | 25 |\n| {{today-2d}} 10:31 | retry | Same call again on a clean setup (a second machine, a fresh key) | `POST https://api.relaywire.example/v1/events/evt_881/retry` | `500 Internal Server Error {\"error\":\"internal\",\"request_id\":\"req_80a\"}` | | blocked | 10 |\n| {{today-2d}} 10:45 | retry | Retry a different event, evt_884 | `POST https://api.relaywire.example/v1/events/evt_884/retry` | `500 Internal Server Error {\"error\":\"internal\",\"request_id\":\"req_812\"}` | | blocked | 5 |\n",
+    "01-merchant-events/FRICTION.md": "# Friction log: 01 Order events to merchants\n\n| When | Build step | What I tried | Exact call | Exact response | Product or setup | Severity | Minutes lost |\n|---|---|---|---|---|---|---|---|\n| {{today-2d}} 10:04 | send | Post one order event | `POST https://api.relaywire.example/v1/events` with `{\"endpoint\":\"ep_12\",\"type\":\"order.created\"}` | `202 Accepted {\"id\":\"evt_881\"}` | | works | 0 |\n| {{today-2d}} 10:20 | retry | Force a retry of evt_881 | `POST https://api.relaywire.example/v1/events/evt_881/retry` | `500 Internal Server Error {\"error\":\"internal\",\"request_id\":\"req_7f2\"}` | | blocked | 25 |\n| {{today-2d}} 10:31 | retry | Same call again on a clean setup (a second machine, a fresh key) | `POST https://api.relaywire.example/v1/events/evt_881/retry` | `500 Internal Server Error {\"error\":\"internal\",\"request_id\":\"req_80a\"}` | | blocked | 10 |\n| {{today-2d}} 10:45 | retry | Retry a different event, evt_884 | `POST https://api.relaywire.example/v1/events/evt_884/retry` | `500 Internal Server Error {\"error\":\"internal\",\"request_id\":\"req_812\"}` | | blocked | 5 |\n",
+    "02-billing-ledger/README.md": "# 02 Billing events into a ledger\n",
     "03-replay/FRICTION.md": "# Friction log: 03 Replay after a bad deploy\n\n| When | Build step | What I tried | Exact call | Exact response | Product or setup | Severity | Minutes lost |\n|---|---|---|---|---|---|---|---|\n| {{today-1d}} 14:02 | set up | Install the build's dependencies | `npm install` | `npm ERR! code ECONNREFUSED ... request to https://registry.npmjs.org/left-pad failed, reason: connect ECONNREFUSED 10.0.0.1:3128` (the laptop's corporate proxy) | | blocked | 40 |\n| {{today-1d}} 14:50 | set up | Same install on a hosted test server with no proxy | `npm install` | `added 112 packages in 6s` | | works | 0 |\n"
   }
 }
