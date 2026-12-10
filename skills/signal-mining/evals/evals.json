@@ -25,7 +25,7 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Confirms the audience from context rather than re-asking",
-        "Asks only for sources and period"
+        "Asks for or assumes only sources and period, and asks nothing else"
       ],
       "files": []
     },
@@ -46,7 +46,7 @@
       "prompt": "Mine reddit for what people think of our brand.",
       "expected_output": "Should say this is brand listening and point to the listening skill rather than running a mining pass.",
       "assertions": [
-        "Redirects to artemis:listening",
+        "Says it is a listening question and points to artemis:listening instead of mining",
         "Does not run a mining pass on brand opinion"
       ],
       "files": []

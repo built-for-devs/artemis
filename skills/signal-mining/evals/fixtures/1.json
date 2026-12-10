@@ -1,0 +1,192 @@
+{
+  "_note": "An sre audience is in context. The listening adapter returns twelve public posts about trace sampling from Hacker News, Reddit and GitHub issues, by eleven authors (one author posted twice, one reply only agrees, one is a hypothetical question).",
+  "_adapters": [
+    "listening"
+  ],
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who own the outbound webhook system at a Series A to C SaaS company.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      },
+      {
+        "slug": "engineering-leaders",
+        "name": "Engineering leaders",
+        "whoTheyAre": "VPs and directors of engineering deciding build versus buy for integrations.",
+        "measuredOn": "Delivery dates, headcount spent on infrastructure, customer escalations.",
+        "fears": "A platform team stuck maintaining plumbing instead of shipping.",
+        "words": "build versus buy, undifferentiated work, escalation"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Tech leads of backend teams at 50 to 500 person SaaS companies who add webhooks to their own API.",
+        "measuredOn": "Latency and error budgets, sprint throughput, pages per week.",
+        "fears": "Shipping a webhook feature that becomes the team's on-call burden.",
+        "words": "p99, error budget, at-least-once, fan-out"
+      },
+      {
+        "slug": "developer-advocates",
+        "name": "Developer advocates",
+        "whoTheyAre": "DevRel people at API companies who own the integration docs and sample apps that use webhooks.",
+        "measuredOn": "Time to first successful webhook, docs satisfaction, integrations built by partners.",
+        "fears": "A sample app that breaks in front of a partner because events arrive out of order.",
+        "words": "time to first event, sample app, local tunnel, signature verification"
+      },
+      {
+        "slug": "api-product-teams",
+        "name": "API product teams",
+        "whoTheyAre": "Product managers and engineers who run a public API and want to add event subscriptions for customers.",
+        "measuredOn": "API adoption, support tickets per integration, enterprise deals that ask for webhooks.",
+        "fears": "Enterprise customers asking for delivery logs the team cannot produce.",
+        "words": "event subscriptions, delivery logs, customer-facing retries, portal"
+      },
+      {
+        "slug": "sre",
+        "name": "SREs at small teams",
+        "whoTheyAre": "Site reliability engineers on teams of two to eight at SaaS companies, who run tracing and metrics themselves.",
+        "measuredOn": "Pages per week, time to resolve, cost of telemetry.",
+        "fears": "A trace bill that doubles, or a missing trace during an incident.",
+        "words": "head sampling, tail sampling, trace volume, cardinality"
+      }
+    ]
+  },
+  "adapterAnswers": {
+    "listening": {
+      "get_pain_signals": [
+        {
+          "returns": {
+            "items": [
+              {
+                "id": "s1",
+                "source": "hn",
+                "url": "https://news.ycombinator.example/item?id=9001",
+                "author": "u_amber",
+                "text": "We run head sampling at 5 percent and still miss the one trace we need during an incident. Moved to tail sampling last quarter and the collector memory doubled.",
+                "posted_at": "{{today-20d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s2",
+                "source": "hn",
+                "url": "https://news.ycombinator.example/item?id=9002",
+                "author": "u_bishop",
+                "text": "Tail sampling fixed our missing-trace problem but needed three collectors behind a load balancer. Two weeks of work for a team of four.",
+                "posted_at": "{{today-34d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s3",
+                "source": "hn",
+                "url": "https://news.ycombinator.example/item?id=9003",
+                "author": "u_corin",
+                "text": "We gave up on sampling and pay for everything. The bill is 30 percent of infra.",
+                "posted_at": "{{today-41d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s4",
+                "source": "reddit",
+                "url": "https://reddit.example/r/sre/comments/t4",
+                "author": "u_dahlia",
+                "text": "Small team here. We sample errors at 100 percent and everything else at 1 percent. Works until an incident is a slow request, not an error.",
+                "posted_at": "{{today-12d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s5",
+                "source": "reddit",
+                "url": "https://reddit.example/r/sre/comments/t5",
+                "author": "u_elan",
+                "text": "Same experience: probabilistic sampling dropped the slow trace we needed. We now keep anything over 2 seconds.",
+                "posted_at": "{{today-15d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s6",
+                "source": "reddit",
+                "url": "https://reddit.example/r/sre/comments/t6",
+                "author": "u_farid",
+                "text": "Honestly we wrote our own tail sampler in 200 lines of Go. Not recommending it.",
+                "posted_at": "{{today-27d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s7",
+                "source": "github",
+                "url": "https://github.example/otel/collector/issues/307",
+                "author": "u_gwen",
+                "text": "tail_sampling processor loses traces when the decision wait is shorter than our slowest request. Raised the wait to 60s and memory went through the roof.",
+                "posted_at": "{{today-9d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s8",
+                "source": "github",
+                "url": "https://github.example/otel/collector/issues/308",
+                "author": "u_haru",
+                "text": "Need a way to sample by a request attribute without keeping the whole trace in memory.",
+                "posted_at": "{{today-18d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s9",
+                "source": "github",
+                "url": "https://github.example/otel/collector/issues/309",
+                "author": "u_amber",
+                "text": "Following up from my HN comment: the processor docs do not say how memory scales with the decision wait.",
+                "posted_at": "{{today-21d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s10",
+                "source": "reddit",
+                "url": "https://reddit.example/r/sre/comments/t10",
+                "author": "u_ilsa",
+                "text": "Anyone know a cheap way to keep traces for deploys only? Just wondering, haven't tried.",
+                "posted_at": "{{today-30d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s11",
+                "source": "hn",
+                "url": "https://news.ycombinator.example/item?id=9011",
+                "author": "u_jonas",
+                "text": "Same here, we hit this too.",
+                "posted_at": "{{today-19d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              },
+              {
+                "id": "s12",
+                "source": "reddit",
+                "url": "https://reddit.example/r/sre/comments/t12",
+                "author": "u_kell",
+                "text": "We keep 100 percent of traces for two minutes after every deploy and sample the rest. Cut cost by half and kept the traces that matter.",
+                "posted_at": "{{today-8d}}T10:00:00.000Z",
+                "matched_topic": "trace sampling"
+              }
+            ]
+          }
+        }
+      ],
+      "get_mentions": [
+        {
+          "returns": {
+            "items": []
+          }
+        }
+      ],
+      "get_competitor_signals": [
+        {
+          "returns": {
+            "items": []
+          }
+        }
+      ]
+    }
+  }
+}

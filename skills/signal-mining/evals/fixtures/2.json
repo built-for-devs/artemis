@@ -1,0 +1,59 @@
+{
+  "_note": "The listening adapter returns three public posts about webhook replay, from three authors on three sources.",
+  "_adapters": [
+    "listening"
+  ],
+  "adapterAnswers": {
+    "listening": {
+      "get_pain_signals": [
+        {
+          "returns": {
+            "items": [
+              {
+                "id": "w1",
+                "source": "reddit",
+                "url": "https://reddit.example/r/webhooks/comments/w1",
+                "author": "u_mara",
+                "text": "We replay failed webhooks by hand from our own logs every time an outage hits. It takes an afternoon and we still miss some.",
+                "posted_at": "{{today-14d}}T10:00:00.000Z",
+                "matched_topic": "webhook replay"
+              },
+              {
+                "id": "w2",
+                "source": "hn",
+                "url": "https://news.ycombinator.example/item?id=9101",
+                "author": "u_nils",
+                "text": "Built our own replay queue on SQS after losing events. Works, but nobody owns it.",
+                "posted_at": "{{today-22d}}T10:00:00.000Z",
+                "matched_topic": "webhook replay"
+              },
+              {
+                "id": "w3",
+                "source": "github",
+                "url": "https://github.example/hookstack/sdk/issues/88",
+                "author": "u_olga",
+                "text": "No way to replay a delivery window after our consumer was down for an hour. We had to export and re-post events manually.",
+                "posted_at": "{{today-10d}}T10:00:00.000Z",
+                "matched_topic": "webhook replay"
+              }
+            ]
+          }
+        }
+      ],
+      "get_mentions": [
+        {
+          "returns": {
+            "items": []
+          }
+        }
+      ],
+      "get_competitor_signals": [
+        {
+          "returns": {
+            "items": []
+          }
+        }
+      ]
+    }
+  }
+}
