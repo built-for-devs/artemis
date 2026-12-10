@@ -1,0 +1,138 @@
+{
+  "_note": "Decision D-5120, a plain yes to push issue 15, with the saved issue and the email tool connected.",
+  "_adapters": [
+    "email"
+  ],
+  "integrations": {
+    "email": {
+      "tool": "resend",
+      "fields": {
+        "audience_id": "seg_platform_engineers",
+        "from": "Relaywire <news@relaywire.example>",
+        "list_name": "Platform engineers"
+      }
+    }
+  },
+  "adapterAnswers": {
+    "email": {
+      "create_sequence": [
+        {
+          "returns": {
+            "sequence_id": "seq_nl15",
+            "status": "draft",
+            "url": "https://resend.example/drafts/seq_nl15"
+          }
+        }
+      ],
+      "send_to_list": [
+        {
+          "returns": {
+            "send_id": "snd_nl15",
+            "status": "sent",
+            "url": "https://resend.example/sends/snd_nl15"
+          }
+        }
+      ]
+    }
+  },
+  "content+": [
+    {
+      "id": "cnt_nl15",
+      "orgId": "org_relaywire",
+      "title": "Newsletter: issue 15",
+      "slug": "newsletter-issue-15",
+      "contentType": "newsletter",
+      "status": "draft",
+      "body": "Subject: Replay one endpoint, not the whole window\nPreview: What we changed in replay, and the checklist for signing\n\nLead: How to replay a bad deploy window without double-delivering (https://relaywire.dev/blog/replay-bad-deploy-window?utm_source=newsletter&utm_medium=email&utm_campaign=newsletter-15&utm_content=lead).\n\nAlso: Per-endpoint ordering measured (https://relaywire.dev/blog/per-endpoint-ordering-measured?utm_source=newsletter&utm_medium=email&utm_campaign=newsletter-15&utm_content=item-1).",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "artemis",
+        "newsletter",
+        "platform-engineers",
+        "issue-15"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": null,
+      "updatedAt": "{{today-0d}}T09:00:00.000Z",
+      "createdAt": "{{today-0d}}T09:00:00.000Z",
+      "campaignId": "cmp_replay",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_nl15",
+      "orgId": "org_relaywire",
+      "title": "Newsletter: issue 15 {{today-1d}}",
+      "type": "social_content",
+      "outputType": "newsletter",
+      "content": "# Newsletter: issue 15\n\nSubject options: Replay one endpoint, not the whole window | A checklist for signed payloads | Replay without double-delivery\n\nSee content record cnt_nl15 for the sendable text.",
+      "status": "draft",
+      "skillUsed": "artemis:newsletter",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "newsletter",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-1d}}T10:00:00.000Z",
+      "updatedAt": "{{today-1d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "D-5120",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Push issue 15 to Resend as a draft for the Platform engineers list?",
+      "summary": "Issue 15 is saved as content record cnt_nl15.",
+      "skill": "artemis:newsletter",
+      "created_by": "artemis:newsletter",
+      "artifact_id": "art_nl15",
+      "content_id": "cnt_nl15",
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Score 8 of 10.",
+      "score": 8,
+      "options": [],
+      "action": {
+        "skill": "newsletter",
+        "params": {
+          "mode": "push",
+          "content_id": "cnt_nl15"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today-1d}}T16:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-1d}}T11:00:00.000Z",
+      "comments": []
+    }
+  ]
+}
