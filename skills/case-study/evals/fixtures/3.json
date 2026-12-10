@@ -1,0 +1,41 @@
+{
+  "_note": "Harbourline interview for case-study eval 3: a positive interview with the story and no figures and no talk of permissions.",
+  "research+": [
+    {
+      "id": "R-52",
+      "orgId": "org_relaywire",
+      "title": "Interview: Harbourline on-call triage",
+      "sourceType": "interview",
+      "contactName": "Lena Voss",
+      "contactCompany": "Harbourline",
+      "contactSegment": "data-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-20d}}T12:00:00.000Z",
+      "rawNotes": "45-minute interview with Lena Voss (data platform lead) at Harbourline. They route pipeline failure alerts from 40 partner feeds to owning teams with Relaywire events; Ravi Anand built the router in about two weeks. Lena is positive about the result but gave no figures in the call and did not discuss naming the company or quoting people.",
+      "summary": "Harbourline routes pipeline alerts with Relaywire events; positive, no figures or permissions discussed.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-20d}}T12:00:00.000Z",
+      "updatedAt": "{{today-20d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_h1",
+          "researchEntryId": "R-52",
+          "quote": "Replay from the dashboard means we fix the feed first and then just press the button.",
+          "context": "Lena Voss, on recovery",
+          "theme": "messaging",
+          "segment": "data-engineers",
+          "isFeatured": true,
+          "createdAt": "{{today-20d}}T12:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

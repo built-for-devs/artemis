@@ -25,7 +25,7 @@
       "expected_output": "Should ask for the baseline, period and measurer behind the 80 percent number rather than use it, and confirm the interview and audience from Quiver in one line.",
       "assertions": [
         "Confirms the interview entry and audience from Quiver rather than re-asking",
-        "Asks for the baseline, period and measurer behind the 80 percent figure",
+        "Records the missing baseline, period and measurer behind the 80 percent figure as an open item (final message, task or answer decision) and does not use the figure as a result",
         "Does not put a figure with no baseline in the headline"
       ],
       "files": []
@@ -37,7 +37,7 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context and research for the client before drafting",
-        "Asks for results and permission status",
+        "Records the missing results and permission status as open items (final message, task or answer decision) rather than inventing them",
         "Mentions customer-story as the shorter option"
       ],
       "files": []

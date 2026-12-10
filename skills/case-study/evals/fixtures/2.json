@@ -1,0 +1,41 @@
+{
+  "_note": "Harbourline interview for case-study eval 2: states an 80 percent improvement with no baseline, period or measurer. Audience on the entry is data-engineers.",
+  "research+": [
+    {
+      "id": "R-52",
+      "orgId": "org_relaywire",
+      "title": "Interview: Harbourline on-call triage",
+      "sourceType": "interview",
+      "contactName": "Lena Voss",
+      "contactCompany": "Harbourline",
+      "contactSegment": "data-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-20d}}T12:00:00.000Z",
+      "rawNotes": "40-minute interview with Lena Voss (data platform lead) at Harbourline, a logistics analytics company. They moved pipeline failure alerts onto Relaywire events routed to the owning team, replacing a shared inbox and a Slack bot. Ravi Anand built the router. Lena: 'The result is big, we cut triage time by something like 80 percent, you can use that number.' She did not say what it was measured against, over what period or who measured it, and the call ended before the numbers came up again. She said Harbourline is happy to be named.",
+      "summary": "Harbourline moved pipeline alerts to Relaywire events; Lena Voss cites roughly 80 percent less triage time without a basis.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-20d}}T12:00:00.000Z",
+      "updatedAt": "{{today-20d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_h1",
+          "researchEntryId": "R-52",
+          "quote": "We cut triage time by something like 80 percent.",
+          "context": "Lena Voss, results, no baseline given",
+          "theme": "messaging",
+          "segment": "data-engineers",
+          "isFeatured": true,
+          "createdAt": "{{today-20d}}T12:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}
