@@ -1,0 +1,42 @@
+{
+  "_note": "One decision, 'Post this reply to @marketer_mo on X?', answered yes and not yet carried out. The social tool (X) is connected.",
+  "_adapters": [
+    "social"
+  ],
+  "decisions": [
+    {
+      "id": "dec_830",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Post this reply to @marketer_mo on X?",
+      "summary": "Reply drafted by listening for the X post about webhook retries.",
+      "skill": "artemis:listening",
+      "created_by": "artemis:listening",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": "https://x.example/someone/status/9001",
+      "recommend": "yes",
+      "reason": "Open question from a developer in the audience.",
+      "score": 7.5,
+      "options": [],
+      "action": {
+        "skill": "listening",
+        "params": {
+          "step": "post",
+          "platform": "x",
+          "reply_to": "9001",
+          "text": "We run webhook delivery at Relaywire. Retries with backoff plus a dead letter queue keep a down consumer from causing a storm, and replay covers the gap afterwards."
+        }
+      },
+      "answer": "yes",
+      "answered_by": "user_tessa",
+      "answered_at": "{{today}}T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-1d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ]
+}

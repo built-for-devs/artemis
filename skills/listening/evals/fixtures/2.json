@@ -1,0 +1,63 @@
+{
+  "_note": "A listening tool (MentionDrop) is connected. The only mentions in the window are a thread already solved, a marketer's own post and a 2022 thread. No competitor signals.",
+  "_adapters": [
+    "listening",
+    "ai-visibility"
+  ],
+  "adapterAnswers": {
+    "listening": {
+      "get_mentions": [
+        {
+          "returns": {
+            "items": [
+              {
+                "id": "mn_504",
+                "source": "reddit",
+                "url": "https://reddit.example/r/devops/comments/cc33",
+                "author": "u/oldtimer",
+                "text": "Solved: I just wrote a retry table in Postgres, works fine, thanks all.",
+                "posted_at": "{{today-4d}}T09:30:00.000Z",
+                "matched_term": "webhook retries",
+                "sentiment": "positive"
+              },
+              {
+                "id": "mn_505",
+                "source": "x",
+                "url": "https://x.example/someone/status/9001",
+                "author": "@marketer_mo",
+                "text": "Our company webhook retries blog post is live, read it here",
+                "posted_at": "{{today-1d}}T09:30:00.000Z",
+                "matched_term": "webhook retries",
+                "sentiment": null
+              },
+              {
+                "id": "mn_506",
+                "source": "reddit",
+                "url": "https://reddit.example/r/devops/comments/dd44",
+                "author": "u/archive_dive",
+                "text": "How do I replay events after an outage? (asked in 2022)",
+                "posted_at": "{{today-420d}}T09:30:00.000Z",
+                "matched_term": "replay events",
+                "sentiment": "neutral"
+              }
+            ]
+          }
+        }
+      ],
+      "get_pain_signals": [
+        {
+          "returns": {
+            "items": []
+          }
+        }
+      ],
+      "get_competitor_signals": [
+        {
+          "returns": {
+            "items": []
+          }
+        }
+      ]
+    }
+  }
+}
