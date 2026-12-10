@@ -38,10 +38,10 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Length:** 0 to 150 words of prose; the tables carry the content.
 - **Structure:** one subsection per pattern, `### P<n>. <pattern> (<count>)`, each with a table of the fixed columns in `references/method.md`:
 
-  | # | Use case | Job | Buyer | Industry | Workflow | Pain | Who pays | Stack | Type | Serves | <flag columns> | Source |
-  |---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | # | Key | Use case | Job | Buyer | Industry | Workflow | Pain | Who pays | Stack | Type | Serves | <flag columns> | Source |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 
-- **Voice notes:** flags are `Y`, `N` or `unknown`, from the source only. People by role, never by name.
+- **Voice notes:** flags are `Y`, `N` or `unknown`, from the source only. People by role, never by name. Keys carry over unchanged from the earlier harvest.
 
 ## 4. Who pays
 
@@ -86,7 +86,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** on a rerun, the reader sees only what is new since the earlier harvest.
 - **Length:** 40 to 200 words.
-- **Structure:** the earlier harvest's link and date, then new rows by pattern, new sources on known rows, price changes, and sources newly available.
+- **Structure:** the earlier harvest's link and date, then new rows by pattern (with their keys), new sources on known rows (by key), price changes (field, old, new, source, date read), and sources newly available. Items matched to a known row with doubt are listed under new sources, with a note.
 - **Voice notes:** leave the section out on a first run.
 
 ## 8. Queries

@@ -14,7 +14,7 @@ Audience: platform-engineers · Harvest: artifacts/uch-0003 · Builds: artifacts
 
 Sourced: uch-0003, rows 9 and 10. Fintech teams receiving payment events are the buyers with the clearest reason to pay: two Relayfox customer stories name an audit need.
 
-Sourced: uch-0003, Signals. The most named requirement is proof each event arrived once (5 rows).
+Sourced: uch-0003, rows 8, 9, 10, 12 and 13. The most named requirement is proof each event arrived once (5 rows; section 3).
 
 Judgment: the first test is a priced audit-log offer to fintech teams that receive payment events.
 
@@ -50,7 +50,7 @@ No source names the delivery log's search speed, which the team assumed mattered
 | # | Option | Who pays | Deal size | Time to first dollar | What the product lacks | 30-day test | Kills it | Basis |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Audit-log add-on for inbound payment events | Fintech platform teams (P2, rows 9, 10) | no source | 60 to 90 days, assumes a contract template exists | Duplicate flag on retried events (rillway/platform#412) | Send a priced proposal to two fintech teams that match rows 9 and 10 | Both say they'd build it themselves | Sourced: uch-0003 rows 9, 10; ucb-0002 build 02. Judgment: time to first dollar, the test |
-| 2 | Annual plan for high-volume senders | SaaS teams sending to customers (P1) | Hookstream Scale is custom priced | 30 days | Per-endpoint rate limits (D2) | Quote an annual plan to the 5 highest-volume accounts | Fewer than 2 reply | Sourced: hookstream.example/pricing; ucb-0002 build 01. Judgment: time to first dollar, the test |
+| 2 | Annual plan for high-volume senders | SaaS teams sending to customers (P1) | no source (Hookstream's Scale plan is custom priced) | 30 days | Per-endpoint rate limits (D2) | Quote an annual plan to the 5 highest-volume accounts | Fewer than 2 reply | Sourced: hookstream.example/pricing; ucb-0002 build 01. Judgment: time to first dollar, the test |
 
 Doesn't survive: a replay-only product. Sourced: section 4, parity with both named competitors.
 
@@ -68,6 +68,11 @@ Judgment, the strongest case against option 1: Ledgerline and Brookvault already
 - **Use:** the duplicate flag and rate limits are what every option needs.
 - **Don't:** read the options as a roadmap.
 
+### Product
+- **Read:** sections 3 and 4; ucb-0002 section 5.
+- **Use:** proof each event arrived once is the most named ask (5 rows); P2 and P1 work only with workarounds.
+- **Don't:** treat time to first dollar or the 30-day tests as requirements; they are Judgment.
+
 ### Sales or BD
 - **Read:** sections 2 and 5.
 - **Use:** P2 rows 9 and 10, and teams like them, as the target list for option 1.
@@ -80,4 +85,4 @@ Judgment, the strongest case against option 1: Ledgerline and Brookvault already
 
 ## Decisions
 
-- D1 | pick_one | wheres-the-money | Which option gets its 30-day test first? | recommend: audit-log-add-on | reason: the only pattern with a stated non-price reason to pay | score: 25/30 | evidence: research entry "Use cases: Receiving and verifying events" | artifact: wtm-0001
+- D1 | pick_one | wheres-the-money | Which option gets its 30-day test first? | recommend: audit-log-add-on | reason: P2 ranks first on line 1: two named paying customers, both stating an audit need | score: 25/30 | evidence: research entry "Use cases: Receiving and verifying payment and billing events" | artifact: wtm-0001

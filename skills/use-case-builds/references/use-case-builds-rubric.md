@@ -73,10 +73,10 @@ Score each dimension 0 to 5 from the build log and its linked files alone. Add u
 **What's scored:** whether keys stayed out of the code and the hosted product was tested as the audience would use it.
 
 **Score guide:**
-- 0 = a key in a file or commit
+- 0 = a key in a file or commit, or a found key not rotated
 - 2 = no key found, scan not run
-- 4 = scan run on the tree only
-- 5 = scan run on the tree and history, raw and encoded, zero hits; every fallback to a local stand-in logged
+- 4 = scan run on the tree only, or known values only with no pattern scan
+- 5 = known values (raw and encoded) and a pattern scan run on the tree and history, zero hits; any found key rotated and history rewritten only on a yes; every fallback to a local stand-in logged
 
 **Maps to:** Cross-cutting.
 

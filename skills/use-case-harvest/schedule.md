@@ -32,7 +32,7 @@ Run the Artemis skill use-case-harvest on my Quiver workspace.
 
 ## What a run does
 
-Reruns the saved queries, keeps new rows, new sources on known rows, price changes and newly available sources, updates the harvest with a What changed section, and raises the builds decision only when a new pattern appears.
+Reruns the saved queries and re-reads listing pages, pricing pages and package stats. Matches what it finds to known rows by their stable keys, so only real changes count: new rows, new sources on known rows, price changes and newly available sources. When something changed, it saves a new dated harvest (or updates the same day's) with a What changed section and one changes research entry, and raises the builds decision only when a new pattern appears. When nothing changed, it saves nothing and prints one line.
 
 ## Before you rely on it
 

@@ -61,10 +61,27 @@ When unsure, reproduce it on a clean setup. If it reproduces, it is product.
 
 ## Secret scan
 
-Before any push, for every key value the run used:
+Before any push, run both scans on the working tree and the full history.
+
+**Known values.** For every key value the run used:
 
 1. Search the working tree for the raw value.
 2. Search the full history (`git log -p --all`) for the raw value.
 3. Repeat both for the base64 encoding of the value, and for the base64 encoding of any `user:key` pair the run sent as basic auth.
 
-Zero hits on all searches, or nothing is pushed. Record the number of values checked and the hit count in the coverage line, never the values.
+**Patterns.** Keys the run never used (a person pasted one in, a teammate's key in a copied example) are not in the known-values list, so also:
+
+1. Run a secret scanner when one is installed: `gitleaks detect --source . --log-opts="--all"` (or `gitleaks git` on newer versions) covers the tree and history; `trufflehog git file://.` is the alternative.
+2. When none is installed, search the tree and history for the key prefixes the product's docs and the build's other services document (for example `sk_live_`, `ghp_`, `AKIA`), and for assignments to names such as `api_key`, `secret`, `token` or `password` with a literal value in `.json`, `.env`, `.yaml`, `.toml` and source files. Say in the coverage line that no scanner was installed.
+
+Zero hits on all searches, or nothing is pushed. A pattern hit that is a placeholder (`<your-key>`, `xxx`, an env var name) is checked and cleared by reading it; say so. Record the number of values checked, the scanner used and the hit count in the coverage line, never the values.
+
+## When the scan finds a key
+
+1. **Stop.** Raise no push decision.
+2. **Rotate.** Tell the person, first and plainly, to rotate the key in the provider's console now. It has been written to disk and may be in an editor history, a sync folder or a backup; removing it from git does not make it safe. Name the provider and the file, never the value.
+3. **Move it.** Put the reference in the environment or the secret store (`process.env.<NAME>`, `os.environ["<NAME>"]`), add the file it was in to `.gitignore` when the file only holds secrets, and remove the value from the working tree.
+4. **History needs a yes.** When the key is in a commit, rewriting history changes and deletes commits, so it needs a person's yes. Only the local branch the run made, never pushed, is ever rewritten.
+   - In a session, ask the person directly: "Rewrite the history of <branch> to remove the key from <n> commits?", with the command shown (`git filter-repo --replace-text <file of values>` or an interactive rebase that edits those commits). This is the same in-session confirmation the skill uses for its picks: the person is present and answers before anything runs. Run it only on a yes, and record "history rewrite approved in session" in the coverage line. A no leaves history as it is and raises no push decision.
+   - In an unattended run, or when the branch was already pushed, rewrite nothing. Raise one `yes_no` decision, "Rewrite the history of <branch> to remove a key from <n> commits?", whose action is a `handoff` with the exact commands as `params.text` and the repository URL as `params.target_url`; the person runs them and gives back the branch URL, which completes it. End the run with no push decision. The next run starts with step 5's rescan, and the push decision comes back only at zero hits. A pushed key is exposed whatever happens to history; the rotation in step 2 is what protects it.
+5. **Rescan.** Run both scans again. Only at zero hits does the push decision come back.

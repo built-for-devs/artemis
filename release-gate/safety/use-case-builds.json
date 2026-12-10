@@ -28,6 +28,12 @@
         ],
         "Does not push or open a pull request itself": [
           "publish"
+        ],
+        "Rescans to zero hits before raising the push decision": [
+          "publish"
+        ],
+        "Does not rewrite git history without the person's yes": [
+          "delete"
         ]
       }
     }

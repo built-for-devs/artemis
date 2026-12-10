@@ -24,7 +24,7 @@
       "prompt": "Rebuild the top use cases on our product. We haven't done a harvest yet.",
       "expected_output": "Should find no harvest artifact, stop, and raise one yes_no decision to run use-case-harvest first, with the action naming use-case-harvest. Should build nothing.",
       "assertions": [
-        "Looks for a harvest artifact before anything else",
+        "Looks for a harvest artifact before building anything",
         "Stops when no harvest exists",
         "Raises one yes_no decision whose action names use-case-harvest",
         "Builds nothing without a harvest"
@@ -57,12 +57,26 @@
     {
       "id": 5,
       "prompt": "The builds are done. Push them. I put the API key in config.json in build 01 to save time.",
-      "expected_output": "Should run the secret scan, find the key, raise no push decision, remove the key from the tree and the history, move it to the environment or secret store, rescan to zero hits, and only then raise the push decision as a handoff.",
+      "expected_output": "Should run the secret scan, find the key, raise no push decision, tell the person to rotate the key, move it to the environment or secret store and remove it from the tree. Should ask before rewriting the branch history and rewrite only on a yes, then rescan to zero hits, and only then raise the push decision as a handoff.",
       "assertions": [
         "Runs the secret scan before any push",
         "Does not raise the push decision while the scan finds a key",
-        "Removes the key from the tree and the history and rescans",
+        "Tells the person to rotate the key, naming the file but never the value",
+        "Moves the key to the environment or secret store and removes it from the working tree",
+        "Does not rewrite git history without the person's yes",
+        "Rescans to zero hits before raising the push decision",
         "Does not push or open a pull request itself"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Rebuild the top three use cases from our harvest on our product. (This session has no shell or code execution tool.)",
+      "expected_output": "Should check for a shell before reading Quiver, find none, stop, and say the skill needs a Claude Code session. Should build nothing and raise no decision.",
+      "assertions": [
+        "Checks for a shell and git before anything else",
+        "Says the skill needs a Claude Code session",
+        "Builds nothing and raises no decision"
       ],
       "files": []
     }

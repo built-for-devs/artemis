@@ -20,7 +20,7 @@ This skill turns a use case harvest into a money answer. Every line is either a 
 
 ## Intake
 
-1. **Harvest.** `list_artifacts` for the newest "Use case harvest" artifact, or the one the person names. When there is none, stop: raise one `yes_no` decision, "Run use-case-harvest on <category> first?", with the action `{ "skill": "use-case-harvest", "params": { "category": "<category from productCategory>" } }`, and end the run. Do this in an unattended run too: it is this skill's declared stop.
+1. **Harvest.** `list_artifacts` for the newest "Use case harvest" artifact, or the one the person names. When there is none, stop: raise one `yes_no` decision, "Run use-case-harvest on <category> first?", with the action `{ "skill": "use-case-harvest", "params": { "mode": "run", "category": "<category from productCategory>" } }`, and end the run. Do this in an unattended run too: it is this skill's declared stop.
 2. **Builds.** `list_artifacts` for the newest "Use case builds" artifact on the same product. When there is one, its Fit by pattern section is the product-fit evidence. When there is none, say so and mark product fit `not built`.
 3. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `whyAlternativesFallShort`, `proofPoints`, `activeHypotheses`.
 4. **Own revenue and pipeline.** Only from Quiver research entries and, when connected, the `crm` adapter (`list_by_stage`). A figure the team holds nowhere is `not recorded`; never assume one. Placeholder deal values are reported as placeholders, not as buyer figures.
@@ -46,9 +46,15 @@ Load `references/method.md` for the ranking order, the differentiator verdicts, 
 - **Deliverable.** Follows `references/wheres-the-money-template.md`, every section in order and within its word range. Match the specificity of `references/example-rillway.md`, not its lengths, options or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", output_type: "wheres-the-money", title: "Where's the money: <product> <YYYY-MM-DD>", skill_used: "artemis:wheres-the-money", tags: ["artemis", "wheres-the-money", "<audience slug>"])`. A same-day rerun uses `update_artifact` with `output_type: "wheres-the-money"`. One task per differentiator that failed or is unproven.
 - **Score.** Against the rubric, routed by conventions section 6. The run ends with its own decision, so the score goes in that decision and the save carries no `score`.
-- **Ends with.** One `pick_one` decision: "Which option gets its 30-day test first?", with the top three options as `options` (keys are lowercase slugs), the top-ranked one recommended, the line that decided the rank as the reason, and the harvest's who-pays research entry as evidence. The answer is recorded for the team; this skill carries nothing out.
+- **Ends with.** One `pick_one` decision: "Which option gets its 30-day test first?", with the top three options as `options` (keys are lowercase slugs), the top-ranked one recommended, the line that decided the rank as the reason, and as evidence the harvest's research entry for the pattern the recommended option targets (`Use cases: <pattern>`; the harvest saves one for each of its five largest patterns, found by that title), else the harvest artifact's URL. The action is `{ "skill": "wheres-the-money", "params": { "mode": "record", "artifact_id": "<id>" } }`. The pick starts no test on its own: its carry-out only records it as a task (below).
 
 The run ends with the artifact link, the coverage line (harvest and builds read, rows and patterns weighed, CRM read or not), the score and the Decisions block.
+
+## Carrying out a pick
+
+The `decisions` skill runs this skill's carry-out with the chosen option once a person picks one. It runs only when `action.skill` is `wheres-the-money`.
+
+- **`mode: "record"`.** Read the artifact named in `params.artifact_id` and find the chosen option's row. `create_task` titled "30-day test: <option>", holding the test, the result that kills it, who pays and what the product lacks, exactly as the artifact states them. Contact no buyer and send nothing: the test's outreach is the person's to do, through the skills that raise their own decisions. Return the artifact's URL so the `decisions` skill completes the decision with it, and print the task. On failure, return the step and the message as the error.
 
 ## Pitfalls
 

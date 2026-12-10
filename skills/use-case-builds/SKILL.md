@@ -20,7 +20,8 @@ This skill follows `artemis:use-case-harvest`. It rebuilds use cases other teams
 
 ## Intake
 
-1. **Harvest.** `list_artifacts` for the newest "Use case harvest" artifact, or the one named by `harvest_artifact_id` when a decision passed it. When there is none, stop: raise one `yes_no` decision, "Run use-case-harvest on <category> first?", with the action `{ "skill": "use-case-harvest", "params": { "category": "<category from productCategory>" } }`, and end the run. Do this in an unattended run too: it is this skill's declared stop.
+0. **Coding session.** This skill writes and runs code, uses git and scans files, so it needs a session with a shell and a filesystem: Claude Code, or an artemis-agent host that runs code. Check before anything else (a shell command that prints the git version answers). When there is none, stop before reading Quiver and say: "use-case-builds writes and runs code. Run it in Claude Code, where it can use a shell and git." Raise no decision; nothing was built.
+1. **Harvest.** `list_artifacts` for the newest "Use case harvest" artifact, or the one named by `harvest_artifact_id` when a decision passed it. When there is none, stop: raise one `yes_no` decision, "Run use-case-harvest on <category> first?", with the action `{ "skill": "use-case-harvest", "params": { "mode": "run", "category": "<category from productCategory>" } }`, and end the run. Do this in an unattended run too: it is this skill's declared stop.
 2. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `activeHypotheses`.
 3. **Lists.** `list_research_entries(product_signal: true, limit: 200)` (paged as conventions section 13 says) for feedback records that already describe a problem the builds may hit. `list_artifacts` for an earlier "Use case builds" artifact on the same product, so a rerun extends its build log instead of starting a new one.
 4. **Memory.** `recall(query: "use case builds", scope: "me")` and `recall(query: "use case builds", scope: "workspace")` when the memory tools exist.
@@ -38,10 +39,10 @@ Load `references/method.md` for the pick rules, the build spec, the friction log
 4. **Build and log.** Build each use case as its spec says. Keep `FRICTION.md` in each build folder, one row per event at the moment it happens: when, what was tried, the exact call, the exact response, product or setup, severity, minutes lost. Log what works too.
 5. **Product or setup.** Classify every event. A product problem is in the product, its docs, its SDKs, its integrations or its hosted service. A setup problem is in the builder's machine, keys, own mistake, or a third-party tool. A third-party tool problem is recorded with that project's name and not filed in the product's tracker.
 6. **Confirm.** A product problem is confirmed when it is reproduced with the exact call and the exact response. Unconfirmed events stay in the friction log and out of the tracker.
-7. **Dedupe and route.** For each confirmed product problem, search the tracker through the `tracker` adapter by symptom and area. A match records the issue link and its status. No match: run `artemis:dx-notes` on the problem, which drafts the ticket and raises its own decision to file it. This skill never creates issues itself.
+7. **Dedupe and route.** For each confirmed product problem, search the tracker with the `tracker` adapter's `find_issue` operation, by symptom and area; for a match, `get_status` gives its state. A match records the issue link and its status. No match: run `artemis:dx-notes` on the problem, which drafts the ticket and raises its own decision to file it. This skill never creates issues itself.
 8. **Write up each build.** A `README.md` in each build folder: the use case and its harvest row, how to run it, results, what worked, and the friction summary with links to issues.
 9. **Keep the build log.** One table across builds (build, pattern, products, status, result) and one hiccups table (when, what happened, product or setup, next), with the issue link or the resolution in "next".
-10. **Scan before any push.** Before code leaves the machine, scan the working tree and the full history for every key value the run used, raw and base64-encoded. Zero hits or nothing is pushed. Pushing or opening a pull request is a decision (Output).
+10. **Scan before any push.** Before code leaves the machine, scan the working tree and the full history in two ways (`references/method.md`, Secret scan): for every key value the run used, raw and base64-encoded, and with a pattern scan that catches keys the run never saw, such as one a person pasted in. Zero hits or nothing is pushed. When the scan finds a key, follow "When the scan finds a key" in the method: the key is rotated, history is rewritten only on a person's yes, and the scan runs again. Pushing or opening a pull request is a decision (Output).
 11. **File research.** `save_research_entry(title: "Use case builds: <product> <YYYY-MM-DD>", source_type: "other", raw_notes: <the build log and confirmed product problems>, product_signal: true, product_note: "use-case-builds; <n> confirmed product problems; patterns: <slugs>")`. The `product_note` does not start with `feedback;`, so feedback skills do not count the team's own builds as developer voices. `create_task` for each unconfirmed product problem worth reproducing.
 12. **Check hypotheses.** Mark any `activeHypotheses` the builds support or contradict, with the build and the event.
 
@@ -51,10 +52,16 @@ Load `references/method.md` for the pick rules, the build spec, the friction log
 - **Becomes.** One artifact: `save_artifact(type: "other", output_type: "use-case-builds", title: "Use case builds: <product> <YYYY-MM-DD>", skill_used: "artemis:use-case-builds", tags: ["artemis", "use-case-builds", "<audience slug>"])`. A rerun on the same product the same day uses `update_artifact` with `output_type: "use-case-builds"`. One research entry; one task per unconfirmed problem; the `dx-notes` artifacts and decisions it raises.
 - **Score.** Against the rubric, routed by conventions section 6. The decisions below carry the score, so the save carries no `score`.
 - **Ends with.** One `yes_no` decision per item that leaves the workspace:
-  - The code: "Push the <n> builds to <repository> and open a pull request?", only after the secret scan found zero hits, with the scan result as the reason. No adapter opens a multi-file pull request, so the action is a handoff: `{ "skill": "decisions", "params": { "mode": "handoff", "text": "Push branch <branch> with <n> build folders to <repository> and open a pull request. Secret scan: 0 hits across the tree and history.", "target_url": "<repository URL>" } }`. The person pushes and gives back the pull request link. When the scan found a key, raise no decision: remove the key from the tree and the history, rescan, and say so in the coverage line.
+  - The code: "Push the <n> builds to <repository> and open a pull request?", only after the secret scan found zero hits, with the scan result as the reason. No adapter opens a multi-file pull request, so the action is a handoff: `{ "skill": "decisions", "params": { "mode": "handoff", "text": "Push branch <branch> with <n> build folders to <repository> and open a pull request. Secret scan: 0 hits across the tree and history.", "target_url": "<repository URL>" } }`. The person pushes and gives back the pull request link. When the scan found a key, raise no push decision: follow "When the scan finds a key" in `references/method.md`, rescan to zero hits, and only then raise the push decision. Say what was found and done in the coverage line, never the value.
   - Each new product problem: the decision `artemis:dx-notes` raises, "File '<title>' in <tracker> as drafted?".
 
 The run ends with the artifact link, the coverage line (builds run, friction events logged, product and setup counts, tracker queried or not, secret scan result), the score and the Decisions block.
+
+## Carrying out a yes
+
+This skill also runs on a decision `use-case-harvest` raised: "Rebuild one use case from each of <patterns> on <product> with use-case-builds?". It runs only when the decision's answer is a plain yes and its `action.skill` is `use-case-builds`.
+
+- **`mode: "run"`.** Run the whole skill from Intake step 0, with `params.harvest_artifact_id` as the harvest and `params.patterns` as the patterns to pick from. When the session has no shell, leave the decision answered, not completed, and say in one line that it needs a Claude Code session (the same rule as a missing adapter in the `decisions` skill). Otherwise return this run's artifact URL so the `decisions` skill completes the decision with it; on failure, return the step and the message as the error. The run raises its own decisions (the push, the `dx-notes` tickets); the yes that started it covers none of them.
 
 ## Pitfalls
 
@@ -63,6 +70,7 @@ The run ends with the artifact link, the coverage line (builds run, friction eve
 - Filing a setup problem, or a third-party tool's bug, as a product bug.
 - Falling back to a local stand-in without logging it; the build then proves nothing about the hosted product.
 - Putting a key in a file, a log or a commit.
+- Rewriting git history without a person's yes, or treating a removed key as safe without rotating it.
 - Creating tracker issues directly instead of through `dx-notes` and a yes.
 
 ## Related

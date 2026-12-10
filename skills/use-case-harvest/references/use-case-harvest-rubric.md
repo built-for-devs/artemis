@@ -75,8 +75,8 @@ Score each dimension 0 to 5 from the harvest alone. Add up the total. For routin
 **Score guide:**
 - 0 = no queries saved
 - 2 = some queries, paraphrased
-- 4 = every query saved; rerun keys unclear
-- 5 = every query saved exactly per source, and a rerun reports only new rows
+- 4 = every query saved; rerun keys missing or rebuilt from row text
+- 5 = every query saved exactly per source, every row has a stable key carried from the earlier harvest, and a rerun reports only real changes
 
 **Maps to:** Cross-cutting.
 

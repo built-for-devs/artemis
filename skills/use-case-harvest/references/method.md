@@ -32,6 +32,7 @@ Save every query exactly as run, per source, in the Queries section.
 | Column | Holds |
 |---|---|
 | # | Row number |
+| Key | `<buyer-slug>/<use-case-slug>`, lowercase, set when the row is first found and never rewritten (Rerun keys) |
 | Use case | Short name of the workflow |
 | Job | What the team does with the product, one sentence |
 | Buyer | Company, or a role description for the team's own evidence ("prospect, regional bank") |
@@ -56,4 +57,18 @@ Pick the Type values and the flag columns once in step 1, from the category, and
 
 ## Rerun keys
 
-A row's key is the buyer and the workflow, lowercased. A rerun compares keys with the earlier harvest. New keys are new rows; a known key found through a new source URL adds the source to the existing row and is reported under "What changed" as a new source, not a new row. This matches the dedupe rule: the same buyer doing the same workflow is one row.
+A row's key is `<buyer-slug>/<use-case-slug>`, lowercase, for example `cartwell/order-events-to-merchants`. It is set once, when the row is first found, and carried unchanged into every later harvest, even when the Workflow or Use case wording is improved. Never rebuild a key from the row's text on a rerun: free text is reworded from run to run, and a rebuilt key would turn known rows into false new rows.
+
+A rerun matches each item it finds, in this order:
+
+1. **Same source.** The item's URL is already in a row's Source column: it is that row. Nothing new.
+2. **Same buyer, same workflow.** A row has the same buyer and describes the same workflow (the same job for the same users, however it is worded): the item adds its URL to that row's sources and is reported under "What changed" as a new source, not a new row.
+3. **No match.** A new row with a new key. Same buyer, different workflow is a new row (the dedupe rule: a company with two workflows is two rows).
+
+**An earlier harvest with no Key column** (saved before keys existed): derive each of its rows' keys once, from Buyer and Use case, at the start of the rerun. Count none of those rows as new on that basis, and say "keys added to <n> earlier rows" once in What changed. From then on the keys carry forward unchanged.
+
+When step 2 is unsure, keep the item on the existing row and say so in "What changed", so a reworded workflow never inflates the new-row count. Price changes are found by comparing each vendor's list-price row with the earlier harvest's, field by field.
+
+## Seen state
+
+`mark_seen("use-case-harvest", keys)` holds only URLs of single items that do not change once published: one customer story, one repository, one issue, one job post, one launch, one review. `last_seen` lets a rerun skip reading those again; their rows still come forward from the earlier harvest. Listing pages (a vendor's customers page, a gallery index), pricing pages, package stats and search queries are never marked and are read on every run, since they are where new stories, price changes and scale changes show up.

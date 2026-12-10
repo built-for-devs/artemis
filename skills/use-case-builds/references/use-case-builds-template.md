@@ -65,7 +65,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** a reader judges how much the builds tested.
 - **Length:** 40 to 120 words.
-- **Structure:** builds run, friction events logged (product, setup, works), tracker queried or not, secret scan result (values checked, hits), hypotheses touched.
+- **Structure:** builds run, friction events logged (product, setup, works), tracker queried or not, secret scan result (values checked, scanner used, hits, and any key found, rotated and removed), hypotheses touched.
 - **Voice notes:** counts only.
 
 ## Open decisions
