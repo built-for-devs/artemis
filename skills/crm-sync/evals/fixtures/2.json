@@ -30,7 +30,7 @@
       "title": "Tracking plan: Relaywire developer journey",
       "type": "other",
       "outputType": "tracking-plan",
-      "content": "# Tracking plan: Relaywire developer journey\n\nAudience: platform-engineers · Owner: Maya Ostrowski\n\n## Events\n\n| Stage | Event | Rule |\n|---|---|---|\n| Signup | user_signed_up | Account created |\n| First Value | first_endpoint_verified | A signed test event is delivered and acknowledged |\n| Adoption | endpoint_delivery_days | Deliveries on 3 or more days in days 8 to 14 |\n| Expansion | teammate_added | A second member joins the account |\n\n## Identity\n\nEmail is the person key; `account_id` is the product account.\n\n## Quiet window\n\n21 days without any event.\n",
+      "content": "# Tracking plan: Relaywire developer journey\n\nAudience: platform-engineers \u00b7 Owner: Maya Ostrowski\n\n## Events\n\n| Stage | Event | Rule |\n|---|---|---|\n| Signup | user_signed_up | Account created |\n| First Value | first_endpoint_verified | A signed test event is delivered and acknowledged |\n| Adoption | endpoint_delivery_days | Deliveries on 3 or more days in days 8 to 14 |\n| Expansion | teammate_added | A second member joins the account |\n\n## Identity\n\nEmail is the person key; `account_id` is the product account.\n\n## Quiet window\n\n21 days without any event.\n",
       "status": "approved",
       "skillUsed": "artemis:tracking-plan",
       "campaignId": "cmp_unassigned",
@@ -54,7 +54,7 @@
       "title": "CRM sync: {{today-1d}}",
       "type": "other",
       "outputType": "crm-sync-report",
-      "content": "# CRM sync: {{today-1d}}\n\nAudience: platform-engineers · Window {{today-2d}} to {{today-1d}} · Score 26/30\n\n## 1. Run summary\n\n| Item | Count |\n|---|---|\n| Events read | 31 |\n| Records read | 9 |\n| Created | 3 |\n| Updated | 4 |\n| Unchanged | 2 |\n| Skipped | 0 |\n| Ambiguous | 0 |\n| Errors | 0 |\n",
+      "content": "# CRM sync: {{today-1d}}\n\nAudience: platform-engineers \u00b7 Window {{today-2d}} to {{today-1d}} \u00b7 Score 26/30\n\n## 1. Run summary\n\n| Item | Count |\n|---|---|\n| Events read | 31 |\n| Records read | 9 |\n| Created | 3 |\n| Updated | 4 |\n| Unchanged | 2 |\n| Skipped | 0 |\n| Ambiguous | 0 |\n| Errors | 0 |\n",
       "status": "approved",
       "skillUsed": "artemis:crm-sync",
       "campaignId": "cmp_unassigned",
@@ -100,7 +100,7 @@
       "email": "sam@northbeam.example",
       "domain": "northbeam.example",
       "name": "Sam Ortiz",
-      "stage": "activated",
+      "stage": "quiet",
       "attributes": {
         "source": "Organic search"
       }
