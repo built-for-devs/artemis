@@ -19,6 +19,7 @@ import { ADAPTER_KINDS, adapterTools, answerAdapter, type AdapterKind } from "./
 import { AI_ENGINE_OPERATIONS } from "./fake-ai-engines.ts";
 import { CRM_OPERATIONS } from "./fake-crm.ts";
 import { TRACKER_OPERATIONS } from "./fake-tracker.ts";
+import { cannedWithWrites, withWrites } from "./fake-writes.ts";
 import { bad, InputError } from "./source-input.ts";
 
 type Row = Record<string, unknown>;
@@ -370,7 +371,11 @@ export function sourceOperations(kind: SourceKind, viaAdapters = false): string[
 /** The operation's answer, or null when the kind has no such operation. */
 function answerOf(kind: SourceKind, op: string, args: Row, ws: Workspace, brands: string[]): Row | null {
   const fn = operationsOf(kind)[op];
-  if (fn) return cannedAnswer(ws, kind, op, args) ?? fn(ws, args, brands);
+  if (fn) {
+    const read = (from: Workspace): Row => fn(from, args, brands);
+    const canned = cannedAnswer(ws, kind, op, args);
+    return canned ? cannedWithWrites(ws, op, args, canned, read) : read(withWrites(ws));
+  }
   const def = adapterTools(kind, ws.connectedAdapters?.includes(kind) ?? false).find((t) => t.name === op);
   return def ? answerAdapter(kind, def, args, ws) : null;
 }
@@ -380,7 +385,8 @@ export function answerSource(kind: SourceKind, op: string, args: Row, ws: Worksp
   try {
     const body = answerOf(kind, op, args, ws, brands);
     if (!body) return { isError: true, body: `unknown ${kind} operation ${op}` };
-    return { isError: "error" in body, body };
+    // "unsupported" is a normal result of every adapter interface: the tool worked and says what it cannot do.
+    return { isError: "error" in body && body["error"] !== "unsupported", body };
   } catch (err) {
     if (err instanceof InputError) return { isError: true, body: { status: 400, detail: err.message } };
     throw err;
