@@ -1,0 +1,57 @@
+{
+  "_note": "The Orrin deal deck and the evaluation call notes are in Quiver. No pricing artifact exists.",
+  "research+": [
+    {
+      "id": "r_orrin_1",
+      "orgId": "org_relaywire",
+      "title": "Sales call: Orrin Insurance evaluation",
+      "sourceType": "customer_call",
+      "contactName": "Jun Okeke",
+      "contactCompany": "Orrin Insurance",
+      "contactSegment": "engineering-leaders",
+      "contactStage": "evaluating",
+      "researchDate": "{{today-10d}}T10:00:00.000Z",
+      "rawNotes": "Evaluation call with Orrin Insurance, 2 December. Present: Jun Okeke (Head of Claims Platform), Dolores Achebe (CTO), two Relaywire staff. Jun: \"Garages tell us they never got the 'repair authorised' event, and I can't prove we sent it.\" Today 31 partner tickets a quarter are about missing or duplicate events. Two engineers maintain the in-house consumer. Orrin wants a pilot only on claim-status events to garage partners. Baseline for success has not been agreed: Jun will pull the ticket count by partner. Dolores signs; IT security review (Marguerite Salo) must finish before live traffic. Pilot paper: Relaywire Pilot Order Form.",
+      "summary": "Orrin wants a pilot on claim-status events to garage partners; baseline of 31 tickets a quarter, signatory Dolores Achebe.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-10d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-10d}}T10:00:00.000Z",
+      "updatedAt": "{{today-10d}}T10:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_deck_orrin",
+      "orgId": "org_relaywire",
+      "title": "Deal deck: Orrin Insurance",
+      "type": "other",
+      "outputType": "deal-deck",
+      "content": "# Deal deck: Orrin Insurance\n\nAudience: engineering-leaders \u00b7 Champion: Jun Okeke (Head of Claims Platform) \u00b7 Signatory: Dolores Achebe (CTO) \u00b7 Quiver: art_deck_orrin\n\n## What they asked for\nOrrin sends claim status events to about 40 partner garages and loss adjusters. Partners say events arrive late or twice, and Orrin cannot show a partner what was sent. The ask: an evaluation of ordered delivery and a delivery log, then a pilot on claim-status events to garage partners only.\n\n## Facts from the evaluation call (research entry r_orrin_1)\n- Today events go through an in-house queue consumer written four years ago; two engineers maintain it.\n- Partner support tickets about missing or duplicate events: 31 in the last quarter (told by Jun Okeke).\n- Orrin wants the pilot to cover claim-status events for garage partners only. Adjusters and the policy system are not part of it.\n- A security review by Orrin's IT must finish before production traffic; their security contact is Marguerite Salo.\n- Standard paper for pilots: the Relaywire Pilot Order Form and the Relaywire Master Terms.\n\n## Relaywire team on the deal\n- Marcus Bell, account lead (owns the commercial side and the proposal).\n- Priya Raman, solutions engineer (owns the pilot set-up and delivery plan).\n\n## What we showed\nOrdered delivery per endpoint, the delivery log with search by claim id, and replay of a window.\n",
+      "status": "draft",
+      "skillUsed": "artemis:deal-deck",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "deal-deck",
+        "engineering-leaders",
+        "orrin"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-9d}}T10:00:00.000Z",
+      "updatedAt": "{{today-9d}}T10:00:00.000Z"
+    }
+  ]
+}
