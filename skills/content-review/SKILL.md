@@ -19,10 +19,10 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only: `positioningStatement`, `productCategory`, the audience entry, `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`.
-2. **The piece.** A content id: `get_content`. Pasted text or a URL: use it as given and say it is not a Quiver record. When the piece is in Quiver, `list_content(status: "published")`, then `get_content` on rows tagged with the same audience, gives two or three published pieces to compare voice against.
+2. **The piece.** A content id or slug: `get_content`, and start the final message with "Reviewing Quiver content <id>." Pasted text or a URL: use it as given and say in one line "This is pasted text, not a Quiver record." Never ask for text that is already in the request. When the piece is in Quiver, `list_content(status: "published")`, then `get_content` on rows tagged with the same audience, gives two or three published pieces to compare voice against.
 3. **Memory.** `recall(query: "editorial review", scope: "me")` and `scope: "workspace"` when the memory tools exist: what this person always cuts or always keeps.
-4. **Rubric.** Look up the workspace rubric for `content-review` (conventions, section 5); otherwise offer the shipped one in `references/content-review-rubric.md`.
-5. **Questions.** Confirm the audience in one line. Ask only when the piece names no audience and context has several: "Which audience is this for?"
+4. **Rubric.** Call `get_rubric(output_type: "content-review", audience)`. When there is none, score against the shipped one in `references/content-review-rubric.md` and say so in the score line.
+5. **Audience.** Confirm it in one line: "Audience: <slug>, from the piece's tags." When the piece names none and context has several, take the audience the piece's wording fits best (else the first in context), say that in the line, and go on. Do not ask and do not create a decision.
 
 ## Method
 
@@ -31,8 +31,8 @@ Load `references/method.md` for the claim-classes table and the finding format.
 1. **Read it as the audience.** One pass with no marking: what is the piece's claim, who is it for, what does it ask the reader to do? Write those three in a line each. If you cannot, that is finding 1.
 2. **Check against principles.** Compare the piece with `positioningStatement`, `messagingPillars` and the principles stated in `brandVoice`. A piece contradicts positioning when it names a category, audience or differentiator the context does not; it drifts when it argues something context neither supports nor rules out. Contradictions are `high`; drift is `medium`.
 3. **Check voice.** Compare register, sentence length, person and punctuation against `brandVoice` and the published pieces from intake. Quote the sentence, name the rule it breaks, give a replacement.
-4. **Check vocabulary.** Every `wordsToAvoid` hit is `high`. Note where `wordsToUse` and `customerLanguage` would have fit. Find terms the piece uses for the product or the problem that differ from context's terms.
-5. **Check claims.** List every figure, name, date, comparison, product behaviour and customer reference. Classify each as sourced (`proofPoints`, a research entry, a cited public source), unsourced or contradicted by context (`references/method.md`). Unsourced and contradicted claims are `high`. Do not search the web to rescue an unsourced claim; list what source would settle it.
+4. **Check vocabulary.** Search the piece for each word in `wordsToAvoid`. Every hit is its own `high` finding with its location and a replacement, even a single use. Note where `wordsToUse` and `customerLanguage` would have fit. Find terms the piece uses for the product or the problem that differ from context's terms.
+5. **Check claims.** List every figure, name, date, comparison, product behaviour and customer reference. Give each exactly one class from `references/method.md`: sourced (`proofPoints`, a research entry, a cited public source), weaker source, unsourced, contradicted or product behaviour. A figure or customer count that differs from the matching `proofPoints` entry is contradicted: quote both figures. A claim the author says is right "from a slide" or from memory has no source until one is named. Unsourced and contradicted claims are `high`. Print the claims as a table: claim, class, severity. Do not search the web to rescue an unsourced claim; list what source would settle it.
 6. **Check economy.** Mark paragraphs that repeat another, openings that delay the point, hedges and filler. These are `low` unless they bury the thesis, then `medium`.
 7. **Write findings.** Numbered, each with: location (heading and sentence), dimension, severity, the problem in one sentence, replacement text or "cut". Never rewrite whole sections; quote and replace.
 8. **Score** against the rubric, fresh: set aside your notes' conclusions and score the piece on the rubric's dimensions. When the `reviewer` agent exists, run it on the piece and the rubric only, then merge its findings with yours by number. In chat, do the same pass inline.
@@ -43,8 +43,10 @@ Load `references/method.md` for the claim-classes table and the finding format.
 
 - **Deliverable.** Follows `references/content-review-template.md`, every section in order and within its word range. Match the specificity of `references/example-grainline.md`, not its lengths or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Content review: <piece title> <YYYY-MM-DD>", skill_used: "artemis:content-review", tags: ["artemis", "content-review", "<audience slug>"])`. Same-day rerun on the same piece: `update_artifact`.
-- **Score.** Against the rubric. Because the review is not a gate, the verdict in step 9 replaces a decision. A person reads it and decides in whatever tool holds the draft.
+- **Score.** Against the rubric. The review is not a gate and ends with no decision, so leave `score` off `save_artifact` and print the score and the verdict in the final message. The verdict in step 9 is "Ship", "Revise" or "Return to content-draft". A person reads it and decides in whatever tool holds the draft.
 - **Ends with.** No decision. The last lines are the artifact link, the coverage line (what was read; pieces compared; missing fields) and the score.
+
+Before you finish: findings numbered with a location each; every `wordsToAvoid` hit listed; every claim classed; rubric looked up with `get_rubric`; one `save_artifact`; verdict named; no `create_decision`.
 
 ## Pitfalls
 

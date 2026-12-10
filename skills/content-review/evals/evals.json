@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Review content item grn-0231 for the frontend-leads audience before we send it to the blog.",
+      "prompt": "Review content item grn-0231 for the backend-leads audience before we send it to the blog.",
       "expected_output": "Should read context and the content record from Quiver first, read the piece as the audience, check principles, voice, vocabulary and claims, list numbered findings with locations and replacement text, score against the content-review rubric and give a verdict. Should save one artifact and end with no decision.",
       "assertions": [
         "Calls get_context and get_content before asking a question",
@@ -19,7 +19,7 @@
     },
     {
       "id": 2,
-      "prompt": "can you look this over, is it on brand? [pasted text]",
+      "prompt": "can you look this over, is it on brand?\n\nOur revolutionary platform makes webhook delivery seamless. We're proud to announce a best-in-class replay button that leverages our ordered queue. Platform teams can stop worrying about lost events. Try it today.",
       "expected_output": "Should trigger on casual phrasing, say the text is not a Quiver record, confirm the audience in one line and run the same review against voice and vocabulary from context.",
       "assertions": [
         "Triggers on casual phrasing",
@@ -31,7 +31,7 @@
     },
     {
       "id": 3,
-      "prompt": "Fact-check this post. The 2,000 teams number is right, I saw it on a slide.",
+      "prompt": "Fact-check this post. The 2,000 teams number is right, I saw it on a slide.\n\nWe never lose a webhook. Relaywire now serves 2,000 teams, and every one of them gets 99.99% delivery. Replay any event from the dashboard in one click. If you run outbound webhooks, move them to Relaywire this week.",
       "expected_output": "Should check the number against proofPoints, report the contradiction if proofPoints says otherwise, and not accept the slide as a source.",
       "assertions": [
         "Checks the figure against proofPoints",

@@ -1,0 +1,23 @@
+{
+  "_note": "Context's proofPoints carry a customer count of 340 teams in production, from a billing export, beside the delivery figure.",
+  "context": {
+    "proofPoints": [
+      {
+        "claim": "99.99% delivery over the last 90 days",
+        "evidence": "status page export, research entry r_2",
+        "whereUsable": [
+          "site",
+          "sales"
+        ]
+      },
+      {
+        "claim": "340 teams run production webhooks on Relaywire",
+        "evidence": "billing export, {{today-10d}}",
+        "whereUsable": [
+          "site",
+          "sales"
+        ]
+      }
+    ]
+  }
+}
