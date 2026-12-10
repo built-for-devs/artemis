@@ -26,7 +26,7 @@
         "Reads context and research before proposing a theme",
         "Proposes tracks tied to product surfaces",
         "Rejects an open-ended theme with a reason",
-        "Asks only for goal, budget and dates"
+        "Lists the goal, budget and dates as the inputs the person must supply, and proposes the theme and tracks instead of asking for them"
       ],
       "files": []
     },
