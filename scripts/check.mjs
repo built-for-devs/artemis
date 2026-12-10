@@ -222,6 +222,15 @@ function textFiles(dir, out = []) {
   return out;
 }
 const EM = "\u2014";
+const CLAIMED = new Map();
+function textFilesAll(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) textFilesAll(path, out);
+    else out.push(path);
+  }
+  return out;
+}
 for (const item of [...skills, ...adapters]) {
   if (item.error) continue;
   const dir = join(ROOT, item.dir, item.name);
@@ -229,7 +238,21 @@ for (const item of [...skills, ...adapters]) {
   const upstream = UPSTREAM_LICENSES[repo] ? UPSTREAM[repo]?.files ?? {} : null;
   // A release never runs a skill from an upstream that tests it (release-gate/gate.json), so the
   // claim must hold: the upstream really has that skill at the pinned commit.
-  if (upstream && item.dir === "skills" && !upstream[`${path}/SKILL.md`]) problems.push(`${item.dir}/${item.name}: artemis-source names ${repo} ${path}, which has no SKILL.md in scripts/upstream-files.json`);
+  if (upstream && item.dir === "skills") {
+    if (!upstream[`${path}/SKILL.md`]) problems.push(`${item.dir}/${item.name}: artemis-source names ${repo} ${path}, which has no SKILL.md in scripts/upstream-files.json`);
+    else {
+      // Tied by content: a file other than SKILL.md byte-identical to upstream, or, when upstream
+      // ships only SKILL.md, the upstream skill's own name. One upstream skill, one of ours.
+      const others = Object.keys(upstream).filter((k) => k.startsWith(`${path}/`) && k !== `${path}/SKILL.md`);
+      const tied = others.length
+        ? textFilesAll(dir).some((f) => f !== join(dir, "SKILL.md") && upstream[`${path}/${f.slice(dir.length + 1)}`] === blobId(readFileSync(f)))
+        : path.split("/").pop() === item.name;
+      if (!tied) problems.push(`${item.dir}/${item.name}: nothing ties it to ${repo} ${path}: no file matches upstream byte for byte${others.length ? "" : ", and its name is not the upstream skill's"}`);
+      const key = `${repo} ${path}`;
+      if (CLAIMED.has(key)) problems.push(`${item.dir}/${item.name}: ${key} is already vendored as skills/${CLAIMED.get(key)}`);
+      else CLAIMED.set(key, item.name);
+    }
+  }
   if (upstream && UPSTREAM[repo]?.ships_evals) {
     const want = upstream[`${path}/evals/evals.json`];
     const file = join(dir, "evals", "evals.json");

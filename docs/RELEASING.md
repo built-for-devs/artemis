@@ -67,7 +67,9 @@ still run.
   with the set at hand reports it.
 - `artemis release --skills` refuses to run one.
 - The claim is checked. `npm run check` requires the skill's upstream path to have a `SKILL.md`
-  in `scripts/upstream-files.json`. A changed-only release also runs a skill that is in the base
+  in `scripts/upstream-files.json`, and ties the skill to it: a file besides `SKILL.md` must
+  match upstream byte for byte, or, when upstream ships only `SKILL.md`, the skill must carry the
+  upstream skill's name. Two skills cannot claim the same upstream skill. A changed-only release also runs a skill that is in the base
   but did not name a tested repo there, so changing `artemis-source` cannot skip a run. It counts
   as upstream from the next release on.
 - A skill the base skipped as upstream that is ours at HEAD (its `artemis-source` changed, or its
