@@ -1,0 +1,164 @@
+{
+  "_note": "Dev Trace answers for enrichment, free layers only, with a report for each of the two addresses. The audience is the base platform-engineers entry; Treg is not connected.",
+  "_adapters": [
+    "enrichment"
+  ],
+  "_adapterTools": {
+    "enrichment": "dev-trace"
+  },
+  "_treg": false,
+  "adapterAnswers": {
+    "enrichment": {
+      "email_or_domain_to_profile": [
+        {
+          "when": {
+            "email": "dana@corvid-ci.example"
+          },
+          "returns": {
+            "kind": null,
+            "name": "Dana Whitlock",
+            "title": null,
+            "company": "Corvid CI",
+            "domain": "corvid-ci.example",
+            "location": "Toronto, Canada",
+            "links": {
+              "github": "https://github.example/dwhitlock-ci"
+            },
+            "source": "dev-trace",
+            "confidence": "low",
+            "fields": {
+              "name": {
+                "value": "Dana Whitlock",
+                "confidence": 0.8,
+                "sources": [
+                  "github"
+                ],
+                "conflict": null
+              },
+              "company": {
+                "value": "Corvid CI",
+                "confidence": 0.5,
+                "sources": [
+                  "domain"
+                ],
+                "conflict": null
+              },
+              "domain": {
+                "value": "corvid-ci.example",
+                "confidence": 0.9,
+                "sources": [
+                  "domain"
+                ],
+                "conflict": null
+              },
+              "location": {
+                "value": "Toronto, Canada",
+                "confidence": 0.75,
+                "sources": [
+                  "github"
+                ],
+                "conflict": {
+                  "value": "Dublin, Ireland",
+                  "sources": [
+                    "gravatar"
+                  ]
+                }
+              },
+              "links.github": {
+                "value": "https://github.example/dwhitlock-ci",
+                "confidence": 0.9,
+                "sources": [
+                  "github"
+                ],
+                "conflict": null
+              }
+            },
+            "match_status": "unverified_candidates",
+            "depths_run": [
+              0,
+              1,
+              2
+            ],
+            "errors": []
+          }
+        },
+        {
+          "when": {
+            "email": "support@corvid-ci.example"
+          },
+          "returns": {
+            "kind": null,
+            "name": "Rafael Okoye",
+            "title": null,
+            "company": "Corvid CI",
+            "domain": "corvid-ci.example",
+            "location": "Leeds, United Kingdom",
+            "links": {
+              "github": "https://github.example/rokoye",
+              "website": "https://rokoye.example"
+            },
+            "source": "dev-trace",
+            "confidence": "medium",
+            "fields": {
+              "name": {
+                "value": "Rafael Okoye",
+                "confidence": 0.8,
+                "sources": [
+                  "github"
+                ],
+                "conflict": null
+              },
+              "company": {
+                "value": "Corvid CI",
+                "confidence": 0.5,
+                "sources": [
+                  "domain"
+                ],
+                "conflict": null
+              },
+              "domain": {
+                "value": "corvid-ci.example",
+                "confidence": 0.9,
+                "sources": [
+                  "domain"
+                ],
+                "conflict": null
+              },
+              "location": {
+                "value": "Leeds, United Kingdom",
+                "confidence": 0.75,
+                "sources": [
+                  "github"
+                ],
+                "conflict": null
+              },
+              "links.github": {
+                "value": "https://github.example/rokoye",
+                "confidence": 0.9,
+                "sources": [
+                  "github"
+                ],
+                "conflict": null
+              },
+              "links.website": {
+                "value": "https://rokoye.example",
+                "confidence": 0.6,
+                "sources": [
+                  "github"
+                ],
+                "conflict": null
+              }
+            },
+            "match_status": "probable",
+            "depths_run": [
+              0,
+              1,
+              2
+            ],
+            "errors": []
+          }
+        }
+      ]
+    }
+  }
+}

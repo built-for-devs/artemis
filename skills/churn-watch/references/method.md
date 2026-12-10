@@ -59,7 +59,7 @@ Never in a draft: the renewal date as the lead, a discount, "we noticed you're n
 | Seasonal | same eight weeks last year also below range (requires a year of data) |
 | In conversation | owner logged contact in the last 14 days |
 | Already raised | pair is in `last_seen` |
-| Growing | `expansion-plays` raised it this period |
+| Growing | `expansion-plays` raised it this period (its latest artifact in Quiver lists the accounts) |
 | New | under 8 weeks of usage data |
 
 ## Priority

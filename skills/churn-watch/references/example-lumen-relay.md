@@ -51,7 +51,7 @@ Account 2 follows in the saved artifact in the same format; its draft asks who n
 
 ## 5. Data coverage
 
-Adapters used: crm, analytics. The eight points for each usual range end 2026-11-09. Six accounts had under 8 weeks of data and were skipped. Support tickets are not available, so reasons come from CRM notes and research only.
+Adapters used: crm, analytics. The eight points for each usual range end 2026-11-09. Six accounts had under 8 weeks of data and were skipped. No pair was already raised. Support tickets are not available, so reasons come from CRM notes and research only.
 
 ## Open decisions
 
