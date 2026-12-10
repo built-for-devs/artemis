@@ -61,7 +61,7 @@ A skill may also declare `artemis-quiver-tools` in its metadata: the exact Quive
 |---|---|---|---|
 | [`agent-readiness`](../skills/agent-readiness/SKILL.md) | Know whether AI assistants and their crawlers can read the site: robots rules for AI bots, llms.txt, sitemaps, schema, answer-first pages. | browser, repo, magister (optional) | per-item yes_no |
 | [`api-docs`](../skills/api-docs/SKILL.md) | API reference pages written or refreshed from an OpenAPI spec or from the source: an overview page and one page per endpoint, with parameters, responses. | repo | yes_no |
-| [`changelog`](../skills/changelog/SKILL.md) | Release notes written from the merged changes in a release, or the changelog page and CHANGELOG file brought current. | repo | yes_no |
+| [`changelog`](../skills/changelog/SKILL.md) | Release notes written from the merged changes in a release, or the changelog page and CHANGELOG file brought current. | repo, publish (optional) | yes_no |
 | [`code-examples`](../skills/code-examples/SKILL.md) | The sample code for a product kept current: examples checked against the latest release, broken or stale ones flagged and fixed. | repo, browser (optional) | yes_no |
 | [`docs-architecture`](../skills/docs-architecture/SKILL.md) | The information architecture of a docs site designed or fixed: sections, page types, navigation, URLs, what is missing and what to merge, move or delete. | repo | yes_no |
 | [`docs-audit`](../skills/docs-audit/SKILL.md) | The docs that exist scored: coverage by journey stage, accuracy checked against the source, time to first working result, freshness, findability, and the gaps ranked. | repo | yes_no |

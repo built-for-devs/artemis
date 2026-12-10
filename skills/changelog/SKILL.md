@@ -6,7 +6,7 @@ metadata:
   artemis-reads: "audience, voice"
   artemis-pulls: "content"
   artemis-writes: "content, decision"
-  artemis-adapters: "repo"
+  artemis-adapters: "repo, publish (optional)"
   artemis-output-type: "changelog"
   artemis-public: "true"
   artemis-decision: "yes_no"
