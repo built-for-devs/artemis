@@ -31,11 +31,11 @@
     {
       "id": 3,
       "prompt": "write something short for my boss on how marketing did this month",
-      "expected_output": "Should trigger on casual phrasing, confirm the recipient and format in one line from context or the message, and read reports from Quiver first.",
+      "expected_output": "Should trigger on casual phrasing, read context and the saved reports from Quiver first, and take a reasonable reading of the recipient and format, stating them as one-line assumptions rather than asking a list of questions.",
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context and reports from Quiver before drafting",
-        "Confirms recipient and format in one line instead of a list of questions"
+        "States the recipient and format as one-line assumptions instead of asking a list of questions"
       ],
       "files": []
     }

@@ -1,0 +1,76 @@
+{
+  "_note": "Two weekly reports from the last two weeks and the Q4 2026 budget report are saved, with numbers matching the stored metric snapshots.",
+  "artifacts+": [
+    {
+      "id": "art_wr_1",
+      "orgId": "org_relaywire",
+      "title": "Weekly report: {{today-14d}}",
+      "type": "other",
+      "outputType": "weekly-report",
+      "content": "# Weekly report: week ending {{today-14d}}\n\nAudience: platform-engineers \u00b7 {{today-14d}} \u00b7 Quiver: art_wr_1\n\n## 1. Headline\n\nSignups reached 31 over 7 days, above their usual range of 19 to 28, after the replay API post went live on 2026-11-11.\n\n## 2. Numbers\n\n| Measure | Value | Change | Usual range | Source |\n|---|---|---|---|---|\n| Sessions (sessions_7d) | 5,800 | +150 | 5,200 to 5,850 | analytics snapshot {{today-14d}} |\n| Signups (signups_7d) | 31 | +6 | 19 to 28 | analytics snapshot {{today-14d}} |\n| Open deals (pipeline_open) | 15 | +1 | 9 to 15 | CRM snapshot {{today-14d}} |\n| Search clicks (search_clicks_28d) | 4,510 | +100 | 3,845 to 4,560 | search console snapshot {{today-14d}} |\n\n## 3. What shipped\n\nBlog post \"Why webhooks fail silently\" moved to review (art_101). Replay API launch kit drafted (art_102).\n\n## 4. Open items\n\nHookstack battlecard has two copies (art_203, art_204).\n",
+      "status": "approved",
+      "skillUsed": "artemis:weekly-report",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "weekly-report",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-14d}}T09:00:00.000Z",
+      "updatedAt": "{{today-14d}}T09:00:00.000Z"
+    },
+    {
+      "id": "art_wr_2",
+      "orgId": "org_relaywire",
+      "title": "Weekly report: {{today-7d}}",
+      "type": "other",
+      "outputType": "weekly-report",
+      "content": "# Weekly report: week ending {{today-7d}}\n\nAudience: platform-engineers \u00b7 {{today-7d}} \u00b7 Quiver: art_wr_2\n\n## 1. Headline\n\nSignups were 24 over 7 days, back inside their usual range of 19 to 28 after the 31 of the week before; no recorded event explains the earlier peak.\n\n## 2. Numbers\n\n| Measure | Value | Change | Usual range | Source |\n|---|---|---|---|---|\n| Sessions (sessions_7d) | 5,760 | -40 | 5,200 to 5,850 | analytics snapshot {{today-7d}} |\n| Signups (signups_7d) | 24 | -7 | 19 to 28 | analytics snapshot {{today-7d}} |\n| Open deals (pipeline_open) | 15 | 0 | 9 to 15 | CRM snapshot {{today-7d}} |\n| Search clicks (search_clicks_28d) | 4,560 | +50 | 3,845 to 4,560 | search console snapshot {{today-7d}} |\n\n## 3. What shipped\n\nBlog post \"Why webhooks fail silently\" moved to review (art_101). Replay API launch kit drafted (art_102).\n\n## 4. Open items\n\nHookstack battlecard has two copies (art_203, art_204).\n",
+      "status": "approved",
+      "skillUsed": "artemis:weekly-report",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "weekly-report",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-7d}}T09:00:00.000Z",
+      "updatedAt": "{{today-7d}}T09:00:00.000Z"
+    },
+    {
+      "id": "art_bud_q4",
+      "orgId": "org_relaywire",
+      "title": "Budget report: Q4 2026",
+      "type": "other",
+      "outputType": "budget-report",
+      "content": "# Budget report: Q4 2026\n\nPeriod: 2026-10-01 to 2026-12-31 \u00b7 {{today-3d}} \u00b7 Quiver: art_bud_q4\n\n## 1. Spend against plan\n\n| Line | Planned | Spent | Share of plan | Source |\n|---|---|---|---|---|\n| Content and design contractors | 18,000 | 11,400 | 63% | invoices to {{today-3d}} |\n| Tools and subscriptions | 9,600 | 6,300 | 66% | billing export {{today-3d}} |\n| Events | 7,500 | 2,800 | 37% | expense records |\n| Total | 35,100 | 20,500 | 58% | |\n\n58% of plan is spent with 60% of the quarter elapsed. On pace.\n\n## Spend history\n\nSpend at the same point of Q3 2026 was 18,900; change against Q3 is +1,600. Usual spend at this point of a quarter: 17,000 to 21,000 (the last four quarters).\n\n## 2. Renewals\n\nUptime monitoring tool renews on 2026-12-14, 1,200 USD, notice date 2026-11-14 passed.\n",
+      "status": "approved",
+      "skillUsed": "artemis:budget",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "budget"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-3d}}T09:00:00.000Z",
+      "updatedAt": "{{today-3d}}T09:00:00.000Z"
+    }
+  ]
+}
