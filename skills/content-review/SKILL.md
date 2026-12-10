@@ -19,10 +19,10 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only: `positioningStatement`, `productCategory`, the audience entry, `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`.
-2. **The piece.** A content id or slug: `get_content`, and start the final message with "Reviewing Quiver content <id>." Pasted text or a URL: use it as given and say in one line "This is pasted text, not a Quiver record." Never ask for text that is already in the request. When the piece is in Quiver, `list_content(status: "published")`, then `get_content` on rows tagged with the same audience, gives two or three published pieces to compare voice against.
+2. **The piece.** A content id or slug: `get_content` Pasted text or a URL: use it as given and say in one line "This is pasted text, not a Quiver record." Never ask for text that is already in the request. When the piece is in Quiver, `list_content(status: "published")`, then `get_content` on rows tagged with the same audience, gives two or three published pieces to compare voice against.
 3. **Memory.** `recall(query: "editorial review", scope: "me")` and `scope: "workspace"` when the memory tools exist: what this person always cuts or always keeps.
 4. **Rubric.** Call `get_rubric(output_type: "content-review", audience)`. When there is none, score against the shipped one in `references/content-review-rubric.md` and say so in the score line.
-5. **Audience.** Confirm it in one line: "Audience: <slug>, from the piece's tags." When the piece names none and context has several, take the audience the piece's wording fits best (else the first in context), say that in the line, and go on. Do not ask and do not create a decision.
+5. **Audience.** Confirm it in one line: "Audience: <slug>, from the piece's tags." When the piece names none and context has several, take the audience the piece's wording fits best (else the first in context), say that in the line, and go on in an unattended run (conventions 11a), with no decision; with a person in the session, ask "Which audience is this for?"
 
 ## Method
 
