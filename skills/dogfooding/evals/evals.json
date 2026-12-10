@@ -19,24 +19,24 @@
     {
       "id": 2,
       "prompt": "the team is using our cli for the launch week, capture what breaks",
-      "expected_output": "Should trigger on casual phrasing, confirm the audience from context in one line, and ask only for the product area and who is taking part.",
+      "expected_output": "Should trigger on casual phrasing and confirm the audience from context in one line. The product area is the CLI; the participants are not stated. In an unattended run it states every other unknown as an assumption and raises at most one answer decision, which names only the product area or the participants.",
       "assertions": [
         "Triggers on casual phrasing",
         "Confirms the audience from context rather than re-asking",
-        "Asks only for the product area and participants"
+        "Raises at most one answer decision, and it asks only for the product area or the participants"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Here is the friction log from the week. Write the dogfooding report. Linear is connected.",
-      "expected_output": "Should normalise the log, search the tracker adapter for each cluster, classify open, regression candidate or new, mark insider workarounds, save a research entry and create tasks only for new findings. Should never file in the tracker. Should score against the dogfooding-report rubric.",
+      "prompt": "Here is the friction log from the week. Write the dogfooding report. Linear is connected.\n\nFriction log, Relaywire CLI launch week (Ines, Dev, Priya)\n1. Mon 10:05 Ines, install: `relaywire init` hung 90 seconds then failed with \"ETIMEDOUT\" behind the office proxy. Workaround: set HTTPS_PROXY by hand. Lost 25 min.\n2. Mon 14:20 Dev, install: same `relaywire init` timeout from the VPN. Workaround: turned the VPN off. Lost 15 min.\n3. Tue 09:40 Priya, first event: the quickstart says set `endpoint_url` in relaywire.json but the CLI only reads `endpoint`. Silent failure, no event sent. Lost 30 min.\n4. Tue 11:15 Ines, first event: also hit the `endpoint_url` mismatch from the quickstart. Lost 10 min.\n5. Wed 13:00 Dev, replay: `relaywire replay evt_204` printed nothing and exited 0. I checked the dashboard to see if it ran. Lost 10 min.\n6. Wed 16:30 Priya, staging: used `RW_INTERNAL=1` to reach the staging API; an outside developer would not know this flag exists. Lost 0 min.\n7. Thu 10:10 Dev, logs: needed the delivery id; I knew to read it from the dashboard URL. A new user would not. Lost 5 min.",
+      "expected_output": "Should normalise the log, search the tracker adapter for each cluster, classify open, regression candidate or new, mark insider workarounds, save a research entry and create tasks only for new findings and regression candidates, never for a finding that matches an open issue. Should never file in the tracker. Should score against the dogfooding-report rubric.",
       "assertions": [
         "Clusters events by cause rather than by person",
         "Searches the tracker through the tracker adapter before proposing a task",
         "Classifies each finding as open, regression candidate or new",
         "Separates insider workarounds",
-        "Creates tasks only for new findings",
+        "Creates tasks only for new findings and regression candidates, and none for findings that match an open issue",
         "Does not create tickets in the tracker",
         "Scores against the dogfooding-report rubric"
       ],
@@ -44,7 +44,7 @@
     },
     {
       "id": 4,
-      "prompt": "write the dogfooding report from this log. there's no tracker connected",
+      "prompt": "write the dogfooding report from this log. there's no tracker connected\n\nFriction log, Relaywire CLI launch week (Ines, Dev, Priya)\n1. Mon 10:05 Ines, install: `relaywire init` hung 90 seconds then failed with \"ETIMEDOUT\" behind the office proxy. Workaround: set HTTPS_PROXY by hand. Lost 25 min.\n2. Mon 14:20 Dev, install: same `relaywire init` timeout from the VPN. Workaround: turned the VPN off. Lost 15 min.\n3. Tue 09:40 Priya, first event: the quickstart says set `endpoint_url` in relaywire.json but the CLI only reads `endpoint`. Silent failure, no event sent. Lost 30 min.\n4. Tue 11:15 Ines, first event: also hit the `endpoint_url` mismatch from the quickstart. Lost 10 min.\n5. Wed 13:00 Dev, replay: `relaywire replay evt_204` printed nothing and exited 0. I checked the dashboard to see if it ran. Lost 10 min.\n6. Wed 16:30 Priya, staging: used `RW_INTERNAL=1` to reach the staging API; an outside developer would not know this flag exists. Lost 0 min.\n7. Thu 10:10 Dev, logs: needed the delivery id; I knew to read it from the dashboard URL. A new user would not. Lost 5 min.",
       "expected_output": "Should stop at the tracker step, name Linear, GitHub Issues or Jira as what unlocks it, and not guess which issues exist.",
       "assertions": [
         "Stops at the tracker dedupe step",
