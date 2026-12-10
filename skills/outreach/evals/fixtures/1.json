@@ -1,0 +1,24 @@
+{
+  "_note": "Context marks two proof points usable in outbound. No earlier sequence.",
+  "context": {
+    "proofPoints": [
+      {
+        "claim": "99.99% delivery over the last 90 days",
+        "evidence": "status page export, research entry r_2",
+        "whereUsable": [
+          "site",
+          "sales"
+        ]
+      },
+      {
+        "claim": "Northbeam moved off Hookstack and stopped losing ledger events after switching to per-endpoint ordering",
+        "evidence": "Quiver research entry r_6; customer approved for outbound email",
+        "whereUsable": [
+          "site",
+          "sales",
+          "outbound"
+        ]
+      }
+    ]
+  }
+}
