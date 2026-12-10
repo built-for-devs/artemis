@@ -1,0 +1,29 @@
+{
+  "_note": "A community health report from two weeks ago for the Relaywire forum, with the helpers by answers given. No member has recorded consent to be named anywhere in the workspace.",
+  "artifacts+": [
+    {
+      "id": "art_ch_1",
+      "orgId": "org_relaywire",
+      "title": "Community health: Relaywire forum {{today-14d}}",
+      "type": "other",
+      "outputType": "community-health-report",
+      "content": "# Community health: Relaywire forum\n\nAudience: platform-engineers \u00b7 Period: {{today-90d}} to {{today-14d}} \u00b7 As of {{today-14d}} \u00b7 Reply target: 24 hours \u00b7 Owner: Priya Natarajan \u00b7 Quiver: art_ch_1\n\n## 1. Measures\n\nRead the forum categories Help, Show and tell and Releases, 212 threads.\n\n| Measure | This period | Previous period | Change | How counted |\n|---|---|---|---|---|\n| Threads opened | 212 | 187 | +13% | all categories |\n| Threads eligible | 168 | 150 | +12% | questions, excluding announcements |\n| Threads unanswered | 21 (13% of 168) | 26 (17% of 150) | -4 points | no reply after 7 days |\n| Median time to first reply | 9 hours | 14 hours | -5 hours | opened to first reply |\n| Share answered first by a member | 58% of 147 answered | 49% of 124 answered | +9 points | first reply by a non-staff account |\n| Active members | 74 | 68 | +9% | posted at least once |\n| Helpers who went quiet | 2 | 1 | +1 | gave 5 or more answers last period, none this period |\n\n## 5. Who is active\n\n| Handle | Answers given to others | Threads started | Note |\n|---|---|---|---|\n| kiran_s | 31 | 4 | answers most retry and ordering threads |\n| lenox | 24 | 2 | answers signature verification threads |\n| priya-d | 19 | 6 | posted a write-up of a replay setup |\n| marta_o | 16 | 1 | |\n| tobias-w | 13 | 3 | |\n| juno_r | 11 | 0 | |\n| ansel | 7 | 5 | |\n| dee_k | 4 | 8 | |\n\n6 members gave 10 or more answers to others in the 90 days. 3 members published a write-up about their own setup (priya-d, tobias-w, dee_k).\n\n## 7. Routed\n\n| Finding | Went to | Link |\n|---|---|---|\n| Six members answer a third of all threads | ambassador-program note | none yet |\n",
+      "status": "draft",
+      "skillUsed": "artemis:community-health",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "community-health",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-14d}}T10:00:00.000Z",
+      "updatedAt": "{{today-14d}}T10:00:00.000Z"
+    }
+  ]
+}

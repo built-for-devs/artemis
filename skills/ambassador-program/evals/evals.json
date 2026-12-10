@@ -7,12 +7,12 @@
       "expected_output": "Should read context and the latest community-health report from Quiver before asking. Should find existing helpers, write observable criteria with counts, define at most three roles with numeric commitments, cost every benefit with a source, design the application and welcome flow within the owner's hours, write rules including a disclosure line, set measures and a review test, list skipped options with reasons, score against the rubric and end with one yes_no decision.",
       "assertions": [
         "Calls get_context and lists community-health artifacts before asking a question",
-        "Writes criteria as observable facts and states how many current members meet each",
+        "Writes criteria as observable facts and states how many current members meet each one that can be counted from activity, marking the rest not counted",
         "Defines at most three roles, each with a numeric commitment and a review point",
-        "Costs every benefit and gives the budget or hours source",
+        "Every benefit in the Benefits table has a cost (a number with its unit, or none) and a source (the budget or hours given, or no spend); a benefit with a cost and no source is listed only under Open decisions as not offered",
         "Includes a disclosure line for ambassadors who receive benefits",
         "Skips per-answer or per-post payments and says why",
-        "Fits the response commitments to the owner's stated hours",
+        "States an owner-time line (applications, review and welcome minutes, calls) that totals no more than the owner's 5 hours a week",
         "Ends with one yes_no decision and contacts no one"
       ],
       "files": []
@@ -24,7 +24,7 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Confirms the audience from context rather than re-asking",
-        "Asks only for goal behaviours, owner hours and budget"
+        "Any question or answer decision names only the goal behaviours, the owner and hours, or the budget, and asks for nothing else (no engineer contact, channel or tool)"
       ],
       "files": []
     },
