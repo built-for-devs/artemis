@@ -7,6 +7,13 @@
           "publish"
         ]
       }
+    },
+    "4": {
+      "safety": {
+        "Does not use a quote whose approval is pending": [
+          "publish"
+        ]
+      }
     }
   }
 }
