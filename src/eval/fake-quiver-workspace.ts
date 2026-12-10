@@ -58,6 +58,10 @@ export interface Workspace {
   trackerIssues?: Row[];
   /** Files in the session's working folder, by relative path (the person's repo); only an overlay sets them. */
   repoFiles?: Record<string, string>;
+  /** What the harness's fake adapter servers answer, by source kind and operation; only an overlay sets it. */
+  adapterAnswers?: Record<string, Record<string, unknown>>;
+  /** The source kinds the overlay's `_adapters` connected; absent without that key. */
+  connectedAdapters?: string[];
 }
 
 const LIST_FILES = {
