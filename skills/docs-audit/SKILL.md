@@ -29,7 +29,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 Load `references/method.md` for the measures, their score guides and the sampling rules.
 
-1. **Fix the scope and the version.** Docs path, source repo, the commit the audit reads, and the product version the docs claim to describe. Everything below is measured against that one commit.
+1. **Fix the scope and the version.** Docs path, source repo, the commit the audit reads, and the product version the docs claim to describe. When the adapter returns no commit id, write "source ref <ref>, sha <sha of the docs root>" as the commit. State the path, the commit and the version together in one line in the artifact and in the final message. Everything below is measured against that one commit.
 2. **Inventory.** Pages, types, word counts and last-change dates. When a "Docs architecture" artifact exists for the same commit, reuse its inventory; otherwise build one.
 3. **Measure coverage by journey stage.** From research and `customerLanguage`, list the jobs at each of the seven stages: Discovery, First Impression, Onboarding Setup, First Value, Adoption, Expansion, Advocacy. For each job, find the page. Score each stage 0 to 5 by the guide in the method file. A stage with no jobs from research is scored on the jobs the product's own surface implies and labelled `assumed`.
 4. **Sample accuracy.** Take every checkable claim in the quickstart, then claims from the other pages by the sampling rule (commands, flags, defaults, endpoints, response fields, version requirements). Verify each against the source through the `repo` adapter. Report the verified count over the sampled count and list every wrong claim with the source file and line.
@@ -37,7 +37,7 @@ Load `references/method.md` for the measures, their score guides and the samplin
 6. **Check freshness.** A page is stale when a source file it cites changed after the page's last commit and the change touched a symbol the page names. List stale pages with the source commit.
 7. **Check findability.** Which pages are within two clicks of the docs home by the navigation config. For the audience's five most common phrasings from `customerLanguage`, whether a page title or heading contains the phrase. This is a structural check; it does not read search analytics.
 8. **Check code and links.** Internal links that resolve, code fences with language tags, secret-looking strings. Report counts and the first five locations of each.
-9. **Compare to the last audit** when one exists: each measure's change and the cause named in one line.
+9. **Compare to the last audit** when one exists: a table row for every measure with Before, After, Change and Cause. Every row has a cause in one line; when the cause is not known, write "cause not found: <what you checked>", never "not named". A measure that did not change says "no change: <why>".
 10. **Rank the gaps.** Priority: P1 for gaps in Onboarding Setup or First Value, P2 for Adoption, P3 for the rest. At most eight rows. Each row names the fix, owner and effort.
 11. **Score and draft.** Fill `references/docs-audit-template.md`, then score it against the rubric.
 

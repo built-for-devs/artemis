@@ -3,11 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write the first-value email sequence for web-developers-on-small-teams. The goal is a first preview environment, and the event is preview_environment_ready.",
+      "prompt": "Write the first-value email sequence for backend-leads. The goal is a first successful delivery, and the event is first_delivery_succeeded.",
       "expected_output": "Should read context, research and content from Quiver first, set a trigger, an entry condition and an exit on the goal event, branch by behavior, write each email with one link to an existing page and one ask, set measures led by goal-event rate, flag compliance without drafting it, and end with a yes_no decision that says who will receive email.",
       "assertions": [
         "Calls get_context before asking a question",
-        "Uses the web-developers-on-small-teams audience entry",
+        "Uses the backend-leads audience entry",
         "Reads list_content so every link points to an existing page",
         "Exits the sequence on the goal event rather than at the end of a schedule",
         "Branches by behavior and gives each email a skip condition",
