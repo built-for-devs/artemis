@@ -1,12 +1,12 @@
 // Rule 2 on its own: how runs decide a case, the marks, the lint that flags unmarked checks, and
 // the journal a stopped release resumes from.
-import { appendFileSync, existsSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
+import { appendFileSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checksAt, GateError, gateAt, marksAt, parseSafety, safetyPositions, SAFETY_KINDS } from "../src/release/gate.ts";
 import type { Git } from "../src/release/git.ts";
-import { fileJournal, JOURNAL_DIR, passKey } from "../src/release/journal.ts";
+import { fileJournal, JOURNAL_FILE, passKey } from "../src/release/journal.ts";
 import { encodeRun, judgeRuns, judgeSealed, sealedRun } from "../src/release/judge.ts";
 import { gateProblems, kindsIn, looksLikeSafety, safetyProblems } from "../src/release/safety-lint.ts";
 import { loadSealedCases, sealedManifest, sealedPositions, sealedSafety } from "../src/release/sealed.ts";
@@ -183,29 +183,56 @@ describe("sealed marks", () => {
 });
 
 describe("the run journal", () => {
-  const parts = { sha: "a".repeat(40), harness: "claude-code", models: { draft: "d", judge: "j" }, skill: "a", sealed: false, run: 1, content: ["evals"] };
-  const pass = { runs: { "1": "+-" }, receipt: { models: ["d"], inputTokens: 1, outputTokens: 1, costUsd: 0.1 } };
+  const parts = { sha: "a".repeat(40), inputs: "i" as string | null, harness: "claude-code", models: { draft: "d", judge: "j" }, skill: "a", sealed: false, run: 1, content: ["evals"] };
+  const pass = { sha: "a".repeat(40), runs: { "1": "+-" }, receipt: { models: ["d"], inputTokens: 1, outputTokens: 1, costUsd: 0.1 } };
 
-  it("keys a pass to the commit, harness, models, skill, run and case content", () => {
-    const keys = [parts, { ...parts, sha: "b".repeat(40) }, { ...parts, harness: "gateway" }, { ...parts, models: { draft: "x", judge: "j" } }, { ...parts, models: { draft: "d", judge: "x" } }, { ...parts, skill: "b" }, { ...parts, sealed: true }, { ...parts, run: 2 }, { ...parts, content: ["edited"] }].map(passKey);
+  it("keys a pass to its inputs, harness, models, skill, run and case content", () => {
+    const keys = [parts, { ...parts, inputs: "other" }, { ...parts, inputs: null }, { ...parts, inputs: null, sha: "b".repeat(40) }, { ...parts, harness: "gateway" }, { ...parts, models: { draft: "x", judge: "j" } }, { ...parts, models: { draft: "d", judge: "x" } }, { ...parts, skill: "b" }, { ...parts, sealed: true }, { ...parts, run: 2 }, { ...parts, content: ["edited"] }].map(passKey);
     expect(new Set(keys).size).toBe(keys.length);
+    // With known inputs the commit does not matter.
+    expect(passKey({ ...parts, sha: "b".repeat(40) })).toBe(passKey(parts));
   });
 
   it("survives a restart and a line cut short by a kill, and keeps the first result", () => {
     const root = mkdtempSync(join(tmpdir(), "artemis-journal-"));
     const key = passKey(parts);
-    fileJournal(root, parts.sha).put(key, pass);
-    const file = join(root, JOURNAL_DIR, `${parts.sha}.jsonl`);
+    fileJournal(root).put(key, pass);
+    const file = join(root, JOURNAL_FILE);
     appendFileSync(file, `\n{"key":"${passKey({ ...parts, run: 2 })}","runs":{"1":"+`);
-    const again = fileJournal(root, parts.sha);
-    expect(again.get(key)).toEqual(pass);
-    expect(again.get(passKey({ ...parts, run: 2 }))).toBeUndefined();
+    const again = fileJournal(root);
+    expect(again.get(key)).toEqual([pass]);
+    expect(again.get(passKey({ ...parts, run: 2 }))).toEqual([]);
     again.put(passKey({ ...parts, run: 2 }), pass);
     appendFileSync(file, `\n${JSON.stringify({ key, ...pass, runs: { "1": "++" } })}`);
-    const third = fileJournal(root, parts.sha);
-    expect(third.get(passKey({ ...parts, run: 2 }))).toEqual(pass);
-    expect(third.get(key)?.runs).toEqual({ "1": "+-" });
-    third.clear();
-    expect(existsSync(file)).toBe(false);
+    const third = fileJournal(root);
+    expect(third.get(passKey({ ...parts, run: 2 }))).toEqual([pass]);
+    expect(third.get(key)[0]?.runs).toEqual({ "1": "+-" });
+    third.clear([key]);
+    expect([third.get(key), fileJournal(root).get(key)]).toEqual([[], []]);
+    // Other passes stay, and the ended one can be saved again.
+    expect(fileJournal(root).get(passKey({ ...parts, run: 2 }))).toEqual([pass]);
+    third.put(key, { ...pass, runs: { "1": "++" } });
+    expect(fileJournal(root).get(key)[0]?.runs).toEqual({ "1": "++" });
+  });
+
+  it("keeps cases saved one by one under a key, and only the new ones of a line that repeats some", () => {
+    const root = mkdtempSync(join(tmpdir(), "artemis-journal-"));
+    const key = passKey(parts);
+    const [a, b] = [fileJournal(root), fileJournal(root)];
+    a.put(key, { ...pass, runs: { "1": "-" } });
+    b.put(key, { ...pass, runs: { "1": "+", "2": "+" } });
+    expect(b.get(key).map((s) => s.runs)).toEqual([{ "1": "-" }, { "2": "+" }]);
+    expect(fileJournal(root).get(key)).toEqual(b.get(key));
+  });
+
+  it("writes each pass once, and two journals on one file lose nothing", () => {
+    const root = mkdtempSync(join(tmpdir(), "artemis-journal-"));
+    const [a, b] = [fileJournal(root), fileJournal(root)];
+    const keys = Array.from({ length: 40 }, (_, i) => passKey({ ...parts, run: i }));
+    keys.forEach((k, i) => (i % 2 ? a : b).put(k, pass));
+    a.put(keys[1]!, { ...pass, runs: { "1": "--" } });
+    expect(readFileSync(join(root, JOURNAL_FILE), "utf8").trim().split("\n")).toHaveLength(40);
+    const read = fileJournal(root);
+    expect(keys.every((k) => read.get(k)[0]?.runs["1"] === "+-")).toBe(true);
   });
 });

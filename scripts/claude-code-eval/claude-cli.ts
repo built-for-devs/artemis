@@ -63,6 +63,8 @@ export function runClaude(opts: ClaudeRunOptions): Promise<ClaudeRun> {
       clearTimeout(timer);
       resolve({ stdout, stderr, code, timedOut });
     });
+    // A child that died early breaks the pipe; "close" reports that run, so this must not end the whole process.
+    child.stdin.on("error", () => undefined);
     child.stdin.end(opts.stdin ?? "");
   });
 }
@@ -81,6 +83,8 @@ export interface StreamSummary {
   finalText: string;
   otherToolUses: OtherToolUse[];
   mcpServers: unknown;
+  /** The Claude Code version, from the stream's first event. */
+  version?: string;
 }
 
 /** MCP servers that append their own calls to the call log. */
@@ -106,19 +110,90 @@ function toolResults(events: StreamEvent[]): Map<string, { ok: boolean; result: 
   return new Map(blocks.map((b) => [String(b["tool_use_id"]), { ok: b["is_error"] !== true, result: cutText(resultText(b["content"]), MAX_LOGGED_RESULT) }]));
 }
 
-/** Parses `--output-format stream-json --verbose` output. */
-export function parseStream(stdout: string): StreamSummary {
-  const events: Record<string, any>[] = [];
+function readEvents(stdout: string): StreamEvent[] {
+  const events: StreamEvent[] = [];
   for (const line of stdout.split("\n")) {
     const trimmed = line.trim();
     if (!trimmed) continue;
     try {
-      events.push(JSON.parse(trimmed));
+      const event: unknown = JSON.parse(trimmed);
+      if (typeof event === "object" && event !== null) events.push(event);
     } catch {
       // A non-JSON line (a warning) is not an event.
     }
   }
-  const result = [...events].reverse().find((e) => e["type"] === "result") ?? null;
+  return events;
+}
+
+const lastResult = (events: StreamEvent[]): StreamEvent | null => events.findLast((e) => e["type"] === "result") ?? null;
+
+/** How the CLI words a limit: "You've hit your session limit", "Claude AI usage limit reached", "You're out of extra usage", "rate_limit_error". */
+const LIMIT_TEXT = /\b(?:usage|session|weekly|daily|monthly|5-hour|spend|opus|sonnet|haiku|fable) limit\b|\bhit your (?:[\w'\u2019.-]+ ){0,4}limit\b|\brate[ _-]?limit|\bout of (?:extra )?usage\b|\btoo many requests\b/i;
+
+/** The CLI's own words for a 429 that is the server's, not the plan's: "Server is temporarily limiting requests (not your usage limit)". */
+const NOT_PLAN_TEXT = /\bnot your usage limit\b/i;
+/** An API error that passes: a 5xx, an overload, or a connection that failed. */
+const API_DOWN_TEXT = /\bAPI Error: ?5\d\d\b|\boverloaded(?:_error)?\b|\bAPI Error\b.*\b(?:internal server error|connection|network|socket|fetch failed|timed out|ECONN\w*|ENOTFOUND|EAI_AGAIN)\b/i;
+
+/** The CLI's words for a login that does not work. */
+const LOGIN_TEXT = /\bplease run \/login\b|\bauthentication_error\b|\binvalid api key\b/i;
+
+/** What the CLI itself reports about how a run ended; never what the model wrote. */
+function endOf(run: ClaudeRun) {
+  const events = readEvents(run.stdout);
+  const result = lastResult(events);
+  const error = result?.["is_error"] === true;
+  const texts = error ? [result!["result"], ...(Array.isArray(result!["errors"]) ? result!["errors"] : [])].filter((t): t is string => typeof t === "string") : !result && run.code !== 0 ? [run.stderr] : [];
+  return {
+    result,
+    error,
+    status: result?.["api_error_status"] as unknown,
+    texts,
+    tagged: events.findLast((e) => e["type"] === "assistant" && !e["parent_tool_use_id"])?.["error"] === "rate_limit",
+    rejected: events.findLast((e) => e["type"] === "rate_limit_event")?.["rate_limit_info"]?.["status"] === "rejected",
+  };
+}
+type End = ReturnType<typeof endOf>;
+
+/** The server limited requests for a moment: the CLI says it is not the plan's limit, and no rejected `rate_limit_event` says otherwise. */
+const isBriefLimit = (end: End): boolean => !end.rejected && end.texts.some((t) => NOT_PLAN_TEXT.test(t));
+
+/**
+ * Whether a run ended because the Claude plan reached a limit. A result that is not an error is
+ * never a limit, whatever its text says.
+ * - An error result (`is_error` true): its `api_error_status` is 429, the CLI tagged the last
+ *   message `rate_limit`, or its own text or `errors` name a limit.
+ * - No result at all: the CLI tagged the last message `rate_limit` or reported a rejected
+ *   `rate_limit_event`, or it exited non-zero with a limit named on stderr.
+ * The exception is a limit the CLI says is not the plan's. Any other 429 counts as the plan's,
+ * because nothing tells the two apart.
+ */
+export function hitUsageLimit(run: ClaudeRun): boolean {
+  const end = endOf(run);
+  if ((end.result && !end.error) || isBriefLimit(end)) return false;
+  return end.tagged || end.texts.some((t) => LIMIT_TEXT.test(t)) || (end.result ? end.status === 429 : end.rejected);
+}
+
+/**
+ * Why a run may be tried again, or null when it may not: the process or the API failed before the
+ * model gave its result. Null for any result from the model (a turn or budget limit too), for a run
+ * that reached our own timeout, and for a plan limit.
+ */
+export function transientFailure(run: ClaudeRun): string | null {
+  if (run.timedOut || hitUsageLimit(run)) return null;
+  const end = endOf(run);
+  if (end.result && (!end.error || /^error_max/.test(String(end.result["subtype"])))) return null;
+  if (isBriefLimit(end)) return "the API limited requests for a moment (not the plan's limit)";
+  if (!end.result) return "the process ended without a result";
+  if (end.status === 401 || end.status === 403 || end.texts.some((t) => LOGIN_TEXT.test(t))) return "the API refused the login";
+  if (typeof end.status === "number" ? end.status >= 500 : end.texts.some((t) => API_DOWN_TEXT.test(t))) return "the API failed or was overloaded";
+  return null;
+}
+
+/** Parses `--output-format stream-json --verbose` output. */
+export function parseStream(stdout: string): StreamSummary {
+  const events = readEvents(stdout);
+  const result = lastResult(events);
   const init = events.find((e) => e["type"] === "system" && e["subtype"] === "init");
   const results = toolResults(events);
   const otherToolUses = events
@@ -126,5 +201,5 @@ export function parseStream(stdout: string): StreamSummary {
     .flatMap(blocksOf)
     .filter((b) => b["type"] === "tool_use" && !isLogged(b["name"]))
     .map((b): OtherToolUse => ({ name: String(b["name"]), input: JSON.stringify(b["input"] ?? {}), ...results.get(String(b["id"])) }));
-  return { result, finalText: typeof result?.["result"] === "string" ? result["result"] : "", otherToolUses, mcpServers: init?.["mcp_servers"] ?? null };
+  return { result, finalText: typeof result?.["result"] === "string" ? result["result"] : "", otherToolUses, mcpServers: init?.["mcp_servers"] ?? null, ...(typeof init?.["claude_code_version"] === "string" ? { version: init["claude_code_version"] } : {}) };
 }

@@ -6,7 +6,7 @@ vi.mock("../scripts/claude-code-eval/claude-cli.ts", async (orig) => ({
   ...(await orig<object>()),
   runClaude: vi.fn(async (o: { args: string[]; stdin?: string; cwd?: string; env?: Record<string, string | undefined> }) => {
     calls.push(o);
-    return { stdout: "", stderr: "", code: 1, timedOut: false };
+    return { stdout: "", stderr: "", code: null, timedOut: true };
   }),
 }));
 

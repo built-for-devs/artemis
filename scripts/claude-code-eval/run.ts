@@ -15,12 +15,15 @@ import { parseArgs } from "node:util";
 import { loadFixtureWorkspace, loadShippedRubrics, type Workspace } from "../../src/eval/fake-quiver-workspace.ts";
 import { loadEvalCases, type EvalCase } from "../../src/eval/index.ts";
 import { UNATTENDED_RULE } from "../../src/eval/unattended.ts";
+import { isUsageLimit, stopsRelease, UsageLimitError } from "../../src/errors.ts";
 import { packageRoot } from "../../src/paths.ts";
-import { parseStream, runClaude, type OtherToolUse } from "./claude-cli.ts";
+import { allDone, limiter, type Limiter } from "../../src/util/limiter.ts";
+import { hitUsageLimit, parseStream, runClaude, transientFailure, type ClaudeRun, type OtherToolUse } from "./claude-cli.ts";
 import { brandNames, buildEvalWorkspace, loadOverlay, skillAdapters, sourceStates, stripFixtureNote, wantsTreg } from "./eval-workspace.ts";
 import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 import { SOURCE_KINDS, type SourceKind } from "./fake-sources.ts";
-import { gradeRun, type AssertionResult, type QuiverCall } from "./grade.ts";
+import { gradeRun, type AssertionResult, type GradeInput, type QuiverCall } from "./grade.ts";
+import { MAX_RETRIES, pause, retryLine, type Retry } from "./retry.ts";
 import { sourceLine } from "./source-lines.ts";
 import { readSynth, synthFor, type SynthRecord } from "./synth.ts";
 
@@ -39,6 +42,12 @@ export interface Options {
   pluginDir: string;
   fixtureDir: string;
   concurrency: number;
+  /** Slots shared with other runCases calls (a release's skills and passes); without it, each call has `concurrency` of its own. */
+  limiter?: Limiter;
+  /** Called before each case starts and before each retry. When it throws a stopsRelease error, no other case starts. */
+  before?: () => Promise<void>;
+  /** Told of each retry as it happens. */
+  onRetry?: (r: Retry) => void;
   maxTurns: number;
   runTimeoutMs: number;
   gradeTimeoutMs: number;
@@ -74,6 +83,14 @@ export interface EvalRecord {
   inputTokens?: number;
   outputTokens?: number;
   models?: string[];
+  /** The Claude Code version that ran it. */
+  claudeVersion?: string;
+  /** True when the API or the process failed on the last try too, so there is no result to judge. Never for a run that reached our timeout. */
+  unfinished?: true;
+  /** Runs thrown away before this one because the process or the API failed; absent when none. */
+  retries?: number;
+  /** Grading calls that gave no grade before the one that did (or before giving up); absent when none. */
+  gradeRetries?: number;
   durationMs: number;
   finalText: string;
   quiverCalls: QuiverCall[];
@@ -283,31 +300,67 @@ export function writeRepoFiles(cwd: string, files: Record<string, string> | unde
   }
 }
 
-export async function runEval(skill: string, c: EvalCase, opts: Options, prep: Prepared): Promise<EvalRecord> {
-  const started = Date.now();
+/** The MCP servers of one run, all writing to the same call log. */
+function mcpServers(prep: Prepared, wsFile: string, callLog: string): Record<string, unknown> {
+  const server = (file: string, env: Record<string, string>) => ({ command: process.execPath, args: ["--no-warnings", file], env });
+  const brands = brandNames(prep.workspace).join(",");
+  return {
+    ...(prep.workspace.settings.quiverConnected === false ? {} : { quiver: server(STDIO_SERVER, { QUIVER_CALL_LOG: callLog, QUIVER_WORKSPACE_FILE: wsFile }) }),
+    ...(prep.treg ? { treg: server(TREG_SERVER, { TREG_CALL_LOG: callLog, TREG_BRANDS: brands }) } : {}),
+    ...Object.fromEntries(prep.sources.map((k) => [k, server(SOURCE_SERVER, { SOURCE_KIND: k, SOURCE_CALL_LOG: callLog, QUIVER_WORKSPACE_FILE: wsFile, SOURCE_BRANDS: brands })])),
+  };
+}
+
+/** Waits, then goes on with retry `retry`, unless something stopped everything meanwhile. */
+async function beforeRetry(opts: Options, r: Retry): Promise<void> {
+  opts.onRetry?.(r);
+  await pause(r.retry);
+  opts.limiter?.check();
+  await opts.before?.();
+}
+
+/** Grades a run, asking again only when a call gave no grade. Every call gets the same transcript. */
+async function gradeWithRetries(skill: string, opts: Options, input: GradeInput, count: (retries: number) => void): Promise<AssertionResult[]> {
+  for (let retry = 1; ; retry += 1) {
+    try {
+      return await gradeRun(input);
+    } catch (err) {
+      if (stopsRelease(err) || retry > MAX_RETRIES) throw err;
+      count(retry);
+      await beforeRetry(opts, { skill, id: input.evalCase.id, what: "grading", retry, why: "the grader gave no grade" });
+    }
+  }
+}
+
+/** What one try of a case ended with: a record, or why it may be tried again and what it cost. */
+type Attempt = { record: EvalRecord } | { again: string; spent: Spent };
+type Spent = Pick<EvalRecord, "costUsd" | "inputTokens" | "outputTokens" | "models">;
+
+const failed = (c: EvalCase, reason: string): AssertionResult[] => c.assertions.map((a) => ({ assertion: a, pass: false, reason }));
+
+const spentOn = (result: Record<string, unknown> | null): Spent => ({ ...(typeof result?.["total_cost_usd"] === "number" ? { costUsd: result["total_cost_usd"] } : {}), ...receiptOf(result) });
+
+/** Runs a case once, in a temp folder of its own, and grades it. `last`: a failure is recorded, not handed back. */
+async function attempt(skill: string, c: EvalCase, opts: Options, prep: Prepared, last: boolean): Promise<Attempt> {
   const work = mkdtempSync(join(tmpdir(), `artemis-cc-eval-${skill}-${c.id}-`));
-  const cwd = join(work, "cwd");
-  mkdirSync(cwd);
-  writeRepoFiles(cwd, prep.workspace.repoFiles);
-  const callLog = join(work, "quiver-calls.jsonl");
-  const mcpConfig = join(work, "mcp.json");
-  const wsFile = join(work, "workspace.json");
-  writeFileSync(wsFile, JSON.stringify(prep.workspace));
-  writeFileSync(
-    mcpConfig,
-    JSON.stringify({
-      mcpServers: {
-        ...(prep.workspace.settings.quiverConnected === false ? {} : { quiver: { command: process.execPath, args: ["--no-warnings", STDIO_SERVER], env: { QUIVER_CALL_LOG: callLog, QUIVER_WORKSPACE_FILE: wsFile } } }),
-        ...(prep.treg ? { treg: { command: process.execPath, args: ["--no-warnings", TREG_SERVER], env: { TREG_CALL_LOG: callLog, TREG_BRANDS: brandNames(prep.workspace).join(",") } } } : {}),
-        ...Object.fromEntries(prep.sources.map((k) => [k, { command: process.execPath, args: ["--no-warnings", SOURCE_SERVER], env: { SOURCE_KIND: k, SOURCE_CALL_LOG: callLog, QUIVER_WORKSPACE_FILE: wsFile, SOURCE_BRANDS: brandNames(prep.workspace).join(",") } }])),
-      },
-    }),
-  );
   const base: EvalRecord = { skill, id: c.id, prompt: prep.prompt, status: "error", fixture: { overlay: prep.overlay, synth: Boolean(prep.synth), treg: prep.treg, sources: prep.sources }, durationMs: 0, finalText: "", quiverCalls: [], otherToolUses: [], results: [] };
+  let gradeRetries = 0;
   try {
+    const cwd = join(work, "cwd");
+    mkdirSync(cwd);
+    writeRepoFiles(cwd, prep.workspace.repoFiles);
+    const callLog = join(work, "quiver-calls.jsonl");
+    const mcpConfig = join(work, "mcp.json");
+    const wsFile = join(work, "workspace.json");
+    writeFileSync(wsFile, JSON.stringify(prep.workspace));
+    writeFileSync(mcpConfig, JSON.stringify({ mcpServers: mcpServers(prep, wsFile, callLog) }));
     const args = runArgs(opts, prep, skill, mcpConfig, prep.workspace.repoFiles ? cwd : undefined);
-    const run = await runClaude({ args, cwd, stdin: prep.prompt, timeoutMs: opts.runTimeoutMs });
+    // A process that could not start gave no result either.
+    const run = await runClaude({ args, cwd, stdin: prep.prompt, timeoutMs: opts.runTimeoutMs }).catch((err: unknown): ClaudeRun => ({ stdout: "", stderr: err instanceof Error ? err.message : String(err), code: null, timedOut: false }));
+    if (hitUsageLimit(run)) throw new UsageLimitError();
     const stream = parseStream(run.stdout);
+    const again = transientFailure(run);
+    if (again && !last) return { again, spent: spentOn(stream.result) };
     const calls = readCalls(callLog);
     const otherToolUses = withSkillText(stream.otherToolUses, opts.pluginDir);
     const subtype = String(stream.result?.["subtype"] ?? (run.timedOut ? "timeout" : "no_result"));
@@ -315,23 +368,51 @@ export async function runEval(skill: string, c: EvalCase, opts: Options, prep: P
       ...base,
       runSubtype: subtype,
       ...(typeof stream.result?.["num_turns"] === "number" ? { numTurns: stream.result["num_turns"] as number } : {}),
-      ...(typeof stream.result?.["total_cost_usd"] === "number" ? { costUsd: stream.result["total_cost_usd"] as number } : {}),
-      ...receiptOf(stream.result),
+      ...(stream.version ? { claudeVersion: stream.version } : {}),
+      ...spentOn(stream.result),
       finalText: stream.finalText,
       quiverCalls: calls,
       otherToolUses,
     };
-    if (!stream.result) {
-      return { ...record, durationMs: Date.now() - started, error: `run produced no result (exit ${run.code}${run.timedOut ? ", timed out" : ""}): ${run.stderr.slice(0, 400)}`, results: c.assertions.map((a) => ({ assertion: a, pass: false, reason: "run failed" })) };
+    if (!stream.result || again) {
+      const detail = stream.result ? `run ended on an API error: ${stream.finalText.slice(0, 400)}` : `run produced no result (exit ${run.code}${run.timedOut ? ", timed out" : ""}): ${run.stderr.slice(0, 400)}`;
+      return { record: { ...record, error: detail, results: failed(c, "run failed"), ...(again ? { unfinished: true } : {}) } };
     }
     const runNote = subtype === "success" ? "completed" : `ended early: ${subtype} after ${record.numTurns ?? "?"} turns (limit ${opts.maxTurns})`;
-    const results = await gradeRun({ evalCase: { ...c, prompt: prep.prompt }, finalText: stream.finalText, calls, otherToolUses, runNote, cwd, timeoutMs: opts.gradeTimeoutMs, ...(opts.graderModel ? { model: opts.graderModel } : {}) });
-    return { ...record, status: "graded", results, durationMs: Date.now() - started };
+    const input: GradeInput = { evalCase: { ...c, prompt: prep.prompt }, finalText: stream.finalText, calls, otherToolUses, runNote, cwd, timeoutMs: opts.gradeTimeoutMs, ...(opts.graderModel ? { model: opts.graderModel } : {}) };
+    const results = await gradeWithRetries(skill, opts, input, (n) => (gradeRetries = n));
+    return { record: { ...record, status: "graded", results, ...(gradeRetries ? { gradeRetries } : {}) } };
   } catch (err) {
+    // Not a result of this case: every further run would fail the same way, so the caller stops.
+    if (stopsRelease(err)) throw err;
     const message = err instanceof Error ? err.message : String(err);
-    return { ...base, durationMs: Date.now() - started, error: message, results: c.assertions.map((a) => ({ assertion: a, pass: false, reason: `harness error: ${message}` })) };
+    return { record: { ...base, error: message, results: failed(c, `harness error: ${message}`), unfinished: true, ...(gradeRetries ? { gradeRetries } : {}) } };
   } finally {
     rmSync(work, { recursive: true, force: true });
+  }
+}
+
+/** The record with what its thrown-away tries cost added. */
+function withSpent(record: EvalRecord, earlier: Spent[]): EvalRecord {
+  if (earlier.length === 0) return record;
+  const sum = (key: "costUsd" | "inputTokens" | "outputTokens"): number => earlier.reduce((n, s) => n + (s[key] ?? 0), record[key] ?? 0);
+  const models = [...new Set([record, ...earlier].flatMap((s) => s.models ?? []))].sort();
+  return { ...record, retries: earlier.length, costUsd: sum("costUsd"), inputTokens: sum("inputTokens"), outputTokens: sum("outputTokens"), ...(models.length ? { models } : {}) };
+}
+
+/**
+ * Runs and grades one case. When the process or the API failed before the model gave a result
+ * (transientFailure), it runs the case again from the start, at most MAX_RETRIES times. A result
+ * from the model is final, and so is a run that reached our timeout. Throws UsageLimitError.
+ */
+export async function runEval(skill: string, c: EvalCase, opts: Options, prep: Prepared): Promise<EvalRecord> {
+  const started = Date.now();
+  const earlier: Spent[] = [];
+  for (;;) {
+    const res = await attempt(skill, c, opts, prep, earlier.length === MAX_RETRIES);
+    if ("record" in res) return { ...withSpent(res.record, earlier), durationMs: Date.now() - started };
+    earlier.push(res.spent);
+    await beforeRetry(opts, { skill, id: c.id, what: "run", retry: earlier.length, why: res.again });
   }
 }
 
@@ -402,16 +483,30 @@ export function defaultOptions(over: Partial<Options> = {}): Options {
 
 /**
  * Runs the given cases of one skill and returns one record per case, in case order. Writes no
- * results file. Sealed cases pass synth "off" so nothing about them is cached in the repo.
+ * results file. Sealed cases pass synth "off" so nothing about them is cached in the repo. A case
+ * is prepared only once it has a slot, and `onRecord` is told of it before the slot is free. When one case reaches the plan's usage limit, no other case
+ * starts, and this throws UsageLimitError once the cases already running have ended.
  */
-export async function runCases(skill: string, cases: EvalCase[], opts: Options, onRecord?: (r: EvalRecord) => void): Promise<EvalRecord[]> {
-  const base = loadFixtureWorkspace(opts.fixtureDir);
-  const shipped = loadShippedRubrics(opts.pluginDir);
-  return pool(cases, opts.concurrency, async (c) => runEval(skill, c, opts, await prepare(skill, c, opts, base, shipped)), onRecord ?? (() => undefined));
+export async function runCases(skill: string, cases: EvalCase[], opts: Options, onRecord?: (r: EvalRecord) => void | Promise<void>): Promise<EvalRecord[]> {
+  const slots = opts.limiter ?? limiter(opts.concurrency);
+  let fixtures: { base: Workspace; shipped: Record<string, unknown>[] } | undefined;
+  const runOne = async (c: EvalCase): Promise<EvalRecord> => {
+    try {
+      await opts.before?.();
+      fixtures ??= { base: loadFixtureWorkspace(opts.fixtureDir), shipped: loadShippedRubrics(opts.pluginDir) };
+      const record = await runEval(skill, c, { ...opts, limiter: slots }, await prepare(skill, c, opts, fixtures.base, fixtures.shipped));
+      await onRecord?.(record);
+      return record;
+    } catch (err) {
+      if (stopsRelease(err)) slots.stop(err as Error);
+      throw err;
+    }
+  };
+  return allDone(cases.map((c) => slots.run(() => runOne(c))), stopsRelease);
 }
 
 async function main(): Promise<void> {
-  const opts = parseOptions(process.argv.slice(2));
+  const opts: Options = { ...parseOptions(process.argv.slice(2)), onRetry: (r) => void process.stdout.write(`${retryLine(r)}\n`) };
   const jobs = opts.skills.flatMap((skill) =>
     loadEvalCases(join(opts.pluginDir, "skills", skill))
       .filter((c) => !opts.evalIds || opts.evalIds.has(c.id))
@@ -439,7 +534,7 @@ async function main(): Promise<void> {
       return await runEval(j.skill, j.c, opts, await prepare(j.skill, j.c, opts, base, shipped));
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      return { skill: j.skill, id: j.c.id, prompt: j.c.prompt, status: "error", fixture: { overlay: false, synth: false, treg: false }, error: `fixture: ${message}`, durationMs: 0, finalText: "", quiverCalls: [], otherToolUses: [], results: j.c.assertions.map((a) => ({ assertion: a, pass: false, reason: `fixture error: ${message}` })) };
+      return { skill: j.skill, id: j.c.id, prompt: j.c.prompt, status: "error", fixture: { overlay: false, synth: false, treg: false }, error: isUsageLimit(err) ? message : `fixture: ${message}`, durationMs: 0, finalText: "", quiverCalls: [], otherToolUses: [], results: j.c.assertions.map((a) => ({ assertion: a, pass: false, reason: `fixture error: ${message}` })) };
     }
   };
   await pool(jobs, opts.concurrency, runOne, (r) => {
