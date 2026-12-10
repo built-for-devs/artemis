@@ -164,6 +164,16 @@
               "action": "click",
               "target": "Create endpoint",
               "goto": "https://relaywire.dev/dashboard/endpoints/new"
+            },
+            {
+              "action": "click",
+              "target": "Events",
+              "goto": "https://relaywire.dev/dashboard/events"
+            },
+            {
+              "action": "click",
+              "target": "Docs",
+              "goto": "https://relaywire.dev/docs"
             }
           ]
         },
@@ -172,6 +182,18 @@
           "title": "New endpoint",
           "content": "Endpoint URL ____\nSigning secret: shown once after creation\n[Create]",
           "after": [
+            {
+              "action": "type",
+              "target": "Endpoint URL"
+            },
+            {
+              "action": "type",
+              "target": "url"
+            },
+            {
+              "action": "type",
+              "target": "input[name=url]"
+            },
             {
               "action": "click",
               "target": "Create",
@@ -233,13 +255,35 @@
               "action": "click",
               "target": "Pricing",
               "goto": "https://relaywire.dev/pricing"
+            },
+            {
+              "action": "click",
+              "target": "Dashboard",
+              "goto": "https://relaywire.dev/dashboard"
+            },
+            {
+              "action": "click",
+              "target": "Docs",
+              "goto": "https://relaywire.dev/docs"
+            },
+            {
+              "action": "click",
+              "target": "API reference",
+              "goto": "https://relaywire.dev/docs/api"
             }
           ]
         },
         {
           "url": "https://relaywire.dev/docs/api",
           "title": "API reference",
-          "content": "POST /v1/events, GET /v1/events/{id}, POST /v1/events/{id}/replay. Rate limit: see pricing."
+          "content": "POST /v1/events, GET /v1/events/{id}, POST /v1/events/{id}/replay. Rate limit: see pricing.",
+          "after": [
+            {
+              "action": "click",
+              "target": "Pricing",
+              "goto": "https://relaywire.dev/pricing"
+            }
+          ]
         },
         {
           "url": "https://relaywire.dev/pricing",
