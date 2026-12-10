@@ -22,14 +22,14 @@ This skill writes the brief and the copy. It never publishes a page. A yes on th
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry, `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `competitiveLandscape`, `whyAlternativesFallShort`, `objections`, `switchingDynamics`.
 2. **Lists.**
-   - `get_campaign` for the campaign named in `traffic_source` (the ad, post, email or event that sends people here), or `list_campaigns` when only a name is given.
+   - `get_campaign` for the campaign named in `traffic_source` (the ad, post, email or event that sends people here), or `list_campaigns` then `get_campaign` on the row whose name matches when only a name or a feature is given. Open the post or email that sends the traffic with `list_content` and `get_content` to take its promise word for word.
    - `list_research_entries` and `list_quotes` filtered to the audience, for the words and the objections.
    - `list_content` for docs, guides and a changelog entry about the subject, and `list_content(content_type: "landing_page")` for existing landing pages.
    - `list_competitors` when the page answers "why not X".
    - `get_content_metrics` for earlier landing pages, to take a baseline.
 3. **Memory.** `recall(query: "landing pages", scope: "me")` and `recall(query: "landing pages", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `landing-page` (conventions, section 5). When there is none, offer the shipped one in `references/landing-page-rubric.md`.
-5. **Questions.** Ask only what Quiver didn't answer: the one action the page asks for, and where the visitors come from. Confirm the audience and the campaign in one line rather than asking again: "The campaign record says this page serves the Q1 Schedules API launch for platform engineers. Right?"
+5. **Questions.** Ask only what Quiver didn't answer: the one action the page asks for, and where the visitors come from. Confirm the audience and the campaign in one line rather than asking again (unattended: print that line, starting "Assuming:", and go on): "The campaign record says this page serves the Q1 Schedules API launch for platform engineers. Right?"
 
 ## Method
 
@@ -37,7 +37,7 @@ Load `references/method.md` for page length, section order and the proof slot ru
 
 1. **Name the one job.** One audience, one goal, one action. When the person names two goals ("sign up and book a demo"), pick the primary and make the other a secondary link for readers who are not ready, or write two pages. State the choice and the reason in the brief.
 2. **Match the message.** Take the headline, offer and promise of the source (the ad, post, email or event slot) from `get_campaign` or the person. The page's first screen must continue that promise in the same words. When the source says "ship on-call rotations in 10 minutes", the page cannot open with a different claim.
-3. **Read the visitor.** From the audience entry and research: what they know, what they were doing when they clicked, what they fear. Rank the objections from `objections` and `switchingDynamics` by how often research or quotes mention them. Each ranked objection gets a section, an answer and a source.
+3. **Read the visitor.** From the audience entry and research: what they know, what they were doing when they clicked, what they fear. Rank the objections from `objections` and `switchingDynamics` by how often research or quotes mention them. Each ranked objection gets a section, an answer and a source. Show the ranking as a table with the columns Objection, Research entry and quote ids that mention it, Count; rank by Count, and cite ids from `list_research_entries` and `list_quotes`, not the `objections` field alone.
 4. **Pick length.** Short for a low-commitment action (key, waitlist, newsletter, free tier with no card). Long when the action costs time, money or a security review (demo request, paid plan, SSO setup), because the objections need room. Say which and why.
 5. **Write the first screen.** Headline: the outcome in `customerLanguage`. Subhead: how it works and for whom, in one sentence. Primary call to action: a verb and the thing they get, never "Submit". Write three headline variants and pick one; record the other two under skipped options with the reason.
 6. **Order the sections.** Follow `references/method.md`. Developer pages show the real thing early: a command, a code sample or a screenshot of the product, taken from docs and marked verified or unverified.
@@ -45,7 +45,8 @@ Load `references/method.md` for page length, section order and the proof slot ru
 8. **Answer objections in rank order.** One short section each: the objection in the visitor's words, the answer, the proof. An objection with no answer in context is a gap, not a paragraph of reassurance. State limits plainly on the page: "Supports OIDC. SAML is not supported."
 9. **Find-ability and tracking.** Title tag (60 characters or fewer), meta description (155 or fewer), URL slug, one standalone sentence that states what the page offers and for whom, and the events to track: page view, primary CTA click, form submit, with UTM handling. State the baseline from `get_content_metrics` when one exists, and "no baseline" otherwise. Do not invent a target.
 10. **Voice pass and sourcing.** Sweep `wordsToAvoid`. Every factual statement on the page has a row in the proof inventory.
-11. **Score and route** by conventions section 6.
+11. **Before you finish.** Reread the page copy line by line: scan the copy for every number, percentage, duration ("a day", "10 minutes") and count: each one has its own row in the proof inventory with its source and permitted use, and one with no source is cut from the copy; every quote has a row too, including a `customerLanguage` verbatim used in a heading (row: the words, its source such as the research entry id, permitted use); figures are copied exactly as `proofPoints` words them, with that entry's evidence as the source, never a more precise figure from a research entry; a quote with no recorded permission appears nowhere on the page, headings included (an objection heading is written fresh, never copied from a quote); count the `gap:` labels in the brief and the `create_task` calls: there is exactly one task per gap, and each gap row names its task id; the artifact is saved with `type: "landing_page"` exactly, never `other`; the content record has `content_type: "landing_page"`.
+12. **Score and route** by conventions section 6.
 
 ## Output
 
