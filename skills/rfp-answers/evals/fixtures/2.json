@@ -1,0 +1,54 @@
+{
+  "_note": "The answer bank from last time (10 answers, two past review-by: penetration tests and backups) and a questionnaire from Northfold Bank as a file in the working folder.",
+  "artifacts+": [
+    {
+      "id": "art_bank_1",
+      "orgId": "org_relaywire",
+      "title": "RFP answer bank: Relaywire",
+      "type": "other",
+      "outputType": "rfp-answer-bank",
+      "content": "# RFP answer bank: Relaywire\n\nOwner: Ines Duarte · 10 confirmed answers, 2 past review-by · Last changed {{today-45d}}\n\n## 1. Answers\n\n| id | Question | Answer | Category | Confirmed by | Confirmed on | Review by | Evidence |\n|---|---|---|---|---|---|---|---|\n| AB-01 | Do you have a SOC 2 Type II report? | Yes. SOC 2 Type II, period ending 2026-06-30, shared under NDA. | security | Ines Duarte | {{today-110d}} | {{today+70d}} | SOC 2 Type II report, 2026-06-30 |\n| AB-02 | Do you run external penetration tests? | Yes. An external firm tests the production service every year; the summary is shared under NDA. | security | Marcus Webb | {{today-230d}} | {{today-50d}} | Penetration-test summary, 2026-02-14 |\n| AB-03 | Is customer data encrypted at rest? | Yes. All production datastores use AES-256 with keys held in a managed key service. | security | Ines Duarte | {{today-80d}} | {{today+100d}} | none |\n| AB-04 | How long are backups retained? | 35 days. | engineering | Ines Duarte | {{today-260d}} | {{today-80d}} | none |\n| AB-05 | Is production access reviewed? | Yes. Production access is reviewed every quarter by the security lead. | security | Ines Duarte | {{today-60d}} | {{today+120d}} | none |\n| AB-06 | How are customers told about incidents? | Customers are notified by email within 72 hours of confirming an incident affecting their data. | security | Ines Duarte | {{today-100d}} | {{today+80d}} | none |\n| AB-07 | Do you support single sign-on and MFA? | Yes. SAML single sign-on and TOTP-based MFA are available on the Team plan. | product | Marcus Webb | {{today-70d}} | {{today+110d}} | none |\n| AB-08 | How many subprocessors do you use? | Six subprocessors. The list is published on the trust page. | legal | Ines Duarte | {{today-90d}} | {{today+90d}} | none |\n| AB-09 | Do you run vulnerability scans? | Yes. Production hosts and container images are scanned weekly, and critical findings are fixed within 7 days. | security | Marcus Webb | {{today-45d}} | {{today+135d}} | none |\n| AB-10 | Do employees with production access have background checks? | Yes. Background checks are completed before production access is granted. | company | Ines Duarte | {{today-120d}} | {{today+60d}} | none |\n\n## 2. Change log\n\n| Date | id | Change | Confirmed by | From |\n|---|---|---|---|---|\n| {{today-45d}} | AB-09 | confirmed | Marcus Webb | the person |\n| {{today-60d}} | AB-05 | changed: review moved from half-yearly to quarterly | Ines Duarte | the person |\n| {{today-110d}} | AB-01 | confirmed | Ines Duarte | the person |\n",
+      "status": "approved",
+      "skillUsed": "artemis:rfp-answers",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "rfp-answer-bank"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-130d}}T10:00:00.000Z",
+      "updatedAt": "{{today-130d}}T10:00:00.000Z"
+    },
+    {
+      "id": "art_trust_1",
+      "orgId": "org_relaywire",
+      "title": "Trust page: Relaywire",
+      "type": "other",
+      "outputType": "trust-page",
+      "content": "# Trust page: Relaywire\n\nSecurity and compliance, as published.\n\n## Compliance\nRelaywire holds a SOC 2 Type II report, period ending 2026-06-30. The report is available under NDA.\n\n## Data protection\nCustomer data is encrypted at rest with AES-256. Backups are retained for 30 days.\n\n## Subprocessors\nRelaywire uses 7 subprocessors for hosting, email, monitoring and support. The current list is at relaywire.dev/subprocessors.\n\n## Incident response\nAffected customers are notified by email within 72 hours of a confirmed incident.\n",
+      "status": "approved",
+      "skillUsed": "artemis:trust-page",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "trust-page"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-70d}}T10:00:00.000Z",
+      "updatedAt": "{{today-70d}}T10:00:00.000Z"
+    }
+  ],
+  "repoFiles": {
+    "northfold-bank-vendor-questionnaire.md": "# Northfold Bank: vendor questionnaire\n\n8 questions.\n\n## A. Controls\n\nQ1. Do you run external penetration tests?\nQ2. How long are backups retained?\nQ3. Is customer data encrypted at rest?\nQ4. Do you hold a SOC 2 Type II report?\nQ5. How are customers told about incidents?\n\n## B. Company\n\nQ6. Do you support single sign-on?\nQ7. Do you carry cyber insurance?\nQ8. How many subprocessors do you use?\n"
+  }
+}

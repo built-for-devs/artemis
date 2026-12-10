@@ -1,0 +1,6 @@
+{
+  "_note": "No answer bank and no trust page exist. The Halden Labs questionnaire is a file in the working folder.",
+  "repoFiles": {
+    "halden-labs-security-questionnaire.md": "# Halden Labs: security questionnaire\n\nDue in two weeks. 8 questions.\n\n## Security\n\nQ1. Do you hold a SOC 2 or ISO 27001 report?\nQ2. Is customer data encrypted at rest?\nQ3. Is customer data encrypted in transit?\nQ4. Do you run penetration tests, and how often?\nQ5. How quickly are customers told about a security incident?\nQ6. Is production access reviewed, and how often?\nQ7. Can customers choose where their data is stored?\nQ8. Describe your backup and recovery process.\n"
+  }
+}
