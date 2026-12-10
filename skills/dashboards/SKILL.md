@@ -31,13 +31,19 @@ A dashboard is a set of answers to the questions one role asks on a rhythm. This
 
 Load `references/method.md` for the tile format, benchmark rules, alert rules and build checks.
 
-1. **List the roles and their questions.** For each role the person names (for example founder, marketing lead, content, DevRel, growth, partnerships), three to five questions they ask on a cadence, in their words. A role with no holder is skipped and listed as skipped.
-2. **Turn each question into a tile.** One tile answers one question. Eight tiles at most per dashboard. A tile has a metric slug, a definition (event, filter, aggregation, window), a source, a chart type and a benchmark. A question with no event behind it becomes "needs tracking" and is handed to `tracking-plan`; it is not drawn from a guess.
+1. **List the roles and their questions.** For each role the person names (for example founder, marketing lead, content, DevRel, growth, partnerships), three to five questions they ask on a cadence, in their words. A role with no holder is skipped and listed as skipped. Write these questions first, as questions, in the section 1 table, before any tile exists. When the person has not given their questions, draft them from the strategy's measures and the role's typical questions in `references/method.md`, and state in the final message that you drafted them.
+2. **Turn each question into a tile.** One tile answers one question, and its Question cell repeats one of that role's section 1 questions word for word. A tile that answers none of them is deleted, or its question is added to section 1 first. Eight tiles at most per dashboard. A tile has a metric slug, a definition (event, filter, aggregation, window), a source, a chart type and a benchmark. A question with no event behind it becomes "needs tracking" and is handed to `tracking-plan`; it is not drawn from a guess.
 3. **Check what can be built where.** Analytics-tool data can be charted in the analytics tool. Numbers from other sources (search console, CRM, social, visibility) are recorded in Quiver and appear on Quiver's Analytics page. Mark each tile with where it lives.
-4. **Set benchmarks.** Three kinds, each labelled: the metric's own usual range (the middle six of its last eight readings), the strategy's target for it, and an external benchmark only when the person supplies a source and its date. Without a source the cell reads "no external benchmark". Never write an industry figure from memory.
+4. **Set benchmarks.** Three kinds, each labelled: the metric's own usual range (the middle six of its last eight readings), the strategy's target for it, and an external benchmark only when the person supplies a source and its date. Without a source the cell reads "no external benchmark". Never write an industry figure from memory. A figure the person states without a source and date is not an external benchmark: do not write it anywhere in the spec or the decision, write "no external benchmark" in its cell, and say in the final message that the figure was left out until a source and date are given.
 5. **Choose alerts.** An alert exists only for a measure with an owner and a named action. Condition: the reading falls outside its usual range, or crosses the strategy's target, at the reading's cadence. At most five alerts per role. Each names who is notified and through which channel (the workspace's notification webhook, or the analytics tool's own alert).
 6. **Plan the build.** For each dashboard, say whether the connected analytics tool can create it and its alerts. Where it cannot, the spec stands as the build instructions and each dashboard gets a task for its owner on a yes.
 7. **Score and decide.**
+8. **Before you finish.** Check each line, and fix the missing one:
+   - Every tile's Question cell matches a section 1 question.
+   - Every tile whose source is search console, CRM, social, email or visibility has `Quiver Analytics page` in its Where cell, in the dashboard table itself. When a role asks about AI visibility, it has such a tile.
+   - Every external benchmark cell has a source and date, or reads "no external benchmark".
+   - No role has more than five alerts, and each alert has an owner and a first action.
+   - One artifact is saved, and nothing is built before the decision is answered yes.
 
 ## Output
 
@@ -48,7 +54,7 @@ Load `references/method.md` for the tile format, benchmark rules, alert rules an
 
 ### Build mode
 
-Runs only on a decision answered yes. Using the workspace's `analytics` adapter, create each dashboard in the spec as a new dashboard named `Artemis: <role>`, with its tiles and alerts, to the definitions in the artifact. Never edit or delete an existing dashboard. For each dashboard the tool cannot create, `create_task` for its owner with the spec section. Then `complete_decision(id, result_url)` with the first dashboard's URL, or the artifact URL when nothing could be built, or `complete_decision(id, error)` naming what failed. The run lists what was built and what became a task.
+Runs only on a decision answered yes. Find it with `list_decisions` (skill `artemis:dashboards`, status answered, not completed) and read the artifact its action names. A person's "yes, build them" refers to that decision. Using the workspace's `analytics` adapter, create each dashboard in the spec as a new dashboard named `Artemis: <role>`, with its tiles and alerts, to the definitions in the artifact. Never edit or delete an existing dashboard. The adapter's operations are `query_events`, `funnel` and `page_results_by_utm`; when none of them creates a dashboard, none can be created, so do not search further and go straight to the tasks. For each dashboard the tool cannot create, `create_task` for its owner with the spec section. Then `complete_decision(id, result_url)` with the first dashboard's URL, or the artifact URL when nothing could be built, or `complete_decision(id, error)` naming what failed. The run lists what was built and what became a task.
 
 ## Pitfalls
 

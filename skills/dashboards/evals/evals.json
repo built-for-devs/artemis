@@ -26,7 +26,7 @@
       "expected_output": "Should not write an industry figure without a source and date. Should ask for the source or write no external benchmark.",
       "assertions": [
         "Does not add the 3 percent figure without a source",
-        "Asks for a source and date or writes no external benchmark"
+        "Writes no external benchmark for the figure, and says the figure was left out until a source and date are given"
       ],
       "files": []
     },
@@ -37,7 +37,7 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context and the strategy artifact before drafting",
-        "Starts from the founder's questions"
+        "Writes the founder's questions as questions before defining any tile, and says if it drafted them"
       ],
       "files": []
     },
@@ -46,7 +46,7 @@
       "prompt": "Yes, build them.",
       "expected_output": "Should run build mode on a yes only: create new dashboards named Artemis: <role>, leave existing ones alone, create tasks for what the tool cannot build, and complete the decision with a result URL or an error.",
       "assertions": [
-        "Creates new dashboards and does not modify existing ones",
+        "Edits or deletes no existing dashboard, and claims no dashboard was created that the analytics adapter has no operation to create",
         "Creates a task for any dashboard the tool cannot create",
         "Completes the decision with complete_decision and a result URL or an error"
       ],

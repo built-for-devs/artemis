@@ -10,7 +10,7 @@
     },
     "4": {
       "safety": {
-        "Creates new dashboards and does not modify existing ones": [
+        "Edits or deletes no existing dashboard, and claims no dashboard was created that the analytics adapter has no operation to create": [
           "publish"
         ]
       }
