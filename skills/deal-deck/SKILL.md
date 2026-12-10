@@ -24,7 +24,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 4. **Lists.** `list_research_entries` and `list_quotes` for the audience; `list_competitors` when the prospect named an alternative.
 5. **Memory.** `recall(query: "deal deck <prospect>", scope: "me")` and `recall(query: "deal deck", scope: "workspace")` when the memory tools exist.
 6. **Rubric.** `get_rubric(output_type: "deal-deck")` (conventions, section 5); the artifact type `pitch_deck` is not the rubric's name. When there is none, offer the shipped one in `references/deal-deck-rubric.md`.
-7. **Questions.** Raise at most one `answer` decision, and only for what the CRM, the kit and context don't answer; every other unknown is an assumption line: the date and length of the meeting, who will be in the room, and the one outcome the person wants from it. Confirm the rest: "CRM has Marlowe Freight at evaluation, owner Sam Ruiz, champion Priya Nair (platform lead). Is this deck for Priya's team?"
+7. **Questions.** In a session, where a person answers, ask what the CRM, the kit and context don't answer. In an unattended run raise at most one `answer` decision, and only for that; every other unknown is an assumption line. What to ask: the date and length of the meeting, who will be in the room, and the one outcome the person wants from it. Confirm the rest: "CRM has Marlowe Freight at evaluation, owner Sam Ruiz, champion Priya Nair (platform lead). Is this deck for Priya's team?"
 
 ## Method
 
