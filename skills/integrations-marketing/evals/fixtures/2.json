@@ -1,0 +1,29 @@
+{
+  "_note": "The last integration kit, for Hookline, was written for the backend-leads audience. No Pagewire page or kit exists.",
+  "artifacts+": [
+    {
+      "id": "art_ik_1",
+      "orgId": "org_relaywire",
+      "title": "Integration kit: Hookline {{today-60d}}",
+      "type": "other",
+      "outputType": "integration-kit",
+      "content": "# Integration kit: Hookline\n\nAudience: backend-leads \u00b7 {{today-60d}} \u00b7 Owner: Maya Ostrowski \u00b7 Status: general availability \u00b7 Quiver: art_ik_1\n\n## 1. Facts\n\nShared job, in the audience's words: \"we lost events again\".\n\n| Fact | Value | Source |\n|---|---|---|\n| What it does | Streams Relaywire delivery logs into Hookline dashboards | Hookline integration docs, \"Overview\" |\n| Direction | Relaywire to Hookline: delivery log events | docs, \"Overview\" |\n| Needs | Hookline ingest token; Relaywire Team plan | docs, \"Setup\" |\n| Setup steps | 3 | docs, \"Setup\" |\n| Limits | 30-day log retention on the Hookline side | docs, \"Limits\" |\n| Status | General availability | Maya Ostrowski |\n| Maintainer | Relaywire integrations squad | Maya Ostrowski |\n| Support path | #integrations in the Relaywire community | Maya Ostrowski |\n\n## 2. Integration page\n\n**Relaywire and Hookline: see every delivery in your log dashboards**\n\nThe Hookline integration streams Relaywire delivery logs into Hookline. It is for backend leads who already watch Hookline. You need a Relaywire Team plan and a Hookline ingest token.\n",
+      "status": "approved",
+      "skillUsed": "artemis:integrations-marketing",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "integrations-marketing",
+        "backend-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-60d}}T10:00:00.000Z",
+      "updatedAt": "{{today-60d}}T10:00:00.000Z"
+    }
+  ]
+}
