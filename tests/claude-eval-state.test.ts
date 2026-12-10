@@ -66,6 +66,15 @@ describe("fake tracker", () => {
       expect(answerSource("tracker", op, args, ws).isError, `${op} ${JSON.stringify(args)}`).toBe(true);
     }
   });
+  it("matches a short query instead of returning every issue", () => {
+    const v2 = { ...ws, trackerIssues: [...ws.trackerIssues, { id: "i3", key: "platform#500", title: "Ship v2 signatures", state: "open" }] };
+    const keys = (query: string) => (body(answerSource("tracker", "find_issue", { query }, v2))["issues"] as Row[]).map((i) => i["key"]);
+    expect(keys("v2")).toEqual(["platform#500"]);
+    expect(keys("duplicate v2")).toEqual([]);
+    expect(keys("zz")).toEqual([]);
+    expect(keys("a duplicate")).toEqual(["platform#412"]);
+    expect(answerSource("tracker", "find_issue", { query: "??" }, v2).isError).toBe(true);
+  });
   it("connects only when an overlay asks", () => {
     const c = { id: 1, prompt: "p", expected_output: "", assertions: ["a"], files: [] };
     expect(wantsSource("tracker", ["tracker"], c, null)).toBe(false);

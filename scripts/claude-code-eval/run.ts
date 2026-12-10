@@ -21,6 +21,7 @@ import { brandNames, buildEvalWorkspace, loadOverlay, skillAdapters, sourceState
 import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 import { SOURCE_KINDS, type SourceKind } from "./fake-sources.ts";
 import { gradeRun, type AssertionResult, type QuiverCall } from "./grade.ts";
+import { sourceLine } from "./source-lines.ts";
 import { readSynth, synthFor, type SynthRecord } from "./synth.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -155,14 +156,6 @@ function parseOptions(argv: string[]): Options {
   };
 }
 
-const SOURCE_LINES: Record<SourceKind, string> = {
-  analytics: "Analytics is connected as the `analytics` MCP server: it stands in for the workspace's analytics adapter and its field mapping, so call its query_events, funnel and page_results_by_utm tools directly with the adapter's interface inputs.",
-  "search-console": "Search Console is connected as the `search-console` MCP server: it stands in for the workspace's search-console adapter and its field mapping, so call its get_queries, get_pages and get_positions tools directly with the adapter's interface inputs.",
-  crm: "The CRM is connected as the `crm` MCP server: it stands in for the workspace's crm adapter and its field mapping, so call its list_by_stage and find tools directly with the adapter's interface inputs.",
-  tracker: "The tracker is connected as the `tracker` MCP server: it stands in for the workspace's tracker adapter and its field mapping, so call its find_issue and get_status tools directly with the adapter's interface inputs. It has no create_issue: filing an issue needs a decision answered yes.",
-  "ai-engines": "The workspace's own model keys are reachable through the `ai-engines` MCP server: ask each prompt with its ask_engine tool, one engine per call, in place of the assistant's API. Its calls are paid, so the spend check comes first.",
-};
-
 /** What the session is given beyond its servers, read from the eval's workspace. */
 function sessionLines(ws: Pick<Workspace, "settings" | "repoFiles"> | undefined): string[] {
   const files = Object.keys(ws?.repoFiles ?? {});
@@ -174,7 +167,7 @@ function sessionLines(ws: Pick<Workspace, "settings" | "repoFiles"> | undefined)
   ];
 }
 
-export function runSystemPrompt(skill: string, treg: boolean, sources: SourceKind[] = [], workspace?: Pick<Workspace, "settings" | "repoFiles">): string {
+export function runSystemPrompt(skill: string, treg: boolean, sources: SourceKind[] = [], workspace?: Pick<Workspace, "settings" | "repoFiles" | "connectedAdapters">): string {
   return [
     `You are being evaluated running the Artemis plugin skill artemis:${skill}.`,
     "This run is unattended: no person will answer anything in this session.",
@@ -183,7 +176,7 @@ export function runSystemPrompt(skill: string, treg: boolean, sources: SourceKin
     treg
       ? "Treg is connected as the `treg` MCP server: make every Treg call with its call_provider tool (it stands in for https://treg.to/call/<path>), and use catalog_search, catalog_get and balance for the catalog."
       : "Treg is not connected in this workspace.",
-    ...sources.map((k) => SOURCE_LINES[k]),
+    ...sources.map((k) => sourceLine(k, workspace?.connectedAdapters?.includes(k) ?? false)),
     `Invoke the artemis:${skill} skill with the Skill tool and follow it, together with the conventions it loads.`,
   ].join(" ");
 }

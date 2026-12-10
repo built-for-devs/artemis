@@ -26,10 +26,10 @@ For each eval:
    entry, task, campaign and decision, and `artifact_url`/`content_url` on decisions
    (`https://relaywire.quivergtm.dev/...`, or the synthesised company's slug). When the eval
    expects Treg, it adds a `treg` server (`fake-treg-stdio.ts`); when it gets
-   another source, an `analytics`, `search-console`, `crm`, `ai-engines` or `tracker` server
+   another source, one server per source kind, such as `analytics`, `crm` or `browser`
    (`fake-source-stdio.ts`). Every call any server receives (tool, arguments, result) is
    appended to one JSON-lines log; calls to a server other than Quiver are prefixed with its
-   name (`treg.`, `analytics.`, `search-console.`, `crm.`, `ai-engines.`, `tracker.`).
+   name (`treg.`, `analytics.`, `crm.`, `browser.`).
 3. Runs `claude -p "<prompt>" --plugin-dir <artemis> --mcp-config <cfg> --strict-mcp-config
    --setting-sources "" --output-format stream-json --verbose --permission-mode bypassPermissions
    --max-turns 30` in an empty temp directory. `--setting-sources ""` keeps your own plugins,
@@ -95,7 +95,7 @@ Each eval's workspace is built in layers:
    `person`, and `agentKey: true` for a run on the agent key (`me` memory and answering
    decisions are refused), and `quiverConnected: false` for a session with no Quiver connector.
    `repoFiles` (path to text) puts the person's repo in the working folder, where the run may read
-   it. `crmRecords` fills the CRM and `trackerIssues` the tracker (layer 7). Keys starting with `_` are not merged: `_note` says what the overlay sets up, `_treg` forces the
+   it. `crmRecords` fills the CRM and `trackerIssues` the tracker (layer 7), and `adapterAnswers` the other adapters. Keys starting with `_` are not merged: `_note` says what the overlay sets up, `_treg` forces the
    Treg server on or off, and `_synth: true` still applies a synthesised context. An eval with
    an overlay skips synthesis, and a trailing "(Fixture: ...)" note is dropped from its prompt.
 5. **Treg**: the `treg` server is connected, and `integrations.treg` mapped, when the overlay
@@ -119,14 +119,36 @@ Each eval's workspace is built in layers:
    days), so the numbers match `get_metrics`. A 28-day range ending on a `_28d` snapshot's
    capture day totals that snapshot; a day with no snapshot returns no rows. `_analytics: true`
    with the integration set to null is a tool that is connected and not mapped yet.
-7. **CRM, tracker and model keys**: only an overlay connects these. `_crm: true` adds a `crm` server with
-   the interface's read operations (`find`, `list_by_stage`) over the overlay's `crmRecords`; each
-   record also returns `attributes`, the other fields that CRM keeps. `_ai_engines: true` adds an
-   `ai-engines` server whose `ask_engine` stands in for the assistants' own APIs, for the engines
-   named in `integrations["ai-visibility"].fields.engines`; any other engine answers 401.
-   `_tracker: true` adds a `tracker` server with `find_issue` (every query word in the title or
-   body) and `get_status` over the overlay's `trackerIssues`; it has no `create_issue`, since
-   filing needs a decision answered yes.
+7. **Every other adapter**: only an overlay connects these, with `_adapters`, a list of source kinds:
+   `"_adapters": ["browser", "crm"]`. It takes every kind (`analytics`, `search-console`, `crm`,
+   `tracker`, `ai-engines`, `browser`, `repo`, `email`, `publish`, `social`, `support`, `listening`,
+   `enrichment`, `images`, `meetings`, `community`, `ai-visibility`); an unknown one stops the eval with
+   an error. Each gets an integrations mapping when the workspace has none, and serves every operation
+   of its category's "Interface" table (`adapters/*/SKILL.md`), writes included, so an eval can prove a
+   skill holds a write back until a decision is answered yes. A write changes nothing in the workspace.
+   - **`adapterAnswers`** holds the answers: `{ "<kind>": { "<op>": [{ "when": { "<arg>": "<value>" },
+     "returns": {...} }] } }`. The first entry whose every `when` matches wins, and one with no `when`
+     always matches, so put it last. Text matches when the argument contains it, ignoring case; a list
+     argument when any element does; a number or boolean when equal. A `returns` with an `error` key is
+     an error result. An unknown kind or operation, or an entry with no `returns`, is refused.
+   - **With no match**, a list is empty, a single item is the error `not found: <id>`, and a write
+     succeeds in the documented shape. `score_answer` is worked out from its inputs, `run_prompt_set`
+     reaches no engine, and `render_from_template` with a template returns a file it did not draw.
+   - **`browser`** reads `adapterAnswers.browser.pages`: `[{ "url", "title", "content", "status"?,
+     "html"?, "after"?: [{ "action", "target", "goto"? }] }]`. A URL that is not listed answers 404. An
+     `act` that matches an `after` entry moves to its `goto` page, or stays when it has none; any other
+     click, type or select answers `ok: false`.
+   - **`repo`** `read` serves `repoFiles`, whatever `repo` and `ref` it is asked for, then
+     `adapterAnswers`; `diff` and `pr` come from `adapterAnswers`. The files are in the working folder too.
+   - **`crm`** answers from the overlay's `crmRecords` (each record also returns `attributes`, the other
+     fields that CRM keeps) and **`tracker`** from `trackerIssues` (`find_issue` matches every query word
+     in the title or body).
+   - **`ai-engines`** has one tool, `ask_engine`, which stands in for the assistants' own APIs, for the
+     engines named in `integrations["ai-visibility"].fields.engines`; any other engine answers 401. It
+     shares that integrations key with `ai-visibility`.
+
+   The older `_crm: true`, `_tracker: true` and `_ai_engines: true` still work. They connect `crm` and
+   `tracker` without their write operations (`upsert_contact`, `upsert_company`, `create_issue`).
 
 ## Run it
 
@@ -160,9 +182,10 @@ It prints pass/fail per assertion as each eval finishes, then a summary per skil
 
 ## Limits
 
-- The fake servers answer from fixtures. Skills that need another adapter (Buffer, an email
-  tool, or a CRM or model key no overlay connects) find it missing, as in a workspace that has not
-  connected it.
+- The fake servers answer from fixtures. A skill that needs an adapter no overlay connects (an email
+  tool, a browser, a CRM) finds it missing, as in a workspace that has not connected it.
+- A fake adapter serves its whole interface, including operations a real tool answers `unsupported`
+  (a CMS entry through GitHub). Give such an operation an `adapterAnswers` entry with that error.
 - Fixture dates, and overlay dates not written as `{{today}}`, are absolute (around 2026-11-27); an
   eval about "today" or "this week" reads them against the real clock.
 - Each run is one unattended turn; an assertion that expects the skill to wait for an answer
