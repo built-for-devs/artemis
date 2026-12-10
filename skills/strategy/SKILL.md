@@ -31,7 +31,7 @@ Strategy here is a short document that names the objectives, the measures that s
 
 Load `references/method.md` for the stage failure modes, the objective format and the playbook rules.
 
-1. **Read the state.** Summarise facts only: the previous strategy's measures against what happened, the active hypotheses, the learnings, the performance log. A previous measure with no result is listed as unmeasured, not as missed.
+1. **Read the state.** The previous strategy is the newest artifact tagged `strategy`. Write one table row for each of its measures: measure, target, reading from `get_metrics` (the slug after the comma in its source), status (met, behind or unmeasured). Summarise facts only: the previous strategy's measures against what happened, the active hypotheses, the learnings, the performance log. A previous measure whose metric slug has no reading in `get_metrics` is written "unmeasured" in its row, never "missed" and never left blank; check every previous measure, one by one, against `get_metrics`.
 2. **Name the stage and its failure mode.** Use the table in `references/method.md`. The strategy states which failure mode is the biggest risk for this workspace, with the evidence from step 1, and at least one bet addresses it. If the person's stage disagrees with the evidence (for example, "Series B" with no repeatable channel), say so in one line and ask which to plan for.
 3. **Write one to three objectives.** Each is a result for the business in the audience's terms, not an activity. Under each, two to four key results: the measure, its metric slug, the baseline, the target, the source and the owner. Targets are the person's. When the person has none, propose one with reasoning from the metric's own history (its last eight points), labelled "proposed". A measure with no baseline reads "baseline to establish", and its target is "set after the first reading".
 4. **Pick the bets.** Three to five. Each is a hypothesis: if we do X for audience Y, measure Z moves by W. It is tied to one key result, has an owner, a cost in hours or money, and a kill criterion: the reading that stops the bet. At most two bets are new; the rest continue or adjust earlier ones. Bets that cost money are marked "needs approval".
@@ -39,7 +39,12 @@ Load `references/method.md` for the stage failure modes, the objective format an
 6. **Set the review rhythm.** Which skill reports which measure, and where: `daily-review` against each metric's usual range, `weekly-report` against the key results, `leadership-report` against the objectives.
 7. **Write the playbook** as its own artifact, following `references/strategy-playbook-template.md` and the rules in `references/method.md`: tactics by journey stage, each with the condition for using it and the skill that does it. Evergreen means no dates, no campaign names and no numbers that belong to this period.
 8. **Propose context.** The bets become hypotheses in `activeHypotheses`. In a session: `get_context` again, then `propose_context_update` with the complete proposed value, no repeats of existing items, and a rationale that cites the research entries and metrics. In the agent, which cannot propose: `save_research_entry` with the proposed wording, titled `Context proposal: <field>` (research entries have no tags), and the decision below carries it. The measures live in the strategy artifact; the artifact is where `weekly-report` finds them.
-9. **Score and decide.**
+9. **Score and decide.** Then check before you finish:
+   - The final message opens with the line `Using: stage <stage>, audience <slug>, period <period>.` and nothing in it is phrased as a confirmation question.
+   - Stage and capacity unknown and not given: write the strategy's capacity line as `Capacity (assumed): <n> people, <h> hours a week` and the stage as `Stage (assumed): <stage>`, state both again under Assumptions in the final message, and ask for nothing else: no "Needs you" list, no question about period, owners or targets (proposed targets are labelled "proposed" in the strategy). An unattended run raises no answer decision for them.
+   - Every `activeHypotheses` item you propose is a bet from step 4, not a measure.
+   - Read the two scores. The decision's `score` is the lower one, and its `reason` begins "Weaker: <strategy or playbook>," then its biggest gap.
+   - Exactly one decision exists, the `yes_no` below, even when inputs are still open (open items go in the deliverable). No `answer` decision is created.
 
 ## Output
 

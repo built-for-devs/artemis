@@ -1,0 +1,29 @@
+{
+  "_note": "Last quarter's strategy exists, tagged strategy. One of its measures has no readings in metrics.",
+  "artifacts+": [
+    {
+      "id": "art_strategy_h1",
+      "orgId": "org_relaywire",
+      "title": "Strategy: Q3 2026",
+      "type": "other",
+      "outputType": "strategy",
+      "content": "# Strategy: Q3 2026\n\n## Goal\nGrow sign-ups and make the docs easier to search.\n\n## Plan measures\n| Measure | Source | Target for the period | Period |\n|---|---|---|---|\n| Sign-ups | analytics, signups_1d (summed over the period) | 150 | 2026-07-01 to 2026-09-30 |\n| Search clicks | search_console, search_clicks_28d | 4,000 over 28 days | rolling 28 days |\n| Docs searches that find a page | analytics, docs_search_success_7d | 60% | by 2026-09-30 |\n\n## Bets\n1. Incident-led content for platform-engineers.\n2. A docs search box with analytics.\n",
+      "status": "approved",
+      "skillUsed": "artemis:strategy",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "strategy",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-10-02T10:00:00.000Z",
+      "updatedAt": "2026-10-02T10:00:00.000Z"
+    }
+  ]
+}
