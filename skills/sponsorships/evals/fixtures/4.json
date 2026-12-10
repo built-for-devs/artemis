@@ -1,5 +1,5 @@
 {
-  "_note": "The fullstack-small-teams audience exists. Research names The Deploy Log, Staging Notes and the Small Teams Podcast. Treg is connected. The Treg cap per run is 2.00 USD, set in onboarding.",
+  "_note": "The fullstack-small-teams audience exists. Research names The Deploy Log, Staging Notes and the Small Teams Podcast. Treg is connected. The Treg cap per run is 2.00 USD, set in onboarding. The Treg stand-in answers X profile calls with fixed follower counts that differ from the media kit subscriber figures (for example @samdeploys 23,276 and @stagingnotes 13,747).",
   "_treg": true,
   "context": {
     "audiences": [
@@ -116,6 +116,31 @@
       "researchDate": "{{today-20d}}T10:00:00.000Z",
       "rawNotes": "7 of 31 answers named a newsletter: The Deploy Log (4), Staging Notes (3).",
       "summary": "Survey answers: where did you hear about us",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sp_4",
+      "orgId": "org_relaywire",
+      "title": "Media kits saved from The Deploy Log and Staging Notes",
+      "sourceType": "customer_call",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": null,
+      "contactStage": null,
+      "researchDate": "{{today-20d}}T10:00:00.000Z",
+      "rawNotes": "The Deploy Log media kit (September 2026): 12,400 subscribers, 46% average open rate, 61% of readers in the US, dedicated send at $1,800. Staging Notes media kit (August 2026): 9,100 subscribers, 41% average open rate, rates on request.",
+      "summary": "Published media kit figures for the two newsletters.",
       "sentiment": "neutral",
       "productSignal": false,
       "productNote": null,

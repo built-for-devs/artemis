@@ -83,7 +83,7 @@ The skeleton every run of `artemis:sponsorships` fills. Each section has four pa
 
 - **Purpose:** the approver sees what was read and what Treg would add.
 - **Length:** 30 to 80 words.
-- **Structure:** one line of Quiver reads, one line of missing inputs, one line on Treg.
+- **Structure:** one line of Quiver reads, one line of missing inputs, one line on Treg. With Treg connected the Treg line always carries the date of the calls: `Treg, called <YYYY-MM-DD>: <n> calls made, <n> failed, cost $<n> of the $<cap> cap`. Without it the Treg line says what Treg would add.
 - **Voice notes:** facts only.
 
 ## Open decisions
