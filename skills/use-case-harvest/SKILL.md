@@ -1,0 +1,85 @@
+---
+name: use-case-harvest
+description: "When the person wants a sourced catalog of what teams really build with products in their category, grouped into patterns with who pays. Draws on competitor customer stories, code that depends on competitor SDKs, the team's own calls and CRM, job posts, issues, package stats, marketplaces, talks, launches and review sites, each only when available. Also use when they say 'harvest use cases', 'what are people building with <competitor>', 'who uses <competitor> and for what', 'use case research for our market', 'catalog the use cases', or casually 'what do people actually do with this stuff'. For forum pain on one question, see signal-mining. For one rival's pricing and claims, see competitor-profiling. To rebuild the use cases on your product, see use-case-builds. For which use cases bring in money, see wheres-the-money."
+metadata:
+  artemis-inputs: "category or job, competitors to cover, audience, period, sources to include or skip"
+  artemis-reads: "positioning, audience, competitors, hypotheses"
+  artemis-pulls: "research, competitors"
+  artemis-writes: "artifact, research, decision"
+  artemis-adapters: "crm (optional), meetings (optional), listening (optional), browser (optional), treg (optional)"
+  artemis-output-type: "use-case-harvest"
+  artemis-public: "false"
+  artemis-decision: "yes_no"
+---
+
+# Use case harvest
+
+Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, scoring, decisions and memory.
+
+A use case here is a named team or project doing a specific workflow with a product in the category, stated in a source a reader can open. A vendor's feature list is not a use case; a customer story, a repository that ships with the SDK, or a call where a buyer describes the workflow is.
+
+## Intake
+
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `competitiveLandscape`, `whyAlternativesFallShort`, `activeHypotheses`.
+2. **Lists.** `list_competitors` for the vendors to cover. `list_research_entries(limit: 200)` (paged as conventions section 13 says) for the team's own evidence: calls, interviews, alpha notes and feedback records that describe a workflow. `list_artifacts` for an earlier "Use case harvest" on the same category: when one exists, this run is a rerun (method step 2).
+3. **Memory.** `recall(query: "use case harvest", scope: "me")` and `recall(query: "use case harvest", scope: "workspace")` when the memory tools exist.
+4. **Rubric.** Look up the workspace rubric for `use-case-harvest` (conventions, section 5). When there is none, offer the shipped one in `references/use-case-harvest-rubric.md`.
+5. **Seen.** `last_seen("use-case-harvest")` when the run-state tools exist, so a source already read is skipped on a rerun.
+6. **Questions.** Ask only what Quiver didn't answer: the job or category in one sentence, which competitors to cover when the list has more than eight, the period, and any source to skip. Confirm the audience and the competitor list in one line each. When `list_competitors` is empty and context names no competitors, ask for three to eight names; in an unattended run, raise one `answer` decision naming that need (conventions section 11a).
+
+## Method
+
+Load `references/method.md` for the source table (how to check each source is available, the queries, what each yields), the column definitions and the pattern rules.
+
+1. **Frame the job.** One sentence naming the job products in the category do, and the boundary: which tools count as the category and which don't. Confirm it. Every row must fit this sentence.
+2. **Rerun or first run.** On a rerun, load the earlier harvest's saved queries (its Queries section) and its row keys (company plus workflow plus source URL). Run the same queries plus any new source that is now available, keep only rows whose key is new, and report changes in the "What changed" section. When no row is new, the silent rule applies (conventions section 7): `use-case-harvest: nothing new (threshold 1 new row).`
+3. **Check every source.** For each source in the method table, check whether it is available in this run: the connector or adapter is connected, the session has the search or fetch tool, the API answers without a login the run doesn't have. Record each one as used or skipped with the reason ("GitHub code search needs an authenticated GitHub token; none in this session"). Never invent rows a skipped source would have supplied. The sources:
+   - Competitor customer stories and case study pages, for every competitor in scope.
+   - GitHub code search for each competitor's SDK in dependency files (`package.json`, `requirements.txt`, `pyproject.toml`) and for provider flags or config strings, plus vendor templates and example repositories.
+   - The team's own evidence: Quiver research and feedback entries, CRM records through the `crm` adapter, call notes and transcripts through the `meetings` adapter.
+   - Job posts that name a competitor SDK or the workflow.
+   - GitHub issues on competitor repositories, for pain in users' own words.
+   - npm and PyPI download counts and dependents, for scale per stack.
+   - Integration marketplaces and template galleries of frameworks and platforms in the category.
+   - Conference talks and YouTube videos that describe a production use.
+   - Show HN posts and Product Hunt launches of products built on a competitor.
+   - Review sites (G2, Capterra, TrustRadius), for use cases and pricing complaints.
+4. **Collect.** Read each available source with the tool the method table names: the `browser` adapter for pages that need JavaScript, Treg for scraping, review sites and job boards when connected (with the paid-call rules in conventions section 10), the `listening` adapter for issues and forum mentions, and the session's own search and fetch tools otherwise. Respect robots.txt and site terms. Do not log in to anything the team doesn't own. Record each item's URL and the date it was read.
+5. **Keep what is a use case.** Keep an item when it names who does the work and what the workflow is. Drop vendor marketing with no named team, tutorials, forks, and the vendor's own demo repos (keep vendor templates, marked as templates). Keep the dropped count per source.
+6. **Fill the catalog.** One row per use case with the fixed columns in `references/method.md`: use case, buyer, industry, workflow, pain (a quote or close paraphrase from the source), who pays and vendor and plan, stack, type, serves, the flags (login, files, long sessions, scale, bot defenses, live view or recording) and the source link. A flag is `Y` only when the source says so, `N` only when the source says it is not needed, otherwise `unknown`. People are named by role, never by name or handle; company names are fine.
+7. **Dedupe.** The same company doing the same workflow is one row, with every source listed. A company with two workflows is two rows.
+8. **Group into patterns.** Group rows by the job and the setting (who the work is for, whether it needs a login, whose site it runs on), not by vendor. Aim for 4 to 10 patterns. For each: the count, the stacks used most, and which of the workspace's products could do the job, from `positioningStatement` and `productCategory`, with "cannot" and the reason when none fits. Pattern counts add up to the total.
+9. **Who pays.** Three tables: named companies presented as a vendor's customer (company, vendor, use case, source); public spend and contract figures (figure as quoted, who, source); vendor list prices (plans, usage price, concurrency or limits, source, date read). Never estimate a figure; a missing price is `not published`. For a deeper look at one rival's pricing, point to `artemis:competitor-profiling`.
+10. **Scale.** When npm or PyPI were read: a table of package, ecosystem, monthly downloads, dependents and date read, one row per competitor SDK. Scale is context for the patterns, not a row in the catalog.
+11. **Signals.** For each `activeHypotheses` entry and each signal the person asked to weight, the rows that bear on it, with counts and names: supported, contradicted or silent. Add the type split across all rows (for example, model-driven versus scripted).
+12. **Save the queries.** Every search string and URL pattern used, per source, in a block a rerun can repeat.
+13. **File research.** `save_research_entry` for up to five of the largest patterns, titled `Use cases: <pattern>`, `source_type: "other"`, with the rows and their links in `raw_notes`. Research entries have no tags; the title prefix finds them. `mark_seen("use-case-harvest", [<source URLs read>])` after the entries save.
+
+When a required step needs an adapter that is missing, stop at that step and name what unlocks it, per conventions section 3. Every source here is optional: a missing one is a skipped row in Coverage, not a stop.
+
+## Output
+
+- **Deliverable.** Follows `references/use-case-harvest-template.md`, every section in order and within its word range. Match the specificity of `references/example-rillway.md`, not its lengths, sources or numbers.
+- **Becomes.** One artifact: `save_artifact(type: "other", output_type: "use-case-harvest", title: "Use case harvest: <category> <YYYY-MM-DD>", skill_used: "artemis:use-case-harvest", tags: ["artemis", "use-case-harvest", "<audience slug>"])`. A same-day rerun uses `update_artifact` with `output_type: "use-case-harvest"`. Up to five research entries.
+- **Score.** Against the rubric, routed by conventions section 6. The run ends with its own decision, so the score goes in that decision and the save carries no `score`.
+- **Ends with.** One `yes_no` decision: "Rebuild one use case from each of <patterns> on <product> with use-case-builds?", recommending the three to five patterns with the most rows, the most named paying customers and a product that fits. Reason: the counts behind the pick. Evidence: the harvest's largest research entry. The action is `{ "skill": "use-case-builds", "params": { "harvest_artifact_id": "<id>", "patterns": ["<pattern>", "..."] } }`. A yes starts nothing on its own: `use-case-builds` runs on it in a session. On a rerun, raise it only when a new pattern appears; otherwise the run ends with no decision.
+
+The run ends with the artifact link, the coverage line (sources used and skipped with reasons, items kept and dropped), the score and the Decisions block.
+
+## Pitfalls
+
+- Counting vendor logos as use cases. A logo with no workflow goes nowhere in the catalog.
+- Setting a flag from inference ("they must log in"). The source says it or it is `unknown`.
+- Estimating spend from list prices. Who pays is what a source states.
+- Grouping by vendor instead of by job; the patterns then repeat the competitor list.
+- Leaving a skipped source out of Coverage, which makes a thin sample look complete.
+- Naming a person from a call, a review or an issue. Roles only.
+- Treating a job post as a shipped product. It shows intent and budget, not a working system.
+
+## Related
+
+- `artemis:use-case-builds`: rebuild the top use cases on the product and log what breaks.
+- `artemis:wheres-the-money`: rank the patterns by who pays and test the differentiators.
+- `artemis:signal-mining`: public pain on one question.
+- `artemis:competitor-profiling`: one rival's pricing, claims and reviews in depth.
+- `artemis:feedback-capture`: turn the team's calls into feedback records first.
