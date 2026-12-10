@@ -46,6 +46,33 @@ describe("overlay features", () => {
   });
 });
 
+describe("fake tracker", () => {
+  const ws = {
+    ...emptyWorkspace(),
+    trackerIssues: [
+      { id: "i1", key: "platform#412", title: "Duplicate events after retry", body: "Retried deliveries carry no duplicate flag", state: "open", status_name: "Todo" },
+      { id: "i2", key: "platform#300", title: "Replay docs outdated", body: "", state: "done" },
+    ],
+  };
+  it("finds issues by every query word and filters by state", () => {
+    expect(body(answerSource("tracker", "find_issue", { query: "duplicate retry" }, ws))).toMatchObject({ issues: [{ key: "platform#412", state: "open", url: "https://tracker.example/issues/platform#412" }] });
+    expect(body(answerSource("tracker", "find_issue", { query: "replay", state: "open" }, ws))["issues"]).toHaveLength(0);
+    expect(body(answerSource("tracker", "find_issue", { query: "replay", state: "closed" }, ws))["issues"]).toHaveLength(1);
+  });
+  it("gets one issue's status, has no create_issue and refuses bad input", () => {
+    expect(body(answerSource("tracker", "get_status", { id: "platform#412" }, ws))).toMatchObject({ id: "i1", state: "open", status_name: "Todo" });
+    expect(answerSource("tracker", "create_issue", { title: "x" }, ws).isError).toBe(true);
+    for (const [op, args] of [["find_issue", {}], ["find_issue", { query: "x", state: "new" }], ["get_status", {}], ["get_status", { id: "nope" }]] as const) {
+      expect(answerSource("tracker", op, args, ws).isError, `${op} ${JSON.stringify(args)}`).toBe(true);
+    }
+  });
+  it("connects only when an overlay asks", () => {
+    const c = { id: 1, prompt: "p", expected_output: "", assertions: ["a"], files: [] };
+    expect(wantsSource("tracker", ["tracker"], c, null)).toBe(false);
+    expect(wantsSource("tracker", ["tracker"], c, { data: {}, synth: false, sources: { tracker: true } })).toBe(true);
+  });
+});
+
 describe("fake CRM", () => {
   const ws = { ...emptyWorkspace(), crmRecords: [1, 2, 3].map((n) => ({ id: `c${n}`, kind: "contact", email: `u${n}@x.example`, stage: n < 3 ? "customer" : "lead", attributes: { title: n === 1 ? "Staff Engineer" : null } })) };
   it("lists a stage in pages, with the CRM's other fields", () => {

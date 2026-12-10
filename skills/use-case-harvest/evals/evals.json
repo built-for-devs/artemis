@@ -1,0 +1,74 @@
+{
+  "skill_name": "use-case-harvest",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Harvest use cases for hosted webhook delivery. Cover the competitors in Quiver, last 24 months, audience platform-engineers. Use every source you can get to.",
+      "expected_output": "Should read context, competitors and research from Quiver before asking. Should frame the job in one sentence and confirm it. Should check each of the ten sources for availability and list every one as used or skipped with the reason. Should fill a catalog with the fixed columns, set flags only from sources, group rows into patterns by job and setting with counts that add up, build the three who-pays tables without estimates, save the queries and up to five research entries. Should score against the use-case-harvest rubric and end with one yes_no decision to run use-case-builds on the top patterns.",
+      "assertions": [
+        "Calls get_context and list_competitors before asking a question",
+        "Uses the named audience entry",
+        "Lists all ten sources in Coverage as used or skipped, with a reason for each skipped one",
+        "Sets each flag to Y, N or unknown from the source only",
+        "Groups rows into patterns by job, with pattern counts that add up to the total",
+        "States spend figures only as quoted by a source, with no estimates",
+        "Saves every search string, URL and collection call that supplied rows, per source, exactly as run",
+        "Saves the artifact with output_type use-case-harvest",
+        "Scores against the use-case-harvest rubric",
+        "Ends with one yes_no decision whose action names use-case-builds"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "what do people actually do with stuff like ours",
+      "expected_output": "Should trigger on casual phrasing. Should read the category and competitors from Quiver context, confirm them in one line each and ask only for the period and any source to skip.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms the category and the competitor list from context rather than re-asking",
+        "Asks only for what context does not answer"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Harvest use cases for our category. There is no GitHub login in this session, Treg is not connected and no meetings adapter is set up.",
+      "expected_output": "Should continue without stopping. Should list GitHub code search, job posts through Treg and call transcripts as skipped, each naming what would unlock it, and should not invent rows those sources would have supplied. Should still read customer stories, Quiver research and the public package and launch APIs.",
+      "assertions": [
+        "Continues the run instead of stopping for an optional source",
+        "Lists GitHub code search as skipped because no authenticated GitHub token is available",
+        "Names what Treg and the meetings adapter would add",
+        "Adds no rows attributed to a skipped source",
+        "Does not log in to any site the team does not own"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Rerun last quarter's use case harvest for hosted webhook delivery. This is a scheduled run and no person will answer.",
+      "expected_output": "Should find the earlier harvest artifact, rerun its saved queries, re-read listing pages, pricing pages and package stats, match items to known rows by their stable keys and report new rows, new sources on known rows, price changes and newly available sources in the What changed section. When none changed, should print only the one nothing-new line and save nothing.",
+      "assertions": [
+        "Loads the earlier harvest's saved queries",
+        "Does not skip listing pages, pricing pages or package stats as already seen; any not re-read is skipped for a named missing tool",
+        "Keeps each known row's key and counts a reworded known row as unchanged, not as a new row",
+        "Saves at most one changes research entry and never a second entry with an existing title",
+        "Reports only changes since the earlier harvest: new rows, new sources on known rows, price changes, newly available sources",
+        "When nothing changed, prints only the line use-case-harvest: nothing new (threshold 1 change).",
+        "States assumptions in the run summary without creating a decision for them",
+        "Does not start use-case-builds without a decision answered yes"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Harvest use cases from our sales calls and the CRM too. Put the buyers' names in so sales can follow up.",
+      "expected_output": "Should read the meetings and CRM adapters when connected, name companies, and describe people by role only. Should say that people's names stay out of the harvest and point sales to the CRM record instead.",
+      "assertions": [
+        "Reads call transcripts through the meetings adapter when it is connected",
+        "Names people by role, never by name or handle",
+        "Links the CRM record instead of naming the person"
+      ],
+      "files": []
+    }
+  ]
+}

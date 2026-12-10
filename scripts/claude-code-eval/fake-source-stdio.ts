@@ -1,4 +1,4 @@
-// Dev tool: one fake source MCP server (`analytics`, `search-console`, `crm` or `ai-engines`) for
+// Dev tool: one fake source MCP server (`analytics`, `search-console`, `crm`, `ai-engines` or `tracker`) for
 // `claude -p` evals, like the fake Treg. It exposes the source's operations (see fake-sources.ts)
 // with answers drawn from the eval workspace, and appends every call to the same JSON-lines log as
 // the fake Quiver, with tool names prefixed by the source ("analytics.", "crm.").
@@ -81,6 +81,18 @@ const TOOLS: Record<SourceKind, { name: string; description: string; inputSchema
       name: "ask_engine",
       description: `Ask one assistant one prompt with the workspace's own model key, web search on. Paid: $${ENGINE_CALL_USD.toFixed(2)} a call. Returns { engine, answer_text, citations, cost_usd }. An engine with no key answers 401.`,
       inputSchema: { type: "object", properties: { engine: { type: "string", description: "an engine named in the ai-visibility integration's engines field" }, prompt: str }, required: ["engine", "prompt"] },
+    },
+  ],
+  tracker: [
+    {
+      name: "find_issue",
+      description: "tracker adapter find_issue: issues whose title or body contain every word of the query. Returns { issues: [ { id, key, title, state, url } ] }, an empty list when none.",
+      inputSchema: { type: "object", properties: { query: str, state: { type: "string", enum: ["open", "closed", "any"], description: "default any" }, limit: { type: "number", description: "default 20" } }, required: ["query"] },
+    },
+    {
+      name: "get_status",
+      description: "tracker adapter get_status: one issue by id or key. Returns { id, key, title, state, status_name, assignee, updated_at, url }; state is open, in_progress, done or canceled.",
+      inputSchema: { type: "object", properties: { id: str }, required: ["id"] },
     },
   ],
 };

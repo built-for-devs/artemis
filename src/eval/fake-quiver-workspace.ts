@@ -54,6 +54,8 @@ export interface Workspace {
   gtmSnapshots?: Row[];
   /** Records the Claude Code harness's fake CRM serves; only an eval's overlay sets them. */
   crmRecords?: Row[];
+  /** Issues the Claude Code harness's fake tracker serves; only an eval's overlay sets them. */
+  trackerIssues?: Row[];
   /** Files in the session's working folder, by relative path (the person's repo); only an overlay sets them. */
   repoFiles?: Record<string, string>;
 }
