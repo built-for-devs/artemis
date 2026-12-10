@@ -49,7 +49,8 @@ Load `references/method.md` for the abstract limits, pacing table and workshop d
    - Workshop: learning objectives that can be observed, prerequisites, a setup check sent before the day, exercises each with task, expected result, minutes, a common failure and a hint, at least half the time hands-on, and a fallback if setup fails.
 9. **Answer CFP questions.** "Why you", "why this audience", "what has been presented before": from context and what the speaker supplied. No invented credentials, previous talks or audience figures.
 10. **Record what was skipped.** Topics and angles considered and dropped, with reasons.
-11. **Score and route** by conventions section 6.
+11. **Before you finish.** Reread the slide table row by row: every row has a claim title, speaker notes and a source (a Quiver id, a proofPoint or a link). A row that still needs evidence from the speaker has the source "task: collect <what>" and a `create_task` for it; never a blank or "to supply".
+12. **Score and route** by conventions section 6.
 
 ## Output
 
