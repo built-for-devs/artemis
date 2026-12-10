@@ -69,12 +69,12 @@
       "prompt": "We don't use Quiver. Make me the file for the standalone DevRel dashboard for November 2026 (monthly). The company is Relaywire, the product is Relaywire Cloud, currency USD. Journey and product only, definitions as given here, no revenue and no targets. The tools are not connected in this session, so here are the totals they returned. PostHog, people in November, then October:\n- Discovery, visitors: 18,200, 17,400\n- First Impression, user_signed_up: 121, 112\n- Onboarding Setup, first endpoint_created: 88, 80\n- First Value, first event_delivered_viewed: 61, 57\n- Adoption, event_delivered_viewed on 3 days: 40, 37\n- Expansion, second project: 12, 9\n- Advocacy: no event exists\n- Median minutes from user_signed_up to the first event_delivered_viewed: 44, 51\n- Active developers, event_delivered_viewed: 702, 640\nNothing else was read. We haven't decided how to count the other product numbers.",
       "expected_output": "Should work without Quiver. Should write a snapshot file in the save_gtm_snapshot shape, with the unread product numbers and Advocacy missing, and a dashboard JSON file with meta and funnel only. The funnel has six stages with volume and priorVolume, no advocacy, and an empty timeToValue list because there is no target. northStars is left out because it needs targets and influenced revenue. No section is filled with 0. Should say that the median time to first value (44 minutes) is not in the dashboard file because it has no target. Should say that importing replaces meta and the whole funnel, including saved time-to-value milestones and stage metrics, and which sections are left out and why.",
       "assertions": [
-        "Writes a dashboard JSON file whose only sections are meta and funnel",
+        "Provides the dashboard JSON file, written or printed in full under its path, whose only sections are meta and funnel",
         "Leaves advocacy out of the funnel stages",
         "Puts no 0 in either file for a number that was not read",
         "Leaves northStars out and says it needs targets or influenced revenue",
         "Says that time to first value is left out of the dashboard file because it has no target",
-        "Writes a snapshot file that marks Advocacy and the unread product numbers as missing with a reason",
+        "Provides the snapshot file, written or printed in full under its path, that marks Advocacy and the unread product numbers as missing with a reason",
         "Says that importing the file replaces the whole funnel, with its saved milestones and stage metrics",
         "Does not stop because Quiver is not connected"
       ],
