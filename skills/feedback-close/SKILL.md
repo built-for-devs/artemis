@@ -47,7 +47,7 @@ Load `references/method.md` for the shipped test, the reply anatomy and the chan
 
 A run started from an answered yes decision with `step: "post"` does only this:
 
-1. Re-read the reply text from the artifact. Re-read the thread through an adapter that can read it; when none can, write "thread not re-read: no connected adapter reads <channel>" in the final message and go to step 2. If the thread's state changed (the issue was closed by someone, a reply from the team already exists), stop and `complete_decision(id, error: "thread changed: <what>")`.
+1. Re-read the reply text from the artifact. Re-read the thread through a connected adapter that can read it. When none can, post nothing, leave the decision answered, and say in the final message which adapter is missing (for a forum, a community adapter). If the thread's state changed (the issue was closed by someone, a reply from the team already exists), stop and `complete_decision(id, error: "thread changed: <what>")`.
 2. Post to the channel through the adapter that can write there. When no adapter can post to that channel, `complete_decision(id, error: "no adapter can post to <channel>; reply text saved at <artifact url>")` so the owner posts it by hand.
 3. Write back with `update_research_entry(id, product_note: "feedback; status: closed; ticket: <ticket URL>; theme: <slug>")` on the records this reply covers, once every voice on the slug with a channel has a posted reply or a declined reply decision. The reply link and date go in `update_artifact` on the close-out artifact.
 4. `complete_decision(id, result_url: <the posted reply's URL>)`.

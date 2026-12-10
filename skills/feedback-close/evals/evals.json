@@ -22,9 +22,9 @@
       "prompt": "Decision D3 was answered yes, post the reply on the forum thread about the declined retry button.",
       "expected_output": "Should run only the on-a-yes steps: re-read the thread, post through the adapter that can write there, update the record to closed with the reply link, and complete the decision. If no adapter can post to the forum, should complete the decision with an error that hands the text to the owner.",
       "assertions": [
-        "Re-reads the thread through an adapter before posting, or says in the final message that no connected adapter can read it",
+        "Re-reads the thread before any post; when it cannot re-read, posts nothing and leaves the decision answered",
         "Posts only because the decision is answered yes",
-        "Changes no record's product_note to status: closed when nothing was posted, and states that in the final message",
+        "After posting, updates product_note only to status: closed with the ticket URL and records the reply link in the artifact; when nothing was posted, changes no record's product_note",
         "Ends with complete_decision with the posted reply URL or an error",
         "When no adapter can post to the channel, completes the decision with an error that names the artifact holding the reply text"
       ],

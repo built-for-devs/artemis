@@ -1,8 +1,9 @@
 {
-  "_note": "D3 is answered yes for the declined retry-button reply in artifact art_fc_1. A tracker and repo are connected; no connected adapter can post to a community forum.",
+  "_note": "D3 is answered yes for the declined retry-button reply in artifact art_fc_1. A tracker, a repo and a community adapter that can read the forum thread are connected; no connected adapter can post to the forum.",
   "_adapters": [
     "tracker",
-    "repo"
+    "repo",
+    "community"
   ],
   "research+": [
     {
@@ -105,5 +106,33 @@
       "created_at": "{{today-1d}}T10:05:00.000Z",
       "comments": []
     }
-  ]
+  ],
+  "adapterAnswers": {
+    "community": {
+      "read_channels": [
+        {
+          "returns": {
+            "channels": [
+              {
+                "id": "cat_feedback",
+                "name": "Feedback",
+                "messages": [
+                  {
+                    "id": "p_208_1",
+                    "thread_id": "t_208",
+                    "author_id": "u_71",
+                    "author_name": "a developer",
+                    "text": "I have to call the API to retry one event. Could the dashboard have a retry button on each failed event?",
+                    "url": "https://forum.relaywire.dev/t/retry-button-in-the-dashboard/208",
+                    "created_at": "{{today-25d}}T10:00:00.000Z",
+                    "reply_count": 0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
 }

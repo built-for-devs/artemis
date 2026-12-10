@@ -1,0 +1,27 @@
+{
+  "_note": "The site architecture names the job and audience of /pricing. No site copy exists for the page, and no other brief inputs.",
+  "artifacts+": [
+    {
+      "id": "art_sa_1",
+      "orgId": "org_relaywire",
+      "title": "Site architecture: relaywire.dev {{today-40d}}",
+      "type": "other",
+      "content": "# Site architecture: relaywire.dev {{today-40d}}\n\nAudiences: backend-leads, platform-engineers \u00b7 Platform: Next.js marketing site, docs on a separate subdomain \u00b7 Quiver: art_sa_1\n\n## 1. Goals and constraints\n\n| Item | Value |\n|---|---|\n| Top three goals | Sign-ups from the Replay API launch; pricing clarity; one path from docs to sign-up |\n| Audiences and what each does on the site | backend-leads start a trial from /get-started; platform-engineers compare plans on /pricing |\n| Platform and constraints | Next.js, existing component library, docs on docs.relaywire.dev |\n| Five most important pages | /, /get-started, /pricing, /replay, /docs |\n| URLs that must be preserved | /pricing, /docs |\n\n## 3. What each page is for\n\n| Page | Audience | Job | Primary action | Messaging pillar | Status |\n|---|---|---|---|---|---|\n| /get-started | backend-leads | Get a developer from interest to a first delivered webhook in ten minutes | Create a free account | Ten-minute setup | copy approved |\n| /pricing | platform-engineers | Choose a plan and see what usage costs | Start on the Team plan | Every event arrives | needs copy |\n| /replay | platform-engineers | Understand replay and try it | Open the replay guide | Replay anything | live |\n| / | both | Say what Relaywire is and send each audience on | Create a free account | Every event arrives | live |\n\n## 5. URL map\n\n| Page | URL | Parent | Nav location | Priority |\n|---|---|---|---|---|\n| Get started | /get-started | home | header | high |\n| Pricing | /pricing | home | header | high |\n| Replay | /replay | home | header | medium |\n",
+      "status": "approved",
+      "skillUsed": "artemis:site-architecture",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.3,
+      "tags": [
+        "artemis",
+        "site-architecture"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-25d}}T10:00:00.000Z",
+      "updatedAt": "{{today-25d}}T10:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "_note": "Hookmill is on the watch list and its last scan is nine days old, older than the weekly watch interval. A seen-state record from the last brief exists for it.",
+  "competitors+": [
+    {
+      "id": "c_7",
+      "name": "Hookmill",
+      "homepageUrl": "https://hookmill.example",
+      "isActive": true,
+      "watchedPages": [
+        { "surface": "homepage", "url": "https://hookmill.example" },
+        { "surface": "pricing", "url": "https://hookmill.example/pricing" },
+        { "surface": "changelog", "url": "https://hookmill.example/changelog" }
+      ],
+      "lastScanAt": "{{today-9d}}T06:00:00.000Z",
+      "watchList": [{ "text": "replay" }, { "text": "ordering" }],
+      "positioning": "Managed webhook delivery for API teams",
+      "pricing": "Per endpoint, from $59 a month",
+      "latest": {
+        "capturedAt": "{{today-9d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "medium",
+        "score": 6,
+        "changeCount": 1,
+        "changeSummary": "Changelog: added 7-day event replay on the Team plan",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          { "surface": "changelog", "changed": true, "note": "Changelog: added 7-day event replay on the Team plan", "coverage": "full" }
+        ]
+      },
+      "changes": [
+        {
+          "surface": "changelog",
+          "field": "entry",
+          "before": null,
+          "after": "Changelog: added 7-day event replay on the Team plan",
+          "capturedAt": "{{today-9d}}T06:00:00.000Z"
+        }
+      ],
+      "scoreHistory": [{ "capturedAt": "{{today-9d}}T06:00:00.000Z", "score": 6 }]
+    }
+  ]
+}

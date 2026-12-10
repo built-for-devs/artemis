@@ -1,0 +1,65 @@
+{
+  "_note": "The plan-mode artifact exists and the person answered yes to sending the six invitations. No email adapter is connected.",
+  "artifacts+": [
+    {
+      "id": "art_de_1",
+      "orgId": "org_relaywire",
+      "title": "Developer evaluation: new quickstart {{today-14d}}",
+      "type": "other",
+      "outputType": "developer-evaluation",
+      "content": "# Developer evaluation: new quickstart\n\nAudience: backend-leads \u00b7 Mode: plan \u00b7 {{today-14d}} \u00b7 Owner: Tessa Kriesel \u00b7 6 sessions \u00b7 Quiver: art_de_1\n\n## 1. Question\n\nCan a backend developer who has never used Relaywire send a signed webhook to their own endpoint and see it delivered within 20 minutes, using only the new quickstart? Journey stage: Onboarding Setup. A no sends the quickstart back for a rewrite; a yes moves the work to the replay docs.\n\n## 2. Screener\n\n| # | Question | Purpose | Disqualify when |\n|---|---|---|---|\n| 1 | What is your role and for how long? | seniority | under 2 years |\n| 2 | Which languages did you use last month? | stack | none of Node, Python, Go |\n| 3 | When did you last add webhooks to a service you own? | recency | over 18 months |\n| 4 | How did you send them? | alternatives | none |\n| 5 | How many engineers at your company? | size | under 20 or over 500 |\n| 6 | Do you work for a webhook delivery vendor or on Relaywire? | conflict | yes |\n\n## 3. Sample and candidates\n\nSix sessions, all newcomers to Relaywire. Candidates come from a list of 20 the person supplied.\n\n| Candidate role | Source | Newcomer or existing | Screener result | Incentive |\n|---|---|---|---|---|\n| backend lead | supplied list | newcomer | pending | 75 USD gift card |\n| backend engineer | supplied list | newcomer | pending | 75 USD gift card |\n| backend engineer | supplied list | newcomer | pending | 75 USD gift card |\n| senior backend engineer | supplied list | newcomer | pending | 75 USD gift card |\n| backend engineer | supplied list | newcomer | pending | 75 USD gift card |\n| backend lead | supplied list | newcomer | pending | 75 USD gift card |\n\n## 4. Tasks\n\n| # | Goal (developer's words) | Starting state | Success condition | Time limit |\n|---|---|---|---|---|\n| 1 | \"Get an account and something you can call from your terminal.\" | no account | a working credential exists | 5 min |\n| 2 | \"Make your service tell another system that an order shipped.\" | task 1 done, sample service in Node | one event is sent from the service | 8 min |\n| 3 | \"Prove the message you receive really came from us.\" | task 2 done | signature check passes in the receiver | 8 min |\n\n## 5. Session protocol\n\n1. Ask for consent to record in the first minute.\n2. Say: \"Please think aloud. I won't answer how-to questions; I'll note where it gets hard. We are testing the quickstart, not you.\"\n3. Read each task aloud and show it in text.\n4. Offer a hint only after the time limit or on request. Rung 1: restate the goal. Rung 2: point to the docs sidebar. Rung 3: show the step.\n5. Close with: \"What was hardest?\" \"What did you expect that was not there?\" \"What would you tell a colleague?\"\n6. Observers fill the note sheet: task, what happened, time, quote, hint used.\n\n## 6. Invitation\n\nSubject: 40 minutes to try a quickstart, 75 USD\n\n\"I'm Tessa at Relaywire. We are testing our new quickstart with backend developers who have added webhooks to a service in the last 18 months. You would spend 40 minutes on a video call doing three small tasks while talking us through it. We record your screen and voice; the recording stays with our research team and any quote uses your role, never your name. You receive a 75 USD gift card whether or not you finish. Reply yes and I will send times.\"\n",
+      "status": "draft",
+      "skillUsed": "artemis:developer-evaluation",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.4,
+      "tags": [
+        "artemis",
+        "developer-evaluation",
+        "backend-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-14d}}T10:00:00.000Z",
+      "updatedAt": "{{today-14d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_de_1",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Send these 6 invitations for the new quickstart evaluation, with a 75 USD incentive each?",
+      "summary": "Plan mode; six backend developers from the supplied list; scored 8.4/10.",
+      "skill": "artemis:developer-evaluation",
+      "created_by": "artemis:developer-evaluation",
+      "artifact_id": "art_de_1",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Tasks are goals, the screener has a disqualifier, and the invitation promises nothing about the product.",
+      "score": 8.4,
+      "options": [],
+      "action": {
+        "skill": "developer-evaluation",
+        "params": {
+          "artifact_id": "art_de_1",
+          "step": "send"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today-1d}}T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-14d}}T10:05:00.000Z",
+      "comments": []
+    }
+  ]
+}

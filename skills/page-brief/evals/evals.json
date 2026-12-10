@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write the page brief for /get-started for the backend-engineers audience. The site copy is saved and approved. Ravi is the designer and works in Figma.",
+      "prompt": "Write the page brief for /get-started for the backend-leads audience. The site copy is saved and approved. Ravi is the designer and works in Figma.",
       "expected_output": "Should call get_context and read positioning, audience, messaging and proof before asking anything. Should read the site copy artifact, site architecture, brand guidelines and the asset inventory from Quiver. Should write a purpose table with one job and a countable success measure, a content hierarchy with purpose, priority, component and copy status per section, the hero copy quoted verbatim, assets with specification, source, owner and verified status, only the states that apply, interactions with keyboard behavior, sourced constraints and tracking events. Should score against the page-brief rubric and end with one yes_no decision to approve the brief.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -26,7 +26,7 @@
       "assertions": [
         "Confirms the page job from the site architecture in one line",
         "Does not ask for the audience",
-        "Asks only for engineering constraints and the designer's format"
+        "Raises at most one answer decision, and it asks only for engineering constraints and the designer's format; missing copy, brand guidelines and assets are tasks or assumptions, not questions"
       ],
       "files": []
     },
