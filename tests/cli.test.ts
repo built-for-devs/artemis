@@ -2,8 +2,9 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { TreeChangedError } from "../src/errors.ts";
 import type { CompletionRequest } from "../src/gateway/types.ts";
-import type { Harness } from "../src/harness.ts";
+import { gatewayHarness, type CaseHooks, type Harness, type HarnessCase } from "../src/harness.ts";
 import { main, type ProgramDeps } from "../src/program.ts";
 import { readRecord, writeRecord, type ReleaseRecord } from "../src/release/record.ts";
 import { factoryFor, FIXTURE_WORKSPACE, makeConfig, PLUGIN, ScriptedAdapter, text, toolCall } from "./helpers.ts";
@@ -39,12 +40,43 @@ function harnessDeps(over: Partial<ProgramDeps> = {}): { deps: ProgramDeps; line
       env: { ARTEMIS_SKILLS_DIR: PLUGIN_ROOT },
       config: async () => makeConfig(),
       adapterFactory: factoryFor(passingAdapter()),
-      git: { head: () => SHA, dirty: () => [], changedIn: () => [], now: async () => ({ head: SHA, changed: [], newest: 0 }), root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { if (p === "release-gate/gate.json") return gate("demo-report"); try { return readFileSync(p.startsWith("src/") ? join(import.meta.dirname, "..", p) : join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } }, blobs: () => ({}), distance: () => null, resolve: (ref: string) => ref, touched: () => false },
+      git: { head: () => SHA, dirty: () => [], changedIn: () => [], now: async () => ({ head: SHA, changed: [], newest: 0 }), sharedDir: () => join(root, "git-shared"), root: () => root, tree: (_rev, path) => TREES[path] ?? null, files: () => ["skills/demo-post/SKILL.md", "skills/demo-report/SKILL.md", "skills/conventions/SKILL.md"], show: (_r: string, p: string) => { if (p === "release-gate/gate.json") return gate("demo-report"); try { return readFileSync(p.startsWith("src/") ? join(import.meta.dirname, "..", p) : join(PLUGIN.skills, "..", p), "utf8"); } catch { return null; } }, blobs: () => ({}), distance: () => null, resolve: (ref: string) => ref, touched: () => false },
       detectClaude: () => ({ signedIn: false, planBilling: false }),
       ...over,
     },
   };
 }
+
+describe("the gateway harness in a release", () => {
+  const run = async (adapter: ScriptedAdapter, over: Partial<CaseHooks> = {}) => {
+    const done: HarnessCase[] = [];
+    const hooks: CaseHooks = { only: new Set([1]), before: async () => undefined, done: async (c) => void done.push(c), ...over };
+    const res = gatewayHarness({ config: makeConfig(), fixtureDir: FIXTURE_WORKSPACE, plugin: PLUGIN, adapterFactory: factoryFor(adapter) })("demo-report", undefined, hooks);
+    return { done, res: await res.catch((e: unknown) => e) };
+  };
+
+  it("runs only the cases asked for and tells of each with its own receipt", async () => {
+    const { done } = await run(passingAdapter());
+    expect(done).toMatchObject([{ id: 1, receipt: { models: ["claude-haiku-5-5", "claude-sonnet-5-5"] } }]);
+    expect(done[0]!.unfinished).toBeUndefined();
+    expect((await run(passingAdapter(), { only: new Set() })).done).toEqual([]);
+  });
+
+  it("marks a grade that cannot be read as unfinished, and a run that never ends as a failure", async () => {
+    const unreadable = new ScriptedAdapter([], (req: CompletionRequest) => (req.purpose === "eval-grade" ? text("no json") : text("Done.")));
+    expect((await run(unreadable)).done[0]!.unfinished).toMatch(/no JSON/);
+    const endless = new ScriptedAdapter([], () => toolCall("get_context", {}));
+    const [c] = (await run(endless)).done;
+    expect(c!.error).toMatch(/agent loop hit 20 turns/);
+    expect(c!.unfinished).toBeUndefined();
+  });
+
+  it("starts nothing when `before` refuses", async () => {
+    const { done, res } = await run(passingAdapter(), { before: async () => { throw new TreeChangedError("moved"); } });
+    expect(String(res)).toMatch(/moved/);
+    expect(done).toEqual([]);
+  });
+});
 
 describe("artemis eval", () => {
   it("runs one skill through the gateway and prints the receipt", async () => {

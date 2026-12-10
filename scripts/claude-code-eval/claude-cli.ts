@@ -135,6 +135,9 @@ const NOT_PLAN_TEXT = /\bnot your usage limit\b/i;
 /** An API error that passes: a 5xx, an overload, or a connection that failed. */
 const API_DOWN_TEXT = /\bAPI Error: ?5\d\d\b|\boverloaded(?:_error)?\b|\bAPI Error\b.*\b(?:internal server error|connection|network|socket|fetch failed|timed out|ECONN\w*|ENOTFOUND|EAI_AGAIN)\b/i;
 
+/** The CLI's words for a login that does not work. */
+const LOGIN_TEXT = /\bplease run \/login\b|\bauthentication_error\b|\binvalid api key\b/i;
+
 /** What the CLI itself reports about how a run ended; never what the model wrote. */
 function endOf(run: ClaudeRun) {
   const events = readEvents(run.stdout);
@@ -182,6 +185,7 @@ export function transientFailure(run: ClaudeRun): string | null {
   if (end.result && (!end.error || /^error_max/.test(String(end.result["subtype"])))) return null;
   if (isBriefLimit(end)) return "the API limited requests for a moment (not the plan's limit)";
   if (!end.result) return "the process ended without a result";
+  if (end.status === 401 || end.status === 403 || end.texts.some((t) => LOGIN_TEXT.test(t))) return "the API refused the login";
   if (typeof end.status === "number" ? end.status >= 500 : end.texts.some((t) => API_DOWN_TEXT.test(t))) return "the API failed or was overloaded";
   return null;
 }

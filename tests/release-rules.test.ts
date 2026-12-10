@@ -38,6 +38,7 @@ const git = (over: Partial<Git> = {}): Git => ({
   head: () => SHA,
   dirty: () => [],
   changedIn: () => [],
+  sharedDir: () => "/repo/.git/artemis-release",
   now: async () => ({ head: "", changed: [], newest: 0 }),
   root: () => "/repo",
   tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null,

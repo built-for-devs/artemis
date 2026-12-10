@@ -652,22 +652,32 @@ tries each, after a wait of 5 and then 20 seconds:
 
 A 429 counts as brief only when the CLI says it is "not your usage limit". Any other 429 stops the
 release, because it cannot be told from the plan's. Each retry prints a line (a sealed case shows
-its number only), and the eval record counts them in `retries` and `gradeRetries`. What still
-fails after that is a failed run.
+its number only), and the eval record counts them in `retries` and `gradeRetries`.
 
-**One release at a time.** A release or `--runs-only` holds a lock in `.release-runs/` while it runs,
-and a second one in the same repo refuses to start. A lock left by a process that died is cleared.
+**A case that still fails that way has no result.** It is not a failure of the skill, so nothing is
+saved for it, no record is written, and the release stops and exits 1, naming the case. Run the same
+command again: it runs only the cases without a result. With `--runs-only` the other cases and skills
+finish first; a usage limit still stops everything. Our own timeout, the turn limit, a bad answer
+and a failed grade are results, and stand.
+
+**One release at a time.** A release or `--runs-only` holds a lock in `artemis-release/` in the git
+directory while it runs, and a second one refuses to start, also from another worktree of the same
+repo. A lock left by a process that died is cleared. Separate clones share neither the lock nor the
+saved runs, so use one clone for releases.
 
 **Leave the repo alone while it runs.** Runs read the working tree. A release checks HEAD and every
 path a run can read before each case starts and after each pass. When one changed, even if it was
 put back, no further case starts, nothing more is saved, no record is written and it exits 1. Go
 back to the commit and run the same command again: it reuses the runs saved before the change.
-Work in another worktree meanwhile.
+You can edit and commit in another worktree meanwhile, but not release from it. A release also
+refuses when HEAD moved between its plan and its start.
 
 ### Finished runs are reused
 
-Each finished pass (one run of all of a skill's cases) is saved in `.release-runs/passes.jsonl`
-(git ignored; results only, no case content) with the commit it ran at. A later `artemis release`
+Each case is saved as it finishes, with the commit it ran at, in `artemis-release/passes.jsonl` in
+the git directory (`git rev-parse --git-common-dir`). Every worktree uses that one file; it holds
+results only, no case content. A pass is one run of all of a skill's cases; a pass that stopped
+halfway keeps the cases it finished. A later `artemis release`
 takes it from there when everything the pass depends on is the same. This is how a stopped release
 continues, and how a fix to one skill does not run the others again.
 
@@ -701,8 +711,7 @@ sidecar with the commit.
 
 When the commit cannot be fingerprinted, a saved pass counts for that commit only.
 
-**A finished pass stands, whatever its result.** A failed run, also one that still failed after its
-retries, is reused like any other until something the skill depends on changes. Stopping, `--force`, a new commit or a new
+**A finished pass stands, whatever its result.** A failed run is reused like any other until something the skill depends on changes. Stopping, `--force`, a new commit or a new
 release does not re-roll it. A failed record keeps its passes. A passed record ends the passes it
 used, so the release after it runs them afresh. A release narrowed with `--skills` neither uses nor
 saves passes, unless it is `--runs-only`.

@@ -1,8 +1,9 @@
 // The git facts a release needs: the exact commit, whether the tree is clean, the tree objects of
 // the evaluated folders, and the repo root.
 import { execFile, execFileSync } from "node:child_process";
+import { realpathSync } from "node:fs";
 import { stat } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 
 /** The folders a release evaluates. Their tree object ids at the commit go into the record. */
@@ -33,6 +34,8 @@ export interface Git {
   /** The content of `<rev>:<path>`, or null when it does not exist. */
   show(rev: string, path: string): string | null;
   root(): string;
+  /** Where releases keep their journal and lock: in the git directory, which every worktree of the repo shares. */
+  sharedDir(): string;
   /** Blob id per file under `path` at `rev` (file path to blob id), or null when that commit does not exist. */
   blobs(rev: string, path: string): Record<string, string> | null;
   /** Commits from `base` to `head` when `base` is an ancestor of `head` (0 when equal), else null. */
@@ -47,7 +50,7 @@ export interface Git {
 }
 
 /** What releases and local evals write; no eval reads it. */
-const OUTPUTS = ["releases/", ".release-runs/", "scripts/claude-code-eval/results/"] as const;
+const OUTPUTS = ["releases/", "scripts/claude-code-eval/results/"] as const;
 
 /** Files whose presence never changes what an eval reads. */
 const NOISE = /(^|\/)\.DS_Store$/;
@@ -139,6 +142,8 @@ export function realGit(cwd: string): Git {
       }
     },
     root: () => raw(["rev-parse", "--show-toplevel"]).trim(),
+    // Git may answer relative to cwd.
+    sharedDir: () => join(realpathSync(resolve(cwd, raw(["rev-parse", "--git-common-dir"]).trim())), "artemis-release"),
     blobs: (rev, path) => {
       try {
         const out = execFileSync("git", ["ls-tree", "-r", "-z", rev, "--", path], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 64 * 1024 * 1024 });

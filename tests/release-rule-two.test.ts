@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import type { Harness } from "../src/harness.ts";
 import type { Fingerprinter } from "../src/release/fingerprint.ts";
 import { checksAt } from "../src/release/gate.ts";
-import { fileJournal, JOURNAL_DIR, JOURNAL_FILE } from "../src/release/journal.ts";
+import { fileJournal, JOURNAL_FILE } from "../src/release/journal.ts";
 import { prepareRelease } from "../src/release/prepare.ts";
 import { approve, approveBase, readRecord, type RuleTwoRecord } from "../src/release/record.ts";
 import { recordProblems } from "../src/release/rules.ts";
@@ -93,7 +93,7 @@ async function run(w: World, rule: Rule = () => true, over: { full?: boolean; fp
   return release({
     git: w.repo.git, harness: harnessFor(w.repo, rule, over.calls), harnessName: "claude-code", skills: p.skills, scope: p.scope, sealed: over.sealed ?? SEALED, k: 3, recordsDir: w.dir, out: (l) => over.lines?.push(l), configuredModels: MODELS,
     ...(p.base ? { base: p.base } : {}), ...(p.changedScope ? { changedScope: p.changedScope } : {}), ...(p.sealedRun ? { sealedRun: p.sealedRun, sealedSample: 5 } : {}),
-    ...(p.fingerprints ? { fingerprints: p.fingerprints } : {}), ...(p.probe ? { probe: p.probe } : {}), ...(over.resume ? { journal: fileJournal(w.repo.dir) } : {}), ...(over.force ? { force: true } : {}),
+    ...(p.fingerprints ? { fingerprints: p.fingerprints } : {}), ...(p.probe ? { probe: p.probe } : {}), ...(over.resume ? { journal: fileJournal(w.repo.git.sharedDir()) } : {}), ...(over.force ? { force: true } : {}),
   });
 }
 
@@ -379,12 +379,10 @@ describe("records from before rule 2", { timeout: 60_000 }, () => {
 describe("a finished release is not re-rolled", { timeout: 60_000 }, () => {
   /** The same release narrowed with --skills. */
   const narrowed = (w: World, skills: string[], over: { rule?: Rule; calls?: string[] } = {}) =>
-    release({ git: w.repo.git, harness: harnessFor(w.repo, over.rule ?? (() => true), over.calls), harnessName: "claude-code", skills, scope: skills, sealed: SEALED, sealedRun: [1], k: 3, recordsDir: w.dir, out: () => undefined, configuredModels: MODELS, journal: fileJournal(w.repo.dir) });
-  const ignoreJournal = (w: World) => writeFileSync(join(w.repo.dir, ".git", "info", "exclude"), `${JOURNAL_DIR}/\n`);
+    release({ git: w.repo.git, harness: harnessFor(w.repo, over.rule ?? (() => true), over.calls), harnessName: "claude-code", skills, scope: skills, sealed: SEALED, sealedRun: [1], k: 3, recordsDir: w.dir, out: () => undefined, configuredModels: MODELS, journal: fileJournal(w.repo.git.sharedDir()) });
 
   it("refuses the same command after a failed changed-only release, before anything runs", async () => {
     const w = world();
-    ignoreJournal(w);
     const head = w.repo.commit(edited("s05"));
     expect((await run(w, (_s, c) => c !== "quality", { resume: true })).passed).toBe(false);
     const before = readFileSync(join(w.dir, `${head}.json`), "utf8");
@@ -401,13 +399,12 @@ describe("a finished release is not re-rolled", { timeout: 60_000 }, () => {
 
   it("a --skills run neither clears nor feeds the journal of a stopped release", async () => {
     const w = world();
-    ignoreJournal(w);
     const head = w.repo.commit({ ...edited("s05"), ...edited("s06") });
     const p = plan(w);
     const calls: string[] = [];
     const dying: Harness = async (n, cases) => (n === "s06" ? new Promise(() => undefined) : harnessFor(w.repo, (_s, c) => c !== "quality", calls)(n, cases));
-    void release({ git: w.repo.git, harness: dying, harnessName: "claude-code", skills: p.skills, scope: p.scope, base: p.base!, changedScope: p.changedScope!, sealed: SEALED, sealedRun: p.sealedRun!, sealedSample: 5, fingerprints: p.fingerprints!, probe: p.probe!, k: 3, recordsDir: w.dir, out: () => undefined, configuredModels: MODELS, journal: fileJournal(w.repo.dir) });
-    const file = join(w.repo.dir, JOURNAL_FILE);
+    void release({ git: w.repo.git, harness: dying, harnessName: "claude-code", skills: p.skills, scope: p.scope, base: p.base!, changedScope: p.changedScope!, sealed: SEALED, sealedRun: p.sealedRun!, sealedSample: 5, fingerprints: p.fingerprints!, probe: p.probe!, k: 3, recordsDir: w.dir, out: () => undefined, configuredModels: MODELS, journal: fileJournal(w.repo.git.sharedDir()) });
+    const file = join(w.repo.git.sharedDir(), JOURNAL_FILE);
     const saved = () => (existsSync(file) ? readFileSync(file, "utf8") : "");
     await expect.poll(() => saved().trim().split("\n").length, { timeout: 25_000 }).toBe(18);
     const before = saved();
@@ -433,13 +430,11 @@ describe("resuming a stopped release", { timeout: 60_000 }, () => {
       if (n === "s06") return new Promise(() => undefined);
       return harnessFor(w.repo, (_s, c) => c !== "quality", calls)(n, cases);
     };
-    void release({ git: w.repo.git, harness: dying, harnessName: "claude-code", skills: p.skills, scope: p.scope, base: p.base!, changedScope: p.changedScope!, sealed: SEALED, sealedRun: p.sealedRun!, sealedSample: 5, fingerprints: p.fingerprints!, probe: p.probe!, k: 3, recordsDir: w.dir, out: () => undefined, configuredModels: MODELS, journal: fileJournal(w.repo.dir) });
+    void release({ git: w.repo.git, harness: dying, harnessName: "claude-code", skills: p.skills, scope: p.scope, base: p.base!, changedScope: p.changedScope!, sealed: SEALED, sealedRun: p.sealedRun!, sealedSample: 5, fingerprints: p.fingerprints!, probe: p.probe!, k: 3, recordsDir: w.dir, out: () => undefined, configuredModels: MODELS, journal: fileJournal(w.repo.git.sharedDir()) });
     await expect.poll(() => calls.length, { timeout: 25_000 }).toBe(18);
-    const file = join(w.repo.dir, JOURNAL_FILE);
+    const file = join(w.repo.git.sharedDir(), JOURNAL_FILE);
     await expect.poll(() => (existsSync(file) ? readFileSync(file, "utf8").trim().split("\n").length : 0), { timeout: 25_000 }).toBe(18);
 
-    // .release-runs/ is gitignored in the real repo.
-    writeFileSync(join(w.repo.dir, ".git", "info", "exclude"), `${JOURNAL_DIR}/\n`);
     const again: string[] = [];
     const lines: string[] = [];
     const r = await run(w, () => true, { resume: true, calls: again, lines });

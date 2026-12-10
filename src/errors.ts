@@ -44,8 +44,11 @@ export const isUsageLimit = (err: unknown): err is UsageLimitError => err instan
 /** Files a release reads changed while it ran, so its results would not be the commit's. */
 export class TreeChangedError extends ArtemisError {}
 
+/** Some cases have no result because the API or the process failed, so there is nothing to judge them on. */
+export class UnfinishedError extends ArtemisError {}
+
 /** An error that ends the whole release, not one run: nothing new may start after it. */
-export const stopsRelease = (err: unknown): boolean => isUsageLimit(err) || err instanceof TreeChangedError;
+export const stopsRelease = (err: unknown): boolean => isUsageLimit(err) || err instanceof TreeChangedError || err instanceof UnfinishedError;
 
 export class SpendCapError extends ArtemisError {
   readonly scope: "job" | "day";

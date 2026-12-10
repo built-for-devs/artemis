@@ -200,19 +200,29 @@ describe("the run journal", () => {
     const file = join(root, JOURNAL_FILE);
     appendFileSync(file, `\n{"key":"${passKey({ ...parts, run: 2 })}","runs":{"1":"+`);
     const again = fileJournal(root);
-    expect(again.get(key)).toEqual(pass);
-    expect(again.get(passKey({ ...parts, run: 2 }))).toBeUndefined();
+    expect(again.get(key)).toEqual([pass]);
+    expect(again.get(passKey({ ...parts, run: 2 }))).toEqual([]);
     again.put(passKey({ ...parts, run: 2 }), pass);
     appendFileSync(file, `\n${JSON.stringify({ key, ...pass, runs: { "1": "++" } })}`);
     const third = fileJournal(root);
-    expect(third.get(passKey({ ...parts, run: 2 }))).toEqual(pass);
-    expect(third.get(key)?.runs).toEqual({ "1": "+-" });
+    expect(third.get(passKey({ ...parts, run: 2 }))).toEqual([pass]);
+    expect(third.get(key)[0]?.runs).toEqual({ "1": "+-" });
     third.clear([key]);
-    expect([third.get(key), fileJournal(root).get(key)]).toEqual([undefined, undefined]);
+    expect([third.get(key), fileJournal(root).get(key)]).toEqual([[], []]);
     // Other passes stay, and the ended one can be saved again.
-    expect(fileJournal(root).get(passKey({ ...parts, run: 2 }))).toEqual(pass);
+    expect(fileJournal(root).get(passKey({ ...parts, run: 2 }))).toEqual([pass]);
     third.put(key, { ...pass, runs: { "1": "++" } });
-    expect(fileJournal(root).get(key)?.runs).toEqual({ "1": "++" });
+    expect(fileJournal(root).get(key)[0]?.runs).toEqual({ "1": "++" });
+  });
+
+  it("keeps cases saved one by one under a key, and only the new ones of a line that repeats some", () => {
+    const root = mkdtempSync(join(tmpdir(), "artemis-journal-"));
+    const key = passKey(parts);
+    const [a, b] = [fileJournal(root), fileJournal(root)];
+    a.put(key, { ...pass, runs: { "1": "-" } });
+    b.put(key, { ...pass, runs: { "1": "+", "2": "+" } });
+    expect(b.get(key).map((s) => s.runs)).toEqual([{ "1": "-" }, { "2": "+" }]);
+    expect(fileJournal(root).get(key)).toEqual(b.get(key));
   });
 
   it("writes each pass once, and two journals on one file lose nothing", () => {
@@ -223,6 +233,6 @@ describe("the run journal", () => {
     a.put(keys[1]!, { ...pass, runs: { "1": "--" } });
     expect(readFileSync(join(root, JOURNAL_FILE), "utf8").trim().split("\n")).toHaveLength(40);
     const read = fileJournal(root);
-    expect(keys.every((k) => read.get(k)?.runs["1"] === "+-")).toBe(true);
+    expect(keys.every((k) => read.get(k)[0]?.runs["1"] === "+-")).toBe(true);
   });
 });

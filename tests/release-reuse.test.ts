@@ -1,5 +1,6 @@
 // Finished passes are kept by what they depend on, not by commit: what reuses them and what does
 // not, where the record says they came from, and --runs-only. Fake harness and fake fingerprints.
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -7,7 +8,8 @@ import { describe, expect, it } from "vitest";
 import { UsageLimitError } from "../src/errors.ts";
 import type { Harness } from "../src/harness.ts";
 import { main, type ProgramDeps } from "../src/program.ts";
-import { fileJournal, JOURNAL_DIR } from "../src/release/journal.ts";
+import { realGit, type Git } from "../src/release/git.ts";
+import { fileJournal, type Journal } from "../src/release/journal.ts";
 import { names } from "../src/release/pass-inputs.ts";
 import { recordProblems } from "../src/release/rules.ts";
 import { release } from "../src/release/run.ts";
@@ -17,7 +19,6 @@ const MODELS_FILE = "src/release/models.ts";
 const FILES: Record<string, string> = {
   ...GATED_FILES,
   [MODELS_FILE]: readFileSync(join(import.meta.dirname, "..", MODELS_FILE), "utf8"),
-  ".gitignore": `${JOURNAL_DIR}/\n`,
   ".claude-plugin/plugin.json": JSON.stringify({ name: "artemis", version: "1" }),
   "package.json": JSON.stringify({ version: "1", dependencies: { zod: "4" } }),
   "docs/ADAPTERS.md": "adapters\n",
@@ -40,13 +41,13 @@ function world() {
     const list = cases ?? (JSON.parse(repo.git.show("HEAD", `skills/${name}/evals/evals.json`)!) as { evals: { id: number; assertions: string[] }[] }).evals;
     return { cases: list.map((c) => ({ id: c.id, results: c.assertions.map((assertion) => ({ assertion, pass: !failing.has(name), reason: "r" })) })), receipt: { models: ["m"], inputTokens: 1, outputTokens: 1, costUsd: 0.1 } };
   };
-  const full = ({ prints, now, ...over }: { prints?: boolean; force?: boolean; now?: Date; claudeVersion?: string; harness?: Harness } = {}) => {
+  const full = ({ prints, now, ...over }: { prints?: boolean; force?: boolean; now?: Date; claudeVersion?: string; harness?: Harness; git?: Git; journal?: Journal; head?: string } = {}) => {
     calls.length = 0;
     lines.length = 0;
     // The stub reads only the skill's own folder, so the other inputs below are the key's own work.
     const p = stubFingerprinter(repo)(repo.git.head());
     if (!p.ok) throw new Error(p.reason);
-    return release({ git: repo.git, harness, harnessName: "claude-code", skills: ["alpha", "beta", "gamma"], scope: "all", sealed: [{ number: 1, skill: "alpha", prompt: "SECRET", assertions: ["SECRET"], expected_output: "" }], k: 3, recordsDir: dir, out: (l) => lines.push(l), configuredModels: MODELS, journal: fileJournal(repo.dir), ...(now ? { now: () => now } : {}), ...over, ...(prints === false ? {} : { fingerprints: p.skills, probe: p.probe }) });
+    return release({ git: repo.git, harness, harnessName: "claude-code", skills: ["alpha", "beta", "gamma"], scope: "all", sealed: [{ number: 1, skill: "alpha", prompt: "SECRET", assertions: ["SECRET"], expected_output: "" }], k: 3, recordsDir: dir, out: (l) => lines.push(l), configuredModels: MODELS, journal: fileJournal(repo.git.sharedDir()), ...(now ? { now: () => now } : {}), ...over, ...(prints === false ? {} : { fingerprints: p.skills, probe: p.probe }) });
   };
   return { repo, dir, lines, calls, failing, harness, full };
 }
@@ -152,12 +153,31 @@ describe("reusing passes across commits", { timeout: 120_000 }, () => {
     expect(JSON.parse(readFileSync(join(w.dir, `${head}.reused.json`), "utf8"))).toMatchObject({ reused: [{ commit: from, claude_code: ["2.1.1"] }] });
   });
 
-  it("says why a run could not run, except for a sealed one", async () => {
+  it("says why a case did not finish, except for a sealed one", async () => {
     const w = world();
-    await w.full({ harness: async (name, cases) => { throw new Error(`${name} ${cases ? "SECRET" : "broke"}`); } });
-    expect(w.lines.filter((l) => l.includes("could not run"))).toHaveLength(9);
-    expect(w.lines).toContain("eval beta: run 2 could not run: beta broke");
+    await expect(w.full({ harness: async (name, cases) => { throw new Error(`${name} ${cases ? "SECRET" : "broke"}`); } })).rejects.toThrow(/beta eval 1 run 2.*sealed 1 run 1/);
+    expect(w.lines).toContain("beta eval 1 run 2 did not finish: beta broke");
+    expect(w.lines).toContain("sealed 1 run 2 did not finish");
     expect(w.lines.join("\n")).not.toContain("SECRET");
+  });
+
+  it("another worktree reuses a failure, through the shared journal", async () => {
+    const w = world();
+    w.failing.add("gamma");
+    await w.full();
+    const elsewhere = join(mkdtempSync(join(tmpdir(), "artemis-wt-")), "wt");
+    execFileSync("git", ["worktree", "add", "-q", "--detach", elsewhere], { cwd: w.repo.dir });
+    const git = realGit(elsewhere);
+    expect((await w.full({ git, journal: fileJournal(git.sharedDir()), force: true })).passed).toBe(false);
+    expect(w.calls).toEqual([]);
+  });
+
+  it("refuses a HEAD the plan was not made for", async () => {
+    const w = world();
+    const head = w.repo.git.head();
+    w.repo.commit({ "docs/OTHER.md": "new\n" });
+    await expect(w.full({ head })).rejects.toThrow(/HEAD moved from .* since this release was planned/);
+    expect(w.calls).toEqual([]);
   });
 
   it("without fingerprints, passes count for their own commit only", async () => {
@@ -234,6 +254,32 @@ describe("artemis release --runs-only", { timeout: 120_000 }, () => {
       "skills/gamma/SKILL.md": skill("gamma", "none").replace("metadata:\n", 'metadata:\n  artemis-source: "coreyhaines31/marketingskills"\n'),
     });
     await refused(/gamma is vendored from a repo that tests it/, "--runs-only", "--skills", "gamma", "--yes");
+  });
+
+  it("finishes the other skills when a case does not finish, names it, exits 1, and runs only that one again", async () => {
+    const w = world();
+    let broken = true;
+    const { run } = cli(w, { claudeCode: () => async (name, cases, hooks) => {
+      const res = await w.harness(name, cases);
+      const list = res.cases.filter((c) => hooks!.only.has(c.id));
+      w.calls.push(...list.map((c) => `${name} ${c.id}`));
+      return { ...res, cases: list.map((c) => (broken && name === "alpha" && c.id === 2 ? { ...c, results: [], error: "API down", unfinished: "API down" } : c)) };
+    } });
+    expect(await run("--runs-only", "--skills", "alpha,beta", "--yes")).toBe(1);
+    expect(w.lines).toContain("eval alpha: not finished");
+    expect(w.lines).toContain("eval beta: pass (1 3/3)");
+    expect(w.lines.at(-1)).toMatch(/^3 case runs did not finish.*alpha eval 2 run 1, alpha eval 2 run 2, alpha eval 2 run 3\..*it runs only what is missing/);
+    broken = false;
+    expect(await run("--runs-only", "--skills", "alpha,beta", "--yes")).toBe(0);
+    expect(w.calls.filter((c) => c.includes(" "))).toEqual(["alpha 2", "alpha 2", "alpha 2"]);
+  });
+
+  it("refuses when HEAD moved while the question was open", async () => {
+    const w = world();
+    const { run } = cli(w, { confirm: async () => { w.repo.commit({ "docs/OTHER.md": "new\n" }); return true; } });
+    expect(await run("--runs-only", "--skills", "alpha")).toBe(1);
+    expect(w.lines.at(-1)).toMatch(/HEAD moved from .* since this release was planned/);
+    expect(w.calls).toEqual([]);
   });
 
   it("a usage limit exits non-zero and says how to go on", async () => {

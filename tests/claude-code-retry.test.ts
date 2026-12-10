@@ -52,7 +52,7 @@ beforeEach(() => {
 });
 
 describe("retrying the run", () => {
-  it.each([["a process that died", DIED], ["a spawn that failed", new Error("spawn EAGAIN")], ["an overloaded API", OVERLOADED], ["a lost connection", apiError(null, "API Error: Connection error.")], ["a brief API limit", BRIEF]])("runs the case again in a fresh folder after %s", async (_name, failure) => {
+  it.each([["a process that died", DIED], ["a spawn that failed", new Error("spawn EAGAIN")], ["an overloaded API", OVERLOADED], ["a login the API refused", apiError(401, "Failed to authenticate")], ["a lost connection", apiError(null, "API Error: Connection error.")], ["a brief API limit", BRIEF]])("runs the case again in a fresh folder after %s", async (_name, failure) => {
     fake.sessions = [failure, failure, ANSWER];
     const r = await run();
     expect([r.status, r.retries, r.gradeRetries]).toEqual(["graded", 2, undefined]);
@@ -69,7 +69,7 @@ describe("retrying the run", () => {
       fake.sessions = [failure];
       const r = await run();
       expect([r.status, r.retries, calls(false).length, calls(true).length]).toEqual(["error", 2, 3, 0]);
-      expect(r.results).toEqual([{ assertion: "a", pass: false, reason: "run failed" }]);
+      expect(r.unfinished).toBe(true);
     }
   });
 
@@ -92,7 +92,7 @@ describe("retrying the run", () => {
       fake.sessions = [session];
       fake.grades = [failing];
       const r = await run();
-      expect([r.status, r.retries, calls(false).length], session.stdout).toEqual([status, undefined, 1]);
+      expect([r.status, r.retries, r.unfinished, calls(false).length], session.stdout).toEqual([status, undefined, undefined, 1]);
       expect(r.results[0]!.pass).toBe(false);
     }
     expect(lines).toEqual([]);
@@ -112,7 +112,7 @@ describe("retrying the grading", () => {
 
   it("gives up after 2 more tries and records the error", async () => {
     fake.grades = [DIED];
-    expect(await run()).toMatchObject({ status: "error", gradeRetries: 2 });
+    expect(await run()).toMatchObject({ status: "error", gradeRetries: 2, unfinished: true });
     expect(calls(true)).toHaveLength(3);
   });
 

@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ClaudeRun } from "../scripts/claude-code-eval/claude-cli.ts";
 import { UsageLimitError } from "../src/errors.ts";
 import type { Harness } from "../src/harness.ts";
-import { fileJournal, JOURNAL_DIR, JOURNAL_FILE } from "../src/release/journal.ts";
+import { fileJournal, JOURNAL_FILE } from "../src/release/journal.ts";
 import { release, type ReleaseOptions } from "../src/release/run.ts";
 import type { SealedCase } from "../src/release/sealed.ts";
 import { allDone, limiter } from "../src/util/limiter.ts";
@@ -93,15 +93,15 @@ const SEALED: SealedCase[] = [1, 2, 3].map((number) => ({ number, skill: ["alpha
 const MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" };
 
 function setup() {
-  const repo = makeRepo({ ...GATED_FILES, ".gitignore": `${JOURNAL_DIR}/\n` });
+  const repo = makeRepo(GATED_FILES);
   const prints = stubFingerprinter(repo)(repo.first);
   if (!prints.ok) throw new Error(prints.reason);
   const dir = join(repo.dir, "releases");
   const lines: string[] = [];
   const run = (harness: Harness, over: Partial<ReleaseOptions> = {}) =>
-    release({ git: repo.git, harness, harnessName: "claude-code", skills: ["alpha", "beta", "gamma"], scope: "all", sealed: SEALED, k: 3, recordsDir: dir, out: (l) => lines.push(l), configuredModels: MODELS, fingerprints: prints.skills, probe: prints.probe, journal: fileJournal(repo.dir), now: fixedNow("2026-12-01T10:00:00.000Z"), ...over });
+    release({ git: repo.git, harness, harnessName: "claude-code", skills: ["alpha", "beta", "gamma"], scope: "all", sealed: SEALED, k: 3, recordsDir: dir, out: (l) => lines.push(l), configuredModels: MODELS, fingerprints: prints.skills, probe: prints.probe, journal: fileJournal(repo.git.sharedDir()), now: fixedNow("2026-12-01T10:00:00.000Z"), ...over });
   const harness = (concurrency: number): Harness => claudeCodeHarness({ pluginDir: repo.dir, fixtureDir: join(repo.dir, "fixtures", "workspace"), concurrency });
-  const saved = (): string[] => (existsSync(join(repo.dir, JOURNAL_FILE)) ? readFileSync(join(repo.dir, JOURNAL_FILE), "utf8").trim().split("\n") : []);
+  const saved = (): string[] => (existsSync(join(repo.git.sharedDir(), JOURNAL_FILE)) ? readFileSync(join(repo.git.sharedDir(), JOURNAL_FILE), "utf8").trim().split("\n") : []);
   return { repo, dir, lines, run, harness, saved };
 }
 /** alpha has 2 cases, beta 1, gamma 3, plus 3 sealed: 9 cases, 3 runs each. */
@@ -202,24 +202,50 @@ describe("a parallel release", { timeout: 60_000 }, () => {
     expect(record.passed).toBe(true);
     expect(prompts.length).toBeLessThan(ALL_RUNS);
     expect(s.lines.some((l) => l.startsWith("Reused finished runs from this commit: "))).toBe(true);
-    // Every pass ended up in the record, and each was saved once.
-    expect(s.saved().filter((l) => l.includes('"key"'))).toHaveLength(15);
+    // Every case ran to a result once, and was saved once.
+    expect(prompts).toHaveLength(ALL_RUNS - saved.length);
+    expect(s.saved().filter((l) => l.includes('"key"'))).toHaveLength(ALL_RUNS);
   });
 
-  it("an ordinary failure is still a failed run, and does not stop the others", async () => {
+  it("a run that reaches our own timeout is a failed run, and does not stop the others", async () => {
     const s = setup();
-    let failures = 0;
+    let first = true;
     cli.run = (async (o) => {
       if (isGrader(o)) return graded(o.stdin);
-      // One case at a time, so the first case takes the first three tries.
-      if (failures === 3) return answer("done");
-      failures += 1;
-      return { stdout: "", stderr: "segfault", code: 139, timedOut: false };
+      if (!first) return answer("done");
+      first = false;
+      return { stdout: "", stderr: "", code: null, timedOut: true };
     }) satisfies Fake;
-    const record = await s.run(s.harness(1));
+    const record = await s.run(s.harness(2));
     const runs = Object.values(record.skills).flatMap((k) => Object.values(k.cases).flatMap((c) => c.runs));
     expect(runs.filter((r) => r === "error")).toHaveLength(1);
     expect(runs.filter((r) => r === "+")).toHaveLength(17);
+  });
+
+  it.each(["session", "grader"])("a %s that keeps failing stops the release with nothing saved for that case; the graded failures stand", async (where) => {
+    const s = setup();
+    const sessions: string[] = [];
+    let graders = 0;
+    // The first two graded cases fail; after them every call of one kind fails.
+    cli.run = (async (o) => {
+      if (!isGrader(o)) sessions.push(o.stdin!);
+      if (graders >= 2 && isGrader(o) === (where === "grader")) return { stdout: "", stderr: "SECRET network down", code: 1, timedOut: false };
+      if (!isGrader(o)) return answer("done");
+      graders += 1;
+      return { ...graded(o.stdin), stdout: graded(o.stdin).stdout.replaceAll('"pass":true', '"pass":false') };
+    }) satisfies Fake;
+    const err = await s.run(s.harness(1)).then(() => null, (e: unknown) => String(e));
+    expect(err).toMatch(/1 case run did not finish.*alpha eval \d run \d.*no record was written.*runs only what is missing/);
+    expect(sessions).toHaveLength(where === "session" ? 5 : 3);
+    expect(existsSync(s.dir)).toBe(false);
+    expect(s.saved()).toHaveLength(2);
+    expect(s.saved().join()).not.toContain("error");
+
+    let again = 0;
+    cli.run = (async (o) => (isGrader(o) ? graded(o.stdin) : ((again += 1), answer("done")))) satisfies Fake;
+    const record = await s.run(s.harness(4));
+    expect(again).toBe(ALL_RUNS - 2);
+    expect(Object.values(record.skills["alpha"]!.cases).flatMap((c) => c.runs).filter((r) => r === "-")).toHaveLength(2);
   });
 
   it("stops, saves nothing more and writes no record once the files changed", async () => {

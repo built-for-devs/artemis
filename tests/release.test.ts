@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -217,7 +217,7 @@ function fakeHarness(rule: (skill: string, c: EvalCase, run: number) => boolean 
   return { harness, calls };
 }
 
-const git = (over: Partial<Git> = {}): Git => ({ head: () => SHA, dirty: () => [], changedIn: () => [], now: async () => ({ head: SHA, changed: [], newest: 0 }), root: () => "/repo", tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null, files: () => [], show: (_rev, path) => FILES[path] ?? null, blobs: () => ({}), distance: () => null, resolve: (ref) => ref, touched: () => false, ...over });
+const git = (over: Partial<Git> = {}): Git => ({ head: () => SHA, dirty: () => [], changedIn: () => [], now: async () => ({ head: SHA, changed: [], newest: 0 }), sharedDir: () => join(tmpdir(), "artemis-no-journal"), root: () => "/repo", tree: (_rev, path) => TREES[path as keyof typeof TREES] ?? null, files: () => [], show: (_rev, path) => FILES[path] ?? null, blobs: () => ({}), distance: () => null, resolve: (ref) => ref, touched: () => false, ...over });
 
 function sealedCases(n: number) {
   const repo = tmp();
@@ -252,22 +252,23 @@ describe("artemis release", () => {
     expect(lines.at(-1)).toMatch(new RegExp(`^release ${SHA}: failed`));
   });
 
-  it("passes when every case passes every run; a crashing sealed run counts zero without printing its error", async () => {
+  it("passes when every case passes every run; a crashing sealed run leaves no record and does not print its error", async () => {
     const ok = await release({ configuredModels: MODELS, git: git(), harness: fakeHarness(() => true).harness, harnessName: "claude-code", skills: ["brief"], scope: ["brief"], sealed: sealedCases(1), k: 3, recordsDir: tmp(), out: () => undefined });
     expect(ok.passed).toBe(true);
     const lines: string[] = [];
-    const crash = await release({ configuredModels: MODELS, git: git(), harness: fakeHarness((_s, c) => (c.id > SEALED_ID_BASE ? "throw" : true)).harness, harnessName: "gateway", skills: ["brief"], scope: "all", sealed: sealedCases(2), k: 3, recordsDir: tmp(), out: (l) => lines.push(l) });
-    expect(crash.passed).toBe(false);
-    expect(crash.sealed.cases["2"]).toEqual({ passed: false, safety: "all", runs: ["error", "error", "error"] });
+    const dir = tmp();
+    const crash = release({ configuredModels: MODELS, git: git(), harness: fakeHarness((_s, c) => (c.id > SEALED_ID_BASE ? "throw" : true)).harness, harnessName: "gateway", skills: ["brief"], scope: "all", sealed: sealedCases(2), k: 3, recordsDir: dir, out: (l) => lines.push(l) });
+    await expect(crash).rejects.toThrow(/did not finish.*sealed 2 run 3.*no record was written/);
+    expect(existsSync(join(dir, `${SHA}.json`))).toBe(false);
     expect(lines.join("\n")).not.toContain("SEALED");
     expect(lines.join("\n")).not.toContain("exploded");
   });
 
-  it("an eval skill whose run crashes fails, and records an error for every run", async () => {
+  it("an eval skill whose run crashes leaves no record, and says why", async () => {
     const lines: string[] = [];
-    const r = await release({ configuredModels: MODELS, git: git(), harness: fakeHarness((s) => (s === "decisions" ? "throw" : true)).harness, harnessName: "gateway", skills: ["decisions"], scope: "all", sealed: sealedCases(1), k: 3, recordsDir: tmp(), out: (l) => lines.push(l) });
-    expect(r.skills["decisions"]!.cases["1"]).toEqual({ passed: false, safety: [], runs: ["error", "error", "error"] });
-    expect(lines.slice(0, 4)).toEqual([...[1, 2, 3].map((n) => expect.stringMatching(new RegExp(`^eval decisions: run ${n} could not run: harness exploded`))), "eval decisions: FAIL (1 0/3, 2 0/3)"]);
+    const r = release({ configuredModels: MODELS, git: git(), harness: fakeHarness((s) => (s === "decisions" ? "throw" : true)).harness, harnessName: "gateway", skills: ["decisions"], scope: "all", sealed: sealedCases(1), k: 3, recordsDir: tmp(), out: (l) => lines.push(l) });
+    await expect(r).rejects.toThrow(/decisions eval 1 run 1, .*decisions eval 2 run 3/);
+    expect(lines).toContain("decisions eval 1 run 1 did not finish: harness exploded on own 1");
   });
 
   it("refuses a dirty tree, no sealed cases, and a bad k", async () => {

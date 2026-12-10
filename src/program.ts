@@ -263,9 +263,9 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
         const what = { git, skills: prepared.skills, sealed: sealed ?? [] };
         assertRunsOnly(what);
         const harness = await makeHarness(name, defaultFixtures, undefined, false, root, concurrency);
-        const prints = fingerprinter()(git.head());
+        const prints = fingerprinter()(prepared.plan.head);
         if (!(await ask("Run these evals? [y/N] "))) return;
-        const ok = await withRunLock(root, () => runsOnly({ ...what, harness, harnessName: name, out, journal: fileJournal(root), configuredModels: { ...RELEASE_MODELS }, ...claudeVersion, ...(prints.ok ? { fingerprints: prints.skills } : {}) }));
+        const ok = await withRunLock(git.sharedDir(), () => runsOnly({ ...what, head: prepared.plan.head, harness, harnessName: name, out, journal: fileJournal(git.sharedDir()), configuredModels: { ...RELEASE_MODELS }, ...claudeVersion, ...(prints.ok ? { fingerprints: prints.skills } : {}) }));
         process.exitCode = ok ? 0 : 1;
         return;
       }
@@ -274,9 +274,9 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       assertReplaceable(recordsDir, git.head(), opts.force);
       const harness = await makeHarness(name, defaultFixtures, undefined, false, root, concurrency);
       if (!(await ask("Run this release? [y/N] "))) return;
-      const record = await withRunLock(root, () => release({
-        git, harness, harnessName: name, skills: prepared.skills, scope: prepared.scope, sealed: sealed!, k, recordsDir, out,
-        journal: fileJournal(root),
+      const record = await withRunLock(git.sharedDir(), () => release({
+        git, head: prepared.plan.head, harness, harnessName: name, skills: prepared.skills, scope: prepared.scope, sealed: sealed!, k, recordsDir, out,
+        journal: fileJournal(git.sharedDir()),
         ...(prepared.base ? { base: prepared.base } : {}), ...(prepared.changedScope ? { changedScope: prepared.changedScope } : {}), ...(prepared.sealedRun ? { sealedRun: prepared.sealedRun, sealedSample: sample } : {}), ...(opts.force ? { force: true } : {}),
         ...(prepared.fingerprints ? { fingerprints: prepared.fingerprints } : {}), ...(prepared.probe ? { probe: prepared.probe } : {}),
         configuredModels: { ...RELEASE_MODELS },

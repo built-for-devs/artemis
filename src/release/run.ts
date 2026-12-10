@@ -8,7 +8,7 @@ import { ConfigError } from "../errors.ts";
 import { EVALUATED, type Git } from "./git.ts";
 import { GATE_FILE, gateAt } from "./gate.ts";
 import { RUNS } from "./judge.ts";
-import { evaluate, type Evaluated, type PassOptions } from "./passes.ts";
+import { evaluate, unfinishedLine, type Evaluated, type PassOptions } from "./passes.ts";
 import { assertReplaceable, writeRecord, type RuleTwoRecord } from "./record.ts";
 import { READ_PATHSPECS } from "./pass-inputs.ts";
 import { reusedLines, writeReused, type ReusedPass } from "./reused.ts";
@@ -90,6 +90,13 @@ function printProvenance(out: (line: string) => void, sha: string, reused: Reuse
   if (claude.length) out(`Claude Code ${claude.join(", ")} ran these evals.`);
 }
 
+/** The commit to run: HEAD, which must still be the one the plan was made for. */
+function commitToRun(opts: Pick<PassOptions, "git" | "head">): string {
+  const sha = opts.git.head();
+  if (opts.head && opts.head !== sha) throw new ConfigError(`HEAD moved from ${opts.head.slice(0, 7)} to ${sha.slice(0, 7)} since this release was planned. Nothing ran; run the command again to plan it for the new commit`);
+  return sha;
+}
+
 const spent = (r: Evaluated["receipt"]): string => `${r.inputTokens} in / ${r.outputTokens} out tokens, $${r.costUsd.toFixed(4)}`;
 
 export interface RunsOnlyOptions extends PassOptions {
@@ -109,24 +116,25 @@ export function assertRunsOnly(opts: Pick<RunsOnlyOptions, "git" | "skills" | "s
  * with the same inputs reuses them, failures too. Returns whether everything passed.
  */
 export async function runsOnly(opts: RunsOnlyOptions): Promise<boolean> {
+  const sha = commitToRun(opts);
   assertRunsOnly(opts);
-  const sha = opts.git.head();
-  const { skills, sealed, receipt, reused, claude } = await evaluate(opts, sha, opts.skills, opts.sealed);
+  const { skills, sealed, receipt, reused, claude, unfinished } = await evaluate({ ...opts, keepGoing: true }, sha, opts.skills, opts.sealed);
   printSealed(opts.out, sealed);
   printProvenance(opts.out, sha, reused, claude);
   const count = (what: string, results: { passed: boolean }[]): string[] => (results.length ? [`${results.filter((r) => r.passed).length} of ${results.length} ${what} passed`] : []);
   opts.out(`runs only at ${sha}: ${[...count("skills", Object.values(skills)), ...count("sealed cases", Object.values(sealed))].join(", ")}; ${spent(receipt)}. No record was written; a release with the same inputs reuses these runs.`);
-  return [...Object.values(skills), ...Object.values(sealed)].every((r) => r.passed);
+  if (unfinished.length) opts.out(unfinishedLine(unfinished, Boolean(opts.journal)));
+  return unfinished.length === 0 && [...Object.values(skills), ...Object.values(sealed)].every((r) => r.passed);
 }
 
 export async function release(given: ReleaseOptions): Promise<RuleTwoRecord> {
+  const sha = commitToRun(given);
   assertCanRelease(given);
   const { journal, ...rest } = given;
   const opts: ReleaseOptions = journal && !Array.isArray(given.scope) ? { ...rest, journal } : rest;
   const picked = opts.sealedRun ? new Set(opts.sealedRun) : null;
   const toRun = (picked ? opts.sealed.filter((c) => picked.has(c.number)) : opts.sealed).toSorted((a, b) => a.number - b.number);
   if (toRun.length === 0) throw new ConfigError("no sealed cases selected to run");
-  const sha = opts.git.head();
   const trees = {} as RuleTwoRecord["trees"];
   for (const path of EVALUATED) {
     const id = opts.git.tree(sha, path);

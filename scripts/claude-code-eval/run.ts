@@ -85,6 +85,8 @@ export interface EvalRecord {
   models?: string[];
   /** The Claude Code version that ran it. */
   claudeVersion?: string;
+  /** True when the API or the process failed on the last try too, so there is no result to judge. Never for a run that reached our timeout. */
+  unfinished?: true;
   /** Runs thrown away before this one because the process or the API failed; absent when none. */
   retries?: number;
   /** Grading calls that gave no grade before the one that did (or before giving up); absent when none. */
@@ -374,7 +376,7 @@ async function attempt(skill: string, c: EvalCase, opts: Options, prep: Prepared
     };
     if (!stream.result || again) {
       const detail = stream.result ? `run ended on an API error: ${stream.finalText.slice(0, 400)}` : `run produced no result (exit ${run.code}${run.timedOut ? ", timed out" : ""}): ${run.stderr.slice(0, 400)}`;
-      return { record: { ...record, error: detail, results: failed(c, "run failed") } };
+      return { record: { ...record, error: detail, results: failed(c, "run failed"), ...(again ? { unfinished: true } : {}) } };
     }
     const runNote = subtype === "success" ? "completed" : `ended early: ${subtype} after ${record.numTurns ?? "?"} turns (limit ${opts.maxTurns})`;
     const input: GradeInput = { evalCase: { ...c, prompt: prep.prompt }, finalText: stream.finalText, calls, otherToolUses, runNote, cwd, timeoutMs: opts.gradeTimeoutMs, ...(opts.graderModel ? { model: opts.graderModel } : {}) };
@@ -384,7 +386,7 @@ async function attempt(skill: string, c: EvalCase, opts: Options, prep: Prepared
     // Not a result of this case: every further run would fail the same way, so the caller stops.
     if (stopsRelease(err)) throw err;
     const message = err instanceof Error ? err.message : String(err);
-    return { record: { ...base, error: message, results: failed(c, `harness error: ${message}`), ...(gradeRetries ? { gradeRetries } : {}) } };
+    return { record: { ...base, error: message, results: failed(c, `harness error: ${message}`), unfinished: true, ...(gradeRetries ? { gradeRetries } : {}) } };
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
@@ -482,10 +484,10 @@ export function defaultOptions(over: Partial<Options> = {}): Options {
 /**
  * Runs the given cases of one skill and returns one record per case, in case order. Writes no
  * results file. Sealed cases pass synth "off" so nothing about them is cached in the repo. A case
- * is prepared only once it has a slot. When one case reaches the plan's usage limit, no other case
+ * is prepared only once it has a slot, and `onRecord` is told of it before the slot is free. When one case reaches the plan's usage limit, no other case
  * starts, and this throws UsageLimitError once the cases already running have ended.
  */
-export async function runCases(skill: string, cases: EvalCase[], opts: Options, onRecord?: (r: EvalRecord) => void): Promise<EvalRecord[]> {
+export async function runCases(skill: string, cases: EvalCase[], opts: Options, onRecord?: (r: EvalRecord) => void | Promise<void>): Promise<EvalRecord[]> {
   const slots = opts.limiter ?? limiter(opts.concurrency);
   let fixtures: { base: Workspace; shipped: Record<string, unknown>[] } | undefined;
   const runOne = async (c: EvalCase): Promise<EvalRecord> => {
@@ -493,7 +495,7 @@ export async function runCases(skill: string, cases: EvalCase[], opts: Options, 
       await opts.before?.();
       fixtures ??= { base: loadFixtureWorkspace(opts.fixtureDir), shipped: loadShippedRubrics(opts.pluginDir) };
       const record = await runEval(skill, c, { ...opts, limiter: slots }, await prepare(skill, c, opts, fixtures.base, fixtures.shipped));
-      onRecord?.(record);
+      await onRecord?.(record);
       return record;
     } catch (err) {
       if (stopsRelease(err)) slots.stop(err as Error);

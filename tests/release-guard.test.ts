@@ -8,15 +8,16 @@ import { describe, expect, it } from "vitest";
 import { TreeChangedError } from "../src/errors.ts";
 import type { Harness } from "../src/harness.ts";
 import { main, type ProgramDeps } from "../src/program.ts";
+import { realGit } from "../src/release/git.ts";
 import { treeGuard } from "../src/release/guard.ts";
-import { fileJournal, JOURNAL_DIR, JOURNAL_FILE } from "../src/release/journal.ts";
+import { fileJournal, JOURNAL_FILE } from "../src/release/journal.ts";
 import { withRunLock } from "../src/release/lock.ts";
 import { READ_PATHSPECS } from "../src/release/pass-inputs.ts";
 import { release } from "../src/release/run.ts";
 import { AFTER_PROMPT_CODE } from "../src/release/scope.ts";
 import { GATED_FILES, makeRepo, stubFingerprinter } from "./release-repo.ts";
 
-const FILES = { ...GATED_FILES, ".gitignore": `${JOURNAL_DIR}/\n*.log\ndist/\nnode_modules/\nscripts/claude-code-eval/results/\n`, "commands/go.md": "go\n", "hooks/hooks.json": "{}\n" };
+const FILES = { ...GATED_FILES, ".gitignore": `*.log\ndist/\nnode_modules/\nscripts/claude-code-eval/results/\n`, "commands/go.md": "go\n", "hooks/hooks.json": "{}\n" };
 const MODELS = { draft: "claude-haiku-5-5", judge: "claude-haiku-5-5" };
 
 /** A release whose harness calls `during` on its `at`-th pass. */
@@ -39,8 +40,8 @@ function world(during: (dir: string) => void, at = 5, journaled = true) {
   };
   const prints = stubFingerprinter(repo)(repo.first);
   if (!prints.ok) throw new Error(prints.reason);
-  const run = (over: object = {}) => release({ git: repo.git, harness, harnessName: "claude-code", skills: ["alpha", "beta", "gamma"], scope: "all", sealed: [{ number: 1, skill: "alpha", prompt: "SECRET", assertions: ["SECRET"], expected_output: "" }], k: 3, recordsDir: join(repo.dir, "releases"), out: () => undefined, configuredModels: MODELS, journal: fileJournal(repo.dir), fingerprints: prints.skills, probe: prints.probe, ...over });
-  const saved = (): number => (existsSync(join(repo.dir, JOURNAL_FILE)) ? readFileSync(join(repo.dir, JOURNAL_FILE), "utf8").trim().split("\n").length : 0);
+  const run = (over: object = {}) => release({ git: repo.git, harness, harnessName: "claude-code", skills: ["alpha", "beta", "gamma"], scope: "all", sealed: [{ number: 1, skill: "alpha", prompt: "SECRET", assertions: ["SECRET"], expected_output: "" }], k: 3, recordsDir: join(repo.dir, "releases"), out: () => undefined, configuredModels: MODELS, journal: fileJournal(repo.git.sharedDir()), fingerprints: prints.skills, probe: prints.probe, ...over });
+  const saved = (): number => (existsSync(join(repo.git.sharedDir(), JOURNAL_FILE)) ? readFileSync(join(repo.git.sharedDir(), JOURNAL_FILE), "utf8").trim().split("\n").length : 0);
   return { repo, run, saved };
 }
 const write = (path: string) => (dir: string): void => {
@@ -108,17 +109,17 @@ describe("files that change during a release", { timeout: 60_000 }, () => {
 
 describe("the repo lock", () => {
   const root = (): string => mkdtempSync(join(tmpdir(), "artemis-lock-"));
-  const other = (dir: string, pid: number): void => write(`${JOURNAL_DIR}/lock-${pid}`)(dir);
+  const other = (dir: string, pid: number): void => write(`lock-${pid}`)(dir);
 
   it("refuses while another process holds it, clears a dead one's, and lets go at the end", async () => {
     const dir = root();
     const child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { stdio: "ignore" });
     other(dir, child.pid!);
-    await expect(withRunLock(dir, async () => "ran")).rejects.toThrow(new RegExp(`another artemis release is running in this repo \\(process ${child.pid}\\)`));
-    expect(readdirSync(join(dir, JOURNAL_DIR))).toEqual([`lock-${child.pid}`]);
+    await expect(withRunLock(dir, async () => "ran")).rejects.toThrow(new RegExp(`another artemis release is running in this repo or one of its worktrees \\(process ${child.pid}\\)`));
+    expect(readdirSync(dir)).toEqual([`lock-${child.pid}`]);
     await new Promise((r) => { child.once("exit", r); child.kill(); });
-    expect(await withRunLock(dir, async () => readdirSync(join(dir, JOURNAL_DIR)))).toEqual([`lock-${process.pid}`]);
-    expect(readdirSync(join(dir, JOURNAL_DIR))).toEqual([]);
+    expect(await withRunLock(dir, async () => readdirSync(dir))).toEqual([`lock-${process.pid}`]);
+    expect(readdirSync(dir)).toEqual([]);
   });
 
   it("refuses a second run in the same process, and is free again after a failure", async () => {
@@ -132,21 +133,25 @@ describe("the repo lock", () => {
     const repo = makeRepo(FILES);
     const sealed = join(root(), "cases.json");
     writeFileSync(sealed, JSON.stringify([{ skill: "alpha", prompt: "p", assertions: ["a"] }]));
-    other(repo.dir, process.ppid);
+    // The other release runs in a worktree: same lock.
+    const elsewhere = join(root(), "wt");
+    execFileSync("git", ["worktree", "add", "-q", elsewhere, "--detach"], { cwd: repo.dir });
+    expect(realGit(elsewhere).sharedDir()).toBe(repo.git.sharedDir());
+    other(realGit(elsewhere).sharedDir(), process.ppid);
     const lines: string[] = [];
     const deps: ProgramDeps = { out: (l) => lines.push(l), root: repo.dir, git: repo.git, env: { ARTEMIS_SEALED_CASES: sealed }, detectClaude: () => ({ signedIn: true, planBilling: true }), claudeCode: () => async () => { throw new Error("ran"); }, fingerprinter: stubFingerprinter(repo) };
     expect(await main(["release", ...args, "--yes"], deps)).toBe(1);
-    expect(lines.at(-1)).toMatch(/another artemis release is running in this repo/);
+    expect(lines.at(-1)).toMatch(/another artemis release is running in this repo or one of its worktrees/);
   });
 });
 
 it("the first saved result wins over a later one of another process, and is the one used", async () => {
   const w = world(() => undefined);
-  const mine = fileJournal(w.repo.dir);
+  const mine = fileJournal(w.repo.git.sharedDir());
   // Another process finishes every pass, as failures, after this release read the journal.
   const late = { ...mine, put: (key: string, pass: Parameters<typeof mine.put>[1]) => {
-    fileJournal(w.repo.dir).put(key, { ...pass, runs: Object.fromEntries(Object.entries(pass.runs).map(([id, r]) => [id, /^[+-]/.test(r) ? r.replaceAll("+", "-") : "fail"])) });
-    return mine.put(key, pass);
+    fileJournal(w.repo.git.sharedDir()).put(key, { ...pass, runs: Object.fromEntries(Object.entries(pass.runs).map(([id, r]) => [id, /^[+-]/.test(r) ? r.replaceAll("+", "-") : "fail"])) });
+    mine.put(key, pass);
   } };
   const record = await w.run({ journal: late });
   expect(record.passed).toBe(false);

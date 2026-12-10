@@ -1,10 +1,12 @@
 // One interface over the two ways to run a skill's eval cases: the gateway (model keys) and
 // Claude Code (the maintainer's Claude login). Release and eval both go through it.
+import type { EvalRecord } from "../scripts/claude-code-eval/run.ts";
 import type { ArtemisConfig } from "./config.ts";
-import { evalSkill, type CaseResult, type EvalCase, type Receipt, type SkillEvalResult } from "./eval/index.ts";
+import { addReceipts, emptyReceipt, evalSkill, loadEvalCases, type CaseResult, type EvalCase, type Receipt, type SkillEvalResult } from "./eval/index.ts";
 import type { AdapterFactory } from "./gateway/index.ts";
-import type { PluginPaths } from "./skills/loader.ts";
-import { limiter } from "./util/limiter.ts";
+import { loadSkill, type PluginPaths } from "./skills/loader.ts";
+import { allDone, limiter } from "./util/limiter.ts";
+import { stopsRelease } from "./errors.ts";
 
 export const HARNESSES = ["gateway", "claude-code"] as const;
 export type HarnessName = (typeof HARNESSES)[number];
@@ -12,19 +14,35 @@ export type HarnessName = (typeof HARNESSES)[number];
 /** Cases at once when no --concurrency is given. The gateway has always run one at a time. */
 export const DEFAULT_CONCURRENCY: Record<HarnessName, number> = { gateway: 1, "claude-code": 4 };
 
+/** One case of a run. */
+export interface HarnessCase extends CaseResult {
+  receipt?: Receipt;
+  /** The Claude Code version that ran it. */
+  claude?: string;
+  /** Why there is no result to judge: the API or the process failed, not the skill. */
+  unfinished?: string;
+}
+
 /** One run of a skill's cases: per-case results and what the run cost. */
 export interface HarnessRun {
-  cases: CaseResult[];
+  cases: HarnessCase[];
   receipt: Receipt;
   /** The Claude Code versions that ran it, when the runs say. */
   claude?: string[];
 }
 
-/**
- * Runs one skill's cases once. `cases` undefined means the skill's own evals. `before` is called
- * each time work gets its slot, before it starts; when it throws, nothing else starts.
- */
-export type Harness = (skill: string, cases?: EvalCase[], before?: () => Promise<void>) => Promise<HarnessRun>;
+/** How a release runs a pass: which cases, and what happens around each. */
+export interface CaseHooks {
+  /** The ids of the cases to run; the others have a result already. */
+  only: ReadonlySet<number>;
+  /** Called each time a case gets its slot, before it starts. When it throws, nothing else starts. */
+  before: () => Promise<void>;
+  /** Told of each case as it ends, before its slot is free. When it throws a stopsRelease error, nothing else starts. */
+  done: (c: HarnessCase) => Promise<void>;
+}
+
+/** Runs one skill's cases once. `cases` undefined means the skill's own evals. */
+export type Harness = (skill: string, cases?: EvalCase[], hooks?: CaseHooks) => Promise<HarnessRun>;
 
 export interface GatewayHarnessOptions {
   config: ArtemisConfig;
@@ -38,14 +56,16 @@ export interface GatewayHarnessOptions {
   onResult?: (r: SkillEvalResult) => void;
 }
 
+/**
+ * The errors a gateway run ends with that can be the skill's doing: its turn or time limit, or the
+ * spend cap of its job. Every other one (the API, its keys, a grade that could not be read) is not.
+ */
+const SKILL_ERROR = /^(?:agent loop hit \d+ turns|job timeout reached|spend cap reached: job)/;
+
 export function gatewayHarness(opts: GatewayHarnessOptions): Harness {
   // evalSkill runs its cases one after another, so one slot per call is one case at a time.
   const slots = limiter(opts.concurrency ?? DEFAULT_CONCURRENCY.gateway);
-  return (skill, cases, before) => slots.run(async () => {
-    await before?.().catch((err: Error) => {
-      slots.stop(err);
-      throw err;
-    });
+  const run = async (skill: string, cases?: EvalCase[]): Promise<HarnessRun> => {
     const res = await evalSkill(skill, {
       config: opts.config,
       fixtureDir: opts.fixtureDir,
@@ -55,8 +75,25 @@ export function gatewayHarness(opts: GatewayHarnessOptions): Harness {
       ...(cases ? { cases } : {}),
     });
     opts.onResult?.(res);
-    return { cases: res.cases, receipt: res.receipt };
-  });
+    return { cases: res.cases.map((c) => (c.error && !SKILL_ERROR.test(c.error) ? { ...c, unfinished: c.error } : c)), receipt: res.receipt };
+  };
+  return async (skill, cases, hooks) => {
+    if (!hooks) return slots.run(() => run(skill, cases));
+    const list = (cases ?? loadEvalCases((await loadSkill(skill, opts.plugin)).dir)).filter((c) => hooks.only.has(c.id));
+    const one = async (c: EvalCase): Promise<HarnessRun> => {
+      try {
+        await hooks.before();
+        const res = await run(skill, [c]);
+        for (const r of res.cases) await hooks.done({ ...r, receipt: res.receipt });
+        return res;
+      } catch (err) {
+        if (stopsRelease(err)) slots.stop(err as Error);
+        throw err;
+      }
+    };
+    const runs = await allDone(list.map((c) => slots.run(() => one(c))), stopsRelease);
+    return { cases: runs.flatMap((r) => r.cases), receipt: runs.reduce((sum, r) => addReceipts(sum, r.receipt), emptyReceipt()) };
+  };
 }
 
 export interface ClaudeCodeHarnessOptions {
@@ -78,9 +115,8 @@ export interface ClaudeCodeHarnessOptions {
 export function claudeCodeHarness(opts: ClaudeCodeHarnessOptions = {}): Harness {
   const concurrency = opts.concurrency ?? DEFAULT_CONCURRENCY["claude-code"];
   const slots = limiter(concurrency);
-  return async (skill, cases, before) => {
+  return async (skill, cases, hooks) => {
     const cc = await import("../scripts/claude-code-eval/run.ts");
-    const { loadEvalCases } = await import("./eval/index.ts");
     const { retryLine } = await import("../scripts/claude-code-eval/retry.ts");
     const { SEALED_ID_BASE } = await import("./release/sealed.ts");
     const { join } = await import("node:path");
@@ -92,13 +128,19 @@ export function claudeCodeHarness(opts: ClaudeCodeHarnessOptions = {}): Harness 
       ...(opts.maxTurns ? { maxTurns: opts.maxTurns } : {}),
       concurrency,
       limiter: slots,
-      ...(before ? { before } : {}),
+      ...(hooks ? { before: hooks.before } : {}),
       onRetry: (r) => opts.onRetry?.(cases ? retryLine(r, `sealed ${r.id - SEALED_ID_BASE}`) : retryLine(r)),
       // Sealed cases (passed in) never touch the synth cache; the skill's own evals use it read-only.
       synth: cases ? "off" : "cache",
     });
-    const list = cases ?? loadEvalCases(join(options.pluginDir, "skills", skill));
-    const records = await cc.runCases(skill, list, options, (r) => {
+    const all = cases ?? loadEvalCases(join(options.pluginDir, "skills", skill));
+    const list = hooks ? all.filter((c) => hooks.only.has(c.id)) : all;
+    const asCase = (r: EvalRecord): HarnessCase => ({
+      id: r.id, results: r.results, ...(r.error ? { error: r.error } : {}), ...(r.unfinished ? { unfinished: r.error ?? "no result" } : {}), ...(r.claudeVersion ? { claude: r.claudeVersion } : {}),
+      receipt: { models: r.models ?? [], inputTokens: r.inputTokens ?? 0, outputTokens: r.outputTokens ?? 0, costUsd: r.costUsd ?? 0 },
+    });
+    const records = await cc.runCases(skill, list, options, async (r) => {
+      await hooks?.done(asCase(r));
       if (!opts.print) return;
       const ok = r.status === "graded" && r.results.every((a) => a.pass);
       opts.print(`${ok ? "PASS" : "FAIL"} ${skill} eval ${r.id}${r.error ? ` error: ${r.error}` : ""}`);
@@ -113,7 +155,7 @@ export function claudeCodeHarness(opts: ClaudeCodeHarnessOptions = {}): Harness 
     const claude = [...new Set(records.flatMap((r) => r.claudeVersion ?? []))].sort();
     return {
       ...(claude.length ? { claude } : {}),
-      cases: records.map((r) => ({ id: r.id, results: r.results, ...(r.error ? { error: r.error } : {}) })),
+      cases: records.map(asCase),
       receipt,
     };
   };

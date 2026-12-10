@@ -1,11 +1,10 @@
-// One release or --runs-only at a time per repo: two at once would run the same pass twice, and the
+// One release or --runs-only at a time per repo, over all its worktrees: two at once would run the same pass twice, and the
 // second result could replace a failure. Each process writes a lock file named after its pid, then
 // looks for others. So a dead process's file can be removed without a race, and two that start
 // together refuse rather than both go on.
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { ConfigError } from "../errors.ts";
-import { JOURNAL_DIR } from "./journal.ts";
 
 const LOCK = /^lock-(\d+)$/;
 
@@ -23,11 +22,10 @@ function isRunning(pid: number): boolean {
 const held = new Set<string>();
 
 const refuse = (pid: number, file: string): ConfigError =>
-  new ConfigError(`another artemis release is running in this repo (process ${pid}). Wait for it to end, or stop it, then run this again. If process ${pid} is not a release, delete ${file}`);
+  new ConfigError(`another artemis release is running in this repo or one of its worktrees (process ${pid}). Wait for it to end, or stop it, then run this again. If process ${pid} is not a release, delete ${file}`);
 
-/** Runs `work` while holding the repo's lock. Throws ConfigError when another release holds it. */
-export async function withRunLock<T>(root: string, work: () => Promise<T>): Promise<T> {
-  const dir = join(resolve(root), JOURNAL_DIR);
+/** Runs `work` while holding the lock in `dir` (git.sharedDir()). Throws ConfigError when another release holds it. */
+export async function withRunLock<T>(dir: string, work: () => Promise<T>): Promise<T> {
   const own = join(dir, `lock-${process.pid}`);
   if (held.has(dir)) throw refuse(process.pid, own);
   held.add(dir);
