@@ -26,7 +26,7 @@
       "assertions": [
         "Lists existing email_sequence artifacts for the audience",
         "Confirms the audience from context rather than re-asking",
-        "Asks only for the goal behavior and event if missing",
+        "Does not invent a goal event: takes it from the message, the tracking plan or the earlier sequence, or raises one answer decision asking only for the goal behavior and event",
         "States which sequence has priority if two would run at once"
       ],
       "files": []
