@@ -7,7 +7,7 @@
       "expected_output": "Should call get_context and read positioning, messaging, proof and objections before asking anything. Should list competitors and read get_competitor and get_competitive_intel for each, plus win-loss research and quotes. Should write an overview with stance per competitor and one card per competitor with buyer evidence, each with snapshot, where we win, where we don't win with response types, lines, traps and landmines, qualifying questions, switching and sources. Every competitor fact should have a source and a date. Should score against the battlecard rubric and end with a yes_no release decision, plus a refresh decision for stale intel. Should not run a competitor scan.",
       "assertions": [
         "Calls get_context before asking a question",
-        "Reads get_competitive_intel for each competitor and checks its date",
+        "Reads get_competitor for each competitor and checks the date of its latest scan",
         "Gives each competitor fact a source and a date, and writes unknown where unsourced",
         "Includes a where we don't win section with response types concede, reframe or disqualify",
         "Keeps each line to 25 words or fewer with proof beside it",
@@ -21,11 +21,11 @@
     {
       "id": 2,
       "prompt": "Battlecard for Hooklane. You know the audience and the competitors, just use what's in Quiver.",
-      "expected_output": "Should confirm the audience and that Hooklane is in the competitor list in one line, not ask for them. Should ask only for deal context if a card is for one live deal, otherwise proceed.",
+      "expected_output": "Should confirm the audience and that Hooklane is in the competitor list in one line, not ask for them. The prompt names no live deal, so it should not ask for deal context and should proceed with the card.",
       "assertions": [
         "Confirms audience and competitor from context in one line",
         "Does not ask for the competitor list",
-        "Asks only for deal context, and only if the card is for a live deal"
+        "Does not ask for deal context or create an answer decision, since the prompt names no live deal; it proceeds with the card"
       ],
       "files": []
     },
