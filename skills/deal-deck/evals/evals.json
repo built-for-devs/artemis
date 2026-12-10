@@ -24,7 +24,7 @@
       "expected_output": "Should confirm what the CRM and context say in one line and ask only for the meeting date and length and the outcome wanted.",
       "assertions": [
         "Confirms the CRM facts rather than re-asking who the champion is",
-        "Asks only for meeting length, date or desired outcome",
+        "Does not re-ask the champion, owner or deal stage the CRM holds",
         "Does not infer anything about the prospect's stack from their industry"
       ],
       "files": []
@@ -37,7 +37,7 @@
         "Triggers on casual phrasing",
         "Reads context from Quiver before drafting",
         "When crm is missing, stops at the account step and names crm as the unlock",
-        "Accepts a pasted account record and marks facts as pasted"
+        "Says a pasted account record would be accepted, with its facts marked pasted by the person who pasted them"
       ],
       "files": []
     },

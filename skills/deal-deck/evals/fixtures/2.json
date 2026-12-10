@@ -1,0 +1,84 @@
+{
+  "_note": "Marlowe Freight in the CRM at evaluation stage, owner Sam Ruiz, champion Priya Nair, with call notes; the sales kit for platform-engineers; a proof point that allows use in decks.",
+  "_adapters": [
+    "crm"
+  ],
+  "context": {
+    "proofPoints": [
+      {
+        "claim": "99.99% delivery over the last 90 days",
+        "evidence": "status page export, research entry r_2",
+        "whereUsable": [
+          "site",
+          "sales"
+        ]
+      },
+      {
+        "claim": "A payments team moved retries off a cron job and replayed 6 hours of missed events after a bad deploy in one API call",
+        "evidence": "research entry r_8, forum thread, replay after a bad deploy",
+        "whereUsable": [
+          "site",
+          "sales",
+          "decks"
+        ]
+      }
+    ]
+  },
+  "artifacts+": [
+    {
+      "id": "art_kit_pe",
+      "orgId": "org_relaywire",
+      "title": "Sales kit: platform-engineers",
+      "type": "other",
+      "content": "# Sales kit: platform-engineers\n\nplatform-engineers \u00b7 evaluation stage \u00b7 {{today-30d}} \u00b7 owner Sam Ruiz\n\n## 1. Buyer and moment\n\nPlatform engineers who own outbound webhooks evaluate us after an incident.\n\n| Role in the deal | Title | What they are measured on | What they fear | Asset that serves them |\n|---|---|---|---|---|\n| Champion | Platform lead | Incident count, on-call load | A customer finding a lost event first | Deck outline, demo script |\n\n## 2. Deck outline\n\n| # | Slide title | Buyer's question | The one claim | Proof | Source |\n|---|---|---|---|---|---|\n| 1 | What we heard | Did they listen? | Their incident and its cost | their call notes | CRM |\n| 2 | Why events get lost | Is this our problem? | Retries in a cron job have no owner | r_1 | research |\n| 3 | Delivery with ordering | How is this different? | Ordered delivery per endpoint | product docs | docs |\n| 4 | Replay | What when it breaks? | Replay from dashboard or API | r_8 | research |\n| 5 | Delivery record | Can we prove it? | 99.99% delivery over 90 days | r_2 | status page |\n| 6 | Ten-minute setup | How hard is rollout? | First endpoint in ten minutes | timed walkthrough pending | task_1 |\n| 7 | Security and signing | Will security approve? | Signed payloads by default | docs | docs |\n| 8 | Trial plan | What next? | Two-week trial on one service | | |\n\n## 3. Objection handling\n\n| Objection | Answer |\n|---|---|\n| We can build retries on SQS in a sprint. | The sprint is the easy part; ordering, replay and the delivery log are the quarter that follows. |\n| Another vendor in the event path is a new point of failure. | Events are stored before the first attempt; 90-day delivery 99.99% (r_2). |\n",
+      "status": "approved",
+      "skillUsed": "artemis:sales-kit",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "sales-kit",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z"
+    }
+  ],
+  "crmRecords": [
+    {
+      "id": "co_marlowe",
+      "kind": "company",
+      "email": null,
+      "domain": "marlowefreight.example",
+      "name": "Marlowe Freight",
+      "stage": "evaluation",
+      "attributes": {
+        "owner": "Sam Ruiz",
+        "deal": "Platform webhook evaluation",
+        "company_size": 180,
+        "industry": "Logistics SaaS",
+        "last_activity": "{{today-2d}}",
+        "notes": "Evaluation call {{today-9d}}. They retry customer webhooks with a cron job and lost about 300 shipment events in October after a consumer outage. Two engineers maintain it. Current approach: in-house retry queue. Priya asked how replay works and whether ordering is per endpoint."
+      }
+    },
+    {
+      "id": "con_priya",
+      "kind": "contact",
+      "email": "priya.nair@marlowefreight.example",
+      "domain": "marlowefreight.example",
+      "name": "Priya Nair",
+      "stage": "evaluation",
+      "attributes": {
+        "title": "Platform lead",
+        "buying_role": "champion",
+        "company": "Marlowe Freight",
+        "last_active": "{{today-2d}}"
+      }
+    }
+  ]
+}
