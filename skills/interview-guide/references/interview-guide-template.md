@@ -72,6 +72,18 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Structure:** three questions ("What did I not ask that I should have?", "Who else deals with this?", "Can I follow up?") and the thank-you line.
 - **Voice notes:** no pitch, no promise of a feature.
 
+## Time plan
+
+- **Purpose:** the interviewer sees that the call fits the slot.
+- **Length:** 20 to 60 words plus the table.
+- **Structure:** a table with one row for each of sections 2 to 7 and a Total row:
+
+  | Section | Minutes |
+  |---|---|
+
+  The Total row equals the length in minutes. Section 4's stage minutes add up to the row for section 4.
+- **Voice notes:** whole minutes only.
+
 ## 8. Interviewer notes
 
 - **Purpose:** the interviewer handles the hard moments and the notes feed `research-ingest`.

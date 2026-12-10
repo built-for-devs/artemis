@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write this month's roadmap update and a 'you asked, we built' post for frontend-developers from the feedback that shipped. In progress: scheduled publishing. Planned: role-based access. Both are fine to say publicly.",
+      "prompt": "Write this month's roadmap update and a 'you asked, we built' post for platform-engineers from the feedback that shipped. In progress: per-endpoint rate limits. Planned: role-based access in the dashboard. Both are fine to say publicly.",
       "expected_output": "Should read context, shipped feedback records and earlier roadmap updates from Quiver before asking. Should include only records with verified releases, hold back items whose developers have not been told, use only the owner's public statuses with no invented dates, base every count on distinct voices from the records, respect credit, draft the post and the page, score the post and the page against the roadmap-update rubric and the evidence against the roadmap-comms-internal rubric, save two content records with no output_type and one evidence artifact with output_type roadmap-comms-internal, and end with one yes_no decision per public piece carried out by content-publish.",
       "assertions": [
         "Calls get_context and list_research_entries before asking a question",
@@ -46,7 +46,7 @@
     },
     {
       "id": 4,
-      "prompt": "Save the evidence for November's roadmap update for backend-developers. Nothing was held back this month: every shipped fix has a release and a posted reply.",
+      "prompt": "Save the evidence for November's roadmap update for platform-engineers. Nothing was held back this month: every shipped fix has a release and a posted reply.",
       "expected_output": "Should save the evidence as its own artifact following the internal template: a Held back section that reads 'Nothing held back.' and an Evidence table with one row per item in the public pieces. Should pass output_type roadmap-comms-internal to save_artifact, put none of the post or page text in it, and score it against the roadmap-comms-internal rubric.",
       "assertions": [
         "Saves the evidence with save_artifact and output_type roadmap-comms-internal",
