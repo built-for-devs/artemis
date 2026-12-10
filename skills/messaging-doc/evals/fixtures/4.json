@@ -1,0 +1,131 @@
+{
+  "_note": "Positioning for staff-engineers is not set: context has no positioning statement, a draft positioning memo exists and its pick_one decision is still pending.",
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who own the outbound webhook system at a Series A to C SaaS company.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      },
+      {
+        "slug": "engineering-leaders",
+        "name": "Engineering leaders",
+        "whoTheyAre": "VPs and directors of engineering deciding build versus buy for integrations.",
+        "measuredOn": "Delivery dates, headcount spent on infrastructure, customer escalations.",
+        "fears": "A platform team stuck maintaining plumbing instead of shipping.",
+        "words": "build versus buy, undifferentiated work, escalation"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Tech leads of backend teams at 50 to 500 person SaaS companies who add webhooks to their own API.",
+        "measuredOn": "Latency and error budgets, sprint throughput, pages per week.",
+        "fears": "Shipping a webhook feature that becomes the team's on-call burden.",
+        "words": "p99, error budget, at-least-once, fan-out"
+      },
+      {
+        "slug": "developer-advocates",
+        "name": "Developer advocates",
+        "whoTheyAre": "DevRel people at API companies who own the integration docs and sample apps that use webhooks.",
+        "measuredOn": "Time to first successful webhook, docs satisfaction, integrations built by partners.",
+        "fears": "A sample app that breaks in front of a partner because events arrive out of order.",
+        "words": "time to first event, sample app, local tunnel, signature verification"
+      },
+      {
+        "slug": "api-product-teams",
+        "name": "API product teams",
+        "whoTheyAre": "Product managers and engineers who run a public API and want to add event subscriptions for customers.",
+        "measuredOn": "API adoption, support tickets per integration, enterprise deals that ask for webhooks.",
+        "fears": "Enterprise customers asking for delivery logs the team cannot produce.",
+        "words": "event subscriptions, delivery logs, customer-facing retries, portal"
+      },
+      {
+        "slug": "staff-engineers",
+        "name": "Staff engineers",
+        "whoTheyAre": "Staff and principal engineers at 100 to 800 person SaaS companies who are asked to decide how the company's outbound webhooks are built and who is on call for them.",
+        "measuredOn": "Incident count, on-call pages per quarter, customer escalations traced to lost or duplicated events.",
+        "fears": "Signing the team up for a webhook system that pages them every weekend, or that a customer finds a lost event first.",
+        "words": "idempotency key, ordering guarantee, replay window, at-least-once, dead letter queue"
+      }
+    ],
+    "positioningStatement": ""
+  },
+  "artifacts+": [
+    {
+      "id": "art_pm_se",
+      "orgId": "org_relaywire",
+      "title": "Positioning memo: staff-engineers {{today-3d}}",
+      "type": "positioning",
+      "outputType": "positioning-memo",
+      "content": "# Positioning memo: staff-engineers\n\nThree candidate positions for staff engineers who decide how webhooks are built.\n\nA. The webhook system you never get paged for.\nB. Every event, in order, with a replay button.\nC. Build-versus-buy answered in a week.\n\nRecommendation: B.\n",
+      "status": "draft",
+      "skillUsed": "artemis:positioning-memo",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "positioning-memo",
+        "staff-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-3d}}T10:00:00.000Z",
+      "updatedAt": "{{today-3d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_810",
+      "type": "pick_one",
+      "status": "pending",
+      "question": "Which position should Relaywire take for staff-engineers?",
+      "summary": "Three candidate positions from the positioning memo, scored against the positioning rubric.",
+      "skill": "artemis:positioning-memo",
+      "created_by": "artemis:positioning-memo",
+      "artifact_id": "art_pm_se",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "B",
+      "reason": "Ordering and replay are the two claims the proof points can carry.",
+      "score": 7.8,
+      "options": [
+        {
+          "key": "A",
+          "label": "The webhook system you never get paged for",
+          "detail": "On-call led"
+        },
+        {
+          "key": "B",
+          "label": "Every event, in order, with a replay button",
+          "detail": "Guarantee led"
+        },
+        {
+          "key": "C",
+          "label": "Build-versus-buy answered in a week",
+          "detail": "Buyer led"
+        }
+      ],
+      "action": {
+        "skill": "positioning-memo",
+        "params": {
+          "artifact_id": "art_pm_se"
+        }
+      },
+      "answer": null,
+      "answered_by": null,
+      "answered_at": null,
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-3d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ]
+}
