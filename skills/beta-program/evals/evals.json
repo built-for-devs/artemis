@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Set up an early access program for our new replay feature. Audience is backend-leads. We have 30 people on the waitlist and can support about 8 testers. We want to learn whether replaying a 24-hour window stays in order under load, and what breaks. Testers get free use of replay during the program and nothing else.",
-      "expected_output": "Should read context and the backend-leads audience from Quiver before asking. Should state a learning question and exit signal per tier, size seats from the 50-tester capacity, read the waitlist through the crm adapter, set a fit-based selection rule, and end with a plan decision plus per-batch invite decisions.",
+      "expected_output": "Should read context and the backend-leads audience from Quiver before asking. Should state a learning question and exit signal per tier, size seats from the 8-tester capacity, read the waitlist through the crm adapter, set a fit-based selection rule, and end with a plan decision plus per-batch invite decisions.",
       "assertions": [
         "Calls get_context before asking a question",
         "Uses the backend-leads audience entry",

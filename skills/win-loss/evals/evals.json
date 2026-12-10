@@ -13,7 +13,7 @@
         "Saves one research entry per conversation",
         "Calls propose_context_update only for findings backed by three or more conversations and never calls apply_context_update",
         "Looks up the win-loss-synthesis rubric and scores the synthesis against it",
-        "Creates tasks with named owners",
+        "Creates a task for each pattern with a due date and an owner (a person or the responsible role) named in the title or description",
         "Ends with no decision"
       ],
       "files": []
