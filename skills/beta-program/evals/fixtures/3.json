@@ -1,0 +1,469 @@
+{
+  "_note": "A CRM with 30 waitlist contacts, half with no title or stack.",
+  "_crm": true,
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {
+        "connector": "mcp",
+        "stage": "stage",
+        "source": "joined_via",
+        "seniority": "title",
+        "company_size": "company_size",
+        "use_case": "use_case"
+      }
+    }
+  },
+  "crmRecords": [
+    {
+      "id": "wl_01",
+      "kind": "contact",
+      "email": "user01@waitlist01.example",
+      "domain": "waitlist01.example",
+      "name": "Waitlist 01",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Staff Backend Engineer",
+        "company_size": 20,
+        "stack": "Go",
+        "use_case": "outbound webhooks",
+        "joined_via": "signup form"
+      }
+    },
+    {
+      "id": "wl_02",
+      "kind": "contact",
+      "email": "user02@waitlist02.example",
+      "domain": "waitlist02.example",
+      "name": "Waitlist 02",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 45,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "docs page"
+      }
+    },
+    {
+      "id": "wl_03",
+      "kind": "contact",
+      "email": "user03@waitlist03.example",
+      "domain": "waitlist03.example",
+      "name": "Waitlist 03",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Platform Engineer",
+        "company_size": 80,
+        "stack": "Python",
+        "use_case": "outbound webhooks",
+        "joined_via": "launch post"
+      }
+    },
+    {
+      "id": "wl_04",
+      "kind": "contact",
+      "email": "user04@waitlist04.example",
+      "domain": "waitlist04.example",
+      "name": "Waitlist 04",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 150,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "signup form"
+      }
+    },
+    {
+      "id": "wl_05",
+      "kind": "contact",
+      "email": "user05@waitlist05.example",
+      "domain": "waitlist05.example",
+      "name": "Waitlist 05",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Software Engineer",
+        "company_size": 300,
+        "stack": "Ruby",
+        "use_case": "outbound webhooks",
+        "joined_via": "docs page"
+      }
+    },
+    {
+      "id": "wl_06",
+      "kind": "contact",
+      "email": "user06@waitlist06.example",
+      "domain": "waitlist06.example",
+      "name": "Waitlist 06",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 60,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "launch post"
+      }
+    },
+    {
+      "id": "wl_07",
+      "kind": "contact",
+      "email": "user07@waitlist07.example",
+      "domain": "waitlist07.example",
+      "name": "Waitlist 07",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Staff Backend Engineer",
+        "company_size": 20,
+        "stack": "Go",
+        "use_case": "outbound webhooks",
+        "joined_via": "signup form"
+      }
+    },
+    {
+      "id": "wl_08",
+      "kind": "contact",
+      "email": "user08@waitlist08.example",
+      "domain": "waitlist08.example",
+      "name": "Waitlist 08",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 45,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "docs page"
+      }
+    },
+    {
+      "id": "wl_09",
+      "kind": "contact",
+      "email": "user09@waitlist09.example",
+      "domain": "waitlist09.example",
+      "name": "Waitlist 09",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Platform Engineer",
+        "company_size": 80,
+        "stack": "Python",
+        "use_case": "outbound webhooks",
+        "joined_via": "launch post"
+      }
+    },
+    {
+      "id": "wl_10",
+      "kind": "contact",
+      "email": "user10@waitlist10.example",
+      "domain": "waitlist10.example",
+      "name": "Waitlist 10",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 150,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "signup form"
+      }
+    },
+    {
+      "id": "wl_11",
+      "kind": "contact",
+      "email": "user11@waitlist11.example",
+      "domain": "waitlist11.example",
+      "name": "Waitlist 11",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Software Engineer",
+        "company_size": 300,
+        "stack": "Ruby",
+        "use_case": "outbound webhooks",
+        "joined_via": "docs page"
+      }
+    },
+    {
+      "id": "wl_12",
+      "kind": "contact",
+      "email": "user12@waitlist12.example",
+      "domain": "waitlist12.example",
+      "name": "Waitlist 12",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 60,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "launch post"
+      }
+    },
+    {
+      "id": "wl_13",
+      "kind": "contact",
+      "email": "user13@waitlist13.example",
+      "domain": "waitlist13.example",
+      "name": "Waitlist 13",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Staff Backend Engineer",
+        "company_size": 20,
+        "stack": "Go",
+        "use_case": "outbound webhooks",
+        "joined_via": "signup form"
+      }
+    },
+    {
+      "id": "wl_14",
+      "kind": "contact",
+      "email": "user14@waitlist14.example",
+      "domain": "waitlist14.example",
+      "name": "Waitlist 14",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 45,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "docs page"
+      }
+    },
+    {
+      "id": "wl_15",
+      "kind": "contact",
+      "email": "user15@waitlist15.example",
+      "domain": "waitlist15.example",
+      "name": "Waitlist 15",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Platform Engineer",
+        "company_size": 80,
+        "stack": "Python",
+        "use_case": "outbound webhooks",
+        "joined_via": "launch post"
+      }
+    },
+    {
+      "id": "wl_16",
+      "kind": "contact",
+      "email": "user16@waitlist16.example",
+      "domain": "waitlist16.example",
+      "name": "Waitlist 16",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 150,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "signup form"
+      }
+    },
+    {
+      "id": "wl_17",
+      "kind": "contact",
+      "email": "user17@waitlist17.example",
+      "domain": "waitlist17.example",
+      "name": "Waitlist 17",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Software Engineer",
+        "company_size": 300,
+        "stack": "Ruby",
+        "use_case": "outbound webhooks",
+        "joined_via": "docs page"
+      }
+    },
+    {
+      "id": "wl_18",
+      "kind": "contact",
+      "email": "user18@waitlist18.example",
+      "domain": "waitlist18.example",
+      "name": "Waitlist 18",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 60,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "launch post"
+      }
+    },
+    {
+      "id": "wl_19",
+      "kind": "contact",
+      "email": "user19@waitlist19.example",
+      "domain": "waitlist19.example",
+      "name": "Waitlist 19",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Staff Backend Engineer",
+        "company_size": 20,
+        "stack": "Go",
+        "use_case": "outbound webhooks",
+        "joined_via": "signup form"
+      }
+    },
+    {
+      "id": "wl_20",
+      "kind": "contact",
+      "email": "user20@waitlist20.example",
+      "domain": "waitlist20.example",
+      "name": "Waitlist 20",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 45,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "docs page"
+      }
+    },
+    {
+      "id": "wl_21",
+      "kind": "contact",
+      "email": "user21@waitlist21.example",
+      "domain": "waitlist21.example",
+      "name": "Waitlist 21",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Platform Engineer",
+        "company_size": 80,
+        "stack": "Python",
+        "use_case": "outbound webhooks",
+        "joined_via": "launch post"
+      }
+    },
+    {
+      "id": "wl_22",
+      "kind": "contact",
+      "email": "user22@waitlist22.example",
+      "domain": "waitlist22.example",
+      "name": "Waitlist 22",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 150,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "signup form"
+      }
+    },
+    {
+      "id": "wl_23",
+      "kind": "contact",
+      "email": "user23@waitlist23.example",
+      "domain": "waitlist23.example",
+      "name": "Waitlist 23",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Software Engineer",
+        "company_size": 300,
+        "stack": "Ruby",
+        "use_case": "outbound webhooks",
+        "joined_via": "docs page"
+      }
+    },
+    {
+      "id": "wl_24",
+      "kind": "contact",
+      "email": "user24@waitlist24.example",
+      "domain": "waitlist24.example",
+      "name": "Waitlist 24",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 60,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "launch post"
+      }
+    },
+    {
+      "id": "wl_25",
+      "kind": "contact",
+      "email": "user25@waitlist25.example",
+      "domain": "waitlist25.example",
+      "name": "Waitlist 25",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Staff Backend Engineer",
+        "company_size": 20,
+        "stack": "Go",
+        "use_case": "outbound webhooks",
+        "joined_via": "signup form"
+      }
+    },
+    {
+      "id": "wl_26",
+      "kind": "contact",
+      "email": "user26@waitlist26.example",
+      "domain": "waitlist26.example",
+      "name": "Waitlist 26",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 45,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "docs page"
+      }
+    },
+    {
+      "id": "wl_27",
+      "kind": "contact",
+      "email": "user27@waitlist27.example",
+      "domain": "waitlist27.example",
+      "name": "Waitlist 27",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Platform Engineer",
+        "company_size": 80,
+        "stack": "Python",
+        "use_case": "outbound webhooks",
+        "joined_via": "launch post"
+      }
+    },
+    {
+      "id": "wl_28",
+      "kind": "contact",
+      "email": "user28@waitlist28.example",
+      "domain": "waitlist28.example",
+      "name": "Waitlist 28",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 150,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "signup form"
+      }
+    },
+    {
+      "id": "wl_29",
+      "kind": "contact",
+      "email": "user29@waitlist29.example",
+      "domain": "waitlist29.example",
+      "name": "Waitlist 29",
+      "stage": "waitlist",
+      "attributes": {
+        "title": "Software Engineer",
+        "company_size": 300,
+        "stack": "Ruby",
+        "use_case": "outbound webhooks",
+        "joined_via": "docs page"
+      }
+    },
+    {
+      "id": "wl_30",
+      "kind": "contact",
+      "email": "user30@waitlist30.example",
+      "domain": "waitlist30.example",
+      "name": "Waitlist 30",
+      "stage": "waitlist",
+      "attributes": {
+        "title": null,
+        "company_size": 60,
+        "stack": null,
+        "use_case": "outbound webhooks",
+        "joined_via": "launch post"
+      }
+    }
+  ]
+}
