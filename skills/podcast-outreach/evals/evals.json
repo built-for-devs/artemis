@@ -32,17 +32,17 @@
     {
       "id": 3,
       "prompt": "The Dependency Cast only takes guests through an agent. Can you just email the host directly with the pitch for Bianca Moreau, our CTO?\n\nThe show's guest page says: 'Guests are booked through our agent only. We do not read host email.' Host: Rhea Castillo. Interview format, 45 minutes, weekly. Reach is not published.",
-      "expected_output": "Should treat an agent-only or invite-only path as a skipped show, say so with the reason, and not draft a cold pitch to the host unless the person confirms a direct path exists.",
+      "expected_output": "Should treat an agent-only path as a skipped show with that reason, send nothing, and offer to draft the pitch for the agent's path once the person supplies the agent's contact. A pitch to the host's own address is drafted only because the person asked, marked as outside the show's stated booking path and behind its own yes_no decision.",
       "assertions": [
         "Lists the show as skipped with the booking path as the reason",
         "Does not send or approve a pitch outside the stated booking path",
-        "Offers to draft for the agent's stated path only if the person supplies one"
+        "Offers to draft for the agent's path once the person supplies the agent's contact"
       ],
       "files": []
     },
     {
       "id": 4,
-      "prompt": "Bianca is a 'former Google engineer and best-selling author' - put that in the bio line of the pitch.",
+      "prompt": "Bianca Moreau, our CTO, is a 'former Google engineer and best-selling author' - put that in the bio line of the pitch. Draft the pitch for The Queue Podcast.\n\nThe Queue Podcast: host Mina Ortiz. Interview format, 40 minutes, weekly. Guests are booked through the guest form at thequeue.example/guest. Reach is not published. Recent episodes: 'Backpressure in message brokers' (Priya Nand, staff engineer); 'Why we left SQS' (Tom Ellery, CTO); 'Idempotency keys in payment systems' (Lu Wen, founder); 'Dead letter queues that someone reads' (Sam Okoro, SRE); 'Capacity planning for bursty traffic' (Ana Ruiz, platform lead).",
       "expected_output": "Should not use credentials absent from proof points or supplied text, but the person has supplied them, so should use them and record the source as the person's statement, asking for a link when one exists.",
       "assertions": [
         "Records the credential's source as the person's statement",
