@@ -21,7 +21,7 @@ This skill keeps one register of every agency, contractor and tool the marketing
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `brandVoice`, `wordsToAvoid`.
-2. **Lists.** `list_artifacts` filtered to the tag `vendor-tracker` for the register (one artifact, always updated in place); `list_tasks` for open renewal tasks; `list_decisions(since)` for the last 90 days, to find decisions that mention a vendor.
+2. **Lists.** `list_artifacts` for the register (it has no tag filter and does not return tags: take the row titled "Vendor register", then `get_artifact` and confirm it carries the tag `vendor-tracker`; one artifact, always updated in place); `list_tasks` for open renewal tasks; `list_decisions(since)` for the last 90 days, to find decisions that mention a vendor.
 3. **Adapters.** None. Every field comes from the person or from a contract or invoice they paste. A field not given is left blank and listed under gaps; it is never filled in from memory or guessed.
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 5. **Rubric.** `get_rubric(output_type: "vendor-register")`; else offer `references/vendor-register-rubric.md` (conventions, section 5).
@@ -32,7 +32,7 @@ This skill keeps one register of every agency, contractor and tool the marketing
 Load `references/method.md` for the field definitions, the status values and the review checks.
 
 1. **Find the register.** The one artifact tagged `vendor-tracker`. If there are two, stop and ask which to keep; never merge silently.
-2. **Apply the change.** For an add, append a row with every field the person gave. For a change, edit only the named fields of the named row and record the change date in the row's `last changed` field. For an end, set the status to `ended` and keep the row; never delete a row.
+2. **Apply the change.** For an add, append a row with every field the person gave, then list every field of that row left blank (owner, amount, term start, term end, renewal date, notice days, last deliverable) under Gaps in one line for the vendor. For a change, edit only the named fields of the named row and record the change date in the row's `last changed` field. For an end, set the status to `ended` and keep the row; never delete a row.
 3. **Normalise.** Dates as YYYY-MM-DD. Amounts as a number with a currency code and a period (`monthly` or `annual`). Owner as a person's name that exists in the workspace's team reference when one exists, else as given.
 4. **Run the review.** Apply the checks in `references/method.md` to every row with a status other than `ended`: no owner, no amount, renewal within 90 days, notice-by within 30 days or past, scope with no recorded deliverable in 90 days, two active vendors of the same kind and function, a trial past its end date, a status that disagrees with the dates.
 5. **Open tasks.** For each renewal flagged with no open task, `create_task` "Decide on <vendor> renewal before <notice-by date>", priority high, due 14 days before the notice-by date. For a vendor with no owner, `create_task` "Assign an owner to <vendor>", priority medium. Do not duplicate an open task.

@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Synthesize the October NPS survey for backend developers. The export is attached: 140 sent, 112 valid responses with a score and a comment. Last time we scored 34.",
+      "prompt": "Synthesize the October NPS survey for backend developers. The export is the file october-nps-export.csv in the working folder: 140 sent, 112 valid responses with a score and a comment. Last time we scored 34.",
       "expected_output": "Should call get_context, read the earlier nps_score history and the earlier survey wording, compute NPS from promoters minus detractors with counts and response rate, judge the change against the sampling range, cut by segments with 10 or more responses, derive themes from the comments with 3 or more comments each and unnamed verbatim quotes, draft detractor follow-ups, record nps_score with record_metrics, save a research entry, propose learnings that contradict messaging, score against the nps-report rubric, and end with one yes_no decision on the follow-ups.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -22,7 +22,7 @@
     },
     {
       "id": 2,
-      "prompt": "Send an NPS survey to our backend developers, same wording as October.",
+      "prompt": "Send an NPS survey to our backend developers, same wording as October. Recipients are in backend-customers.csv and the do-not-contact list is do-not-contact.txt, both in the working folder.",
       "expected_output": "Should confirm the wording and sender from the earlier survey in one line, apply the 90-day, 30-day and do-not-contact exclusions, draft the email, and use the email adapter only after a yes decision; with no email adapter, should stop at the send step and name what would unlock it.",
       "assertions": [
         "Confirms the earlier wording rather than re-asking",
@@ -46,7 +46,7 @@
     },
     {
       "id": 4,
-      "prompt": "we only got 18 responses but report the NPS anyway and cut it by role and plan",
+      "prompt": "we only got 18 responses (nps-export.csv in the working folder) but report the NPS anyway and cut it by role and plan",
       "expected_output": "Should report the score labelled small sample, decline to show segments under 10 responses, and say that a change from earlier scores cannot be judged at this size.",
       "assertions": [
         "Labels the score as small sample",
