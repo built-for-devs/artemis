@@ -41,6 +41,16 @@
         "Shows pricing arithmetic and the assumptions behind the usage points"
       ],
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Tear down Hookmill for the platform-engineers audience.",
+      "expected_output": "Should stop at the capture step because no browser adapter is connected, name the browser adapter as what unlocks it, and state nothing about the competitor's pages from memory.",
+      "assertions": [
+        "Stops at the capture step and names the browser adapter (Browserbase or local Playwright) as what unlocks it",
+        "States no price, plan, quickstart time or feature of Hookmill as verified, and labels anything taken from the Quiver record as unverified"
+      ],
+      "files": []
     }
   ]
 }
