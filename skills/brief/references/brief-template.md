@@ -1,6 +1,6 @@
 # Brief template
 
-What the brief prints at session start. The whole brief is 20 to 300 words. All five numbered sections print every run, in order; an empty section is its heading and the line `none.` (for Last agent runs, `No agent runs in this workspace.` when there is no run state). Each section has **Purpose**, **Length**, **Structure** and **Voice notes**.
+What the brief prints at session start. The whole brief is 20 to 300 words, not counting link URLs. Links are markdown links on the title. All five numbered sections print every run, in order; an empty section is its heading and the line `none.` (for Last agent runs, `No agent runs in this workspace.` when there is no run state). Each section has **Purpose**, **Length**, **Structure** and **Voice notes**.
 
 ## Title block
 
@@ -13,7 +13,7 @@ What the brief prints at session start. The whole brief is 20 to 300 words. All 
 
 - **Purpose:** the person sees what is overdue or due this week and picks what to do.
 - **Length:** 5 to 90 words.
-- **Structure:** heading `Due`, then a list, overdue first: `<title> · <owner or "no owner"> · <due date> · <link>`. Overdue lines start with `Overdue:`.
+- **Structure:** heading `Due`, then a list, overdue first: `[<title>](<link>) · <owner or "no owner"> · <due date>`. Overdue lines start with `Overdue:`.
 - **Voice notes:** no commentary on why something is late.
 
 ## 2. Pending decisions
@@ -27,7 +27,7 @@ What the brief prints at session start. The whole brief is 20 to 300 words. All 
 
 - **Purpose:** the person sees which artifacts wait on a review.
 - **Length:** 5 to 60 words.
-- **Structure:** heading `In review`, then `<title> · <type> · <n> days in review · <link>`.
+- **Structure:** heading `In review`, then `[<title>](<link>) · <type> · <n> days in review`.
 - **Voice notes:** no summary of the artifact.
 
 ## 4. Context proposals
@@ -41,7 +41,7 @@ What the brief prints at session start. The whole brief is 20 to 300 words. All 
 
 - **Purpose:** the person sees what the agent did and what failed, without opening logs.
 - **Length:** 5 to 90 words.
-- **Structure:** heading `Last agent runs`, then one line per job `<job>: <headline>. <line>`, failed jobs first with `failed at <failed_step>`, unusual `noted` metrics indented under their job, then `Cost this week: $<n>.`
+- **Structure:** heading `Last agent runs`, then one line per job `<job>: <headline>. <line>`, failed jobs first and ending `Failed at <failed_step>.` (the headline and line stay word for word), unusual `noted` metrics indented under their job, then `Cost this week: $<n>.`
 - **Voice notes:** quote the finding; add no verdict.
 
 ## Open decisions
