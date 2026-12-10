@@ -37,9 +37,9 @@ Lead 120 to 200 words. Items 40 to 90 words. Whole issue 250 to 600 words. A sho
 | Mode | Runs on | Does | Completes with |
 |---|---|---|---|
 | `push` | a yes on the push decision | creates the draft in the email tool, raises the send decision | the draft URL |
-| `send` | a yes on the send decision | sends the draft to its list | the send report or issue URL |
+| `send` | a yes on the send decision | sends the approved record's text to the list, when the record has not changed since the push | the send report or issue URL |
 
-A `no`, a `yes_with_changes` or a pending decision runs neither mode. After `yes_with_changes`, redraft the issue and raise a new push decision.
+A `no`, a `yes_with_changes`, a pending decision or one already `done` or `failed` runs neither mode. After `yes_with_changes`, redraft the issue and raise a new push decision.
 
 ## Subscriber count
 
