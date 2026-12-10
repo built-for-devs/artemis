@@ -657,8 +657,13 @@ its number only), and the eval record counts them in `retries` and `gradeRetries
 **A case that still fails that way has no result.** It is not a failure of the skill, so nothing is
 saved for it, no record is written, and the release stops and exits 1, naming the case. Run the same
 command again: it runs only the cases without a result. With `--runs-only` the other cases and skills
-finish first; a usage limit still stops everything. Our own timeout, the turn limit, a bad answer
-and a failed grade are results, and stand.
+finish first; a usage limit still stops everything.
+
+**What is run again, and what never is.** When the grader never returns a readable grade after its
+retries, the case has no result and is run again, because nobody has seen a pass or a fail. A graded
+FAIL, a run that ended on its own limit (`error_max_*`) and a run that reached our own timeout are
+results, and are never run again. That holds when their grading fails too: the run's own failure is
+saved.
 
 **One release at a time.** A release or `--runs-only` holds a lock in `artemis-release/` in the git
 directory while it runs, and a second one refuses to start, also from another worktree of the same
@@ -736,6 +741,10 @@ Without an approved base, `artemis release` stops and asks for `approve-base` or
 A release evaluates exactly this repository at HEAD. It refuses before any model call when it
 cannot prove that:
 
+- A `dist/` that was not built from the commit stops it: run `npm run build`. The build writes
+  `dist/build-stamp.json` with a hash of the source it compiled and of the files it wrote, and a
+  release compares both, so uncommitted edits, an old build and a plain `tsc` do not pass.
+  `npm run artemis -- release` builds first. `--plan` and the other commands do not check.
 - Uncommitted or untracked changes outside `releases/` stop it.
 - Ignored files where a run can read them (`skills/`, `adapters/`, `fixtures/`, `src/`, `scripts/`,
   `docs/`, the plugin's other folders) stop it, because the commit does not hold them.

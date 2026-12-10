@@ -49,7 +49,7 @@ describe("Claude Code harness", () => {
   it("runs sealed cases with synth off and prints nothing without a printer", async () => {
     const run = await claudeCodeHarness({ fixtureDir: "/tmp/fixtures" })("brief", [{ id: 100001, prompt: "s", expected_output: "", assertions: ["a"], files: [] }]);
     expect(runCases.mock.calls.at(-1)![2]).toMatchObject({ synth: "off", fixtureDir: "/tmp/fixtures" });
-    expect(run.cases).toEqual([{ id: 100001, results: [{ assertion: "a", pass: true, reason: "r" }] }]);
+    expect(run.cases).toEqual([{ id: 100001, results: [{ assertion: "a", pass: true, reason: "r" }], receipt: { models: ["claude-sonnet-5-5"], inputTokens: 10, outputTokens: 2, costUsd: 0.5 } }]);
   });
 
   it("reads tokens and models from a result event", () => {

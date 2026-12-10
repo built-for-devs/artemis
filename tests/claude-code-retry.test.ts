@@ -116,6 +116,27 @@ describe("retrying the grading", () => {
     expect(calls(true)).toHaveLength(3);
   });
 
+  const MAX_TURNS = said({ subtype: "error_max_turns", is_error: true }, { code: 1 });
+  const LATE = { ...ANSWER, code: null, timedOut: true };
+
+  it.each([["the turn limit", MAX_TURNS], ["our own timeout", LATE]])("a run that reached %s stays a failure when the grader gives no grade", async (_name, session) => {
+    fake.sessions = [session];
+    fake.grades = [DIED];
+    const r = await run();
+    expect([r.status, r.gradeRetries, r.unfinished, r.results[0]!.pass]).toEqual(["error", 2, undefined, false]);
+    expect(r.error).toMatch(/could not be graded/);
+    expect(calls(false)).toHaveLength(1);
+  });
+
+  it("a plan limit in its grading keeps that failure and still stops the rest", async () => {
+    const slots = limiter(1);
+    fake.sessions = [MAX_TURNS];
+    fake.grades = [PLAN];
+    const r = await run({ limiter: slots });
+    expect([r.status, r.unfinished]).toEqual(["error", undefined]);
+    expect(() => slots.check()).toThrow(/usage limit/);
+  });
+
   it("never asks for a completed grade again, also when the grader then exits badly", async () => {
     for (const done of [grade(false), grade(false, { code: 1 }), grade(false, { code: null, timedOut: true }), said({ is_error: false, structured_output: { results: [] } })]) {
       fake.calls = [];

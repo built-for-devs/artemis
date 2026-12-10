@@ -15,7 +15,7 @@ import { parseArgs } from "node:util";
 import { loadFixtureWorkspace, loadShippedRubrics, type Workspace } from "../../src/eval/fake-quiver-workspace.ts";
 import { loadEvalCases, type EvalCase } from "../../src/eval/index.ts";
 import { UNATTENDED_RULE } from "../../src/eval/unattended.ts";
-import { isUsageLimit, stopsRelease, UsageLimitError } from "../../src/errors.ts";
+import { isUsageLimit, stopsRelease, TreeChangedError, UsageLimitError } from "../../src/errors.ts";
 import { packageRoot } from "../../src/paths.ts";
 import { allDone, limiter, type Limiter } from "../../src/util/limiter.ts";
 import { hitUsageLimit, parseStream, runClaude, transientFailure, type ClaudeRun, type OtherToolUse } from "./claude-cli.ts";
@@ -380,7 +380,17 @@ async function attempt(skill: string, c: EvalCase, opts: Options, prep: Prepared
     }
     const runNote = subtype === "success" ? "completed" : `ended early: ${subtype} after ${record.numTurns ?? "?"} turns (limit ${opts.maxTurns})`;
     const input: GradeInput = { evalCase: { ...c, prompt: prep.prompt }, finalText: stream.finalText, calls, otherToolUses, runNote, cwd, timeoutMs: opts.gradeTimeoutMs, ...(opts.graderModel ? { model: opts.graderModel } : {}) };
-    const results = await gradeWithRetries(skill, opts, input, (n) => (gradeRetries = n));
+    let results: AssertionResult[];
+    try {
+      results = await gradeWithRetries(skill, opts, input, (n) => (gradeRetries = n));
+    } catch (err) {
+      const ownFailure = run.timedOut || subtype !== "success" || stream.result["is_error"] === true;
+      if (!ownFailure || err instanceof TreeChangedError) throw err;
+      // The run itself failed, which is a result: without a grade it stands as a failure, so a
+      // grader that fails cannot get it a second try. A plan limit still stops everything else.
+      if (isUsageLimit(err)) opts.limiter?.stop(err);
+      return { record: { ...record, error: `run ${runNote}, and it could not be graded`, results: failed(c, "run failed"), ...(gradeRetries ? { gradeRetries } : {}) } };
+    }
     return { record: { ...record, status: "graded", results, ...(gradeRetries ? { gradeRetries } : {}) } };
   } catch (err) {
     // Not a result of this case: every further run would fail the same way, so the caller stops.

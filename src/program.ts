@@ -20,6 +20,7 @@ import { RELEASE_MODELS } from "./release/models.ts";
 import { worktreeFingerprinter, type Fingerprinter } from "./release/fingerprint.ts";
 import { prepareRelease } from "./release/prepare.ts";
 import { RUNS } from "./release/judge.ts";
+import { assertBuilt, runningDist } from "./release/build.ts";
 import { withRunLock } from "./release/lock.ts";
 import { fileJournal } from "./release/journal.ts";
 import { DEFAULT_SEALED_SAMPLE, loadSealedCases, MIN_SEALED_SAMPLE, sealedManifest } from "./release/sealed.ts";
@@ -40,6 +41,8 @@ export interface ProgramDeps {
   detectClaude?: () => ClaudeLogin;
   /** Fingerprints a commit's skills (tests pass a fake; default runs the probe in a temporary worktree). */
   fingerprinter?: Fingerprinter;
+  /** The built code a release runs from, checked against the commit; null when it runs from source (default: found from the running file). */
+  dist?: string | null;
   /** Asks the person to confirm a release that spends money (tests pass a fake). */
   confirm?: (question: string) => Promise<boolean>;
 }
@@ -119,6 +122,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
   const out = deps.out ?? ((s: string) => void process.stdout.write(`${s}\n`));
   const root = deps.root ?? packageRoot();
   const env = deps.env ?? process.env;
+  const dist = deps.dist === undefined ? runningDist() : deps.dist;
   const recordsDir = join(root, "releases");
   const plugin = resolvePluginPaths(env["ARTEMIS_SKILLS_DIR"] ?? root);
   const defaultFixtures = join(root, "fixtures", "workspace");
@@ -262,6 +266,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       if (opts.runsOnly) {
         const what = { git, skills: prepared.skills, sealed: sealed ?? [] };
         assertRunsOnly(what);
+        assertBuilt(dist, git, prepared.plan.head);
         const harness = await makeHarness(name, defaultFixtures, undefined, false, root, concurrency);
         const prints = fingerprinter()(prepared.plan.head);
         if (!(await ask("Run these evals? [y/N] "))) return;
@@ -272,6 +277,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       // Before asking: a dirty tree or an existing record would stop the run after the question.
       assertCleanTree(git);
       assertReplaceable(recordsDir, git.head(), opts.force);
+      assertBuilt(dist, git, prepared.plan.head);
       const harness = await makeHarness(name, defaultFixtures, undefined, false, root, concurrency);
       if (!(await ask("Run this release? [y/N] "))) return;
       const record = await withRunLock(git.sharedDir(), () => release({
