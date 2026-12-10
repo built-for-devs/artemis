@@ -15,8 +15,10 @@ import { parseArgs } from "node:util";
 import { loadFixtureWorkspace, loadShippedRubrics, type Workspace } from "../../src/eval/fake-quiver-workspace.ts";
 import { loadEvalCases, type EvalCase } from "../../src/eval/index.ts";
 import { UNATTENDED_RULE } from "../../src/eval/unattended.ts";
+import { isUsageLimit, UsageLimitError } from "../../src/errors.ts";
 import { packageRoot } from "../../src/paths.ts";
-import { parseStream, runClaude, type OtherToolUse } from "./claude-cli.ts";
+import { allDone, limiter, type Limiter } from "../../src/util/limiter.ts";
+import { hitUsageLimit, parseStream, runClaude, type OtherToolUse } from "./claude-cli.ts";
 import { brandNames, buildEvalWorkspace, loadOverlay, skillAdapters, sourceStates, stripFixtureNote, wantsTreg } from "./eval-workspace.ts";
 import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 import { SOURCE_KINDS, type SourceKind } from "./fake-sources.ts";
@@ -38,6 +40,8 @@ export interface Options {
   pluginDir: string;
   fixtureDir: string;
   concurrency: number;
+  /** Slots shared with other runCases calls (a release's skills and passes); without it, each call has `concurrency` of its own. */
+  limiter?: Limiter;
   maxTurns: number;
   runTimeoutMs: number;
   gradeTimeoutMs: number;
@@ -314,6 +318,7 @@ export async function runEval(skill: string, c: EvalCase, opts: Options, prep: P
   try {
     const args = runArgs(opts, prep, skill, mcpConfig, prep.workspace.repoFiles ? cwd : undefined);
     const run = await runClaude({ args, cwd, stdin: prep.prompt, timeoutMs: opts.runTimeoutMs });
+    if (hitUsageLimit(run)) throw new UsageLimitError();
     const stream = parseStream(run.stdout);
     const calls = readCalls(callLog);
     const otherToolUses = withSkillText(stream.otherToolUses, opts.pluginDir);
@@ -335,6 +340,8 @@ export async function runEval(skill: string, c: EvalCase, opts: Options, prep: P
     const results = await gradeRun({ evalCase: { ...c, prompt: prep.prompt }, finalText: stream.finalText, calls, otherToolUses, runNote, cwd, timeoutMs: opts.gradeTimeoutMs, ...(opts.graderModel ? { model: opts.graderModel } : {}) });
     return { ...record, status: "graded", results, durationMs: Date.now() - started };
   } catch (err) {
+    // Not a result of this case: every further run would fail the same way, so the caller stops.
+    if (isUsageLimit(err)) throw err;
     const message = err instanceof Error ? err.message : String(err);
     return { ...base, durationMs: Date.now() - started, error: message, results: c.assertions.map((a) => ({ assertion: a, pass: false, reason: `harness error: ${message}` })) };
   } finally {
@@ -409,12 +416,25 @@ export function defaultOptions(over: Partial<Options> = {}): Options {
 
 /**
  * Runs the given cases of one skill and returns one record per case, in case order. Writes no
- * results file. Sealed cases pass synth "off" so nothing about them is cached in the repo.
+ * results file. Sealed cases pass synth "off" so nothing about them is cached in the repo. A case
+ * is prepared only once it has a slot. When one case reaches the plan's usage limit, no other case
+ * starts, and this throws UsageLimitError once the cases already running have ended.
  */
 export async function runCases(skill: string, cases: EvalCase[], opts: Options, onRecord?: (r: EvalRecord) => void): Promise<EvalRecord[]> {
-  const base = loadFixtureWorkspace(opts.fixtureDir);
-  const shipped = loadShippedRubrics(opts.pluginDir);
-  return pool(cases, opts.concurrency, async (c) => runEval(skill, c, opts, await prepare(skill, c, opts, base, shipped)), onRecord ?? (() => undefined));
+  const slots = opts.limiter ?? limiter(opts.concurrency);
+  let fixtures: { base: Workspace; shipped: Record<string, unknown>[] } | undefined;
+  const runOne = async (c: EvalCase): Promise<EvalRecord> => {
+    try {
+      fixtures ??= { base: loadFixtureWorkspace(opts.fixtureDir), shipped: loadShippedRubrics(opts.pluginDir) };
+      const record = await runEval(skill, c, opts, await prepare(skill, c, opts, fixtures.base, fixtures.shipped));
+      onRecord?.(record);
+      return record;
+    } catch (err) {
+      if (isUsageLimit(err)) slots.stop(err);
+      throw err;
+    }
+  };
+  return allDone(cases.map((c) => slots.run(() => runOne(c))), isUsageLimit);
 }
 
 async function main(): Promise<void> {
@@ -446,7 +466,7 @@ async function main(): Promise<void> {
       return await runEval(j.skill, j.c, opts, await prepare(j.skill, j.c, opts, base, shipped));
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
-      return { skill: j.skill, id: j.c.id, prompt: j.c.prompt, status: "error", fixture: { overlay: false, synth: false, treg: false }, error: `fixture: ${message}`, durationMs: 0, finalText: "", quiverCalls: [], otherToolUses: [], results: j.c.assertions.map((a) => ({ assertion: a, pass: false, reason: `fixture error: ${message}` })) };
+      return { skill: j.skill, id: j.c.id, prompt: j.c.prompt, status: "error", fixture: { overlay: false, synth: false, treg: false }, error: isUsageLimit(err) ? message : `fixture: ${message}`, durationMs: 0, finalText: "", quiverCalls: [], otherToolUses: [], results: j.c.assertions.map((a) => ({ assertion: a, pass: false, reason: `fixture error: ${message}` })) };
     }
   };
   await pool(jobs, opts.concurrency, runOne, (r) => {

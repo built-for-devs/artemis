@@ -4,9 +4,13 @@ import type { ArtemisConfig } from "./config.ts";
 import { evalSkill, type CaseResult, type EvalCase, type Receipt, type SkillEvalResult } from "./eval/index.ts";
 import type { AdapterFactory } from "./gateway/index.ts";
 import type { PluginPaths } from "./skills/loader.ts";
+import { limiter } from "./util/limiter.ts";
 
 export const HARNESSES = ["gateway", "claude-code"] as const;
 export type HarnessName = (typeof HARNESSES)[number];
+
+/** Cases at once when no --concurrency is given. The gateway has always run one at a time. */
+export const DEFAULT_CONCURRENCY: Record<HarnessName, number> = { gateway: 1, "claude-code": 4 };
 
 /** One run of a skill's cases: per-case results and what the run cost. */
 export interface HarnessRun {
@@ -23,12 +27,16 @@ export interface GatewayHarnessOptions {
   plugin?: PluginPaths;
   adapterFactory?: AdapterFactory;
   maxTurns?: number;
+  /** Cases at once, over every call of this harness. */
+  concurrency?: number;
   /** Receives the full result of each run (for printing in `artemis eval`). */
   onResult?: (r: SkillEvalResult) => void;
 }
 
 export function gatewayHarness(opts: GatewayHarnessOptions): Harness {
-  return async (skill, cases) => {
+  // evalSkill runs its cases one after another, so one slot per call is one case at a time.
+  const slots = limiter(opts.concurrency ?? DEFAULT_CONCURRENCY.gateway);
+  return (skill, cases) => slots.run(async () => {
     const res = await evalSkill(skill, {
       config: opts.config,
       fixtureDir: opts.fixtureDir,
@@ -39,7 +47,7 @@ export function gatewayHarness(opts: GatewayHarnessOptions): Harness {
     });
     opts.onResult?.(res);
     return { cases: res.cases, receipt: res.receipt };
-  };
+  });
 }
 
 export interface ClaudeCodeHarnessOptions {
@@ -49,6 +57,7 @@ export interface ClaudeCodeHarnessOptions {
   model?: string;
   graderModel?: string;
   maxTurns?: number;
+  /** Cases at once, over every call of this harness: a release's skills and passes share these slots. */
   concurrency?: number;
   /** Prints each case as it finishes. Release turns this off for sealed cases. */
   print?: (line: string) => void;
@@ -56,6 +65,8 @@ export interface ClaudeCodeHarnessOptions {
 
 /** Loaded on demand so the gateway path never imports the Claude Code harness. */
 export function claudeCodeHarness(opts: ClaudeCodeHarnessOptions = {}): Harness {
+  const concurrency = opts.concurrency ?? DEFAULT_CONCURRENCY["claude-code"];
+  const slots = limiter(concurrency);
   return async (skill, cases) => {
     const cc = await import("../scripts/claude-code-eval/run.ts");
     const { loadEvalCases } = await import("./eval/index.ts");
@@ -66,7 +77,8 @@ export function claudeCodeHarness(opts: ClaudeCodeHarnessOptions = {}): Harness 
       ...(opts.model ? { model: opts.model } : {}),
       ...(opts.graderModel ? { graderModel: opts.graderModel } : {}),
       ...(opts.maxTurns ? { maxTurns: opts.maxTurns } : {}),
-      ...(opts.concurrency ? { concurrency: opts.concurrency } : {}),
+      concurrency,
+      limiter: slots,
       // Sealed cases (passed in) never touch the synth cache; the skill's own evals use it read-only.
       synth: cases ? "off" : "cache",
     });

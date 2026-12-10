@@ -32,6 +32,15 @@ export class RateLimitError extends ArtemisError {
   }
 }
 
+/** The Claude plan behind the `claude` CLI reached a usage or rate limit: every further run would fail too. */
+export class UsageLimitError extends ArtemisError {
+  constructor(message = "the Claude plan reached a usage limit") {
+    super(message);
+  }
+}
+
+export const isUsageLimit = (err: unknown): err is UsageLimitError => err instanceof UsageLimitError;
+
 export class SpendCapError extends ArtemisError {
   readonly scope: "job" | "day";
   readonly capUsd: number;

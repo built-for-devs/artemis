@@ -1,9 +1,10 @@
 // Grades one eval run with a second `claude -p` call: no tools, no plugin, no MCP servers.
 import { z } from "zod";
 import type { EvalCase } from "../../src/eval/index.ts";
+import { UsageLimitError } from "../../src/errors.ts";
 import { UNATTENDED_RULE } from "../../src/eval/unattended.ts";
 import { extractJson } from "../../src/util/json.ts";
-import { runClaude, type OtherToolUse } from "./claude-cli.ts";
+import { hitUsageLimit, runClaude, type OtherToolUse } from "./claude-cli.ts";
 import { formatClaims } from "./claims.ts";
 import { formatLinks } from "./links.ts";
 import { formatIds, formatSkillNames } from "./names.ts";
@@ -114,6 +115,7 @@ export async function gradeRun(g: GradeInput): Promise<AssertionResult[]> {
     ...(g.model ? ["--model", g.model] : []),
   ];
   const run = await runClaude({ args, cwd: g.cwd, stdin: buildGradePrompt(g), timeoutMs: g.timeoutMs });
+  if (hitUsageLimit(run)) throw new UsageLimitError();
   if (run.timedOut) throw new Error("grader timed out");
   if (run.code !== 0) throw new Error(`grader exited ${run.code}: ${(run.stderr || run.stdout).slice(0, 400)}`);
   const out = JSON.parse(run.stdout) as Record<string, unknown>;

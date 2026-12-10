@@ -123,6 +123,25 @@ export function planRuns(p: ReleasePlan): number {
   return (cases + sealed) * p.k;
 }
 
+/** Models, total, estimate and billing: the last lines of either plan. */
+function costLines(p: ReleasePlan): string[] {
+  const runs = planRuns(p);
+  return [
+    `Models: draft ${p.models.draft}, judge ${p.models.judge} (the release models in src/release/models.ts).`,
+    `Total: ${runs} runs. Estimated cost: ${usd(runs * p.cost.low)} to ${usd(runs * p.cost.high)} (from ${p.cost.source}).`,
+    p.planBilling
+      ? `Harness: ${p.harness}. This bills your Claude plan, not per token; the estimate is what the gateway would charge. A large run can reach the plan's usage limits.`
+      : `Harness: ${p.harness}. This bills your model provider per token.`,
+  ];
+}
+
+/** What --runs-only will run, before any saved run is taken off. */
+export function formatRunsOnlyPlan(p: ReleasePlan): string[] {
+  const skills = Object.keys(p.cases);
+  const what = p.sealed ? `the ${p.sealed.own} sealed cases` : `${skills.join(", ")} (${Object.values(p.cases).reduce((a, b) => a + b, 0)} eval cases)`;
+  return [`Runs only at ${p.head.slice(0, 7)}: ${what} x k=${p.k}. No record is written; a later release with the same inputs reuses these runs.`, ...costLines(p)];
+}
+
 /** The plan as printed lines. */
 export function formatPlan(p: ReleasePlan): string[] {
   const lines: string[] = [];
@@ -156,13 +175,6 @@ export function formatPlan(p: ReleasePlan): string[] {
   } else {
     lines.push("Sealed cases: not counted here (no sealed set at hand).");
   }
-  lines.push(`Models: draft ${p.models.draft}, judge ${p.models.judge} (the release models in src/release/models.ts).`);
-  const runs = planRuns(p);
-  lines.push(`Total: ${runs} runs. Estimated cost: ${usd(runs * p.cost.low)} to ${usd(runs * p.cost.high)} (from ${p.cost.source}).`);
-  if (p.planBilling) {
-    lines.push(`Harness: ${p.harness}. This bills your Claude plan, not per token; the estimate is what the gateway would charge. A large run can reach the plan's usage limits.`);
-  } else {
-    lines.push(`Harness: ${p.harness}. This bills your model provider per token.`);
-  }
+  lines.push(...costLines(p));
   return lines;
 }

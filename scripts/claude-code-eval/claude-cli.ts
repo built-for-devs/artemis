@@ -106,19 +106,52 @@ function toolResults(events: StreamEvent[]): Map<string, { ok: boolean; result: 
   return new Map(blocks.map((b) => [String(b["tool_use_id"]), { ok: b["is_error"] !== true, result: cutText(resultText(b["content"]), MAX_LOGGED_RESULT) }]));
 }
 
-/** Parses `--output-format stream-json --verbose` output. */
-export function parseStream(stdout: string): StreamSummary {
-  const events: Record<string, any>[] = [];
+function readEvents(stdout: string): StreamEvent[] {
+  const events: StreamEvent[] = [];
   for (const line of stdout.split("\n")) {
     const trimmed = line.trim();
     if (!trimmed) continue;
     try {
-      events.push(JSON.parse(trimmed));
+      const event: unknown = JSON.parse(trimmed);
+      if (typeof event === "object" && event !== null) events.push(event);
     } catch {
       // A non-JSON line (a warning) is not an event.
     }
   }
-  const result = [...events].reverse().find((e) => e["type"] === "result") ?? null;
+  return events;
+}
+
+const lastResult = (events: StreamEvent[]): StreamEvent | null => events.findLast((e) => e["type"] === "result") ?? null;
+
+/** How the CLI words a limit: "You've hit your session limit", "Claude AI usage limit reached", "You're out of extra usage", "rate_limit_error". */
+const LIMIT_TEXT = /\b(?:usage|session|weekly|daily|monthly|5-hour|spend|opus|sonnet|haiku|fable) limit\b|\bhit your (?:[\w'\u2019.-]+ ){0,4}limit\b|\brate[ _-]?limit|\bout of (?:extra )?usage\b|\btoo many requests\b/i;
+
+/**
+ * Whether a run ended because the Claude plan reached a limit. It reads only what the CLI says
+ * about the run, never what the model wrote: a result that is not an error is never a limit,
+ * whatever its text says.
+ * - An error result (`is_error` true): its `api_error_status` is 429, the CLI tagged the last
+ *   message `rate_limit`, or its own text or `errors` name a limit.
+ * - No result at all: the CLI tagged the last message `rate_limit` or reported a rejected
+ *   `rate_limit_event`, or it exited non-zero with a limit named on stderr.
+ */
+export function hitUsageLimit(run: ClaudeRun): boolean {
+  const events = readEvents(run.stdout);
+  const result = lastResult(events);
+  const tagged = events.findLast((e) => e["type"] === "assistant" && !e["parent_tool_use_id"])?.["error"] === "rate_limit";
+  if (!result) {
+    const rejected = events.findLast((e) => e["type"] === "rate_limit_event")?.["rate_limit_info"]?.["status"] === "rejected";
+    return tagged || rejected || (run.code !== 0 && LIMIT_TEXT.test(run.stderr));
+  }
+  if (result["is_error"] !== true) return false;
+  const texts = [result["result"], ...(Array.isArray(result["errors"]) ? result["errors"] : [])].filter((t): t is string => typeof t === "string");
+  return result["api_error_status"] === 429 || tagged || texts.some((t) => LIMIT_TEXT.test(t));
+}
+
+/** Parses `--output-format stream-json --verbose` output. */
+export function parseStream(stdout: string): StreamSummary {
+  const events = readEvents(stdout);
+  const result = lastResult(events);
   const init = events.find((e) => e["type"] === "system" && e["subtype"] === "init");
   const results = toolResults(events);
   const otherToolUses = events

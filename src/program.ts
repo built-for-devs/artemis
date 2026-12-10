@@ -6,16 +6,16 @@ import { createInterface } from "node:readline/promises";
 import { join, resolve } from "node:path";
 import { Command } from "commander";
 import { loadConfig, loadConfiguredModels, type ArtemisConfig } from "./config.ts";
-import { ConfigError, errorMessage } from "./errors.ts";
+import { ConfigError, errorMessage, isUsageLimit } from "./errors.ts";
 import { formatEvalResult } from "./eval/index.ts";
 import type { AdapterFactory } from "./gateway/index.ts";
-import { claudeCodeHarness, gatewayHarness, HARNESSES, type Harness, type HarnessName } from "./harness.ts";
+import { claudeCodeHarness, DEFAULT_CONCURRENCY, gatewayHarness, HARNESSES, type Harness, type HarnessName } from "./harness.ts";
 import { packageRoot } from "./paths.ts";
 import { realGit, type Git } from "./release/git.ts";
 import { approve, approveBase, assertReplaceable, formatStatus, isApproved, readRecord, resolveSha } from "./release/record.ts";
 import { verify, verifyBootstrapBase } from "./release/verify.ts";
-import { assertCleanTree, release } from "./release/run.ts";
-import { formatPlan } from "./release/plan.ts";
+import { assertCleanTree, assertRunsOnly, release, runsOnly } from "./release/run.ts";
+import { formatPlan, formatRunsOnlyPlan } from "./release/plan.ts";
 import { RELEASE_MODELS } from "./release/models.ts";
 import { worktreeFingerprinter, type Fingerprinter } from "./release/fingerprint.ts";
 import { prepareRelease } from "./release/prepare.ts";
@@ -33,8 +33,8 @@ export interface ProgramDeps {
   config?: (path?: string) => Promise<ArtemisConfig>;
   /** Gateway provider adapters (tests pass a fake; default calls the real providers). */
   adapterFactory?: AdapterFactory;
-  /** Replaces the Claude Code harness (tests). A release passes its session and grader models. */
-  claudeCode?: (print?: (line: string) => void, pluginDir?: string, models?: { model: string; graderModel: string }) => Harness;
+  /** Replaces the Claude Code harness (tests). A release passes its session and grader models, and its --concurrency. */
+  claudeCode?: (print?: (line: string) => void, pluginDir?: string, models?: { model: string; graderModel: string }, concurrency?: number) => Harness;
   /** Whether `claude` is on PATH and signed in (tests pass a fake; default runs `claude auth status`). */
   detectClaude?: () => ClaudeLogin;
   /** Fingerprints a commit's skills (tests pass a fake; default runs the probe in a temporary worktree). */
@@ -134,7 +134,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
    * harnesses, whatever the environment or config file says. `artemis eval` on the gateway uses
    * the config's models; on Claude Code it uses claudeCodeEvalModels and prints them.
    */
-  const makeHarness = async (name: HarnessName, fixtures: string, print?: (line: string) => void, onGateway?: boolean, pluginRoot?: string): Promise<Harness> => {
+  const makeHarness = async (name: HarnessName, fixtures: string, print?: (line: string) => void, onGateway?: boolean, pluginRoot?: string, concurrency = DEFAULT_CONCURRENCY[name]): Promise<Harness> => {
     if (name === "claude-code") {
       let models: { model: string; graderModel: string } = { model: RELEASE_MODELS.draft, graderModel: RELEASE_MODELS.judge };
       if (!pluginRoot) {
@@ -143,13 +143,14 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
         const why = picked.explicit ? "from your settings" : "the release models; set ARTEMIS_MODEL_DRAFT or ARTEMIS_MODEL_JUDGE to change them";
         out(`Models: session ${models.model}, grader ${models.graderModel} (${why}).`);
       }
-      if (deps.claudeCode) return deps.claudeCode(print, pluginRoot, models);
-      return claudeCodeHarness({ fixtureDir: fixtures, ...(pluginRoot ? { pluginDir: pluginRoot } : {}), ...(print ? { print } : {}), ...models });
+      if (deps.claudeCode) return deps.claudeCode(print, pluginRoot, models, concurrency);
+      return claudeCodeHarness({ fixtureDir: fixtures, ...(pluginRoot ? { pluginDir: pluginRoot } : {}), ...(print ? { print } : {}), ...models, concurrency });
     }
     const cfg = await config();
     return gatewayHarness({
       config: pluginRoot ? { ...cfg, models: { ...cfg.models, draft: RELEASE_MODELS.draft, judge: RELEASE_MODELS.judge } } : cfg,
       fixtureDir: fixtures,
+      concurrency,
       plugin: pluginRoot ? resolvePluginPaths(pluginRoot) : plugin,
       ...(deps.adapterFactory ? { adapterFactory: deps.adapterFactory } : {}),
       ...(onGateway ? { onResult: (r) => out(formatEvalResult(r)) } : {}),
@@ -184,6 +185,8 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
           if (!ok) failed += 1;
           if (name === "claude-code") out(`${ok ? "PASS" : "FAIL"} ${n} ($${run.receipt.costUsd.toFixed(4)}, ${run.receipt.inputTokens} in / ${run.receipt.outputTokens} out, ${run.receipt.models.join(", ") || "default model"})`);
         } catch (err) {
+          // Every other skill would fail the same way.
+          if (isUsageLimit(err)) throw err;
           failed += 1;
           out(`FAIL ${n}: ${errorMessage(err)}`);
         }
@@ -204,8 +207,11 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
     .option("--plan", "print what would run and the cost estimate, then stop; no model calls")
     .option("--yes", "run without asking for confirmation")
     .option("--skills <list>", "comma-separated skills; a narrowed record cannot be approved or committed")
+    .option("--concurrency <n>", `eval cases running at once, over all skills and passes (default ${DEFAULT_CONCURRENCY["claude-code"]} on claude-code, ${DEFAULT_CONCURRENCY.gateway} on gateway)`)
+    .option("--runs-only", "run the passes of --skills (or, with --sealed-only, of the sealed cases) and save them for a later release; writes no record")
+    .option("--sealed-only", "with --runs-only: run every sealed case and no skill evals")
     .option("--force", "replace a full, changed-only or approved record for this commit")
-    .action(async (opts: { k: string; sealed?: string; sealedSample: string; harness: string; base?: string; full?: boolean; plan?: boolean; yes?: boolean; skills?: string; force?: boolean }) => {
+    .action(async (opts: { k: string; sealed?: string; sealedSample: string; harness: string; base?: string; full?: boolean; plan?: boolean; yes?: boolean; skills?: string; force?: boolean; concurrency?: string; runsOnly?: boolean; sealedOnly?: boolean }) => {
       // A release evaluates exactly this repo at HEAD: no other catalog, plugin or fixture folder.
       for (const name of TREE_OVERRIDES) {
         if (env[name]) throw new ConfigError(`release refuses ${name}: it evaluates the skills/, adapters/ and fixtures/ of this repo at HEAD. Unset it.`);
@@ -216,36 +222,56 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       const sample = Number(opts.sealedSample);
       if (!Number.isInteger(sample) || sample < 0) throw new ConfigError("--sealed-sample must be a whole number, 0 or more");
       if (opts.full && opts.skills) throw new ConfigError("--full and --skills cannot be used together");
+      const concurrency = opts.concurrency === undefined ? undefined : positiveInt(opts.concurrency, "concurrency");
+      if (opts.sealedOnly && !opts.runsOnly) throw new ConfigError("--sealed-only needs --runs-only");
+      if (opts.runsOnly) {
+        if (Boolean(opts.skills) === Boolean(opts.sealedOnly)) throw new ConfigError("--runs-only needs either --skills <list> or --sealed-only");
+        if (opts.full || opts.base || opts.force) throw new ConfigError("--runs-only writes no record, so it takes no --full, --base or --force");
+      }
+      const needsSealed = !opts.plan && (!opts.runsOnly || opts.sealedOnly);
       const login = opts.harness === "auto" || opts.harness === "claude-code" ? (deps.detectClaude ?? (() => detectClaudeLogin(env)))() : { signedIn: false, planBilling: false };
       const name = opts.harness === "auto" ? (login.signedIn ? "claude-code" : "gateway") : harnessName(opts.harness);
-      const sealedPath = opts.sealed ?? env["ARTEMIS_SEALED_CASES"];
-      if (!sealedPath && !opts.plan) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
+      // Runs of named skills do not read the sealed cases.
+      const sealedPath = opts.runsOnly && !opts.sealedOnly ? undefined : (opts.sealed ?? env["ARTEMIS_SEALED_CASES"]);
+      if (!sealedPath && needsSealed) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
       const sealed = sealedPath ? loadSealedCases(sealedPath, git.root()) : null;
       const every = await skillNames(true, undefined, undefined, resolvePluginPaths(root));
-      const only = opts.skills ? await skillNames(false, undefined, opts.skills, resolvePluginPaths(root)) : undefined;
+      const only = opts.sealedOnly ? [] : opts.skills ? await skillNames(false, undefined, opts.skills, resolvePluginPaths(root)) : undefined;
       const prepared = prepareRelease({
         git, recordsDir, every, sealed, sample, k, harness: name, planBilling: name === "claude-code" && login.planBilling, fingerprinter: fingerprinter(), models: RELEASE_MODELS,
         ...(opts.base ? { base: opts.base } : {}), ...(opts.full ? { full: true } : {}), ...(only ? { only } : {}), ...(opts.plan ? { planOnly: true } : {}),
       });
       if (prepared.note) out(prepared.note);
-      for (const line of formatPlan(prepared.plan)) out(line);
+      for (const line of opts.runsOnly ? formatRunsOnlyPlan(prepared.plan) : formatPlan(prepared.plan)) out(line);
       if (opts.harness === "auto" && name === "gateway") out("Claude Code is not signed in here, so the gateway runs this release with your model key.");
       if (env["ARTEMIS_MODEL_DRAFT"] || env["ARTEMIS_MODEL_JUDGE"]) out("Releases ignore ARTEMIS_MODEL_DRAFT, ARTEMIS_MODEL_JUDGE and the config file's models.");
       if (opts.plan) return;
       if (k !== RUNS) throw new ConfigError(`--k must be ${RUNS} for a release`);
       if (prepared.scope === "changed" && sample < MIN_SEALED_SAMPLE) throw new ConfigError(`--sealed-sample must be at least ${MIN_SEALED_SAMPLE} for a release`);
+      const ask = async (question: string): Promise<boolean> => {
+        if (opts.yes || (await (deps.confirm ?? askOnTerminal)(question))) return true;
+        out("Stopped. Nothing ran.");
+        process.exitCode = 1;
+        return false;
+      };
+      if (opts.runsOnly) {
+        const what = { git, skills: prepared.skills, sealed: sealed ?? [] };
+        assertRunsOnly(what);
+        const harness = await makeHarness(name, defaultFixtures, undefined, false, root, concurrency);
+        const prints = fingerprinter()(git.head());
+        if (!(await ask("Run these evals? [y/N] "))) return;
+        const ok = await runsOnly({ ...what, harness, harnessName: name, out, journal: fileJournal(root), configuredModels: { ...RELEASE_MODELS }, ...(prints.ok ? { fingerprints: prints.skills } : {}) });
+        process.exitCode = ok ? 0 : 1;
+        return;
+      }
       // Before asking: a dirty tree or an existing record would stop the run after the question.
       assertCleanTree(git);
       assertReplaceable(recordsDir, git.head(), opts.force);
-      const harness = await makeHarness(name, defaultFixtures, undefined, false, root);
-      if (!opts.yes && !(await (deps.confirm ?? askOnTerminal)("Run this release? [y/N] "))) {
-        out("Stopped. Nothing ran.");
-        process.exitCode = 1;
-        return;
-      }
+      const harness = await makeHarness(name, defaultFixtures, undefined, false, root, concurrency);
+      if (!(await ask("Run this release? [y/N] "))) return;
       const record = await release({
         git, harness, harnessName: name, skills: prepared.skills, scope: prepared.scope, sealed: sealed!, k, recordsDir, out,
-        journal: fileJournal(root, git.head()),
+        journal: fileJournal(root),
         ...(prepared.base ? { base: prepared.base } : {}), ...(prepared.changedScope ? { changedScope: prepared.changedScope } : {}), ...(prepared.sealedRun ? { sealedRun: prepared.sealedRun, sealedSample: sample } : {}), ...(opts.force ? { force: true } : {}),
         ...(prepared.fingerprints ? { fingerprints: prepared.fingerprints } : {}), ...(prepared.probe ? { probe: prepared.probe } : {}),
         configuredModels: { ...RELEASE_MODELS },

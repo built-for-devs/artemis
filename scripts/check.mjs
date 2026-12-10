@@ -315,8 +315,10 @@ if (existsSync(join(ROOT, "releases"))) {
   const { verify, verifyBootstrapBase } = await import("../src/release/verify.ts");
   const { realGit } = await import("../src/release/git.ts");
   const { worktreeFingerprinter } = await import("../src/release/fingerprint.ts");
+  // <sha>.reused.json says which commit a record's runs came from; it is not a record.
+  const { REUSED_FILE } = await import("../src/release/reused.ts");
   const fingerprinter = worktreeFingerprinter(ROOT);
-  for (const f of readdirSync(join(ROOT, "releases")).filter((f) => f.endsWith(".json"))) {
+  for (const f of readdirSync(join(ROOT, "releases")).filter((f) => f.endsWith(".json") && !REUSED_FILE.test(f))) {
     const record = json(join(ROOT, "releases", f));
     if (!record) continue;
     const fileSha = f.slice(0, -".json".length);

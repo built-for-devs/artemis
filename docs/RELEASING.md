@@ -418,7 +418,8 @@ generic readers and the skills that name the template.
 
 **Not counted.** Claude Code lists every skill's description to the model and may `Read` any
 file in the catalog. A skill that reads another skill's files without saying so in its own
-files is not selected when those files change. Run `--full` when that matters.
+files is not selected when those files change. Run `--full` when that matters. Reusing a finished
+run is stricter: it [counts more](#finished-runs-are-reused).
 
 **Probe versions.** `PROBE_VERSION` in `src/release/probe/run.ts` names what the probe measures;
 bump it when the probe measures something new. A record stores `probe`: that version, a sha256 of
@@ -572,8 +573,8 @@ outside the sample after shared changes:
   the same name.
 
 A full run of every skill on Haiku 5.5 costs roughly $60 to $360 on the gateway and takes hours. On a
-Claude plan, look at groups of skills first with `--skills`, then run the full release once
-they pass.
+Claude plan, [run groups of skills first](#run-some-skills-first) with `--runs-only --skills`,
+then run the full release, which reuses them.
 
 ## First base
 
@@ -617,22 +618,81 @@ node dist/src/cli.js release --harness claude-code
 | `--plan` | off | print the plan and estimate, then stop; no model calls |
 | `--yes` | off | run without asking |
 | `--skills a,b` | none | narrows the run for a local look; a narrowed record cannot be approved, and `npm run check` rejects it if committed |
-| `--force` | off | replace a full, changed-only or approved record for the same commit |
+| `--concurrency <n>` | `4` on `claude-code`, `1` on `gateway` | eval cases running at once, counted over every skill and pass together |
+| `--runs-only` | off | with `--skills a,b` or `--sealed-only`: [run and save the passes](#run-some-skills-first), write no record |
+| `--sealed-only` | off | with `--runs-only`: every sealed case, no skill evals |
+| `--force` | off | replace a full, changed-only or approved record for the same commit. It reuses finished runs too, so it does not re-roll a failure |
 
-It prints one line per skill (case id and runs passed), one line per sealed case, then the
-total receipt. It writes `releases/<sha>.json` for `git rev-parse HEAD`. Under a skill that failed, it
+It prints one line per skill (case id and runs passed) as each skill finishes, so the order
+varies. Then it prints one line per sealed case, which finished runs it reused, and the total
+receipt. It writes `releases/<sha>.json` for `git rev-parse HEAD`. Under a skill that failed, it
 says which case, run and safety check. It exits 1 when any case failed. The record is written
 either way, with `"passed": false`.
 
-**A stopped release continues.** A release can take over two hours. Each finished run of a
-skill's cases is saved in `.release-runs/<sha>.jsonl` (git ignored, results only, no case
-content). If the release is killed, run the same command again on the same commit: it reuses
-what finished and runs the rest. A saved run counts only for the same commit, harness, models and
-case content, so an edited sealed case runs again. A saved failure stays a failure. The file is
-deleted when the record is written. A `--skills` run does not use or delete it. A pass that was part-way when the release died runs again.
+**Runs at once.** Every skill and its three passes are in progress together, and `--concurrency`
+limits how many cases run at any moment across all of them. A case is set up only when its turn
+comes. The record does not depend on which case ends first. A full release is about 1,500 runs of
+about 90 seconds each: near 10 hours at 4, near 4 hours at 10. A higher number reaches the
+plan's usage limit sooner.
 
-Reaching a usage limit is different from being killed: the remaining runs error, count as failed
-and fail the release. Stop the release yourself before that happens.
+**A usage limit stops the release.** When the Claude plan reaches a usage or rate limit, in a run
+or in its grading, no further case starts. The release waits for the runs in progress to end, writes
+no record, and exits 1. A pass the limit cut short is not saved and does not count as a failure.
+Run the same command again after the limit resets: it runs only the rest. The limit is read from
+the CLI's own error result, so a skill that writes about limits does not set it off. Any other
+error in a run is still a failed run.
+
+### Finished runs are reused
+
+Each finished pass (one run of all of a skill's cases) is saved in `.release-runs/passes.jsonl`
+(git ignored; results only, no case content) with the commit it ran at. A later `artemis release`
+takes it from there when everything the pass depends on is the same. This is how a stopped release
+continues, and how a fix to one skill does not run the others again.
+
+**A record may hold runs made at an earlier commit with identical inputs.** The release prints the
+skills and the commit, and writes them to `releases/<sha>.reused.json` next to the record. Commit
+that file with the record. It is not a record: `verify`, `approve` and `npm run check` do not read
+it. The record's receipt counts reused runs at what they cost when they ran.
+
+A saved pass counts only when all of these are the same:
+
+- the harness, the release models, the run number and the case content, sealed cases included;
+- the skill's [eval fingerprint](#the-eval-fingerprint) and its whole folder;
+- everything under [What the fingerprint cannot check](#what-the-fingerprint-cannot-check);
+- `fixtures/`, `skills/conventions/`, `skills/_template/`, and the code under `src/` that evals run;
+- the frontmatter of every skill and adapter, without `metadata`. Claude Code lists each skill's
+  description to the model, so a changed description runs every skill again;
+- the folder of every other skill that the skill, its sealed cases or the conventions name, since a
+  Claude Code run can load it. Skills named only by one of those are not followed further;
+- the adapters in the categories the skill declares, the adapters it names, and the files under
+  `docs/`, `connectors/`, `scripts/`, `src/` and `release-gate/` it names by path.
+
+Not counted, because the commit does not hold it: the version of the `claude` CLI, the day a run
+was made, and a change the provider makes to a model behind the same name.
+
+When the commit cannot be fingerprinted, a saved pass counts for that commit only. When files
+change while a release runs, the passes that end after that are not saved.
+
+**A finished pass stands, whatever its result.** A failed run, an errored one too, is reused like any
+other until something the skill depends on changes. Stopping, `--force`, a new commit or a new
+release does not re-roll it. A failed record keeps its passes. A passed record ends the passes it
+used, so the release after it runs them afresh. A release narrowed with `--skills` neither uses nor
+saves passes, unless it is `--runs-only`.
+
+### Run some skills first
+
+`--runs-only` runs passes ahead of a release, for a group of skills at a time:
+
+```sh
+node dist/src/cli.js release --runs-only --skills brief,decisions --harness claude-code
+node dist/src/cli.js release --runs-only --sealed-only --harness claude-code
+node dist/src/cli.js release --full --harness claude-code
+```
+
+It needs a clean tree, as a release does. It prints each skill's result, saves the passes, writes no
+record, and exits 1 when something failed. The release then reuses those passes, failures too. It
+refuses skills tested upstream. Sealed passes are saved per skill with all its sealed cases, so a
+changed-only release that samples only some of them runs those again.
 
 Without an approved base, `artemis release` stops and asks for `approve-base` or `--full`.
 
