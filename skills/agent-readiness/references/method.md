@@ -67,7 +67,7 @@ Plain fetch the pricing page. Pass when the raw HTML contains a `<table>`, `<ul>
 For each key page, compare the plain fetch's visible text with the rendered text. Pass when the plain fetch contains the H1 and at least 80 percent of the rendered main-content words. Evidence: the ratio per page and the pages below it.
 
 ### 16. Core Web Vitals
-Home page plus the top three landing pages, measured in the browser adapter on a mobile profile. Thresholds: LCP at or under 2.5 s, CLS at or under 0.1, and INP at or under 200 ms. A lab run cannot measure INP, so Total Blocking Time at or under 200 ms stands in for it and the evidence says "lab, TBT for INP". Evidence: the three numbers per page.
+Home page plus the top three landing pages, measured in the browser adapter on a mobile profile. Thresholds: LCP at or under 2.5 s, CLS at or under 0.1, and INP at or under 200 ms. A lab run cannot measure INP, so Total Blocking Time at or under 200 ms stands in for it and the evidence says "lab, TBT for INP". Evidence: the three numbers per page. When the browser adapter returns no timings (its operations are open, read, screenshot and act), the check is not run: pass is null, and the evidence line says `none | not fetched | no timing operation in the connected browser adapter; a Lighthouse or PageSpeed run would unlock it`.
 
 ### 17. Headings outline
 One model call per key page with the heading list. Pass when there is exactly one H1 and the H2s read as questions or claims rather than labels ("Features", "More"). Evidence: the heading list for failing pages.
@@ -76,7 +76,7 @@ One model call per key page with the heading list. Pass when there is exactly on
 Not applicable when no blog post carries a named byline. Pass when every named author links to an author page with a bio and `sameAs` links (in a `Person` node or as profile links). Evidence: authors without a page.
 
 ### 19. Internal links within two clicks
-Breadth-first over internal links in the plain fetch of the home page, depth two. Pass when every key page is reached. Evidence: key pages not reached and their depth.
+Breadth-first over internal links in the plain fetch of the home page, depth two. Pass when every key page is reached. Evidence: `<home URL> | <status> | <key pages reached and at what depth, and any not reached>`.
 
 ### 20. Agent-facing surfaces
 Not applicable when the product has no API (context or the person says so). Otherwise pass when at least one is reachable from the site: a public API reference, an OpenAPI spec (`/openapi.json`, `/openapi.yaml` or linked from the docs), or an MCP server listing. Evidence: the URL found.

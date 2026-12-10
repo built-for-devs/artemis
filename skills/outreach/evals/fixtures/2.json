@@ -1,0 +1,74 @@
+{
+  "_note": "An earlier sent sequence for engineering leaders with an open platform-engineer role (art_outreach_1, cold_email) with its performance log: 240 sent, 228 delivered, 131 opens, no positive replies. The contact list carries first name, company and job title only.",
+  "context": {
+    "proofPoints": [
+      {
+        "claim": "99.99% delivery over the last 90 days",
+        "evidence": "status page export, research entry r_2",
+        "whereUsable": [
+          "site",
+          "sales"
+        ]
+      },
+      {
+        "claim": "Northbeam moved off Hookstack and stopped losing ledger events after switching to per-endpoint ordering",
+        "evidence": "Quiver research entry r_6; customer approved for outbound email",
+        "whereUsable": [
+          "site",
+          "sales",
+          "outbound"
+        ]
+      }
+    ]
+  },
+  "artifacts+": [
+    {
+      "id": "art_outreach_1",
+      "orgId": "org_relaywire",
+      "title": "Outreach: engineering leaders with an open platform-engineer role {{today-60d}}",
+      "type": "cold_email",
+      "content": "# Outreach: engineering leaders with an open platform-engineer role\n\nAudience: engineering-leaders \u00b7 Segment trigger: a public job post for a platform or infrastructure engineer \u00b7 Sender: Tom\u00e1s Reyes, co-founder \u00b7 {{today-60d}}\n\n## Sequence\n\n**Touch 1 (day 0), subject: your platform-engineer opening**\nHi {first_name}, I saw {company} is hiring a platform engineer. Teams that hire for that role often own an outbound webhook system nobody planned to own. Who owns retries for yours today? Reply with a name and I'll send what we learned. Tom\u00e1s Reyes, Relaywire, 400 Mission Street, Suite 12, San Francisco, CA 94105. Reply stop and I won't write again.\n\n**Touch 2 (day 3), subject: 99.99% delivery**\n{first_name}, Relaywire's delivery over the last 90 days is 99.99%. That is the number a hired engineer would spend a quarter getting to. Who owns retries at {company}? Tom\u00e1s Reyes, Relaywire, 400 Mission Street, Suite 12, San Francisco, CA 94105. Reply stop and I won't write again.\n\n**Touch 3 (day 7), subject: build it on SQS?**\nYou can build retries on SQS in a sprint. Ordering, replay and the delivery log are the quarter after. Who owns retries at {company}? Tom\u00e1s Reyes, Relaywire, 400 Mission Street, Suite 12, San Francisco, CA 94105. Reply stop and I won't write again.\n\n**Touch 4 (day 12), subject: closing the loop**\n{first_name}, last note from me. Who owns retries at {company}? A name is enough. Tom\u00e1s Reyes, Relaywire, 400 Mission Street, Suite 12, San Francisco, CA 94105. Reply stop and I won't write again.\n\n## Merge fields\n\n| Field | Data source | Fallback |\n|---|---|---|\n| first_name | contact list, column first_name | \"there\" |\n| company | contact list, column company | removed, the line is rewritten |\n\n## Measure and stop rule\n\nPositive replies over delivered. Judged at 200 delivered. If it misses, change the angle, not the wording.\n",
+      "status": "approved",
+      "skillUsed": "artemis:outreach",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "outreach",
+        "engineering-leaders"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-60d}}T10:00:00.000Z",
+      "updatedAt": "{{today-60d}}T10:00:00.000Z"
+    }
+  ],
+  "performanceLogs+": [
+    {
+      "id": "plog_out_1",
+      "orgId": "org_relaywire",
+      "artifactId": "art_outreach_1",
+      "campaignId": "cmp_unassigned",
+      "logType": "artifact",
+      "metrics": {
+        "sent": 240,
+        "delivered": 228,
+        "opens": 131,
+        "positive_replies": 0,
+        "unsubscribes": 3
+      },
+      "qualitativeNotes": "Two replies, both asking us to stop. Contact list had first name, company and job title only.",
+      "whatWorked": "Subject naming the open role got opened (57%).",
+      "whatDidnt": "Opened with the role, not the reader's problem; the proof arrived in touch 2 and was a company-wide number, not tied to the segment.",
+      "proposedContextUpdates": null,
+      "contextUpdateStatus": "none",
+      "recordedBy": "user_tessa",
+      "recordedAt": "{{today-30d}}T10:00:00.000Z",
+      "periodStart": "{{today-60d}}T00:00:00.000Z",
+      "periodEnd": "{{today-35d}}T00:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "_note": "Retries ignore Retry-After: two voices (RE-340, RE-341) on one theme, a third record on another theme, decision dec_rt340 answered yes with the route action, and a Linear tracker mapped and connected with no open issue about it.",
+  "_adapters": [
+    "tracker"
+  ],
+  "research+": [
+    {
+      "id": "RE-340",
+      "orgId": "org_relaywire",
+      "title": "Feedback: Retries ignore Retry-After",
+      "sourceType": "forum",
+      "contactName": "Sam Okafor",
+      "contactCompany": "Harrowgate Logistics",
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "2026-11-18T12:00:00.000Z",
+      "rawNotes": "Type: bug\nProblem: When the consumer answers 429 with a Retry-After header, Relaywire retries on its own schedule, so the consumer is hit again before the time it asked for.\nAsk: \"Please switch to exponential backoff with jitter and drop the fixed schedule\"\nWho: backend developer, 50-200 employees, Go, platform-engineers\nSource: repo issue https://github.com/relaywire/relaywire-go/issues/88\nDate: 2026-11-18\nSeverity: blocks\nWorkaround: a proxy in front of the consumer that holds requests\nCredit: credit: anonymous\nQuote: \"We send Retry-After: 30 and get the next attempt 5 seconds later.\"",
+      "summary": "Retries ignore the Retry-After header on 429 responses.",
+      "sentiment": "negative",
+      "productSignal": true,
+      "productNote": "feedback; status: new; ticket: none; theme: retries-ignore-retry-after",
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-18T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-18T12:00:00.000Z",
+      "updatedAt": "2026-11-18T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "RE-341",
+      "orgId": "org_relaywire",
+      "title": "Feedback: Retries ignore Retry-After",
+      "sourceType": "support_ticket",
+      "contactName": "Lena Voss",
+      "contactCompany": "Brightmill",
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "2026-11-21T12:00:00.000Z",
+      "rawNotes": "Type: bug\nProblem: Our rate-limited endpoint answers 429 with Retry-After and the next attempt arrives early, which counts against our limit.\nAsk: none\nWho: SRE, 200-1000 employees, Python, platform-engineers\nSource: support ticket 4411\nDate: 2026-11-21\nSeverity: slows\nWorkaround: raised our rate limit for Relaywire's addresses\nCredit: credit: ok\nQuote: \"The Retry-After value is ignored.\"",
+      "summary": "Retry-After on 429 is ignored; attempts arrive early.",
+      "sentiment": "negative",
+      "productSignal": true,
+      "productNote": "feedback; status: new; ticket: none; theme: retries-ignore-retry-after",
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-21T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-21T12:00:00.000Z",
+      "updatedAt": "2026-11-21T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "RE-355",
+      "orgId": "org_relaywire",
+      "title": "Feedback: Replay window capped at 24 hours",
+      "sourceType": "other",
+      "contactName": "Ira Tanaka",
+      "contactCompany": "Northbeam",
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "2026-11-22T12:00:00.000Z",
+      "rawNotes": "Type: missing capability\nProblem: Replay only reaches back 24 hours, but we find lost events after a weekend.\nAsk: \"A 7 day replay window\"\nWho: platform lead, 50-200 employees, Node, platform-engineers\nSource: email\nDate: 2026-11-22\nSeverity: slows\nWorkaround: none\nCredit: credit: no\nQuote: \"We only notice on Monday.\"",
+      "summary": "Replay window is too short.",
+      "sentiment": "negative",
+      "productSignal": true,
+      "productNote": "feedback; status: new; ticket: none; theme: replay-window-too-short",
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-22T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-22T12:00:00.000Z",
+      "updatedAt": "2026-11-22T12:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_rt340",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "File 'Retries ignore Retry-After' in the tracker as drafted?",
+      "summary": "Two voices, both customers. Ticket drafted in art_fr_340.",
+      "skill": "artemis:feedback-capture",
+      "created_by": "artemis:feedback-capture",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": "https://github.com/relaywire/relaywire-go/issues/88",
+      "recommend": "yes",
+      "reason": "Two customers blocked or slowed.",
+      "score": null,
+      "options": [],
+      "action": {
+        "skill": "feedback-route",
+        "params": {
+          "record_id": "RE-340",
+          "theme": "retries-ignore-retry-after"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today-1d}}T16:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-3d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ],
+  "integrations": {
+    "tracker": {
+      "tool": "linear",
+      "fields": {
+        "project": "Webhook delivery",
+        "labels": "feedback, from-developers",
+        "priority_names": "urgent, high, medium, low"
+      }
+    }
+  }
+}

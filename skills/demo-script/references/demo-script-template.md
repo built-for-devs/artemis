@@ -39,7 +39,7 @@ The skeleton every run of `artemis:demo-script` fills. Each section has four par
 - **Length:** 100 to 200 words per step, within the step's word budget.
 - **Structure:** a table:
 
-  | Step | Time | Show | Say | Claim source | If it goes wrong |
+  | Step | Time (planned, not timed) | Show | Say | Claim source | If it goes wrong |
   |---|---|---|---|---|---|
 
   Every step has an If it goes wrong entry that names a recorded clip or screenshot file (listed in the prep checklist) when the step needs the network or live data, and the first step is never sign-in, tab opening or seeding: those are prep. It is followed by a total line: the sum of step times, the buffer, and the length.

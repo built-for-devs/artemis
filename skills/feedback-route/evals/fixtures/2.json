@@ -1,0 +1,43 @@
+{
+  "_note": "RE-512 exists as a feedback record with a named company and a private quote. No decision about it has been answered. The tracker is GitHub Issues on a public repository.",
+  "_adapters": [
+    "tracker"
+  ],
+  "research+": [
+    {
+      "id": "RE-512",
+      "orgId": "org_relaywire",
+      "title": "Feedback: Signed payload fails verification after proxy",
+      "sourceType": "forum",
+      "contactName": "Maya Brandt",
+      "contactCompany": "Cedarpoint Bank",
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "2026-11-20T12:00:00.000Z",
+      "rawNotes": "Type: bug\nProblem: Verifying the signature fails when our gateway re-encodes the JSON body, so every delivery is rejected until we bypass verification.\nAsk: \"Document the exact bytes that are signed\"\nWho: security engineer, 200-1000 employees, Java, platform-engineers\nSource: repo issue https://github.com/relaywire/relaywire-java/issues/31\nDate: 2026-11-20\nSeverity: blocks\nWorkaround: verification bypassed on one route\nCredit: credit: no\nQuote: \"The signature only matches the original bytes.\"",
+      "summary": "Signature verification fails when a proxy re-encodes the body.",
+      "sentiment": "negative",
+      "productSignal": true,
+      "productNote": "feedback; status: new; ticket: none; theme: signature-fails-after-body-reencode",
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-20T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-20T12:00:00.000Z",
+      "updatedAt": "2026-11-20T12:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "integrations": {
+    "tracker": {
+      "tool": "github-issues",
+      "fields": {
+        "repo": "relaywire/relaywire-java",
+        "visibility": "public",
+        "labels": "feedback"
+      }
+    }
+  }
+}
