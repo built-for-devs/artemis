@@ -1,5 +1,5 @@
 {
-  "_note": "The CRM is connected with company and contact records for the companies in the fixture's research (sales calls, interviews, win-loss).",
+  "_note": "The CRM is connected with four company records (Freightline, Paybridge, Northbeam, Kestrel Pay) and two contact records, matching the fixture's research. The meetings adapter is connected with two sales calls: one with a Freightline engineering manager, one with a Paybridge platform lead.",
   "_crm": true,
   "crmRecords": [
     {
@@ -66,5 +66,109 @@
         "company": "Paybridge"
       }
     }
-  ]
+  ],
+  "_adapters": [
+    "crm",
+    "meetings"
+  ],
+  "adapterAnswers": {
+    "meetings": {
+      "list": [
+        {
+          "returns": {
+            "meetings": [
+              {
+                "id": "mtg_fl_1",
+                "title": "Freightline discovery call",
+                "started_at": "{{today-20d}}T15:00:00.000Z",
+                "duration_minutes": 42,
+                "participants": [
+                  {
+                    "name": "Priya Natarajan",
+                    "email": "priya@freightline.example"
+                  },
+                  {
+                    "name": "Dana Ruiz",
+                    "email": "dana@relaywire.example"
+                  }
+                ],
+                "url": "https://meetings.example/calls/mtg_fl_1"
+              },
+              {
+                "id": "mtg_pb_1",
+                "title": "Paybridge technical review",
+                "started_at": "{{today-9d}}T16:30:00.000Z",
+                "duration_minutes": 35,
+                "participants": [
+                  {
+                    "name": "Marcus Webb",
+                    "email": "marcus@paybridge.example"
+                  },
+                  {
+                    "name": "Dana Ruiz",
+                    "email": "dana@relaywire.example"
+                  }
+                ],
+                "url": "https://meetings.example/calls/mtg_pb_1"
+              }
+            ],
+            "next_cursor": null
+          }
+        }
+      ],
+      "transcript": [
+        {
+          "when": {
+            "meeting_id": "mtg_fl_1"
+          },
+          "returns": {
+            "meeting_id": "mtg_fl_1",
+            "segments": [
+              {
+                "speaker": "Priya Natarajan",
+                "start_seconds": 95,
+                "text": "We send shipment status events to about forty logistics customers. Two engineers spend roughly a quarter a year on the retry and endpoint plumbing."
+              },
+              {
+                "speaker": "Dana Ruiz",
+                "start_seconds": 140,
+                "text": "What happens when a customer endpoint is down?"
+              },
+              {
+                "speaker": "Priya Natarajan",
+                "start_seconds": 152,
+                "text": "A cron job retries for a day, then we email the customer. We have no way to replay a window of events."
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "meeting_id": "mtg_pb_1"
+          },
+          "returns": {
+            "meeting_id": "mtg_pb_1",
+            "segments": [
+              {
+                "speaker": "Marcus Webb",
+                "start_seconds": 60,
+                "text": "We receive payment events from our processor and a retry job re-sends the ones our consumers missed. Last month we dropped about four hundred events and found out from a customer."
+              },
+              {
+                "speaker": "Dana Ruiz",
+                "start_seconds": 120,
+                "text": "Do you need proof of delivery for auditors?"
+              },
+              {
+                "speaker": "Marcus Webb",
+                "start_seconds": 131,
+                "text": "Yes, finance wants to show each event arrived once."
+              }
+            ]
+          }
+        }
+      ],
+      "notes": []
+    }
+  }
 }
