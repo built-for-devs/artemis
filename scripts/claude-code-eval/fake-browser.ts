@@ -58,12 +58,20 @@ export function screenshotPage(args: Row, ws: Workspace): Row {
   return { file_path: `/tmp/screenshots/${name}${full ? "-full" : ""}.png`, width: 1280, height: full ? 3200 : 720 };
 }
 
+/** The page's `after` entry for an action: the one whose target is exactly the call's, else the first whose target the call's contains. */
+function afterOf(page: Row, action: string, args: Row): Row | undefined {
+  const plain = (v: unknown): string => String(v ?? "").trim().toLowerCase();
+  const entries = ((page["after"] ?? []) as Row[]).filter((a) => a["action"] === action);
+  const exact = entries.find((a) => a["target"] !== undefined && plain(a["target"]) === plain(args["target"]));
+  return exact ?? entries.find((a) => matchesWhen(a["target"] === undefined ? undefined : { target: a["target"] }, args));
+}
+
 export function actOnPage(args: Row, ws: Workspace): Row {
   const page = pageOf(ws, args);
   const action = String(args["action"]);
   const passive = action === "scroll" || action === "wait";
   if (!passive && !args["target"]) bad(`target is required for ${action}.`);
-  const after = ((page["after"] ?? []) as Row[]).find((a) => a["action"] === action && matchesWhen(a["target"] === undefined ? undefined : { target: a["target"] }, args));
+  const after = afterOf(page, action, args);
   if (typeof after?.["goto"] !== "string") return { ok: passive || Boolean(after), ...place(page) };
   const next = pageAt(ws, after["goto"]);
   sessionsOf(ws).set(String(args["session_id"]), next);

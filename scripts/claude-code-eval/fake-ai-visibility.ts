@@ -19,6 +19,7 @@ function positionOf(at: number, all: number[]): string {
 
 export function scoreAnswer(args: Row): Row {
   const text = String(args["answer_text"]);
+  if (!text.trim()) return { mentioned: null, cited: null, position: "no_answer", framing: "no_answer", framing_evidence: null, competitors_named: [], sources: [] };
   const at = (name: string): number => text.toLowerCase().indexOf(name.toLowerCase());
   const brand = Math.min(...list(args["brand_terms"]).map(at).filter((n) => n >= 0));
   const brandAt = Number.isFinite(brand) ? brand : -1;
