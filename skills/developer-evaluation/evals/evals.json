@@ -24,13 +24,13 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Confirms the audience from context rather than re-asking",
-        "Asks where candidates come from and about the incentive"
+        "States where candidates come from and the incentive as assumptions to confirm, or raises one answer decision for them, rather than asking and waiting"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Sessions are done. Synthesise the developer evaluation. Notes are attached.",
+      "prompt": "Sessions are done. Synthesise the developer evaluation for the new quickstart. Notes from the six sessions:\n\nS1 (backend lead): T1 done unaided, 4 min. T2 done unaided, 7 min. T3 failed at 8 min: \"I don't see where the signing secret lives.\" Hint 3 used on T3.\nS2 (backend engineer): T1 done unaided, 3 min. T2 done with hint 2, 11 min: \"Is the API key the same as the token in the sample?\" T3 failed at 8 min: \"Where do I get the secret to check this against?\"\nS3 (backend engineer): T1 done unaided, 6 min. T2 done with hint 2, 12 min: \"The sample uses a token, the dashboard says API key.\" T3 done with hint 1, 9 min.\nS4 (senior backend engineer): T1 done unaided, 4 min. T2 done unaided, 6 min. T3 done unaided, 5 min. Remark: \"I would want a dark mode for the dashboard.\"\nS5 (backend engineer): T1 done unaided, 5 min. T2 done with hint 2, 10 min: \"Which of these keys do I paste?\" T3 failed at 8 min: \"I can't find the signing secret anywhere in the quickstart.\"\nS6 (backend lead): T1 done unaided, 4 min. T2 done unaided, 8 min. T3 done with hint 2, 9 min.",
       "expected_output": "Should continue the existing evaluation artifact, score each task per session, cluster friction by cause, report findings only when two or more sessions hit them, keep one-session items as watch items, save a research entry and create tasks for actionable findings.",
       "assertions": [
         "Continues the existing evaluation artifact",

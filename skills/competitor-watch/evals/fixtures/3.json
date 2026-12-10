@@ -1,0 +1,167 @@
+{
+  "_note": "Every watched competitor was scanned within the last two days and the only changes found are cosmetic: a careers link, a docs typo and a footer link. None touches a pillar, differentiator, objection or proof point.",
+  "competitors": [
+    {
+      "id": "c_1",
+      "name": "Hookstack",
+      "homepageUrl": "https://hookstack.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://hookstack.example"
+        },
+        {
+          "surface": "changelog",
+          "url": "https://hookstack.example/changelog"
+        }
+      ],
+      "lastScanAt": "{{today-1d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Webhook tooling",
+      "pricing": "unchanged",
+      "latest": {
+        "capturedAt": "{{today-1d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "low",
+        "score": 6,
+        "changeCount": 1,
+        "changeSummary": "Footer: added a careers link",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "homepage",
+            "changed": true,
+            "note": "Footer: added a careers link",
+            "coverage": "full"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "surface": "homepage",
+          "field": "text",
+          "before": null,
+          "after": "Footer: added a careers link",
+          "capturedAt": "{{today-1d}}T06:00:00.000Z"
+        }
+      ],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-1d}}T06:00:00.000Z",
+          "score": 6
+        }
+      ]
+    },
+    {
+      "id": "c_3",
+      "name": "Pipewell",
+      "homepageUrl": "https://pipewell.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://pipewell.example"
+        },
+        {
+          "surface": "changelog",
+          "url": "https://pipewell.example/changelog"
+        }
+      ],
+      "lastScanAt": "{{today-1d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Webhook tooling",
+      "pricing": "unchanged",
+      "latest": {
+        "capturedAt": "{{today-1d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "low",
+        "score": 6,
+        "changeCount": 1,
+        "changeSummary": "Changelog: fixed a typo in the docs sidebar",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "changelog",
+            "changed": true,
+            "note": "Changelog: fixed a typo in the docs sidebar",
+            "coverage": "full"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "surface": "changelog",
+          "field": "text",
+          "before": null,
+          "after": "Changelog: fixed a typo in the docs sidebar",
+          "capturedAt": "{{today-1d}}T06:00:00.000Z"
+        }
+      ],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-1d}}T06:00:00.000Z",
+          "score": 6
+        }
+      ]
+    },
+    {
+      "id": "c_4",
+      "name": "Eventgate",
+      "homepageUrl": "https://eventgate.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://eventgate.example"
+        },
+        {
+          "surface": "changelog",
+          "url": "https://eventgate.example/changelog"
+        }
+      ],
+      "lastScanAt": "{{today-2d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Webhook tooling",
+      "pricing": "unchanged",
+      "latest": {
+        "capturedAt": "{{today-2d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "low",
+        "score": 6,
+        "changeCount": 1,
+        "changeSummary": "Homepage: moved the status link to the footer",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "homepage",
+            "changed": true,
+            "note": "Homepage: moved the status link to the footer",
+            "coverage": "full"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "surface": "homepage",
+          "field": "text",
+          "before": null,
+          "after": "Homepage: moved the status link to the footer",
+          "capturedAt": "{{today-2d}}T06:00:00.000Z"
+        }
+      ],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-2d}}T06:00:00.000Z",
+          "score": 6
+        }
+      ]
+    }
+  ]
+}

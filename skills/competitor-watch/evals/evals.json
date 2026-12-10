@@ -13,7 +13,7 @@
         "Holds changes below threshold 3 in a held back table with reasons",
         "Looks up the competitor-brief rubric and scores the brief against it",
         "Saves one artifact of type competitor_analysis",
-        "Ends with one yes_no decision per response, each with an owner, skill and date",
+        "Ends with one yes_no decision per response, each naming an owner, the skill and a date in its summary",
         "Calls mark_seen only after the artifact is saved"
       ],
       "files": []

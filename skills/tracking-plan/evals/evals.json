@@ -20,7 +20,7 @@
     },
     {
       "id": 2,
-      "prompt": "what should we track? we track like 80 events and nobody uses them",
+      "prompt": "what should we track? we track like 80 events and nobody uses them. A few from the export: signup_completed, page_viewed, button_clicked, sidebar_toggled, tooltip_hovered, scroll_depth_25, theme_changed, docs_search_submitted, cli_installed, pipeline_run_succeeded",
       "expected_output": "Should trigger on casual phrasing, start from questions rather than events, audit the live events, mark events that answer no question as retire candidates and ask the person for the activation definition if context lacks it.",
       "assertions": [
         "Triggers on casual phrasing",
@@ -38,7 +38,7 @@
         "Reads campaigns with list_campaigns",
         "Bases utm_campaign on Quiver campaign slugs",
         "Fixes utm_source and utm_medium to allowed lists",
-        "Stores first-touch UTMs on the user"
+        "Specifies first-touch UTMs stored on the user at signup, with the property names"
       ],
       "files": []
     },

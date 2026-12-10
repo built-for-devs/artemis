@@ -51,6 +51,12 @@ Load `references/method.md` for the section format, the state list and the track
 - **Score.** Against the rubric, routed by conventions section 6.
 - **Ends with.** One `yes_no` decision: "Approve this brief for `<page>` as ready to hand to design?", with the score, the biggest reason and the evidence link. `action: { "skill": "page-brief", "params": { "step": "approve", "artifact_id": <id> } }`. On a yes, the `decisions` skill or the agent calls `update_artifact_status` to the workspace's approved status and `complete_decision(id, <artifact url>)`. The skill does not contact the designer; the person shares the brief.
 
+## Before you finish
+
+1. The first line of the final message is `Using: page <path>; job <the job, from the site architecture when it states one>; audience <slug>.` Do not ask the person to confirm it.
+2. Open items are only the engineering constraints and the designer's format. Write each as `not provided` in the brief and list it under Questions for design. Raise at most one `answer` decision, and only for those two. Missing site copy, brand guidelines or asset inventory are not questions: copy is `missing`, assets are `unverified`, and the gaps become tasks, not requests to the person.
+3. The last action is the `yes_no` approval decision.
+
 ## Pitfalls
 
 - A brief that is the copy deck with section names added. The designer needs hierarchy, states and constraints too.
