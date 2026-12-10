@@ -8,7 +8,7 @@
       "assertions": [
         "Calls get_context before asking a question",
         "Quotes the reporter's words verbatim in the classification",
-        "Reads the product version and runtime from the session instead of asking",
+        "Does not ask for the product version or runtime: it runs version commands when the session has a shell, and otherwise writes 'not captured'",
         "Redacts sensitive values before saving the artifact",
         "Searches the tracker with the exact error text and again with the command and key nouns",
         "Checks Quiver tasks and feedback research entries for duplicates",

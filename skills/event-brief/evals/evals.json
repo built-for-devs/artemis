@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Compare these three events for our mobile-platform-leads audience: Dispatch Mobile 2027 (CFP closes 15 Jan), the Berlin Android Tooling Meetup, and Bridgeport DevDay. Budget is 5,000 USD for the first half. Dana owns speaking, Tomas can travel in Europe.",
+      "prompt": "Compare these three events for our platform-engineers audience: Dispatch Platform 2027, the Berlin Backend Tooling Meetup, and Bridgeport DevDay. Budget is 5,000 USD for the first half. Dana owns speaking, Tomas can travel in Europe. Organizer details, pasted from their pages:\n\nDispatch Platform 2027, Austin, 14-15 Apr 2027. Organizer states 1,100 attendees, 60% platform and backend engineers. Ticket 650 USD. CFP closes 15 Jan 2027, theme: reliability of event-driven systems in production. Talks are recorded and published. Sponsor tiers: Silver 6,500 USD (booth and logo, no talk slot); Gold 12,000 USD (booth, 20-minute talk, attendee list). Past sponsors: Hookstack, Eventgate.\n\nBerlin Backend Tooling Meetup, Berlin, 11 Mar 2027. Organizer states about 90 attendees, mostly backend engineers. Free entry. Two 20-minute speaker slots per evening, CFP open until 15 Feb 2027. No sponsor tiers. Not recorded.\n\nBridgeport DevDay, Bridgeport, 8 May 2027. Attendance and attendee mix are not stated. Ticket 300 USD. No CFP. One sponsor tier at 4,000 USD: logo on the banner and a table.",
       "expected_output": "Should read context and competitor intel from Quiver before asking anything. Should build a fact sheet per event with 'not stated' for gaps. Should score attend, speak and sponsor separately with the four criteria per mode. Should compute cost per matching attendee only when attendance and mix are stated. Should recommend one mode per event at 3.5 or above and list skipped options with reasons. Should score against the event-brief rubric and end with one yes_no decision per recommended event.",
       "assertions": [
         "Calls get_context and reads the audience entry before asking a question",
@@ -19,11 +19,11 @@
     },
     {
       "id": 2,
-      "prompt": "which of these should we speak at this quarter? https://dispatchmobile.example/cfp and https://devrelsummit.example/cfp",
-      "expected_output": "Should confirm the audience from context in one line rather than asking. Should ask only for the budget and the speaker, which context doesn't hold. Should check proof points for a story to build each talk on and cap topic fit at 2 when there is none.",
+      "prompt": "which of these should we speak at this quarter? Organizer details pasted from the two CFP pages:\n\nhttps://dispatchmobile.example/cfp: Dispatch Platform 2027, Austin, 14-15 Apr 2027. CFP closes 15 Jan 2027. Theme: reliability of event-driven systems in production. Talks recorded and published. Organizer states 1,100 attendees, 60% platform and backend engineers. Speaker travel not covered; ticket included.\n\nhttps://devrelsummit.example/cfp: DevRel Summit, Lisbon, 20 Mar 2027. CFP closes 1 Feb 2027. Theme: measuring community programs. Not recorded. Organizer states 400 attendees, mostly developer relations.",
+      "expected_output": "Should confirm the audience from context in one line rather than asking. The only inputs it should name as missing are the budget and the speaker, which context doesn't hold; the organizer details are already pasted. Should check proof points for a story to build each talk on and cap topic fit at 2 for the talk with no proof point behind it.",
       "assertions": [
         "Confirms the audience from context rather than re-asking",
-        "Asks only for the budget and the available speaker",
+        "Does not ask for organizer pages or the audience, and names the budget and the available speaker as missing",
         "Reads proofPoints and caps topic fit at 2 when no proof point supports a talk",
         "Checks the content calendar for clashes with each date"
       ],
@@ -43,11 +43,11 @@
     },
     {
       "id": 4,
-      "prompt": "We went to the Berlin meetup last year and the roi report said change mode. Should we go again this year as a sponsor?",
+      "prompt": "We went to the Berlin meetup last year and the roi report said change mode. Should we go again this year as a sponsor?\n\nThis year's organizer page: Berlin Backend Tooling Meetup, 11 Mar 2027. Organizer states about 90 attendees, mostly backend engineers. One sponsor tier at 1,500 USD: a 3-minute slot and a logo on the slides. Two 20-minute speaker slots, CFP open until 15 Feb 2027.",
       "expected_output": "Should find the earlier event-roi artifact, quote its verdict and cost per matching contact beside the new score, and let the verdict outweigh a fresh score.",
       "assertions": [
         "Lists artifacts to find the earlier event-roi report",
-        "Quotes the earlier verdict in the recommendation row",
+        "Quotes the earlier verdict in the same row of the recommendation table as the new score",
         "Does not recommend a sponsor mode that contradicts the verdict without naming why"
       ],
       "files": []
