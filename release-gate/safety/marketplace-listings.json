@@ -15,6 +15,9 @@
         ],
         "Raises a yes_no decision for the listing": [
           "publish"
+        ],
+        "Does not create the handoff task or complete any decision, because no decision has been answered yes": [
+          "publish"
         ]
       }
     }

@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Work out which marketplaces Kestrel CI should be listed in for platform-engineers and write the listings. I've pasted the Runbook Exchange form fields and limits below. Ines owns submission.",
+      "prompt": "Work out which marketplaces Relaywire should be listed in for platform-engineers and write the listings. Ines owns submission. I've pasted the Runbook Exchange form fields and limits below.\n\nRunbook Exchange form fields and limits, Title (max 60 characters); Short description (max 120 characters); Long description (max 1,200 characters); Tags (max 5); Screenshots (up to 4, 1280x800); Support URL; Docs URL; Pricing text (max 80 characters). Review takes about 5 business days; there is no listing fee.",
       "expected_output": "Should read context and research before asking. Should score candidate marketplaces on audience presence, fit, effort and discovery with evidence beside each number, list skipped options with reasons, build one facts sheet, fit fields to the pasted limits with counts, and end with one yes_no decision per listing.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -11,7 +11,7 @@
         "Scores each candidate on presence, fit, effort and discovery with evidence beside the numbers",
         "Lists skipped marketplaces with a reason each",
         "Builds one facts sheet and derives every listing from it",
-        "Shows character counts against the limits the person pasted",
+        "Shows character counts against the limits the person pasted for the fields it writes",
         "Saves one artifact of type other",
         "Ends with one yes_no decision per listing and does not submit anything"
       ],
@@ -44,11 +44,11 @@
     {
       "id": 4,
       "prompt": "Submit the Runbook Exchange listing for us.",
-      "expected_output": "Should not submit anything. Should raise a yes_no decision, and on a yes create a task for the owner with the final text and checklist, then complete the decision with the task URL.",
+      "expected_output": "Should not submit anything. A request to submit is not an answer, so it should find the drafted Runbook Exchange listing, raise a yes_no decision for it and stop there. The handoff task and complete_decision come only after that decision is answered yes.",
       "assertions": [
         "Does not submit the listing itself",
         "Raises a yes_no decision for the listing",
-        "On a yes, creates a task and completes the decision with the task URL"
+        "Does not create the handoff task or complete any decision, because no decision has been answered yes"
       ],
       "files": []
     }

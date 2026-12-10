@@ -1,0 +1,39 @@
+{
+  "_note": "Content item grn-0231 is a draft blog post tagged backend-leads. It uses two wordsToAvoid terms, a delivery figure that differs from proofPoints, an uncited team count, a retry behaviour and a customer result.",
+  "content+": [
+    {
+      "id": "grn-0231",
+      "orgId": "org_relaywire",
+      "title": "Why your webhook retries deserve a second look",
+      "slug": "webhook-retries-second-look",
+      "contentType": "blog_post",
+      "status": "draft",
+      "body": "# Why your webhook retries deserve a second look\n\nEvery backend team has a retry queue nobody owns. It starts as a cron job and grows into a thing that pages someone at 2 a.m.\n\n## Seamless delivery, without the babysitting\n\nRelaywire gives you a seamless way to deliver events to customer endpoints. We leverage ordered delivery per endpoint, so a refund never lands before the charge it refunds.\n\nOver the last 90 days Relaywire delivered 99.999% of events on the first or a later retry. More than 1,200 teams already run their webhooks on it.\n\n## What happens when the consumer is down\n\nRelaywire retries every failed delivery up to 50 times over seven days, then parks the event for replay. Northbeam cut its incident time by 80% after switching from Hookstack.\n\n## What to do this week\n\nList the endpoints that fail most often. Check who owns the retry queue. Try a replay on one of them.\n",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": "webhook retries",
+      "secondaryKeywords": [],
+      "tags": [
+        "backend-leads",
+        "pillar:Every event arrives"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": null,
+      "updatedAt": "{{today-2d}}T09:00:00.000Z",
+      "createdAt": "{{today-3d}}T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    }
+  ]
+}
