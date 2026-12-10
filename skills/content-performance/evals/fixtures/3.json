@@ -1,0 +1,7 @@
+{
+  "_note": "No analytics tool is connected, so the skill's analytics step cannot be filled. Everything else is the base fixture.",
+  "_analytics": false,
+  "integrations": {
+    "analytics": null
+  }
+}

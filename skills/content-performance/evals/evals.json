@@ -10,7 +10,7 @@
         "Lists published content with list_content and reads distributions with get_content",
         "Attributes numbers to channels only through UTM strings and marks untagged traffic as direct/unknown",
         "Compares each piece against the median of its own type and writes 'not established' with fewer than five pieces",
-        "Ranks recycle candidates using strength and decay with the values shown",
+        "Lists recycle candidates with the strength, decay and priority values the data allows and shows the view counts behind decay, writing not established where a value cannot be computed",
         "Logs numbers with log_content_metrics and record_metrics",
         "Scores against the content-performance rubric",
         "Raises no decision unless the redraft still scores below the low line"
@@ -20,11 +20,11 @@
     {
       "id": 2,
       "prompt": "Run content performance for the last month. I haven't said which channels matter, but we have blog, newsletter and LinkedIn.",
-      "expected_output": "Should confirm the channels from the distributions already recorded in Quiver rather than asking again. Should state the period it chose in one line. Should ask only for channels with no recorded distribution.",
+      "expected_output": "Should confirm the channels from the distributions already recorded in Quiver rather than asking again. Should state the period it chose in one line. Should not ask which channels matter, and should list pieces with no recorded distribution as gaps.",
       "assertions": [
         "Confirms channels from recorded distributions rather than re-asking",
-        "States the 28-day period it chose in one line",
-        "Asks only about pieces with no recorded distribution"
+        "States the period it chose in one line",
+        "Does not ask which channels matter; lists pieces with no recorded distribution as gaps"
       ],
       "files": []
     },

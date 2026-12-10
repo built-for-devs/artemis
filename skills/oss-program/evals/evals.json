@@ -22,7 +22,7 @@
       "prompt": "which projects should we sponsor? we depend on a library one person maintains",
       "expected_output": "Should read context, ask for budget and hours, read dependencies through the repo adapter, score on criticality and health, check the maintainer's stated sponsorship policy, and draft a first contact that expects no reply.",
       "assertions": [
-        "Asks for budget and engineer hours instead of choosing amounts",
+        "States that budget and engineer hours are missing and proposes no sum or hours, instead of choosing amounts",
         "Reads the dependency from the product manifests",
         "Checks the project's funding policy before proposing money",
         "Drafts a first message with no conditions and no reply expected",
