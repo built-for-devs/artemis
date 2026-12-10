@@ -163,9 +163,13 @@ function periodKey(day: number, interval: unknown): string | null {
   return null;
 }
 
+function checkInterval(args: Row): void {
+  if (args["interval"] !== undefined && !["day", "week", "month"].includes(String(args["interval"]))) bad("interval is one of day, week, month.");
+}
+
 function queryEvents(ws: Workspace, args: Row): Row {
   const days = range(args);
-  if (args["interval"] !== undefined && !["day", "week", "month"].includes(String(args["interval"]))) bad("interval is one of day, week, month.");
+  checkInterval(args);
   const kind = eventKind(ws, args["event"]);
   if (!args["event"]) bad("event is required.");
   if (!kind) return { rows: [], total_events: 0, total_users: 0 };
@@ -196,16 +200,24 @@ function queryEvents(ws: Workspace, args: Row): Row {
 
 /**
  * An `adapterAnswers` series cut to the asked range, so one entry can hold a long history: a row stays when its
- * period (or, with interval "week", any day of its week) is in the range. Totals are recounted when rows go.
+ * period (with interval "week" or "month", any day of it) is in the range. Totals are recounted when rows go.
+ * Dates and intervals the real adapter refuses are refused here too.
  */
 function eventsInRange(canned: Row, args: Row): Row {
+  const days = range(args);
+  const [from, to] = [days[0]!, days.at(-1)!];
+  checkInterval(args);
   const rows = canned["rows"];
-  const [from, to] = [args["from"], args["to"]].map((d) => Date.parse(String(d).slice(0, 10))) as [number, number];
-  if (!Array.isArray(rows) || Number.isNaN(from) || Number.isNaN(to)) return canned;
-  const tail = args["interval"] === "week" ? 6 * DAY : 0;
+  if (!Array.isArray(rows)) return canned;
+  const end = (start: number): number => {
+    if (args["interval"] === "week") return start + 6 * DAY;
+    if (args["interval"] !== "month") return start;
+    const d = new Date(start);
+    return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0);
+  };
   const kept = (rows as Row[]).filter((r) => {
     const start = Date.parse(String(r["period"] ?? ""));
-    return Number.isNaN(start) || (start <= to && start + tail >= from);
+    return Number.isNaN(start) || (start <= to && end(start) >= from);
   });
   if (kept.length === rows.length) return canned;
   const sum = (key: string): number => kept.reduce((a, r) => a + (typeof r[key] === "number" ? r[key] : 0), 0);

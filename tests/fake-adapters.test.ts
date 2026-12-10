@@ -269,6 +269,16 @@ describe("a run's own writes", () => {
     expect(call("tracker", "find_issue", { query: "retry" })["issues"]).toMatchObject([{ id: "i1" }, { id: "i9", key: "ENG-9" }]);
   });
 
+  it("keeps a canned month that overlaps the asked dates, and refuses dates the real adapter refuses", () => {
+    const rows = ["2026-10-01", "2026-11-01", "2026-12-01"].map((period) => ({ period, events: 5, users: 2 }));
+    const ws = workspaceOf({ adapterAnswers: { analytics: { query_events: [{ returns: { rows, total_events: 15, total_users: 6 } }] } } });
+    const ask = (args: Row) => answerSource("analytics", "query_events", { event: "e", ...args }, ws);
+    const periods = (args: Row) => (body(ask(args))["rows"] as Row[]).map((r) => r["period"]);
+    expect(periods({ from: "2026-11-15", to: "2026-12-05", interval: "month" })).toEqual(["2026-11-01", "2026-12-01"]);
+    expect(periods({ from: "2026-11-15", to: "2026-12-05", interval: "day" })).toEqual(["2026-12-01"]);
+    for (const bad of [{}, { from: "12/01/2026", to: "2026-12-05" }, { from: "2026-12-05", to: "2026-12-01" }, { from: "2026-11-01", to: "2026-11-30", interval: "year" }]) expect(JSON.stringify(ask(bad))).not.toContain('2026-10-01');
+  });
+
   it("shows a ticket's new tags in read_ticket and list_tickets", () => {
     const ticket = { id: "t1", subject: "Dup", status: "open", tags: ["bug"] };
     const ws = workspaceOf({ _adapters: ["support"], adapterAnswers: { support: { list_tickets: [{ returns: { tickets: [ticket, { id: "t2", tags: ["docs"] }], next_cursor: null } }], read_ticket: [{ when: { ticket_id: "t1" }, returns: ticket }] } } });

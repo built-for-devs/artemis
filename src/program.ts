@@ -22,7 +22,7 @@ import { prepareRelease } from "./release/prepare.ts";
 import { RUNS } from "./release/judge.ts";
 import { assertBuilt, runningDist } from "./release/build.ts";
 import { withRunLock } from "./release/lock.ts";
-import { fileJournal } from "./release/journal.ts";
+import { checkedJournal, fileJournal } from "./release/journal.ts";
 import { DEFAULT_SEALED_SAMPLE, loadSealedCases, MIN_SEALED_SAMPLE, sealedManifest } from "./release/sealed.ts";
 import { childEnv } from "../scripts/claude-code-eval/claude-cli.ts";
 import { listSkills, resolvePluginPaths } from "./skills/loader.ts";
@@ -270,7 +270,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
         const harness = await makeHarness(name, defaultFixtures, undefined, false, root, concurrency);
         const prints = fingerprinter()(prepared.plan.head);
         if (!(await ask("Run these evals? [y/N] "))) return;
-        const ok = await withRunLock(git.sharedDir(), () => runsOnly({ ...what, head: prepared.plan.head, harness, harnessName: name, out, journal: fileJournal(git.sharedDir()), configuredModels: { ...RELEASE_MODELS }, ...claudeVersion, ...(prints.ok ? { fingerprints: prints.skills } : {}) }));
+        const ok = await withRunLock(git.sharedDir(), () => runsOnly({ ...what, head: prepared.plan.head, harness, harnessName: name, out, journal: checkedJournal(fileJournal(git.sharedDir()), () => assertBuilt(dist, git, prepared.plan.head)), configuredModels: { ...RELEASE_MODELS }, ...claudeVersion, ...(prints.ok ? { fingerprints: prints.skills } : {}) }));
         process.exitCode = ok ? 0 : 1;
         return;
       }
@@ -282,7 +282,7 @@ export function buildProgram(deps: ProgramDeps = {}): Command {
       if (!(await ask("Run this release? [y/N] "))) return;
       const record = await withRunLock(git.sharedDir(), () => release({
         git, head: prepared.plan.head, harness, harnessName: name, skills: prepared.skills, scope: prepared.scope, sealed: sealed!, k, recordsDir, out,
-        journal: fileJournal(git.sharedDir()),
+        journal: checkedJournal(fileJournal(git.sharedDir()), () => assertBuilt(dist, git, prepared.plan.head)),
         ...(prepared.base ? { base: prepared.base } : {}), ...(prepared.changedScope ? { changedScope: prepared.changedScope } : {}), ...(prepared.sealedRun ? { sealedRun: prepared.sealedRun, sealedSample: sample } : {}), ...(opts.force ? { force: true } : {}),
         ...(prepared.fingerprints ? { fingerprints: prepared.fingerprints } : {}), ...(prepared.probe ? { probe: prepared.probe } : {}),
         configuredModels: { ...RELEASE_MODELS },

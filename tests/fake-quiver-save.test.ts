@@ -34,6 +34,18 @@ describe("ids of new rows", () => {
   });
 });
 
+describe("ids of new nested rows", () => {
+  it("never reuses a seeded comment's id", async () => {
+    const ws = loadFixtureWorkspace(FIXTURE_WORKSPACE);
+    const decision = { id: "dec_x", type: "yes_no", question: "Ok?", status: "pending", comments: [{ id: "cmt_1", body: "Seeded" }] };
+    const f = new FakeQuiver({ ...ws, decisions: [decision] } as unknown as ConstructorParameters<typeof FakeQuiver>[0]);
+    await call(f, "comment_decision", { id: "dec_x", body: "New" });
+    const ids = ((await call(f, "get_decision", { id: "dec_x" })).comments as { id: string }[]).map((c) => c.id);
+    expect(ids).toHaveLength(2);
+    expect(new Set(ids).size).toBe(2);
+  });
+});
+
 describe("save_artifact as Quiver Hosted does it", () => {
   it("lists output_type, audience, score and score_notes", () => {
     const tool = fake().listTools().find((t) => t.name === "save_artifact")!;

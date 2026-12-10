@@ -113,6 +113,17 @@ export function fileJournal(dir: string): Journal {
   );
 }
 
+/** A journal that runs `check` before it saves, so nothing is saved once the check throws. */
+export function checkedJournal(journal: Journal, check: () => void): Journal {
+  return {
+    ...journal,
+    put: (key, saved) => {
+      check();
+      journal.put(key, saved);
+    },
+  };
+}
+
 /** A journal of one run only, for a release that neither reads nor saves passes. */
 export function memoryJournal(): Journal {
   let all = "";

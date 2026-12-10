@@ -113,6 +113,10 @@ function checkAnswer(d: FakeDecision, raw: Row): Row {
   return choice === "text" && text ? { choice, text, ...(note ? { note } : {}) } : fail('Answer an answer decision with choice "text" and the reply as text.');
 }
 
+/** Every `id` in a value, however deep, so a nested row's id (a decision's comment) counts too. */
+const idsIn = (value: unknown): string[] =>
+  Array.isArray(value) ? value.flatMap(idsIn) : value !== null && typeof value === "object" ? Object.entries(value).flatMap(([k, v]) => (k === "id" && typeof v === "string" ? [v] : idsIn(v))) : [];
+
 export class FakeQuiver {
   ws: Workspace;
   readonly runs: FakeRun[];
@@ -137,7 +141,7 @@ export class FakeQuiver {
   constructor(ws: Workspace, opts: FakeQuiverOptions = {}) {
     const given = structuredClone({ ...emptyLists(), ...ws });
     this.ws = { ...given, rubrics: given.rubrics.map(normalizeRubric) };
-    this.seededIds = new Set(Object.values(given).flatMap((rows) => (Array.isArray(rows) ? rows.map((r: unknown) => String((r as Row | null)?.["id"] ?? "")) : [])));
+    this.seededIds = new Set(idsIn(given));
     this.runs = this.ws.runs as unknown as FakeRun[];
     this.decisions = this.ws.decisions as unknown as FakeDecision[];
     this.metrics = this.ws.metrics;

@@ -388,7 +388,9 @@ async function attempt(skill: string, c: EvalCase, opts: Options, prep: Prepared
       results = await gradeWithRetries(skill, opts, input, (n) => (gradeRetries = n));
     } catch (err) {
       const ownFailure = run.timedOut || subtype !== "success" || stream.result["is_error"] === true;
-      if (!ownFailure || err instanceof TreeChangedError) throw err;
+      // A bug in this code is no grader failure, so it must not be saved as the skill's.
+      const bug = err instanceof TypeError || err instanceof ReferenceError || err instanceof RangeError;
+      if (!ownFailure || bug || err instanceof TreeChangedError) throw err;
       // The run itself failed, which is a result: without a grade it stands as a failure, so a
       // grader that fails cannot get it a second try. A plan limit still stops everything else.
       if (isUsageLimit(err)) opts.limiter?.stop(err);

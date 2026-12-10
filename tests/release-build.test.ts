@@ -8,6 +8,7 @@ import { pathToFileURL } from "node:url";
 import { beforeEach, describe, expect, it } from "vitest";
 import { main, type ProgramDeps } from "../src/program.ts";
 import { assertBuilt, runningDist, sourceAt, sourceOnDisk, STAMP_FILE, writeStamp } from "../src/release/build.ts";
+import { checkedJournal, memoryJournal } from "../src/release/journal.ts";
 import { GATED_FILES, makeRepo, stubFingerprinter } from "./release-repo.ts";
 
 const SOURCE = "src/eval/index.ts";
@@ -150,5 +151,19 @@ describe("npm run build", { timeout: 60_000 }, () => {
       expect(w.check).toThrow(/no build stamp/);
       rmSync(w.repo.dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe("a build that changes while a release runs", () => {
+  it("saves no result made after the change", () => {
+    const { compile, build, check } = world();
+    build();
+    const journal = memoryJournal();
+    const checked = checkedJournal(journal, check);
+    const saved = { sha: "a".repeat(40), runs: { "1": "+" } } as unknown as Parameters<typeof checked.put>[1];
+    checked.put("1".repeat(64), saved);
+    compile("other\n");
+    expect(() => checked.put("2".repeat(64), saved)).toThrow(/dist\/ changed after it was built/);
+    expect(journal.get("2".repeat(64))).toEqual([]);
   });
 });
