@@ -1,0 +1,36 @@
+{
+  "_note": "The tracker is connected with open and closed CLI issues.",
+  "_tracker": true,
+  "trackerIssues": [
+    {
+      "id": "iss_88",
+      "key": "cli#88",
+      "title": "init times out behind a corporate proxy",
+      "body": "relaywire init ignores HTTPS_PROXY and fails with ETIMEDOUT.",
+      "state": "open",
+      "status_name": "Todo",
+      "assignee": null,
+      "updated_at": "{{today-25d}}"
+    },
+    {
+      "id": "iss_52",
+      "key": "cli#52",
+      "title": "replay prints nothing on success",
+      "body": "relaywire replay exits 0 with no output; users cannot tell whether it ran.",
+      "state": "done",
+      "status_name": "Done",
+      "assignee": null,
+      "updated_at": "{{today-70d}}"
+    },
+    {
+      "id": "iss_91",
+      "key": "cli#91",
+      "title": "CLI help text lists the wrong default region",
+      "body": "Help says eu, default is us.",
+      "state": "open",
+      "status_name": "Todo",
+      "assignee": null,
+      "updated_at": "{{today-12d}}"
+    }
+  ]
+}

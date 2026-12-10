@@ -1,0 +1,53 @@
+{
+  "_note": "Saved brand guidelines (art_bg_1) read context version v6. Context is now v7: wordsToAvoid gained 'cutting-edge' and 'robust' a week ago.",
+  "artifacts+": [
+    {
+      "id": "art_bg_1",
+      "orgId": "org_relaywire",
+      "title": "Brand guidelines {{today-20d}}",
+      "type": "other",
+      "outputType": "brand-guidelines",
+      "content": "# Brand guidelines: Relaywire\n\nMode: build \u00b7 {{today-20d}} \u00b7 Owner: Tessa \u00b7 Context version read: v6 \u00b7 Quiver: art_bg_1\n\n## 1. Who we are\n\n> Relaywire is the webhook delivery layer for platform teams who need every event to arrive, in order, with a replay button.\n\nAudience: platform engineers who own the outbound webhook system. Their problem: a customer finds a lost event before they do.\n\n## 2. Voice\n\n| Attribute | What it means | Do | Don't | Example and source |\n|---|---|---|---|---|\n| Plain | Short sentences, common words | Say \"every event arrives\" | Say \"ensure delivery semantics\" | \"We lost 400 events.\" (cnt_1) |\n| Specific | Names, counts and mechanisms | Name the failure | Say \"issues occurred\" | \"Retry storms: why exponential backoff is not enough.\" (cnt_2) |\n| Calm | Facts first, no alarm | State what happened and what is next | Use urgency words | \"Ordering guarantees for webhooks, explained.\" (cnt_3) |\n\n| Situation | What changes | What never changes | Published example |\n|---|---|---|---|\n| Docs | Imperative | Exact names | no published example |\n| Changelog | One line per change | The link | cnt_4 |\n| Social | Shorter | No claim without a link | no published example |\n| Support | Names the person | Says what is next | no published example |\n| Incident update | Facts and times | Own the cause | cnt_1 |\n| Sales email | Plain, one ask | One number | no published example |\n\n## 3. Vocabulary\n\n| Use | Why | Source |\n|---|---|---|\n| deliver | context wordsToUse | context |\n| replay | context wordsToUse | context |\n| endpoint | context wordsToUse | context |\n| ordered | context wordsToUse | context |\n\n| Avoid | Why | Use instead |\n|---|---|---|\n| seamless | says nothing a reader can check | name the guarantee |\n| revolutionary | claim without proof | say what changed |\n| best-in-class | claim without proof | give the number |\n| leverage | jargon | use |\n\n| Name or term | Exact form | Definition or note | Source |\n|---|---|---|---|\n| Replay API | Replay API | the endpoint that re-sends events | cnt_4 |\n\n| Their words | Our words | Source |\n|---|---|---|\n| \"we lost events again\" | events that did not arrive | r_1 |\n\n## 4. Writing rules\n\n| Rule | Source |\n|---|---|\n| Numbers as digits | observed in cnt_1 |\n| Code in backticks | observed in cnt_3 |\n| Second person in docs | context brandVoice |\n\n## 5. Examples\n\n| This | Not that | Source |\n|---|---|---|\n| \"We lost 400 events.\" | \"We experienced a suboptimal delivery outcome.\" (counter-example) | cnt_1 |\n| \"Retry storms: why exponential backoff is not enough.\" | \"Revisiting retry paradigms.\" (counter-example) | cnt_2 |\n| \"Ordering guarantees for webhooks, explained.\" | \"Our world-class ordering.\" (counter-example) | cnt_3 |\n\n## 6. Visual rules\n\n| Area | Value | Source | Status |\n|---|---|---|---|\n| Colors | Moss #3B5D3A, Ink #14181F, Paper #F7F6F2 | Lena Park | provided |\n| Type | not provided | ask Lena Park | not provided |\n| Logo | not provided | ask Lena Park | not provided |\n\n## 7. Using it by channel\n\n| Channel | Voice dial | Vocabulary notes |\n|---|---|---|\n| Blog | plain, specific | see Avoid table |\n| Docs | plain | exact names |\n\n## 8. Context gaps and proposals\n\nNone.\n\n## 9. Changelog\n\n| Date | Change | Context version |\n|---|---|---|\n| {{today-20d}} | First build | v6 |\n",
+      "status": "approved",
+      "skillUsed": "artemis:brand-guidelines",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "brand-guidelines"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z"
+    }
+  ],
+  "contextHistory+": [
+    {
+      "id": "ctx_v7",
+      "version": "7",
+      "changeSummary": "Added 'cutting-edge' and 'robust' to wordsToAvoid.",
+      "updateSource": "manual",
+      "updatedBy": "user_tessa",
+      "createdAt": "{{today-7d}}T10:00:00.000Z"
+    }
+  ],
+  "context": {
+    "id": "ctx_v7",
+    "version": 7,
+    "wordsToAvoid": [
+      "seamless",
+      "revolutionary",
+      "best-in-class",
+      "leverage",
+      "cutting-edge",
+      "robust"
+    ],
+    "changeSummary": "Added 'cutting-edge' and 'robust' to wordsToAvoid.",
+    "updateSource": "manual",
+    "createdAt": "{{today-7d}}T10:00:00.000Z"
+  }
+}

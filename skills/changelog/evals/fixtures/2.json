@@ -1,0 +1,143 @@
+{
+  "_note": "The repo is connected through repo. CHANGELOG.md has 3.7.2 as its newest entry; there is no newer tag.",
+  "_adapters": [
+    "repo"
+  ],
+  "content+": [
+    {
+      "id": "chg_1",
+      "orgId": "org_relaywire",
+      "title": "Parchly 3.7.2",
+      "slug": "chg_1",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "### Fixed\n\n- Fixed `client.entries.list()` returning a duplicate entry at page boundaries. (#401)",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "artemis",
+        "changelog",
+        "frontend-engineers"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    },
+    {
+      "id": "chg_2",
+      "orgId": "org_relaywire",
+      "title": "Parchly 3.7.1",
+      "slug": "chg_2",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "### Fixed\n\n- Fixed `parchly export` exiting 0 when the output path was not writable. (#392)",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "artemis",
+        "changelog",
+        "frontend-engineers"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "2026-10-06T09:00:00.000Z",
+      "updatedAt": "2026-10-06T09:00:00.000Z",
+      "createdAt": "2026-10-06T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    },
+    {
+      "id": "chg_3",
+      "orgId": "org_relaywire",
+      "title": "Parchly 3.7.0",
+      "slug": "chg_3",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "### Added\n\n- Added `--dry-run` to `parchly publish`. (#380)",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "artemis",
+        "changelog",
+        "frontend-engineers"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "2026-09-22T09:00:00.000Z",
+      "updatedAt": "2026-09-22T09:00:00.000Z",
+      "createdAt": "2026-09-22T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    }
+  ],
+  "repoFiles": {
+    "CHANGELOG.md": "# Changelog\n\n## [3.7.2] - 2026-10-20\n\n### Fixed\n\n- Fixed `client.entries.list()` returning a duplicate entry at page boundaries. ([#401](https://github.com/parchly-example/parchly/pull/401))\n\n## [3.7.1] - 2026-10-06\n\n### Fixed\n\n- Fixed `parchly export` exiting 0 when the output path was not writable. ([#392](https://github.com/parchly-example/parchly/pull/392))\n\n## [3.7.0] - 2026-09-22\n\n### Added\n\n- Added `--dry-run` to `parchly publish`. ([#380](https://github.com/parchly-example/parchly/pull/380))\n\n[3.7.2]: https://github.com/parchly-example/parchly/compare/3.7.1..3.7.2\n[3.7.1]: https://github.com/parchly-example/parchly/compare/3.7.0..3.7.1\n[3.7.0]: https://github.com/parchly-example/parchly/compare/3.6.0..3.7.0\n"
+  },
+  "adapterAnswers": {
+    "repo": {
+      "diff": [
+        {
+          "returns": {
+            "url": "https://github.com/parchly-example/parchly/compare/3.7.2..main",
+            "files": [
+              {
+                "path": "src/cli/export.ts",
+                "status": "modified",
+                "additions": 18,
+                "deletions": 2,
+                "patch": "@@ -41,6 +41,14 @@ export function exportCommand(opts) {\n+  if (opts.format === 'json') {\n+    return writeJson(opts.out, entries)\n+  }\n   return writeCsv(opts.out, entries)\n"
+              },
+              {
+                "path": "src/client/entries.ts",
+                "status": "modified",
+                "additions": 9,
+                "deletions": 7,
+                "patch": "@@ -12,9 +12,9 @@ export async function list(params) {\n-  const { limit = 50 } = params\n+  const { limit = 25 } = params\n"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
