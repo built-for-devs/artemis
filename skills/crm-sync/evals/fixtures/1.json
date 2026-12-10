@@ -1,0 +1,284 @@
+{
+  "_note": "The CRM is mapped with auto_sync off and the tracking plan exists. Yesterday five people signed up, one of them with an unmapped source (reddit), one on a free-mail address and one whose email matches two CRM records; one existing contact verified an endpoint. Analytics answers per person through the email breakdown. No CRM sync has run before.",
+  "_crm": true,
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {
+        "contact_object": "people",
+        "company_object": "companies",
+        "contact_fields.email": "email_addresses",
+        "contact_fields.stage": "lifecycle_stage",
+        "contact_fields.source": "lead_source",
+        "contact_fields.first_campaign": "first_campaign",
+        "contact_fields.signup_date": "signup_date",
+        "contact_fields.activated_date": "activated_date",
+        "contact_fields.last_active_date": "last_active_date",
+        "contact_fields.usage_28d": "usage_28d",
+        "contact_fields.account_id": "account_id",
+        "company_fields.domain": "domains",
+        "stage.order": "signed_up, activated, adopted, expanding, quiet",
+        "source_values": "google=Organic search; newsletter=Newsletter; linkedin=LinkedIn",
+        "auto_sync": "false"
+      }
+    }
+  },
+  "artifacts+": [
+    {
+      "id": "art_tp_1",
+      "orgId": "org_relaywire",
+      "title": "Tracking plan: Relaywire developer journey",
+      "type": "other",
+      "outputType": "tracking-plan",
+      "content": "# Tracking plan: Relaywire developer journey\n\nAudience: platform-engineers \u00b7 Owner: Maya Ostrowski\n\n## Events\n\n| Stage | Event | Rule |\n|---|---|---|\n| Signup | user_signed_up | Account created |\n| First Value | first_endpoint_verified | A signed test event is delivered and acknowledged |\n| Adoption | endpoint_delivery_days | Deliveries on 3 or more days in days 8 to 14 |\n| Expansion | teammate_added | A second member joins the account |\n\n## Identity\n\nEmail is the person key; `account_id` is the product account.\n\n## Quiet window\n\n21 days without any event.\n",
+      "status": "approved",
+      "skillUsed": "artemis:tracking-plan",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "tracking-plan",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-40d}}T10:00:00.000Z",
+      "updatedAt": "{{today-40d}}T10:00:00.000Z"
+    }
+  ],
+  "crmRecords": [
+    {
+      "id": "rec_b1",
+      "kind": "contact",
+      "email": "ben@googleco.example",
+      "domain": "googleco.example",
+      "name": "Ben",
+      "stage": "signed_up",
+      "attributes": {
+        "source": "Organic search"
+      }
+    },
+    {
+      "id": "rec_o1",
+      "kind": "contact",
+      "email": "old@acme.example",
+      "domain": "acme.example",
+      "name": "Old",
+      "stage": "activated",
+      "attributes": {
+        "source": "Newsletter"
+      }
+    },
+    {
+      "id": "rec_d1",
+      "kind": "contact",
+      "email": "dup@vendor.example",
+      "domain": "vendor.example",
+      "name": "Dup A",
+      "stage": "signed_up",
+      "attributes": {}
+    },
+    {
+      "id": "rec_d2",
+      "kind": "contact",
+      "email": "dup@vendor.example",
+      "domain": "vendor.example",
+      "name": "Dup B",
+      "stage": "signed_up",
+      "attributes": {}
+    }
+  ],
+  "adapterAnswers": {
+    "analytics": {
+      "query_events": [
+        {
+          "when": {
+            "event": "user_signed_up",
+            "breakdown": "email",
+            "filters": "newsletter"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "ava@newsletterco.example",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 1,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "user_signed_up",
+            "breakdown": "email",
+            "filters": "google"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "ben@googleco.example",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 1,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "user_signed_up",
+            "breakdown": "email",
+            "filters": "reddit"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "cy@redditco.example",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 1,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "user_signed_up",
+            "breakdown": "email",
+            "filters": "direct"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "dee@gmail.com",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "dup@vendor.example",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 2,
+            "total_users": 2
+          }
+        },
+        {
+          "when": {
+            "event": "user_signed_up",
+            "breakdown": "email"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "ava@newsletterco.example",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "ben@googleco.example",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "cy@redditco.example",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "dee@gmail.com",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "dup@vendor.example",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 5,
+            "total_users": 5
+          }
+        },
+        {
+          "when": {
+            "event": "first_endpoint_verified",
+            "breakdown": "email"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "ben@googleco.example",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 1,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "endpoint_delivery_days",
+            "breakdown": "email"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "ben@googleco.example",
+                "events": 3,
+                "users": 1
+              },
+              {
+                "period": "{{today-1d}}",
+                "breakdown": "old@acme.example",
+                "events": 3,
+                "users": 1
+              }
+            ],
+            "total_events": 6,
+            "total_users": 2
+          }
+        },
+        {
+          "when": {
+            "event": "teammate_added",
+            "breakdown": "email"
+          },
+          "returns": {
+            "rows": [],
+            "total_events": 0,
+            "total_users": 0
+          }
+        },
+        {
+          "returns": {
+            "rows": [],
+            "total_events": 0,
+            "total_users": 0
+          }
+        }
+      ]
+    }
+  }
+}
