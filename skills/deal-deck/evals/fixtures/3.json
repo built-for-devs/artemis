@@ -1,0 +1,6 @@
+{
+  "_note": "The workspace has no CRM connected: the integrations config has no crm entry and no crm tool.",
+  "integrations": {
+    "crm": null
+  }
+}

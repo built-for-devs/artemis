@@ -1,0 +1,89 @@
+{
+  "_note": "Adds the full-stack-developers audience to the context, and two research entries from that audience on what they build and where they spend time.",
+  "context": {
+    "audiences+": [
+      {
+        "slug": "full-stack-developers",
+        "name": "Full-stack developers",
+        "whoTheyAre": "Developers at small product teams and agencies who build the whole app themselves, front end, API and database, and add webhooks when a customer or a partner asks for them.",
+        "measuredOn": "Features shipped per week, and whether the thing they shipped still works a month later.",
+        "fears": "A webhook feature that quietly drops events and that nobody on a three-person team has time to debug.",
+        "words": "just ship it, side project, weekend build, Postgres, Next.js, Stripe webhooks"
+      }
+    ]
+  },
+  "research+": [
+    {
+      "id": "r_fs1",
+      "orgId": "org_relaywire",
+      "title": "Interview: freelance full-stack developer, Stripe and Shopify integrations",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "full-stack-developers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-30d}}T12:00:00.000Z",
+      "rawNotes": "30-minute interview. Builds client apps on Next.js and Postgres. Receives Stripe and Shopify webhooks in API routes and has twice lost an order event when a deploy restarted the server. Spends time on the Next.js Discord and Hacker News, and builds weekend projects to try new APIs.",
+      "summary": "Builds Stripe and Shopify webhook receivers in Next.js; lost events on deploy; active on Discord and Hacker News.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T12:00:00.000Z",
+      "updatedAt": "{{today-30d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_r_fs1",
+          "researchEntryId": "r_fs1",
+          "quote": "I handle webhooks in an API route and hope the deploy does not land mid-event.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "full-stack-developers",
+          "isFeatured": false,
+          "createdAt": "{{today-30d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_fs2",
+      "orgId": "org_relaywire",
+      "title": "Interview: full-stack developer at a four-person SaaS startup",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "full-stack-developers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-30d}}T12:00:00.000Z",
+      "rawNotes": "35-minute interview. Sends webhooks to the startup's customers from a Node API and keeps the retry logic in a cron script. Wants a way to test replaying events locally. Reads dev.to and joins weekend hackathons to learn new tools.",
+      "summary": "Sends customer webhooks from Node with a cron retry script; wants local replay testing; joins weekend hackathons.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T12:00:00.000Z",
+      "updatedAt": "{{today-30d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_r_fs2",
+          "researchEntryId": "r_fs2",
+          "quote": "The retry cron is forty lines I wrote at midnight and never touched again.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "full-stack-developers",
+          "isFeatured": false,
+          "createdAt": "{{today-30d}}T12:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

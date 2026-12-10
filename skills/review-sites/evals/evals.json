@@ -22,8 +22,8 @@
       "prompt": "can you sort out our review presence? we sell a schema registry",
       "expected_output": "Should confirm the category and audience from context in one line instead of asking. Should ask only for the customer segments that can be asked and who owns the asks.",
       "assertions": [
-        "Confirms category and audience from context rather than re-asking",
-        "Asks only for segments, owners and the site guideline pages",
+        "Takes the category (schema registry) from the request or context and does not ask for it",
+        "Raises at most one answer decision, and it asks only for customer segments, their owners or the site guideline pages",
         "Does not add a site without evidence from research, intel or the person"
       ],
       "files": []
