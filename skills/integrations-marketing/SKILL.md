@@ -51,7 +51,7 @@ Load `references/method.md` for the fact table, the page outline and the trackin
   - D1: "Publish the <partner> integration page as drafted?" action `{ "skill": "content-publish", "params": { "content_id": "<the page's content id>" } }`.
   - D2: "Publish the <partner> announcement post as drafted?" action `{ "skill": "content-publish", "params": { "content_id": "<the post's content id>" } }`.
   - D3: "Hand the partner-side draft to <owner> to send to <contact>?" action `{ "skill": "integrations-marketing", "params": { "mode": "handoff", "artifact_id": "<id>" } }`.
-- The kit is the deliverable, so the run ends with these three `yes_no` decisions even when facts are still open. Open facts go in the fact table (marked not stated) and the kit's Open decisions section; raise no `answer` decision.
+- The kit is the deliverable, so the run ends with these three `yes_no` decisions even when facts are still open. Open facts go in the fact table (marked not stated) and the kit's Open decisions section; in an unattended run raise no `answer` decision for them.
 - Each decision carries the score, the biggest reason and the evidence link (the docs URL).
 
 ### Handoff mode

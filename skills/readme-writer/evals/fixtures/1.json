@@ -66,7 +66,8 @@
     "tests/diff_output.rs": "// tests/diff_output.rs\n#[test]\nfn prints_changed_rows() {\n    let out = run_diff(\"before.snap\", \"after.snap\");\n    assert_eq!(out, \"table users: 1 row changed\\n  id=1  plan: free -> pro\\n\");\n}\n",
     "README.md": "# sablewick-cli\n\n![logo](docs/logo.png)\n\n## Table of contents\n- Why\n- Install\n- Usage\n- Watch mode\n\n## Why\n\nSablewick is a next-generation, blazing fast database comparison platform.\n\n## Install\n\n    cargo build --release\n    cp target/release/sablewick /usr/local/bin\n\n## Usage\n\n    sablewick snapshot --db app.sqlite --out before.snap\n    sablewick diff before.snap after.snap\n\n## Watch mode\n\n    sablewick watch --db app.sqlite\n",
     "CONTRIBUTING.md": "Run `cargo test` before opening a PR.\n",
-    "LICENSE": "MIT License\n"
+    "LICENSE": "MIT License\n",
+    "src/main.rs": "mod cli;\n\nfn main() {\n    cli::run();\n}\n"
   },
   "research+": [
     {
