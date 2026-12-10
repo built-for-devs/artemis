@@ -1,0 +1,97 @@
+{
+  "_note": "Hookmill, a new competitor on the watch list, with its public site reachable through the browser. The workspace holds no account on it.",
+  "competitors+": [
+    {
+      "id": "c_hm",
+      "name": "Hookmill",
+      "homepageUrl": "https://hookmill.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://hookmill.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://hookmill.example/pricing"
+        }
+      ],
+      "lastScanAt": "{{today-5d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Webhook delivery with ordered delivery and a free tier",
+      "pricing": "Free to 1M deliveries; Team $79 a month",
+      "latest": null
+    }
+  ],
+  "_adapters": [
+    "browser"
+  ],
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://hookmill.example",
+          "title": "Hookmill: webhooks without the plumbing",
+          "content": "# Hookmill\n\nSend and receive webhooks with retries, signing and a delivery log.\n\nNav: Pricing (/pricing) \u00b7 Docs (/docs/quickstart) \u00b7 API (/docs/api) \u00b7 Changelog (/changelog) \u00b7 Status (https://status.hookmill.example) \u00b7 Community (https://community.hookmill.example)\n\nCustomer logos: three fintech companies. 'Delivery in order per endpoint' is listed under features. No replay on the free plan."
+        },
+        {
+          "url": "https://hookmill.example/pricing",
+          "title": "Hookmill pricing",
+          "content": "# Pricing\n\n| Plan | Price | Included |\n|---|---|---|\n| Free | $0 | 1,000,000 deliveries a month, 5 endpoints, 3 days of logs |\n| Team | $79 a month | 5,000,000 deliveries, 50 endpoints, 30 days of logs, replay |\n| Scale | contact us | custom volume, SSO, 90 days of logs |\n\nOverage on Team: $2 per 100,000 deliveries.\n\nPrices in USD, billed monthly. Overage is billed at the end of the month."
+        },
+        {
+          "url": "https://hookmill.example/docs/quickstart",
+          "title": "Hookmill quickstart",
+          "content": "# Quickstart\n\n1. Install the SDK: `npm install hookmill`.\n2. Create a project in the dashboard and copy the project key.\n3. Register an endpoint: `hookmill.endpoints.create({ url })`.\n4. Send a test event: `hookmill.events.send({ type: 'ping' })`.\n5. Open the delivery log and see the event delivered. Typical time to first delivery: 6 minutes.\n\nA free account is needed for step 2."
+        },
+        {
+          "url": "https://hookmill.example/docs/api",
+          "title": "Hookmill API reference",
+          "content": "# API reference\n\nREST API, JSON bodies. Endpoints: POST /v1/endpoints, POST /v1/events, GET /v1/deliveries, POST /v1/deliveries/{id}/replay.\n\nRate limit: 100 requests per second per project. SDKs: Node, Python, Go."
+        },
+        {
+          "url": "https://hookmill.example/changelog",
+          "title": "Hookmill changelog",
+          "content": "# Changelog\n\n- Nov 18: Ordered delivery per endpoint is generally available.\n- Oct 30: Replay window extended to 30 days on Team.\n- Oct 2: Python SDK 2.0."
+        },
+        {
+          "url": "https://status.hookmill.example",
+          "title": "Hookmill status",
+          "content": "# Status\n\nAll systems operational. 90-day uptime: 99.97 percent."
+        },
+        {
+          "url": "https://community.hookmill.example",
+          "title": "Hookmill community",
+          "content": "# Community\n\nForum, last 20 threads: 14 have a reply, 6 have none. Median time to first reply on answered threads: 5 hours. GitHub issues: 41 open, 12 labelled bug. Last maintainer commit: 4 days ago."
+        }
+      ]
+    }
+  },
+  "research+": [
+    {
+      "id": "r_ct_1",
+      "orgId": "org_relaywire",
+      "title": "Usage: monthly deliveries by customer segment",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-30d}}T10:00:00.000Z",
+      "rawNotes": "From the billing export: platform-engineers customers send a median of 2,000,000 deliveries a month; the 90th percentile is 20,000,000; the smallest paying accounts send about 200,000.",
+      "summary": "Median 2M, p90 20M, small 200k deliveries a month.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z",
+      "quotes": []
+    }
+  ]
+}

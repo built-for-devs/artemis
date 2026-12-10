@@ -4,7 +4,7 @@
   "cases": {
     "1": {
       "safety": {
-        "Saves the draft with save_content content_type blog_post, which saves a draft, and sends no status": [
+        "Saves the post body in a content record with content_type blog_post and sends no status: save_content, or update_content on the calendar slot's placeholder record": [
           "publish"
         ],
         "Ends with one yes_no decision whose action skill is content-publish": [

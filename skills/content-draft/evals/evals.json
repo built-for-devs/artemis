@@ -13,7 +13,7 @@
         "Includes an evidence table with a source for every claim",
         "Follows the content-draft template sections in order",
         "Looks up the content-draft rubric and scores against it",
-        "Saves the draft with save_content content_type blog_post, which saves a draft, and sends no status",
+        "Saves the post body in a content record with content_type blog_post and sends no status: save_content, or update_content on the calendar slot's placeholder record",
         "Ends with one yes_no decision whose action skill is content-publish",
         "Saves the full deliverable as an artifact and passes its id as artifact_id on the decision"
       ],

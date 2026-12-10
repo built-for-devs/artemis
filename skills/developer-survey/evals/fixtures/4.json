@@ -1,0 +1,376 @@
+{
+  "_note": "Togglewell, a mobile feature-flag and crash-reporting company with a mobile-engineers audience, three interviews about unsymbolicated first-run crashes, and no earlier surveys. Context says nothing about a survey tool. A survey design for 600 installers is saved and its send decision was answered yes. The email tool is not connected.",
+  "context": {
+    "id": "ctx_tw_v5",
+    "orgId": "org_togglewell",
+    "version": 5,
+    "isActive": true,
+    "positioningStatement": "Togglewell is feature flags and crash reporting in one SDK for mobile and backend teams who ship weekly.",
+    "productCategory": "Feature flags and crash reporting for mobile apps",
+    "businessModel": "Per monthly active device, with a free tier of 10,000 devices.",
+    "icpDefinition": {
+      "definition": "Mobile and backend leads at consumer app companies with weekly releases.",
+      "decisionMaker": "Head of mobile engineering",
+      "primaryUseCase": "Roll out features gradually and roll back on crash spikes",
+      "jobsToBeDone": [
+        "Turn off a broken feature without an app store release",
+        "See which flag caused a crash"
+      ]
+    },
+    "coreProblem": "Mobile teams cannot roll back a bad release quickly, and flag tools and crash tools do not talk to each other.",
+    "messagingPillars": [
+      {
+        "pillar": "Roll back without a release"
+      },
+      {
+        "pillar": "Crashes tied to flags"
+      },
+      {
+        "pillar": "Local evaluation, no network hop"
+      }
+    ],
+    "keyDifferentiators": "Flags evaluate locally in the SDK. Crash reports carry the flag state. One SDK for iOS, Android and server.",
+    "competitiveLandscape": [
+      {
+        "name": "Switchyard",
+        "notes": "Feature flag platform; remote evaluation by default."
+      },
+      {
+        "name": "Crashlane",
+        "notes": "Crash reporting only."
+      },
+      {
+        "name": "In-house remote config",
+        "notes": "Firebase-style remote config wired up by the team."
+      }
+    ],
+    "whyAlternativesFallShort": "Flag tools do not see crashes and crash tools do not see flags; remote evaluation adds a network hop at app start.",
+    "customerLanguage": {
+      "verbatims": [
+        {
+          "quote": "we had to wait four days for app review to pull a bad feature",
+          "source": "Interview, mobile lead at a fitness app, 2026-10-02"
+        }
+      ]
+    },
+    "proofPoints": [
+      {
+        "claim": "Flag evaluation p99 of 0.3 ms on device",
+        "evidence": "Benchmark published 2026-09-12, research entry tw_r1",
+        "whereUsable": [
+          "site",
+          "docs"
+        ]
+      }
+    ],
+    "activeHypotheses": [
+      {
+        "hypothesis": "Mobile engineers lose the most time on first-run crashes because symbol files are not uploaded in CI.",
+        "status": "testing",
+        "evidence": "3 of 5 interviews named a release where the stack trace was unsymbolicated (tw_r2, tw_r3)"
+      },
+      {
+        "hypothesis": "Android teams upload mapping files by hand more often than iOS teams upload dSYMs.",
+        "status": "testing",
+        "evidence": "No data yet"
+      }
+    ],
+    "brandVoice": "Direct and technical. Numbers first.",
+    "wordsToUse": [
+      "roll back",
+      "flag",
+      "crash-free sessions"
+    ],
+    "wordsToAvoid": [
+      "seamless",
+      "game-changing",
+      "revolutionary"
+    ],
+    "audiences": [
+      {
+        "slug": "mobile-leads",
+        "name": "Mobile leads",
+        "whoTheyAre": "Leads of iOS and Android teams at consumer app companies.",
+        "measuredOn": "Crash-free sessions, release cadence, store rating.",
+        "fears": "A crash spike they cannot roll back for days.",
+        "words": "crash-free rate, staged rollout, app review, kill switch"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Leads of the API teams that serve those apps.",
+        "measuredOn": "p99 latency, error budget.",
+        "fears": "A flag check adding latency to every request.",
+        "words": "p99, local evaluation, cold start"
+      },
+      {
+        "slug": "mobile-engineers",
+        "name": "Mobile engineers",
+        "whoTheyAre": "iOS and Android engineers at consumer app companies who ship every week and read their own crash reports.",
+        "measuredOn": "Crash-free sessions per release, time to first crash fix.",
+        "fears": "A first-run crash on a new release that they cannot read because the stack trace is unsymbolicated.",
+        "words": "symbolication, dSYM, mapping file, crash-free rate, first run"
+      }
+    ],
+    "objections": [],
+    "switchingDynamics": {
+      "leaving": "Remote config plus a separate crash tool",
+      "switchCost": "SDK swap in one release",
+      "trigger": "A crash they could not roll back"
+    },
+    "learnings": {
+      "entries": [],
+      "changelog": []
+    },
+    "aiVisibility": {
+      "sets": [
+        {
+          "name": "mobile-crash-reporting",
+          "prompts": "problem_aware: how do I find which feature caused a crash spike in my iOS app\nproblem_aware: how to roll back a mobile feature without an app store release\nproblem_aware: best way to track crash-free sessions per release\nproblem_aware: how to tie crash reports to feature flags\ncomparison: Crashlane alternatives\ncomparison: best crash reporting tools for React Native\ncomparison: Switchyard vs Crashlane\nbranded: what is Togglewell\nbranded: Togglewell vs Crashlane",
+          "brand_terms": "Togglewell, togglewell.dev",
+          "competitor_terms": "Switchyard, Crashlane",
+          "cadence": "weekly"
+        }
+      ]
+    },
+    "updatedBy": "user_tessa",
+    "updateSource": "proposal",
+    "changeSummary": "Added the mobile-engineers audience and the symbol upload hypothesis.",
+    "createdAt": "2026-11-02T10:00:00.000Z"
+  },
+  "contextHistory": [
+    {
+      "id": "ctx_tw_v5",
+      "version": 5,
+      "changeSummary": "Added the mobile-engineers audience and the symbol upload hypothesis.",
+      "updateSource": "proposal",
+      "updatedBy": "user_tessa",
+      "createdAt": "2026-11-02T10:00:00.000Z"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "tw_c1",
+      "name": "Switchyard",
+      "homepageUrl": "https://switchyard.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "pricing",
+          "url": "https://switchyard.example/pricing"
+        }
+      ],
+      "lastScanAt": "2026-11-23T06:00:00.000Z",
+      "watchList": [],
+      "latest": null
+    },
+    {
+      "id": "tw_c2",
+      "name": "Crashlane",
+      "homepageUrl": "https://crashlane.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "pricing",
+          "url": "https://crashlane.example/pricing"
+        }
+      ],
+      "lastScanAt": "2026-11-23T06:00:00.000Z",
+      "watchList": [],
+      "latest": null
+    }
+  ],
+  "research": [
+    {
+      "id": "tw_r1",
+      "orgId": "org_togglewell",
+      "title": "Benchmark: on-device flag evaluation",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-leads",
+      "contactStage": null,
+      "researchDate": "2026-09-12T10:00:00.000Z",
+      "rawNotes": "p99 0.3 ms on a Pixel 6 and iPhone 13, 10,000 evaluations, local rules cache.",
+      "summary": "On-device evaluation p99 0.3 ms.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-09-12T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-09-12T10:00:00.000Z",
+      "updatedAt": "2026-09-12T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "tw_r2",
+      "orgId": "org_togglewell",
+      "title": "Interview: iOS lead at a fitness app",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "mobile-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-30d}}T10:00:00.000Z",
+      "rawNotes": "Their 4.2 release crashed on first launch for 3 percent of devices. The stack trace in the crash report showed only addresses because the dSYM upload step in CI had been skipped after a pipeline change. It took two days to notice and a day to fix. They want a CI check that fails the build when symbols are missing.",
+      "summary": "Interview: iOS lead at a fitness app",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "tw_r3",
+      "orgId": "org_togglewell",
+      "title": "Interview: Android engineer at a food delivery app",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "mobile-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-24d}}T10:00:00.000Z",
+      "rawNotes": "Mapping files are uploaded from a laptop after the release build. Twice a release went out without the mapping file and the first-run crash reports were obfuscated. They said the upload is the step everyone forgets.",
+      "summary": "Interview: Android engineer at a food delivery app",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-24d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-24d}}T10:00:00.000Z",
+      "updatedAt": "{{today-24d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "tw_r4",
+      "orgId": "org_togglewell",
+      "title": "Interview: mobile lead at a travel app",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "mobile-leads",
+      "contactStage": "customer",
+      "researchDate": "{{today-18d}}T10:00:00.000Z",
+      "rawNotes": "Uses a crash tool for iOS and a second one for Android because symbol upload worked in one and not the other. Would switch if one SDK uploaded symbols for both in the build.",
+      "summary": "Interview: mobile lead at a travel app",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-18d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-18d}}T10:00:00.000Z",
+      "updatedAt": "{{today-18d}}T10:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art_ds_1",
+      "orgId": "org_togglewell",
+      "title": "Developer survey: where first-run crashes lose time {{today-2d}}",
+      "type": "other",
+      "outputType": "developer-survey",
+      "content": "# Developer survey: where first-run crashes lose time\n\nAudience: mobile-engineers \u00b7 Mode: design \u00b7 {{today-2d}} \u00b7 Owner: Tessa Kriesel \u00b7 Recipients: 600 recent installers \u00b7 Quiver: art_ds_1\n\n## 1. Decision and questions\n\nThe survey decides whether the next quarter's docs and CI template work goes to symbol upload for Android or for iOS.\n\n| # | Question the survey answers | Hypothesis or gap |\n|---|---|---|\n| 1 | How often do first-run crashes reach users? | tw_r2 |\n| 2 | How are symbols uploaded today, by platform? | tw_r3 |\n| 3 | How many hours does the last first-run crash cost? | gap |\n\n## 2. Instrument\n\n| # | Question | Type | Options |\n|---|---|---|---|\n| S | Do you build a mobile app that ships to the App Store or Google Play? | screener | Yes, No |\n| 1 | In the last 6 months, did a first-run crash reach your users? | single | Yes more than once, Yes once, No |\n| 2 | How do symbol files reach your crash tool? | single | CI uploads every build, By hand after release, Not uploaded, Not sure, Other (please say) |\n| 3 | About how many hours did the last first-run crash cost the team? | number | hours |\n| 4 | What was the hardest part of fixing it? | open | free text |\n\n## 3. Sample and distribution\n\nPopulation: the 600 recent installers. Send {{today+3d}}, one reminder 4 days later, close after 10 days. Expected response 15 percent, about 90 responses, margin of error about 10 points at 90 responses. Channel bias: installers are more engaged than mobile engineers in general.\n\n## 4. Invitation and reminder\n\nSubject: Five minutes on first-run crashes\n\nHi, we are Togglewell. We build crash reporting and feature flags for mobile teams, and we want to know how first-run crashes cost your team time. The survey is 4 questions and takes about 3 minutes. Answers are anonymous and we will share the results with everyone who replies. Link: https://togglewell.example/survey/first-run\n\nReminder: Last call. The survey on first-run crashes closes on Friday. 3 minutes: https://togglewell.example/survey/first-run\n\n## 5. Pilot\n\n| Tester role | Minutes | What confused them | Change made |\n|---|---|---|---|\n| iOS engineer | 3 | Option \"Other\" had no text box | added a text box |\n| Android engineer | 2 | none | none |\n\n## 6. Analysis plan\n\n- Base for each question: completed responses past the screener.\n- Compare iOS and Android only when each has 30 or more responses.\n- Hypothesis 1 is contradicted if fewer than 30 percent report a first-run crash in 6 months.\n\n## Decisions\n\n- D1 | yes_no | developer-survey | Send the first-run crash survey to 600 recipients on {{today+3d}} as drafted? | recommend: yes | reason: ten questions or fewer, margin stated | score: 8/10 | evidence: research entry tw_r2 | artifact: art_ds_1\n",
+      "status": "draft",
+      "skillUsed": "artemis:developer-survey",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_tw_v5",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "developer-survey",
+        "mobile-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-2d}}T10:00:00.000Z",
+      "updatedAt": "{{today-2d}}T10:00:00.000Z"
+    }
+  ],
+  "content": [],
+  "tasks": [],
+  "memories": [],
+  "decisions": [
+    {
+      "id": "dec_ds_1",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Send the first-run crash survey to 600 recipients on {{today+3d}} as drafted?",
+      "summary": "Four questions with a screener, 600 recent installers, margin of error about 10 points at 90 responses.",
+      "skill": "artemis:developer-survey",
+      "created_by": "artemis:developer-survey",
+      "artifact_id": "art_ds_1",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Ten questions or fewer and the margin is stated.",
+      "score": 8,
+      "options": [],
+      "action": {
+        "skill": "developer-survey",
+        "params": {
+          "step": "send",
+          "artifact_id": "art_ds_1"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today-1d}}T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-2d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ],
+  "runs": [],
+  "metrics": [],
+  "visibilityRuns": [],
+  "aeoAudits": [],
+  "performanceLogs": [],
+  "sessions": [],
+  "campaigns": [
+    {
+      "id": "cmp_unassigned",
+      "orgId": "org_togglewell",
+      "name": "Unassigned",
+      "description": null,
+      "goal": null,
+      "status": "active",
+      "priority": "low",
+      "channels": [],
+      "startDate": null,
+      "endDate": null,
+      "ownerId": null,
+      "contextVersionId": null,
+      "links": null,
+      "createdAt": "2026-06-01T10:00:00.000Z",
+      "updatedAt": "2026-06-01T10:00:00.000Z"
+    }
+  ],
+  "integrations": {}
+}

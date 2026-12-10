@@ -22,8 +22,8 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 2. **Lists.** `list_research_entries` for the audience, so the survey tests what interviews found and does not ask what is known. `list_artifacts` for an earlier "Developer survey" to compare against.
 3. **Memory.** `recall(query: "developer survey", scope: "me")` and `recall(query: "developer survey", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `developer-survey` (conventions, section 5). When there is none, offer the shipped one in `references/developer-survey-rubric.md`.
-5. **Mode.** Design (no responses yet) or synthesise (response data supplied). An existing survey artifact means synthesise.
-6. **Questions.** Ask only what Quiver doesn't answer: the decision the survey informs, the recipient list or channel, and the tool the form lives in. Confirm the audience in one line.
+5. **Mode.** Design (no responses yet) or synthesise (response data supplied). An existing survey artifact with no responses means design or send, not synthesise. Response data is a CSV or text file in the working folder or text pasted in the request: run `ls` on the working folder first and read every `.csv` there; never guess file names.
+6. **Questions.** Ask only what Quiver doesn't answer: the decision the survey informs, the recipient list or channel, and the tool the form lives in. Confirm the audience in one line. In an unattended run, take the audience from the request or context and write the decision the survey informs from the hypotheses and research (state it as an assumption in the artifact, and in the final message as the line "Assumed decision informed: <the decision>"); name the recipients as "the person's own list, source to confirm" and go on to the instrument. Raise an `answer` decision only for response data that is missing after `ls`.
 
 ## Method
 
@@ -42,8 +42,8 @@ Load `references/method.md` for question rules, sample size and the analysis rul
 
 **Synthesise mode**
 
-9. **Clean.** Remove incompletes and respondents who fail the screener; report the counts. Never remove an answer because it is inconvenient.
-10. **Report counts with the base.** For each question: n answering, the share per option, and the margin of error for the total. Subgroups under 30 are marked `thin` and not compared.
+9. **Clean.** Count rows, then count rows per subgroup (for example platform) before any other figure. Remove incompletes and respondents who fail the screener; report the counts. Never remove an answer because it is inconvenient.
+10. **Report counts with the base.** For each question: n answering, the share per option, and the margin of error for the total. Subgroups under 30 are marked `thin` and not compared: show a thin subgroup's own n and counts only, put no other group's figure beside it, and write no sentence about a gap, a difference or a similarity between it and another group.
 11. **Code the open answers.** Read all, cluster by theme, count authors per theme, keep verbatim quotes with the respondent's stated role.
 12. **Check hypotheses.** Supported, contradicted or silent, with the figure. Contradictions first.
 13. **Compare.** With the previous survey when one exists, only on questions asked the same way.
@@ -54,7 +54,7 @@ Load `references/method.md` for question rules, sample size and the analysis rul
 - **Deliverable.** Follows `references/developer-survey-template.md`, every section in order and within its word range. Match the specificity of `references/example-marlin-sdk.md`, not its lengths or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Developer survey: <goal> <YYYY-MM-DD>", skill_used: "artemis:developer-survey", tags: ["artemis", "developer-survey", "<audience slug>"])`, updated with `update_artifact` in synthesise mode, plus a research entry.
 - **Score.** Against the rubric, routed by conventions section 6. Design mode scores sections 1 to 6; synthesise mode scores the whole.
-- **Ends with.** Design mode: one `yes_no` decision, "Send the <goal> survey to <n> recipients on <send date> as drafted?", with the score, the biggest reason and the evidence link. A yes is carried out through the workspace's `email` adapter, with the reminder sent on its date only if the yes covers it, and completes with `complete_decision(id, result_url | error)`. Without the `email` adapter the run names what unlocks it (Resend, Loops or Customer.io) and hands over the invitation text and recipient instructions for the person to send. Synthesise mode ends with no decision, and a results post, if wanted, goes through `content-draft`.
+- **Ends with.** Design mode: one `yes_no` decision, "Send the <goal> survey to <n> recipients on <send date> as drafted?", with the score, the biggest reason and the evidence link. A yes is carried out through the workspace's `email` adapter, with the reminder sent on its date only if the yes covers it, and completes with `complete_decision(id, result_url | error)`. Without the `email` adapter the run names what unlocks it (Resend, Loops or Customer.io) and hands over the invitation and reminder text, printed in full in the final message, with the recipient instructions, for the person to send. When a yes already exists and the adapter is missing, that is the whole run: read the saved survey artifact, print its invitation, send nothing. Synthesise mode ends with no decision: save the artifact with no `score` (a score makes Quiver raise a decision), print the score in the final message, and create no decision of any type. and a results post, if wanted, goes through `content-draft`.
 
 ## Pitfalls
 

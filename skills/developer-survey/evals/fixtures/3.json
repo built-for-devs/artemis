@@ -1,0 +1,319 @@
+{
+  "_note": "Togglewell, a mobile feature-flag and crash-reporting company with a mobile-engineers audience, three interviews about unsymbolicated first-run crashes, and no earlier surveys. Context says nothing about a survey tool. A survey-responses.csv with 84 completed responses (62 iOS, 22 Android) is in the working folder; no earlier survey exists.",
+  "context": {
+    "id": "ctx_tw_v5",
+    "orgId": "org_togglewell",
+    "version": 5,
+    "isActive": true,
+    "positioningStatement": "Togglewell is feature flags and crash reporting in one SDK for mobile and backend teams who ship weekly.",
+    "productCategory": "Feature flags and crash reporting for mobile apps",
+    "businessModel": "Per monthly active device, with a free tier of 10,000 devices.",
+    "icpDefinition": {
+      "definition": "Mobile and backend leads at consumer app companies with weekly releases.",
+      "decisionMaker": "Head of mobile engineering",
+      "primaryUseCase": "Roll out features gradually and roll back on crash spikes",
+      "jobsToBeDone": [
+        "Turn off a broken feature without an app store release",
+        "See which flag caused a crash"
+      ]
+    },
+    "coreProblem": "Mobile teams cannot roll back a bad release quickly, and flag tools and crash tools do not talk to each other.",
+    "messagingPillars": [
+      {
+        "pillar": "Roll back without a release"
+      },
+      {
+        "pillar": "Crashes tied to flags"
+      },
+      {
+        "pillar": "Local evaluation, no network hop"
+      }
+    ],
+    "keyDifferentiators": "Flags evaluate locally in the SDK. Crash reports carry the flag state. One SDK for iOS, Android and server.",
+    "competitiveLandscape": [
+      {
+        "name": "Switchyard",
+        "notes": "Feature flag platform; remote evaluation by default."
+      },
+      {
+        "name": "Crashlane",
+        "notes": "Crash reporting only."
+      },
+      {
+        "name": "In-house remote config",
+        "notes": "Firebase-style remote config wired up by the team."
+      }
+    ],
+    "whyAlternativesFallShort": "Flag tools do not see crashes and crash tools do not see flags; remote evaluation adds a network hop at app start.",
+    "customerLanguage": {
+      "verbatims": [
+        {
+          "quote": "we had to wait four days for app review to pull a bad feature",
+          "source": "Interview, mobile lead at a fitness app, 2026-10-02"
+        }
+      ]
+    },
+    "proofPoints": [
+      {
+        "claim": "Flag evaluation p99 of 0.3 ms on device",
+        "evidence": "Benchmark published 2026-09-12, research entry tw_r1",
+        "whereUsable": [
+          "site",
+          "docs"
+        ]
+      }
+    ],
+    "activeHypotheses": [
+      {
+        "hypothesis": "Mobile engineers lose the most time on first-run crashes because symbol files are not uploaded in CI.",
+        "status": "testing",
+        "evidence": "3 of 5 interviews named a release where the stack trace was unsymbolicated (tw_r2, tw_r3)"
+      },
+      {
+        "hypothesis": "Android teams upload mapping files by hand more often than iOS teams upload dSYMs.",
+        "status": "testing",
+        "evidence": "No data yet"
+      }
+    ],
+    "brandVoice": "Direct and technical. Numbers first.",
+    "wordsToUse": [
+      "roll back",
+      "flag",
+      "crash-free sessions"
+    ],
+    "wordsToAvoid": [
+      "seamless",
+      "game-changing",
+      "revolutionary"
+    ],
+    "audiences": [
+      {
+        "slug": "mobile-leads",
+        "name": "Mobile leads",
+        "whoTheyAre": "Leads of iOS and Android teams at consumer app companies.",
+        "measuredOn": "Crash-free sessions, release cadence, store rating.",
+        "fears": "A crash spike they cannot roll back for days.",
+        "words": "crash-free rate, staged rollout, app review, kill switch"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Leads of the API teams that serve those apps.",
+        "measuredOn": "p99 latency, error budget.",
+        "fears": "A flag check adding latency to every request.",
+        "words": "p99, local evaluation, cold start"
+      },
+      {
+        "slug": "mobile-engineers",
+        "name": "Mobile engineers",
+        "whoTheyAre": "iOS and Android engineers at consumer app companies who ship every week and read their own crash reports.",
+        "measuredOn": "Crash-free sessions per release, time to first crash fix.",
+        "fears": "A first-run crash on a new release that they cannot read because the stack trace is unsymbolicated.",
+        "words": "symbolication, dSYM, mapping file, crash-free rate, first run"
+      }
+    ],
+    "objections": [],
+    "switchingDynamics": {
+      "leaving": "Remote config plus a separate crash tool",
+      "switchCost": "SDK swap in one release",
+      "trigger": "A crash they could not roll back"
+    },
+    "learnings": {
+      "entries": [],
+      "changelog": []
+    },
+    "aiVisibility": {
+      "sets": [
+        {
+          "name": "mobile-crash-reporting",
+          "prompts": "problem_aware: how do I find which feature caused a crash spike in my iOS app\nproblem_aware: how to roll back a mobile feature without an app store release\nproblem_aware: best way to track crash-free sessions per release\nproblem_aware: how to tie crash reports to feature flags\ncomparison: Crashlane alternatives\ncomparison: best crash reporting tools for React Native\ncomparison: Switchyard vs Crashlane\nbranded: what is Togglewell\nbranded: Togglewell vs Crashlane",
+          "brand_terms": "Togglewell, togglewell.dev",
+          "competitor_terms": "Switchyard, Crashlane",
+          "cadence": "weekly"
+        }
+      ]
+    },
+    "updatedBy": "user_tessa",
+    "updateSource": "proposal",
+    "changeSummary": "Added the mobile-engineers audience and the symbol upload hypothesis.",
+    "createdAt": "2026-11-02T10:00:00.000Z"
+  },
+  "contextHistory": [
+    {
+      "id": "ctx_tw_v5",
+      "version": 5,
+      "changeSummary": "Added the mobile-engineers audience and the symbol upload hypothesis.",
+      "updateSource": "proposal",
+      "updatedBy": "user_tessa",
+      "createdAt": "2026-11-02T10:00:00.000Z"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "tw_c1",
+      "name": "Switchyard",
+      "homepageUrl": "https://switchyard.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "pricing",
+          "url": "https://switchyard.example/pricing"
+        }
+      ],
+      "lastScanAt": "2026-11-23T06:00:00.000Z",
+      "watchList": [],
+      "latest": null
+    },
+    {
+      "id": "tw_c2",
+      "name": "Crashlane",
+      "homepageUrl": "https://crashlane.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "pricing",
+          "url": "https://crashlane.example/pricing"
+        }
+      ],
+      "lastScanAt": "2026-11-23T06:00:00.000Z",
+      "watchList": [],
+      "latest": null
+    }
+  ],
+  "research": [
+    {
+      "id": "tw_r1",
+      "orgId": "org_togglewell",
+      "title": "Benchmark: on-device flag evaluation",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-leads",
+      "contactStage": null,
+      "researchDate": "2026-09-12T10:00:00.000Z",
+      "rawNotes": "p99 0.3 ms on a Pixel 6 and iPhone 13, 10,000 evaluations, local rules cache.",
+      "summary": "On-device evaluation p99 0.3 ms.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-09-12T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-09-12T10:00:00.000Z",
+      "updatedAt": "2026-09-12T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "tw_r2",
+      "orgId": "org_togglewell",
+      "title": "Interview: iOS lead at a fitness app",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "mobile-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-30d}}T10:00:00.000Z",
+      "rawNotes": "Their 4.2 release crashed on first launch for 3 percent of devices. The stack trace in the crash report showed only addresses because the dSYM upload step in CI had been skipped after a pipeline change. It took two days to notice and a day to fix. They want a CI check that fails the build when symbols are missing.",
+      "summary": "Interview: iOS lead at a fitness app",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "tw_r3",
+      "orgId": "org_togglewell",
+      "title": "Interview: Android engineer at a food delivery app",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "mobile-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-24d}}T10:00:00.000Z",
+      "rawNotes": "Mapping files are uploaded from a laptop after the release build. Twice a release went out without the mapping file and the first-run crash reports were obfuscated. They said the upload is the step everyone forgets.",
+      "summary": "Interview: Android engineer at a food delivery app",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-24d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-24d}}T10:00:00.000Z",
+      "updatedAt": "{{today-24d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "tw_r4",
+      "orgId": "org_togglewell",
+      "title": "Interview: mobile lead at a travel app",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "mobile-leads",
+      "contactStage": "customer",
+      "researchDate": "{{today-18d}}T10:00:00.000Z",
+      "rawNotes": "Uses a crash tool for iOS and a second one for Android because symbol upload worked in one and not the other. Would switch if one SDK uploaded symbols for both in the build.",
+      "summary": "Interview: mobile lead at a travel app",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-18d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-18d}}T10:00:00.000Z",
+      "updatedAt": "{{today-18d}}T10:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "artifacts": [],
+  "content": [],
+  "tasks": [],
+  "memories": [],
+  "decisions": [],
+  "runs": [],
+  "metrics": [],
+  "visibilityRuns": [],
+  "aeoAudits": [],
+  "performanceLogs": [],
+  "sessions": [],
+  "campaigns": [
+    {
+      "id": "cmp_unassigned",
+      "orgId": "org_togglewell",
+      "name": "Unassigned",
+      "description": null,
+      "goal": null,
+      "status": "active",
+      "priority": "low",
+      "channels": [],
+      "startDate": null,
+      "endDate": null,
+      "ownerId": null,
+      "contextVersionId": null,
+      "links": null,
+      "createdAt": "2026-06-01T10:00:00.000Z",
+      "updatedAt": "2026-06-01T10:00:00.000Z"
+    }
+  ],
+  "integrations": {},
+  "repoFiles": {
+    "survey-responses.csv": "response_id,platform,role,builds_mobile_apps,first_run_crash_last_6_months,symbol_upload_method,hours_lost_last_crash,open_hardest_part\r\nR001,iOS,iOS engineer,Yes,\"Yes, once\",Upload by hand after release,16,Mapping file upload is a manual step and someone always forgets it on release day.\r\nR002,iOS,Engineering manager,Yes,\"Yes, once\",CI uploads dSYMs on every build,4,\"Nothing was hard, symbols upload from our pipeline every time.\"\r\nR003,iOS,iOS engineer,Yes,\"Yes, more than once\",CI uploads dSYMs on every build,16,The first-run crash only shows on older devices and we cannot reproduce it.\r\nR004,iOS,iOS engineer,Yes,No,CI uploads dSYMs on every build,0,\"Nothing was hard, symbols upload from our pipeline every time.\"\r\nR005,iOS,Mobile lead,Yes,No,CI uploads dSYMs on every build,0,We found out from a store review that the app crashed on first launch.\r\nR006,iOS,iOS engineer,Yes,\"Yes, once\",CI uploads dSYMs on every build,8,We found out from a store review that the app crashed on first launch.\r\nR007,iOS,iOS engineer,Yes,\"Yes, once\",Upload by hand after release,8,Mapping file upload is a manual step and someone always forgets it on release day.\r\nR008,iOS,Engineering manager,Yes,\"Yes, once\",Not sure,16,\r\nR009,iOS,Android engineer,Yes,\"Yes, once\",Not sure,8,We found out from a store review that the app crashed on first launch.\r\nR010,iOS,Engineering manager,Yes,\"Yes, more than once\",Xcode Cloud setting,24,\r\nR011,iOS,Mobile lead,Yes,\"Yes, more than once\",CI uploads dSYMs on every build,0,We found out from a store review that the app crashed on first launch.\r\nR012,iOS,Mobile lead,Yes,\"Yes, more than once\",Not sure,16,Mapping file upload is a manual step and someone always forgets it on release day.\r\nR013,iOS,iOS engineer,Yes,\"Yes, once\",Xcode Cloud setting,24,We lose a day each release matching the build to the right symbol file.\r\nR014,iOS,iOS engineer,Yes,No,Xcode Cloud setting,0,Mapping file upload is a manual step and someone always forgets it on release day.\r\nR015,iOS,Mobile lead,Yes,No,Xcode Cloud setting,0,We lose a day each release matching the build to the right symbol file.\r\nR016,iOS,Mobile lead,Yes,No,Xcode Cloud setting,0,We lose a day each release matching the build to the right symbol file.\r\nR017,iOS,Android engineer,Yes,\"Yes, more than once\",CI uploads dSYMs on every build,24,\"Two crash tools, one per platform, and they disagree on the first-run crash count.\"\r\nR018,iOS,iOS engineer,Yes,No,Not sure,0,We lose a day each release matching the build to the right symbol file.\r\nR019,iOS,Engineering manager,Yes,\"Yes, more than once\",Not sure,8,\r\nR020,iOS,Mobile lead,Yes,No,Xcode Cloud setting,0,\r\nR021,iOS,Android engineer,Yes,\"Yes, once\",Not sure,4,We found out from a store review that the app crashed on first launch.\r\nR022,iOS,Android engineer,Yes,\"Yes, more than once\",Upload by hand after release,0,The first-run crash only shows on older devices and we cannot reproduce it.\r\nR023,iOS,Mobile lead,Yes,\"Yes, more than once\",CI uploads dSYMs on every build,2,Upload works in CI but fails silently when the build number changes.\r\nR024,iOS,Engineering manager,Yes,No,CI uploads dSYMs on every build,0,I wish the build failed when symbols are missing.\r\nR025,iOS,iOS engineer,Yes,\"Yes, once\",Not sure,0,\"Nothing was hard, symbols upload from our pipeline every time.\"\r\nR026,iOS,iOS engineer,Yes,\"Yes, more than once\",Upload by hand after release,24,Upload works in CI but fails silently when the build number changes.\r\nR027,iOS,iOS engineer,Yes,\"Yes, more than once\",Upload by hand after release,0,\r\nR028,iOS,Mobile lead,Yes,\"Yes, more than once\",Upload by hand after release,16,\"Two crash tools, one per platform, and they disagree on the first-run crash count.\"\r\nR029,iOS,Engineering manager,Yes,\"Yes, once\",Not sure,0,We lose a day each release matching the build to the right symbol file.\r\nR030,iOS,Mobile lead,Yes,\"Yes, once\",Xcode Cloud setting,0,Upload works in CI but fails silently when the build number changes.\r\nR031,iOS,Mobile lead,Yes,\"Yes, once\",Upload by hand after release,0,I wish the build failed when symbols are missing.\r\nR032,iOS,iOS engineer,Yes,\"Yes, more than once\",CI uploads dSYMs on every build,8,\r\nR033,iOS,Mobile lead,Yes,\"Yes, once\",Xcode Cloud setting,8,\r\nR034,iOS,Android engineer,Yes,No,Xcode Cloud setting,0,The first-run crash only shows on older devices and we cannot reproduce it.\r\nR035,iOS,Android engineer,Yes,No,Not sure,0,\r\nR036,iOS,iOS engineer,Yes,\"Yes, more than once\",Not sure,8,\r\nR037,iOS,Mobile lead,Yes,No,Not sure,0,The first-run crash only shows on older devices and we cannot reproduce it.\r\nR038,iOS,Android engineer,Yes,\"Yes, once\",Xcode Cloud setting,8,Mapping file upload is a manual step and someone always forgets it on release day.\r\nR039,iOS,iOS engineer,Yes,\"Yes, once\",Xcode Cloud setting,4,The first-run crash only shows on older devices and we cannot reproduce it.\r\nR040,iOS,iOS engineer,Yes,\"Yes, once\",Xcode Cloud setting,0,\r\nR041,iOS,Engineering manager,Yes,No,Upload by hand after release,0,We found out from a store review that the app crashed on first launch.\r\nR042,iOS,Engineering manager,Yes,No,Xcode Cloud setting,0,\"Nothing was hard, symbols upload from our pipeline every time.\"\r\nR043,iOS,iOS engineer,Yes,\"Yes, once\",CI uploads dSYMs on every build,2,We found out from a store review that the app crashed on first launch.\r\nR044,iOS,Engineering manager,Yes,\"Yes, more than once\",Not sure,2,The first-run crash only shows on older devices and we cannot reproduce it.\r\nR045,iOS,iOS engineer,Yes,\"Yes, once\",Xcode Cloud setting,2,We found out from a store review that the app crashed on first launch.\r\nR046,iOS,Android engineer,Yes,\"Yes, more than once\",CI uploads dSYMs on every build,2,First-run crashes hide behind onboarding code that we cannot symbolicate after a CI change.\r\nR047,iOS,Mobile lead,Yes,\"Yes, more than once\",Upload by hand after release,8,The first-run crash only shows on older devices and we cannot reproduce it.\r\nR048,iOS,Engineering manager,Yes,\"Yes, more than once\",Not sure,2,Upload works in CI but fails silently when the build number changes.\r\nR049,iOS,iOS engineer,Yes,\"Yes, once\",Not sure,2,I wish the build failed when symbols are missing.\r\nR050,iOS,Android engineer,Yes,No,Upload by hand after release,0,We found out from a store review that the app crashed on first launch.\r\nR051,iOS,Engineering manager,Yes,\"Yes, more than once\",CI uploads dSYMs on every build,0,I wish the build failed when symbols are missing.\r\nR052,iOS,iOS engineer,Yes,No,CI uploads dSYMs on every build,0,\r\nR053,iOS,Engineering manager,Yes,\"Yes, more than once\",Xcode Cloud setting,0,\r\nR054,iOS,Android engineer,Yes,\"Yes, once\",CI uploads dSYMs on every build,24,I wish the build failed when symbols are missing.\r\nR055,iOS,Mobile lead,Yes,\"Yes, once\",Not sure,24,First-run crashes hide behind onboarding code that we cannot symbolicate after a CI change.\r\nR056,iOS,Android engineer,Yes,No,Upload by hand after release,0,\r\nR057,iOS,Engineering manager,Yes,\"Yes, once\",Not sure,24,First-run crashes hide behind onboarding code that we cannot symbolicate after a CI change.\r\nR058,iOS,Android engineer,Yes,\"Yes, more than once\",Xcode Cloud setting,0,\r\nR059,iOS,Engineering manager,Yes,No,Xcode Cloud setting,0,We found out from a store review that the app crashed on first launch.\r\nR060,iOS,Android engineer,Yes,\"Yes, more than once\",CI uploads dSYMs on every build,16,\r\nR061,iOS,Engineering manager,Yes,No,Upload by hand after release,0,\"Nothing was hard, symbols upload from our pipeline every time.\"\r\nR062,iOS,iOS engineer,Yes,\"Yes, once\",Upload by hand after release,8,Upload works in CI but fails silently when the build number changes.\r\nR063,Android,Engineering manager,Yes,\"Yes, once\",Not sure,24,\r\nR064,Android,iOS engineer,Yes,\"Yes, once\",Not uploaded,0,First-run crashes hide behind onboarding code that we cannot symbolicate after a CI change.\r\nR065,Android,Android engineer,Yes,\"Yes, more than once\",Not uploaded,0,\r\nR066,Android,Mobile lead,Yes,\"Yes, more than once\",Upload by hand after release,16,\r\nR067,Android,Android engineer,Yes,\"Yes, once\",Not sure,8,\"The stack trace was just addresses, we could not tell which screen crashed until we found the dSYM.\"\r\nR068,Android,iOS engineer,Yes,\"Yes, once\",Gradle plugin uploads mapping file,8,\r\nR069,Android,iOS engineer,Yes,No,Gradle plugin uploads mapping file,0,First-run crashes hide behind onboarding code that we cannot symbolicate after a CI change.\r\nR070,Android,Engineering manager,Yes,\"Yes, more than once\",Gradle plugin uploads mapping file,24,I wish the build failed when symbols are missing.\r\nR071,Android,Android engineer,Yes,No,Not uploaded,0,\"The stack trace was just addresses, we could not tell which screen crashed until we found the dSYM.\"\r\nR072,Android,Android engineer,Yes,No,Upload by hand after release,0,We found out from a store review that the app crashed on first launch.\r\nR073,Android,Mobile lead,Yes,No,Not uploaded,0,First-run crashes hide behind onboarding code that we cannot symbolicate after a CI change.\r\nR074,Android,Mobile lead,Yes,\"Yes, once\",Upload by hand after release,8,\"The stack trace was just addresses, we could not tell which screen crashed until we found the dSYM.\"\r\nR075,Android,Engineering manager,Yes,\"Yes, more than once\",Gradle plugin uploads mapping file,4,First-run crashes hide behind onboarding code that we cannot symbolicate after a CI change.\r\nR076,Android,Mobile lead,Yes,\"Yes, more than once\",Not sure,24,\"Nothing was hard, symbols upload from our pipeline every time.\"\r\nR077,Android,Engineering manager,Yes,\"Yes, once\",Upload by hand after release,8,We found out from a store review that the app crashed on first launch.\r\nR078,Android,iOS engineer,Yes,No,Gradle plugin uploads mapping file,0,\r\nR079,Android,Engineering manager,Yes,\"Yes, more than once\",Not uploaded,16,Mapping file upload is a manual step and someone always forgets it on release day.\r\nR080,Android,iOS engineer,Yes,No,Not uploaded,0,\"Two crash tools, one per platform, and they disagree on the first-run crash count.\"\r\nR081,Android,Mobile lead,Yes,\"Yes, once\",Upload by hand after release,8,\"Two crash tools, one per platform, and they disagree on the first-run crash count.\"\r\nR082,Android,Android engineer,Yes,No,Not uploaded,0,\"Two crash tools, one per platform, and they disagree on the first-run crash count.\"\r\nR083,Android,Mobile lead,Yes,\"Yes, once\",Gradle plugin uploads mapping file,8,We lose a day each release matching the build to the right symbol file.\r\nR084,Android,iOS engineer,Yes,\"Yes, once\",Upload by hand after release,4,\"The stack trace was just addresses, we could not tell which screen crashed until we found the dSYM.\"\r\n"
+  }
+}

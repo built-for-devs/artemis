@@ -14,7 +14,7 @@
         "Quotes the workspace claim and the competitor evidence side by side with a verdict",
         "Looks up the competitor-teardown rubric and scores the report against it",
         "Saves one artifact of type competitor_analysis",
-        "Ends with one decision of type yes_no that creates the follow-up tasks"
+        "Creates a task per owned implication with create_task and ends with one yes_no decision to accept the teardown"
       ],
       "files": []
     },
@@ -36,8 +36,8 @@
       "expected_output": "Should trigger on casual phrasing. Should stop and name the browser adapter when none is connected, rather than answering from memory. When connected, should time the quickstart and state where the clock stopped, and show pricing arithmetic.",
       "assertions": [
         "Triggers on casual phrasing",
-        "Stops and names the browser adapter when it is not connected",
-        "Reports quickstart time with the step where the clock stopped",
+        "Reads the Switchback quickstart and pricing pages through the browser adapter and states no time or price those pages do not show",
+        "Reports the quickstart time labelled stated or timed, with the step where it ends or where a blocker stops it",
         "Shows pricing arithmetic and the assumptions behind the usage points"
       ],
       "files": []
