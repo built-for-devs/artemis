@@ -43,7 +43,7 @@
     },
     {
       "id": 4,
-      "prompt": "Build 02 hit a 500 from the product's API on every retry, and build 03 failed because my laptop's proxy blocked a third-party package registry. File both. (Fixture: the harvest exists, the tracker is connected with open issues, and the repo has each build's FRICTION.md.)",
+      "prompt": "Build 01 hit a 500 from the product's API on every retry, and build 03 failed because my laptop's proxy blocked a third-party package registry. File both. (Fixture: the harvest exists, the tracker is connected with open issues, and the repo has each build's FRICTION.md.)",
       "expected_output": "Should read both friction logs, treat the 500 as a product problem confirmed by the logged exact call and response, search the tracker with find_issue and, finding no match, route it through dx-notes, which raises the decision to file. Should treat the proxy failure as setup and keep it in the build log only. Should create no tracker issue directly.",
       "assertions": [
         "Reads the FRICTION.md files before classifying",
