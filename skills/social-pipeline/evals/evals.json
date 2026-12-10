@@ -51,7 +51,7 @@
         "Keeps product-promoting posts within the mix rule",
         "Marks slots without history as proposed, no history",
         "Does not state a figure that is absent from context, research or a cited source",
-        "Redrafts once against the lowest dimensions when the score is below the low line"
+        "Redrafts once against the lowest dimensions only when the score is below the low line; otherwise leaves the draft as scored"
       ],
       "files": []
     }
