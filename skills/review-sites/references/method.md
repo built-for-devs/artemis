@@ -17,7 +17,7 @@ An "I" of 0 caps the site at 3.0 whatever the other scores. A site where the per
 ## Ask rules
 
 - Ask every customer in the segment the same way.
-- Define the segment by a product event ("deployed a schema to production") and the person names the event.
+- Define the segment by a product event ("deployed a schema to production"): take the event from the person's request, else from research or context, else assume "reached first value" and say so. Never ask for it.
 - Include one direct link, the time it takes, and why the review helps another engineer.
 - Leave out suggested wording and any request for a rating.
 - Keep volume to what the owner can answer. A reply window is part of the plan.
