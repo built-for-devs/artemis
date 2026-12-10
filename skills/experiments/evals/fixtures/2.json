@@ -1,0 +1,131 @@
+{
+  "_note": "The design record for the pricing page test is saved and open, with its decision rule and planned sample of 6,300 visitors per variant.",
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who own the outbound webhook system at a Series A to C SaaS company.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      },
+      {
+        "slug": "engineering-leaders",
+        "name": "Engineering leaders",
+        "whoTheyAre": "VPs and directors of engineering deciding build versus buy for integrations.",
+        "measuredOn": "Delivery dates, headcount spent on infrastructure, customer escalations.",
+        "fears": "A platform team stuck maintaining plumbing instead of shipping.",
+        "words": "build versus buy, undifferentiated work, escalation"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Tech leads of backend teams at 50 to 500 person SaaS companies who add webhooks to their own API.",
+        "measuredOn": "Latency and error budgets, sprint throughput, pages per week.",
+        "fears": "Shipping a webhook feature that becomes the team's on-call burden.",
+        "words": "p99, error budget, at-least-once, fan-out"
+      },
+      {
+        "slug": "developer-advocates",
+        "name": "Developer advocates",
+        "whoTheyAre": "DevRel people at API companies who own the integration docs and sample apps that use webhooks.",
+        "measuredOn": "Time to first successful webhook, docs satisfaction, integrations built by partners.",
+        "fears": "A sample app that breaks in front of a partner because events arrive out of order.",
+        "words": "time to first event, sample app, local tunnel, signature verification"
+      },
+      {
+        "slug": "api-product-teams",
+        "name": "API product teams",
+        "whoTheyAre": "Product managers and engineers who run a public API and want to add event subscriptions for customers.",
+        "measuredOn": "API adoption, support tickets per integration, enterprise deals that ask for webhooks.",
+        "fears": "Enterprise customers asking for delivery logs the team cannot produce.",
+        "words": "event subscriptions, delivery logs, customer-facing retries, portal"
+      },
+      {
+        "slug": "mobile-leads",
+        "name": "Mobile leads",
+        "whoTheyAre": "Tech leads of mobile apps at 30 to 300 person companies who add a webhook integration so the backend can notify their app's users.",
+        "measuredOn": "Crash-free sessions, time to first successful webhook, store-release cadence.",
+        "fears": "A webhook setup that takes a sprint of backend help and blocks a release.",
+        "words": "first event, install command, sandbox key, release train"
+      }
+    ],
+    "learnings": {
+      "entries": [
+        {
+          "learning": "Incident-led posts get three times the signups of feature posts.",
+          "date": "2026-10-20",
+          "outcome": "worked",
+          "evidence": "Blog signups, Sep to Oct 2026"
+        },
+        {
+          "learning": "Comparison pages with unverified \u2717 marks drew a complaint from Hookstack.",
+          "date": "2026-09-02",
+          "outcome": "did_not_work",
+          "evidence": "Email from Hookstack legal, 2026-08-28"
+        },
+        {
+          "learning": "Developers who see a working command before a price page reach a first event faster.",
+          "date": "2026-10-28",
+          "outcome": "worked",
+          "evidence": "Docs quickstart change, Oct 2026, research entry r_exp_1"
+        }
+      ],
+      "changelog": []
+    }
+  },
+  "research+": [
+    {
+      "id": "r_exp_1",
+      "orgId": "org_relaywire",
+      "title": "Interview: mobile lead at a consumer app",
+      "sourceType": "customer_call",
+      "contactName": "Priya Nair",
+      "contactCompany": "Fieldnote",
+      "contactSegment": "mobile-leads",
+      "contactStage": "evaluating",
+      "researchDate": "{{today-30d}}T10:00:00.000Z",
+      "rawNotes": "Priya looked at the pricing page first and left. She said she wanted to see how it installs before she looked at what it costs: \"I scroll the pricing table, then go find the install command somewhere else. If the command was right there I would have tried it.\" Team of three, no backend help for a release.",
+      "summary": "Mobile lead wants the install command before the plan table.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_exp_1",
+      "orgId": "org_relaywire",
+      "title": "Experiment: pricing page install command {{today-22d}}",
+      "type": "ab_test",
+      "outputType": "experiment-record",
+      "content": "# Experiment: lead the pricing page with the install command\n\nAudience: mobile-leads \u00b7 Status: running \u00b7 Owner: Dana Whitfield (growth engineer) \u00b7 Dates: {{today-21d}} to {{today-1d}} \u00b7 Quiver artifact: art_exp_1\n\n## 1. Hypothesis\nChanging the top of the pricing page from the plan table to the install command for mobile-leads will move free signups per visitor from 4.0% by at least 0.5 percentage points, because a mobile lead said she looks for the install command before the price (research entry r_exp_1).\n\n## 2. Variants and set-up\n| Variant | What it is | Split |\n|---|---|---|\n| Control | Plan table first | 50% |\n| B | Install command first, plan table below | 50% |\n\nTraffic split by visitor id at the edge; event `signup_completed` recorded in PostHog; built by Dana Whitfield.\n\n## 3. Measures\n| Role | Measure | Baseline |\n|---|---|---|\n| Primary | Free signups per pricing page visitor | 4.0% |\n| Guardrail | Paid plan checkout starts per visitor | 1.2%, must not fall by more than 0.2 percentage points |\n\n## 4. Sample and duration\nBaseline 4.0%, minimum effect 0.5 percentage points, 95% confidence, 80% power: 6,100 visitors per variant. At about 2,100 visitors a week per variant that is 3 weeks, planned sample 6,300 per variant.\n\n## 5. Decision rule\nShip B if the 95% interval on the lift is above zero and the guardrail holds (checkout starts fall by less than 0.2 percentage points).\nKeep the control if the interval on the lift is below 0.5 percentage points.\nOtherwise inconclusive, and the record says so.\n",
+      "status": "draft",
+      "skillUsed": "artemis:experiments",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.1,
+      "tags": [
+        "artemis",
+        "experiments",
+        "mobile-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-22d}}T10:00:00.000Z",
+      "updatedAt": "{{today-22d}}T10:00:00.000Z"
+    }
+  ]
+}

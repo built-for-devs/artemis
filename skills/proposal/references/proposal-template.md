@@ -54,7 +54,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Milestone | Delivered | Owner (ours) | Owner (theirs) | Date | They provide |
   |---|---|---|---|---|---|
 
-- **Voice notes:** the last milestone reviews the success criteria. Dates and efforts come from the owner; otherwise `[owner to supply]`.
+- **Voice notes:** the last milestone reviews the success criteria. Every row names an owner on both sides (ours: the team member the deal deck names, else the person asking) and carries a date: the start date plus n days, labelled `proposed, owner to confirm`, or the date the person gave. Only a go-live date nobody gave stays `[owner to supply]`. Before you finish, reread the table row by row and fill any empty owner or date cell.
 
 ## 6. Commercials
 

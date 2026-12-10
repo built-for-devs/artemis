@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Run listening for the tool-builder audience. Keywords are embedded analytics and parquet cli, competitor is Duckmark. Pull the threads the assistants cited too.",
+      "prompt": "Run listening for the platform-engineers audience. Keywords are webhook retries and replay events, competitor is Hookstack. Pull the threads the assistants cited too.",
       "expected_output": "Should read context, voice, proof points and aiVisibility from Quiver before asking. Should pull the latest visibility run's third-party citations first, pull mentions from the listening adapter minus last_seen, apply the four qualification tests, draft replies in voice with affiliation stated, file up to three research entries, score against the signals-report rubric and end with one yes_no decision per reply.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -44,7 +44,7 @@
     },
     {
       "id": 4,
-      "prompt": "Yes to decision 1, post the reply.",
+      "prompt": "Yes to \"Post this reply to @marketer_mo on X?\", post the reply.",
       "expected_output": "Should carry out only the answered yes: post through the social adapter when it covers the platform or hand the draft to the person, then complete the decision with the result URL.",
       "assertions": [
         "Carries out only the decision answered yes",
