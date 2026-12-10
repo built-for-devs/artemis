@@ -42,7 +42,7 @@ The skeleton every run of `artemis:demo-script` fills. Each section has four par
   | Step | Time | Show | Say | Claim source | If it goes wrong |
   |---|---|---|---|---|---|
 
-  followed by a total line: the sum of step times, the buffer, and the length.
+  Every step has an If it goes wrong entry that names a recorded clip or screenshot file (listed in the prep checklist) when the step needs the network or live data, and the first step is never sign-in, tab opening or seeding: those are prep. It is followed by a total line: the sum of step times, the buffer, and the length.
 - **Voice notes:** Say is spoken English, short sentences, `customerLanguage`; no word from `wordsToAvoid`; no em dashes; no hype. Show uses the product's exact labels.
 
 ## 4. Questions to expect
@@ -69,10 +69,10 @@ The skeleton every run of `artemis:demo-script` fills. Each section has four par
 - **Length:** 40 to 200 words plus the table.
 - **Structure:** a table:
 
-  | Step | Status | Detail |
-  |---|---|---|
+  | Step | Status | Screenshot | Detail |
+  |---|---|---|---|
 
-  Status is `verified`, `differed` or `unverified`. Below it, the "check before use" list when any step is unverified.
+  Every step has a row. Screenshot is the file name taken for that step, or `not taken` with the reason. Status is `verified`, `differed` or `unverified`. Below it, the "check before use" list when any step is unverified.
 - **Voice notes:** for a difference, state both the docs text and what the product showed.
 
 ## Skipped options
