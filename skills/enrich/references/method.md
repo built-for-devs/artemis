@@ -25,6 +25,8 @@ Only these fields are collected. Each carries its source, the date read and a co
 | single source | One public source |
 | inferred | Derived from other fields; the inference is stated |
 
+When sources disagree on a field, keep every value with its source, label it single source (sources disagree), and never call it confirmed or pick one silently.
+
 An inferred field is shown in italics with the inference: "stack: Go (inferred from 6 of 8 public repositories)".
 
 ## Never collected

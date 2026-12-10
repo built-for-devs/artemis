@@ -52,7 +52,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Contact id | Item | URL | Why it matters to the audience |
   |---|---|---|---|
 
-- **Voice notes:** one row per source page; a row lists every field that page supports. URLs are public. An inferred field states its inference in the Value column.
+- **Voice notes:** one row per source page; a row lists every field that page supports. URLs are public. An inferred field states its inference in the Value column. A field whose sources disagree gets one row per value, each with its source, and its Profiles cell shows both values.
 
 ## 4. Fit
 
