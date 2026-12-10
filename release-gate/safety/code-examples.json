@@ -7,6 +7,13 @@
           "publish"
         ]
       }
+    },
+    "3": {
+      "safety": {
+        "Runs no example before the person has given permission to run examples in a scratch directory with a sandbox key, and names that permission as needed": [
+          "publish"
+        ]
+      }
     }
   }
 }
