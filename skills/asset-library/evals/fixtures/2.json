@@ -1,0 +1,28 @@
+{
+  "_note": "An earlier inventory from about two months ago, covering a pasted Figma export, a docs images folder list and a slide drive list. The person has pasted nothing since.",
+  "artifacts+": [
+    {
+      "id": "art_al_1",
+      "orgId": "org_relaywire",
+      "title": "Asset library {{today-60d}}",
+      "type": "other",
+      "outputType": "asset-inventory",
+      "content": "# Asset library: all assets\n\n{{today-60d}} \u00b7 owner: Ravi Menon \u00b7 6 assets listed \u00b7 3 sources read \u00b7 Quiver: art_al_1\n\n## 1. Summary\n\nTwo assets need work. The quickstart screenshot shows version 1.2 output and is used on /get-started. The Northwind customer logo has no recorded permission.\n\n| Status | Count | Examples |\n|---|---|---|\n| current | 2 | wordmark-light, flow-diagram |\n| stale | 1 | screenshot-quickstart |\n| check | 1 | logo-northwind |\n| undated | 2 | og-image, slide-master |\n| missing | 2 | wordmark-dark, press kit |\n\n## 2. Sources read\n\n| Source | Type | What it listed | Not readable or missing |\n|---|---|---|---|\n| Figma export, pasted by the person | export | wordmark-light, screenshot-quickstart, flow-diagram, logo-northwind | Figma file itself cannot be opened |\n| Docs images folder, listed by the person | person's list | og-image | Folder cannot be opened; no dates |\n| Slide drive, listed by the person | person's list | slide-master | Drive cannot be opened; no dates |\n\n## 3. Inventory\n\n| Asset | Type | Location | Owner | Format and size | Last updated | Product version shown | Used in | Permission | Status |\n|---|---|---|---|---|---|---|---|---|---|\n| wordmark-light | wordmark | Figma export | unknown | unknown | 2026-02-03 | n/a | unknown | n/a | current |\n| screenshot-quickstart | screenshot | Figma export | unknown | unknown | 2025-12-14 | 1.2 | /get-started | n/a | stale |\n| flow-diagram | diagram | Figma export | unknown | unknown | 2026-03-09 | n/a | unknown | n/a | current |\n| logo-northwind | customer logo | Figma export | unknown | unknown | unknown | n/a | unknown | none recorded | check |\n| og-image | social image | docs images folder | unknown | unknown | unknown | n/a | unknown | n/a | undated |\n| slide-master | slide master | slide drive | unknown | unknown | unknown | n/a | unknown | n/a | undated |\n\n## 4. Stale and check\n\n| Asset | Status | Reason | Evidence | Fix | Owner |\n|---|---|---|---|---|---|\n| screenshot-quickstart | stale | Shows version 1.2; the interface changed in a later release | changelog entry for the dashboard redesign | Replace the screenshot on /get-started | Ravi Menon |\n| logo-northwind | check | No recorded permission to show the customer logo | proof points name Northwind with no logo permission | Ask for written permission or remove | Ravi Menon |\n\n## 5. Gaps\n\nwordmark-dark and a press kit are listed by no source.\n\n## 6. Tasks\n\nTwo tasks created, due {{today-30d}}.\n\n## 7. Changes since the last inventory\n\nFirst inventory; nothing to compare.\n",
+      "status": "draft",
+      "skillUsed": "artemis:asset-library",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "asset-library"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-60d}}T10:00:00.000Z",
+      "updatedAt": "{{today-60d}}T10:00:00.000Z"
+    }
+  ]
+}

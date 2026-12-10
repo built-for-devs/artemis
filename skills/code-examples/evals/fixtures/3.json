@@ -1,0 +1,134 @@
+{
+  "_note": "As case 1: the repo adapter is connected. The quickstart example calls a method 2.1.0 removed. No sandbox key variable has been named in the session.",
+  "_adapters": [
+    "repo"
+  ],
+  "integrations": {
+    "repo": {
+      "tool": "github",
+      "fields": {
+        "default_repo": "ostrander-example/ostrander",
+        "examples_path": "examples",
+        "default_branch": "main"
+      }
+    }
+  },
+  "context": {
+    "audiences+": [
+      {
+        "slug": "ml-engineers",
+        "name": "ML engineers",
+        "whoTheyAre": "Engineers who train and evaluate models in Python and track runs in notebooks and pipelines.",
+        "measuredOn": "Time from a new dataset to a first logged run, and rerun reproducibility.",
+        "fears": "A sample that fails on the first paste.",
+        "words": "run, dataset, evaluation, reproducible"
+      }
+    ]
+  },
+  "repoFiles": {
+    "pyproject.toml": "[project]\nname = \"ostrander\"\nversion = \"2.1.0\"\n",
+    "ostrander/__init__.py": "from .client import Client, Run\n\n__version__ = \"2.1.0\"\n__all__ = [\"Client\", \"Run\"]\n",
+    "ostrander/client.py": "\"\"\"Ostrander client, version 2.1.0.\"\"\"\nimport os\nimport httpx\n\n\nclass Run:\n    def __init__(self, id, status, metrics):\n        self.id = id\n        self.status = status\n        self.metrics = metrics\n\n\nclass Client:\n    def __init__(self, api_key=None, base_url=\"https://api.ostrander.example\"):\n        self.api_key = api_key or os.environ[\"OSTRANDER_API_KEY\"]\n        self.base_url = base_url\n\n    def create_run(self, model, dataset): ...\n\n    def get_run(self, run_id): ...\n\n    def list_runs(self, limit=20): ...\n\n    def batch_upsert(self, dataset, records, batch_size=500):\n        \"\"\"Upsert up to 10,000 records in one call. Returns the count written.\"\"\"\n\n    def delete_dataset(self, name): ...\n",
+    "examples/README.md": "# Examples\n\nVerified against ostrander 2.0.3. Set OSTRANDER_API_KEY to a sandbox project key.\n",
+    "examples/quickstart.py": "# Pinned: ostrander==2.0.3\nimport os\nfrom ostrander import Client\n\nclient = Client(api_key=os.environ[\"OSTRANDER_API_KEY\"])\nrun = client.create_run(model=\"baseline\", dataset=\"demo\")\nresult = client.fetch_run(run.id)\nprint(result.status)\n",
+    "examples/list_runs.py": "# Pinned: ostrander==2.0.3\nimport os\nfrom ostrander import Client\n\nclient = Client(api_key=os.environ[\"OSTRANDER_API_KEY\"])\nfor run in client.list_runs(limit=5):\n    print(run.id, run.status)\n",
+    "examples/delete_dataset.py": "# Pinned: ostrander==2.0.3\nimport os\nfrom ostrander import Client\n\nclient = Client(api_key=os.environ[\"OSTRANDER_API_KEY\"])\nclient.delete_dataset(\"demo\")\nprint(\"deleted demo\")\n"
+  },
+  "adapterAnswers": {
+    "repo": {
+      "diff": [
+        {
+          "returns": {
+            "url": "https://github.example/ostrander-example/ostrander/compare/v2.0.3...v2.1.0",
+            "files": [
+              {
+                "path": "ostrander/client.py",
+                "status": "modified",
+                "additions": 9,
+                "deletions": 4,
+                "patch": "-    def fetch_run(self, run_id): ...\n+    def get_run(self, run_id): ...\n+    def batch_upsert(self, dataset, records, batch_size=500):\n+        \"\"\"Upsert up to 10,000 records in one call.\"\"\"\n"
+              },
+              {
+                "path": "ostrander/__init__.py",
+                "status": "modified",
+                "additions": 1,
+                "deletions": 1,
+                "patch": "-__version__ = \"2.0.3\"\n+__version__ = \"2.1.0\"\n"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "content+": [
+    {
+      "id": "cl_ost_210",
+      "orgId": "org_relaywire",
+      "title": "Ostrander 2.1.0",
+      "slug": "cl_ost_210",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "Added: Client.batch_upsert(dataset, records) writes up to 10,000 records in one call. Changed: Client.fetch_run is removed; use Client.get_run. Fixed: list_runs pagination.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "changelog",
+        "ostrander"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "{{today-12d}}T09:00:00.000Z",
+      "updatedAt": "{{today-12d}}T09:00:00.000Z",
+      "createdAt": "{{today-12d}}T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cl_ost_203",
+      "orgId": "org_relaywire",
+      "title": "Ostrander 2.0.3",
+      "slug": "cl_ost_203",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "Fixed: retry on 429 responses. Deprecated: Client.fetch_run (use get_run).",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "changelog",
+        "ostrander"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "{{today-75d}}T09:00:00.000Z",
+      "updatedAt": "{{today-75d}}T09:00:00.000Z",
+      "createdAt": "{{today-75d}}T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    }
+  ]
+}
