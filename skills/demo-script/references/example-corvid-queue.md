@@ -32,7 +32,7 @@ Audience: backend-engineers · Live call · 10 minutes · 2026-12-04 · Presente
 
 ## 3. Script
 
-| Step | Time | Show | Say | Claim source | If it goes wrong |
+| Step | Time (planned, not timed) | Show | Say | Claim source | If it goes wrong |
 |---|---|---|---|---|---|
 | 1. The setup | 1:30 | Editor with the `send_receipt` worker, 9 lines. Terminal beside it. | "This is a worker that sends a receipt email. It already runs on the Postgres you have. No broker, no second thing to operate. Here is the whole worker. It throws when the mail provider times out, which is the case you described." | docs: /docs/workers, "Runs on Postgres" | Skip to step 2 and say the worker is on screen in the docs |
 | 2. Enqueue and fail | 1:30 | Terminal: `corvid enqueue send_receipt --payload '{"order":4411}'`. Dashboard tab, job list. | "I enqueue one job. It fails the first time, on purpose. Watch the list: the job is marked retrying, with the error and the next attempt time. I did nothing." | docs: /docs/retries, "Default policy" | Show the screenshot `step-02-retrying.png` and read the status aloud |
