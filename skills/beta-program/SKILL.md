@@ -23,7 +23,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 3. **Memory.** `recall(query: "beta program", scope: "me")` and `recall(query: "beta program", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `beta-program-plan` (conventions, section 5). When there is none, offer the shipped one in `references/beta-program-rubric.md`.
 5. **Adapters.** The `crm` adapter lists the waitlist by stage. The `email` adapter creates invite drafts. Steps 1 and 2 of the method need neither.
-6. **Questions.** Ask only what Quiver didn't answer: what the product or feature is, what the team needs to learn, how many people the team can support at once, and what testers get. Confirm what context says in one line: "Context says the audience is backend engineers at seed to Series B companies. Still right for this beta?"
+6. **Questions.** Ask only what Quiver didn't answer: what the product or feature is, what the team needs to learn, how many people the team can support at once, and what testers get. Confirm what context says in one line: "Context says the audience is backend engineers at seed to Series B companies. Still right for this beta?" In an unattended run, the only things you may ask for are the learning question, the seat capacity and the perks, in one `answer` decision; do not ask for owners, the scope, a waitlist export or a tool. Plan every other part with stated assumptions. A perk nobody stated is written as "none stated", never as a mention, credit or discount.
 
 ## Method
 
@@ -39,6 +39,11 @@ Load `references/method.md` for the tier table, the selection scoring and the re
 8. **Set graduation and exit.** Signals for moving up (usage seen in the CRM fields, feedback given, reply rate, willingness to be public), who decides, and the message sent. Compute current candidates from the CRM and list them as per-person decisions. Define the exit of the whole beta: the criteria and the hand-off to `artemis:launch`.
 9. **Terms and risks.** Confidentiality, data handling, the support promise, what happens to testers' data and accounts when the beta ends. Terms the team has not stated are listed as open decisions.
 10. **Score and save.** Fill `references/beta-program-template.md`. Score against the rubric and route by conventions section 6.
+11. **Before you finish.** The final message opens with the line `Using: audience <slug>, program <product or feature>.` (the slug is an entry in `audiences`; when the person named none, or one that has no entry, take the closest entry and say so in that line). Then check:
+    - One `yes_no` plan decision D1 exists, and one `yes_no` decision per invite batch you built (a batch is a tier's selected contacts with their drafted invite). A deliverable with batches and no batch decisions is not finished. Invites are never sent.
+    - At most one `answer` decision exists, and only when the learning question, seat capacity or perks is missing; it names only those. Every other unknown is a line under Assumptions.
+    - The email for contacts with missing fields asks exactly one question (their role), never a second one about stack or size.
+    - No perk appears that the person or context did not state; write "none stated".
 
 ## Output
 
