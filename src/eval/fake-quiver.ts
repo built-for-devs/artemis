@@ -127,6 +127,8 @@ export class FakeQuiver {
   readonly transient = new Map<string, { message: string; times: number }>();
   daySpend = 0;
   private seq = 0;
+  /** Ids the workspace came with, which new rows never reuse. */
+  private readonly seededIds: ReadonlySet<string>;
   private readonly now: () => Date;
   private readonly dailyJobs: Set<string>;
   private readonly sleep: ((ms: number) => Promise<void>) | undefined;
@@ -135,6 +137,7 @@ export class FakeQuiver {
   constructor(ws: Workspace, opts: FakeQuiverOptions = {}) {
     const given = structuredClone({ ...emptyLists(), ...ws });
     this.ws = { ...given, rubrics: given.rubrics.map(normalizeRubric) };
+    this.seededIds = new Set(Object.values(given).flatMap((rows) => (Array.isArray(rows) ? rows.map((r: unknown) => String((r as Row | null)?.["id"] ?? "")) : [])));
     this.runs = this.ws.runs as unknown as FakeRun[];
     this.decisions = this.ws.decisions as unknown as FakeDecision[];
     this.metrics = this.ws.metrics;
@@ -153,7 +156,8 @@ export class FakeQuiver {
   }
 
   private id(prefix: string): string {
-    this.seq += 1;
+    do this.seq += 1;
+    while (this.seededIds.has(`${prefix}_${this.seq}`));
     return `${prefix}_${this.seq}`;
   }
 
