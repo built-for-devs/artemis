@@ -1,0 +1,169 @@
+{
+  "_note": "Two routed feedback problems: Retry-After (ticket done, merged and released in v2.8.0; two voices, one public issue with credit ok and one support ticket with credit no) and replay timeout (ticket done, merged, not yet in a tagged release). A tracker and repo are connected.",
+  "_adapters": [
+    "tracker",
+    "repo"
+  ],
+  "research+": [
+    {
+      "id": "re_fb_1",
+      "orgId": "org_relaywire",
+      "title": "Feedback: Retries ignore Retry-After",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Harrowgate Logistics",
+      "contactSegment": "backend-leads",
+      "contactStage": "customer",
+      "researchDate": "{{today-30d}}T10:00:00.000Z",
+      "rawNotes": "Type: bug\nProblem: The Node SDK retries a 429 response immediately and ignores the Retry-After header, so the developer's service gets five requests in two seconds.\nAsk: \"Respect Retry-After\"\nWho: backend developer, 50-200 employees, Node, backend-leads\nSource: repo issue https://github.com/relaywire/relaywire-node/issues/412\nDate: {{today-30d}}\nSeverity: blocks\nWorkaround: retries turned off\nCredit: credit: ok\nQuote: \"Your retry ignores the Retry-After header and our service gets 5 hits in 2 seconds.\"",
+      "summary": "Retries ignore Retry-After",
+      "sentiment": "negative",
+      "productSignal": true,
+      "productNote": "feedback; status: routed; ticket: https://linear.app/relaywire/issue/RLY-412; theme: retries-ignore-retry-after",
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "re_fb_2",
+      "orgId": "org_relaywire",
+      "title": "Feedback: Retries ignore Retry-After",
+      "sourceType": "support_ticket",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-27d}}T10:00:00.000Z",
+      "rawNotes": "Type: bug\nProblem: Same problem seen through support: retries after a 429 ignore Retry-After.\nAsk: none\nWho: platform engineer, 200-500 employees, Go, platform-engineers\nSource: support ticket T-5521\nDate: {{today-27d}}\nSeverity: slows\nWorkaround: none\nCredit: credit: no\nQuote: \"Retries should wait as long as the server says.\" (from notes)",
+      "summary": "Retries ignore Retry-After",
+      "sentiment": "negative",
+      "productSignal": true,
+      "productNote": "feedback; status: routed; ticket: https://linear.app/relaywire/issue/RLY-412; theme: retries-ignore-retry-after",
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-27d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-27d}}T10:00:00.000Z",
+      "updatedAt": "{{today-27d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "re_fb_3",
+      "orgId": "org_relaywire",
+      "title": "Feedback: Dashboard replay times out on long windows",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Brookvault",
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-20d}}T10:00:00.000Z",
+      "rawNotes": "Type: bug\nProblem: Replaying a window longer than 24 hours from the dashboard times out before it finishes.\nAsk: \"Let me replay a full day\"\nWho: platform engineer, 50-200 employees, Python, platform-engineers\nSource: repo discussion https://github.com/relaywire/relaywire-node/discussions/88\nDate: {{today-20d}}\nSeverity: blocks\nWorkaround: replays in 12 hour slices\nCredit: credit: ok\nQuote: \"Replay of a full day times out every time.\"",
+      "summary": "Dashboard replay times out on long windows",
+      "sentiment": "negative",
+      "productSignal": true,
+      "productNote": "feedback; status: routed; ticket: https://linear.app/relaywire/issue/RLY-377; theme: replay-window-timeout",
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "trackerIssues": [
+    {
+      "id": "iss_412",
+      "key": "RLY-412",
+      "title": "SDK retries ignore Retry-After on 429",
+      "body": "Respect the Retry-After header on 429 responses. Fix: relaywire/relaywire-node#431.",
+      "state": "done",
+      "status_name": "Done",
+      "assignee": null,
+      "updated_at": "{{today-8d}}"
+    },
+    {
+      "id": "iss_377",
+      "key": "RLY-377",
+      "title": "Dashboard replay times out on windows over 24 hours",
+      "body": "Chunk long replay windows. Fix: relaywire/relaywire-node#437.",
+      "state": "done",
+      "status_name": "Done",
+      "assignee": null,
+      "updated_at": "{{today-8d}}"
+    }
+  ],
+  "repoFiles": {
+    "CHANGELOG.md": "# Changelog\n\n## Unreleased\n\n- Chunk long replay windows so a 24 hour replay no longer times out (RLY-377, #437)\n\n## v2.8.0 ({{today-12d}})\n\n- Respect Retry-After on 429 responses in the retry policy (RLY-412, #431)\n\n## v2.7.2 ({{today-40d}})\n\n- Fix signature header casing (#402)\n"
+  },
+  "adapterAnswers": {
+    "repo": {
+      "pr": [
+        {
+          "when": {
+            "number": "431"
+          },
+          "returns": {
+            "number": 431,
+            "title": "Respect Retry-After on 429 responses",
+            "state": "closed",
+            "merged": true,
+            "author": "dev-a",
+            "base": "main",
+            "head": "fix/retry-after",
+            "body": "Fixes RLY-412. Released in v2.8.0.",
+            "url": "https://github.com/relaywire/relaywire-node/pull/431",
+            "files": [
+              {
+                "path": "src/retry.ts",
+                "status": "modified",
+                "additions": 28,
+                "deletions": 6
+              },
+              {
+                "path": "test/retry.test.ts",
+                "status": "modified",
+                "additions": 40,
+                "deletions": 0
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "number": "437"
+          },
+          "returns": {
+            "number": 437,
+            "title": "Chunk long replay windows",
+            "state": "closed",
+            "merged": true,
+            "author": "dev-b",
+            "base": "main",
+            "head": "fix/replay-chunking",
+            "body": "Fixes RLY-377.",
+            "url": "https://github.com/relaywire/relaywire-node/pull/437",
+            "files": [
+              {
+                "path": "src/replay.ts",
+                "status": "modified",
+                "additions": 55,
+                "deletions": 9
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
