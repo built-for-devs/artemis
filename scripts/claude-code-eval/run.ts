@@ -37,7 +37,7 @@ const TREG_SERVER = join(HERE, `fake-treg-stdio${EXT}`);
 const SOURCE_SERVER = join(HERE, `fake-source-stdio${EXT}`);
 const SYNTH_DIR = join(REPO_ROOT, "fixtures", "synth");
 
-/** Turns a run may take. Full walks and write-ups take 25 to 40 turns on Haiku, so a lower limit cuts good runs short. */
+/** Turns a run may take. At 30, Haiku was cut off partway through the longest skills, such as a full journey-audit walk. */
 export const DEFAULT_MAX_TURNS = 60;
 
 export interface Options {
