@@ -194,6 +194,24 @@ function queryEvents(ws: Workspace, args: Row): Row {
   return { rows, total_events: totalEvents, total_users: totalUsers };
 }
 
+/**
+ * An `adapterAnswers` series cut to the asked range, so one entry can hold a long history: a row stays when its
+ * period (or, with interval "week", any day of its week) is in the range. Totals are recounted when rows go.
+ */
+function eventsInRange(canned: Row, args: Row): Row {
+  const rows = canned["rows"];
+  const [from, to] = [args["from"], args["to"]].map((d) => Date.parse(String(d).slice(0, 10))) as [number, number];
+  if (!Array.isArray(rows) || Number.isNaN(from) || Number.isNaN(to)) return canned;
+  const tail = args["interval"] === "week" ? 6 * DAY : 0;
+  const kept = (rows as Row[]).filter((r) => {
+    const start = Date.parse(String(r["period"] ?? ""));
+    return Number.isNaN(start) || (start <= to && start + tail >= from);
+  });
+  if (kept.length === rows.length) return canned;
+  const sum = (key: string): number => kept.reduce((a, r) => a + (typeof r[key] === "number" ? r[key] : 0), 0);
+  return { ...canned, rows: kept, total_events: sum("events"), total_users: null };
+}
+
 function total(ws: Workspace, kind: EventKind, days: number[]): number {
   return rangeTotal(ws, "analytics", kind, days);
 }
@@ -374,9 +392,10 @@ function answerOf(kind: SourceKind, op: string, args: Row, ws: Workspace, brands
   if (fn) {
     const read = (from: Workspace): Row => fn(from, args, brands);
     const canned = cannedAnswer(ws, kind, op, args);
-    return canned ? cannedWithWrites(ws, op, args, canned, read) : read(withWrites(ws));
+    if (!canned) return read(withWrites(ws));
+    return op === "query_events" ? eventsInRange(canned, args) : cannedWithWrites(ws, op, args, canned, read);
   }
-  const def = adapterTools(kind, ws.connectedAdapters?.includes(kind) ?? false).find((t) => t.name === op);
+  const def = adapterTools(kind, ws.connectedAdapters?.includes(kind) ?? false, ws.adapterTools?.[kind]).find((t) => t.name === op);
   return def ? answerAdapter(kind, def, args, ws) : null;
 }
 

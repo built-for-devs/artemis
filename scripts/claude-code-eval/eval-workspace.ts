@@ -24,6 +24,8 @@ type Row = Record<string, unknown>;
  *   _adapters  a list of source kinds to connect, e.g. ["browser", "crm"]: any of SOURCE_KINDS, and the only
  *           way to connect those in ADAPTER_KINDS. A kind listed here is on whatever its boolean key says,
  *           and its write operations are served too
+ *   _adapterTools  which adapter answers for a connected kind, e.g. { "enrichment": "dev-trace" }: the tool in the
+ *           plugin's adapters/<kind>-<tool>. Its integrations mapping names that tool, unless the overlay maps it
  *
  * A `{{today}}`, `{{today-12d}}` or `{{today+3d}}` in any of its strings becomes that calendar day, for
  * state that must be recent or old whenever the eval runs.
@@ -35,6 +37,8 @@ export interface Overlay {
   sources?: Partial<Record<SourceKind, boolean>>;
   /** The kinds `_adapters` lists. */
   adapters?: SourceKind[];
+  /** The tool `_adapterTools` names for a kind. */
+  adapterTools?: Partial<Record<SourceKind, string>>;
 }
 
 export function overlayPath(pluginDir: string, skill: string, id: number): string {
@@ -76,6 +80,20 @@ function listedAdapters(raw: Row, file: string): SourceKind[] {
   });
 }
 
+/** The tool an overlay's `_adapterTools` names for each kind, checked against the plugin's adapters. */
+function namedTools(raw: Row, adapters: SourceKind[], pluginDir: string, file: string): Partial<Record<SourceKind, string>> {
+  const named = raw["_adapterTools"] ?? {};
+  if (typeof named !== "object" || Array.isArray(named)) throw new Error(`overlay ${file}: _adapterTools must be an object of source kind to tool, e.g. { "enrichment": "dev-trace" }`);
+  return Object.fromEntries(
+    Object.entries(named as Row).map(([name, tool]) => {
+      const kind = adapters.find((k) => k === name);
+      if (!kind) throw new Error(`overlay ${file}: _adapterTools names "${name}", which _adapters does not connect`);
+      if (typeof tool !== "string" || !/^[a-z0-9-]+$/.test(tool) || !existsSync(join(pluginDir, "adapters", `${kind}-${tool}`, "SKILL.md"))) throw new Error(`overlay ${file}: _adapterTools names ${JSON.stringify(tool)} for ${kind}, and there is no adapters/${kind}-${String(tool)}`);
+      return [kind, tool];
+    }),
+  );
+}
+
 /** Which sources the overlay turns on or off: the older boolean keys, then every kind in `_adapters` on. */
 function overlaySources(raw: Row, adapters: SourceKind[]): Partial<Record<SourceKind, boolean>> {
   const set = SOURCE_KINDS.flatMap((k) => {
@@ -96,12 +114,13 @@ export function loadOverlay(pluginDir: string, skill: string, id: number, now = 
   }
   const data = Object.fromEntries(Object.entries(raw).filter(([k]) => !k.startsWith("_")));
   const adapters = listedAdapters(raw, file);
+  const adapterTools = namedTools(raw, adapters, pluginDir, file);
   const sources = overlaySources(raw, adapters);
   checkAdapterAnswers(data["adapterAnswers"], (name) => {
     const kind = asKind(name);
     return kind ? sourceOperations(kind, true) : null;
   }, file);
-  return { data, ...(typeof raw["_treg"] === "boolean" ? { treg: raw["_treg"] } : {}), synth: raw["_synth"] === true, ...(Object.keys(sources).length ? { sources } : {}), ...(adapters.length ? { adapters } : {}) };
+  return { data, ...(typeof raw["_treg"] === "boolean" ? { treg: raw["_treg"] } : {}), synth: raw["_synth"] === true, ...(Object.keys(sources).length ? { sources } : {}), ...(adapters.length ? { adapters } : {}), ...(Object.keys(adapterTools).length ? { adapterTools } : {}) };
 }
 
 /** The adapter categories a skill declares in its `artemis-adapters` metadata, without "(optional)". */
@@ -232,6 +251,18 @@ function withSources(ws: Workspace, sources: Partial<Record<SourceKind, boolean>
   return { ...ws, integrations };
 }
 
+/** What a named tool's mapping holds when it is more than the connector. */
+const TOOL_FIELDS: Record<string, Row> = { "enrichment-dev-trace": { checkout: "/opt/dev-trace-skill", paid_layers: "" } };
+
+/** Maps each tool `_adapterTools` names, in place of the base workspace's tool for that kind; a mapping the overlay sets or removes stays as it is. */
+function withNamedTools(ws: Workspace, overlay: Overlay): Workspace {
+  const set = (overlay.data["integrations"] ?? {}) as Row;
+  const named = Object.entries(overlay.adapterTools ?? {}) as [SourceKind, string][];
+  const mapped = named.filter(([kind]) => !SOURCE_INTEGRATION_KEYS[kind].some((k) => k in set));
+  const entries = mapped.map(([kind, tool]) => [SOURCE_INTEGRATIONS[kind][0], { tool, fields: TOOL_FIELDS[`${kind}-${tool}`] ?? { connector: "mcp" } }]);
+  return { ...ws, integrations: { ...ws.integrations, ...Object.fromEntries(entries) }, adapterTools: Object.fromEntries(named) };
+}
+
 export function buildEvalWorkspace(i: EvalWorkspaceInput): Workspace {
   let ws = withShippedRubrics(i.base, i.shippedRubrics);
   if (i.synth?.describes_company && (!i.overlay || i.overlay.synth)) ws = synthWorkspace(ws, i.synth);
@@ -239,6 +270,7 @@ export function buildEvalWorkspace(i: EvalWorkspaceInput): Workspace {
   if (i.treg) ws = { ...ws, integrations: { ...ws.integrations, treg: withTregFields(ws.integrations["treg"]) } };
   if (i.sources) ws = withSources(ws, i.sources, i.overlay);
   if (i.overlay?.adapters) ws = { ...ws, connectedAdapters: i.overlay.adapters };
+  if (i.overlay?.adapterTools) ws = withNamedTools(ws, i.overlay);
   return ws;
 }
 

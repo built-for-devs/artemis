@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import type { Workspace } from "../../src/eval/fake-quiver-workspace.ts";
 import { cannedAnswer, checkArgs, type InputSchema } from "./adapter-answers.ts";
 import { scoreAnswer } from "./fake-ai-visibility.ts";
+import { DEV_TRACE_TOOLS } from "./fake-dev-trace.ts";
 import { actOnPage, openPage, readPage, screenshotPage } from "./fake-browser.ts";
 import { readRepo } from "./fake-repo.ts";
 import { recordCrm, recordIssue, recordTags, withTags, withWrites, writtenTags } from "./fake-writes.ts";
@@ -27,8 +28,8 @@ export interface AdapterTool {
   fallback: (args: Row, ws: Workspace) => Row;
   /** Keeps what a write did, so this run's later reads show it. */
   record?: (args: Row, result: Row, ws: Workspace) => void;
-  /** Puts this run's writes into a read's answer. */
-  refresh?: (ws: Workspace, answer: Row) => Row;
+  /** Finishes an answer: puts this run's writes into a read, or notes what the call asked for and did not get. */
+  refresh?: (ws: Workspace, answer: Row, args: Row) => Row;
 }
 
 const str = { type: "string", minLength: 1 };
@@ -223,9 +224,13 @@ export const WRITE_TOOLS: Partial<Record<string, AdapterTool[]>> = {
   ],
 };
 
+/** Adapters whose operations take or return more than their category's interface, by kind and the tool `_adapterTools` names. */
+const TOOL_VARIANTS: Partial<Record<string, Record<string, AdapterTool[]>>> = { enrichment: { "dev-trace": DEV_TRACE_TOOLS } };
+
 /** The tools defined here for a kind: all of a new kind's, and an older kind's writes when `_adapters` connected it. */
-export function adapterTools(kind: string, viaAdapters: boolean): AdapterTool[] {
-  return ADAPTER_TOOLS[kind as AdapterKind] ?? (viaAdapters ? (WRITE_TOOLS[kind] ?? []) : []);
+export function adapterTools(kind: string, viaAdapters: boolean, tool?: string): AdapterTool[] {
+  const variant = tool === undefined ? undefined : TOOL_VARIANTS[kind]?.[tool];
+  return variant ?? ADAPTER_TOOLS[kind as AdapterKind] ?? (viaAdapters ? (WRITE_TOOLS[kind] ?? []) : []);
 }
 
 /** Answers one call: the workspace's own data, then the overlay's matching `adapterAnswers` entry, then the fallback. */
@@ -234,5 +239,5 @@ export function answerAdapter(kind: string, def: AdapterTool, args: Row, ws: Wor
   const answer = def.own?.(args, ws) ?? cannedAnswer(ws, kind, def.name, args) ?? def.fallback(args, withWrites(ws));
   if ("error" in answer) return answer;
   def.record?.(args, answer, ws);
-  return def.refresh?.(ws, answer) ?? answer;
+  return def.refresh?.(ws, answer, args) ?? answer;
 }

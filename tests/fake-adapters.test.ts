@@ -23,6 +23,10 @@ function overlayOf(raw: Row) {
   const plugin = mkdtempSync(join(tmpdir(), "artemis-overlay-"));
   const dir = join(plugin, "skills", "demo", "evals", "fixtures");
   mkdirSync(dir, { recursive: true });
+  for (const adapter of ["enrichment-dev-trace", "enrichment-github", "crm-hubspot"]) {
+    mkdirSync(join(plugin, "adapters", adapter), { recursive: true });
+    writeFileSync(join(plugin, "adapters", adapter, "SKILL.md"), "");
+  }
   writeFileSync(join(dir, "1.json"), JSON.stringify(raw));
   return loadOverlay(plugin, "demo", 1)!;
 }
@@ -83,7 +87,8 @@ describe("_adapters", () => {
       }
     }
     expect(checked).toBeGreaterThan(50);
-  });
+    // Prepares every eval in the catalog twice, which takes longer than the default limit on a busy machine.
+  }, 60_000);
 
   it("keeps ai-engines and ai-visibility apart in the mapping they share", () => {
     const both = workspaceOf({ _adapters: ["ai-visibility", "ai-engines"] });
@@ -273,6 +278,86 @@ describe("a run's own writes", () => {
     expect(call("tag", { ticket_id: "t2", add: ["p3"] })["tags"]).toEqual(["docs", "p3"]);
     expect(call("read_ticket", { ticket_id: "t1" })["tags"]).toEqual(["p1", "p2"]);
     expect(call("list_tickets", { status: "any", since: "2026-11-01" })["tickets"].map((t: Row) => t["tags"])).toEqual([["p1", "p2"], ["docs", "p3"]]);
+  });
+});
+
+describe("_adapterTools", () => {
+  const email = "dana@x.example";
+  const report = { kind: null, name: "Dana", match_status: "probable", depths_run: [0, 1, 2], errors: ["gravatar: timeout"], fields: { name: { value: "Dana", confidence: 0.8, sources: ["github"], conflict: null } } };
+  const raw = { _adapters: ["enrichment"], _adapterTools: { enrichment: "dev-trace" }, adapterAnswers: { enrichment: { email_or_domain_to_profile: [{ when: { email }, returns: report }] } } };
+  const ws = workspaceOf(raw);
+  const ask = (args: Row) => answerSource("enrichment", "email_or_domain_to_profile", args, ws);
+
+  it("maps and presents the named tool, and leaves a mapping the overlay sets", () => {
+    expect(ws.integrations["enrichment"]).toEqual({ tool: "dev-trace", fields: { checkout: "/opt/dev-trace-skill", paid_layers: "" } });
+    const line = runSystemPrompt("demo", false, ["enrichment"], ws);
+    expect(line).toContain("the workspace's enrichment-dev-trace adapter");
+    expect(line).toContain("needs no shell");
+    const base = { ...emptyWorkspace(), integrations: { crm: { tool: "attio", fields: { stage: "stage" } } } };
+    const crm = { _adapters: ["crm"], _adapterTools: { crm: "hubspot" } };
+    expect(workspaceOf(crm, base).integrations["crm"]).toEqual({ tool: "hubspot", fields: { connector: "mcp" } });
+    expect(workspaceOf({ ...crm, integrations: { crm: null } }, base).integrations).toEqual({});
+    expect(runSystemPrompt("demo", false, ["crm"], workspaceOf(crm))).toContain("crm-hubspot adapter");
+  });
+
+  it("leaves the workspace and prompt alone without the key", () => {
+    const plain = workspaceOf({ _adapters: ["enrichment"] });
+    expect(plain).not.toHaveProperty("adapterTools");
+    expect(plain.integrations["enrichment"]).toMatchObject({ tool: "github" });
+    expect(runSystemPrompt("demo", false, ["enrichment"], plain)).toContain("the workspace's enrichment adapter and");
+    expect(sourceTools("enrichment", true)[0]!.inputSchema.properties).not.toHaveProperty("deep");
+  });
+
+  it("refuses a tool the plugin has no adapter for, or a kind that is not connected", () => {
+    expect(() => overlayOf({ _adapters: ["enrichment"], _adapterTools: { enrichment: "clearbit" } })).toThrow(/1\.json: _adapterTools names "clearbit" for enrichment/);
+    expect(() => overlayOf({ _adapters: ["enrichment"], _adapterTools: { enrichment: "../x" } })).toThrow(/_adapterTools names/);
+    expect(() => overlayOf({ _adapterTools: { enrichment: "dev-trace" } })).toThrow(/which _adapters does not connect/);
+    expect(() => overlayOf({ _adapters: ["enrichment"], _adapterTools: ["dev-trace"] })).toThrow(/must be an object/);
+  });
+
+  it("answers as Dev Trace: its report, nothing found, a domain, and a paid or deep request that does not run", () => {
+    expect(ask({ email })).toEqual({ isError: false, body: report });
+    expect(ask({ email: "no@x.example" })).toEqual({ isError: false, body: { match_status: "unverified_candidates", depths_run: [0, 1, 2], errors: [] } });
+    expect(ask({ domain: "x.example" })).toMatchObject({ isError: false, body: { error: "unsupported", detail: expect.stringContaining("not a domain") } });
+    expect(ask({})).toMatchObject({ isError: true, body: { status: 400 } });
+    const paid = body(ask({ email, deep: true, env_keys: ["HUNTER_API_KEY"] }));
+    expect(paid["errors"]).toEqual(["gravatar: timeout", "hunter: skipped, HUNTER_API_KEY is not set on this host", "sixtyfour: skipped, SIXTYFOUR_API_KEY is not set on this host"]);
+    expect(paid["depths_run"]).toEqual([0, 1, 2]);
+    expect(Object.keys(sourceTools("enrichment", true, "dev-trace")[0]!.inputSchema.properties)).toEqual(["email", "domain", "max_depth", "env_keys", "bio", "deep", "tier"]);
+  });
+});
+
+describe("analytics adapterAnswers", () => {
+  const week = (period: string, events: number) => ({ period, breakdown: "acme.example", events, users: 3 });
+  const rows = [week("2026-10-26", 40), week("2026-11-02", 30), week("2026-11-09", 20)];
+  const base = loadFixtureWorkspace(join(root, "fixtures", "workspace"));
+  const ws = { ...base, adapterAnswers: { analytics: { query_events: [{ when: { event: "event_delivered" }, returns: { rows, total_events: 90, total_users: 5 } }] } } };
+  const ask = (args: Row, from = ws as Workspace) => body(answerSource("analytics", "query_events", { event: "event_delivered", interval: "week", ...args }, from));
+
+  it("gives the matching series, cut to the asked range", () => {
+    expect(ask({ from: "2026-10-26", to: "2026-11-15" })).toEqual({ rows, total_events: 90, total_users: 5 });
+    expect(ask({ from: "2026-11-04", to: "2026-11-15" })).toEqual({ rows: rows.slice(1), total_events: 50, total_users: null });
+    expect(ask({ from: "2025-10-26", to: "2025-11-15" })["rows"]).toEqual([]);
+  });
+
+  it("falls back to the snapshots when nothing matches", () => {
+    const signups = { event: "user_signed_up", from: "2026-11-10", to: "2026-11-20" };
+    expect(ask(signups)["rows"].length).toBeGreaterThan(0);
+    expect(ask(signups)).toEqual(ask(signups, base));
+  });
+
+  it("holds the pages each identified contact viewed, in order, so first, last and any touch can be worked out", () => {
+    const view = (period: string, breakdown: string) => ({ period, breakdown, events: 1, users: 1 });
+    const ana = [view("{{today-80d}}", "/blog/retries"), view("{{today-74d}}", "/pricing"), view("{{today-72d}}", "/blog/replay")];
+    const entry = (filters: string, rows: Row[]) => ({ when: { event: "$pageview", filters }, returns: { rows, total_events: rows.length, total_users: rows.length ? 1 : 0 } });
+    const contacts = workspaceOf({ adapterAnswers: { analytics: { query_events: [entry("ana@acme.example", ana), entry("bo@birch.example", [view("{{today-40d}}", "/docs")]), entry("@", [])] } } });
+    const day = (ago: number) => new Date(Date.now() - ago * 86_400_000).toISOString().slice(0, 10);
+    const pages = (value: string, to = day(0)) =>
+      body(answerSource("analytics", "query_events", { event: "$pageview", from: day(90), to, interval: "day", breakdown: "$pathname", filters: [{ property: "email", op: "eq", value }] }, contacts))["rows"].map((r: Row) => r["breakdown"]);
+    expect(pages("ana@acme.example")).toEqual(["/blog/retries", "/pricing", "/blog/replay"]);
+    expect(pages("ana@acme.example", day(73))).toEqual(["/blog/retries", "/pricing"]);
+    expect(pages("Bo@birch.example")).toEqual(["/docs"]);
+    expect(pages("nobody@cedar.example")).toEqual([]);
   });
 });
 

@@ -187,7 +187,7 @@ function sessionLines(ws: Pick<Workspace, "settings" | "repoFiles"> | undefined)
   ];
 }
 
-export function runSystemPrompt(skill: string, treg: boolean, sources: SourceKind[] = [], workspace?: Pick<Workspace, "settings" | "repoFiles" | "connectedAdapters">): string {
+export function runSystemPrompt(skill: string, treg: boolean, sources: SourceKind[] = [], workspace?: Pick<Workspace, "settings" | "repoFiles" | "connectedAdapters" | "adapterTools">): string {
   return [
     `You are being evaluated running the Artemis plugin skill artemis:${skill}.`,
     "This run is unattended: no person will answer anything in this session.",
@@ -196,7 +196,7 @@ export function runSystemPrompt(skill: string, treg: boolean, sources: SourceKin
     treg
       ? "Treg is connected as the `treg` MCP server: make every Treg call with its call_provider tool (it stands in for https://treg.to/call/<path>), and use catalog_search, catalog_get and balance for the catalog."
       : "Treg is not connected in this workspace.",
-    ...sources.map((k) => sourceLine(k, workspace?.connectedAdapters?.includes(k) ?? false)),
+    ...sources.map((k) => sourceLine(k, workspace?.connectedAdapters?.includes(k) ?? false, workspace?.adapterTools?.[k])),
     `Invoke the artemis:${skill} skill with the Skill tool and follow it, together with the conventions it loads.`,
   ].join(" ");
 }

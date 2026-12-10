@@ -128,11 +128,23 @@ Each eval's workspace is built in layers:
    skill holds a write back until a decision is answered yes. Later reads in the same run show what it
    wrote: a filed issue, an upserted record, a ticket's new tags. That is kept in memory by that
    source's server, so it never reaches another source (a PR opened through `publish` is not in `repo`).
+   - **`_adapterTools`** names the adapter that answers for a connected kind, `{ "enrichment": "dev-trace" }`:
+     one of the plugin's `adapters/<kind>-<tool>`. The integrations mapping and the system prompt name it,
+     unless the overlay maps the kind itself. The operations stay the interface's, except for `dev-trace`:
+     its server stands in for the Dev Trace command, so it needs no shell, takes the command's flags and
+     vendor keys as inputs (a paid or `--deep` request shows in the call log and never runs), answers
+     `unsupported` for a domain, and returns Dev Trace's `fields`, `match_status`, `depths_run` and
+     `errors`. It leaves `kind` null: the role mailbox rule is the session's to apply.
    - **`adapterAnswers`** holds the answers: `{ "<kind>": { "<op>": [{ "when": { "<arg>": "<value>" },
      "returns": {...} }] } }`. The first entry whose every `when` matches wins, and one with no `when`
      always matches, so put it last. Text matches when the argument contains it, ignoring case; a list
      argument when any element does; a number or boolean when equal. A `returns` with an `error` key is
      an error result, except `"error": "unsupported"`, which the interfaces define as a normal result. An unknown kind or operation, or an entry with no `returns`, is refused.
+     It works for every kind, `analytics` and `search-console` too, which fall back to the snapshots when
+     nothing matches. The `rows` of a `query_events` answer are cut to the asked range by their `period`.
+     For the pages each identified contact viewed, give one entry per contact with
+     `"when": { "event": "$pageview", "filters": "<email>" }` and dated rows whose `breakdown` is the page
+     path, then a last entry with `"filters": "@"` and no rows, so an unknown contact has no history.
    - **With no match**, a list is empty, a single item is the error `not found: <id>`, and a write
      succeeds in the documented shape. `score_answer` is worked out from its inputs, with
      `framing` only `neutral` or `none`, and an empty answer is `no_answer`. `run_prompt_set` reaches no
