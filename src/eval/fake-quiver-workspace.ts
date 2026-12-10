@@ -62,6 +62,8 @@ export interface Workspace {
   adapterAnswers?: Record<string, Record<string, unknown>>;
   /** The source kinds the overlay's `_adapters` connected; absent without that key. */
   connectedAdapters?: string[];
+  /** The adapter tool the overlay's `_adapterTools` names for a connected kind; absent without that key. */
+  adapterTools?: Record<string, string>;
 }
 
 const LIST_FILES = {

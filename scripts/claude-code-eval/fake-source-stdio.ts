@@ -36,7 +36,7 @@ async function main(): Promise<void> {
   const brands = (process.env["SOURCE_BRANDS"] ?? "").split(",").filter(Boolean);
   const logFile = requireEnv("SOURCE_CALL_LOG");
   const ws = loadWorkspaceFile(requireEnv("QUIVER_WORKSPACE_FILE"));
-  const tools = sourceTools(kind, ws.connectedAdapters?.includes(kind) ?? false);
+  const tools = sourceTools(kind, ws.connectedAdapters?.includes(kind) ?? false, ws.adapterTools?.[kind]);
   let seq = 0;
   const server = new Server({ name: kind, version: "0.0.0-fake" }, { capabilities: { tools: {} } });
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }));

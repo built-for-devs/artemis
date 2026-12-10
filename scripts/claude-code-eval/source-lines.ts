@@ -32,10 +32,17 @@ function listed(names: string[]): string {
   return names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 }
 
-/** The sentence for one source. `viaAdapters`: the overlay's `_adapters` connected it, so its write operations are served too. */
-export function sourceLine(kind: SourceKind, viaAdapters: boolean): string {
+/** What else a session needs to know about an adapter that a server stands in for. */
+const TOOL_NOTES: Record<string, string> = { "enrichment-dev-trace": " The server runs the Dev Trace command itself, so this adapter needs no shell here." };
+
+/**
+ * The sentence for one source. `viaAdapters`: the overlay's `_adapters` connected it, so its write operations
+ * are served too. `tool`: the adapter `_adapterTools` names, as in enrichment-dev-trace.
+ */
+export function sourceLine(kind: SourceKind, viaAdapters: boolean, tool?: string): string {
   const ops = sourceOperations(kind, viaAdapters);
+  const adapter = tool ? `${kind}-${tool}` : kind;
   const fixed = SOURCE_LINES[kind];
-  if (fixed && ops.length === sourceOperations(kind).length) return fixed;
-  return `${SOURCE_SUBJECTS[kind] ?? `${kind} is`} connected as the \`${kind}\` MCP server: it stands in for the workspace's ${kind} adapter and its field mapping, so call its ${listed(ops)} tool${ops.length > 1 ? "s" : ""} directly with the adapter's interface inputs.`;
+  if (fixed && !tool && ops.length === sourceOperations(kind).length) return fixed;
+  return `${SOURCE_SUBJECTS[kind] ?? `${kind} is`} connected as the \`${kind}\` MCP server: it stands in for the workspace's ${adapter} adapter and its field mapping, so call its ${listed(ops)} tool${ops.length > 1 ? "s" : ""} directly with the adapter's interface inputs.${TOOL_NOTES[adapter] ?? ""}`;
 }

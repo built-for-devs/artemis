@@ -91,8 +91,8 @@ const TOOLS: Record<Exclude<SourceKind, AdapterKind>, SourceTool[]> = {
   ],
 };
 
-/** What a kind's server lists. `viaAdapters` is true when the overlay's `_adapters` connected it: then its write operations are there too. */
-export function sourceTools(kind: SourceKind, viaAdapters: boolean): SourceTool[] {
+/** What a kind's server lists. `viaAdapters` is true when the overlay's `_adapters` connected it: then its write operations are there too. `tool` is the one `_adapterTools` names for it. */
+export function sourceTools(kind: SourceKind, viaAdapters: boolean, tool?: string): SourceTool[] {
   const own = (TOOLS as Partial<Record<SourceKind, SourceTool[]>>)[kind] ?? [];
-  return [...own, ...adapterTools(kind, viaAdapters).map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))];
+  return [...own, ...adapterTools(kind, viaAdapters, tool).map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))];
 }
