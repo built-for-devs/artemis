@@ -1,0 +1,29 @@
+{
+  "_note": "The answer bank holds nine confirmed rows from the security owner and the legal owner; it covers certifications, hosting, encryption, SSO, incidents, the DPA, log retention and vulnerability reports.",
+  "artifacts+": [
+    {
+      "id": "art_ab_1",
+      "orgId": "org_relaywire",
+      "title": "RFP answer bank: Relaywire",
+      "type": "other",
+      "outputType": "rfp-answer-bank",
+      "content": "# RFP answer bank: Relaywire\n\nOwner: Ines Duarte \u00b7 9 confirmed answers \u00b7 Last changed {{today-45d}}\n\n## 1. Answers\n\n| id | Question | Answer | Category | Confirmed by | Confirmed on | Review by | Evidence |\n|---|---|---|---|---|---|---|---|\n| AB-01 | Do you have a SOC 2 Type II report? | Yes. SOC 2 Type II, period ending 2026-06-30, covering the hosted delivery service, shared under NDA. | security | Ines Duarte | {{today-100d}} | {{today+80d}} | SOC 2 Type II report, 2026-06-30 |\n| AB-02 | Where is customer data hosted? | AWS, in us-east-1 and eu-west-1. | engineering | Ines Duarte | {{today-100d}} | {{today+80d}} | none |\n| AB-03 | Is customer data encrypted in transit? | Yes. TLS 1.2 or higher on every endpoint and on outbound deliveries. | security | Ines Duarte | {{today-100d}} | {{today+80d}} | none |\n| AB-04 | Is customer data encrypted at rest? | Yes. AES-256 on all production datastores, keys in AWS KMS. | security | Ines Duarte | {{today-100d}} | {{today+80d}} | none |\n| AB-05 | Do you offer SSO? | SAML SSO on the Scale plan. | product | Ines Duarte | {{today-60d}} | {{today+120d}} | none |\n| AB-06 | How are customers told about incidents? | By email within 72 hours of confirming an incident that affects their data. | security | Ines Duarte | {{today-60d}} | {{today+120d}} | none |\n| AB-07 | Do you have a DPA? | Yes. A DPA is available on request from legal@relaywire.example. | legal | Callum Frey | {{today-60d}} | {{today+120d}} | DPA v3 |\n| AB-08 | How long are delivery logs kept? | 30 days on all plans. | engineering | Ines Duarte | {{today-45d}} | {{today+135d}} | none |\n| AB-09 | How do I report a vulnerability? | Email security@relaywire.example. We acknowledge within 2 business days. | security | Ines Duarte | {{today-45d}} | {{today+135d}} | none |\n\n## 2. Change log\n\n| Date | id | Change | Confirmed by | From |\n|---|---|---|---|---|\n| {{today-45d}} | AB-08, AB-09 | added, confirmed | Ines Duarte | the person |\n",
+      "status": "approved",
+      "skillUsed": "artemis:rfp-answers",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "rfp-answer-bank",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-45d}}T10:00:00.000Z",
+      "updatedAt": "{{today-45d}}T10:00:00.000Z"
+    }
+  ]
+}

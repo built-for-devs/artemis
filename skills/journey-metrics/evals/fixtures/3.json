@@ -1,0 +1,29 @@
+{
+  "_note": "A tracking plan from about six weeks ago that maps five stages to events and has no event for Expansion or Advocacy.",
+  "artifacts+": [
+    {
+      "id": "art_tp_1",
+      "orgId": "org_relaywire",
+      "title": "Tracking plan: Relaywire {{today-40d}}",
+      "type": "other",
+      "outputType": "tracking-plan",
+      "content": "# Tracking plan: Relaywire {{today-40d}}\n\nAudience: backend-leads \u00b7 {{today-40d}} \u00b7 Owner: Tessa Kriesel \u00b7 Quiver: art_tp_1\n\n## 1. Questions the data must answer\n\nWhere do developers drop between signup and a delivered event, and how long does it take.\n\n## 2. Milestones\n\n| Stage | Milestone | Event |\n|---|---|---|\n| Discovery | first session on the site or docs | $pageview |\n| First Impression | signup completed | user_signed_up |\n| Onboarding Setup | first API key created | api_key_created |\n| First Value | first event delivered to an endpoint | first_event_delivered |\n| Adoption | events delivered on 3 distinct days in 28 days | first_event_delivered (3 distinct days) |\n| Expansion | none yet | no event |\n| Advocacy | none yet | no event |\n\n## 3. Events\n\n| Event | Fires when | Properties |\n|---|---|---|\n| $pageview | a page loads | $pathname, $utm_source |\n| user_signed_up | an account is created | $utm_source, account_id |\n| api_key_created | a key is created in the dashboard | account_id |\n| first_event_delivered | the first event reaches a customer endpoint | account_id |\n\n## 4. Properties and identity\n\nUsers are identified by account_id after signup. Visits before signup are anonymous.\n\n## 5. UTM convention\n\nutm_source, utm_medium and utm_campaign in lowercase.\n\n## 8. Implementation tasks\n\n1. Add an event for Expansion (a second endpoint or a teammate invited). Owner: Tessa Kriesel.\n",
+      "status": "approved",
+      "skillUsed": "artemis:tracking-plan",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "tracking-plan",
+        "backend-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-40d}}T10:00:00.000Z",
+      "updatedAt": "{{today-40d}}T10:00:00.000Z"
+    }
+  ]
+}

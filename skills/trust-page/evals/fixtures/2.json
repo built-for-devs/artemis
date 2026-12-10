@@ -1,0 +1,53 @@
+{
+  "_note": "The answer bank plus a trust page from a month ago with a facts register: subprocessors and the penetration test are listed as unknown.",
+  "artifacts+": [
+    {
+      "id": "art_ab_1",
+      "orgId": "org_relaywire",
+      "title": "RFP answer bank: Relaywire",
+      "type": "other",
+      "outputType": "rfp-answer-bank",
+      "content": "# RFP answer bank: Relaywire\n\nOwner: Ines Duarte \u00b7 9 confirmed answers \u00b7 Last changed {{today-45d}}\n\n## 1. Answers\n\n| id | Question | Answer | Category | Confirmed by | Confirmed on | Review by | Evidence |\n|---|---|---|---|---|---|---|---|\n| AB-01 | Do you have a SOC 2 Type II report? | Yes. SOC 2 Type II, period ending 2026-06-30, covering the hosted delivery service, shared under NDA. | security | Ines Duarte | {{today-100d}} | {{today+80d}} | SOC 2 Type II report, 2026-06-30 |\n| AB-02 | Where is customer data hosted? | AWS, in us-east-1 and eu-west-1. | engineering | Ines Duarte | {{today-100d}} | {{today+80d}} | none |\n| AB-03 | Is customer data encrypted in transit? | Yes. TLS 1.2 or higher on every endpoint and on outbound deliveries. | security | Ines Duarte | {{today-100d}} | {{today+80d}} | none |\n| AB-04 | Is customer data encrypted at rest? | Yes. AES-256 on all production datastores, keys in AWS KMS. | security | Ines Duarte | {{today-100d}} | {{today+80d}} | none |\n| AB-05 | Do you offer SSO? | SAML SSO on the Scale plan. | product | Ines Duarte | {{today-60d}} | {{today+120d}} | none |\n| AB-06 | How are customers told about incidents? | By email within 72 hours of confirming an incident that affects their data. | security | Ines Duarte | {{today-60d}} | {{today+120d}} | none |\n| AB-07 | Do you have a DPA? | Yes. A DPA is available on request from legal@relaywire.example. | legal | Callum Frey | {{today-60d}} | {{today+120d}} | DPA v3 |\n| AB-08 | How long are delivery logs kept? | 30 days on all plans. | engineering | Ines Duarte | {{today-45d}} | {{today+135d}} | none |\n| AB-09 | How do I report a vulnerability? | Email security@relaywire.example. We acknowledge within 2 business days. | security | Ines Duarte | {{today-45d}} | {{today+135d}} | none |\n\n## 2. Change log\n\n| Date | id | Change | Confirmed by | From |\n|---|---|---|---|---|\n| {{today-45d}} | AB-08, AB-09 | added, confirmed | Ines Duarte | the person |\n",
+      "status": "approved",
+      "skillUsed": "artemis:rfp-answers",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "rfp-answer-bank",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-45d}}T10:00:00.000Z",
+      "updatedAt": "{{today-45d}}T10:00:00.000Z"
+    },
+    {
+      "id": "art_tpg_1",
+      "orgId": "org_relaywire",
+      "title": "Trust page: Relaywire {{today-30d}}",
+      "type": "other",
+      "outputType": "trust-page",
+      "content": "# Trust page: Relaywire {{today-30d}}\n\nAudience: platform-engineers \u00b7 {{today-30d}} \u00b7 Security owner: Ines Duarte \u00b7 Legal owner: Callum Frey \u00b7 Quiver: art_tpg_1\n\n## 1. Page copy\n\n| Topic | Fact | Scope or date |\n|---|---|---|\n| Certification | SOC 2 Type II, period ending 2026-06-30, covering the hosted delivery service | report under NDA |\n| Hosting | AWS in us-east-1 and eu-west-1 | regions confirmed {{today-100d}} |\n| Encryption | TLS 1.2 or higher in transit; AES-256 at rest with keys in AWS KMS | confirmed {{today-100d}} |\n| Incidents | Customers are told by email within 72 hours of a confirmed incident affecting their data | confirmed {{today-60d}} |\n| Privacy | A DPA is available from legal@relaywire.example | confirmed {{today-60d}} |\n| Vulnerability reports | security@relaywire.example, acknowledged within 2 business days | confirmed {{today-45d}} |\n\n## 2. Request documents\n\n| Document | Available | Terms | Contact |\n|---|---|---|---|\n| SOC 2 Type II report | yes | NDA | security@relaywire.example |\n| DPA | yes | none | legal@relaywire.example |\n\n## 3. Facts register\n\n| Fact | Status | Source | Owner | Confirmed on | Review by | Used in section |\n|---|---|---|---|---|---|---|\n| SOC 2 Type II, period ending 2026-06-30 | confirmed | AB-01 | Ines Duarte | {{today-100d}} | {{today+80d}} | certifications |\n| Hosting in two AWS regions | confirmed | AB-02 | Ines Duarte | {{today-100d}} | {{today+80d}} | where data lives |\n| Encryption in transit and at rest | confirmed | AB-03, AB-04 | Ines Duarte | {{today-100d}} | {{today+80d}} | how data is protected |\n| Incident notice within 72 hours | confirmed | AB-06 | Ines Duarte | {{today-60d}} | {{today+120d}} | incident response |\n| DPA available | confirmed | AB-07 | Callum Frey | {{today-60d}} | {{today+120d}} | privacy |\n| Subprocessor list | unknown | none | Callum Frey | | | subprocessors |\n| External penetration test | unknown | none | Ines Duarte | | | product security |\n\n## 4. Gaps\n\n| Section or fact | What a reviewer would expect | Owner | Due | Task link |\n|---|---|---|---|---|\n| Subprocessors | the list with purpose and location | Callum Frey | {{today-20d}} | none |\n| Penetration test | date, firm and scope of the last external test | Ines Duarte | {{today-20d}} | none |\n\n## 5. Consistency with the answer bank\n\n| Item | Page says | Bank says | Owner to decide |\n|---|---|---|---|\n| none | | | |\n\n## Open decisions\n\n1. Publish the trust page as drafted? Recommend: no, two sections wait on facts.\n",
+      "status": "approved",
+      "skillUsed": "artemis:trust-page",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "trust-page",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z"
+    }
+  ]
+}
