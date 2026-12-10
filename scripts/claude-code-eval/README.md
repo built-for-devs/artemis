@@ -32,7 +32,7 @@ For each eval:
    name (`treg.`, `analytics.`, `crm.`, `browser.`).
 3. Runs `claude -p "<prompt>" --plugin-dir <artemis> --mcp-config <cfg> --strict-mcp-config
    --setting-sources "" --output-format stream-json --verbose --permission-mode bypassPermissions
-   --max-turns 30` in an empty temp directory. `--setting-sources ""` keeps your own plugins,
+   --max-turns 60` in an empty temp directory. `--setting-sources ""` keeps your own plugins,
    skills and MCP servers out of the run; plugin hooks are disabled unless you pass
    `--with-hooks`. The bundled Artemis plugin has no hooks. The appended system prompt names
    the skill under test and says the run is unattended: no person will answer, so the session
@@ -176,7 +176,7 @@ Options:
 | `--fixture-dir <path>` | `fixtures/workspace` | the workspace the fake Quiver serves |
 | `--evals 1,3` | all | only these eval ids |
 | `--concurrency <n>` | 4 | evals at once |
-| `--max-turns <n>` | 30 | per run |
+| `--max-turns <n>` | 60 | per run |
 | `--model`, `--grader-model` | your default | model for the run, for the grader |
 | `--run-timeout-min <n>` | 20 | per run |
 | `--with-hooks` | off | keep any plugin hooks on |

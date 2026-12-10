@@ -37,6 +37,9 @@ const TREG_SERVER = join(HERE, `fake-treg-stdio${EXT}`);
 const SOURCE_SERVER = join(HERE, `fake-source-stdio${EXT}`);
 const SYNTH_DIR = join(REPO_ROOT, "fixtures", "synth");
 
+/** Turns a run may take. Full walks and write-ups take 25 to 40 turns on Haiku, so a lower limit cuts good runs short. */
+export const DEFAULT_MAX_TURNS = 60;
+
 export interface Options {
   skills: string[];
   pluginDir: string;
@@ -102,7 +105,7 @@ function usage(msg?: string): never {
   if (msg) process.stderr.write(`${msg}\n\n`);
   process.stderr.write(
     "usage: node scripts/claude-code-eval/run.ts (<skill> | --skills a,b,c | --all)\n" +
-      "  [--plugin-dir <path>] [--fixture-dir <path>] [--concurrency 4] [--max-turns 30]\n" +
+      "  [--plugin-dir <path>] [--fixture-dir <path>] [--concurrency 4] [--max-turns 60]\n" +
       "  [--evals 1,2] [--model <m>] [--grader-model <m>] [--run-timeout-min 20] [--with-hooks]\n" +
       "  [--synth auto|cache|off] [--synth-only]\n",
   );
@@ -161,7 +164,7 @@ function parseOptions(argv: string[]): Options {
     pluginDir,
     fixtureDir,
     concurrency: intOpt(values.concurrency, 4, "concurrency"),
-    maxTurns: intOpt(values["max-turns"], 30, "max-turns"),
+    maxTurns: intOpt(values["max-turns"], DEFAULT_MAX_TURNS, "max-turns"),
     runTimeoutMs: intOpt(values["run-timeout-min"], 20, "run-timeout-min") * 60_000,
     gradeTimeoutMs: 5 * 60_000,
     ...(values.model ? { model: values.model } : {}),
@@ -480,7 +483,7 @@ export function defaultOptions(over: Partial<Options> = {}): Options {
     pluginDir: REPO_ROOT,
     fixtureDir: join(REPO_ROOT, "fixtures", "workspace"),
     concurrency: 4,
-    maxTurns: 30,
+    maxTurns: DEFAULT_MAX_TURNS,
     runTimeoutMs: 20 * 60_000,
     gradeTimeoutMs: 5 * 60_000,
     evalIds: null,
