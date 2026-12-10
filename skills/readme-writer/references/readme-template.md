@@ -68,5 +68,5 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** what a person has to choose before this deliverable is final.
 - **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per line, each with the recommended answer.
+- **Structure:** a numbered list, one decision per line, each with the recommended answer. Every command left out because it could not be confirmed has its own line that names the command.
 - **Voice notes:** leave the section out when nothing is open. Never pad it.

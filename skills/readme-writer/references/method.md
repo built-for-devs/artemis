@@ -8,6 +8,7 @@
 | 1 | Opening | 50 words | What it is, who it is for, the problem it removes |
 | 2 | First success | 5 commands | Prerequisites with versions, commands, expected output |
 | 3 | Usage | 3 tasks | A short block per task |
+| 3b | Troubleshooting | 3 errors | The three most common errors from research, error text as reported, each with its fix |
 | 4 | Configuration | one table | Name, default, effect, from the source |
 | 5 | Docs and help | 5 links | Docs, issues, changelog, where to ask |
 | 6 | Contributing | 2 lines | Link to CONTRIBUTING and the test command |
