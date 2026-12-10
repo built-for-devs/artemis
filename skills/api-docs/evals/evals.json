@@ -25,8 +25,8 @@
       "expected_output": "Should confirm the audience from context in one line, find the new operations in the spec through the repo adapter and ask only for the spec path if it cannot be found.",
       "assertions": [
         "Confirms the audience from context rather than re-asking",
-        "Finds operations through the repo adapter before asking",
-        "Asks only for what the repo does not answer"
+        "Reads the operations from the product source (repo adapter or checkout) before asking anything",
+        "Raises at most one answer decision, and asks only for what the repo and README do not hold"
       ],
       "files": []
     },
