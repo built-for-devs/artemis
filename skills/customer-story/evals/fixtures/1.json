@@ -1,0 +1,123 @@
+{
+  "_note": "Three backend-developer interviews with their quotes and the permission each speaker gave, as the interviewer recorded it.",
+  "research+": [
+    {
+      "orgId": "org_relaywire",
+      "sourceType": "interview",
+      "contactStage": "customer",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedBy": "user_tessa",
+      "id": "r_cs_1",
+      "title": "Sundial interview 1: platform lead at a retail company",
+      "contactName": "Dara Whitlock",
+      "contactCompany": "Fenwick Retail",
+      "contactSegment": "backend-developers",
+      "researchDate": "2026-11-10T15:00:00.000Z",
+      "rawNotes": "40-minute interview with Dara Whitlock, platform lead at Fenwick Retail. Her team exports order data every night to three warehouse partners, and each export had a retry cron beside it. When a partner endpoint was slow the cron and the original job overlapped and the partner got the file twice. They moved the exports to the hosted delivery service and stopped adding retry code to new jobs within two weeks. Permission: Dara agreed by email on 2026-11-11 to be named with role and company on the website, in sales material and in outbound email.",
+      "summary": "Retry crons removed after moving exports to the hosted service.",
+      "reviewedAt": "2026-11-10T15:00:00.000Z",
+      "createdAt": "2026-11-10T15:00:00.000Z",
+      "updatedAt": "2026-11-10T15:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_cs_1",
+          "researchEntryId": "r_cs_1",
+          "quote": "We ran the retry cron every five minutes, it kept double-sending, and honestly after the second week we just deleted it.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "backend-developers",
+          "isFeatured": false,
+          "createdAt": "2026-11-10T15:00:00.000Z"
+        },
+        {
+          "id": "q_cs_2",
+          "researchEntryId": "r_cs_1",
+          "quote": "Honestly it's just nice not to think about it.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "backend-developers",
+          "isFeatured": false,
+          "createdAt": "2026-11-10T15:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "orgId": "org_relaywire",
+      "sourceType": "interview",
+      "contactStage": "customer",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedBy": "user_tessa",
+      "id": "r_cs_2",
+      "title": "Sundial interview 2: backend developer at a payments company",
+      "contactName": null,
+      "contactCompany": "a payments company",
+      "contactSegment": "backend-developers",
+      "researchDate": "2026-11-12T15:00:00.000Z",
+      "rawNotes": "35-minute interview with a backend developer at a payments company who asked not to be named. Their on-call pages used to come from jobs that failed with no trace. After the move, a missed delivery shows up as a missed delivery in the dashboard. Permission: described by role and industry only, for website and sales use. Not to be named, and not for outbound.",
+      "summary": "On-call pages dropped once failed deliveries became visible.",
+      "reviewedAt": "2026-11-12T15:00:00.000Z",
+      "createdAt": "2026-11-12T15:00:00.000Z",
+      "updatedAt": "2026-11-12T15:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_cs_3",
+          "researchEntryId": "r_cs_2",
+          "quote": "The page stopped waking me at 3 a.m. because a missed delivery now shows up as a missed delivery, not as a mystery.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "backend-developers",
+          "isFeatured": false,
+          "createdAt": "2026-11-12T15:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "orgId": "org_relaywire",
+      "sourceType": "interview",
+      "contactStage": "customer",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedBy": "user_tessa",
+      "id": "r_cs_3",
+      "title": "Sundial interview 3: backend developer at a billing startup",
+      "contactName": "Tomasz Brandt",
+      "contactCompany": "Ledgerly",
+      "contactSegment": "backend-developers",
+      "researchDate": "2026-11-14T15:00:00.000Z",
+      "rawNotes": "30-minute interview with Tomasz Brandt, backend developer at Ledgerly. He moved forty webhook endpoints in one afternoon. No permission has been asked or recorded for Tomasz yet.",
+      "summary": "Migration of forty endpoints took one afternoon.",
+      "reviewedAt": "2026-11-14T15:00:00.000Z",
+      "createdAt": "2026-11-14T15:00:00.000Z",
+      "updatedAt": "2026-11-14T15:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_cs_4",
+          "researchEntryId": "r_cs_3",
+          "quote": "Moving forty endpoints took one afternoon and two config files.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "backend-developers",
+          "isFeatured": false,
+          "createdAt": "2026-11-14T15:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}
