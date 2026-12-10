@@ -34,7 +34,7 @@ Load `references/method.md` for the section order, length limits and the first-s
 3. **Verify every command.** A command goes in the README only when the manifest, a task file, a CI workflow, the source's `--help` strings or the examples show it. A flag is confirmed from the source that parses it. Runtime and tool versions come from `engines`, `requires-python`, the `go` directive or the CI matrix. A command that cannot be confirmed is left out of every code block, including the binary's path (use the installed command name from the manifest or source), and raised under Open decisions, one line per command left out, naming the command and what would confirm it. Expected output is copied only from a test or a source string.
 4. **Write the opening in 50 words.** What it is, who it is for, the problem it removes, in the audience's words from `customerLanguage`. Nothing above it except the project name; at most three badges below it. The same text answers an assistant that reads only the top of the page.
 5. **Write First success next.** Prerequisites with versions in one line, the commands in one fenced block each step needs, and the exact expected output. The reader should see a result before reading anything else.
-6. **Write Usage, Configuration and links.** Two or three of the most common tasks from research, each a short block. The three most common errors in the research entries go in a Troubleshooting section, with the error text as reported and its fix; a quickstart page has the same section. A configuration table (name, default, what it does) only from the source's own defaults. Links to docs, issues, the changelog and where to ask questions. Contributing and license each get one line and a link.
+6. **Write Usage, Configuration and links.** Two or three of the most common tasks from research, each a short block. Every error in the research entries goes in a Troubleshooting section, with the error text as reported and its fix; a quickstart page has the same section with the three most common. A configuration table (name, default, what it does) only from the source's own defaults. Links to docs, issues, the changelog and where to ask questions. Contributing and license each get one line and a link.
 7. **Check every claim.** A statement about speed, size, scale or ease is kept only when it is in `proofPoints` or in a cited source. Comparisons with named alternatives are left to `comparison-page`.
 8. **Check length.** A README stays under about 250 lines. Anything longer moves to the docs, and the README links to it. A quickstart page can run longer but has one path.
 9. **Diff against the existing README.** List each section kept, changed, moved or removed, with the reason. Anything that other tools read (badges for CI status, install snippets used by package registries) is kept or listed.
@@ -52,7 +52,7 @@ Load `references/method.md` for the section order, length limits and the first-s
 End the run with the artifact link, a coverage line that names each command left out, the score and the Decisions block, as in conventions section 12. For this skill:
 
 ```text
-Coverage: read Cargo.toml, src/cli.rs, CI workflow and the existing README; 5 of 6 commands confirmed, 1 left out (`sablewick watch`).
+Coverage: read Cargo.toml, src/cli.rs, CI workflow and the existing README; 5 of 6 commands confirmed, 1 left out (`<command>`, not in the source).
 Score: 35/40
 
 ## Decisions

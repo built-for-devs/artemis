@@ -94,5 +94,5 @@ The Advocacy stage has no owner: the DevRel role is open, so it is a note.
 
 ## Open decisions
 
-1. D1 | yes_no | Accept the Switchback teardown and create its 3 follow-up tasks? Recommend: yes, because finding 1 undercuts a live claim.
+1. D1 | yes_no | Accept the Switchback teardown as drafted? Recommend: yes, because finding 1 undercuts a live claim.
 2. Does the workspace want an account created on Switchback to walk Expansion? Recommend: no; the account would carry the team's email, and Expansion can be read from the pricing page.

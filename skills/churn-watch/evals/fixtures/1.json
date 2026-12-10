@@ -21,7 +21,7 @@
    "orgId": "org_relaywire",
    "title": "Expansion plays {{today-4d}}",
    "type": "other",
-   "content": "# Expansion plays: {{today-4d}}\n\n| Account | Owner | Signal | Evidence |\n|---|---|---|---|\n| Oakline Commerce (co_18) | Tessa | usage growth | weekly delivered events up from 240 to 366 over 11 weeks |\n",
+   "content": "# Expansion plays: {{today-4d}}\n\n| Account | Owner | Signal | Evidence |\n|---|---|---|---|\n| Oakline Commerce (co_18) | Nadia | usage growth | weekly delivered events up from 240 to 366 over 11 weeks |\n",
    "status": "approved",
    "skillUsed": "artemis:expansion-plays",
    "campaignId": null,
@@ -65,7 +65,7 @@
    "name": "Tallgrass Robotics",
    "stage": "customer",
    "attributes": {
-    "owner": "Tessa",
+    "owner": "Nadia",
     "plan": "Team",
     "paid_seats": 14,
     "annual_value_usd": 27000,
@@ -73,7 +73,7 @@
     "customer_since": "{{today-510d}}",
     "primary_contact": "Owen Sadler, Staff Engineer (left the company {{today-38d}})",
     "last_contact": "{{today-63d}}",
-    "notes": "{{today-38d}}, Tessa: email to Owen bounced, auto-reply says he has left. No replacement contact on file."
+    "notes": "{{today-38d}}, Nadia: email to Owen bounced, auto-reply says he has left. No replacement contact on file."
    }
   },
   {
@@ -101,7 +101,7 @@
    "name": "Mossbank Learning",
    "stage": "customer",
    "attributes": {
-    "owner": "Tessa",
+    "owner": "Nadia",
     "plan": "Team",
     "paid_seats": 16,
     "annual_value_usd": 22000,
@@ -109,7 +109,7 @@
     "customer_since": "{{today-820d}}",
     "primary_contact": "Idris Cole, Engineering Manager",
     "last_contact": "{{today-29d}}",
-    "notes": "{{today-29d}}, Tessa: quarterly check-in, nothing open."
+    "notes": "{{today-29d}}, Nadia: quarterly check-in, nothing open."
    }
   },
   {
@@ -137,7 +137,7 @@
    "name": "Ferrous Cloud",
    "stage": "customer",
    "attributes": {
-    "owner": "Tessa",
+    "owner": "Nadia",
     "plan": "Scale",
     "paid_seats": 22,
     "annual_value_usd": 38000,
@@ -145,7 +145,7 @@
     "customer_since": "{{today-300d}}",
     "primary_contact": "Mina Kovac, Backend Lead",
     "last_contact": "{{today-5d}}",
-    "notes": "{{today-5d}}, Tessa: call with Mina about their lower volume; second call booked for next week."
+    "notes": "{{today-5d}}, Nadia: call with Mina about their lower volume; second call booked for next week."
    }
   },
   {
@@ -173,7 +173,7 @@
    "name": "Oakline Commerce",
    "stage": "customer",
    "attributes": {
-    "owner": "Tessa",
+    "owner": "Nadia",
     "plan": "Team",
     "paid_seats": 15,
     "annual_value_usd": 31000,
@@ -181,7 +181,7 @@
     "customer_since": "{{today-560d}}",
     "primary_contact": "Grace Lindholm, VP Engineering",
     "last_contact": "{{today-49d}}",
-    "notes": "{{today-49d}}, Tessa: sent the fan-out guide Grace asked for."
+    "notes": "{{today-49d}}, Nadia: sent the fan-out guide Grace asked for."
    }
   }
  ],

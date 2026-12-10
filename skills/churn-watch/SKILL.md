@@ -45,7 +45,7 @@ Load `references/method.md` for the signal definitions, the usual-range rule and
 
 - **Deliverable.** Follows `references/churn-watch-template.md`, every section in order and within its word range. Match the specificity of `references/example-lumen-relay.md`, not its lengths, channels or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Churn watch <YYYY-MM-DD>", skill_used: "artemis:churn-watch", tags: ["artemis", "churn-watch", "<audience slug>"])`, plus one `create_task` per flagged account. A same-day rerun uses `update_artifact`.
-- **Score.** Against the rubric, routed by conventions section 6. The final message lists every dimension with its 0 to 5 score, the total out of 30, the sure-yes and sure-no check and the shape paragraph, so the owner sees what is weak.
+- **Score.** Against the rubric, routed by conventions section 6. The final message lists every dimension with its 0 to 5 score, the total out of the rubric's maximum, the sure-yes and sure-no check and the shape paragraph, so the owner sees what is weak.
 - **Ends with.** One `yes_no` decision per flagged account: "Send the check-in to <contact> at <account> as drafted?", each with the score, the biggest reason (the strongest signal with its numbers and period), and the evidence link (the analytics query or CRM record). When the named contact has left and the CRM shows no other, it is still a `yes_no`: "Send the check-in to <account> once <owner> has found the new contact?", and the owner task is to find them. A yes hands the draft to the account owner, who sends it; the skill sends nothing.
 
 ## Pitfalls

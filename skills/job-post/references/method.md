@@ -31,7 +31,7 @@ Three outcomes per post. If the strategy holds no measure for the work, the outc
 
 ## Offer fields
 
-Compensation range with currency and period, location or remote policy, hours, benefits as supplied, start date window if supplied, application path. A field not supplied is asked for once. The post is ready only when each field is filled or the person says it is not offered.
+Compensation range with currency and period, location or remote policy, hours, benefits as supplied, start date window if supplied, application path. A missing range or location is asked for once; any other field not supplied is written `[to supply]` and listed under Open decisions. The post is ready only when each field is filled or the person says it is not offered.
 
 ## Process
 

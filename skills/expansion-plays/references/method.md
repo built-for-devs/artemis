@@ -49,7 +49,7 @@ Five parts, under 120 words:
 4. One question that is easy to answer, and it is the only question mark in the draft.
 5. The owner's name as sender.
 
-Banned in drafts: urgency lines, warnings about a limit the account has not reached, scarcity, "limited time", pressure about renewal, claims about other customers without an allowed entry.
+Banned in drafts: urgency lines, alarm about a limit (state the usage figure and what happens at the limit, nothing more), scarcity, "limited time", pressure about renewal, claims about other customers without an allowed entry.
 
 ## Priority order
 
