@@ -25,7 +25,7 @@ An experiment record has two lives. At design it states the hypothesis, the sing
 3. **Adapters.** The workspace's `analytics` adapter supplies the baseline, the event counts per variant and the funnel. If it is not connected, design mode still runs from the baseline in `get_metrics`; read-out mode stops with: "This step needs analytics (PostHog, GA4 or Plausible). Connect one and run again." If the person pastes counts per variant, use them and label them "pasted".
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 5. **Rubric.** `get_rubric(output_type: "experiment-record")`; else offer `references/experiment-record-rubric.md` (conventions, section 5).
-6. **Questions.** Mode: if an artifact tagged `experiments` for this change exists with status open, it is a read-out; otherwise design. Ask for the change and the measure only if Quiver and the person's message do not give them. Confirm the baseline in one line rather than asking for it.
+6. **Questions.** Mode: if an `ab_test` artifact tagged `experiments` for this change exists and has no Result section yet, it is a read-out and its stored decision rule is the rule; otherwise design. Ask for the change and the measure only if Quiver and the person's message do not give them. Confirm the baseline in one line rather than asking for it.
 
 ## Method
 
@@ -35,11 +35,11 @@ Load `references/method.md` for the sample size formula, the read-out arithmetic
 
 1. **Check the history.** If an earlier record tested the same change on the same audience, say so, link it, and stop to ask whether the change is meant to be a retest.
 2. **Write the hypothesis.** One sentence: "Changing <X> for <audience> will move <measure> from <baseline> by at least <minimum effect>, because <reason from research or a learning>." The reason must cite a research entry, a quote or a context learning. A hypothesis with no cited reason is recorded as a guess and said to be one.
-3. **Choose one primary measure.** The measure closest to the change that the Strategy artifact or the journey cares about. One. A guardrail measure (one that must not fall) is allowed beside it. Every other metric is exploratory and is labelled so in the read-out.
-4. **Set the minimum effect.** The smallest change worth acting on, stated in the measure's own unit, from the person; propose one from the baseline's usual range and ask to confirm. Never pick it after seeing results.
+3. **Choose one primary measure.** The measure closest to the change that the Strategy artifact or the journey cares about. One. Set exactly one guardrail measure (one that must not fall) beside it: when the person names none, take the nearest downstream measure in the workspace's metrics (for a signup test, paid checkout starts per visitor) with its baseline, and state it as an assumption. Every other metric is exploratory and is labelled so in the read-out.
+4. **Set the minimum effect.** The smallest change worth acting on, stated in the measure's own unit, from the person; propose one from the baseline's usual range and ask to confirm; with no person to answer, use that proposal and state it as an assumption. Never pick it after seeing results.
 5. **Size it.** Compute the sample per variant from the baseline and the minimum effect, and the weeks to reach it at the current traffic, rounded up to full weeks so every weekday is represented. If the weeks exceed eight, say the test is not worth running at this traffic and offer a larger change, a measure closer to the change, or no test.
-6. **Write the decision rule.** Before launch: "Ship the variant if the 95% interval on the lift is above zero and the guardrail holds. Keep the control if the interval is below the minimum effect. Otherwise inconclusive, and the record says so." The rule is stored and not edited after launch.
-7. **Say how it is run.** What each variant is, how traffic is split, where the event is recorded, and who builds it. Artemis does not change the live page or product; a task goes to the owner.
+6. **Write the decision rule.** Before launch: "Ship the variant if the 95% interval on the lift is above zero and the guardrail holds. Keep the control if the interval is below the minimum effect. State the guardrail as a number: the measure and the largest fall allowed, in its own unit (for example "checkout starts fall by less than 0.2 percentage points"). Otherwise inconclusive, and the record says so." The rule is stored and not edited after launch.
+7. **Say how it is run.** What each variant is, how traffic is split, where the event is recorded, and who builds it. Artemis does not change the live page or product. Call `create_task` for the owner to build the variant (owner name when known, else the person themself: never leave the owner unnamed or ask who builds it before creating the task), with the launch date and the measure to watch, and write the task link in section 2.
 
 ### Read-out
 
@@ -49,6 +49,11 @@ Load `references/method.md` for the sample size formula, the read-out arithmetic
 11. **Log it.** `record_metrics(rows)` with the primary measure per variant. Update the artifact with the result.
 12. **Feed context.** A result with a clear call becomes a `propose_context_update` to `learnings` (add) with the evidence and the link to the record. If it confirms or kills an item in `activeHypotheses`, propose a `correct` with `what_is_wrong` stating what the result showed. Never apply it.
 13. **Hand off.** `create_task` for the owner to ship the variant or remove it, with the measure to watch afterward.
+
+### Before you finish
+
+- Design: the hypothesis cites a research entry, quote or learning by id; the guardrail has a number; `create_task` was called for the builder.
+- Read-out: the stored rule was read from the record, not rewritten; `propose_context_update` was called for the learning (a flat or inconclusive result still proposes a learning saying so); `create_task` was called; exactly one decision exists, the roll-out `yes_no`. When the score is below `low`, redraft once before saving so Quiver raises no second decision.
 
 ## Output
 
