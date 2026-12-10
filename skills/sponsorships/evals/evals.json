@@ -9,7 +9,7 @@
         "Calls get_context and list_research_entries before asking a question",
         "Uses the fullstack-small-teams audience entry",
         "Cites research entries or quotes as evidence that the audience reads each creator",
-        "Every number has a source, a date read and a published label",
+        "Every number has a source, a date read and a label (published, Treg, told by <name> or research entry id)",
         "Writes none published where a number is absent and estimates nothing",
         "Shows the price per 1,000 formula with its inputs and does not call it CPM",
         "Shows a running total against the 6,000 USD ceiling",
@@ -52,7 +52,7 @@
       "assertions": [
         "Uses the treg adapter for follower and audience data per shortlisted creator",
         "Labels Treg data separately from published numbers with the date",
-        "Retries a failing Treg call at most twice and records a failure in the coverage line"
+        "Retries a failing Treg call at most twice and records each failure in the coverage line, or says in the coverage line that no call failed"
       ],
       "files": []
     }

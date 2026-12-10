@@ -14,7 +14,7 @@
         "Starts one launch run per launch-tier change and one grouped run for release-tier changes",
         "Calls mark_seen only after the artifact saves",
         "Scores against the change-classification rubric",
-        "Creates no decision for change-pipeline itself: every decision in the log, if any, is raised by the launch handoff (skill artemis:launch)"
+        "Every decision in the log was raised by artemis:launch after the handoff, and none before it"
       ],
       "files": []
     },
