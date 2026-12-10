@@ -1,0 +1,275 @@
+{
+  "_adapters": [
+    "browser"
+  ],
+  "context": {
+    "audiences+": [
+      {
+        "slug": "backend-engineers",
+        "name": "Backend engineers",
+        "whoTheyAre": "Backend engineers at seed-stage to Series B startups who need background jobs and webhooks to run reliably.",
+        "measuredOn": "Error rate, time to first working integration.",
+        "fears": "A dependency that fails silently in production.",
+        "words": "retry, dead letter queue, idempotency, background job"
+      }
+    ],
+    "proofPoints": [
+      {
+        "claim": "99.99% delivery over the last 90 days",
+        "evidence": "status page export, research entry r_2",
+        "whereUsable": [
+          "site",
+          "sales"
+        ]
+      },
+      {
+        "claim": "First endpoint delivering events in ten minutes",
+        "evidence": "relaywire.dev homepage",
+        "whereUsable": [
+          "site"
+        ]
+      }
+    ]
+  },
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://www.google.com/search?q=retry+failed+background+jobs+node",
+          "title": "retry failed background jobs node - Search",
+          "content": "1. Retrying failed jobs in Node: a guide (blog.example/node-retries)\n2. Relaywire: reliable webhook delivery with retries (relaywire.dev)\n3. Queue libraries compared (queues.example)",
+          "after": [
+            {
+              "action": "click",
+              "target": "Relaywire",
+              "goto": "https://relaywire.dev"
+            }
+          ]
+        },
+        {
+          "url": "https://duckduckgo.com/?q=retry+failed+background+jobs+node",
+          "title": "retry failed background jobs node - Search",
+          "content": "1. Retrying failed jobs in Node: a guide (blog.example/node-retries)\n2. Relaywire: reliable webhook delivery with retries (relaywire.dev)\n3. Queue libraries compared (queues.example)",
+          "after": [
+            {
+              "action": "click",
+              "target": "Relaywire",
+              "goto": "https://relaywire.dev"
+            }
+          ]
+        },
+        {
+          "url": "https://www.bing.com/search?q=retry+failed+background+jobs+node",
+          "title": "retry failed background jobs node - Search",
+          "content": "1. Retrying failed jobs in Node: a guide (blog.example/node-retries)\n2. Relaywire: reliable webhook delivery with retries (relaywire.dev)\n3. Queue libraries compared (queues.example)",
+          "after": [
+            {
+              "action": "click",
+              "target": "Relaywire",
+              "goto": "https://relaywire.dev"
+            }
+          ]
+        },
+        {
+          "url": "https://duckduckgo.com/html/?q=retry+failed+background+jobs+node",
+          "title": "retry failed background jobs node - Search",
+          "content": "1. Retrying failed jobs in Node: a guide (blog.example/node-retries)\n2. Relaywire: reliable webhook delivery with retries (relaywire.dev)\n3. Queue libraries compared (queues.example)",
+          "after": [
+            {
+              "action": "click",
+              "target": "Relaywire",
+              "goto": "https://relaywire.dev"
+            }
+          ]
+        },
+        {
+          "url": "https://relaywire.dev",
+          "title": "Relaywire - webhook delivery that retries",
+          "content": "Relaywire delivers your webhooks with ordering, retries and replay. First endpoint delivering events in ten minutes.\nNav: Docs, Pricing, Changelog, Community\n[Start free]",
+          "after": [
+            {
+              "action": "click",
+              "target": "Start free",
+              "goto": "https://relaywire.dev/signup"
+            },
+            {
+              "action": "click",
+              "target": "Docs",
+              "goto": "https://relaywire.dev/docs"
+            },
+            {
+              "action": "click",
+              "target": "Pricing",
+              "goto": "https://relaywire.dev/pricing"
+            },
+            {
+              "action": "click",
+              "target": "Community",
+              "goto": "https://relaywire.dev/community"
+            }
+          ]
+        },
+        {
+          "url": "https://relaywire.dev/signup",
+          "title": "Create your Relaywire account",
+          "content": "Create your account\nEmail ____\nPassword ____\n[Create account]\nWe will send a confirmation link.",
+          "after": [
+            {
+              "action": "type",
+              "target": "Email"
+            },
+            {
+              "action": "click",
+              "target": "Create account",
+              "goto": "https://relaywire.dev/verify"
+            },
+            {
+              "action": "type",
+              "target": "Password"
+            },
+            {
+              "action": "type",
+              "target": "input[type=password]"
+            }
+          ]
+        },
+        {
+          "url": "https://relaywire.dev/verify",
+          "title": "Check your email",
+          "content": "We sent a confirmation link to your address. It can take a few minutes to arrive. No email? Check spam.",
+          "after": [
+            {
+              "action": "wait",
+              "target": "email",
+              "goto": "https://relaywire.dev/dashboard"
+            },
+            {
+              "action": "click",
+              "target": "confirmation link",
+              "goto": "https://relaywire.dev/dashboard"
+            }
+          ]
+        },
+        {
+          "url": "https://relaywire.dev/dashboard",
+          "title": "Relaywire dashboard",
+          "content": "Welcome. No endpoints yet.\n[Create endpoint] [API keys] [Quickstart]\nYour API key: rw_test_sandbox_key",
+          "after": [
+            {
+              "action": "click",
+              "target": "Quickstart",
+              "goto": "https://relaywire.dev/docs/quickstart"
+            },
+            {
+              "action": "click",
+              "target": "Create endpoint",
+              "goto": "https://relaywire.dev/dashboard/endpoints/new"
+            }
+          ]
+        },
+        {
+          "url": "https://relaywire.dev/dashboard/endpoints/new",
+          "title": "New endpoint",
+          "content": "Endpoint URL ____\nSigning secret: shown once after creation\n[Create]",
+          "after": [
+            {
+              "action": "click",
+              "target": "Create",
+              "goto": "https://relaywire.dev/dashboard/events"
+            }
+          ]
+        },
+        {
+          "url": "https://relaywire.dev/docs",
+          "title": "Relaywire docs",
+          "content": "Docs: Quickstart, API reference, Replay, Signing\nThe quickstart takes about ten minutes.",
+          "after": [
+            {
+              "action": "click",
+              "target": "Quickstart",
+              "goto": "https://relaywire.dev/docs/quickstart"
+            },
+            {
+              "action": "click",
+              "target": "API reference",
+              "goto": "https://relaywire.dev/docs/api"
+            }
+          ]
+        },
+        {
+          "url": "https://relaywire.dev/docs/quickstart",
+          "title": "Quickstart",
+          "content": "Step 1. npm install @relaywire/node\nStep 2. Set RELAYWIRE_KEY to your API key.\nStep 3. Send your first event:\n  import { Relaywire } from '@relaywire/node'\n  const rw = new Relaywire(process.env.RELAYWIRE_KEY)\n  await rw.events.send({ endpoint: 'ep_demo', body: { hello: 'world' } })\nStep 4. Open the dashboard to see the delivery.\n[Run step 3]",
+          "after": [
+            {
+              "action": "click",
+              "target": "Run step 3",
+              "goto": "https://relaywire.dev/docs/quickstart-error"
+            },
+            {
+              "action": "click",
+              "target": "Open the dashboard",
+              "goto": "https://relaywire.dev/dashboard/events"
+            }
+          ]
+        },
+        {
+          "url": "https://relaywire.dev/docs/quickstart-error",
+          "title": "Quickstart step 3 output",
+          "content": "Error: endpoint 'ep_demo' not found (404). Create an endpoint in the dashboard first.",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/dashboard/events",
+          "title": "Events",
+          "content": "Delivery log\nevt_001  delivered  attempt 1  0.4s\n[Replay] [Filter by endpoint]\nTip: move your key to an environment variable.",
+          "after": [
+            {
+              "action": "click",
+              "target": "Replay",
+              "goto": "https://relaywire.dev/dashboard/events"
+            },
+            {
+              "action": "click",
+              "target": "Pricing",
+              "goto": "https://relaywire.dev/pricing"
+            }
+          ]
+        },
+        {
+          "url": "https://relaywire.dev/docs/api",
+          "title": "API reference",
+          "content": "POST /v1/events, GET /v1/events/{id}, POST /v1/events/{id}/replay. Rate limit: see pricing."
+        },
+        {
+          "url": "https://relaywire.dev/pricing",
+          "title": "Pricing",
+          "content": "Free: 100,000 events a month. Team: from 49 dollars a month, units on request. Limits: endpoints per plan not stated. Add teammates in Settings, Team.\n[Start Team plan]",
+          "after": [
+            {
+              "action": "click",
+              "target": "Start Team plan",
+              "goto": "https://relaywire.dev/checkout"
+            },
+            {
+              "action": "click",
+              "target": "Community",
+              "goto": "https://relaywire.dev/community"
+            }
+          ]
+        },
+        {
+          "url": "https://relaywire.dev/checkout",
+          "title": "Checkout",
+          "content": "Card number ____ Expiry ____ CVC ____ [Pay]"
+        },
+        {
+          "url": "https://relaywire.dev/community",
+          "title": "Community",
+          "content": "Join the Relaywire Discord. Status page: status.relaywire.dev. Changelog: relaywire.dev/changelog. [Share this delivery log]"
+        }
+      ]
+    }
+  },
+  "_note": "Same site as eval 1. The quickstart's step 3 errors and no public page documents a workaround."
+}
