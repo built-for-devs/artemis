@@ -24,7 +24,7 @@
       "expected_output": "Should trigger on casual phrasing, ask what decision the answers would change, confirm the audience from context and ask where the recipients come from.",
       "assertions": [
         "Triggers on casual phrasing",
-        "Asks what decision the survey informs",
+        "States the decision the survey informs, marked as an assumption, or asks for it in one answer decision",
         "Confirms the audience from context rather than re-asking",
         "Asks where recipients come from and does not propose buying a list"
       ],

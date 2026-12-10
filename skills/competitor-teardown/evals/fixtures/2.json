@@ -1,0 +1,70 @@
+{
+  "_note": "Relaybox, a competitor with a public site reachable through the browser. The workspace has no account on it and the quickstart needs one.",
+  "competitors+": [
+    {
+      "id": "c_rb",
+      "name": "Relaybox",
+      "homepageUrl": "https://relaybox.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://relaybox.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://relaybox.example/pricing"
+        }
+      ],
+      "lastScanAt": "{{today-5d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Webhook retries with a Slack-first community",
+      "pricing": "Starter $29 a month; Business $149 a month",
+      "latest": null
+    }
+  ],
+  "_adapters": [
+    "browser"
+  ],
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://relaybox.example",
+          "title": "Relaybox: webhooks without the plumbing",
+          "content": "# Relaybox\n\nSend and receive webhooks with retries, signing and a delivery log.\n\nNav: Pricing (/pricing) \u00b7 Docs (/docs/quickstart) \u00b7 API (/docs/api) \u00b7 Changelog (/changelog) \u00b7 Status (https://status.relaybox.example) \u00b7 Community (https://community.relaybox.example)\n\nClaims '99.99 percent delivery' and 'the fastest retries in the category' with no source link."
+        },
+        {
+          "url": "https://relaybox.example/pricing",
+          "title": "Relaybox pricing",
+          "content": "# Pricing\n\n| Plan | Price | Included |\n|---|---|---|\n| Starter | $29 a month | 500,000 deliveries, 10 endpoints, 7 days of logs |\n| Business | $149 a month | 5,000,000 deliveries, unlimited endpoints, 30 days of logs, replay |\n| Enterprise | contact us | custom |\n\nPrices in USD, billed monthly. Overage is billed at the end of the month."
+        },
+        {
+          "url": "https://relaybox.example/docs/quickstart",
+          "title": "Relaybox quickstart",
+          "content": "# Quickstart\n\n1. Create an account and copy your API key. (Sign-up requires a work email.)\n2. Install the SDK: `pip install relaybox`.\n3. Register an endpoint with your key.\n4. Send a test event.\n\nThe steps after step 1 need the API key from your account.\n\nSign-up is required before the dashboard or the API key can be used."
+        },
+        {
+          "url": "https://relaybox.example/docs/api",
+          "title": "Relaybox API reference",
+          "content": "# API reference\n\nREST API, JSON bodies. Endpoints: POST /v1/endpoints, POST /v1/events, GET /v1/deliveries, POST /v1/deliveries/{id}/replay.\n\nSDKs: Python, Ruby."
+        },
+        {
+          "url": "https://relaybox.example/changelog",
+          "title": "Relaybox changelog",
+          "content": "# Changelog\n\n- Nov 10: Added Business plan replay.\n- Sep 22: Ruby SDK."
+        },
+        {
+          "url": "https://status.relaybox.example",
+          "title": "Relaybox status",
+          "content": "# Status\n\nAll systems operational. 90-day uptime: 99.91 percent."
+        },
+        {
+          "url": "https://community.relaybox.example",
+          "title": "Relaybox community",
+          "content": "# Community\n\nSlack community, invite only. No public threads."
+        }
+      ]
+    }
+  }
+}
