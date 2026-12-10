@@ -1,6 +1,7 @@
 // Dev tool: canned answers for the fake `crm` MCP server: the read operations of the crm adapter
 // interface (adapters/crm-attio, "Interface"), over the records an eval's overlay lists in
-// `crmRecords`. Writes are left out: no eval that connects it has an approved CRM write.
+// `crmRecords`. The writes are in fake-adapters.ts (WRITE_TOOLS), served only when the overlay connects
+// the CRM through `_adapters`.
 //
 // A record is { id, kind, email, domain, name, stage, attributes }. The interface fields come back
 // as documented, and `attributes` holds the other fields the workspace's CRM keeps (title, company

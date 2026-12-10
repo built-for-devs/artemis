@@ -5,7 +5,9 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { EvalCase } from "../../src/eval/index.ts";
-import { SOURCE_KINDS, type SourceKind } from "./fake-sources.ts";
+import { checkAdapterAnswers } from "./adapter-answers.ts";
+import { ADAPTER_KINDS, type AdapterKind } from "./fake-adapters.ts";
+import { SOURCE_KINDS, sourceOperations, type SourceKind } from "./fake-sources.ts";
 import { mergeOverlay, withShippedRubrics, type Workspace } from "../../src/eval/fake-quiver-workspace.ts";
 import { synthWorkspace, type SynthRecord } from "./synth.ts";
 
@@ -19,6 +21,9 @@ type Row = Record<string, unknown>;
  *   _analytics, _search_console  true or false: connect that fake source server (default: decided
  *           from the skill's artemis-adapters and the eval text)
  *   _crm, _ai_engines, _tracker  true: connect that fake source server (default: off, see OPT_IN_SOURCES)
+ *   _adapters  a list of source kinds to connect, e.g. ["browser", "crm"]: any of SOURCE_KINDS, and the only
+ *           way to connect those in ADAPTER_KINDS. A kind listed here is on whatever its boolean key says,
+ *           and its write operations are served too
  *
  * A `{{today}}`, `{{today-12d}}` or `{{today+3d}}` in any of its strings becomes that calendar day, for
  * state that must be recent or old whenever the eval runs.
@@ -28,6 +33,8 @@ export interface Overlay {
   treg?: boolean;
   synth: boolean;
   sources?: Partial<Record<SourceKind, boolean>>;
+  /** The kinds `_adapters` lists. */
+  adapters?: SourceKind[];
 }
 
 export function overlayPath(pluginDir: string, skill: string, id: number): string {
@@ -47,14 +54,36 @@ export function fillDates(text: string, now: Date): string {
   return text.replace(/\{\{today(?:([+-]\d+)d)?\}\}/g, (_, days: string | undefined) => localDay(now, Number(days ?? 0)));
 }
 
-/** The overlay key that connects each source or keeps it off. */
-const SOURCE_KEYS: Record<SourceKind, string> = { analytics: "_analytics", "search-console": "_search_console", crm: "_crm", "ai-engines": "_ai_engines", tracker: "_tracker" };
+/** The overlay key that connects each of the older sources or keeps it off. */
+const SOURCE_KEYS: Partial<Record<SourceKind, string>> = { analytics: "_analytics", "search-console": "_search_console", crm: "_crm", "ai-engines": "_ai_engines", tracker: "_tracker" };
 
 /**
  * Sources only an overlay connects. Their data is written per eval (`crmRecords`, `trackerIssues`, the engines in
- * integrations["ai-visibility"]), so a skill that only declares the adapter finds them missing.
+ * integrations["ai-visibility"], `adapterAnswers`), so a skill that only declares the adapter finds them missing.
  */
-export const OPT_IN_SOURCES: ReadonlySet<SourceKind> = new Set<SourceKind>(["crm", "ai-engines", "tracker"]);
+export const OPT_IN_SOURCES: ReadonlySet<SourceKind> = new Set<SourceKind>(["crm", "ai-engines", "tracker", ...ADAPTER_KINDS]);
+
+const asKind = (name: unknown): SourceKind | undefined => SOURCE_KINDS.find((k) => k === name);
+
+/** The kinds an overlay's `_adapters` lists, each one checked. */
+function listedAdapters(raw: Row, file: string): SourceKind[] {
+  const listed = raw["_adapters"] ?? [];
+  if (!Array.isArray(listed)) throw new Error(`overlay ${file}: _adapters must be a list of source kinds, e.g. ["browser", "crm"]`);
+  return listed.map((name) => {
+    const kind = asKind(name);
+    if (!kind) throw new Error(`overlay ${file}: _adapters names an unknown source kind ${JSON.stringify(name)}. The kinds are ${SOURCE_KINDS.join(", ")}`);
+    return kind;
+  });
+}
+
+/** Which sources the overlay turns on or off: the older boolean keys, then every kind in `_adapters` on. */
+function overlaySources(raw: Row, adapters: SourceKind[]): Partial<Record<SourceKind, boolean>> {
+  const set = SOURCE_KINDS.flatMap((k) => {
+    const value = raw[SOURCE_KEYS[k] ?? ""];
+    return typeof value === "boolean" ? [[k, value] as const] : [];
+  });
+  return Object.fromEntries([...set, ...adapters.map((k) => [k, true] as const)]);
+}
 
 export function loadOverlay(pluginDir: string, skill: string, id: number, now = new Date()): Overlay | null {
   const file = overlayPath(pluginDir, skill, id);
@@ -66,8 +95,13 @@ export function loadOverlay(pluginDir: string, skill: string, id: number, now = 
     throw new Error(`overlay ${file} is not valid JSON: ${err instanceof Error ? err.message : String(err)}`);
   }
   const data = Object.fromEntries(Object.entries(raw).filter(([k]) => !k.startsWith("_")));
-  const sources = Object.fromEntries(SOURCE_KINDS.flatMap((k) => (typeof raw[SOURCE_KEYS[k]] === "boolean" ? [[k, raw[SOURCE_KEYS[k]]]] : []))) as Partial<Record<SourceKind, boolean>>;
-  return { data, ...(typeof raw["_treg"] === "boolean" ? { treg: raw["_treg"] } : {}), synth: raw["_synth"] === true, ...(Object.keys(sources).length ? { sources } : {}) };
+  const adapters = listedAdapters(raw, file);
+  const sources = overlaySources(raw, adapters);
+  checkAdapterAnswers(data["adapterAnswers"], (name) => {
+    const kind = asKind(name);
+    return kind ? sourceOperations(kind, true) : null;
+  }, file);
+  return { data, ...(typeof raw["_treg"] === "boolean" ? { treg: raw["_treg"] } : {}), synth: raw["_synth"] === true, ...(Object.keys(sources).length ? { sources } : {}), ...(adapters.length ? { adapters } : {}) };
 }
 
 /** The adapter categories a skill declares in its `artemis-adapters` metadata, without "(optional)". */
@@ -77,7 +111,7 @@ export function skillAdapters(skillMd: string): string[] {
   return m[1]!.split(",").map((s) => s.replace(/\(optional\)/i, "").trim().toLowerCase()).filter((s) => s && s !== "none");
 }
 
-const SOURCE_NAMES: Record<SourceKind, string> = {
+const SOURCE_NAMES: Partial<Record<SourceKind, string>> = {
   analytics: "analytics|posthog|ga4|google analytics|plausible",
   "search-console": "search console|google search console|gsc",
   crm: "crm|attio|hubspot",
@@ -85,12 +119,14 @@ const SOURCE_NAMES: Record<SourceKind, string> = {
   tracker: "tracker|linear|jira|github issues",
 };
 
-/** The integrations key each source is recorded under in the fixture. */
-export const SOURCE_INTEGRATION_KEYS: Record<SourceKind, string[]> = { analytics: ["analytics"], "search-console": ["search_console", "search-console"], crm: ["crm"], "ai-engines": ["ai-visibility"], tracker: ["tracker"] };
+const ADAPTER_INTEGRATION_KEYS = Object.fromEntries(ADAPTER_KINDS.map((k) => [k, [k]])) as Record<AdapterKind, string[]>;
+
+/** The integrations key each source is recorded under in the fixture. `ai-engines` and `ai-visibility` share one. */
+export const SOURCE_INTEGRATION_KEYS: Record<SourceKind, string[]> = { ...ADAPTER_INTEGRATION_KEYS, analytics: ["analytics"], "search-console": ["search_console", "search-console"], crm: ["crm"], "ai-engines": ["ai-visibility"], tracker: ["tracker"] };
 
 /** True when the prompt says the source is missing ("no analytics", "PostHog isn't connected"). */
 export function promptRulesOut(kind: SourceKind, prompt: string): boolean {
-  const n = SOURCE_NAMES[kind];
+  const n = SOURCE_NAMES[kind] ?? kind;
   const before = new RegExp(`\\b(no|without|not|isn'?t|aren'?t|don'?t have|missing)\\b[^.]{0,20}\\b(${n})\\b`, "i");
   const after = new RegExp(`\\b(${n})\\b[^.]{0,20}\\b(isn'?t|is not|not|aren'?t|are not)\\b[^.]{0,6}\\b(connected|set up|available|hooked up)|\\b(${n})\\b[^.]{0,12}\\b(is|are) (missing|disconnected|down)`, "i");
   return before.test(prompt) || after.test(prompt);
@@ -151,6 +187,18 @@ export const SOURCE_INTEGRATIONS: Record<SourceKind, [string, Row]> = {
   crm: ["crm", { tool: "attio", fields: { connector: "mcp" } }],
   "ai-engines": ["ai-visibility", { tool: "artemis", fields: { path: "model_keys" } }],
   tracker: ["tracker", { tool: "github-issues", fields: { connector: "mcp", repo: "example/platform" } }],
+  browser: ["browser", { tool: "playwright", fields: { connector: "mcp" } }],
+  repo: ["repo", { tool: "github", fields: { connector: "mcp" } }],
+  email: ["email", { tool: "loops", fields: { connector: "mcp" } }],
+  publish: ["publish", { tool: "github", fields: { connector: "mcp", default_base_branch: "main" } }],
+  social: ["social", { tool: "buffer", fields: { connector: "mcp" } }],
+  support: ["support", { tool: "plain", fields: { connector: "mcp" } }],
+  listening: ["listening", { tool: "common-room", fields: { connector: "mcp" } }],
+  enrichment: ["enrichment", { tool: "github", fields: { connector: "mcp" } }],
+  images: ["images", { tool: "builtin", fields: { connector: "mcp" } }],
+  meetings: ["meetings", { tool: "granola", fields: { connector: "mcp" } }],
+  community: ["community", { tool: "discord", fields: { connector: "mcp" } }],
+  "ai-visibility": ["ai-visibility", { tool: "artemis", fields: { connector: "mcp" } }],
 };
 
 export interface EvalWorkspaceInput {
@@ -163,12 +211,16 @@ export interface EvalWorkspaceInput {
   sources?: Partial<Record<SourceKind, boolean>>;
 }
 
-/** A connected source gets a mapping when it has none, unless the overlay removed it (connected, not mapped yet). */
+/**
+ * A connected source gets a mapping when it has none, unless the overlay removed it (connected, not mapped yet).
+ * A source that is off loses its mapping, except one that a connected source shares.
+ */
 function withSources(ws: Workspace, sources: Partial<Record<SourceKind, boolean>>, overlay: Overlay | null): Workspace {
   let integrations: Row = { ...ws.integrations };
+  const inUse = new Set(SOURCE_KINDS.filter((k) => sources[k]).flatMap((k) => SOURCE_INTEGRATION_KEYS[k]));
   for (const [kind, on] of Object.entries(sources) as [SourceKind, boolean][]) {
     const keys = SOURCE_INTEGRATION_KEYS[kind];
-    if (!on) integrations = Object.fromEntries(Object.entries(integrations).filter(([k]) => !keys.includes(k)));
+    if (!on) integrations = Object.fromEntries(Object.entries(integrations).filter(([k]) => !keys.includes(k) || inUse.has(k)));
     else if (!unmapped(kind, overlay) && !keys.some((k) => integrations[k])) integrations = { ...integrations, [SOURCE_INTEGRATIONS[kind][0]]: SOURCE_INTEGRATIONS[kind][1] };
   }
   return { ...ws, integrations };
@@ -180,6 +232,7 @@ export function buildEvalWorkspace(i: EvalWorkspaceInput): Workspace {
   if (i.overlay) ws = withShippedRubrics(mergeOverlay(ws, i.overlay.data), []);
   if (i.treg) ws = { ...ws, integrations: { ...ws.integrations, treg: withTregFields(ws.integrations["treg"]) } };
   if (i.sources) ws = withSources(ws, i.sources, i.overlay);
+  if (i.overlay?.adapters) ws = { ...ws, connectedAdapters: i.overlay.adapters };
   return ws;
 }
 

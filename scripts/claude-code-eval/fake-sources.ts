@@ -1,5 +1,6 @@
 // Dev tool: canned answers for the fake source MCP servers. `crm` is in fake-crm.ts and
-// `ai-engines` in fake-ai-engines.ts; this file answers `analytics` and `search-console`. Each
+// `ai-engines` in fake-ai-engines.ts, `tracker` in fake-tracker.ts and the adapter categories only an
+// overlay's `_adapters` connects in fake-adapters.ts; this file answers `analytics` and `search-console`. Each
 // implements its adapter category's interface from the plugin (adapters/analytics-posthog and
 // adapters/search-console-google, "Interface"), and every number comes from the eval
 // workspace's metric snapshot history, so a skill that reads both the source and Quiver's
@@ -13,6 +14,8 @@
 // A day with no snapshot behind it (before the history starts, or after the latest snapshot)
 // has no data and returns no rows, never a guess.
 import type { Workspace } from "../../src/eval/fake-quiver-workspace.ts";
+import { cannedAnswer } from "./adapter-answers.ts";
+import { ADAPTER_KINDS, adapterTools, answerAdapter, type AdapterKind } from "./fake-adapters.ts";
 import { AI_ENGINE_OPERATIONS } from "./fake-ai-engines.ts";
 import { CRM_OPERATIONS } from "./fake-crm.ts";
 import { TRACKER_OPERATIONS } from "./fake-tracker.ts";
@@ -22,7 +25,7 @@ type Row = Record<string, unknown>;
 const DAY = 86_400_000;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-export const SOURCE_KINDS = ["analytics", "search-console", "crm", "ai-engines", "tracker"] as const;
+export const SOURCE_KINDS = ["analytics", "search-console", "crm", "ai-engines", "tracker", ...ADAPTER_KINDS] as const;
 export type SourceKind = (typeof SOURCE_KINDS)[number];
 
 export interface SourceAnswer {
@@ -345,7 +348,9 @@ function getPositions(ws: Workspace, args: Row): Row {
   return { rows: queryRows(ws, days).filter((r) => asked.has(r.query.toLowerCase())).map((r) => ({ query: r.query, page: r.page, position: r.position, clicks: r.clicks, impressions: r.impressions })) };
 }
 
-const OPERATIONS: Record<SourceKind, Record<string, (ws: Workspace, args: Row, brands: string[]) => Row>> = {
+type Operation = (ws: Workspace, args: Row, brands: string[]) => Row;
+
+const OPERATIONS: Record<Exclude<SourceKind, AdapterKind>, Record<string, Operation>> = {
   analytics: { query_events: queryEvents, funnel, page_results_by_utm: pageResultsByUtm },
   "search-console": { get_queries: getQueries, get_pages: getPages, get_positions: getPositions },
   crm: CRM_OPERATIONS,
@@ -353,16 +358,29 @@ const OPERATIONS: Record<SourceKind, Record<string, (ws: Workspace, args: Row, b
   tracker: TRACKER_OPERATIONS,
 };
 
-export function sourceOperations(kind: SourceKind): string[] {
-  return Object.keys(OPERATIONS[kind]);
+function operationsOf(kind: SourceKind): Record<string, Operation> {
+  return (OPERATIONS as Partial<Record<SourceKind, Record<string, Operation>>>)[kind] ?? {};
+}
+
+/** A kind's operations; `viaAdapters` adds the writes a `crm` or `tracker` has when `_adapters` connects it. */
+export function sourceOperations(kind: SourceKind, viaAdapters = false): string[] {
+  return [...Object.keys(operationsOf(kind)), ...adapterTools(kind, viaAdapters).map((t) => t.name)];
+}
+
+/** The operation's answer, or null when the kind has no such operation. */
+function answerOf(kind: SourceKind, op: string, args: Row, ws: Workspace, brands: string[]): Row | null {
+  const fn = operationsOf(kind)[op];
+  if (fn) return cannedAnswer(ws, kind, op, args) ?? fn(ws, args, brands);
+  const def = adapterTools(kind, ws.connectedAdapters?.includes(kind) ?? false).find((t) => t.name === op);
+  return def ? answerAdapter(kind, def, args, ws) : null;
 }
 
 /** Answers one operation of a fake source from the workspace. `brands` are the names ai-engines answers mention. */
 export function answerSource(kind: SourceKind, op: string, args: Row, ws: Workspace, brands: string[] = []): SourceAnswer {
-  const fn = OPERATIONS[kind][op];
-  if (!fn) return { isError: true, body: `unknown ${kind} operation ${op}` };
   try {
-    return { isError: false, body: fn(ws, args, brands) };
+    const body = answerOf(kind, op, args, ws, brands);
+    if (!body) return { isError: true, body: `unknown ${kind} operation ${op}` };
+    return { isError: "error" in body, body };
   } catch (err) {
     if (err instanceof InputError) return { isError: true, body: { status: 400, detail: err.message } };
     throw err;
