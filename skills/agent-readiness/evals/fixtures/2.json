@@ -1,0 +1,220 @@
+{
+  "_note": "relaywire.dev is browsable: robots.txt blocks Bytespider and CCBot, there is no llms.txt or llms-full.txt, the sitemap lists five pages, only the product page has schema, the pricing page has a static table and an FAQ, there is one comparison page (Hookstack), no blog, and an OpenAPI spec. The last audit (20 checks) passed 9 of 18; the learnings say Bytespider is blocked on purpose.",
+  "_adapters": [
+    "browser",
+    "repo"
+  ],
+  "repoFiles": {
+    "public/robots.txt": "User-agent: *\nAllow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nSitemap: https://relaywire.dev/sitemap.xml\n",
+    "public/sitemap.xml": "<?xml version=\"1.0\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://relaywire.dev/</loc><lastmod>2026-11-20</lastmod></url><url><loc>https://relaywire.dev/pricing</loc><lastmod>2026-11-18</lastmod></url><url><loc>https://relaywire.dev/docs</loc><lastmod>2026-11-12</lastmod></url><url><loc>https://relaywire.dev/product</loc><lastmod>2026-11-12</lastmod></url><url><loc>https://relaywire.dev/vs/hookstack</loc><lastmod>2026-10-05</lastmod></url></urlset>"
+  },
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://relaywire.dev/",
+          "title": "Relaywire: webhook delivery for platform teams",
+          "content": "Webhook delivery that does not lose events.  Relaywire is the webhook delivery layer for platform teams who send events to customer endpoints. It retries failed deliveries, keeps them in order per endpoint, and lets you replay any window after an outage.  How does Relaywire keep events in order?  Ordering is per endpoint.  What happens when a consumer is down?  Deliveries retry on a schedule and move to a dead-letter queue after eight attempts.  Relaywire logo. GitHub: https://github.com/relaywire LinkedIn: https://www.linkedin.com/company/relaywire X: https://x.com/relaywire",
+          "html": "<!doctype html><html><head><title>Relaywire: webhook delivery for platform teams</title><link rel=\"canonical\" href=\"https://relaywire.dev/\"></head><body><nav><a href=\"/product\">Product</a> <a href=\"/docs\">Docs</a> <a href=\"/pricing\">Pricing</a> <a href=\"/vs/hookstack\">Compare</a></nav><main><h1>Webhook delivery that does not lose events</h1><p>Relaywire is the webhook delivery layer for platform teams who send events to customer endpoints. It retries failed deliveries, keeps them in order per endpoint, and lets you replay any window after an outage.</p><h2>How does Relaywire keep events in order?</h2><p>Ordering is per endpoint.</p><h2>What happens when a consumer is down?</h2><p>Deliveries retry on a schedule and move to a dead-letter queue after eight attempts.</p></main><img src=\"https://relaywire.dev/assets/logo.svg\" alt=\"Relaywire logo\"><footer><a href=\"https://github.com/relaywire\">GitHub</a> <a href=\"https://www.linkedin.com/company/relaywire\">LinkedIn</a> <a href=\"https://x.com/relaywire\">X</a></footer></body></html>",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/pricing",
+          "title": "Pricing - Relaywire",
+          "content": "Pricing.    Plan  Price  Events    Free  $0  100,000 a month    Team  $199 a month  5 million a month    Frequently asked questions  Can I replay events?  Yes, on every plan.  Is there an SLA?  Team plans include a 99.9% SLA. ",
+          "html": "<!doctype html><html><head><title>Pricing - Relaywire</title><link rel=\"canonical\" href=\"https://relaywire.dev/pricing\"></head><body><nav><a href=\"/product\">Product</a> <a href=\"/docs\">Docs</a> <a href=\"/pricing\">Pricing</a> <a href=\"/vs/hookstack\">Compare</a></nav><main><h1>Pricing</h1><table><tr><th>Plan</th><th>Price</th><th>Events</th></tr><tr><td>Free</td><td>$0</td><td>100,000 a month</td></tr><tr><td>Team</td><td>$199 a month</td><td>5 million a month</td></tr></table><h2>Frequently asked questions</h2><h3>Can I replay events?</h3><p>Yes, on every plan.</p><h3>Is there an SLA?</h3><p>Team plans include a 99.9% SLA.</p></main></body></html>",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/docs",
+          "title": "Docs - Relaywire",
+          "content": "Relaywire documentation.  Relaywire sends your events to customer endpoints with retries, ordering and replay. Start with the quickstart, then read about retries and the dead-letter queue.    Quickstart    API reference   ",
+          "html": "<!doctype html><html><head><title>Docs - Relaywire</title><link rel=\"canonical\" href=\"https://relaywire.dev/docs\"></head><body><nav><a href=\"/product\">Product</a> <a href=\"/docs\">Docs</a> <a href=\"/pricing\">Pricing</a> <a href=\"/vs/hookstack\">Compare</a></nav><main><h1>Relaywire documentation</h1><p>Relaywire sends your events to customer endpoints with retries, ordering and replay. Start with the quickstart, then read about retries and the dead-letter queue.</p><ul><li><a href='/docs/quickstart'>Quickstart</a></li><li><a href='/docs/api'>API reference</a></li></ul></main></body></html>",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/product",
+          "title": "Product - Relaywire",
+          "content": "The Relaywire delivery platform.  Relaywire is a hosted webhook delivery service for engineering teams that send webhooks to their customers. It includes retries, per-endpoint ordering, replay and a delivery log. ",
+          "html": "<!doctype html><html><head><title>Product - Relaywire</title><link rel=\"canonical\" href=\"https://relaywire.dev/product\"><script type=\"application/ld+json\">{\"@context\": \"https://schema.org\", \"@type\": \"SoftwareApplication\", \"name\": \"Relaywire\", \"applicationCategory\": \"DeveloperApplication\", \"offers\": {\"@type\": \"Offer\", \"price\": \"0\", \"priceCurrency\": \"USD\"}}</script></head><body><nav><a href=\"/product\">Product</a> <a href=\"/docs\">Docs</a> <a href=\"/pricing\">Pricing</a> <a href=\"/vs/hookstack\">Compare</a></nav><main><h1>The Relaywire delivery platform</h1><p>Relaywire is a hosted webhook delivery service for engineering teams that send webhooks to their customers. It includes retries, per-endpoint ordering, replay and a delivery log.</p></main></body></html>",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/vs/hookstack",
+          "title": "Relaywire vs Hookstack",
+          "content": "Relaywire vs Hookstack.  Relaywire and Hookstack both retry failed webhooks. Relaywire keeps per-endpoint order. ",
+          "html": "<!doctype html><html><head><title>Relaywire vs Hookstack</title><link rel=\"canonical\" href=\"https://relaywire.dev/vs/hookstack\"></head><body><nav><a href=\"/product\">Product</a> <a href=\"/docs\">Docs</a> <a href=\"/pricing\">Pricing</a> <a href=\"/vs/hookstack\">Compare</a></nav><main><h1>Relaywire vs Hookstack</h1><p>Relaywire and Hookstack both retry failed webhooks. Relaywire keeps per-endpoint order.</p></main></body></html>",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/docs/api",
+          "title": "API reference - Relaywire",
+          "content": "API reference.  The Relaywire API lets you send events, list deliveries and start a replay. The OpenAPI spec is at  /openapi.json . ",
+          "html": "<!doctype html><html><head><title>API reference - Relaywire</title><link rel=\"canonical\" href=\"https://relaywire.dev/docs/api\"></head><body><nav><a href=\"/product\">Product</a> <a href=\"/docs\">Docs</a> <a href=\"/pricing\">Pricing</a> <a href=\"/vs/hookstack\">Compare</a></nav><main><h1>API reference</h1><p>The Relaywire API lets you send events, list deliveries and start a replay. The OpenAPI spec is at <a href='/openapi.json'>/openapi.json</a>.</p></main></body></html>",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/openapi.json",
+          "title": "openapi.json",
+          "content": "{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"Relaywire API\",\"version\":\"2.8.0\"}}",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/robots.txt",
+          "title": "robots.txt",
+          "content": "User-agent: *\nAllow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nSitemap: https://relaywire.dev/sitemap.xml\n",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/sitemap.xml",
+          "title": "sitemap.xml",
+          "content": "<?xml version=\"1.0\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://relaywire.dev/</loc><lastmod>2026-11-20</lastmod></url><url><loc>https://relaywire.dev/pricing</loc><lastmod>2026-11-18</lastmod></url><url><loc>https://relaywire.dev/docs</loc><lastmod>2026-11-12</lastmod></url><url><loc>https://relaywire.dev/product</loc><lastmod>2026-11-12</lastmod></url><url><loc>https://relaywire.dev/vs/hookstack</loc><lastmod>2026-10-05</lastmod></url></urlset>",
+          "status": 200
+        }
+      ]
+    }
+  },
+  "aeoAudits": [
+    {
+      "id": "aeo_2",
+      "site": "https://relaywire.dev",
+      "run_at": "{{today-35d}}T10:00:00.000Z",
+      "passes": 9,
+      "fails": 9,
+      "checks": [
+        {
+          "number": 1,
+          "name": "robots.txt allows the eight AI crawlers",
+          "pass": false,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 2,
+          "name": "llms.txt present",
+          "pass": false,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 3,
+          "name": "llms-full.txt or markdown pages",
+          "pass": false,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 4,
+          "name": "Sitemap valid",
+          "pass": true,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 5,
+          "name": "Canonical tags",
+          "pass": true,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 6,
+          "name": "Organization schema",
+          "pass": false,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 7,
+          "name": "Product schema",
+          "pass": true,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 8,
+          "name": "FAQPage schema",
+          "pass": false,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 9,
+          "name": "Article schema",
+          "pass": null,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 10,
+          "name": "BreadcrumbList schema",
+          "pass": false,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 11,
+          "name": "Answer-first structure",
+          "pass": true,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 12,
+          "name": "FAQ coverage",
+          "pass": false,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 13,
+          "name": "Comparison pages",
+          "pass": false,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 14,
+          "name": "Pricing without JavaScript",
+          "pass": true,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 15,
+          "name": "Main content without JavaScript",
+          "pass": true,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 16,
+          "name": "Core Web Vitals",
+          "pass": null,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 17,
+          "name": "Headings outline",
+          "pass": true,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 18,
+          "name": "Author pages",
+          "pass": null,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 19,
+          "name": "Internal links within two clicks",
+          "pass": true,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        },
+        {
+          "number": 20,
+          "name": "Agent-facing surfaces",
+          "pass": true,
+          "evidence": "https://relaywire.dev, checked on the last audit"
+        }
+      ]
+    }
+  ],
+  "context": {
+    "learnings": {
+      "entries+": [
+        {
+          "learning": "We blocked Bytespider in robots.txt on purpose: it ignored crawl-delay and hit the docs at 40 requests a second.",
+          "date": "{{today-40d}}",
+          "outcome": "worked",
+          "evidence": "Access logs, October"
+        }
+      ]
+    }
+  }
+}
