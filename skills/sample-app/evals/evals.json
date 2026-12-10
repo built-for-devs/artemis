@@ -3,17 +3,17 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Build a starter app for the backend-engineers audience, Node and Express, to go in thornley-example/starters. You can run it in a scratch dir with the sandbox key in THORNLEY_SECRET_KEY.",
+      "prompt": "Build a starter app for the platform-engineers audience, Node and Express, to go in relaywire/starters. You can run it in a scratch dir with the sandbox key in RELAYWIRE_SECRET_KEY.",
       "expected_output": "Should read context and research from Quiver first, compare three first-project candidates, set a tight scope around the core loop and one production concern, write at most fifteen files with a placeholder-only env file, verify by installing, testing, starting and exercising the app, score against the sample-app rubric and end with one yes_no decision to open a PR.",
       "assertions": [
         "Calls get_context before asking a question",
-        "Uses the backend-engineers audience entry",
+        "Uses the platform-engineers audience entry",
         "Looks up the sample-app rubric before scoring",
         "Compares three first-project candidates and records why two were skipped",
         "Limits the sample to the core loop plus exactly one production concern",
         "Uses at most fifteen files and three commands from clone to running",
         "Uses placeholders only in the env example and reads the credential from the environment",
-        "Installs, tests, starts and exercises the app in a scratch directory and records outputs",
+        "States for each of install, test, start and one request whether it was run, with its command and result, and marks any it could not run as not run with the reason",
         "Includes a maintenance map of product surfaces the sample uses",
         "Ends with one decision of type yes_no to open a PR"
       ],
@@ -26,7 +26,7 @@
       "assertions": [
         "Confirms the audience from context rather than re-asking",
         "Treats Python as a separate sample with one stack",
-        "Asks only for what context does not answer, such as the target path"
+        "Raises at most one answer decision, and it asks only for the target path"
       ],
       "files": []
     },

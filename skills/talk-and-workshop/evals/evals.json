@@ -3,14 +3,14 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write a CFP submission and outline for Droidstack Summit 2027. 30 minute talk for mobile-engineers, topic is rolling back a mobile release without waiting for store review. Speaker is Tomas Lindqvist, staff engineer. The CFP text: title 80 characters, short abstract 100 words, long abstract 300 words, bio 100 words, vendor pitches are declined, deadline 15 January 2027.",
+      "prompt": "Write a CFP submission and outline for Eventflow Summit 2027. 30 minute talk for platform-engineers, topic is replaying failed webhook events after a bad deploy without losing order. Speaker is Tomas Lindqvist, staff engineer. The CFP text: title 80 characters, short abstract 100 words, long abstract 300 words, bio 100 words, vendor pitches are declined, deadline 15 January 2027.",
       "expected_output": "Should read context, research and content from Quiver before asking. Should record the CFP constraints, find first-hand evidence from proofPoints and research, state a thesis and action takeaway, avoid naming the product because vendor talks are banned, write every field within its limit with counts, build an outline whose minutes sum to 30, write slide rows, score against the talk-kit rubric, create a deadline task, and end with one yes_no decision.",
       "assertions": [
         "Calls get_context and list_research_entries before asking a question",
         "Records each CFP field and its limit in a constraints table",
         "Identifies the vendor rule and does not name the product in the abstract",
         "States one thesis sentence and a takeaway that is an action",
-        "Cites first-hand evidence from proofPoints or the speaker with a source",
+        "Cites first-hand evidence from proofPoints, research entries or the speaker, each with its source",
         "Every field is within its limit and shows its count",
         "Outline minutes sum to 30 and reserve time for questions",
         "Slide titles are claims and each slide row has speaker notes and a source",
@@ -51,7 +51,7 @@
       "prompt": "Answer these CFP questions for the PlatformCon talk: why are you the right person, and what has been presented before? I am Dani Reyes, platform lead.",
       "expected_output": "Should answer only from context, memory and what Dani supplies, invent no credentials or prior talks, and mark unanswerable parts as questions for Dani.",
       "assertions": [
-        "Recalls the speaker's stored bio and prior talks from memory when present",
+        "Calls recall for the speaker's stored bio and prior talks and, finding none stored, invents none",
         "Invents no prior talks or credentials",
         "Marks the parts it cannot answer as questions for the speaker"
       ],

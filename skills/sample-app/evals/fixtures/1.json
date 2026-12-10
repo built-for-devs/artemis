@@ -1,0 +1,13 @@
+{
+  "_note": "The SDK repo (relaywire-node 2.4.1) as the person's checkout, with the repo adapter connected. The sandbox key's environment variable is named RELAYWIRE_SECRET_KEY; its value is not in the session.",
+  "_adapters": [
+    "repo"
+  ],
+  "repoFiles": {
+    "README.md": "# relaywire-node\n\nNode SDK for Relaywire.\n\n```js\nimport { Relaywire } from 'relaywire';\nconst rw = new Relaywire(process.env.RELAYWIRE_SECRET_KEY);\nawait rw.events.send({ endpoint: 'ep_123', type: 'order.created', payload: { id: 'o_1' } });\n```\n\nVerify a delivery with `rw.webhooks.verify(rawBody, signatureHeader, signingSecret)`. Replay with `rw.replays.create({ endpoint, from, to })`.\n",
+    "package.json": "{\n  \"name\": \"relaywire\",\n  \"version\": \"2.4.1\",\n  \"type\": \"module\",\n  \"main\": \"src/index.js\",\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"scripts\": {\n    \"test\": \"node --test\"\n  },\n  \"dependencies\": {}\n}",
+    "src/index.js": "export class Relaywire {\n  constructor(secretKey, { baseUrl = 'https://api.relaywire.example/v1' } = {}) {\n    if (!secretKey) throw new Error('A secret key is required');\n    this.secretKey = secretKey; this.baseUrl = baseUrl;\n    this.events = { send: (e) => this.#post('/events', e) };\n    this.replays = { create: (r) => this.#post('/replays', r) };\n    this.webhooks = { verify: (body, sig, secret) => verify(body, sig, secret) };\n  }\n  async #post(path, body) {\n    const res = await fetch(this.baseUrl + path, { method: 'POST', headers: { authorization: 'Bearer ' + this.secretKey, 'content-type': 'application/json' }, body: JSON.stringify(body) });\n    if (!res.ok) throw new Error('Relaywire ' + res.status);\n    return res.json();\n  }\n}\nimport { createHmac, timingSafeEqual } from 'node:crypto';\nexport function verify(rawBody, signature, secret) {\n  const expected = createHmac('sha256', secret).update(rawBody).digest('hex');\n  const a = Buffer.from(expected); const b = Buffer.from(signature);\n  return a.length === b.length && timingSafeEqual(a, b);\n}\n",
+    "examples/send-event.js": "import { Relaywire } from '../src/index.js';\nconst rw = new Relaywire(process.env.RELAYWIRE_SECRET_KEY);\nconsole.log(await rw.events.send({ endpoint: 'ep_123', type: 'order.created', payload: { id: 'o_1' } }));\n",
+    ".github/workflows/ci.yml": "name: ci\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 20 }\n      - run: npm test\n"
+  }
+}
