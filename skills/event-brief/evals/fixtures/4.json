@@ -1,0 +1,29 @@
+{
+  "_note": "An event-roi report for last year's Berlin Backend Tooling Meetup, sponsor mode, with the verdict change mode.",
+  "artifacts+": [
+    {
+      "id": "art_roi_berlin",
+      "orgId": "org_relaywire",
+      "title": "Event ROI: Berlin Backend Tooling Meetup {{today-300d}}",
+      "type": "other",
+      "outputType": "event-roi",
+      "content": "# Event ROI: Berlin Backend Tooling Meetup\n\nAudience: platform-engineers \u00b7 Mode: sponsor \u00b7 Date held: {{today-300d}}\n\n## Verdict\n\nChange mode. The sponsor slot cost 1,500 USD plus travel and produced 3 matching contacts and no pipeline. Cost per matching contact was 650 USD. The one attendee conversation that mattered started in the hallway, not at the slot.\n\nGo again as a speaker, not as a sponsor: a talk gets the audience's attention for 20 minutes and costs travel only.\n\n## Numbers\n\n| Item | Value |\n|---|---|\n| Fees | 1,500 USD |\n| Travel and lodging | 450 USD |\n| Matching contacts | 3 |\n| Cost per matching contact | 650 USD |\n| Pipeline | 0 |\n\n## Next\n\nTomas to submit a talk next year.\n",
+      "status": "approved",
+      "skillUsed": "artemis:event-roi",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "event-roi",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-290d}}T10:00:00.000Z",
+      "updatedAt": "{{today-290d}}T10:00:00.000Z"
+    }
+  ]
+}

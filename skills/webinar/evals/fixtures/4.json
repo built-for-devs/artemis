@@ -1,0 +1,29 @@
+{
+  "_note": "A drafted webinar plan on replay, hosts Rosa Menendez and Kofi Adjei, no guests.",
+  "artifacts+": [
+    {
+      "id": "art_wb_replay",
+      "orgId": "org_relaywire",
+      "title": "Webinar plan: Recover a missed hour of events {{today+20d}}",
+      "type": "other",
+      "outputType": "webinar-plan",
+      "content": "# Webinar plan: Recover a missed hour of events without writing a script\n\nAudience: platform-engineers \u00b7 Date: {{today+20d}} 16:00 UTC \u00b7 Hosts: Rosa Menendez, Kofi Adjei \u00b7 Guests: none\n\n## 1. Job\n\nGoal: people who start the replay quickstart. Measure: quickstart starts within 7 days of the webinar. Baseline: no baseline.\n\n## 2. Topic\n\nChosen: replay after an outage, from research entry r_8 (forum thread: replay after a bad deploy). Skipped: ordered delivery per endpoint; signing payloads.\n\n## 3. Run of show (45 minutes)\n\n| Minutes | Segment | Source |\n|---|---|---|\n| 0 to 3 | Welcome | n/a |\n| 3 to 10 | The problem: a consumer was down for an hour | r_1 |\n| 10 to 25 | Replay a window from the dashboard and the API | docs |\n| 25 to 30 | Live replay of a failed window | demo |\n| 30 to 45 | Questions and close | n/a |\n\n## 4. Promotion\n\nTwo list emails, one reminder to registrants, one LinkedIn post.\n\n## 5. Follow-up\n\nAttendees: recording and quickstart link. No-shows: recording and the one-line summary.\n\n## Decisions\n\n- D1 | yes_no | webinar | Run the webinar 'Recover a missed hour of events without writing a script' with this outline? | recommend: yes\n",
+      "status": "draft",
+      "skillUsed": "artemis:webinar",
+      "campaignId": "cmp_replay",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "webinar",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-3d}}T10:00:00.000Z",
+      "updatedAt": "{{today-3d}}T10:00:00.000Z"
+    }
+  ]
+}

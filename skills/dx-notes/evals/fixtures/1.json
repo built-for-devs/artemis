@@ -1,0 +1,28 @@
+{
+  "_note": "A tracker with two unrelated open issues.",
+  "_adapters": [
+    "tracker"
+  ],
+  "trackerIssues": [
+    {
+      "id": "iss_calloway_198",
+      "key": "calloway#198",
+      "title": "Docs: installation page lists an old Node version",
+      "body": "The install page says Node 16. Current minimum is Node 20.",
+      "state": "open",
+      "status_name": "Todo",
+      "assignee": null,
+      "updated_at": "{{today-9d}}T10:00:00.000Z"
+    },
+    {
+      "id": "iss_calloway_203",
+      "key": "calloway#203",
+      "title": "calloway init asks for a project name twice",
+      "body": "Running calloway init prompts twice for the name.",
+      "state": "in_progress",
+      "status_name": "In progress",
+      "assignee": null,
+      "updated_at": "{{today-9d}}T10:00:00.000Z"
+    }
+  ]
+}

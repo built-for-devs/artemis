@@ -1,0 +1,38 @@
+{
+  "_note": "A tracker where calloway#214 already records the E_CACHE_408 hang.",
+  "_adapters": [
+    "tracker"
+  ],
+  "trackerIssues": [
+    {
+      "id": "iss_calloway_198",
+      "key": "calloway#198",
+      "title": "Docs: installation page lists an old Node version",
+      "body": "The install page says Node 16. Current minimum is Node 20.",
+      "state": "open",
+      "status_name": "Todo",
+      "assignee": null,
+      "updated_at": "{{today-9d}}T10:00:00.000Z"
+    },
+    {
+      "id": "iss_calloway_203",
+      "key": "calloway#203",
+      "title": "calloway init asks for a project name twice",
+      "body": "Running calloway init prompts twice for the name.",
+      "state": "in_progress",
+      "status_name": "In progress",
+      "assignee": null,
+      "updated_at": "{{today-9d}}T10:00:00.000Z"
+    },
+    {
+      "id": "iss_calloway_214",
+      "key": "calloway#214",
+      "title": "calloway run hangs 90s then fails with E_CACHE_408 when the cache key contains a slash",
+      "body": "`calloway run --cache-key team/build` hangs for 90 seconds and fails with E_CACHE_408. The caching guide says any string is allowed.",
+      "state": "open",
+      "status_name": "Todo",
+      "assignee": null,
+      "updated_at": "{{today-9d}}T10:00:00.000Z"
+    }
+  ]
+}

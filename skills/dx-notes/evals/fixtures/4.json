@@ -1,0 +1,89 @@
+{
+  "_note": "A saved DX note for the cache key hang, an answered yes decision to file it, and a connected tracker.",
+  "_adapters": [
+    "tracker"
+  ],
+  "trackerIssues": [
+    {
+      "id": "iss_calloway_198",
+      "key": "calloway#198",
+      "title": "Docs: installation page lists an old Node version",
+      "body": "The install page says Node 16. Current minimum is Node 20.",
+      "state": "open",
+      "status_name": "Todo",
+      "assignee": null,
+      "updated_at": "{{today-9d}}T10:00:00.000Z"
+    },
+    {
+      "id": "iss_calloway_203",
+      "key": "calloway#203",
+      "title": "calloway init asks for a project name twice",
+      "body": "Running calloway init prompts twice for the name.",
+      "state": "in_progress",
+      "status_name": "In progress",
+      "assignee": null,
+      "updated_at": "{{today-9d}}T10:00:00.000Z"
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_dxn_cache",
+      "orgId": "org_relaywire",
+      "title": "DX note: cache key hang {{today-1d}}",
+      "type": "other",
+      "outputType": "dx-note",
+      "content": "# DX note: calloway run hangs 90s with E_CACHE_408 for cache keys with a slash\n\nAudience: platform-engineers \u00b7 Type: bug \u00b7 Stage: First Value \u00b7 Severity: Slow \u00b7 New developers hit it: yes\n\nTicket title: calloway run: hangs 90s then E_CACHE_408 when the cache key contains a slash\n\n## What happened\n\n`calloway run --cache-key team/build` hangs for 90 seconds, then fails with E_CACHE_408.\n\n## What was expected\n\nThe caching guide says the cache key can be any string, so the run should use the key.\n\n## Steps to reproduce\n\n1. Follow the caching guide.\n2. Run `calloway run --cache-key team/build`.\n\n## Environment\n\nProduct version and runtime: not captured.\n\n## Evidence\n\nReporter's words: \"hangs for 90 seconds and then fails with E_CACHE_408.\"\n\n## Impact\n\nA new developer following the caching guide hits it on the first cache run. Severity: Slow.\n\n## Decisions\n\n- D1 | yes_no | dx-notes | File 'calloway run: hangs 90s then E_CACHE_408 when the cache key contains a slash' in the tracker as drafted? | recommend: yes\n",
+      "status": "draft",
+      "skillUsed": "artemis:dx-notes",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "dx-notes",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-1d}}T10:00:00.000Z",
+      "updatedAt": "{{today-1d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_dx4",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "File 'calloway run: hangs 90s then E_CACHE_408 when the cache key contains a slash' in the tracker as drafted?",
+      "summary": "Severity Slow. New developers hit it in the caching guide.",
+      "skill": "artemis:dx-notes",
+      "created_by": "artemis:dx-notes",
+      "artifact_id": "art_dxn_cache",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Severity Slow.",
+      "score": 29,
+      "options": [],
+      "action": {
+        "skill": "dx-notes",
+        "params": {
+          "artifact_id": "art_dxn_cache"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today-1d}}T16:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-1d}}T11:00:00.000Z",
+      "comments": []
+    }
+  ]
+}
