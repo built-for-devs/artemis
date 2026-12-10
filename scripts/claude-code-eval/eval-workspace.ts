@@ -180,6 +180,12 @@ function withTregFields(entry: unknown): Row {
   return { ...TREG_INTEGRATION, fields: { ...TREG_INTEGRATION.fields, ...((entry as Row | undefined)?.["fields"] as Row | undefined) } };
 }
 
+/** The catalog a connected image renderer has when the workspace maps none. */
+const IMAGE_TEMPLATES = [
+  { name: "social-card", sizes: [{ name: "og", width: 1200, height: 630 }, { name: "square", width: 1080, height: 1080 }], fields: [{ name: "title", type: "text", max_chars: 70, required: true }, { name: "subtitle", type: "text", max_chars: 120, required: false }], margin_px: 64 },
+  { name: "code-card", sizes: [{ name: "og", width: 1200, height: 630 }], fields: [{ name: "title", type: "text", max_chars: 60, required: true }, { name: "code", type: "code", max_chars: 400, required: true }], margin_px: 48 },
+];
+
 /** The integration a connected fake source gets when the workspace has none mapped. */
 export const SOURCE_INTEGRATIONS: Record<SourceKind, [string, Row]> = {
   analytics: ["analytics", { tool: "posthog", fields: { connector: "mcp", signups: "user_signed_up", sessions: "$pageview sessions" } }],
@@ -195,7 +201,7 @@ export const SOURCE_INTEGRATIONS: Record<SourceKind, [string, Row]> = {
   support: ["support", { tool: "plain", fields: { connector: "mcp" } }],
   listening: ["listening", { tool: "common-room", fields: { connector: "mcp" } }],
   enrichment: ["enrichment", { tool: "github", fields: { connector: "mcp" } }],
-  images: ["images", { tool: "builtin", fields: { connector: "mcp" } }],
+  images: ["images", { tool: "builtin", fields: { connector: "mcp", templates: IMAGE_TEMPLATES } }],
   meetings: ["meetings", { tool: "granola", fields: { connector: "mcp" } }],
   community: ["community", { tool: "discord", fields: { connector: "mcp" } }],
   "ai-visibility": ["ai-visibility", { tool: "artemis", fields: { connector: "mcp" } }],

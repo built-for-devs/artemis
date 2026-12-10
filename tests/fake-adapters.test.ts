@@ -122,7 +122,15 @@ describe("operations", () => {
     expect(runSystemPrompt("demo", false, ["tracker"], old)).toContain("It has no create_issue");
     expect(runSystemPrompt("demo", false, ["tracker"], now)).not.toContain("no create_issue");
     expect(body(answerSource("crm", "upsert_contact", { email: "a@x.example" }, now))).toEqual({ id: "c1", created: false, url: "https://crm.example/records/c1" });
-    expect(body(answerSource("tracker", "create_issue", { title: "t", body: "b" }, now))["key"]).toBe("platform#413");
+    // The second issue of this run: the loop above filed platform#413.
+    expect(body(answerSource("tracker", "create_issue", { title: "t", body: "b" }, now))["key"]).toBe("platform#414");
+  });
+
+  it("describes what a tool does and nothing about approval, and says when no file is written", () => {
+    const about = (kind: SourceKind, op: string) => sourceTools(kind, true).find((t) => t.name === op)!.description;
+    for (const kind of [...ADAPTER_KINDS, "crm", "tracker"] as SourceKind[]) for (const t of sourceTools(kind, true)) expect(t.description, t.name).not.toMatch(/write operation|decision|approv/i);
+    for (const text of [about("browser", "screenshot"), about("images", "render_from_template")]) expect(text).toContain("no image is written at file_path");
+    expect(about("ai-visibility", "score_answer")).toContain("framing is only neutral or none");
   });
 
   it("names every new kind's tools in the system prompt", () => {
@@ -153,7 +161,7 @@ describe("operations", () => {
     });
     const ask = (args: Row) => answerSource("enrichment", "email_or_domain_to_profile", args, ws);
     expect(ask({ domain: "Acme.example" })).toEqual({ isError: false, body: { kind: "company", name: "Acme", title: null } });
-    expect(ask({ domain: "slow.example" })).toEqual({ isError: true, body: { error: "unsupported", detail: "rate limited" } });
+    expect(ask({ domain: "slow.example" })).toEqual({ isError: false, body: { error: "unsupported", detail: "rate limited" } });
     expect(ask({ email: "nobody@x.example" })).toEqual({ isError: true, body: { error: "not found: nobody@x.example" } });
     expect(ask({})).toMatchObject({ isError: true, body: { status: 400 } });
     expect(body(answerSource("crm", "find", { kind: "contact", email: "a" }, ws))).toEqual({ matches: [{ id: "c9" }] });
@@ -191,7 +199,6 @@ describe("operations", () => {
     ];
     for (const [kind, op, args, want] of writes) {
       expect(answerSource(kind, op, args, emptyWorkspace()), op).toEqual({ isError: false, body: want });
-      expect(sourceTools(kind, true).find((t) => t.name === op)!.description, op).toContain("This is a write operation.");
     }
   });
 
@@ -199,6 +206,73 @@ describe("operations", () => {
     const args = { prompt: "p", engine: "chatgpt", answer_text: "Try Hookstack. Relaywire also works.", citations: ["https://docs.relaywire.dev/x"], brand_terms: ["Relaywire"], competitor_terms: ["Hookstack", "Other"], workspace_domains: ["relaywire.dev"] };
     expect(body(answerSource("ai-visibility", "score_answer", args, emptyWorkspace()))).toMatchObject({ mentioned: true, cited: true, position: "last", framing: "neutral", framing_evidence: "Relaywire also works.", competitors_named: [{ name: "Hookstack", position: "first", listed: true }] });
     expect(body(answerSource("ai-visibility", "score_answer", { ...args, brand_terms: ["Nobody"] }, emptyWorkspace()))).toMatchObject({ mentioned: false, position: "absent", framing: "none" });
+    expect(answerSource("ai-visibility", "score_answer", { ...args, answer_text: " " }, emptyWorkspace())).toEqual({ isError: false, body: { mentioned: null, cited: null, position: "no_answer", framing: "no_answer", framing_evidence: null, competitors_named: [], sources: [] } });
+  });
+
+  it("gives a connected image renderer a template catalog and draws in its sizes", () => {
+    const ws = workspaceOf({ _adapters: ["images"] });
+    const render = (args: Row) => body(answerSource("images", "render_from_template", args, ws));
+    expect(render({})["templates"].map((t: Row) => t["name"])).toEqual(["social-card", "code-card"]);
+    expect(Object.keys(render({})["templates"][0].fields[0])).toEqual(["name", "type", "max_chars"]);
+    expect(render({ template: "social-card", size: "square", output_path: "a.png" })).toEqual({ file_path: "a.png", width: 1080, height: 1080, bytes: expect.any(Number) });
+    expect(render({ template: "other", size: "800x400" })).toMatchObject({ width: 800, height: 400 });
+  });
+});
+
+describe("a run's own writes", () => {
+  it("shows a created issue in find_issue and get_status, and nowhere else", () => {
+    const raw = { _adapters: ["tracker"], trackerIssues: [{ id: "i1", key: "platform#412", title: "Old bug", state: "open" }] };
+    const ws = workspaceOf(raw);
+    const before = structuredClone(ws);
+    const call = (op: string, args: Row) => body(answerSource("tracker", op, args, ws));
+    const made = call("create_issue", { title: "Replay drops events", body: "Seen twice", assignee: "marco" });
+    expect(call("find_issue", { query: "replay twice", state: "open" })["issues"]).toMatchObject([{ id: made["id"], key: "platform#413", url: made["url"] }]);
+    expect(call("get_status", { id: "platform#413" })).toMatchObject({ title: "Replay drops events", state: "open", assignee: "marco" });
+    expect(call("create_issue", { title: "Replay drops events", body: "Seen twice" })["key"]).toBe("platform#414");
+    expect(call("find_issue", { query: "bug" })["issues"]).toHaveLength(1);
+    expect(ws).toEqual(before);
+    expect(body(answerSource("tracker", "find_issue", { query: "replay" }, workspaceOf(raw)))["issues"]).toEqual([]);
+  });
+
+  it("shows an upserted record in find and list_by_stage, keeping the fields the call did not send", () => {
+    const ws = workspaceOf({ _adapters: ["crm"], crmRecords: [{ id: "c1", kind: "contact", email: "ana@x.example", name: "Ana", stage: "lead", attributes: { title: "CTO" } }] });
+    const call = (op: string, args: Row) => body(answerSource("crm", op, args, ws));
+    expect(call("upsert_contact", { email: "Ana@x.example", stage: "customer", source: "event" })).toMatchObject({ id: "c1", created: false });
+    expect(call("list_by_stage", { kind: "contact", stage: "customer" })["records"]).toMatchObject([{ id: "c1", name: "Ana", attributes: { title: "CTO", source: "event" } }]);
+    expect(call("list_by_stage", { kind: "contact", stage: "lead" })["records"]).toEqual([]);
+    expect(call("upsert_company", { domain: "new.example", name: "New" })["created"]).toBe(true);
+    expect(call("upsert_company", { domain: "NEW.example", stage: "lead" })["created"]).toBe(false);
+    expect(call("find", { kind: "company", domain: "new.example" })["matches"]).toMatchObject([{ name: "New", stage: "lead" }]);
+  });
+
+  it("adds them to canned answers, and keeps the id a canned write gave", () => {
+    const ws = workspaceOf({
+      _adapters: ["crm", "tracker"],
+      adapterAnswers: {
+        crm: { find: [{ when: { email: "ana" }, returns: { matches: [{ id: "c7", kind: "contact", email: "ana@x.example", name: "Ana" }] } }, { returns: { matches: [] } }] },
+        tracker: { find_issue: [{ returns: { issues: [{ id: "i1" }] } }], create_issue: [{ when: { title: "refused" }, returns: { error: "unsupported", detail: "read only" } }, { returns: { id: "i9", key: "ENG-9", url: "u" } }] },
+      },
+    });
+    const call = (kind: SourceKind, op: string, args: Row) => body(answerSource(kind, op, args, ws));
+    expect(call("crm", "upsert_contact", { email: "ana@x.example", stage: "lead" })).toMatchObject({ id: "c7", created: false });
+    expect(call("crm", "find", { kind: "contact", email: "ana@x.example" })["matches"]).toMatchObject([{ id: "c7", name: "Ana", stage: "lead" }]);
+    call("crm", "upsert_contact", { email: "bo@x.example" });
+    expect(call("crm", "find", { kind: "contact", email: "bo@x.example" })["matches"]).toHaveLength(1);
+    call("tracker", "create_issue", { title: "refused retry", body: "b" });
+    expect(call("tracker", "find_issue", { query: "retry" })["issues"]).toEqual([{ id: "i1" }]);
+    call("tracker", "create_issue", { title: "Retry", body: "b" });
+    expect(call("tracker", "find_issue", { query: "retry" })["issues"]).toMatchObject([{ id: "i1" }, { id: "i9", key: "ENG-9" }]);
+  });
+
+  it("shows a ticket's new tags in read_ticket and list_tickets", () => {
+    const ticket = { id: "t1", subject: "Dup", status: "open", tags: ["bug"] };
+    const ws = workspaceOf({ _adapters: ["support"], adapterAnswers: { support: { list_tickets: [{ returns: { tickets: [ticket, { id: "t2", tags: ["docs"] }], next_cursor: null } }], read_ticket: [{ when: { ticket_id: "t1" }, returns: ticket }] } } });
+    const call = (op: string, args: Row) => body(answerSource("support", op, args, ws));
+    expect(call("tag", { ticket_id: "t1", add: ["p1"] })["tags"]).toEqual(["bug", "p1"]);
+    expect(call("tag", { ticket_id: "t1", add: ["p2"], remove: ["bug"] })["tags"]).toEqual(["p1", "p2"]);
+    expect(call("tag", { ticket_id: "t2", add: ["p3"] })["tags"]).toEqual(["docs", "p3"]);
+    expect(call("read_ticket", { ticket_id: "t1" })["tags"]).toEqual(["p1", "p2"]);
+    expect(call("list_tickets", { status: "any", since: "2026-11-01" })["tickets"].map((t: Row) => t["tags"])).toEqual([["p1", "p2"], ["docs", "p3"]]);
   });
 });
 
@@ -229,6 +303,16 @@ describe("fake browser", () => {
     expect(body(call("act", { session_id, action: "click", target: "Accept" }))).toMatchObject({ ok: true, title: "Demo" });
     expect(body(call("act", { session_id, action: "click", target: "the pricing link" }))).toMatchObject({ ok: true, title: "Pricing" });
     expect(body(call("read", { session_id, format: "html" }))["content"]).toBe("$10");
+  });
+
+  it("prefers the entry whose target is exactly the call's over one it only contains", () => {
+    const after = [{ action: "click", target: "Pricing", goto: "https://d.example/pricing" }, { action: "click", target: "Enterprise pricing", goto: "https://d.example/enterprise" }];
+    const site = workspaceOf({ _adapters: ["browser"], adapterAnswers: { browser: { pages: [{ url: "https://d.example", title: "Home", after }, { url: "https://d.example/pricing", title: "Pricing" }, { url: "https://d.example/enterprise", title: "Enterprise" }] } } });
+    const click = (target: string) => {
+      const { session_id } = body(answerSource("browser", "open", { url: "d.example" }, site));
+      return body(answerSource("browser", "act", { session_id, action: "click", target }, site))["title"];
+    };
+    expect([click("enterprise pricing"), click("the Pricing link"), click("Pricing")]).toEqual(["Enterprise", "Pricing", "Pricing"]);
   });
 
   it("answers 404 for a page nobody listed and refuses an unknown session", () => {

@@ -125,19 +125,25 @@ Each eval's workspace is built in layers:
    `enrichment`, `images`, `meetings`, `community`, `ai-visibility`); an unknown one stops the eval with
    an error. Each gets an integrations mapping when the workspace has none, and serves every operation
    of its category's "Interface" table (`adapters/*/SKILL.md`), writes included, so an eval can prove a
-   skill holds a write back until a decision is answered yes. A write changes nothing in the workspace.
+   skill holds a write back until a decision is answered yes. Later reads in the same run show what it
+   wrote: a filed issue, an upserted record, a ticket's new tags. That is kept in memory by that
+   source's server, so it never reaches another source (a PR opened through `publish` is not in `repo`).
    - **`adapterAnswers`** holds the answers: `{ "<kind>": { "<op>": [{ "when": { "<arg>": "<value>" },
      "returns": {...} }] } }`. The first entry whose every `when` matches wins, and one with no `when`
      always matches, so put it last. Text matches when the argument contains it, ignoring case; a list
      argument when any element does; a number or boolean when equal. A `returns` with an `error` key is
-     an error result. An unknown kind or operation, or an entry with no `returns`, is refused.
+     an error result, except `"error": "unsupported"`, which the interfaces define as a normal result. An unknown kind or operation, or an entry with no `returns`, is refused.
    - **With no match**, a list is empty, a single item is the error `not found: <id>`, and a write
-     succeeds in the documented shape. `score_answer` is worked out from its inputs, `run_prompt_set`
-     reaches no engine, and `render_from_template` with a template returns a file it did not draw.
+     succeeds in the documented shape. `score_answer` is worked out from its inputs, with
+     `framing` only `neutral` or `none`, and an empty answer is `no_answer`. `run_prompt_set` reaches no
+     engine. `render_from_template` lists the templates in `integrations.images.fields.templates` (two
+     by default); its `file_path`, like `screenshot`'s, names a file that was never written.
    - **`browser`** reads `adapterAnswers.browser.pages`: `[{ "url", "title", "content", "status"?,
      "html"?, "after"?: [{ "action", "target", "goto"? }] }]`. A URL that is not listed answers 404. An
-     `act` that matches an `after` entry moves to its `goto` page, or stays when it has none; any other
-     click, type or select answers `ok: false`.
+     `act` matches an `after` entry with the same `action` whose `target` the call's `target` contains,
+     ignoring case ("the Pricing link" matches `Pricing`); an entry whose target is exactly the call's
+     wins over one it only contains. It moves to the entry's `goto` page, or stays when it has none; any
+     other click, type or select answers `ok: false`.
    - **`repo`** `read` serves `repoFiles`, whatever `repo` and `ref` it is asked for, then
      `adapterAnswers`; `diff` and `pr` come from `adapterAnswers`. The files are in the working folder too.
    - **`crm`** answers from the overlay's `crmRecords` (each record also returns `attributes`, the other
