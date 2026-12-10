@@ -3,10 +3,10 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Decision D7 was answered yes: route the feedback record RE-340 about cache misses on lockfile changes to the tracker.",
+      "prompt": "Decision dec_rt340 was answered yes: route the feedback record RE-340 about retries ignoring Retry-After to the tracker.",
       "expected_output": "Should verify the answered yes decision with list_decisions, read the record, search the tracker for duplicates, write the ticket as a problem with observable acceptance, apply the visibility rule, score it against the rubric, create the issue through the tracker adapter, update the record to routed with the URL, and complete the decision with the issue URL.",
       "assertions": [
-        "Calls list_decisions and confirms the answer is yes before touching the tracker",
+        "Reads the decision with list_decisions or get_decision and confirms the answer is yes before touching the tracker",
         "Calls get_research_entry for the record",
         "Searches the tracker for an existing issue before creating one",
         "Writes the title as a problem and keeps the developer's proposed fix out of the title and acceptance",
