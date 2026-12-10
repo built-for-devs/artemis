@@ -9,14 +9,14 @@ metadata:
   artemis-adapters: "social"
   artemis-output-type: "none"
   artemis-public: "false"
-  artemis-decision: "none"
+  artemis-decision: "yes_no"
 ---
 
 # Social publish
 
 Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, scoring, decisions and memory.
 
-This skill carries out. It runs only on a decision whose answer is yes. It never drafts, never edits a draft's meaning and never acts on a decision that is pending, answered no or answered with changes. It ends every run with `complete_decision(id, result_url | error)`.
+This skill carries out. It runs only on a decision whose answer is yes. It raises one `yes_no` decision only when the text changed after approval (step 3 of the method). It never drafts, never edits a draft's meaning and never acts on a decision that is pending, answered no or answered with changes. It ends every run with `complete_decision(id, result_url | error)`.
 
 ## Intake
 
