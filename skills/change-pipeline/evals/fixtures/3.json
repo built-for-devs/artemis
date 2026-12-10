@@ -1,0 +1,77 @@
+{
+  "_note": "The repo integration is configured for relaywire/relaywire-cli; the repo is connected with a small diff since the last classified SHA.",
+  "_adapters": [
+    "repo"
+  ],
+  "integrations": {
+    "repo": {
+      "tool": "github",
+      "fields": {
+        "repo": "relaywire/relaywire-cli",
+        "branch": "main"
+      }
+    }
+  },
+  "adapterAnswers": {
+    "repo": {
+      "diff": [
+        {
+          "returns": {
+            "url": "https://github.com/relaywire/relaywire-cli/compare/a1c9e02...f7d3b18",
+            "files": [
+              {
+                "path": "cli/src/commands/replay.ts",
+                "status": "added",
+                "additions": 84,
+                "deletions": 0,
+                "patch": "@@ -0,0 +1,84 @@\n+export const replayCommand = {\n+  name: 'relaywire replay',\n+  description: 'Replay a window of events from the terminal',\n+  flags: ['--window', '--since'],\n+}"
+              },
+              {
+                "path": "docs/cli/replay.md",
+                "status": "added",
+                "additions": 31,
+                "deletions": 0,
+                "patch": "@@ -0,0 +1,31 @@\n+# relaywire replay\n+Replay a window of events from the terminal."
+              },
+              {
+                "path": "api/src/errors/messages.ts",
+                "status": "modified",
+                "additions": 3,
+                "deletions": 3,
+                "patch": "@@ -41,3 +41,3 @@\n-  RATE_LIMITED: 'Too many requests',\n+  RATE_LIMITED: 'Rate limit reached: 600 requests a minute. Retry after the time in the Retry-After header.',"
+              },
+              {
+                "path": "api/src/features/bulk_import.ts",
+                "status": "added",
+                "additions": 120,
+                "deletions": 0,
+                "patch": "@@ -0,0 +1,120 @@\n+if (!flags.enabled('bulk-import')) return notFound();\n+export async function bulkImport(req) { /* new bulk import endpoint */ }"
+              },
+              {
+                "path": "config/flags.production.json",
+                "status": "modified",
+                "additions": 1,
+                "deletions": 0,
+                "patch": "@@ -12,3 +12,4 @@\n   \"new-onboarding\": true,\n+  \"bulk-import\": false,\n   \"dark-mode\": true"
+              },
+              {
+                "path": ".github/workflows/ci.yml",
+                "status": "modified",
+                "additions": 4,
+                "deletions": 2,
+                "patch": "@@ -8,6 +8,8 @@\n-      - uses: actions/cache@v3\n+      - uses: actions/cache@v4"
+              },
+              {
+                "path": "package.json",
+                "status": "modified",
+                "additions": 2,
+                "deletions": 2,
+                "patch": "@@ -20,4 +20,4 @@\n-    \"typescript\": \"5.4.2\",\n+    \"typescript\": \"5.4.5\","
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

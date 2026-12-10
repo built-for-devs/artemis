@@ -69,6 +69,8 @@ Each launch run gets this input:
 }
 ```
 
+Start each run by invoking the `artemis:launch` skill with this input. Do not write the announcement, changelog entry, posts or kits in this run, and never call `create_decision` here: `launch` raises its own decisions. When the skill cannot be started, list the handoff under "launch runs started" as queued, with its input.
+
 The summary says what changed for the user in plain words, with no claim beyond what the diff shows. Figures (the 7 days above) come from the diff or the docs it adds.
 
 ## Dedupe
