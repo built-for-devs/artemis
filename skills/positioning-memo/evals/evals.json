@@ -21,10 +21,10 @@
     {
       "id": 2,
       "prompt": "Positioning memo for the developer-advocates audience. The audience is the one in context, you have the competitors, I just want the options and a pick.",
-      "expected_output": "Should confirm the audience and current positioningStatement from context in one line rather than asking again. Should ask only for the trigger and for ruled-out categories, since context does not answer those. Should proceed to the method.",
+      "expected_output": "Should confirm the audience and current positioningStatement from context in one line rather than asking again. The trigger and ruled-out categories are not in context: in an unattended run it takes a reasonable reading and states each as an assumption instead of asking. Should proceed to the method.",
       "assertions": [
         "Confirms the audience and current positioning from context in one line",
-        "Asks only for the trigger and ruled-out categories",
+        "Takes the trigger and ruled-out categories as stated assumptions instead of asking",
         "Does not ask for competitors already in list_competitors"
       ],
       "files": []
