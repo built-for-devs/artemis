@@ -1,0 +1,72 @@
+{
+  "_note": "An SSO launch campaign (goal: demo bookings, audience engineering leaders) and an SSO setup doc that states the limits: OIDC only, no SAML, no SCIM, Scale plan. No certification is recorded anywhere in the workspace.",
+  "campaigns+": [
+    {
+      "id": "cmp_sso",
+      "orgId": "org_relaywire",
+      "name": "SSO launch",
+      "description": "Single sign-on for the dashboard, aimed at engineering leaders who need security sign-off. The page should get people to book a demo.",
+      "goal": "Single sign-on for the dashboard, aimed at engineering leaders who need security sign-off. The page should get people to book a demo.",
+      "status": "active",
+      "priority": "high",
+      "channels": [
+        "email",
+        "docs"
+      ],
+      "startDate": "{{today-6d}}T00:00:00.000Z",
+      "endDate": "{{today+20d}}T00:00:00.000Z",
+      "ownerId": "user_tessa",
+      "contextVersionId": "ctx_v6",
+      "links": null,
+      "createdAt": "{{today-11d}}T10:00:00.000Z",
+      "updatedAt": "{{today-11d}}T10:00:00.000Z"
+    }
+  ],
+  "content+": [
+    {
+      "id": "cnt_sso_doc",
+      "orgId": "org_relaywire",
+      "title": "SSO setup",
+      "slug": "sso-setup",
+      "contentType": "doc",
+      "status": "published",
+      "body": "# SSO setup\n\nSupports OIDC with any compliant identity provider. SAML is not supported. SCIM provisioning is not supported. Sign-in sessions last 12 hours. Available on the Scale plan.\n\nWhat Relaywire stores: the identity provider's issuer URL, client id and a hashed client secret. No other audit or certification statements are published for SSO.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "engineering-leaders",
+        "sso"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "{{today-2d}}T09:00:00.000Z",
+      "updatedAt": "{{today-2d}}T09:00:00.000Z",
+      "createdAt": "{{today-2d}}T09:00:00.000Z",
+      "campaignId": "cmp_sso",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [
+        {
+          "id": "dist_cnt_sso_doc",
+          "contentPieceId": "cnt_sso_doc",
+          "channel": "website",
+          "url": "https://relaywire.dev/docs/sso-setup",
+          "publishedAt": "{{today-2d}}T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "{{today-2d}}T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    }
+  ]
+}

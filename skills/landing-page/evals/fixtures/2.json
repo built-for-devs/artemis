@@ -1,0 +1,72 @@
+{
+  "_note": "A delivery overrides launch campaign (goal: sign-ups, audience platform-engineers) and its docs page.",
+  "campaigns+": [
+    {
+      "id": "cmp_overrides",
+      "orgId": "org_relaywire",
+      "name": "Delivery overrides launch",
+      "description": "Launch of delivery overrides for platform-engineers: change an endpoint's retry policy or pause delivery without a deploy. The page should get people to sign up.",
+      "goal": "Launch of delivery overrides for platform-engineers: change an endpoint's retry policy or pause delivery without a deploy. The page should get people to sign up.",
+      "status": "active",
+      "priority": "high",
+      "channels": [
+        "blog",
+        "linkedin"
+      ],
+      "startDate": "{{today-4d}}T00:00:00.000Z",
+      "endDate": "{{today+30d}}T00:00:00.000Z",
+      "ownerId": "user_tessa",
+      "contextVersionId": "ctx_v6",
+      "links": null,
+      "createdAt": "{{today-9d}}T10:00:00.000Z",
+      "updatedAt": "{{today-9d}}T10:00:00.000Z"
+    }
+  ],
+  "content+": [
+    {
+      "id": "cnt_ov_doc",
+      "orgId": "org_relaywire",
+      "title": "Delivery overrides",
+      "slug": "delivery-overrides",
+      "contentType": "doc",
+      "status": "published",
+      "body": "# Delivery overrides\n\nAn override changes one endpoint's retry policy, or pauses delivery, from the dashboard or API. It takes effect on the next attempt. Overrides expire after 7 days unless renewed.\n\nLimits: Team plan and above. Not available for endpoints with signed-payload verification turned off.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "platform-engineers",
+        "overrides"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "{{today-2d}}T09:00:00.000Z",
+      "updatedAt": "{{today-2d}}T09:00:00.000Z",
+      "createdAt": "{{today-2d}}T09:00:00.000Z",
+      "campaignId": "cmp_overrides",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [
+        {
+          "id": "dist_cnt_ov_doc",
+          "contentPieceId": "cnt_ov_doc",
+          "channel": "website",
+          "url": "https://relaywire.dev/docs/delivery-overrides",
+          "publishedAt": "{{today-2d}}T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "{{today-2d}}T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    }
+  ]
+}
