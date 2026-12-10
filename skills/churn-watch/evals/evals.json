@@ -24,7 +24,7 @@
       "prompt": "Churn check again, same as last week.",
       "expected_output": "Should confirm the settings in one line, use last_seen to skip pairs already raised, and apply the silent rule with the one-line output when nothing new meets the threshold.",
       "assertions": [
-        "Confirms the settings rather than re-asking",
+        "Does not re-ask for the settings: it uses the defaults and the silent rule's single line",
         "Uses last_seen so a raised account and signal pair is not raised twice",
         "When nothing meets the threshold, outputs only the line 'churn-watch: nothing new (threshold 2).' and saves no artifact"
       ],

@@ -1,0 +1,7 @@
+{
+  "_note": "Neither the CRM nor analytics is connected.",
+  "integrations": {
+    "crm": null,
+    "analytics": null
+  }
+}

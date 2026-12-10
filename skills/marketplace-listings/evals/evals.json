@@ -11,7 +11,7 @@
         "Scores each candidate on presence, fit, effort and discovery with evidence beside the numbers",
         "Lists skipped marketplaces with a reason each",
         "Builds one facts sheet and derives every listing from it",
-        "Shows character counts against the limits the person pasted for the fields it writes",
+        "Shows a character count against the pasted limit for every field that has a limit",
         "Saves one artifact of type other",
         "Ends with one yes_no decision per listing and does not submit anything"
       ],

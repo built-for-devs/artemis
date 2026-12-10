@@ -20,11 +20,11 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, and `learnings` when present (what earlier check-ins found).
 2. **Adapters.** The workspace's `crm` adapter supplies accounts: owner, plan, annual value, renewal date, contacts with titles, last contact and notes. The workspace's `analytics` adapter supplies usage by account. Both are required. When either is missing, stop at the step that needs it: "This step needs crm (Attio, HubSpot, Airtable, Folk or a Notion database) and analytics (PostHog, GA4 or Plausible). Connect them and run again."
-3. **Run state.** Keep the `run_id` `get_skill` returned, if any (conventions section 11b). `last_seen("churn-watch")` returns the account and signal pairs already raised.
+3. **Run state.** Always call `last_seen("churn-watch")` before pulling accounts. Keep the `run_id` `get_skill` returned, if any (conventions section 11b). `last_seen("churn-watch")` returns the account and signal pairs already raised.
 4. **Reasons on record.** `list_research_entries` and `list_quotes` mentioning the account, so a reason the account gave earlier is used and attributed.
 5. **Memory.** `recall(query: "churn watch", scope: "me")` and `recall(query: "churn watch", scope: "workspace")` when the memory tools exist.
-6. **Rubric.** Look up the workspace rubric for `churn-watch` (conventions, section 5). When there is none, offer the shipped one in `references/churn-watch-rubric.md`.
-7. **Questions.** Ask only what Quiver, the CRM and analytics don't answer: which event stands for real use of the product, and where the CRM records a customer's planned pause. Confirm the rest: "Using the last 28 days against each account's own usual range, threshold 2 signals, accounts older than 8 weeks. Right?"
+6. **Rubric.** `get_rubric(output_type: "churn-watch", audience)`. When there is none, score against the shipped one in `references/churn-watch-rubric.md` and say so. Skip this step on a silent run.
+7. **Questions.** Ask only what Quiver, the CRM and analytics don't answer: which event stands for real use of the product, and where the CRM records a customer's planned pause. Never ask in an unattended run (conventions 11a): state the settings as assumptions, and "same as last week" means the defaults. Settings stated in the request win.
 
 ## Method
 
