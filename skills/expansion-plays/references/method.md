@@ -46,10 +46,10 @@ Five parts, under 120 words:
 1. One sentence on what the account is doing, in the champion's terms and with the number and period.
 2. One sentence on why it matters to them (hitting a limit slows the team; a second team needs separate settings).
 3. The offer: a specific next step, such as a 20-minute review of limits.
-4. One question that is easy to answer.
+4. One question that is easy to answer, and it is the only question mark in the draft.
 5. The owner's name as sender.
 
-Banned in drafts: urgency lines, scarcity, "limited time", pressure about renewal, claims about other customers without an allowed entry.
+Banned in drafts: urgency lines, warnings about a limit the account has not reached, scarcity, "limited time", pressure about renewal, claims about other customers without an allowed entry.
 
 ## Priority order
 
