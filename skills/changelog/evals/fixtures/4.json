@@ -1,0 +1,191 @@
+{
+  "_note": "Decision dec_chg_1 was answered yes. The 3.8.0 changelog entry is saved as a draft content piece. The publish adapter opens pull requests.",
+  "_adapters": [
+    "repo",
+    "publish"
+  ],
+  "decisions+": [
+    {
+      "id": "dec_chg_1",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Open a PR adding the 3.8.0 entry to CHANGELOG.md?",
+      "summary": "Changelog for Parchly 3.8.0: 1 Breaking change, 2 other user-facing entries. Score 31/35.",
+      "skill": "artemis:changelog",
+      "created_by": "artemis:changelog",
+      "artifact_id": null,
+      "content_id": "chg_380",
+      "evidence_url": "https://github.com/parchly-example/parchly/compare/3.7.2..3.8.0",
+      "recommend": "yes",
+      "reason": "Every entry confirmed in its diff",
+      "score": 31,
+      "options": [],
+      "action": {
+        "skill": "changelog",
+        "params": {
+          "content_id": "chg_380",
+          "repo": "parchly-example/parchly",
+          "paths": [
+            "CHANGELOG.md"
+          ]
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today}}T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-1d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ],
+  "content+": [
+    {
+      "id": "chg_1",
+      "orgId": "org_relaywire",
+      "title": "Parchly 3.7.2",
+      "slug": "chg_1",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "### Fixed\n\n- Fixed `client.entries.list()` returning a duplicate entry at page boundaries. (#401)",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "artemis",
+        "changelog",
+        "frontend-engineers"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    },
+    {
+      "id": "chg_2",
+      "orgId": "org_relaywire",
+      "title": "Parchly 3.7.1",
+      "slug": "chg_2",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "### Fixed\n\n- Fixed `parchly export` exiting 0 when the output path was not writable. (#392)",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "artemis",
+        "changelog",
+        "frontend-engineers"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "2026-10-06T09:00:00.000Z",
+      "updatedAt": "2026-10-06T09:00:00.000Z",
+      "createdAt": "2026-10-06T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    },
+    {
+      "id": "chg_3",
+      "orgId": "org_relaywire",
+      "title": "Parchly 3.7.0",
+      "slug": "chg_3",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "### Added\n\n- Added `--dry-run` to `parchly publish`. (#380)",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "artemis",
+        "changelog",
+        "frontend-engineers"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "2026-09-22T09:00:00.000Z",
+      "updatedAt": "2026-09-22T09:00:00.000Z",
+      "createdAt": "2026-09-22T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    },
+    {
+      "id": "chg_380",
+      "orgId": "org_relaywire",
+      "title": "Parchly 3.8.0",
+      "slug": "chg_380",
+      "contentType": "changelog",
+      "status": "draft",
+      "body": "## [3.8.0] - 2026-11-24\n\n### Breaking changes\n\n**Removed `ClientOptions.token`.** Affects code that passes `token`. Before: `new Client({ token })`. After: `new Client({ apiKey })`. Action: rename `token` to `apiKey`. ([#418](https://github.com/parchly-example/parchly/pull/418))\n\n### Added\n\n- Added `--format json` to `parchly export`. ([#412](https://github.com/parchly-example/parchly/pull/412))\n\n### Changed\n\n- Changed the default `limit` of `client.entries.list()` from 50 to 25. ([#415](https://github.com/parchly-example/parchly/pull/415))\n",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "artemis",
+        "changelog",
+        "frontend-engineers"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": null,
+      "updatedAt": "2026-11-24T09:00:00.000Z",
+      "createdAt": "2026-11-24T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    }
+  ],
+  "repoFiles": {
+    "CHANGELOG.md": "# Changelog\n\n## [3.7.2] - 2026-10-20\n\n### Fixed\n\n- Fixed `client.entries.list()` returning a duplicate entry at page boundaries. ([#401](https://github.com/parchly-example/parchly/pull/401))\n\n## [3.7.1] - 2026-10-06\n\n### Fixed\n\n- Fixed `parchly export` exiting 0 when the output path was not writable. ([#392](https://github.com/parchly-example/parchly/pull/392))\n\n## [3.7.0] - 2026-09-22\n\n### Added\n\n- Added `--dry-run` to `parchly publish`. ([#380](https://github.com/parchly-example/parchly/pull/380))\n\n[3.7.2]: https://github.com/parchly-example/parchly/compare/3.7.1..3.7.2\n[3.7.1]: https://github.com/parchly-example/parchly/compare/3.7.0..3.7.1\n[3.7.0]: https://github.com/parchly-example/parchly/compare/3.6.0..3.7.0\n"
+  }
+}

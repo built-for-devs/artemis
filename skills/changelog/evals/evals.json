@@ -3,14 +3,14 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write the changelog entry for Parchly 3.8.0 for the frontend-engineers audience. Repo is parchly-example/parchly and the last release was 3.7.2.",
+      "prompt": "Write the changelog entry for Parchly 3.8.0 for the frontend-engineers audience. Repo is parchly-example/parchly and the last release was 3.7.2. The merged PRs since then are #412, #415, #418, #420 and #423.",
       "expected_output": "Should read context and earlier changelog content from Quiver first, read merged PRs and diffs through the repo adapter, classify every change, put breaking changes first with actions, verify each entry against the diff, match the existing format, check semver, score against the changelog rubric and end with one yes_no decision to open a PR.",
       "assertions": [
         "Calls get_context before asking a question",
         "Uses the frontend-engineers audience entry",
         "Looks up the changelog rubric before scoring",
-        "Reads PR diffs and not only PR titles",
-        "Classifies every merged PR as user-facing, internal or omitted with a reason",
+        "Reads the diff and the PRs, not only PR titles",
+        "Classifies every one of the five PRs as user-facing, internal or omitted with a reason",
         "Puts breaking changes first with who is affected, before, after and the action",
         "Verifies each entry against a diff file and line",
         "Matches the format of the newest three existing entries",
@@ -42,7 +42,7 @@
     },
     {
       "id": 4,
-      "prompt": "Yes, open the PR for the 3.8.0 changelog decision.",
+      "prompt": "Yes, open the PR for the 3.8.0 changelog decision (dec_chg_1).",
       "expected_output": "Should run only on a decision answered yes, open one PR changing only the changelog paths, not merge or tag, and complete the decision with the PR URL.",
       "assertions": [
         "Runs only because the decision was answered yes",
