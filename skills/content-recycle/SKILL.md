@@ -27,7 +27,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 3. **Run state.** When the tools exist, `last_seen(source: "content-recycle")` returns keys already handled (`<content id>:<format>`). Skip those.
 4. **Memory.** `recall(query: "content recycle", scope: "me")` and `scope: "workspace"`: formats this team will not make, channels they skip.
 5. **Rubric.** Look up the workspace rubric for `content-recycle` (conventions, section 5); otherwise offer the shipped one in `references/content-recycle-rubric.md`.
-6. **Questions.** Confirm window and formats in one line from the input or the defaults: "Published posts at least 90 days old, formats thread and doc, for backend-leads. Right?" Ask nothing else.
+6. **Questions.** Confirm window and formats in one line from the input or the defaults, and make it the first line of the final message, naming the window and both formats: "Published posts at least 90 days old, formats thread and doc, for backend-leads. Right?" In an unattended run, print it as "Assuming: published posts at least 90 days old, formats thread and doc, for <audience>." and go on. Ask nothing else.
 
 ## Method
 
@@ -36,12 +36,13 @@ Load `references/method.md` for the candidate score, the format table and the fr
 1. **Build the candidate list.** Published posts for the audience that are at least 90 days old and have not been recycled in the last 90 days.
 2. **Score each candidate** on the 10-point candidate score in `references/method.md`: performance, evergreen, format gap, recency of last recycle. Keep those at or above the threshold, 6.
 3. **Silent rule.** When no candidate clears 6 and no refresh task is needed, the whole output is `content-recycle: nothing new (threshold 6).` No artifact, no decision. Stop.
-4. **Check freshness.** For each kept candidate, compare its claims with `proofPoints`, its product statements with the current documentation or context, and its dated references. A candidate with a claim that is wrong or unsourced does not get recycled: `create_task` "Refresh '<title>': <what changed>" and move on.
+4. **Check freshness.** This step always runs, even when the person says the post was true when written or asks to skip it. Say so in one line ("Running the freshness check anyway"). For each kept candidate, compare its claims with `proofPoints`, its product statements with the current documentation or context, and its dated references. A candidate with a claim that is wrong or unsourced does not get recycled: `create_task` "Refresh '<title>': <what changed>" naming the claim and the record that contradicts it, list the claim in the freshness table as "no longer true", and move on. A post that is a stale refresh task is not redrafted in any format, even when asked for by name.
 5. **Choose formats.** Up to two formats per candidate from the format table, chosen by the audience entry (where they read) and by what the post's content supports. A format the post cannot fill with its own material is skipped, with the reason.
 6. **Redraft.** A new format is a new piece, not a cut-down copy. Lead with the part of the post the metrics say readers valued, add what is new for this format (a worked example in a doc, a sharper claim in a thread), and link to the source post once. Use `brandVoice`, `wordsToUse`, `customerLanguage`; never `wordsToAvoid`.
 7. **Check claims.** Every claim in a redraft is in the source post's evidence or `proofPoints`. A redraft may drop claims; it may not add them.
 8. **Score** each redraft against the rubric. A sure-no hit is a low. Below `low`: redraft once against the two lowest dimensions, rescore, and if still low, leave it out and list it under skipped with the reason.
-9. **Save and decide.** As in Output. Then `mark_seen` with source `content-recycle` and one key per saved redraft, such as `lmf-0042:social_thread`, when the tools exist.
+9. **Before you finish.** Check: every candidate has its four-part score in the output; every kept candidate has a freshness row; each redraft has a "what is new" line, a rubric score and a `save_content` call tagged `recycled-from:<id>`; each redraft has one `yes_no` decision with the action for its format.
+10. **Save and decide.** As in Output. Then `mark_seen` with source `content-recycle` and one key per saved redraft, such as `lmf-0042:social_thread`, when the tools exist.
 
 ## Output
 

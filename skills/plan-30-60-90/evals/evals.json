@@ -35,7 +35,7 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context and strategy from Quiver before asking",
-        "Asks for person, scope and manager together in one message"
+        "Settles person, scope and manager together in one message: asks for all three at once, or states all three as one assumption taken from the team plan"
       ],
       "files": []
     }

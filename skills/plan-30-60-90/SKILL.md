@@ -21,11 +21,11 @@ The plan gives a new lead or hire four marks: 30, 60, 90 and 365 days. At each m
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entries, `activeHypotheses`, `learnings`, `brandVoice`, `wordsToAvoid`.
-2. **Lists.** `list_artifacts` filtered to the tags `strategy` (objectives, measures, bets), `team-reference` (people and reviewers), `team-plan` (the pillar and gap), `budget` and `vendor-tracker` (what the person inherits), and the latest `weekly-report`; `list_decisions(since)` for the last 30 days; `list_research_entries` for what customers say; `list_tasks` for work without an owner.
+2. **Lists.** `list_artifacts` (it has no tag filter and does not return tags: take the rows by title, then `get_artifact` on each and confirm its tags) for the tags `strategy` (objectives, measures, bets), `team-reference` (people and reviewers), `team-plan` (the pillar and gap), `budget` and `vendor-tracker` (what the person inherits), and the latest `weekly-report`; `list_decisions(since)` for the last 30 days; `list_research_entries` for what customers say; `list_tasks` for work without an owner.
 3. **Adapters.** None.
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 5. **Rubric.** `get_rubric(output_type: "plan-30-60-90")`; else offer `references/plan-30-60-90-rubric.md` (conventions, section 5).
-6. **Questions.** Person or role, scope (lead or individual contributor) and manager, if not given. Confirm the pillar from the team plan in one line. Ask whether the person inherits vendors, a budget or direct reports only if the register, budget report and team reference do not show it.
+6. **Questions.** Person or role, scope (lead or individual contributor) and manager, if not given: ask for all three in one message, never one at a time. Unattended, when the team plan names one open role, state all three together as one assumption ("Assuming: <role>, <lead or contributor>, reporting to <manager>") and go on. Confirm the pillar from the team plan in one line. Ask whether the person inherits vendors, a budget or direct reports only if the register, budget report and team reference do not show it.
 
 ## Method
 

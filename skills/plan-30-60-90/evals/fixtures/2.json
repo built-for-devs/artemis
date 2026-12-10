@@ -1,0 +1,121 @@
+{
+  "_note": "Strategy, team reference, team plan, vendor register and latest weekly report artifacts, each tagged. The strategy holds targets for sign-ups, pipeline, search clicks and subscribers, and none for docs time to first event or blog sessions. The team plan names an open DevRel lead (starting December 7, Jo Ellison reports to the role) and an open content marketer role (individual contributor, reports to Marcus Lee).",
+  "artifacts+": [
+    {
+      "id": "art_strat_q4",
+      "orgId": "org_relaywire",
+      "title": "Strategy: Q4 2026",
+      "type": "other",
+      "outputType": null,
+      "content": "# Strategy: Q4 2026\n\n## Goal\n200 sign-ups from the Replay API launch and 20 open pipeline deals by 31 Dec 2026.\n\n## Plan measures\n| Measure | Source | Target for the period | Period |\n|---|---|---|---|\n| Sign-ups | analytics, signups_1d (summed over the period) | 200 | 2026-11-03 to 2026-12-31 |\n| Open pipeline | crm, pipeline_open | 20 open deals (10 on 2026-10-01) | 2026-10-01 to 2026-12-31 |\n| Search clicks | search_console, search_clicks_28d | 5,600 over 28 days by December | rolling 28 days |\n| Email subscribers | email, email_subscribers | 2,600 | by 2026-12-31 |\n| Docs time to first event | analytics, funnel docs_to_first_event | no target set | |\n| Blog sessions | analytics, sessions_1d | no target set | |\n\n## Bets\n1. Incident-led content for platform-engineers (learning 2026-10-20).\n2. Replay API launch for backend-leads.\n3. Comparison pages limited to verified claims.\n\n## Objectives for 2027\n1. Make the docs and sample apps the main way developer-advocates and backend-leads reach a first event.\n2. Hold sign-ups at 100 a week after the launch.\n3. Add two channels that bring platform-engineers before an incident.\n",
+      "status": "draft",
+      "skillUsed": "artemis:strategy",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "strategy",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-40d}}T10:00:00.000Z",
+      "updatedAt": "{{today-40d}}T10:00:00.000Z"
+    },
+    {
+      "id": "art_team_ref",
+      "orgId": "org_relaywire",
+      "title": "Team reference",
+      "type": "other",
+      "outputType": null,
+      "content": "# Team reference\n\n| Person | Role | Reports to | Reviews |\n|---|---|---|---|\n| Ines Varga | Head of marketing | Tessa (CEO) | Strategy, budget, hires |\n| Marcus Lee | Content and docs lead | Ines Varga | Blog, docs, newsletter |\n| Jo Ellison | Developer education engineer | Ines Varga | Sample apps, quickstart |\n| Tessa | CEO | none | Positioning, pricing |\n",
+      "status": "draft",
+      "skillUsed": "artemis:team-reference",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "team-reference"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-35d}}T10:00:00.000Z",
+      "updatedAt": "{{today-35d}}T10:00:00.000Z"
+    },
+    {
+      "id": "art_team_plan",
+      "orgId": "org_relaywire",
+      "title": "Team plan: Q4 to Q1",
+      "type": "other",
+      "outputType": null,
+      "content": "# Team plan: Q4 to Q1\n\n## Pillars\n| Pillar | Owner | Gap |\n|---|---|---|\n| Content | Marcus Lee | Blog is covered; no one owns the changelog. |\n| Developer education | Jo Ellison, reports to the open DevRel lead role | Sample apps, quickstart and partner workshops have no lead. |\n| Demand | Ines Varga | Paid is not started. |\n\n## Open roles\nDeveloper relations lead, starting December 7. Content marketer (individual contributor), to be hired for Q1; owns the blog and the pillar pages; reports to Marcus Lee.\n",
+      "status": "draft",
+      "skillUsed": "artemis:team-plan",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "team-plan"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-33d}}T10:00:00.000Z",
+      "updatedAt": "{{today-33d}}T10:00:00.000Z"
+    },
+    {
+      "id": "art_vendor_reg",
+      "orgId": "org_relaywire",
+      "title": "Vendor register",
+      "type": "other",
+      "outputType": null,
+      "content": "# Vendor register\n\n3 active \u00b7 1 trial \u00b7 0 ended \u00b7 last reviewed {{today-30d}} \u00b7 Quiver: artifact \"Vendor register\"\n\n## 1. Needs attention\n\n| Vendor | Flag | Detail | Owner | Task |\n|---|---|---|---|---|\n| Nothing needs attention | | | | |\n\n## 2. Active vendors\n\n| Vendor | Kind | Function | Scope | Owner | Amount | Term end | Renewal | Notice days | Notice by | Status | Last deliverable |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Halden PR | agency | press | Product launch press and analyst briefings; no social | Ines Varga | 4,000 USD monthly | {{today+120d}} | {{today+120d}} | 30 | {{today+90d}} | active | {{today-40d}} |\n| Mapstone | agency | SEO content | Four posts a month for platform-engineers; no social | Ines Varga | 24,000 USD annual | {{today+200d}} | {{today+200d}} | 60 | {{today+140d}} | active | {{today-6d}} |\n| Pipewatch | tool | analytics | Event analytics for the docs site | Marcus Lee | 6,000 USD annual | {{today+60d}} | {{today+60d}} | 30 | {{today+30d}} | active | n/a |\n| Dockwise | tool | docs hosting | Hosted docs and search | Marcus Lee | 1,200 USD annual | {{today+300d}} | {{today+300d}} | 30 | {{today+270d}} | trial | n/a |\n\n## 3. Ended vendors\n\nNone.\n\n## 4. Gaps\n\nNone.\n\n## 5. Change log\n\n| Date | Vendor | Change | Source |\n|---|---|---|---|\n| {{today-30d}} | All | register created | person said |\n",
+      "status": "draft",
+      "skillUsed": "artemis:vendor-tracker",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "vendor-tracker"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z"
+    },
+    {
+      "id": "art_weekly",
+      "orgId": "org_relaywire",
+      "title": "Weekly report: last week",
+      "type": "other",
+      "outputType": null,
+      "content": "# Weekly report: last week\n\n| Measure | This week | Usual range |\n|---|---|---|\n| Sign-ups | 31 | 22 to 34 |\n| Search clicks (28d) | 4,980 | 4,700 to 5,100 |\n| Docs time to first event (median) | 14 minutes | 11 to 16 |\n| Blog sessions | 2,950 | 2,600 to 3,200 |\n\nNote: the quickstart's install step is the most common drop-off in the docs funnel.\n",
+      "status": "draft",
+      "skillUsed": "artemis:weekly-report",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "weekly-report"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-3d}}T10:00:00.000Z",
+      "updatedAt": "{{today-3d}}T10:00:00.000Z"
+    }
+  ]
+}

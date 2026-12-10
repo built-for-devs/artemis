@@ -1,0 +1,393 @@
+{
+  "_note": "A call note with Marrow Cloud's partner lead holds their gateway page URL, a shared list of 74 accounts (domain and name) and Priya as our owner. The CRM is connected with 28 company records; the partner_tools field marks accounts using Marrow Cloud.",
+  "_crm": true,
+  "_synth": false,
+  "research+": [
+    {
+      "id": "r_marrow_1",
+      "orgId": "org_relaywire",
+      "title": "Partner call: Marrow Cloud partner lead",
+      "sourceType": "call",
+      "contactName": "Tomas Berg",
+      "contactCompany": "Marrow Cloud",
+      "contactSegment": "platform-engineers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-6d}}T12:00:00.000Z",
+      "rawNotes": "Call with Tomas Berg, partner lead at Marrow Cloud. Marrow Cloud sells hosted API gateways to SaaS platform teams (product page: https://marrowcloud.example/gateways). Their gateways forward customer webhooks through a managed queue, and their customers ask where retries and replay live. No integration between Marrow Cloud and Relaywire is live. Tomas shared a list of 74 accounts that run Marrow Cloud gateways and have asked about webhook delivery. Priya owns the relationship on our side. Weekly capacity for the plan: about four hours on each side.\n\nAccounts shared by Tomas (domain, name):\nalderworks.example (Alderworks)\nbirchworks.example (Birchworks)\ncobaltworks.example (Cobaltworks)\nduneworks.example (Duneworks)\nemberworks.example (Emberworks)\nfjordworks.example (Fjordworks)\ngarnetworks.example (Garnetworks)\nharborworks.example (Harborworks)\nindigoworks.example (Indigoworks)\njuniperworks.example (Juniperworks)\nkestrelworks.example (Kestrelworks)\nlumenworks.example (Lumenworks)\nmapleworks.example (Mapleworks)\nnimbusworks.example (Nimbusworks)\nonyxworks.example (Onyxworks)\npylonworks.example (Pylonworks)\nquartzworks.example (Quartzworks)\nravenworks.example (Ravenworks)\nsableworks.example (Sableworks)\ntundraworks.example (Tundraworks)\numberworks.example (Umberworks)\nvertexworks.example (Vertexworks)\nwillowworks.example (Willowworks)\nxenonworks.example (Xenonworks)\nyarrowworks.example (Yarrowworks)\nzephyrworks.example (Zephyrworks)\natlasworks.example (Atlasworks)\nbeaconworks.example (Beaconworks)\ncinderworks.example (Cinderworks)\ndriftworks.example (Driftworks)\nechoworks.example (Echoworks)\nflintworks.example (Flintworks)\ngroveworks.example (Groveworks)\nhelixworks.example (Helixworks)\nirisworks.example (Irisworks)\njasperworks.example (Jasperworks)\nknollworks.example (Knollworks)\nlatticeworks.example (Latticeworks)\nmeridianworks.example (Meridianworks)\nnovaworks.example (Novaworks)\norbitworks.example (Orbitworks)\nprismworks.example (Prismworks)\nquillworks.example (Quillworks)\nridgeworks.example (Ridgeworks)\nsummitworks.example (Summitworks)\ntidalworks.example (Tidalworks)\nunionworks.example (Unionworks)\nvaleworks.example (Valeworks)\nwrenworks.example (Wrenworks)\nalloyworks.example (Alloyworks)\nboltworks.example (Boltworks)\ncrestworks.example (Crestworks)\ndeltaworks.example (Deltaworks)\nelmworks.example (Elmworks)\nforgeworks.example (Forgeworks)\nglintworks.example (Glintworks)\nhatchworks.example (Hatchworks)\nionworks.example (Ionworks)\njettyworks.example (Jettyworks)\nkilnworks.example (Kilnworks)\nlarkworks.example (Larkworks)\nmesaworks.example (Mesaworks)\nnestworks.example (Nestworks)\nopalworks.example (Opalworks)\npineworks.example (Pineworks)\nquestworks.example (Questworks)\nrookworks.example (Rookworks)\nslateworks.example (Slateworks)\nthornworks.example (Thornworks)\numbraworks.example (Umbraworks)\nvistaworks.example (Vistaworks)\nwickworks.example (Wickworks)\nyonderworks.example (Yonderworks)\nzincworks.example (Zincworks)",
+      "summary": "Marrow Cloud partner lead shared 74 accounts; no live integration.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-6d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-6d}}T12:00:00.000Z",
+      "updatedAt": "{{today-6d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_marrow_1",
+          "researchEntryId": "r_marrow_1",
+          "quote": "Our customers ask where retries and replay live, and we do not have an answer.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-6d}}T12:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {
+        "opportunity": "deals",
+        "stage": "stage",
+        "source": "lead_source",
+        "partner_tools": "partner_tools (the partner products an account uses)",
+        "stages": "lead, evaluating, proposal, customer, lost"
+      }
+    }
+  },
+  "crmRecords": [
+    {
+      "id": "co_01",
+      "kind": "company",
+      "email": null,
+      "domain": "alderworks.example",
+      "name": "Alderworks",
+      "stage": "customer",
+      "attributes": {
+        "partner_tools": "Marrow Cloud",
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_02",
+      "kind": "company",
+      "email": null,
+      "domain": "birchworks.example",
+      "name": "Birchworks",
+      "stage": "customer",
+      "attributes": {
+        "partner_tools": "Marrow Cloud",
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_03",
+      "kind": "company",
+      "email": null,
+      "domain": "cobaltworks.example",
+      "name": "Cobaltworks",
+      "stage": "customer",
+      "attributes": {
+        "partner_tools": "Marrow Cloud",
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_04",
+      "kind": "company",
+      "email": null,
+      "domain": "customer3.example",
+      "name": "Customer 3",
+      "stage": "customer",
+      "attributes": {
+        "partner_tools": "Marrow Cloud",
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_05",
+      "kind": "company",
+      "email": null,
+      "domain": "customer4.example",
+      "name": "Customer 4",
+      "stage": "customer",
+      "attributes": {
+        "partner_tools": "Marrow Cloud",
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_06",
+      "kind": "company",
+      "email": null,
+      "domain": "duneworks.example",
+      "name": "Duneworks",
+      "stage": "evaluating",
+      "attributes": {
+        "partner_tools": "Marrow Cloud",
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_07",
+      "kind": "company",
+      "email": null,
+      "domain": "emberworks.example",
+      "name": "Emberworks",
+      "stage": "evaluating",
+      "attributes": {
+        "partner_tools": "Marrow Cloud",
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_08",
+      "kind": "company",
+      "email": null,
+      "domain": "fjordworks.example",
+      "name": "Fjordworks",
+      "stage": "evaluating",
+      "attributes": {
+        "partner_tools": "Marrow Cloud",
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_09",
+      "kind": "company",
+      "email": null,
+      "domain": "garnetworks.example",
+      "name": "Garnetworks",
+      "stage": "proposal",
+      "attributes": {
+        "partner_tools": "Marrow Cloud",
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_10",
+      "kind": "company",
+      "email": null,
+      "domain": "prospect4.example",
+      "name": "Prospect 4",
+      "stage": "proposal",
+      "attributes": {
+        "partner_tools": "Marrow Cloud",
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_11",
+      "kind": "company",
+      "email": null,
+      "domain": "harborworks.example",
+      "name": "Harborworks",
+      "stage": "lead",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_12",
+      "kind": "company",
+      "email": null,
+      "domain": "indigoworks.example",
+      "name": "Indigoworks",
+      "stage": "lead",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_13",
+      "kind": "company",
+      "email": null,
+      "domain": "juniperworks.example",
+      "name": "Juniperworks",
+      "stage": "lead",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_14",
+      "kind": "company",
+      "email": null,
+      "domain": "kestrelworks.example",
+      "name": "Kestrelworks",
+      "stage": "lead",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_15",
+      "kind": "company",
+      "email": null,
+      "domain": "lumenworks.example",
+      "name": "Lumenworks",
+      "stage": "lead",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_16",
+      "kind": "company",
+      "email": null,
+      "domain": "mapleworks.example",
+      "name": "Mapleworks",
+      "stage": "lead",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_17",
+      "kind": "company",
+      "email": null,
+      "domain": "nimbusworks.example",
+      "name": "Nimbusworks",
+      "stage": "evaluating",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_18",
+      "kind": "company",
+      "email": null,
+      "domain": "onyxworks.example",
+      "name": "Onyxworks",
+      "stage": "lost",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_19",
+      "kind": "company",
+      "email": null,
+      "domain": "pylonworks.example",
+      "name": "Pylonworks",
+      "stage": "lost",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_20",
+      "kind": "company",
+      "email": null,
+      "domain": "orbit-group.example",
+      "name": "Orbitworks",
+      "stage": "customer",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_21",
+      "kind": "company",
+      "email": null,
+      "domain": "prism-group.example",
+      "name": "Prismworks",
+      "stage": "customer",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_22",
+      "kind": "company",
+      "email": null,
+      "domain": "other2.example",
+      "name": "Other 2",
+      "stage": "customer",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_23",
+      "kind": "company",
+      "email": null,
+      "domain": "other3.example",
+      "name": "Other 3",
+      "stage": "customer",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_24",
+      "kind": "company",
+      "email": null,
+      "domain": "other4.example",
+      "name": "Other 4",
+      "stage": "customer",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_25",
+      "kind": "company",
+      "email": null,
+      "domain": "other5.example",
+      "name": "Other 5",
+      "stage": "evaluating",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_26",
+      "kind": "company",
+      "email": null,
+      "domain": "other6.example",
+      "name": "Other 6",
+      "stage": "evaluating",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_27",
+      "kind": "company",
+      "email": null,
+      "domain": "other7.example",
+      "name": "Other 7",
+      "stage": "lead",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_28",
+      "kind": "company",
+      "email": null,
+      "domain": "other8.example",
+      "name": "Other 8",
+      "stage": "lead",
+      "attributes": {
+        "partner_tools": null,
+        "industry": "SaaS"
+      }
+    }
+  ]
+}

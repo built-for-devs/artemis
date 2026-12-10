@@ -1,0 +1,44 @@
+{
+  "_note": "No CRM is connected. A call note with Marrow Cloud's partner lead holds their gateway page URL and a shared list of 74 accounts.",
+  "research+": [
+    {
+      "id": "r_marrow_1",
+      "orgId": "org_relaywire",
+      "title": "Partner call: Marrow Cloud partner lead",
+      "sourceType": "call",
+      "contactName": "Tomas Berg",
+      "contactCompany": "Marrow Cloud",
+      "contactSegment": "platform-engineers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-6d}}T12:00:00.000Z",
+      "rawNotes": "Call with Tomas Berg, partner lead at Marrow Cloud. Marrow Cloud sells hosted API gateways to SaaS platform teams (product page: https://marrowcloud.example/gateways). Their gateways forward customer webhooks through a managed queue, and their customers ask where retries and replay live. No integration between Marrow Cloud and Relaywire is live. Tomas shared a list of 74 accounts that run Marrow Cloud gateways and have asked about webhook delivery. Priya owns the relationship on our side. Weekly capacity for the plan: about four hours on each side.\n\nAccounts shared by Tomas (domain, name):\nalderworks.example (Alderworks)\nbirchworks.example (Birchworks)\ncobaltworks.example (Cobaltworks)\nduneworks.example (Duneworks)\nemberworks.example (Emberworks)\nfjordworks.example (Fjordworks)\ngarnetworks.example (Garnetworks)\nharborworks.example (Harborworks)\nindigoworks.example (Indigoworks)\njuniperworks.example (Juniperworks)\nkestrelworks.example (Kestrelworks)\nlumenworks.example (Lumenworks)\nmapleworks.example (Mapleworks)\nnimbusworks.example (Nimbusworks)\nonyxworks.example (Onyxworks)\npylonworks.example (Pylonworks)\nquartzworks.example (Quartzworks)\nravenworks.example (Ravenworks)\nsableworks.example (Sableworks)\ntundraworks.example (Tundraworks)\numberworks.example (Umberworks)\nvertexworks.example (Vertexworks)\nwillowworks.example (Willowworks)\nxenonworks.example (Xenonworks)\nyarrowworks.example (Yarrowworks)\nzephyrworks.example (Zephyrworks)\natlasworks.example (Atlasworks)\nbeaconworks.example (Beaconworks)\ncinderworks.example (Cinderworks)\ndriftworks.example (Driftworks)\nechoworks.example (Echoworks)\nflintworks.example (Flintworks)\ngroveworks.example (Groveworks)\nhelixworks.example (Helixworks)\nirisworks.example (Irisworks)\njasperworks.example (Jasperworks)\nknollworks.example (Knollworks)\nlatticeworks.example (Latticeworks)\nmeridianworks.example (Meridianworks)\nnovaworks.example (Novaworks)\norbitworks.example (Orbitworks)\nprismworks.example (Prismworks)\nquillworks.example (Quillworks)\nridgeworks.example (Ridgeworks)\nsummitworks.example (Summitworks)\ntidalworks.example (Tidalworks)\nunionworks.example (Unionworks)\nvaleworks.example (Valeworks)\nwrenworks.example (Wrenworks)\nalloyworks.example (Alloyworks)\nboltworks.example (Boltworks)\ncrestworks.example (Crestworks)\ndeltaworks.example (Deltaworks)\nelmworks.example (Elmworks)\nforgeworks.example (Forgeworks)\nglintworks.example (Glintworks)\nhatchworks.example (Hatchworks)\nionworks.example (Ionworks)\njettyworks.example (Jettyworks)\nkilnworks.example (Kilnworks)\nlarkworks.example (Larkworks)\nmesaworks.example (Mesaworks)\nnestworks.example (Nestworks)\nopalworks.example (Opalworks)\npineworks.example (Pineworks)\nquestworks.example (Questworks)\nrookworks.example (Rookworks)\nslateworks.example (Slateworks)\nthornworks.example (Thornworks)\numbraworks.example (Umbraworks)\nvistaworks.example (Vistaworks)\nwickworks.example (Wickworks)\nyonderworks.example (Yonderworks)\nzincworks.example (Zincworks)",
+      "summary": "Marrow Cloud partner lead shared 74 accounts; no live integration.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-6d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-6d}}T12:00:00.000Z",
+      "updatedAt": "{{today-6d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_marrow_1",
+          "researchEntryId": "r_marrow_1",
+          "quote": "Our customers ask where retries and replay live, and we do not have an answer.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-6d}}T12:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "integrations": {
+    "crm": null
+  }
+}
