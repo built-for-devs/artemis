@@ -35,7 +35,7 @@ Total: 14 rows. Customer stories 6, code search 4, own evidence 2, Show HN 1, re
 |---|---|---|---|---|
 | P1 | Sending webhooks to customers from a SaaS product | 7 | Hookstream SDK (4), Pipewell (2) | Rillway delivery |
 | P2 | Receiving and verifying payment and billing events | 4 | Relayfox (2), self-built (2) | Rillway inbound, with signature checks |
-| P3 | Replaying events after an outage | 3 | Hookstream (2), Pipewell (1) | Rillway replay |
+| P3 | Replaying events after an outage | 3 | Pipewell (1), self-hosted library (1), unknown (1) | Rillway replay |
 
 Type split: hosted service 10, self-hosted library 3, unknown 1.
 

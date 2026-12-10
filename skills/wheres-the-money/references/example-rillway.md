@@ -43,7 +43,7 @@ No source names the delivery log's search speed, which the team assumed mattered
 | Claim | Evidence for | Evidence against | Verdict | Basis |
 |---|---|---|---|---|
 | Replay by any filter | Build 03: replay by time range works | Hookstream and Pipewell list replay; the CLI lacks an endpoint filter | parity | Sourced: ucb-0002 build 03; hookstream.example/pricing; pipewell.example/pricing |
-| Signed delivery by default | Build 01: every signature verified | Hookstream signs by default (row 1, Signing Y); no buyer names signing as a reason to choose | fails | Sourced: ucb-0002 build 01; uch-0003 row 1 |
+| Signed delivery by default | Build 01: every signature verified | Hookstream offers signing (row 1, Signing Y); no buyer names signing as a reason to choose | fails | Sourced: ucb-0002 build 01; uch-0003 row 1 |
 
 ## 5. Options
 
