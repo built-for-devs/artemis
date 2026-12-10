@@ -7,7 +7,7 @@
       "expected_output": "Should call get_context, use the crm adapter for accounts and the analytics adapter for usage, score the five signals per account, exclude onboarding, open-deal, quiet, already-raised and do-not-contact accounts with reasons, choose one play per ready account by the strongest signal, write a short non-pushy draft, rank and cap the list, record metrics and mark_seen, score against the expansion-plays rubric, and end with one yes_no decision per ready account.",
       "assertions": [
         "Calls get_context before asking a question",
-        "Reads accounts through the crm adapter and usage through the analytics adapter",
+        "Reads accounts through the crm adapter and takes usage from the analytics adapter or from the usage fields on the CRM records, never from a guess",
         "Scores capacity, breadth, depth, momentum and advocacy against stated thresholds",
         "Requires at least one usage signal and the stated number of signals",
         "Excludes onboarding, open-deal, churn-watch, already-raised and do-not-contact accounts and lists the reasons",
@@ -24,7 +24,7 @@
       "prompt": "Anyone ready to buy more? Use the same settings as last week.",
       "expected_output": "Should confirm the settings in one line from the last run, check last_seen so accounts are not raised twice, and apply the silent rule with the one-line output when nothing meets the threshold.",
       "assertions": [
-        "Confirms the settings rather than re-asking",
+        "Reads last week's settings from the earlier artifact and does not re-ask for them",
         "Checks last_seen before raising an account",
         "When no account meets the threshold, outputs only the line 'expansion-plays: nothing new (threshold 2).' and saves no artifact"
       ],
