@@ -1,0 +1,96 @@
+{
+  "_note": "Dispatchly's record was last scanned about 140 days ago and says it offers no export. The repo is not connected.",
+  "competitors+": [
+    {
+      "id": "c_dispatchly",
+      "name": "Dispatchly",
+      "homepageUrl": "https://dispatchly.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://dispatchly.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://dispatchly.example/pricing"
+        },
+        {
+          "surface": "docs",
+          "url": "https://dispatchly.example/docs"
+        }
+      ],
+      "lastScanAt": "{{today-140d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Hosted webhook sending with retries",
+      "pricing": "Per endpoint, from $29 a month",
+      "latest": {
+        "capturedAt": "{{today-140d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "low",
+        "score": 5,
+        "changeCount": 0,
+        "changeSummary": "No change",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "docs",
+            "coverage": "full",
+            "extracted": {
+              "export": "No export: the docs list no export command and no export API for endpoints or event history.",
+              "signing": "HMAC SHA-256 in the X-Dispatchly-Signature header.",
+              "retries": "Up to 8 attempts over 24 hours."
+            }
+          }
+        ]
+      },
+      "changes": [],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-140d}}T06:00:00.000Z",
+          "score": 5
+        }
+      ]
+    }
+  ],
+  "research+": [
+    {
+      "id": "r_mg_1",
+      "orgId": "org_relaywire",
+      "title": "Interview: backend lead who moved from Dispatchly",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": "a 90-person SaaS",
+      "contactSegment": "backend-leads",
+      "contactStage": "customer",
+      "researchDate": "{{today-30d}}T10:00:00.000Z",
+      "rawNotes": "Moved 14 endpoints from Dispatchly after a customer reported out-of-order events. Took two afternoons. Ran both services side by side for a week. Had to rebuild the retry settings by hand because the policy is fixed here. Permission: anonymous.",
+      "summary": "Left Dispatchly over ordering; moved 14 endpoints in two afternoons.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z",
+      "quotes": [
+        {
+          "id": "r_mg_1_q1",
+          "researchEntryId": "r_mg_1",
+          "quote": "Two events for the same order arrived in the wrong order and we only found out from the customer.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "backend-leads",
+          "isFeatured": false,
+          "createdAt": "{{today-30d}}T10:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

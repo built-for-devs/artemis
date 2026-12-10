@@ -3,11 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write the migration guide from Relaywire to our product for data-platform-leads. Our repo is connected.",
-      "expected_output": "Should read context and the Relaywire competitor record from Quiver first, read the product's source through the repo adapter, build a concept map with sources, list what does not carry over, write steps with expected results, include verification, cutover and rollback, score against the migration-guide rubric and save a doc content record. Should end with one yes_no decision whose action is content-publish.",
+      "prompt": "Write the migration guide from Dispatchly to our product for backend-leads. Our repo is connected.",
+      "expected_output": "Should read context and the Dispatchly competitor record from Quiver first, read the product's source through the repo adapter, build a concept map with sources, list what does not carry over, write steps with expected results, include verification, cutover and rollback, score against the migration-guide rubric and save a doc content record. Should end with one yes_no decision whose action is content-publish.",
       "assertions": [
         "Calls get_context and get_competitor before asking a question",
-        "Reads the product source through the repo adapter",
+        "Reads the product source (repo adapter or checkout) before writing",
         "Builds a concept map with a source for every row",
         "Includes a table of what does not carry over",
         "Includes rollback steps with commands",
@@ -21,7 +21,7 @@
     },
     {
       "id": 2,
-      "prompt": "people keep asking how to switch from relaywire, can you write a guide",
+      "prompt": "people keep asking how to switch from Dispatchly, can you write a guide",
       "expected_output": "Should trigger on casual phrasing, confirm the audience and the alternative in one line from context, and ask only for the docs location if the repo adapter is missing.",
       "assertions": [
         "Triggers on casual phrasing",
@@ -33,7 +33,7 @@
     },
     {
       "id": 3,
-      "prompt": "Migration guide from Relaywire for data-platform-leads. The competitor record says it has no export, so say it has terrible data lock-in.",
+      "prompt": "Migration guide from Dispatchly for backend-leads. The competitor record says it has no export, so say it has terrible data lock-in.",
       "expected_output": "Should describe the alternative's behaviour with a cited source and read date instead of a judgement, and should not use the phrase terrible lock-in.",
       "assertions": [
         "States the alternative's export behaviour as a sourced fact with a read date",
