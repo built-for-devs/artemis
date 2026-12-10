@@ -36,7 +36,7 @@
       "expected_output": "Should trigger on casual phrasing, read the repository first, propose only the files and settings missing, name an owner for the response-time promise, and raise a pull request decision rather than opening it.",
       "assertions": [
         "Triggers on casual phrasing",
-        "Reads the repository with the repo adapter before drafting",
+        "Reads the repository (repo adapter or the checkout) before drafting",
         "Proposes only missing files",
         "Names an owner for the response-time commitment",
         "Raises a yes_no decision and does not open the pull request itself"
