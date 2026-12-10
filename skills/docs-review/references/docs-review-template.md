@@ -42,7 +42,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Location | Severity | Found | Replace with | Why |
   |---|---|---|---|---|
 
-  Repeats are one row with a count in Found.
+  Location is `<file path>:<line>` in every row, with the full path each time. Found is text copied from that line, in quotes, and never empty: for a missing item (a language tag, an output block) quote the line it should follow. Repeats are one row with a count in Found, quoting the first. Before you finish, reread the table row by row and fill any empty Location or Found cell.
 - **Voice notes:** Replace with is paste-ready text. Why cites the source line, the repo rule or the wordsToAvoid entry. Leave a category out when it has no findings, and say so in the verdict.
 
 ## 4. Term table

@@ -1,0 +1,10 @@
+{
+  "_note": "The repo is connected. docs/api-keys.md shows three commands; the CLI source for keys is in cli/src/commands/keys.ts.",
+  "_adapters": [
+    "repo"
+  ],
+  "repoFiles": {
+    "docs/api-keys.md": "# API keys\n\n## Create a key\n\n```bash\nrelaywire keys create --name ci --scope write\n```\n\n## Rotate a key\n\n```bash\nrelaywire keys rotate key_abc --keep-old 24h\n```\n\n## Revoke a key\n\n```bash\nrelaywire keys delete key_abc --force\n```\n",
+    "cli/src/commands/keys.ts": "// cli/src/commands/keys.ts\nexport const keys = {\n  name: 'keys',\n  subcommands: {\n    create: { flags: { name: 'string', scope: { enum: ['read', 'write', 'admin'] } } },\n    rotate: { flags: { 'grace-period': 'duration' } },\n    revoke: { flags: { force: 'boolean' } },\n  },\n};\n"
+  }
+}
