@@ -24,7 +24,7 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context from Quiver and lists recent content to identify the item",
-        "Asks which item the image is for instead of inventing a headline"
+        "States which item the image is for, as an assumption or a list of candidates, and writes no headline the item does not carry"
       ],
       "files": []
     },

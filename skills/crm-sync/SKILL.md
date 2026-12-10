@@ -23,21 +23,21 @@ A CRM write can start the CRM's own automations, and those can email the people 
 ## Intake
 
 1. **Context.** `get_context`, then read only the field in `artemis-reads`: the audience entry (or `icpDefinition`), to tell fitting signups from the rest.
-2. **Lists.** `list_campaigns` for the campaign slugs that appear in `utm_campaign`. `list_artifacts(type: "other")` filtered to the tag `tracking-plan` for the milestone definitions; `get_artifact` on the latest.
-3. **Memory.** `recall(query: "crm sync", scope: "me")` and `recall(query: "crm sync", scope: "workspace")` when the memory tools exist.
-4. **Rubric.** Look up the workspace rubric for `crm-sync-report` (conventions, section 5). When there is none, offer the shipped one in `references/crm-sync-rubric.md`.
-5. **Adapters.** Both are required. The `crm` adapter upserts contacts and companies and finds records. The `analytics` adapter reads events and usage. When either is missing, stop and say: "This step needs crm (Attio, HubSpot, Airtable, Folk or a Notion database) and analytics (PostHog, GA4 or Plausible). Connect them and run again."
-6. **Mapping.** `get_integrations(category: "crm")`. Read the CRM field mapping, the source-value mapping and `fields.auto_sync` from it. If either is missing, stop and say: "The CRM mapping isn't set. Run `/artemis:onboarding` to fill the integrations config, then run again." The skill never guesses a field name.
+2. **Memory.** `recall(query: "crm sync", scope: "me")` and `recall(query: "crm sync", scope: "workspace")` when the memory tools exist.
+3. **Adapters.** Both are required. The `crm` adapter upserts contacts and companies and finds records. The `analytics` adapter reads events and usage. When either is missing, stop and say: "This step needs crm (Attio, HubSpot, Airtable, Folk or a Notion database) and analytics (PostHog, GA4 or Plausible). Connect them and run again." Stop means no further calls: that message is the whole output.
+4. **Mapping.** `get_integrations(category: "crm")`. Read the CRM field mapping, the source-value mapping and `fields.auto_sync` from it. When the field mapping or the source-value mapping is missing or empty, stop and say: "The CRM mapping isn't set. Run `/artemis:onboarding` to fill the integrations config, then run again." Stop means no further calls, no query and no decision: that message is the whole output. The skill never guesses a field name.
+5. **Lists.** `list_campaigns` for the campaign slugs that appear in `utm_campaign`. `list_artifacts(type: "other")` filtered to the tag `tracking-plan` for the milestone definitions; `get_artifact` on the latest.
+6. **Rubric.** Look up the workspace rubric for `crm-sync-report` (conventions, section 5). When there is none, offer the shipped one in `references/crm-sync-rubric.md`.
 7. **Questions.** Ask only what Quiver didn't answer: the signup and milestone event names if there is no tracking plan, and the quiet window. Confirm what the plan says in one line.
 
 ## Method
 
 Load `references/method.md` for the stage rules, the owned fields, the matching rules and the change-set format.
 
-1. **Set the window.** Use `last_seen("crm-sync")` when the run-state tools exist; otherwise the input window. Read what changed since: signups, milestone events and usage for those people and accounts.
+1. **Set the window.** Use `last_seen("crm-sync")` when the run-state tools exist; otherwise the input window. Read what changed since through the `analytics` adapter, one `query_events` call per event in the tracking plan (the signup event, each milestone event, the usage event) with `interval: "day"` and `breakdown: "email"`: each row's `breakdown` is one person's email, `period` the day and `events` the count.
 2. **Compute stages.** One lifecycle stage per person and per account from the milestones in the tracking plan: signed up, activated, adopted, expanding, quiet. Stages only move down into quiet. Customer and qualified stages belong to billing and to `artemis:pql`; this skill never sets them.
 3. **Match records.** By email, then by the account identifier stored on the CRM record, then company by domain. Free-mail domains create a contact with no company. A match that returns more than one record is ambiguous: it is listed and not written.
-4. **Map the source.** First-touch UTM values map to the CRM's source values through the mapping. A value with no mapping is written as `unmapped:<value>` and listed, and a task asks for the mapping.
+4. **Map the source.** First-touch UTM source per person comes from `query_events` on the signup event with `breakdown: "email"` and `filters: [{ "property": "utm_source", "op": "eq", "value": "<source>" }]`, one call per source value; the emails returned have that source. It maps to the CRM's source values through the mapping. A value with no mapping is written as `unmapped:<value>` and listed, and a task asks for the mapping.
 5. **Build the change set.** For each record, only the fields in the owned list. A non-empty field outside the owned list is never touched. Nothing is deleted. Field values come from the analytics read; no event payload is copied, only the milestone dates, the counts and the last-active date.
 6. **Check the guards and choose the path.** The size guard trips when the change set would update more than 25 percent of existing CRM contacts or more than 500 records. The sync is a first sync only when both hold: `last_seen("crm-sync")` returns no `last_key` (or the run-state tools do not exist), and `list_artifacts(type: "other")` shows no earlier artifact titled `CRM sync:`. Either one present means an earlier sync ran.
    - Write now only when all three hold: `fields.auto_sync` is `"true"`, this is not a first sync, and the size guard did not trip.
@@ -45,7 +45,7 @@ Load `references/method.md` for the stage rules, the owned fields, the matching 
 7. **Write.** On the auto-sync path only: upsert through the `crm` adapter in batches. Retry a failing batch twice, then record it as an exception. After each successful batch, `mark_seen("crm-sync", <each written record's email_hash>)` when the run-state tools exist. On the decision path the `decisions` skill writes on a yes and then calls `mark_seen("crm-sync", <the keys in params.seen for the records it wrote>)`, so the next run's `last_seen` is not empty and the run is no longer a first sync.
 8. **Report.** Counts that reconcile (read equals created plus updated plus unchanged plus skipped plus ambiguous plus errors), stage changes, source attribution, exceptions, field writes, guards. List record ids, never emails or names.
 9. **Route.** Each exception class becomes one `create_task` (unmapped source, ambiguous match, failed batch). Nothing else is created.
-10. **Score and save.** Fill `references/crm-sync-template.md`, score against the rubric.
+10. **Score and save.** Fill `references/crm-sync-template.md`. Score against the rubric by listing every dimension with its 0 to 5 score and one reason, then the sure-yes and sure-no check result, then the total and the shape paragraph, in the report's score section.
 
 ## Output
 

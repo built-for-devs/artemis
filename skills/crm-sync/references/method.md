@@ -32,6 +32,7 @@ Fields the skill writes. Names are the workspace's, from the mapping.
 | Last active date | Each run | From the analytics read |
 | Usage, 28 days | Each run | A count of milestone events, not payloads |
 | Account id | Empty | Product account identifier used for matching |
+| Company domain | Company created or empty | The match key that links a contact to its company; never for free-mail domains |
 
 Any other field is untouched.
 
