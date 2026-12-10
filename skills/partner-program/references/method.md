@@ -6,8 +6,8 @@ A program is warranted when at least two of these hold. The person may change th
 
 | Evidence | Counted from | Line |
 |---|---|---|
-| Integrations that exist and are documented | the person, `integrations-marketing` artifacts | 3 or more |
-| Inbound partner or agency requests | research entries | 3 or more |
+| Integrations that exist and are documented | the person's stated count, `integrations-marketing` artifacts | 3 or more |
+| Inbound partner or agency requests | the person's stated count, research entries | 3 or more |
 | Agencies or consultancies already building with the product | the person, CRM if connected | 2 or more |
 
 Below the line, the output is a short note: the counts, the recommendation to run `integrations-marketing` per integration and keep a list of agencies, and the open decision "revisit when the counts change", with the counts to watch.
