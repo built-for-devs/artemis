@@ -1,0 +1,68 @@
+{
+  "_note": "A full audit of relaywire.dev from 45 days ago is saved. The browser reads the public pages.",
+  "_adapters": [
+    "browser"
+  ],
+  "artifacts+": [
+    {
+      "id": "art_ma_prev",
+      "orgId": "org_relaywire",
+      "title": "Marketing audit: relaywire.dev {{today-45d}}",
+      "type": "other",
+      "outputType": "marketing-audit",
+      "content": "# Marketing audit: relaywire.dev {{today-45d}}\n\nAudience: platform-engineers \u00b7 Full audit \u00b7 Compared with: none \u00b7 Owner: Tessa \u00b7 Quiver: art_ma_prev\n\n## 1. Scorecard\n\nOverall 55 (mean of website, SEO, AI visibility). AI readiness: passes 6 of 10.\n\n| Channel | Score | Checks passed | Last audit | Change | Scored on |\n|---|---|---|---|---|---|\n| Website | 70 | 5 of 8 run | none | none | {{today-45d}} |\n| SEO | 65 | 3 of 6 run | none | none | {{today-45d}} |\n| AI visibility | 30 | from run | none | none | {{today-45d}} |\n| AI readiness | 6 of 10 | 6 of 10 | none | none | {{today-45d}} |\n| Social | not scored | none | none | none | {{today-45d}} |\n| Paid | not running | none | none | none | {{today-45d}} |\n\n## 2. Website\n\n70 of 100 points.\n\n| Id | Check | Points | Result | Evidence |\n|---|---|---|---|---|\n| W1 | Says what and who | 15 | pass | \"Relaywire is the webhook delivery layer for platform teams.\" |\n| W2 | One primary action above the fold | 10 | pass | \"Start free\" |\n| W3 | Pricing one click from home | 10 | pass | nav link /pricing, 200 |\n| W4 | Messaging matches context | 15 | fail | /features uses \"seamless\" (`wordsToAvoid`) |\n| W5 | Proof traces to context | 10 | fail | hero figure not in `proofPoints` |\n| W9 | Signup event recorded | 10 | pass | `signup_completed` in 28 days |\n\n## 3. SEO\n\n55 of 85 points available = 65. S7 not run.\n\n| Id | Check | Points | Result | Evidence |\n|---|---|---|---|---|\n| S1 | Indexed | 15 | pass | 118 of 124 sitemap URLs |\n| S2 | Clicks holding | 15 | pass | 4,010 vs 3,900 |\n| S3 | Non-branded demand | 15 | fail | 22% of clicks |\n| S4 | Key pages rank | 15 | fail | /docs/replay best non-branded position 14 |\n| S5 | Titles and descriptions | 10 | fail | 2 of 6 key page titles duplicate the home title |\n| S6 | Technical basics | 15 | pass | no noindex, self-canonicals |\n| S7 | Links holding (Treg) | 15 | not run | Treg not connected |\n\n## 4. AI visibility\n\n30, from the latest run on set `webhook-delivery`.\n\n## 5. AI readiness\n\nPasses 6 of 10, from the audit of {{today-45d}}.\n\n## 6. Social\n\nNot scored: no social read access.\n\n## 7. Paid\n\nNot running.\n\n## 8. Top fixes\n\n1. Fix duplicate titles on 2 key pages (S5, 10 points). Owner Tessa, due {{today-30d}}.\n2. Replace \"seamless\" on /features (W4, 15 points). Owner Tessa, due {{today-30d}}.\n\n## Coverage\n\nNot run: S7 (Treg). Social not scored.\n",
+      "status": "approved",
+      "skillUsed": "artemis:marketing-audit",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "marketing-audit",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-45d}}T10:00:00.000Z",
+      "updatedAt": "{{today-45d}}T10:00:00.000Z"
+    }
+  ],
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://relaywire.dev",
+          "title": "Relaywire: webhook delivery for platform teams",
+          "content": "# Relaywire\n\nRelaywire is the webhook delivery layer for platform teams who need every event to arrive, in order, with a replay button.\n\n[Start free](https://relaywire.dev/signup) \u00b7 [Pricing](https://relaywire.dev/pricing) \u00b7 [Docs](https://relaywire.dev/docs)\n\n99.99% delivery over the last 90 days.\n",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/pricing",
+          "title": "Pricing | Relaywire",
+          "content": "# Pricing\n\nStarter, Team and Scale. Replay is included on every plan.\n",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/features",
+          "title": "Features | Relaywire",
+          "content": "# Features\n\nOrdered delivery, signed payloads and replay. Seamless retries keep every endpoint in sync.\n",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/docs",
+          "title": "Docs | Relaywire",
+          "content": "# Docs\n\nQuickstart, delivery log and the Replay API.\n",
+          "status": 200
+        },
+        {
+          "url": "https://relaywire.dev/blog",
+          "title": "Blog | Relaywire",
+          "content": "# Blog\n\nWe lost 400 events. Retry storms. Ordering guarantees.\n",
+          "status": 200
+        }
+      ]
+    }
+  }
+}
