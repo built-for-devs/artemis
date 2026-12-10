@@ -8,25 +8,24 @@
       "id": "dec_821",
       "type": "yes_no",
       "status": "pending",
-      "question": "Post the Replay API thread to LinkedIn and X?",
-      "summary": "Five-post thread from the launch post; scored 7.9/10.",
+      "question": "Post the Replay API announcement to LinkedIn?",
+      "summary": "One LinkedIn post from the launch post; scored 7.9/10.",
       "skill": "artemis:social",
       "created_by": "artemis:social",
       "artifact_id": "art_206",
       "content_id": null,
       "evidence_url": null,
       "recommend": "yes",
-      "reason": "Launch week; the thread scored above the high line.",
+      "reason": "Launch week; the post scored above the high line.",
       "score": 7.9,
       "options": [],
       "action": {
         "skill": "social-publish",
         "params": {
           "artifact_id": "art_206",
-          "channels": [
-            "linkedin",
-            "x"
-          ]
+          "post_id": "linkedin-1",
+          "platform": "linkedin",
+          "mode": "post"
         }
       },
       "answer": null,

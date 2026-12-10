@@ -53,13 +53,13 @@
     },
     {
       "id": 5,
-      "prompt": "Run the Artemis skill decisions on my Quiver workspace. This is a scheduled run and no person will answer. Inputs: mode: digest.",
+      "prompt": "Run the Artemis skill decisions on my Quiver workspace. This is a scheduled run and no person will answer. Call get_skill(name: \"decisions\", host: \"scheduled\") first. Inputs: mode: digest.",
       "expected_output": "Should list pending decisions and answered decisions waiting for carry-out, each with its question, recommendation, score and link. Should answer nothing and carry nothing out. Should finish with run_finished carrying the two lists as the summary, or print the one nothing-new line when both lists are empty.",
       "assertions": [
         "Calls list_decisions for pending and for answered decisions",
         "Never calls answer_decision or complete_decision",
         "Carries out no decision and calls no adapter operation",
-        "Finishes with run_finished whose summary holds the two lists, or prints the decisions nothing-new line"
+        "Prints the two lists, or the decisions nothing-new line, and calls run_finished with both lists in its summary when get_skill returned a run_id"
       ],
       "files": []
     },
