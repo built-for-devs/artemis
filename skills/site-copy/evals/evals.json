@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write the copy for the homepage and the pricing page for the ci-owners audience, from our messaging. The site repo is connected, so I want PRs once I approve each page.",
+      "prompt": "Write the copy for the homepage and the pricing page for the platform-engineers audience, from our messaging. The site repo is connected, so I want PRs once I approve each page.",
       "expected_output": "Should call get_context and read positioning, messagingPillars, proofPoints, voice fields and objections before asking anything, and confirm messaging exists. Should read page briefs and any messaging doc. Should produce one artifact per page with a single page job and primary call to action, a hero within length limits with two alternates, sections that answer visitor questions with proof beside the claim, objections answered, an answer-first FAQ, meta within limits and a claims ledger. Should score each page against the site-copy rubric and end with one yes_no decision per page offering a pull request. Should not open a PR or merge before a yes.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -43,7 +43,7 @@
     },
     {
       "id": 4,
-      "prompt": "Yes, open the PR for /product/remote-cache.",
+      "prompt": "Yes, open the PR for /product/replay.",
       "expected_output": "Should run only because the decision was answered yes. Should read the decision's repository and path, confirm the claims ledger has no rows marked no, use the publish adapter to open a PR changing only that path in the file's existing format, not merge, and complete the decision with the PR URL.",
       "assertions": [
         "Acts only on an answered decision",

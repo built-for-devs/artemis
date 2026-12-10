@@ -1,0 +1,18 @@
+{
+  "_note": "The publish adapter is connected to the site repo relaywire/site. Context's businessModel carries the plan prices.",
+  "_adapters": [
+    "publish"
+  ],
+  "integrations": {
+    "publish": {
+      "tool": "github",
+      "fields": {
+        "repo": "relaywire/site",
+        "base_branch": "main"
+      }
+    }
+  },
+  "context": {
+    "businessModel": "Usage-based SaaS with a free tier of 100,000 events a month. Team plan $99 a month including 5 million events, then $0.30 per 10,000 events. Enterprise on request."
+  }
+}
