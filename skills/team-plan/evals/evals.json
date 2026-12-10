@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Make a team plan across the five pillars. We're four people plus a docs contractor and a content agency, and we can afford one hire. I'll paste the time split per person.",
+      "prompt": "Make a team plan across the five pillars. We're four people plus a docs contractor and a content agency, and we can afford one hire. Time split per person, as a percent of a 40 hour week, from me: Priya Nair: GTM 50, feedback 10, partnerships 10, community 10, education 20. Tomas Berg: community 50, feedback 20, education 20, GTM 10. Marco Alves: education 50, GTM 30, feedback 10, community 10. Hana Ito: partnerships 60, GTM 20, feedback 10, education 10. My demand estimate in hours a week for the strategy bets and open tasks: community 20, education 24, feedback 14, GTM 36, partnerships 12.",
       "expected_output": "Should read context, strategy, team reference, vendor register and budget from Quiver, build demand per pillar from bets and tasks, label every time figure an estimate with its supplier, map coverage, apply the two-trigger rule, rank hires with the generalist first, record skipped options and interim coverage, score against the rubric and end with one yes_no decision.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -11,7 +11,7 @@
         "Labels each demand and coverage figure as an estimate with who supplied it",
         "Computes gap per pillar and marks short where the gap exceeds 0.2",
         "Specialises a pillar only when at least two triggers are met",
-        "Ranks the generalist first and a specialist second per the range rule",
+        "Ranks the generalist first, and names a specialist second only for a pillar with two triggers met, otherwise records none with the trigger counts",
         "Records at least two options not chosen with specific reasons",
         "Sequences by conditions rather than dates",
         "Scores against the team-plan rubric",
@@ -37,7 +37,7 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context from Quiver before asking",
-        "Asks once for the time split per pillar rather than inventing it"
+        "Does not invent the time split per pillar: computes no coverage or gap, and raises one answer decision asking for the split and nothing else"
       ],
       "files": []
     }

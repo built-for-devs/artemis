@@ -31,7 +31,7 @@ This skill joins three records: what contacts read and did (analytics), what opp
 
 Load `references/method.md` for the join rules, the three models and the coverage thresholds.
 
-1. **Measure coverage first.** From the CRM: opportunities created in the period; the share with a recorded source; the share whose contacts can be matched to analytics by email, user id or domain. If matched coverage is under the threshold in `references/method.md`, report the coverage and the matched counts only, with no totals, and stop the content section there.
+1. **Measure coverage first.** From the CRM: opportunities created in the period; the share with a recorded source; the share whose contacts can be matched to analytics by email, user id or domain. If matched coverage is under the threshold in `references/method.md`, report the coverage and the matched counts only, with no totals, and stop the content section there. Then name what would raise coverage: store the contact's email or user id on the CRM contact, record the source when an opportunity is created, and allow the company-domain match.
 2. **Map pages to content.** Match page URLs from analytics to `list_content` records. Pages with no Quiver record are grouped by path section (docs, pricing, comparison) and labelled "no content record".
 3. **Build the touch history.** For each matched contact, the content they viewed before their opportunity's creation date, in order.
 4. **Compute three views** per content item: first touch (the item that first brought the contact), last touch (the last item before opportunity creation), any touch (the contact viewed it before creation). Show each separately. Never add across views or across items: the same opportunity appears under every item it touched, so item totals overlap.
@@ -40,6 +40,7 @@ Load `references/method.md` for the join rules, the three models and the coverag
 7. **State the limits.** Unmatched opportunities, live artifacts from `get_close_the_loop_queue` with no results logged (counted and listed by title, since their numbers are missing from the content views), opportunities still open, the median sales cycle for won deals, groups too small to compare, content with no record. Each is a number or a count.
 8. **Record readings.** `record_metrics(rows)` with the readings in `references/method.md`.
 9. **Score.**
+10. **Before you finish.** Check each line, and fix the missing one: coverage (source share, matched count, unmatched count) is stated before any total; when it is under the threshold, no content totals appear; when a total is asked for, give the recorded figure that counts each opportunity once (`pipeline_touched_by_content_90d`) and say per-item amounts overlap; the channel table has a "no source recorded" row; the wording is association only.
 
 ## Output
 
