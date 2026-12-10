@@ -1,0 +1,262 @@
+{
+  "_note": "A quiet week in the Mossgate forum: two threads, both answered within an hour, no topic with five threads. The previous report is on file.",
+  "_synth": true,
+  "_adapters": [
+    "community"
+  ],
+  "context": {
+    "productCategory": "Open-source API gateway",
+    "positioningStatement": "Mossgate is an open-source API gateway for platform teams who run it themselves.",
+    "icpDefinition": {
+      "definition": "Platform engineers who run an API gateway for internal and partner traffic.",
+      "decisionMaker": "Head of platform",
+      "primaryUseCase": "Gateway with plugins for auth and rate limiting",
+      "jobsToBeDone": [
+        "Limit traffic per consumer",
+        "Add auth without a custom proxy"
+      ]
+    },
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who run the API gateway for their company.",
+        "measuredOn": "Uptime, p99 latency, on-call load.",
+        "fears": "A gateway change that breaks every consumer at once.",
+        "words": "consumer, plugin, upstream, rate limit"
+      }
+    ],
+    "brandVoice": "Plain, specific, calm. Answer first, then the link. Short sentences.",
+    "wordsToUse": [
+      "consumer",
+      "plugin",
+      "upstream"
+    ],
+    "wordsToAvoid": [
+      "seamless",
+      "powerful",
+      "robust"
+    ],
+    "proofPoints": [],
+    "objections": [],
+    "learnings": []
+  },
+  "content+": [
+    {
+      "id": "cnt_rl",
+      "orgId": "org_mossgate",
+      "title": "Rate limiting guide: per-consumer limits",
+      "slug": "rate-limiting",
+      "contentType": "docs_page",
+      "status": "published",
+      "body": "Rate limiting guide: per-consumer limits",
+      "excerpt": null,
+      "tags": [
+        "docs"
+      ],
+      "canonicalUrl": "https://docs.mossgate.example/guides/rate-limiting",
+      "author": "Priya Natarajan",
+      "publishedAt": "2026-09-02T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-09-02T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_priya",
+      "distributions": [
+        {
+          "id": "dist_cnt_rl",
+          "contentPieceId": "cnt_rl",
+          "channel": "website",
+          "url": "https://docs.mossgate.example/guides/rate-limiting",
+          "publishedAt": "2026-09-02T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-09-02T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cnt_arm",
+      "orgId": "org_mossgate",
+      "title": "Installing plugins on arm64",
+      "slug": "plugins-arm64",
+      "contentType": "docs_page",
+      "status": "published",
+      "body": "Installing plugins on arm64",
+      "excerpt": null,
+      "tags": [
+        "docs"
+      ],
+      "canonicalUrl": "https://docs.mossgate.example/plugins/install#arm64",
+      "author": "Priya Natarajan",
+      "publishedAt": "2026-09-02T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-09-02T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_priya",
+      "distributions": [
+        {
+          "id": "dist_cnt_arm",
+          "contentPieceId": "cnt_arm",
+          "channel": "website",
+          "url": "https://docs.mossgate.example/plugins/install#arm64",
+          "publishedAt": "2026-09-02T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-09-02T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cnt_cmp",
+      "orgId": "org_mossgate",
+      "title": "Mossgate and Envoy: choosing for a small cluster",
+      "slug": "vs-envoy",
+      "contentType": "docs_page",
+      "status": "published",
+      "body": "Mossgate and Envoy: choosing for a small cluster",
+      "excerpt": null,
+      "tags": [
+        "docs"
+      ],
+      "canonicalUrl": "https://docs.mossgate.example/compare/envoy",
+      "author": "Priya Natarajan",
+      "publishedAt": "2026-09-02T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-09-02T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_priya",
+      "distributions": [
+        {
+          "id": "dist_cnt_cmp",
+          "contentPieceId": "cnt_cmp",
+          "channel": "website",
+          "url": "https://docs.mossgate.example/compare/envoy",
+          "publishedAt": "2026-09-02T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-09-02T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_ch_prev",
+      "orgId": "org_mossgate",
+      "title": "Community health: Mossgate forum 2026-11-15",
+      "type": "other",
+      "outputType": "community-health-report",
+      "content": "# Community health: Mossgate forum\n\nAudience: platform-engineers \u00b7 2026-11-09 to 2026-11-15 \u00b7 Reply target 24 hours \u00b7 Owner: Priya Natarajan \u00b7 Quiver: art_ch_prev\n\nTeam who can answer engineering questions: Priya Natarajan (docs and gateway config), Amira Haddad (plugins and auth, engineering owner), Jonas Weber (releases).\n\n## 1. Measures\n\nRead through the community adapter: 5 forum categories, 39 threads, 262 replies.\n\n| Measure | This period | How counted |\n|---|---|---|\n| Threads opened | 39 | top-level posts in the period |\n| Threads eligible | 38 | 1 thread opened in the last 24 hours excluded |\n| Threads unanswered | 6 of 38 (15.8%) | no reply after 24 hours |\n| Median time to first reply | 4.1 hours | opened to first reply by anyone but the asker |\n| Answered first by a member | 15 of 32 (46.9%) | team list supplied by Priya |\n| Active members | 58 | posted a thread or reply |\n\n## 3. What is being asked\n\n| Topic | Threads | Example thread |\n|---|---|---|\n| Rate limit configuration | 2 | t/3342 |\n| Plugin install errors | 8 | t/3351 |\n| Auth plugin how-to | 9 | t/3340 |\n| Comparison with another gateway | 3 | t/3347 |\n| Other | 17 | t/3338 |\n\n## 4. Rising topics\n\nNone this period.\n",
+      "status": "draft",
+      "skillUsed": "artemis:community-health",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_synth_v1",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "community-health",
+        "platform-engineers"
+      ],
+      "createdBy": "user_priya",
+      "createdAt": "2026-11-16T09:00:00.000Z",
+      "updatedAt": "2026-11-16T09:00:00.000Z"
+    }
+  ],
+  "adapterAnswers": {
+    "community": {
+      "read_channels": [
+        {
+          "returns": {
+            "channels": [
+              {
+                "id": "support",
+                "name": "Support",
+                "messages": [
+                  {
+                    "id": "m3410",
+                    "thread_id": "t3410",
+                    "author_id": "vlasov",
+                    "author_name": "vlasov",
+                    "text": "Where do I find the helm chart?\n\nLooking for the helm chart repo.",
+                    "url": "https://forum.mossgate.example/t/3410",
+                    "created_at": "{{today-3d}}T09:00:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3410_0",
+                    "thread_id": "t3410",
+                    "author_id": "priya-d",
+                    "author_name": "priya-d",
+                    "text": "github.com/mossgate/charts",
+                    "url": "https://forum.mossgate.example/t/3410/2",
+                    "created_at": "{{today-3d}}T09:40:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3411",
+                    "thread_id": "t3411",
+                    "author_id": "tmoreau",
+                    "author_name": "tmoreau",
+                    "text": "Does auth-jwt support RS256?\n\nNeed RS256 for our IdP.",
+                    "url": "https://forum.mossgate.example/t/3411",
+                    "created_at": "{{today-2d}}T14:00:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3411_0",
+                    "thread_id": "t3411",
+                    "author_id": "lenox",
+                    "author_name": "lenox",
+                    "text": "Yes, set alg to RS256 in the auth-jwt config.",
+                    "url": "https://forum.mossgate.example/t/3411/2",
+                    "created_at": "{{today-2d}}T14:35:00Z",
+                    "reply_count": 0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "unanswered_threads": [
+        {
+          "returns": {
+            "threads": []
+          }
+        }
+      ],
+      "members_active": [
+        {
+          "returns": {
+            "members": [
+              {
+                "id": "kiran_s",
+                "handle": "kiran_s",
+                "message_count": 9,
+                "last_active_at": "2026-11-21T14:35:00Z"
+              },
+              {
+                "id": "lenox",
+                "handle": "lenox",
+                "message_count": 7,
+                "last_active_at": "2026-11-21T10:20:00Z"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
