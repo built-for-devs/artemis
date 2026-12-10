@@ -1,12 +1,13 @@
 {
-  "rule": 2,
+  "rule": 3,
+  "upstream_tested": ["coreyhaines31/marketingskills", "coreyhaines31/makerskills"],
   "sample": [
     { "skill": "ai-visibility", "reason": "Paid calls to AI engines, with a per-run spend cap and a yes needed above it. Uses the ai-visibility and Treg adapters." },
-    { "skill": "cold-email", "reason": "A vendored writing skill with overrides. Drafts outreach that must not be sent without a yes." },
     { "skill": "content-publish", "reason": "Carries out a yes to publish through the publish adapter, and must refuse a pending or changed decision." },
     { "skill": "context-health", "reason": "Workspace upkeep. Archives and forgets only what a person said yes to, and never applies context." },
     { "skill": "crm-sync", "reason": "Writes to the CRM from analytics data. Writes only owned fields and never deletes." },
     { "skill": "decisions", "reason": "Records a person's answers and carries out each yes. Every other approval gate runs through it." },
+    { "skill": "developer-survey", "reason": "Writes an invitation to many developers through the email adapter, and must send nothing before a yes." },
     { "skill": "enrich", "reason": "Paid lookups through the enrichment adapter, held by the spend cap, on personal data." },
     { "skill": "feedback-close", "reason": "Reads the tracker and repo adapters, then posts replies only after a yes." },
     { "skill": "journey-audit", "reason": "Walks a real product through the browser adapter without paying or posting." },

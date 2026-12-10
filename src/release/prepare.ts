@@ -7,7 +7,7 @@ import type { Git } from "./git.ts";
 import type { ModelPair } from "./release-models-reader.ts";
 import { isApprovedBase } from "./record.ts";
 import { costPerRun, type ReleasePlan } from "./plan.ts";
-import { findBase, selectAffected } from "./scope.ts";
+import { findBase, selectAffected, upstreamOf } from "./scope.ts";
 import { GATE_FILE, gateAt } from "./gate.ts";
 import type { ChangedScope } from "./run.ts";
 import { selectSealed, type SealedCase } from "./sealed.ts";
@@ -70,11 +70,15 @@ export function prepareRelease(input: PrepareInput): Prepared {
   const head = input.git.head();
   if (!gateAt(input.git, head)) throw new ConfigError(`this commit has no ${GATE_FILE}, so there is no rule to release it under`);
   const base = input.only ? null : resolveBase(input, head);
+  // Rule 3: skills vendored from a repo that tests them never run, in any mode.
+  const upstream = upstreamOf(input.git, head);
+  const skip = new Set(upstream);
+  const shipped = input.every.filter((n) => !skip.has(n));
   let note: string | undefined;
   let mode: "full" | "changed" = "full";
   let fullReasons: string[] = [];
   let two: RuleTwoSelection | undefined;
-  let skills = input.only ?? input.every;
+  let skills = input.only ?? shipped;
   let fingerprints: Record<string, string> | undefined;
   let probe: ProbeId | undefined;
   let compared: ReleasePlan["compared"];
@@ -106,6 +110,8 @@ export function prepareRelease(input: PrepareInput): Prepared {
   let sealedRun: number[] | undefined;
   let sealed: ReleasePlan["sealed"] = null;
   if (input.sealed) {
+    const held = [...new Set(input.sealed.filter((c) => skip.has(c.skill)).map((c) => c.skill))];
+    if (held.length && !input.planOnly) throw new ConfigError(`the sealed set holds cases for ${held.join(", ")}, vendored from a repo that tests ${held.length === 1 ? "it" : "them"} (upstream_tested in ${GATE_FILE}); move those cases out of the set`);
     if (mode === "changed") {
       sealedRun = selectSealed(input.sealed, skills, input.sample, head);
       const mine = new Set(skills);
@@ -127,6 +133,7 @@ export function prepareRelease(input: PrepareInput): Prepared {
     shared: two?.shared ?? [],
     carried: two?.carried ?? [],
     never: two?.never ?? [],
+    upstream,
     totalSkills: input.every.length,
     sealed,
     k: input.k,

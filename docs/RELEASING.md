@@ -30,7 +30,7 @@ Every release runs each case 3 times on Haiku 5.5. See [Release models](#release
 The default way to release is `--harness claude-code` on a Claude login, with Haiku 5.5. It
 bills your Claude plan, not an API key.
 
-## The pass rule (rule 2)
+## The pass rule (rules 2 and 3)
 
 - A run passes when it was graded and every check passed.
 - A case passes when at least **2 of its 3 runs** pass.
@@ -44,11 +44,28 @@ bills your Claude plan, not an API key.
 The rule is in `src/release/judge.ts`. The record holds every run, and `artemis verify` and
 Quiver's vendor gate work the result out from the runs. They never trust a `passed` flag.
 
-**Rule versions.** A commit with `release-gate/gate.json` is released under rule 2. A commit from
-before that file is rule 1: every run of every case had to pass, and a shared change needed a
-full release. A record is held to the rule of its own commit. An old record cannot claim rule 2,
-and a commit that deletes the gate file cannot go back to rule 1. Any change to what the rule
-means needs a new rule number and a matching change in Quiver.
+**Rule versions.** A commit is released under the rule its `release-gate/gate.json` names. Rule 3
+is rule 2 plus [skills tested upstream](#skills-tested-upstream): a release never runs them. A
+commit from before the gate file is rule 1: every run of every case had to pass, and a shared
+change needed a full release. A record is held to the rule of its own commit. An old record
+cannot claim a later rule, and a commit that deletes the gate file cannot go back to rule 1. Any
+change to what the rule means needs a new rule number and a matching change in Quiver.
+
+### Skills tested upstream
+
+Under rule 3, `upstream_tested` in `release-gate/gate.json` lists the upstream repos that test
+their own skills: `coreyhaines31/marketingskills` and `coreyhaines31/makerskills`. A skill whose
+`artemis-source` names one of them never runs in a release, changed-only or full. Syncing it with
+upstream costs no eval runs. Our own skills, including ones vendored from a repo not on the list,
+still run.
+
+- The record lists these skills in `upstream_skills`, and never in `changed_skills`,
+  `sample_skills`, `carried_over` or `never_tested`.
+- The fixed sample may not name one (`npm run check` refuses it), and a release skips one that an
+  older sample named.
+- The sealed set may not hold their cases: `artemis release` refuses such a set, and `verify`
+  with the set at hand reports it.
+- `artemis release --skills` refuses to run one.
 
 ### Safety checks
 
@@ -118,7 +135,8 @@ sample and the new one together, so a swap cannot skip a skill.
 | A shared piece whose effect reaches 15 other skills or fewer (by fingerprint) | Those skills |
 | A shared piece that reaches more than 15 | The fixed sample |
 | Code the fingerprint cannot check ([the list](#what-the-fingerprint-cannot-check)) | The fixed sample |
-| The sample or the rule (`release-gate/gate.json`) | The old sample and the new one |
+| The sample, the rule or `upstream_tested` (`release-gate/gate.json`) | The old sample and the new one |
+| A skill tested upstream (rule 3) | Nothing |
 | The code that decides a release (`judge.ts`, `gate.ts`, `select.ts`, `rules.ts` in `src/release/`), or the fingerprint probe | The fixed sample |
 | The release models | Every skill (a full release) |
 
@@ -617,7 +635,8 @@ cannot prove that:
 - Any `--k` but 3 stops it, and so does a commit without `release-gate/gate.json`.
 
 The record stores `trees` (the git tree ids of `skills/`, `adapters/` and `fixtures/`) and
-`skill_trees` (the tree id of each folder under `skills/`). It stores `rule: 2` and every run. A
+`skill_trees` (the tree id of each folder under `skills/`). It stores the rule of its commit
+(`rule: 2` or `rule: 3`) and every run; a rule 3 record also stores `upstream_skills`. A
 changed-only record also stores `scope: "changed"`, its `base`, `changed_skills`,
 `sample_skills`, `shared_changes` and in `sealed.run` the numbers of the sealed cases it ran. Every record without `--skills` stores `fingerprints` (each skill's eval
 fingerprint at that commit) and the `probe` that took them, so a full record can serve as a
@@ -655,9 +674,11 @@ sha it approves.
 
 `artemis verify <sha>` is the two-key gate. It exits 0 only when:
 
-- the record follows the rule of its commit (rule 2 with `release-gate/gate.json`, rule 1
-  before it), and has an approval with a name for the same sha;
-- every case it ran passes when worked out again from its runs. Under rule 2 the number of checks
+- the record follows the rule of its commit (the rule `release-gate/gate.json` names, rule 1
+  before that file), and has an approval with a name for the same sha;
+- under rule 3, its `upstream_skills` are exactly the commit's skills tested upstream, and it ran
+  none of them;
+- every case it ran passes when worked out again from its runs. Under rules 2 and 3 the number of checks
   in each run and the positions of the safety checks must match the commit's files;
 - its tree ids match that commit in this clone;
 - every eval case of every skill it ran has a result, and none extra (`evals.json` plus the
@@ -669,8 +690,8 @@ sha it approves.
 - its `fingerprints` equal the ones the record's own probe (`probe.commit`) computes for the
   sha. This holds for full records and bootstrap bases too.
 
-A full record (`scope: "all"`) must have results for every skill at that commit and every
-sealed case.
+A full record (`scope: "all"`) must have results for every skill at that commit (but the skills
+tested upstream, under rule 3) and every sealed case.
 
 For a changed-only record (`scope: "changed"`) it also checks that:
 

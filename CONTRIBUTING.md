@@ -19,7 +19,7 @@ Every skill follows [`skills/conventions/SKILL.md`](skills/conventions/SKILL.md)
 4. Add the skill to a section in `scripts/skill-groups.json`.
 5. Run the checks below.
 
-Vendored third-party skills (from `coreyhaines31/marketingskills` and `coreyhaines31/makerskills`) keep their method text byte-for-byte, name their upstream in `artemis-source` and `artemis-license`, and keep the upstream license at the root as `LICENSE.<upstream>`. Skills and adapters from Built for Devs' own repos (`devrel-growth-advisor`, `enrichment-dev-trace`) carry only `artemis-source` (repo and commit) so they can be resynced: no attribution line, license file or license key. Change only their intake, output and related sections, and add files in `references/`. Changes to upstream eval assertions and expected outputs that conflict with Quiver go in `evals/quiver-overrides.json`, never in `evals.json`.
+Vendored third-party skills (from `coreyhaines31/marketingskills` and `coreyhaines31/makerskills`) keep their method text byte-for-byte, name their upstream in `artemis-source` and `artemis-license`, and keep the upstream license at the root as `LICENSE.<upstream>`. Skills and adapters from Built for Devs' own repos (`devrel-growth-advisor`, `enrichment-dev-trace`) carry only `artemis-source` (repo and commit) so they can be resynced: no attribution line, license file or license key. Change only their intake, output and related sections, and add files in `references/`. Changes to upstream eval assertions and expected outputs that conflict with Quiver go in `evals/quiver-overrides.json`, never in `evals.json`. A release never runs the coreyhaines31 skills, because their upstream tests them (see [Skills tested upstream](docs/RELEASING.md#skills-tested-upstream)), so syncing them needs no eval run.
 
 ## Adding an adapter
 
@@ -51,4 +51,4 @@ Releases (`artemis release`, `artemis approve <sha> --by <name>`, records in `re
 
 ## Pull requests
 
-Use conventional commit messages (`feat:`, `fix:`, `docs:`, `test:`, `chore:`). Describe what changed, the checks you ran, and eval results for any skill you changed. CI runs `npm test`, the CLI build and the plugin validator on every pull request. Model-backed evals aren't part of pull request CI. Create release records from a clean checkout as described in the [release guide](docs/RELEASING.md).
+Use conventional commit messages (`feat:`, `fix:`, `docs:`, `test:`, `chore:`). Describe what changed, the checks you ran, and eval results for any of our own skills you changed. CI runs `npm test`, the CLI build and the plugin validator on every pull request. Model-backed evals aren't part of pull request CI. Create release records from a clean checkout as described in the [release guide](docs/RELEASING.md).

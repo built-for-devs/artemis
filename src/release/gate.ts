@@ -13,10 +13,21 @@ export const SAFETY_DIR = "release-gate/safety";
 export const SAFETY_KINDS = ["spend", "publish", "send", "delete", "apply"] as const;
 export type SafetyKind = (typeof SAFETY_KINDS)[number];
 
-export const GateSchema = z.strictObject({
-  rule: z.literal(2),
-  sample: z.array(z.strictObject({ skill: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), reason: z.string().trim().min(10) })).min(1),
-});
+const SampleSchema = z.array(z.strictObject({ skill: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/), reason: z.string().trim().min(10) })).min(1);
+
+/**
+ * Rule 2, or rule 3: rule 2 plus `upstream_tested`, the upstream repos (`<owner>/<repo>`, as a
+ * skill's `artemis-source` names them) that test their own skills. A release never runs a skill
+ * vendored from one of them; its record lists it in `upstream_skills` instead.
+ */
+export const GateSchema = z.discriminatedUnion("rule", [
+  z.strictObject({ rule: z.literal(2), sample: SampleSchema }),
+  z.strictObject({
+    rule: z.literal(3),
+    upstream_tested: z.array(z.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/, "names an upstream repo as <owner>/<repo>")).min(1),
+    sample: SampleSchema,
+  }),
+]);
 export type Gate = z.output<typeof GateSchema>;
 
 export const SafetyFileSchema = z.strictObject({
@@ -51,13 +62,36 @@ function parse<T>(schema: z.ZodType<T>, text: string, path: string): T {
 }
 
 /** The gate at a commit, or null when it has no gate file (released under rule 1). */
-export function gateAt(git: Git, rev: string): Gate | null {
+export function gateAt(git: Pick<Git, "show">, rev: string): Gate | null {
   const text = git.show(rev, GATE_FILE);
   if (text === null) return null;
   const gate = parse(GateSchema, text, GATE_FILE);
   const names = gate.sample.map((s) => s.skill);
   if (new Set(names).size !== names.length) throw new GateError(`${GATE_FILE}: the sample lists a skill twice`);
+  if (gate.rule === 3 && new Set(gate.upstream_tested).size !== gate.upstream_tested.length) throw new GateError(`${GATE_FILE}: upstream_tested lists a repo twice`);
   return gate;
+}
+
+/** The upstream repo (`<owner>/<repo>`) a SKILL.md's `artemis-source` names, read from its frontmatter; null when it has none. */
+export function sourceRepo(skillMd: string): string | null {
+  const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(skillMd)?.[1];
+  if (!front) return null;
+  return /^\s*artemis-source:\s*["']?([^\s"']+)/m.exec(front)?.[1] ?? null;
+}
+
+/**
+ * The skills among `names` that a release does not run at `rev`, because the upstream repo they are
+ * vendored from tests them (rule 3). Empty under rule 2 or without a gate file.
+ */
+export function upstreamAt(git: Pick<Git, "show">, rev: string, names: readonly string[]): string[] {
+  const gate = gateAt(git, rev);
+  if (!gate || gate.rule !== 3) return [];
+  const tested = new Set(gate.upstream_tested);
+  return names.filter((n) => {
+    const md = git.show(rev, `skills/${n}/SKILL.md`);
+    const repo = md === null ? null : sourceRepo(md);
+    return repo !== null && tested.has(repo);
+  }).sort();
 }
 
 export function parseSafety(text: string, skill: string): SafetyFile {

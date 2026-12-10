@@ -101,6 +101,8 @@ export interface ReleasePlan {
   shared: string[];
   carried: string[];
   never: string[];
+  /** Rule 3: skills never run, because the upstream repo they are vendored from tests them. */
+  upstream: string[];
   totalSkills: number;
   /** Sealed cases that run, split by reason; null when no sealed set is at hand. */
   sealed: { own: number; sample: number; total: number } | null;
@@ -129,7 +131,7 @@ export function formatPlan(p: ReleasePlan): string[] {
   lines.push(`Release plan for ${p.head.slice(0, 7)}${p.base ? `, compared with base ${p.base.slice(0, 7)}` : ""}.`);
   if (p.compared === "fingerprint") lines.push("Compared by eval fingerprint: what each skill's evals send, what their tools return, and how runs are graded.");
   if (p.mode === "full") {
-    lines.push(`Full release: every skill runs (${skills.length} skills).`);
+    lines.push(`Full release: every skill runs (${skills.length} skills)${p.upstream.length ? `, except the ${p.upstream.length} below` : ""}.`);
     if (p.fullReasons.length) {
       lines.push("A change reaches every skill, so a changed-only release is not enough:");
       for (const r of p.fullReasons) lines.push(`  - ${r}`);
@@ -145,6 +147,7 @@ export function formatPlan(p: ReleasePlan): string[] {
     if (p.carried.length) lines.push(`Not tested, although a shared piece they use changed: ${p.carried.length} skills. The record lists them as carried over.`);
     if (p.never.length) lines.push(`Never tested by any release: ${p.never.length} skills.`);
   }
+  if (p.upstream.length) lines.push(`Not run, because the upstream repo they are vendored from tests them: ${p.upstream.length} skills. The record lists them as upstream_skills.`);
   lines.push(`Eval cases: ${cases} x k=${p.k} = ${cases * p.k} runs.`);
   if (p.sealed) {
     const n = p.sealed.own + p.sealed.sample;

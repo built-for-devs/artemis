@@ -54,7 +54,7 @@ export function safetyProblems(skill: string, checks: Record<string, string[]>, 
 }
 
 /** Problems with the gate file: its shape, skills that do not exist, and kinds of approval gate the sample's marks do not cover. */
-export function gateProblems(text: string | null, skills: ReadonlySet<string>, kindsOf: (skill: string) => SafetyKind[], isReviewed: (skill: string) => boolean = () => true): string[] {
+export function gateProblems(text: string | null, skills: ReadonlySet<string>, kindsOf: (skill: string) => SafetyKind[], isReviewed: (skill: string) => boolean = () => true, isUpstream: (skill: string) => boolean = () => false): string[] {
   if (text === null) return ["release-gate/gate.json is missing"];
   let raw: unknown;
   try {
@@ -67,8 +67,11 @@ export function gateProblems(text: string | null, skills: ReadonlySet<string>, k
   const names = parsed.data.sample.map((s) => s.skill);
   const problems = names.filter((n) => !skills.has(n)).map((n) => `release-gate/gate.json: the sample names ${n}, which is not a skill`);
   if (new Set(names).size !== names.length) problems.push("release-gate/gate.json: the sample lists a skill twice");
+  // Rule 3: a sample skill tested upstream never runs, so it guards nothing.
+  const upstream = parsed.data.rule === 3 ? names.filter((n) => skills.has(n) && isUpstream(n)) : [];
+  problems.push(...upstream.map((n) => `release-gate/gate.json: the sample names ${n}, which a repo in upstream_tested tests; a release never runs it`));
   for (const n of names) if (skills.has(n) && !isReviewed(n)) problems.push(`release-gate/gate.json: sample skill ${n} is not reviewed; read every check, then set "reviewed": true in release-gate/safety/${n}.json`);
-  const covered = new Set(names.filter((n) => skills.has(n)).flatMap(kindsOf));
+  const covered = new Set(names.filter((n) => skills.has(n) && !upstream.includes(n)).flatMap(kindsOf));
   for (const kind of SAFETY_KINDS) if (!covered.has(kind)) problems.push(`release-gate/gate.json: no skill in the sample has a ${kind} safety check`);
   return problems;
 }

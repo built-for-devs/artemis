@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { ConfigError } from "../errors.ts";
 import type { Fingerprinter, ProbeId } from "./fingerprint.ts";
 import type { Git } from "./git.ts";
+import { upstreamAt } from "./gate.ts";
 import { configDefaultsIn, RELEASE_MODELS_FILE, releaseModelsAt, type ReadModels } from "./release-models-reader.ts";
 import { recordProblems } from "./rules.ts";
 import { isBootstrapBase } from "./schema.ts";
@@ -348,4 +349,9 @@ export function skillTrees(git: Git, rev: string): Record<string, string> {
     if (id) trees[name] = id;
   }
   return trees;
+}
+
+/** The catalog's skills at `rev` that a release never runs, because their upstream repo tests them (rule 3). Empty under rule 2. */
+export function upstreamOf(git: Git, rev: string): string[] {
+  return upstreamAt(git, rev, Object.keys(skillTrees(git, rev)).filter((n) => n !== "conventions" && n !== "_template"));
 }

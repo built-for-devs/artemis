@@ -6,11 +6,13 @@
 //   (release-gate/gate.json) instead of the whole catalog. Skills it reaches that do not run are
 //   "carried over", and stay so in every later record until a release runs them.
 // - A change to the release models still needs a full release.
+// - Rule 3: a skill vendored from a repo in the gate's `upstream_tested` never runs; that repo tests
+//   it. Such a skill is listed as upstream, and never as changed, sampled, carried over or untested.
 // Changing SMALL_REACH, GATE_CODE or the logic here changes what old records must hold, so it needs
 // a new rule number (judge.ts).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { GATE_FILE, gateAt, marksAt, SAFETY_DIR } from "./gate.ts";
+import { GATE_FILE, gateAt, marksAt, SAFETY_DIR, upstreamAt } from "./gate.ts";
 import type { Git } from "./git.ts";
 import { isBootstrapBase } from "./schema.ts";
 import { FINGERPRINT_REASON, type Selection } from "./scope.ts";
@@ -37,6 +39,8 @@ export interface RuleTwoSelection {
   shared: string[];
   carried: string[];
   never: string[];
+  /** Rule 3: the skills that never run, because the upstream repo they are vendored from tests them. */
+  upstream: string[];
   why: Record<string, string[]>;
 }
 
@@ -45,14 +49,14 @@ const MAX_CHAIN = 100;
 
 type RawRecord = { rule?: unknown; scope?: unknown; base?: string; changed_skills?: string[]; skills?: Record<string, unknown>; skill_trees?: Record<string, string>; probe?: { sha256?: string }; carried_over?: string[]; never_tested?: string[] };
 
-/** What the record of `sha` carries forward. Records from before rule 2 hold no lists, so theirs come from their own chain. */
+/** What the record of `sha` carries forward. Records from before rule 2 hold no lists, so theirs come from their own chain. Rule 3 records hold the same lists. */
 export function baseFacts(dir: string, sha: string, depth = 0): BaseFacts {
   const file = join(dir, `${sha}.json`);
   if (depth > MAX_CHAIN || !existsSync(file)) return { carried: [], never: [] };
   const raw = JSON.parse(readFileSync(file, "utf8")) as RawRecord;
   const probe = raw.probe?.sha256 ? { probe: raw.probe.sha256 } : {};
   if (isBootstrapBase(raw)) return { ...probe, carried: [], never: Object.keys(raw.skill_trees ?? {}).filter((n) => !NOT_SKILLS.has(n)).sort() };
-  if (raw.rule === 2) return { ...probe, carried: raw.carried_over ?? [], never: raw.never_tested ?? [] };
+  if (raw.rule === 2 || raw.rule === 3) return { ...probe, carried: raw.carried_over ?? [], never: raw.never_tested ?? [] };
   if (raw.scope !== "changed" || !raw.base) return { ...probe, carried: [], never: [] };
   const ran = new Set(raw.changed_skills ?? []);
   return { ...probe, carried: [], never: baseFacts(dir, raw.base, depth + 1).never.filter((n) => !ran.has(n)) };
@@ -78,8 +82,11 @@ function gateReasons(git: Git, base: string, head: string, sel: Selection, facts
 
 /** Applies rule 2 to a comparison of two commits. Throws GateError when a gate file cannot be read. */
 export function selectRuleTwo(git: Git, sel: Selection, facts: BaseFacts): RuleTwoSelection {
-  const { base, head, all } = sel;
-  const why: Record<string, string[]> = Object.fromEntries(Object.entries(sel.why).map(([n, r]) => [n, [...r]]));
+  const { base, head } = sel;
+  const upstream = upstreamAt(git, head, sel.all);
+  const skip = new Set(upstream);
+  const all = sel.all.filter((n) => !skip.has(n));
+  const why: Record<string, string[]> = Object.fromEntries(Object.entries(sel.why).filter(([n]) => !skip.has(n)).map(([n, r]) => [n, [...r]]));
   const own = new Set(Object.keys(why).filter((n) => why[n]!.some((r) => r !== FINGERPRINT_REASON)));
   const add = (name: string, reason: string): void => {
     why[name] = [...(why[name] ?? []), reason];
@@ -114,6 +121,7 @@ export function selectRuleTwo(git: Git, sel: Selection, facts: BaseFacts): RuleT
     shared,
     carried,
     never: left.filter((n) => facts.never.includes(n)),
+    upstream,
     why: Object.fromEntries(changed.map((n) => [n, why[n]!])),
   };
 }

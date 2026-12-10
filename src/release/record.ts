@@ -184,7 +184,7 @@ export function formatStatus(record: AnyRecord | null, sha: string): string {
   if (record.kind === "bootstrap-base") {
     return `${sha}: bootstrap base accepted by ${record.approval.by} at ${record.approval.at} (${record.reason}); no eval results; does not ship, serves only as a base`;
   }
-  const scope = record.scope === "all" ? "" : record.scope === "changed" ? `, changed-only since ${record.base?.slice(0, 7)}: ${(record.changed_skills ?? []).length} skill(s)${"rule" in record ? `, sample of ${(record.sample_skills ?? []).length}, ${record.carried_over.length} carried over untested, ${record.never_tested.length} never tested` : ""}` : `, only ${record.scope.join(", ")}`;
+  const scope = record.scope === "all" ? "" : record.scope === "changed" ? `, changed-only since ${record.base?.slice(0, 7)}: ${(record.changed_skills ?? []).length} skill(s)${"rule" in record ? `, sample of ${(record.sample_skills ?? []).length}, ${record.carried_over.length} carried over untested, ${record.never_tested.length} never tested${record.upstream_skills?.length ? `, ${record.upstream_skills.length} tested upstream` : ""}` : ""}` : `, only ${record.scope.join(", ")}`;
   const checked = `checked ${record.created_at} (${record.passed ? "passed" : "failed"}, rule ${"rule" in record ? record.rule : 1}, k=${record.k}, ${record.harness}${scope})`;
   const approved = record.approval ? `approved by ${record.approval.by} at ${record.approval.at}` : "not approved";
   const ships = record.approval && recordProblems(record, sha).length === 0 ? "ships" : "does not ship";

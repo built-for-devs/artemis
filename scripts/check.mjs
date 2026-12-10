@@ -254,7 +254,7 @@ for (const file of existsSync(join(ROOT, "fixtures")) ? textFiles(join(ROOT, "fi
 // The release gate's data (release-gate/): the fixed sample, and which checks are safety checks. A
 // check that reads like one must be marked, or carry a reviewed reason why it is not.
 {
-  const { checksAt, SAFETY_DIR, GATE_FILE } = await import("../src/release/gate.ts");
+  const { checksAt, SAFETY_DIR, GATE_FILE, sourceRepo } = await import("../src/release/gate.ts");
   const { gateProblems, kindsIn, safetyProblems } = await import("../src/release/safety-lint.ts");
   const read = (path) => (existsSync(join(ROOT, path)) ? readFileSync(join(ROOT, path), "utf8") : null);
   const names = new Set(skills.map((s) => s.name).filter((n) => n !== "conventions" && n !== "_template"));
@@ -269,7 +269,14 @@ for (const file of existsSync(join(ROOT, "fixtures")) ? textFiles(join(ROOT, "fi
   for (const f of existsSync(join(ROOT, SAFETY_DIR)) ? readdirSync(join(ROOT, SAFETY_DIR)) : []) {
     if (!f.endsWith(".json") || !names.has(f.slice(0, -".json".length))) problems.push(`${SAFETY_DIR}/${f}: no such skill`);
   }
-  problems.push(...gateProblems(read(GATE_FILE), names, (name) => kindsIn(read(`${SAFETY_DIR}/${name}.json`), name), (name) => /"reviewed": true/.test(read(`${SAFETY_DIR}/${name}.json`) ?? "")));
+  let tested = [];
+  try {
+    tested = JSON.parse(read(GATE_FILE) ?? "{}").upstream_tested ?? [];
+  } catch {
+    // gateProblems reports a gate file that is not JSON.
+  }
+  const isUpstream = (name) => tested.includes(sourceRepo(read(`skills/${name}/SKILL.md`) ?? "") ?? "");
+  problems.push(...gateProblems(read(GATE_FILE), names, (name) => kindsIn(read(`${SAFETY_DIR}/${name}.json`), name), (name) => /"reviewed": true/.test(read(`${SAFETY_DIR}/${name}.json`) ?? ""), isUpstream));
 }
 
 // Release records: one JSON file per commit, named by its full sha (see docs/RELEASING.md). Every

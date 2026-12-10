@@ -9,9 +9,9 @@ import type { Harness, HarnessName } from "../harness.ts";
 import { EVALUATED, type Git } from "./git.ts";
 import { checksAt, GATE_FILE, gateAt, safetyPositions } from "./gate.ts";
 import { passKey, type Journal, type Pass } from "./journal.ts";
-import { encodeRun, ERROR_RUN, judgeRuns, judgeSealed, RULE, RUNS, sealedRun, type SealedRun } from "./judge.ts";
+import { encodeRun, ERROR_RUN, judgeRuns, judgeSealed, RUNS, sealedRun, type SealedRun } from "./judge.ts";
 import { assertReplaceable, writeRecord, type RuleTwoRecord } from "./record.ts";
-import { skillTrees } from "./scope.ts";
+import { skillTrees, upstreamOf } from "./scope.ts";
 import { asEvalCases, MIN_SEALED_SAMPLE, SEALED_ID_BASE, sealedLine, sealedManifest, sealedPositions, sealedSafety, type SealedCase } from "./sealed.ts";
 
 /** What a changed-only record says about its scope (select.ts works it out). */
@@ -143,11 +143,16 @@ export function assertCleanTree(git: Git): void {
 }
 
 function assertCanRelease(opts: ReleaseOptions): void {
-  if (opts.k !== RUNS) throw new ConfigError(`--k must be ${RUNS} for a release; rule ${RULE} judges a case on ${RUNS} runs`);
+  if (opts.k !== RUNS) throw new ConfigError(`--k must be ${RUNS} for a release; the release rule judges a case on ${RUNS} runs`);
   assertCleanTree(opts.git);
   assertReplaceable(opts.recordsDir, opts.git.head(), opts.force);
   if (opts.sealed.length === 0) throw new ConfigError("no sealed cases: pass --sealed <path> or set ARTEMIS_SEALED_CASES to a file or folder outside the repo");
   if (gateAt(opts.git, opts.git.head()) === null) throw new ConfigError(`this commit has no ${GATE_FILE}, so there is no rule to release it under`);
+  const upstream = new Set(upstreamOf(opts.git, opts.git.head()));
+  const running = opts.skills.filter((s) => upstream.has(s));
+  if (running.length) throw new ConfigError(`${running.join(", ")} ${running.length === 1 ? "is" : "are"} vendored from a repo that tests ${running.length === 1 ? "it" : "them"} (upstream_tested in ${GATE_FILE}); a release never runs ${running.length === 1 ? "it" : "them"}`);
+  const sealedUpstream = [...new Set(opts.sealed.filter((c) => upstream.has(c.skill)).map((c) => c.skill))];
+  if (sealedUpstream.length) throw new ConfigError(`the sealed set holds cases for ${sealedUpstream.join(", ")}, vendored from a repo that tests ${sealedUpstream.length === 1 ? "it" : "them"} (upstream_tested in ${GATE_FILE}); move those cases out of the set`);
   if (opts.scope !== "changed") return;
   if (!opts.base || !opts.changedScope) throw new ConfigError("a changed-only release needs a base");
   if (!(opts.fingerprints && opts.probe)) throw new ConfigError("a changed-only release needs eval fingerprints, and they could not be taken; run npm ci, or release with --full");
@@ -192,8 +197,9 @@ export async function release(given: ReleaseOptions): Promise<RuleTwoRecord> {
 
   const { changed_skills, sample_skills, shared_changes, carried_over = [], never_tested = [] } = opts.changedScope ?? {};
   const changed = opts.scope === "changed";
+  const gate = gateAt(opts.git, sha)!;
   const record = writeRecord(opts.recordsDir, {
-    rule: RULE,
+    rule: gate.rule,
     sha,
     created_at: (opts.now ?? (() => new Date()))().toISOString(),
     k: RUNS,
@@ -202,6 +208,7 @@ export async function release(given: ReleaseOptions): Promise<RuleTwoRecord> {
     ...(changed ? { base: opts.base, changed_skills, sample_skills, shared_changes } : {}),
     carried_over,
     never_tested,
+    ...(gate.rule === 3 ? { upstream_skills: upstreamOf(opts.git, sha) } : {}),
     trees,
     skill_trees: skillTrees(opts.git, sha),
     ...(opts.fingerprints ? { fingerprints: opts.fingerprints, ...(opts.probe ? { probe: opts.probe } : {}) } : {}),
