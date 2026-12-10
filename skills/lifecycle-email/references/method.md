@@ -23,7 +23,7 @@ One sequence per row.
 | Exit event | The goal event; sending stops immediately |
 | Suppression | A person in a higher-priority lifecycle sequence is held out; the priority order is stated |
 | Frequency cap | Maximum emails per person per week across all lifecycle sequences, set by the person |
-| Branch | One or two, each on behavior; never none |
+| Branch | Up to two, each on behavior; none when the goal has no split, with the reason |
 
 Priority order, highest first, unless the person sets another: transactional, credits ending, onboarding setup, first value, adoption, expansion, advocacy, quiet.
 
