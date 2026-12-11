@@ -8,7 +8,7 @@ Own <measure or bet> (now <reading>, from <report>). <What the person does about
 
 Worked example: "Own docs visits (`docs_visits_28d`, now 3,980, from the weekly report of 2026-11-23). Write and maintain the quickstart and API reference pages, and report on them in the weekly report. The head of marketing reviews."
 
-Three outcomes per post. If the strategy holds no measure for the work, the outcome ties to a bet and says which.
+Three outcomes per post. If the strategy holds no measures at all, the outcome ties to a bet and says which.
 
 ## Requirement rules
 

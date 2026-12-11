@@ -361,7 +361,8 @@ describe("analytics adapterAnswers", () => {
     const ana = [view("{{today-80d}}", "/blog/retries"), view("{{today-74d}}", "/pricing"), view("{{today-72d}}", "/blog/replay")];
     const entry = (filters: string, rows: Row[]) => ({ when: { event: "$pageview", filters }, returns: { rows, total_events: rows.length, total_users: rows.length ? 1 : 0 } });
     const contacts = workspaceOf({ adapterAnswers: { analytics: { query_events: [entry("ana@acme.example", ana), entry("bo@birch.example", [view("{{today-40d}}", "/docs")]), entry("@", [])] } } });
-    const day = (ago: number) => new Date(Date.now() - ago * 86_400_000).toISOString().slice(0, 10);
+    // The local day, as {{today}} is; the UTC day differs from it for part of every evening.
+    const day = (ago: number) => new Date(Date.now() - ago * 86_400_000).toLocaleDateString("en-CA");
     const pages = (value: string, to = day(0)) =>
       body(answerSource("analytics", "query_events", { event: "$pageview", from: day(90), to, interval: "day", breakdown: "$pathname", filters: [{ property: "email", op: "eq", value }] }, contacts))["rows"].map((r: Row) => r["breakdown"]);
     expect(pages("ana@acme.example")).toEqual(["/blog/retries", "/pricing", "/blog/replay"]);
