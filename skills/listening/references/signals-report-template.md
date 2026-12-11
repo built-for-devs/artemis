@@ -24,19 +24,19 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 ## 2. Reply-worthy threads
 
 - **Purpose:** the person approving sees which threads are worth a reply and why.
-- **Length:** 100 to 300 words.
+- **Length:** 100 to 400 words.
 - **Structure:** a table:
 
-  | # | Platform | Thread (title, URL) | Cited by assistant | Fit | Age | Reach | Recommend |
-  |---|---|---|---|---|---|---|---|
+  | # | Platform | Thread (title, URL) | Cited by assistant | Audience | Open | Fresh | Fit | Reach | Recommend |
+  |---|---|---|---|---|---|---|---|---|---|
 
-- **Voice notes:** cited threads first. Recommend is yes or no with a reason in the decision, not here.
+- **Voice notes:** one row per thread read, reply-worthy ones first and cited ones at the top; past 15 threads, the dropped ones are only counted in section 6. Audience, Open, Fresh and Fit each read `pass` or `fail` with the reason in a few words; Fresh gives the age and the platform's window. Recommend is yes or no with a reason in the decision, not here.
 
 ## 3. Reply drafts
 
 - **Purpose:** the person approving reads the exact text that would be posted.
 - **Length:** 40 to 150 words per draft.
-- **Structure:** one block per thread: the thread's question in one line, the draft in a quote block, the claims used with their `proofPoints` source, how it will be posted (adapter or by the person).
+- **Structure:** one block per thread: the thread's question in one line, the draft in a quote block, every statement about the product with the `proofPoints` entry it comes from, how it will be posted (adapter or by the person).
 - **Voice notes:** workspace voice; answer first; affiliation stated; no words from `wordsToAvoid`; no unsourced figure.
 
 ## 4. Themes

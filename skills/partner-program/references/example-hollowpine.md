@@ -42,7 +42,7 @@ Agency partners
 |---|---|---|---|---|---|---|
 | Listed | One project shipped with Hollowpine, verified by the team | Directory listing | Name a contact | 1 hour per partner | Dana Lindqvist | approved |
 | Preferred | Listed, three verified projects, one named reference client | Client referrals from inbound requests | Reference call on request | 3 hours per partner per month | Joao Reyes | approved |
-| Preferred | as above | 15 percent referral fee | none | money | Joao Reyes | needs approval |
+| Preferred | as above | 15 percent referral fee | none | 15 percent of first-year revenue per referral, proposed | Joao Reyes | needs approval |
 
 Skipped: a third tier for technology partners. One integration has a counted referred signup; a tier on that criterion has no sample behind its threshold.
 

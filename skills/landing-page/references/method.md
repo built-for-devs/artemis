@@ -28,7 +28,7 @@
 | A logo | `proofPoints` | Written permission recorded |
 | A code or command sample | docs page from `list_content` | Marked verified when run against the current docs, otherwise unverified |
 
-An unfilled slot is written as `[gap: needs a quote from a platform engineer about setup time]` in the brief only. The copy shown in the content record omits the slot, so nothing placeholder reaches publish.
+An unfilled slot is written as `[gap: needs a quote from a platform engineer about setup time]` in the brief (the objections table and the proof inventory) only. The page copy, in the artifact and in the content record, omits the slot and its heading, so nothing placeholder reaches publish. A sample or placeholder testimonial is never written, even when the person asks for one.
 
 ## Headline method
 

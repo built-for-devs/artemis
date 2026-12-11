@@ -29,7 +29,7 @@ The skeleton every run of this skill fills. It is the strategy artifact, output 
 
   | Objective | Key result | Metric slug | Baseline | Target | Source | Owner |
   |---|---|---|---|---|---|---|
-- **Voice notes:** one to three objectives; two to four key results each; proposed targets are labelled with their basis.
+- **Voice notes:** one to three objectives; two to four key results each; no empty cell. Source names the tool that holds the reading, also for an event not recorded yet ("analytics, event to add: `<event>`"). Target is the person's number ("given by <name>"), `<number> (proposed: <basis>)` or "set after the first reading", in every row.
 
 ## 3. Bets
 
@@ -39,7 +39,7 @@ The skeleton every run of this skill fills. It is the strategy artifact, output 
 
   | Bet | Hypothesis | Key result | Owner | Cost | Kill criterion |
   |---|---|---|---|---|---|
-- **Voice notes:** three to five bets, at most two new; money is marked "needs approval".
+- **Voice notes:** three to five bets, at most two new; money is marked "needs approval"; a number the person did not give reads `(proposed: <basis>)`.
 
 ## 4. Not doing
 

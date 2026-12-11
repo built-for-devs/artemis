@@ -37,7 +37,7 @@ Load `references/method.md` for the theme rules, the weight formula and the move
 7. **Cut by audience and stage.** For each audience entry, the top three themes by voices. Place each theme at the journey stage where developers hit it (Discovery, First Impression, Onboarding Setup, First Value, Adoption, Expansion, Advocacy), from the records' Problem field.
 8. **Check loop health.** Of the records meeting the routing test, how many have a ticket; of the routed, how many have shipped; how many shipped fixes have a reply posted. Name the oldest unrouted record that meets the test, with its date.
 9. **Tie to hypotheses.** For each `activeHypotheses` entry, the themes that support it, contradict it or say nothing, with voice counts. Do not propose context changes: that is `win-loss` and `research-ingest` territory. A finding that bears on a hypothesis is listed for the owner.
-10. **Write the questions.** For each of the top five themes, one question the product owner can answer: "Is the Retry-After problem one fix or two?" Questions are about the evidence, not instructions to build. Nothing in the report or the final message says to route, file, fix, build or prioritise a problem, including under Open decisions.
+10. **Write the questions.** For each of the top five themes, one question the product owner can answer: "Is the <theme> problem one fix or two?" Questions are about the evidence, not instructions to build. Nothing in the report or the final message says to route, file, fix, build or prioritise a problem, including under Open decisions.
 11. **Save.** One artifact, once the mapping table is in section 1 and the Open decisions hold only questions about the report itself.
 
 ## Output

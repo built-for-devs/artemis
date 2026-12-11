@@ -36,7 +36,7 @@ The skeleton every run of `artemis:sponsorships` fills. Each section has four pa
   |---|---|---|---|---|---|---|---|
 
   Below it, the running total of lowest published prices against the ceiling.
-- **Voice notes:** `none published` where nothing is published; no estimated numbers.
+- **Voice notes:** every count and price cell is `<number> <unit> (<label>, <source>, read <YYYY-MM-DD>)`; `none published` where nothing is published; no estimated numbers.
 
 ## 3. Candidate notes
 
@@ -48,13 +48,13 @@ The skeleton every run of `artemis:sponsorships` fills. Each section has four pa
   |---|---|---|---|
 
   and one line on risks and how sponsored content is labeled.
-- **Voice notes:** every evidence cell has a source; risks are specific.
+- **Voice notes:** every evidence cell has a source, and every number in it has its label and read date; risks are specific.
 
 ## 4. Pitch drafts
 
 - **Purpose:** the approver reads the exact message each creator would receive.
 - **Length:** 80 to 140 words per pitch.
-- **Structure:** a heading per creator with channel and contact, then the pitch in a block quote.
+- **Structure:** a heading per creator with channel and contact, then the pitch in a block quote, then one line outside the quote: `Numbers in this pitch: <number> (<label>, <source>, read <YYYY-MM-DD>)` for each, or `Numbers in this pitch: none`.
 - **Voice notes:** `brandVoice`; no word from `wordsToAvoid`; no price offered; one link; claims only from `proofPoints`; no em dashes.
 
 ## 5. Tracking plan

@@ -19,7 +19,7 @@ The internal skeleton every run of `roadmap-comms` fills, output type `roadmap-c
   |---|---|---|---|
 
   Reasons are one of: no verified release, developers not told, security wording missing, credit missing, no public mark, no reason for Not planned.
-- **Voice notes:** one row per item. When nothing was held back, the section is the single line "Nothing held back.", so the approver sees the check was made.
+- **Voice notes:** one row per named item. A status with no items supplied is not a row; it goes in the final message as a missing input. When there is no row, the section is the single line "Nothing held back.", with no table and no other text, so the approver sees the check was made.
 
 ## 2. Evidence
 

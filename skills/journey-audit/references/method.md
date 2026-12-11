@@ -16,6 +16,7 @@
 
 - Times are mm:ss from the browser adapter's step timestamps when it returns them. When it returns none, a stage reports its step count and waits, and its time reads "not timed".
 - Waits count, including email delivery and builds.
+- A claim compared without a clock reports the steps and waits between its start and stop events: `not timed: 9 steps, 1 wait`.
 - A stopped stage reports the time to the stop, marked `stopped`.
 - A seeded stage reports its own time, marked `seeded`, and is left out of the total.
 - Total time to first value is Onboarding Setup start to First Value stop, unseeded only.

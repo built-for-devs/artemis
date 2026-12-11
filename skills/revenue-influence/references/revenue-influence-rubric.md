@@ -15,7 +15,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 ## Dimensions
 
 ### 1. Coverage first
-**What's scored:** coverage of source and matched contacts is shown before any total, and totals are withheld below the threshold.
+**What's scored:** coverage of source and matched contacts is shown before any total, and totals computed in the run are withheld below the threshold. A recorded reading shown with its date and the coverage is not a computed total.
 
 **Score guide:**
 - 0 = totals with no coverage

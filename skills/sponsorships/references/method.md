@@ -17,7 +17,8 @@ Each criterion 0 to 5. Total out of 20. Shortlist at 14 or more, at most eight.
 |---|---|
 | Source | A URL or a document name, such as "media kit PDF, page 2" |
 | Date read | The day the number was read, in ISO form |
-| Label | `published` for the creator's own number; `Treg` for adapter data. Written in the cell itself, for example `<number> published`, never only in a column header |
+| Label | `published` for the creator's own number; `Treg` for adapter data; `told by <name>`; `research <entry id>`; `proof point <entry id>` |
+| Form | `<number> <unit> (<label>, <source>, read <YYYY-MM-DD>)`, written in the cell or sentence itself, never only in a column header, and repeated in the final message |
 | Age | A media kit older than 12 months is flagged "old" and scores 2 at most on evidence quality |
 | Missing | Written as `none published`, never estimated |
 

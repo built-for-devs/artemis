@@ -40,7 +40,7 @@ Tell us what is missing: forum.wickerlane.example/c/feedback.
 
 ## 2. Page: roadmap
 
-Covers 28 Oct to 27 Nov 2026. Confirmed by the owner on 27 Nov 2026.
+Covers 28 Oct to 27 Nov 2026. Statuses as given by the owner.
 
 Shipped
 
@@ -72,7 +72,7 @@ Not planned
 
 | Item | What it is | Reason |
 |---|---|---|
-| Built-in page builder | A visual editor for page layout | The team decided to stay an API product and integrate with page builders; decision recorded 20 Nov |
+| Built-in page builder | A visual editor for page layout | The team decided to stay an API product and integrate with page builders |
 
 Changes since the previous update
 
@@ -80,10 +80,10 @@ Changes since the previous update
 |---|---|---|---|
 | Preview URLs expire with the branch | In progress | Shipped | 12 Nov |
 | AVIF in the image API | Planned | Shipped | 12 Nov |
-| Scheduled publishing | Planned | In progress | 27 Nov |
+| Scheduled publishing | Planned | In progress | no date given |
 
 ## Open decisions
 
 1. D1 | yes_no | Publish "Three fixes from your feedback in November" to the blog as drafted? Recommend: yes, every item has a tagged release and a posted reply.
 2. D2 | yes_no | Publish the November roadmap page update as drafted? Recommend: yes, every non-shipped status has the owner's public mark.
-3. Should "Scheduled publishing" be shown as In progress, moved from Planned on 27 Nov, with a build started? Recommend: ask the owner to confirm before publishing; the move is recorded in the evidence artifact.
+3. Should "Scheduled publishing" be shown as In progress, moved from Planned, with a build started? Recommend: ask the owner to confirm before publishing; the move is recorded in the evidence artifact.

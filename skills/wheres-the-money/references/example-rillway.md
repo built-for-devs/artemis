@@ -65,23 +65,26 @@ Judgment, the strongest case against option 1: Ledgerline and Brookvault already
 
 ### Engineering
 - **Read:** sections 3 and 6; ucb-0002 section 4.
-- **Use:** Sourced: ucb-0002 build 01, build 02. The duplicate flag and rate limits are what every option needs.
+- **Use:** Sourced: the duplicate flag and the rate limits stopped two builds (ucb-0002 build 01, build 02).
+- **Use:** Judgment: every option needs both fixed first.
 - **Don't:** Judgment: read the options as a roadmap.
 
 ### Product
 - **Read:** sections 3 and 4; ucb-0002 section 5.
-- **Use:** Sourced: uch-0003 rows 8, 9, 10, 12, 13; ucb-0002 section 5. Proof each event arrived once is the most named ask (5 rows); P2 and P1 work only with workarounds.
+- **Use:** Sourced: proof each event arrived once is the most named ask, 5 rows (uch-0003 rows 8, 9, 10, 12, 13).
+- **Use:** Sourced: P2 and P1 work only with workarounds (ucb-0002 section 5).
 - **Don't:** Judgment: treat time to first dollar or the 30-day tests as requirements.
 
 ### Sales or BD
 - **Read:** sections 2 and 5.
-- **Use:** Sourced: uch-0003 rows 9, 10. Ledgerline and Brookvault, and teams like them, are the target list for option 1.
-- **Don't:** Sourced: rillway/platform#412 (open). Promise deduplication before the duplicate flag ships.
+- **Use:** Sourced: Ledgerline and Brookvault pay for this today (uch-0003 rows 9, 10).
+- **Use:** Judgment: they, and teams like them, are the target list for option 1.
+- **Don't:** Judgment: promise deduplication before the duplicate flag ships; the fix is still open (rillway/platform#412).
 
 ### Marketing
 - **Read:** section 4.
-- **Use:** Sourced: uch-0003 rows 8, 9, 10. "Proof each event arrived once", in the buyers' words.
-- **Don't:** Sourced: section 4, verdict parity. Lead with replay.
+- **Use:** Sourced: buyers say "proof each event arrived once" (uch-0003 rows 8, 9, 10).
+- **Don't:** Judgment: lead with replay, whose verdict is parity (section 4).
 
 ## Decisions
 

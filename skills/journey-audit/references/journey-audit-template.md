@@ -18,7 +18,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Stage | Time | Status | Worst friction |
   |---|---|---|---|
 
-  Status is one of: clear, slowed, blocked, stopped, seeded, not walked. The paragraph states total time to first value, the claim it was measured against, and the single biggest cause of lost time.
+  Status is one of: walked, stopped, seeded, not walked. The paragraph states total time to first value (or its step count and waits when the walk had no clock), the claim it was measured against, and the single biggest cause of lost time.
 - **Voice notes:** numbers first. No "overall the experience was". Name the page or screen, not "the signup experience".
 
 ## 2. Walk setup
@@ -37,7 +37,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** the owner of each stage sees what happened step by step.
 - **Length:** 70 to 140 words per stage, seven stages, in the journey order.
-- **Structure:** for each stage an H3 with the stage name, start event, stop event and time, then a table.
+- **Structure:** for each of the seven stages an H3 in exactly this form, then a table: `### Adoption (start: <start event>; stop: <stop event>; <mm:ss, or not timed: n steps, n waits>)`. Adoption, Expansion and Advocacy carry their own start and stop events like the first four; a stopped stage adds `, stopped` and a stage that was not walked adds `, not walked`.
 
   | Step | Clock | What happened | Evidence |
   |---|---|---|---|
@@ -54,7 +54,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Claim | Source | Start and stop events | Measured | Match |
   |---|---|---|---|---|
 
-  Match is yes, no or not measurable. Source is the proof point or page.
+  Measured is the time, or `not timed: <n> steps, <n> waits` when the walk had no clock. Match is yes, no or not measurable. Source is the proof point or page.
 - **Voice notes:** leave the section out when context holds no measurable claim, and say so in one line.
 
 ## 5. Friction log
@@ -66,7 +66,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | # | Stage | Location | Severity | What happened | Likely cause | Evidence | Minutes lost |
   |---|---|---|---|---|---|---|---|
 
-- **Voice notes:** What happened quotes the screen text. Likely cause begins with "Hypothesis:".
+- **Voice notes:** What happened opens with the screen text in quotation marks, then what went wrong; for something missing, quote the heading or line that stands where it should be. Evidence is the full URL and the call that showed it (`https://example.com/docs (read)`), in every row. Likely cause begins with "Hypothesis:".
 
 ## 6. Top fixes
 

@@ -34,16 +34,16 @@ Load `references/method.md` for the sample checks, the interval formula (runnabl
 
 1. **State the question.** One sentence the report answers for the audience, in `customerLanguage`. Findings that do not help answer it are left out, however interesting.
 2. **Check the data.** Record n, how respondents were recruited, field dates, rows dropped and why (test rows, duplicates, incomplete). Name who is not in the sample. A sample recruited from the company's own newsletter is a sample of its readers; the report says so in its limits.
-3. **Compute from rows.** Every percentage anywhere in the output (prose, chart data, landing page, summary) is written with its count, n and 95 percent interval; a figure you do not give an interval is written as a count only. Every figure comes from running code on the data, never from memory or estimation. Only when you have no code-running tool, compute each figure by hand from the rows and say "computed by hand: no code available" in the method section. Report counts with n, percentages with a 95 percent interval (`references/method.md`). A subgroup under 30 respondents is not reported as a finding. Two groups differ only when their intervals do not overlap; otherwise the report says there is no clear difference.
+3. **Compute from rows.** A percentage is written in one form only: `<count> of <n> (<percent>%, 95% interval <low> to <high>)`. Everywhere else write the count alone, `<count> of <n>`, with no percent sign. Use the full form in the summary, the findings' prose, the chart table's Data row and "cuts against us". Use the count alone in headings, the chart table's Finding and Title rows, the sample description, method and limits, landing page, sources, decision, proposal, research entry and final message. Every figure comes from running code on the data, never from memory or estimation. Only when you have no code-running tool, count by hand from the rows, work each whole-sample interval through the steps in `references/method.md`, "By hand", and write every subgroup figure as its count alone, with no percent, no interval and no claim that groups differ. Say "computed by hand: no code available" in the method section. The interval script is in `references/method.md`. A subgroup under 30 respondents is not reported as a finding. Two groups differ only when their intervals do not overlap; otherwise the report says there is no clear difference.
 4. **Pick findings.** Three to seven. Rank by usefulness to the audience's question, then by how far they depart from what the audience believes. A finding is a claim with a number, an n and a chart.
 5. **Report what cuts against the company.** For each active hypothesis in context, check the data against it. A result that contradicts `positioningStatement` or a `proofPoints` entry goes in the report's "where the data cuts against us" section, and raises a `propose_context_update` with the evidence. Hiding it fails the rubric.
-6. **Spec the charts.** One chart per finding, specified as a table: chart type, axes, the data, title (the finding as a sentence), source line with n. Rules in `references/method.md`.
+6. **Spec the charts.** One chart per finding, including each finding in "cuts against us", specified as a table: chart type, axes, the data, title (the finding as a sentence), source line with n. Rules in `references/method.md`.
 7. **Use quotes with care.** Quote only entries marked publishable. A quote without that mark is described, not quoted; never rewrite a quote.
 8. **Write.** Summary in 80 to 150 words; findings in 80 to 150 words each, each opening with the number. `brandVoice`, `wordsToUse`, no `wordsToAvoid`. Limits and method in plain statements.
 9. **Landing page.** Headline from the top finding; copy and form per `references/method.md`. Ungated summary and data; a gate on the full PDF only if the workspace's `learnings` or memory favour gating.
 10. **Launch plan.** Ordered steps with owner, asset and the Artemis skill that produces it (`distribution`, `newsletter`, `pr`, `launch`). Dates are the person's; propose an order, not dates, unless the calendar has a slot. Every step has a named owner: a person from the inputs or context, otherwise the role that does it ("research lead", "content lead"), never "to be named".
 11. **Score** against the rubric. A sure-no hit is a low. Below `low`: redraft once against the two lowest dimensions and rescore.
-12. **Save and decide.** Write and save the report before any decision: missing inputs go in the report's open items, and the run ends with the yes_no decision below. Before you finish, scan the summary, landing copy and limits for a percentage with no interval and fix it. As in Output.
+12. **Save and decide.** Write and save the report before any decision: missing inputs go in the report's open items, and the run ends with the yes_no decision below. Before each save, and before the final message, find every `%` in the text: when it is not inside the full form from step 3, replace it with the count alone. As in Output.
 
 ## Output
 
@@ -51,7 +51,7 @@ Load `references/method.md` for the sample checks, the interval formula (runnabl
 - **Becomes.**
   - One artifact with the whole deliverable: `save_artifact(type: "other", title: "Research report: <title> <YYYY-MM-DD>", skill_used: "artemis:research-report", tags: ["artemis", "research-report", "<audience slug>"])`. Same-day rerun: `update_artifact`.
   - One content record with the publishable body (the summary, findings, the "cuts against us" section, method and limits): `save_content(content_type: "doc", title, body, tags: ["artemis", "research-report"])`, which saves a draft.
-  - One research entry for the underlying findings: `save_research_entry` with the source type, n, field dates and the findings as claims, so other skills can cite it.
+  - One research entry for the underlying findings: `save_research_entry` with the source type, n, field dates and the findings as claims (each number as `<count> of <n>`), so other skills can cite it.
   - Context proposals from step 5: `propose_context_update` with the complete proposed value and the evidence.
   - Tasks: render each chart from its spec; build the landing page from section 6; get written consent for any quote not marked publishable.
 - **Score.** Against the rubric, routed by conventions section 6.
@@ -60,7 +60,7 @@ Load `references/method.md` for the sample checks, the interval formula (runnabl
 
 ## Pitfalls
 
-- A percentage with no n.
+- A percentage with no n or no interval, most often in the landing page, the research entry or the final message.
 - Reading mention counts as prevalence.
 - Findings that flatter the product while one contradicts it sits unreported.
 - Reporting a subgroup of 12.

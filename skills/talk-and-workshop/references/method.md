@@ -12,7 +12,7 @@
 | Speaker bio | 100 words | Role, what they built or ran, affiliation; no superlatives |
 | Notes to organizers | 150 words | Private: prior talks (from context only), demo needs, access needs |
 
-A pasted CFP limit overrides the default. Count words with a tool, never by eye.
+A pasted CFP limit overrides the default. Count words with a tool when the session has one. With none, count sentence by sentence and add up. Either way write to 85% of a word limit (255 of 300, 85 of 100), so a small miscount never goes over.
 
 ## Pacing for a talk of L minutes
 
@@ -34,7 +34,7 @@ Slide count: about one slide per minute of the four middle parts, fewer for stor
 | Slide | Time | Title as a claim | On the slide | Speaker notes | Source |
 |---|---|---|---|---|---|
 
-The title is a sentence that states the point ("Rollback took 4 minutes, not a store review"). The notes are spoken English.
+The title is a sentence that states the point ("Rollback took 4 minutes, not a store review"). The notes are spoken English. Every row has a source, the opening and the close included: they cite the evidence they restate. Questions get no row.
 
 ## Workshop design
 
@@ -55,5 +55,5 @@ The title is a sentence that states the point ("Rollback took 4 minutes, not a s
 | A measurement the team made | `proofPoints` |
 | A customer's words | `list_quotes` (check the permitted use covers a public talk) |
 | What the audience struggles with | `list_research_entries` |
-| A prior post or report | `list_content` |
+| A prior post or report | `list_content`, cited with the research entry or measurement behind it |
 | The speaker's own experience | Told to the skill by the speaker, recorded in the notes to organizers |

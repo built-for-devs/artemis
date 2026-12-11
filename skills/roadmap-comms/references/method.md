@@ -51,7 +51,7 @@ Rank shipped items by distinct voices, then severity (blocks first). Take up to 
 
 ## Page anatomy
 
-A table per status, in this order: Shipped, In progress, Planned, Exploring, Not planned. Columns: Item (a problem or capability in plain words), What it is (one sentence), Asked by (a count, or blank), Link (release, thread or issue). Above the tables, one line stating the date range and the date the page was last confirmed by the owner.
+A table per status, in this order: Shipped, In progress, Planned, Exploring, Not planned. Columns: Item (a problem or capability in plain words), What it is (one sentence), Asked by (a count, or blank), Link (release, thread or issue). Above the tables, the line "Covers <period start> to <period end>. Statuses as given by the owner.", with no confirmation date.
 
 ## Worked example
 

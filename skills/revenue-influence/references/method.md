@@ -12,7 +12,7 @@ Domain matches are shown in their own count and are not mixed with email matches
 
 ## Coverage threshold
 
-Matched coverage = opportunities with at least one matched contact / opportunities created in the period. Default threshold 50%. The person may change it; the change appears in the title block. Below it, the report shows coverage, the matched count and the unmatched count, and no pipeline totals by content.
+Matched coverage = opportunities with at least one matched contact / opportunities created in the period. Default threshold 50%. The person may change it; the change appears in the title block. Below it, the report shows coverage, the matched count and the unmatched count, and no pipeline totals by content computed in this run. When the person asks for a total, the latest recorded `pipeline_touched_by_content_90d` is still given, with its date and the coverage beside it.
 
 ## The three views
 

@@ -19,15 +19,15 @@ Goal: trial starts · Budget ceiling: 6,000 USD · 2026-12-02 · Owner: Lena Har
 | Budget ceiling | 6,000 USD |
 | Formats considered | Newsletter dedicated send, newsletter classified slot, creator video read |
 | What the audience reads, in their words | "I get most of my tooling ideas from two newsletters and one YouTube channel" and "Ana's Friday issue" |
-| Evidence for that | Research entries r-12, r-19, r-33 (3 of 9 interviews name The Deploy Log); quote q-04 |
+| Evidence for that | Research entries r-12, r-19, r-33: 3 of 9 interviews name The Deploy Log (research r-12, r-19, r-33, read 2026-12-02); quote q-04 |
 
 ## 2. Shortlist
 
 | Rank | Creator | Format | Score of 20 | Published count and date read | Published price | Price per 1,000 | Treg data |
 |---|---|---|---|---|---|---|---|
-| 1 | The Deploy Log (Ana Souza) | Dedicated send | 18 | 12,400 subscribers (media kit, read 2026-11-30) | 1,800 USD | 145 USD per 1,000 published subscribers | not connected |
-| 2 | Staging Notes (Idris Bello) | Classified slot | 15 | 5,100 subscribers (about page, read 2026-11-30) | 400 USD | 78 USD per 1,000 published subscribers | not connected |
-| 3 | Rebase with Kit | Video read | 14 | 38,000 subscribers (channel page, read 2026-11-30) | none published | not computable | not connected |
+| 1 | The Deploy Log (Ana Souza) | Dedicated send | 18 | 12,400 subscribers (published, media kit, read 2026-11-30) | 1,800 USD (published, media kit, read 2026-11-30) | 145 USD per 1,000 published subscribers | not connected |
+| 2 | Staging Notes (Idris Bello) | Classified slot | 15 | 5,100 subscribers (published, about page, read 2026-11-30) | 400 USD (published, about page, read 2026-11-30) | 78 USD per 1,000 published subscribers | not connected |
+| 3 | Rebase with Kit | Video read | 14 | 38,000 subscribers (published, channel page, read 2026-11-30) | none published | not computable | not connected |
 
 Running total of lowest published prices in rank order: 1,800, then 2,200. Rank 3 has no published price, so it is not added. The ceiling of 6,000 is not crossed.
 
@@ -37,7 +37,7 @@ Running total of lowest published prices in rank order: 1,800, then 2,200. Rank 
 
 | Criterion | Score | Evidence | Source |
 |---|---|---|---|
-| Audience match | 5 | Named in 3 of 9 interviews | r-12, r-19, r-33 |
+| Audience match | 5 | Named in 3 of 9 interviews (research r-12, r-19, r-33, read 2026-12-02) | r-12, r-19, r-33 |
 | Evidence quality | 4 | Count and open rate published, 2026 media kit | media kit PDF, page 2 |
 | Format fit | 5 | Dedicated sends carry a single call to action; two developer-tool sponsors listed | media kit, page 3 |
 | Price clarity | 4 | Price published for dedicated send and classified; no terms | media kit, page 4 |
@@ -56,7 +56,7 @@ Notes in the artifact in the same form. Staging Notes scores 15 (match 4, eviden
 >
 > Kiln gives every pull request a preview environment that runs locally first, so reviewers open a change without waiting for a deploy (https://kiln.example/docs/previews). Could you send rates, availability for a dedicated send in January, and the audience data you share with sponsors, such as role and geography?
 
-Claim source: docs /docs/previews, "Local-first previews".
+Numbers in this pitch: 3 developers interviewed (research r-12, r-19, r-33, read 2026-12-02). Claim source: docs /docs/previews, "Local-first previews".
 
 Pitches for Staging Notes and Rebase with Kit follow in the artifact in the same form.
 

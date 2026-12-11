@@ -73,12 +73,12 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** each team knows what to read and what not to claim.
 - **Length:** 100 to 300 words.
-- **Structure:** one subsection per team named in intake, each with: Read (section links), Use (what the evidence lets them do), Don't (what not to claim or promise).
+- **Structure:** one subsection per team named in intake, each with: Read (section links), Use (what the evidence lets them do), Don't (what not to claim or promise). Each Use and Don't line starts with one label, `Sourced: <fact> (<link>)` or `Judgment: <reading>`; a second point is a second line.
 - **Voice notes:** plain and specific; no team gets a claim whose verdict is not `holds`.
 
 ## Open decisions
 
 - **Purpose:** what a person has to choose before this deliverable is final.
 - **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per line, each with the recommended answer.
+- **Structure:** a numbered list, one decision per line, each with the recommended answer: `1. Judgment: <question> Recommend <answer>, because <reason>.`
 - **Voice notes:** leave the section out when nothing is open. Never pad it.

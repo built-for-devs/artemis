@@ -24,7 +24,7 @@ The skeleton every run of `artemis:landing-page` fills. Each section has four pa
   | Length choice and reason | |
   | Baseline | |
 
-- **Voice notes:** the traffic source's promise is quoted. The baseline is a number with its source, or "no baseline".
+- **Voice notes:** the traffic source's promise is quoted. The Audience row uses no figures. The baseline is a number with its source, or "no baseline".
 
 ## 2. Visitor and objections
 
@@ -42,18 +42,18 @@ The skeleton every run of `artemis:landing-page` fills. Each section has four pa
 - **Purpose:** the builder puts this on the page as written.
 - **Length:** 250 to 500 words for a short page, 700 to 1,400 for a long page.
 - **Structure:** in page order, each as a heading with the copy beneath: first screen (headline, subhead, primary CTA, proof line), problem, how it works, proof, objections, switching, FAQ, final CTA.
-- **Voice notes:** `brandVoice`; no word from `wordsToAvoid`; no hype or aphorisms; no em dashes; one primary action repeated; every number appears in the proof inventory.
+- **Voice notes:** `brandVoice`; no word from `wordsToAvoid`; no hype or aphorisms; no em dashes; one primary action repeated; every number appears in the proof inventory. An empty proof slot is left out with its heading: no gap label, placeholder or sample quote here.
 
 ## 4. Proof inventory
 
-- **Purpose:** the approver checks that every claim on the page has evidence and permission.
+- **Purpose:** the approver checks that every claim on the page, and every figure and quote in the brief, has evidence and permission.
 - **Length:** 60 to 250 words plus the table.
 - **Structure:** a table:
 
-  | Slot | Claim on the page | Source | Permitted use | Status |
+  | Slot | Claim, figure or quote, and where it appears | Source | Permitted use | Status |
   |---|---|---|---|---|
 
-- **Voice notes:** Status is `filled` or `gap`. Each gap names what would fill it and links its task.
+- **Voice notes:** One row per figure and per quote in the whole artifact: page copy first, then the brief, the objections table and the skipped options. Permitted use is the recorded permission, or `brief only, not on the page`. Status is `filled` or `gap`. Each gap names what would fill it and links its task.
 
 ## 5. Find-ability and tracking
 
@@ -81,7 +81,7 @@ The skeleton every run of `artemis:landing-page` fills. Each section has four pa
   | Option | Reason skipped |
   |---|---|
 
-- **Voice notes:** reasons are specific.
+- **Voice notes:** reasons are specific. A rejected headline reads `Headline B: <words>`, without quotation marks; no figures.
 
 ## Open decisions
 

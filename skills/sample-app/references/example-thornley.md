@@ -12,6 +12,8 @@ Audience: backend-engineers · 2026-11-24 · Owner: SDK team · thornley-example
 
 ## 1. Audience and first project
 
+Audience entry backend-engineers: Engineers who add login to an existing API. Measured on: time to ship, auth incidents. Words: session, middleware, lock a route.
+
 | Candidate | Job | Stack | Shows of the product | Chosen | Reason |
 |---|---|---|---|---|---|
 | Small API with a protected route | Protect one route | Node, Express | Session verification | yes | Research res-301: "first thing I do is lock a route" |
@@ -25,6 +27,7 @@ Audience: backend-engineers · 2026-11-24 · Owner: SDK team · thornley-example
 | Verify a session on one route | Sign-up and login screens | Thornley hosts them |
 | Return 401 without a session (the production concern: error handling) | Database | The core loop needs none |
 | One smoke test | Deploy button | Maintenance cost |
+| | Environment variable checks, input validation | They belong to other production concerns |
 
 ## 3. Stack
 

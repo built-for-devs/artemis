@@ -16,9 +16,11 @@ Below the line, the output is a short note: the counts, the recommendation to ru
 
 | Tier | Criteria (verifiable) | Benefits (each with owner and cost) | Asks | Our cost |
 |---|---|---|---|---|
-| Listed | integration live in docs | listing in the partner directory (web owner, 1 hour per partner) | keep integration current, name a contact | hours |
-| Certified | Listed plus the verification the team defines | technical contact, early access to changes (DevRel owner) | respond to breaking-change notices | hours |
-| Preferred | Certified plus counted referred signups at the proposed threshold | joint content slot (marketing owner) | one joint piece per period | hours and content |
+| Listed | integration live in docs | listing in the partner directory (program owner, unless the person names someone else; 1 hour per partner) | keep integration current, name a contact | hours |
+| Certified | Listed plus the verification the team defines | technical contact, early access to changes (program owner, unless the person names someone else) | respond to breaking-change notices | hours |
+| Preferred | Certified plus counted referred signups at the proposed threshold | joint content slot (program owner, unless the person names someone else) | one joint piece per period | hours and content |
+
+Write the owner's name in the table, never "program owner", a bare role or "unassigned".
 
 Agency partners follow the same shape with criteria such as projects shipped with the product that the team can verify, certified developers, and a reference client who agrees to be named.
 

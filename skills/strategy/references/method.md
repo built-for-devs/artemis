@@ -20,7 +20,8 @@ Stage comes from the person. The evidence check: the strategy cites at least one
 - Key result: a measure that can be read from a connected source.
 - Metric slug: lowercase snake case with the period, such as `sessions_28d`, `search_clicks_28d`, `pipeline_open`. Use slugs `get_metrics` returns. A measure with no recorded slug gets a new one, and `daily-review` records it once its source is connected.
 - Baseline: the latest recorded value and its date, or "baseline to establish".
-- Target: the person's number, or a proposed number with its basis. The basis is the change the metric made across its last eight points, shown beside it.
+- Source: the tool that holds the reading. For an event not recorded yet: "analytics, event to add: `<event>`".
+- Target: the person's number ("given by <name>"), a proposed number with its basis, or "set after the first reading" when there is no baseline. A target in words is turned into a number and labelled the same way. The basis is the change the metric made across its last eight points, shown beside it.
 
 Worked example: `search_clicks_28d` has eight weekly readings from 410 to 520. The proposal is "proposed: 560, the top of the last eight readings plus the largest weekly gain". The person confirms or replaces it.
 
@@ -30,7 +31,7 @@ Worked example: `search_clicks_28d` has eight weekly readings from 410 to 520. T
 |---|---|---|---|---|---|
 
 - Hypothesis: "If we <do X> for <audience>, <measure> moves by <amount>."
-- Kill criterion: the reading and the review point at which the bet stops. A bet with no kill criterion is not a bet.
+- Kill criterion: the reading and the review point at which the bet stops. A bet with no kill criterion is not a bet. A number here or in the hypothesis that the person did not give reads `(proposed: <basis>)`; with no basis, compare with the first reading instead ("no rise after two readings").
 - Cost: hours per week or money; money is marked "needs approval" and changes only when the person confirms.
 
 ## Not doing

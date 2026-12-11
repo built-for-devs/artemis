@@ -31,7 +31,7 @@ This skill joins three records: what contacts read and did (analytics), what opp
 
 Load `references/method.md` for the join rules, the three models and the coverage thresholds.
 
-1. **Measure coverage first.** From the CRM: opportunities created in the period; the share with a recorded source; the share whose contacts can be matched to analytics by email, user id or domain. If matched coverage is under the threshold in `references/method.md`, report the coverage and the matched counts only, with no totals, and stop the content section there. Then name what would raise coverage: store the contact's email or user id on the CRM contact, record the source when an opportunity is created, and allow the company-domain match.
+1. **Measure coverage first.** From the CRM: opportunities created in the period; the share with a recorded source; the share whose contacts can be matched to analytics by email, user id or domain. If matched coverage is under the threshold in `references/method.md`, report the coverage and the matched counts only, compute no totals, and stop the content section there. A total the person asks for is still answered from the recorded reading (step 10). Then name what would raise coverage: store the contact's email or user id on the CRM contact, record the source when an opportunity is created, and allow the company-domain match.
 2. **Map pages to content.** Match page URLs from analytics to `list_content` records. Pages with no Quiver record are grouped by path section (docs, pricing, comparison) and labelled "no content record".
 3. **Build the touch history.** For each matched contact, the content they viewed before their opportunity's creation date, in order.
 4. **Compute three views** per content item: first touch (the item that first brought the contact), last touch (the last item before opportunity creation), any touch (the contact viewed it before creation). Show each separately. Never add across views or across items: the same opportunity appears under every item it touched, so item totals overlap.
@@ -40,7 +40,7 @@ Load `references/method.md` for the join rules, the three models and the coverag
 7. **State the limits.** Unmatched opportunities, live artifacts from `get_close_the_loop_queue` with no results logged (counted and listed by title, since their numbers are missing from the content views), opportunities still open, the median sales cycle for won deals, groups too small to compare, content with no record. Each is a number or a count.
 8. **Record readings.** `record_metrics(rows)` with the readings in `references/method.md`.
 9. **Score.**
-10. **Before you finish.** Check each line, and fix the missing one: coverage (source share, matched count, unmatched count) is stated before any total; when it is under the threshold, no content totals appear; when a total is asked for, give the recorded figure that counts each opportunity once (`pipeline_touched_by_content_90d`) and say per-item amounts overlap; the channel table has a "no source recorded" row; the wording is association only.
+10. **Before you finish.** Check each line, and fix the missing one: coverage (source share, matched count, unmatched count) is stated before any total; when it is under the threshold, no content totals computed in this run appear; when a total is asked for, whatever the coverage, call `get_metrics(source: "crm")` and print this line in the final message, directly after the coverage figures: "Total with each opportunity counted once: <currency> <value> (`pipeline_touched_by_content_90d`, recorded <date>). Per-post amounts overlap, so they are not added." Under the threshold, add: "This run did not recompute it: matched coverage is <x>%, under the <y>% threshold, so the recorded total may cover a different period or share of deals." With no recorded reading, say none is recorded and what would produce one; the channel table has a "no source recorded" row; the wording is association only.
 
 ## Output
 
@@ -53,7 +53,7 @@ Load `references/method.md` for the join rules, the three models and the coverag
 
 - Summing pipeline across content items. Items overlap; the report says so.
 - Saying content "drove" or "caused" revenue.
-- Reporting totals when matched coverage is low.
+- Computing totals when matched coverage is low, or withholding the recorded once-per-opportunity figure when the person asks for a total.
 - Crediting a shipped feature with a deal that was already won before it shipped.
 - Reading `get_close_the_loop_queue` as shipped feedback. It lists live artifacts with no results logged; shipped feedback comes from feedback records and `feedback-close` artifacts.
 - Counting opportunities created after the period in the content views.

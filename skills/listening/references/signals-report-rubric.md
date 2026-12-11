@@ -48,7 +48,7 @@ Score each dimension 0 to 5 from the report alone. Add up the total. For routing
 **Maps to:** Advocacy.
 
 ### 4. Claim sourcing
-**What's scored:** whether every claim in a draft traces to `proofPoints` or context.
+**What's scored:** whether every claim about the product in a draft traces to `proofPoints`.
 
 **Score guide:**
 - 0 = invented claims

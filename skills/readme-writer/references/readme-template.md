@@ -24,21 +24,21 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 ## 2. Verified commands
 
 - **Purpose:** the reviewer knows each command and prerequisite came from the repo.
-- **Length:** one row per command and prerequisite.
+- **Length:** one row per command and prerequisite: every command in the new file (the Contributing test command included), every command in the existing README, and every command considered and dropped.
 - **Structure:** a table.
 
   | Command or prerequisite | Confirmed by | Source file and line | Result |
   |---|---|---|---|
 
-  Result is confirmed or left out.
-- **Voice notes:** name the file and the line. A command confirmed only by the old README is left out.
+  Confirmed by quotes the words on the cited line that show the command or flag. When the line does not contain them, the result is left out. Result is confirmed or left out.
+- **Voice notes:** name the file and the line. A command confirmed only by the old README is left out. Each `left out` row has a line under Open decisions.
 
 ## 3. The file
 
 - **Purpose:** the text that becomes the README, ready to commit.
 - **Length:** README 300 to 900 words; quickstart page 400 to 1,200 words.
 - **Structure:** the complete file in one fenced block, in the order of the section table in `method.md`.
-- **Voice notes:** the opening is 50 words or fewer, in the audience's words. No claim without a source. No hype. No table of contents.
+- **Voice notes:** the opening is 40 to 50 words: what it is, who it is for and the problem, in the audience's words. Troubleshooting holds the most common errors from research, up to three, each with its reported fix. No claim without a source. No hype. No table of contents.
 
 ## 4. Changes from the existing README
 
@@ -67,6 +67,6 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 ## Open decisions
 
 - **Purpose:** what a person has to choose before this deliverable is final.
-- **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per line, each with the recommended answer. Every command left out because it could not be confirmed has its own line that names the command.
+- **Length:** 0 to 200 words.
+- **Structure:** a numbered list, one decision per line, each with the recommended answer. Every `left out` row of section 2 has its own line that names the command, and so does every reported fix the repo does not confirm.
 - **Voice notes:** leave the section out when nothing is open. Never pad it.

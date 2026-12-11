@@ -21,11 +21,11 @@ Audience: tool-builder · Window 2025-08-01 to 2025-08-08 · 2025-08-08 · Adapt
 
 ## 2. Reply-worthy threads
 
-| # | Platform | Thread | Cited | Fit | Age | Reach | Recommend |
-|---|---|---|---|---|---|---|---|
-| 1 | Reddit | "Fast way to query 2 GB of parquet from a Go CLI?" (reddit.example.com/r/golang/9ab1) | yes (prompt: "best embedded database for a CLI") | high | 5 days | 44 replies | yes |
-| 2 | LinkedIn | "We rewrote our reporting export in Rust, here is why" (linkedin.example.com/p/77) | no | high | 2 days | 120 reactions | yes |
-| 3 | Reddit | "Duckmark segfault on Windows" (reddit.example.com/r/datascience/4ce2) | no | low | 9 days | 6 replies | no |
+| # | Platform | Thread | Cited | Audience | Open | Fresh | Fit | Reach | Recommend |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Reddit | "Fast way to query 2 GB of parquet from a Go CLI?" (reddit.example.com/r/golang/9ab1) | yes (prompt: "best embedded database for a CLI") | pass: builds a Go CLI | pass: no accepted answer | pass: 5 days, window 14 | pass: queries files in place | 44 replies | yes |
+| 2 | LinkedIn | "We rewrote our reporting export in Rust, here is why" (linkedin.example.com/p/77) | no | pass: maintains a reporting export | pass: asks how others do it | pass: 2 days, window 7 | pass: embedded engine | 120 reactions | yes |
+| 3 | Reddit | "Duckmark segfault on Windows" (reddit.example.com/r/datascience/4ce2) | no | fail: data analyst, not a tool builder | pass: no answer | pass: 9 days, window 14 | fail: a competitor's crash | 6 replies | no |
 
 ## 3. Reply drafts
 
@@ -33,13 +33,13 @@ Audience: tool-builder · Window 2025-08-01 to 2025-08-08 · 2025-08-08 · Adapt
 
 > Two options that work without a server: read it with a columnar reader and filter in memory if you only need a few columns, or embed an analytical engine and query the file in place. I work on Basaltdb, which is built for that second case: it opens a parquet file from a Go binary with one call and does not copy it. If memory is the limit, the first option is simpler.
 
-Claims: "opens a parquet file with one call" (proofPoints: quickstart page, 2025-06 release notes). Posted by: Imani Coleman, by hand; Reddit is not covered by the social adapter.
+Claims: "opens a parquet file with one call" (proofPoints: quickstart page, 2025-06 release notes); "does not copy it" (proofPoints: file access docs page). Posted by: Imani Coleman, by hand; Reddit is not covered by the social adapter.
 
 **Thread 2.** Question: the author asks how others export large reports.
 
 > We hit the same wall with reporting exports. The change that helped most was querying the stored columns directly rather than loading rows. I work at Basaltdb and we ship an embedded engine for this; the write-up of that pattern is here: <docs link>.
 
-Claims: none beyond the pattern; the link was asked for in the author's last comment. Posted by: the social adapter (LinkedIn).
+Claims: "an embedded engine" (proofPoints: product page); the pattern is advice, not a product claim; the link was asked for in the author's last comment. Posted by: the social adapter (LinkedIn).
 
 ## 4. Themes
 

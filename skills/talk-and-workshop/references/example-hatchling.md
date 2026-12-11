@@ -45,7 +45,7 @@ The way out is to decide before the release which changes you could not reverse 
 
 We finish with a pre-release checklist and a way to test the off state of every switch in CI. The talk is for engineers who release at least weekly and have felt a store review as a wall. No product is required; the examples use plain code and a configuration file.
 
-### Takeaways
+### Takeaways (3 of 3 bullets)
 
 - Classify every change in a release by how it can be reverted.
 - Choose a switch default for the offline case before you ship it.
@@ -71,8 +71,8 @@ No slides depend on a product. The demo is a 90-second recorded clip of a switch
 | Section 1 | 7.5 | Classify changes by how they can be reverted | The three groups with examples | speaker supplied |
 | Section 2 | 7.5 | A switch is only safe with the right default | 4-minute median rollback; the August failure | proofPoints: rollback-median; speaker supplied |
 | Section 3 | 6 | Test the off state in CI | A CI job that flips each switch off | speaker supplied |
-| Close | 1.5 | Classify next week's release | The checklist | none needed |
-| Questions | 4.5 | | | |
+| Close | 1.5 | Classify next week's release | The checklist | speaker supplied |
+| Questions | 4.5 | Reserved for the room; the closing slide stays up | | |
 
 Total: 3 + 7.5 + 7.5 + 6 + 1.5 + 4.5 = 30 minutes.
 

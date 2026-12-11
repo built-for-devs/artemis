@@ -40,7 +40,7 @@ Length: 40 to 90 words. No exclamation marks, no emoji unless `wordsToUse` inclu
 
 Worked reply, public issue thread, `credit: ok`:
 
-> You reported that retries ignore the Retry-After header and hit your service five times in two seconds. Release 3.14.0 (github.example/mosswire/cli/releases/tag/v3.14.0) respects Retry-After on 429 responses. Update with `npm install -g mosswire@3.14.0`. Thanks for the report and the reproduction. If it does not fix it for your setup, reply here and say what you see.
+> You reported that `mosswire export` writes dates in local time, so two machines produce different files. Release 3.14.0 (github.example/mosswire/cli/releases/tag/v3.14.0) writes every date in UTC. Update with `npm install -g mosswire@3.14.0`. Thanks for the report and the two sample files. If it does not fix it for your setup, reply here and say what you see.
 
 Declined, with the owner's reason:
 

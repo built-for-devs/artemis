@@ -19,7 +19,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|---|
 
   Rows: opportunities created; with a recorded source; with a matched contact; matched by domain only.
-- **Voice notes:** below the threshold, say so and omit sections 2 and 3's totals.
+- **Voice notes:** below the threshold, say so and omit sections 2 and 3's totals. When the person asked for a total, give the recorded `pipeline_touched_by_content_90d` here, with its date, as a reading this run did not recompute.
 
 ## 2. Content to pipeline
 

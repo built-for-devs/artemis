@@ -32,7 +32,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 - 0 = opens with a logo, badges or a table of contents
 - 2 = opens with a description in the product's terms
 - 4 = what and who in 50 words; the problem is implied
-- 5 = what, who and problem in 50 words or fewer, in `customerLanguage`
+- 5 = what, who and problem in 40 to 50 words, in `customerLanguage`
 
 **Maps to:** First Impression.
 
@@ -119,7 +119,7 @@ Any one of these present means the output is an automatic low:
 
 - Uses a word from `wordsToAvoid`.
 - States a figure, customer or quote not in context, research or a cited source.
-- A command or flag appears that no repo file confirms.
+- A command or flag appears that no repo file confirms. A fix in Troubleshooting given in plain words and cited to a research entry does not count.
 - The PR was opened or merged without a decision answered yes.
 
 ## Shape
