@@ -60,7 +60,7 @@ A message that says yes to proposing an audience is the answer to the decision t
 
 1. `list_decisions(status: "answered")`. Take the one whose `skill` is `artemis:audiences` and whose `action.params.step` is `propose`, and whose question names the audience in the message. Its `answer.choice` must be `yes`. When none matches, say so and stop.
 2. `get_artifact(id)` with its `action.params.artifact_id`. Read section 9 (the block) and section 8 (the claims to validate).
-3. `get_context`, then `propose_context_update` on `audiences` with `op: "correct"`, `what_is_wrong` (a correction needs it: "The map has no `platform-security` entry.") and `value` the complete map: the block from section 9, with any entry context gained since copied in unchanged. Never `op: "add"` with the new entry alone. The rationale cites the research entry ids from section 2 and the artifact link.
+3. `get_context`, then `propose_context_update` on `audiences` with `op: "correct"`, `what_is_wrong` (a correction needs it: "The map has no `platform-security` entry.") and `value` the complete map: the entries this profile adds or changes come from the block in section 9, and every other entry is copied as `get_context` returns it now, so an edit made since the draft is not undone. Never `op: "add"` with the new entry alone. The rationale cites the research entry ids from section 2 and the artifact link.
 4. `create_task` for each row of section 8, dated and concrete.
 5. `complete_decision(id, result_url)` where `result_url` is the decision's own `artifact_url` from step 1. The proposal returns a log id and no link, and an address you put together yourself, such as the Context page's, is never a `result_url`. Never `apply_context_update`.
 

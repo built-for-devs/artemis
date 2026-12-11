@@ -19,7 +19,7 @@ Audience: backend-leads · blog_post · slot 4 Dec 2026 (pillar: Reliability) ·
 | Pillar | Reliability |
 | Journey stage | First Impression |
 | Next step | Read the local-evaluation quickstart: /docs/local-eval |
-| Target length | 250 to 1,600 words, set by the evidence |
+| Target length | 200 to 1,600 words, set by the evidence |
 
 Overlap check: "Flag evaluation latency" (published 2 Oct) covers speed, not failure. This post covers what happens when the service is unreachable, so it does not repeat it and links to it once.
 

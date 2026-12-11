@@ -53,6 +53,8 @@ Two of six posts promote the product, which is the limit for six posts (ceil(3 /
 > When a build goes red, what do you do first: read the log, or hit rerun?
 >
 > We hear both from CI owners and we do not know the split. Reply with which one is true on your team, and whether it depends on the repo.
+>
+> https://lantern.example/?utm_source=linkedin&utm_medium=social&utm_campaign=rerun-rate-q4&utm_content=p3
 
 | Claim | Source |
 |---|---|

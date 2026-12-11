@@ -4,7 +4,7 @@
 
 | Format | Shape | Length |
 |---|---|---|
-| `blog_post` | Problem as the reader meets it, why the usual fix fails, the approach with one worked example, where the product fits, the next step | 250 to 1,600 words, set by the evidence |
+| `blog_post` | Problem as the reader meets it, why the usual fix fails, the approach with one worked example, where the product fits, the next step | 200 to 1,600 words, set by the evidence |
 | `doc` | Task title, prerequisites, numbered steps each with one expected result, troubleshooting table, next step | 400 to 1,200 words |
 | `social_thread` | Claim in post 1, one supporting point per post, one concrete example, one link in the last post | 5 to 9 posts, 40 to 70 words each |
 | `video_script` | Hook sentence, the problem on screen, the demonstration in steps with what to say and what to show, the close with one next step | 300 to 700 spoken words |

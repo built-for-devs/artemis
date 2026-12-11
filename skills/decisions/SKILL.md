@@ -30,7 +30,7 @@ This skill runs as the person, with their own Quiver key, so `answer_decision` i
 
 Method detail, including the answer grammar and carry-out by type, is in `references/method.md`.
 
-1. **Show the list.** Numbered D1, D2 in the order `list_decisions` returns them, the same numbering `/artemis:brief` used in this session. Each line: type, question, recommendation and reason, score, evidence link, artifact link. When a decision has no score, evidence link or artifact link, print the field with the value `none` (for example `score: none`); never leave a field out. For `pick_one`, list the options as a, b, c. Cap at ten; say how many more exist.
+1. **Show the list.** Numbered D1, D2 in the order `list_decisions` returns them, the same numbering `/artemis:brief` used in this session. Write the label itself on every line (`D1.`, `D2.`), never a plain `1.`. Each line: type, question, recommendation and reason, score, evidence link, artifact link. When a decision has no score, evidence link or artifact link, print the field with the value `none` (for example `score: none`); never leave a field out. For `pick_one`, list the options as a, b, c. Cap at ten; say how many more exist.
 2. **Take answers in plain words.** Parse the person's reply into one answer per decision they named:
    - "yes to 1 and 3", "1 and 3 yes, 2 no" → `yes_no` answers.
    - "all as recommended" → each decision shown in this list gets its `recommend` value, including a recommended no. It never reaches past the list shown.

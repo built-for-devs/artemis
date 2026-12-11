@@ -25,7 +25,7 @@ The poster's templates are HTML strings in a database. Marketing edits them. A r
 
 ## 2. Draft reply
 
-> Disclosure: I work on Quillmark, which does this, so weigh it accordingly.
+> Disclosure: I work on Quillmark.
 >
 > Split what marketing edits (copy strings) from what engineers own (the variables and layout), so a renamed variable fails the build instead of the email. Keep the copy in a keyed file, write the template as code with a typed props interface, and fail the build when a copy string references a variable the props do not declare. Your regex check catches unknown names but not a renamed prop that still exists with a different meaning, and a typed interface catches that at compile time.
 >
