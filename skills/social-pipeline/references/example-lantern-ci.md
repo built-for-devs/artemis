@@ -14,14 +14,14 @@ Platforms: LinkedIn, X · 3 posts each · timezone UTC · Owner: Mara Okafor · 
 
 Two of six posts promote the product, which is the limit for six posts (ceil(3 / 3) per platform).
 
-| Post id | Day and time | Platform | Type | Angle | Source | Hypothesis tested |
-|---|---|---|---|---|---|---|
-| p1 | Tue 8 Dec 09:00 | LinkedIn | report | Median rerun rate across customer pipelines | proofPoints: rerun-rate-q3 | none |
-| p2 | Tue 8 Dec 14:00 | X | report | Same number, one sentence and the chart | proofPoints: rerun-rate-q3 | none |
-| p3 | Wed 9 Dec 09:30 | LinkedIn | ask | Do you rerun a red build before reading the log? | hypothesis H-3 (engineers rerun before they read) | H-3 |
-| p4 | Wed 9 Dec 15:00 | X | ask | Same question, poll format | hypothesis H-3 | H-3 |
-| p5 | Thu 10 Dec 09:00 | LinkedIn | announce | Quarantine rules now accept path globs | content: changelog-2026-12-03 | none |
-| p6 | Thu 10 Dec 13:00 | X | show | Screenshot of a glob rule and the three tests it caught | content: changelog-2026-12-03 | none |
+| Post id | Day and time | Slot basis | Platform | Type | Angle | Source | Hypothesis tested |
+|---|---|---|---|---|---|---|---|
+| p1 | Tue 8 Dec 09:00 | best LinkedIn slot, 90 days of metrics | LinkedIn | report | Median rerun rate across customer pipelines | proofPoints: rerun-rate-q3 | none |
+| p2 | Tue 8 Dec 14:00 | proposed, no history | X | report | Same number, one sentence and the chart | proofPoints: rerun-rate-q3 | none |
+| p3 | Wed 9 Dec 09:30 | best LinkedIn slot, 90 days of metrics | LinkedIn | ask | Do you rerun a red build before reading the log? | hypothesis H-3 (engineers rerun before they read) | H-3 |
+| p4 | Wed 9 Dec 15:00 | proposed, no history | X | ask | Same question, poll format | hypothesis H-3 | H-3 |
+| p5 | Thu 10 Dec 09:00 | best LinkedIn slot, 90 days of metrics | LinkedIn | announce | Quarantine rules now accept path globs | content: changelog-2026-12-03 | none |
+| p6 | Thu 10 Dec 13:00 | proposed, no history | X | show | Screenshot of a glob rule and the three tests it caught | content: changelog-2026-12-03 | none |
 
 ## 2. Drafts
 
@@ -54,7 +54,9 @@ Two of six posts promote the product, which is the limit for six posts (ceil(3 /
 >
 > We hear both from CI owners and we do not know the split. Reply with which one is true on your team, and whether it depends on the repo.
 
-No link. No claims table rows: the post states no fact about the product.
+| Claim | Source |
+|---|---|
+| No factual claims | none |
 
 ### p5 · LinkedIn · Thu 10 Dec 09:00 UTC
 

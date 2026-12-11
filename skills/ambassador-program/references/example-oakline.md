@@ -58,7 +58,7 @@ Cohort size: min(6, 5 * 60 / 20 = 15) = 6.
 | Decide | Priya Natarajan | sends accept or "a decline that says what would help" | same day as the review |
 | Welcome | Priya Natarajan | sends the welcome message and adds the private channel | within 1 working day of accept |
 
-Owner time: 6 applications a week x 20 minutes + 2 welcomes x 30 minutes + 23 minutes of monthly call (90 minutes a month, divided by 4) = 3.4 hours of 5 per week.
+Owner time: 6 applications a week x 20 minutes + 2 welcomes x 30 minutes + 22.5 minutes of monthly call (90 minutes a month, divided by 4) = 3.4 hours of 5 per week.
 
 Application fields:
 

@@ -78,7 +78,7 @@ Every skill that produces a scored output names its rubric in `metadata.artemis-
 
 ## 6. Score, don't gate
 
-Score every output against its rubric: each dimension, the total, the sure-yes and sure-no lines, and the short "shape" paragraph the rubric asks for.
+Score every output against its rubric: each dimension, the total, the sure-yes and sure-no lines, and the short "shape" paragraph the rubric asks for. The final message always shows the working, not only the total: one line with every dimension's score by name, the sum and the 0 to 10 figure, the sure-yes and sure-no result, and the shape ("Score: Thesis 4, Specificity 3, ... = 22/30 (7.3/10). Sure yes: none. Sure no: none. Shape: ...").
 
 - A sure-no hit is an automatic low, whatever the total.
 - At or above the rubric's `high` line: proceed.
@@ -107,7 +107,7 @@ A recurring skill with nothing new above its threshold produces nothing: no arti
 
 ## 9. Decisions
 
-A decision is one concrete thing a person approves. Every skill whose `metadata.artemis-public` is `"true"`, and any run that needs a person's choice, ends with decisions. An assumption made in an unattended run is not a decision (section 11a).
+A decision is one concrete thing a person approves. Every skill whose `metadata.artemis-public` is `"true"`, and any run that needs a person's choice, ends with decisions. An assumption made in an unattended run is not a decision (section 11a). Get the decision right before you raise it: read its question, options, `artifact_id` and `action` back once, then make one `create_decision` call. Never raise a second decision to correct the first, and never use `comment_decision` or `answer_decision` on a decision this run raised: either can be taken for the person's answer.
 
 The four types:
 

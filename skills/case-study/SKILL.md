@@ -31,7 +31,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 Load `references/method.md` for the results rules, the structure and the post-set format.
 
 1. **Find the spine.** Four moves, in the client's words where they exist: the situation before, the decision (what they tried, why they chose this), what they built or changed, what happened. If the research cannot supply one of them, the missing move is a question for the person or a follow-up interview task, not a gap to fill with plausible text.
-2. **Fix the results first.** Each result is a row: the metric, the baseline, the new value, the period, who measured it, and the approval status. The headline uses the strongest result that is measured, approved and attributable. Words of attribution are exact: "after moving" is not "because of".
+2. **Fix the results first.** Each result is a row: the metric, the baseline, the new value, the period, who measured it, and the approval status. The headline uses the strongest result that is measured, approved and attributable. A figure with no baseline never stands in a headline or title line, not even one marked "held" or "proposed": write a headline without a number and keep the figure in the results row with "baseline missing". Words of attribution are exact: "after moving" is not "because of".
 3. **Match the depth to the audience.** For a developer audience the approach section carries the technical specifics the client supplied: stack, the configuration or code, the number of services, the time it took. A reader should be able to see what the client actually did. Link to the docs page that describes it.
 4. **Get permissions before polish.** A permissions table records, for the client, each named person, each quote and each number in the piece (snapshot figures such as company size, feed count and time to build included, not only the headline result): approved, pending, or declined, with the date and the contact. No quote is used unapproved. A name or logo is used only with approval. When approval is pending, the draft stays internal and the decision's recommendation is `no`.
 5. **Write the case study.** Headline with the result, snapshot table, challenge, approach, results, one quote, the client's advice to a peer, and a call to action that points to the trial or docs. Use the client's vocabulary; keep the workspace's `wordsToAvoid` out of it, quotes included: a quote that contains one is paraphrased with the client's approval, never edited silently.
@@ -45,7 +45,7 @@ Load `references/method.md` for the results rules, the structure and the post-se
    - `propose_context_update` was called for each approved result; a result still pending approval gets a task instead.
    - The score came from `get_rubric` for `case-study`.
    - The run ends with one `yes_no` decision, recommendation `no` while anything is pending, and nothing was posted.
-   - When results, quotes or permissions are missing and the story cannot be built, say in the final message what is missing, hold the draft, and name `artemis:customer-story` as the shorter piece that needs only quotes.
+   - When results, quotes or permissions are missing and the story cannot be built, say in the final message what is missing, hold the draft, and end the final message with this line: "Shorter option: `artemis:customer-story` needs only quotes." Print it whenever a draft is held, also when an `answer` decision asks for the missing items.
 
 ## Output
 

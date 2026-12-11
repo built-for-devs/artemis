@@ -25,7 +25,7 @@ The asset library skill builds an inventory of the brand assets a company has: w
 3. **Release dates.** `list_content(content_type: "changelog")` for dated releases, used to judge screenshots.
 4. **Memory.** `recall(query: "brand assets", scope: "me")` and `recall(query: "brand assets", scope: "workspace")` when the memory tools exist.
 5. **Rubric.** `get_rubric(output_type: "asset-inventory")`. When there is none, offer the shipped one in `references/asset-inventory-rubric.md`.
-6. **Questions.** Ask only what Quiver didn't answer: where assets live, who owns each area, and a due date for the follow-up tasks. When the sources are already named in an earlier inventory (its section 2), confirm them in one line and ask only for new exports; unattended, state them as the assumed sources and go on: "The last inventory covered the Figma export, the docs images folder and the slide drive. Same sources?"
+6. **Questions.** Ask only what Quiver didn't answer: where assets live, who owns each area, and a due date for the follow-up tasks. When the sources are already named in an earlier inventory (its section 2), confirm them in one line and ask only for new exports; unattended, name every one of them in one line of the final message as the assumed sources (never only "the three sources from last time") and go on: "The last inventory covered the Figma export, the docs images folder and the slide drive. Same sources?"
 
 ## Method
 

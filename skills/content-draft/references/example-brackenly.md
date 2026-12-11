@@ -19,7 +19,7 @@ Audience: backend-leads · blog_post · slot 4 Dec 2026 (pillar: Reliability) ·
 | Pillar | Reliability |
 | Journey stage | First Impression |
 | Next step | Read the local-evaluation quickstart: /docs/local-eval |
-| Target length | 900 to 1,600 words |
+| Target length | 250 to 1,600 words, set by the evidence |
 
 Overlap check: "Flag evaluation latency" (published 2 Oct) covers speed, not failure. This post covers what happens when the service is unreachable, so it does not repeat it and links to it once.
 
@@ -29,17 +29,17 @@ Overlap check: "Flag evaluation latency" (published 2 Oct) covers speed, not fai
 |---|---|
 | title | Why your flag service shouldn't be on the request path |
 | slug | flag-service-request-path |
-| description | A flag lookup that waits on the network inherits the flag service's outages. Here is how local evaluation avoids that, with the numbers from a failure drill. |
+| description | A flag lookup that waits on the network turns the flag service's outage into yours. See what one staging drill measured with and without local evaluation. |
 | tags | reliability, feature-flags, go |
 | audience | backend-leads |
 
 ### The failure nobody drills
 
-When did you last test what happens if the flag service goes down? Flags feel like configuration. They are not: if `client.Bool(ctx, "new-checkout")` makes an HTTP call, every request that reads a flag now depends on that call.
+When did you last test what happens if the flag service goes down? If `client.Bool(ctx, "new-checkout")` makes an HTTP call, every request that reads a flag now depends on that call.
 
 ### What a timeout hides
 
-A 200 ms timeout on the lookup looks safe. Under load it means each request waits 200 ms before falling back, and your worker pool fills with waiting requests. The flag service is slow, so your service is slow, so your callers retry.
+How long does your lookup wait before it gives up? In our drill the timeout was 200 ms, and each request waited all of it before falling back. A flag lookup that waits on the network turns the flag service's outage into yours.
 
 ### Evaluate locally
 
@@ -71,8 +71,9 @@ Read the [local-evaluation quickstart](/docs/local-eval) and run the drill again
 
 | Claim | Source | Used in section |
 |---|---|---|
-| "if `client.Bool(ctx, "new-checkout")` makes an HTTP call, every request that reads a flag now depends on that call" | docs page /docs/remote-eval | The failure nobody drills |
-| "A 200 ms timeout on the lookup looks safe. Under load it means each request waits 200 ms before falling back" | research entry R-88 (the drill ran with a 200 ms timeout) | What a timeout hides |
+| "If `client.Bool(ctx, "new-checkout")` makes an HTTP call, every request that reads a flag now depends on that call" | docs page /docs/remote-eval | The failure nobody drills |
+| "In our drill the timeout was 200 ms, and each request waited all of it before falling back." | research entry R-88 (staging drill) | What a timeout hides |
+| "A flag lookup that waits on the network turns the flag service's outage into yours." (thesis) | follows from /docs/remote-eval and R-88 | What a timeout hides |
 | "Brackenly's Go library downloads the ruleset and evaluates flags in process." | docs page /docs/local-eval, proofPoints entry PP-7 | Evaluate locally |
 | "A lookup reads memory. The network is used only to refresh the ruleset." | docs page /docs/local-eval | Evaluate locally |
 | "the client keeps serving the last ruleset it has, and loads `flags.snapshot.json` when it starts with no network" | docs page /docs/local-eval | Evaluate locally |

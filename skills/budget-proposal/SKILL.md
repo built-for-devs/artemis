@@ -32,12 +32,12 @@ A budget proposal asks for a number and shows what the last number bought. Every
 Load `references/method.md` for the line format, the funding tiers and the scenario rule.
 
 1. **Read what the period bought.** From the budget report and the register: spend per category and per vendor, and for each, the measure it served and that measure's reading at the start and the end of the period. Where the register cannot connect a vendor to a measure, say "no measure linked".
-2. **Judge each line on evidence.** For each current line, one of: **grow** (the measure moved outside its usual range in the right direction, or an experiment supports it), **hold** (steady, no evidence either way), **cut** (the measure did not move across two periods, or the vendor duplicates another). "Moved" uses the usual-range rule from `weekly-report`; a move inside range is not evidence.
+2. **Judge each line on evidence.** For each current line, one of: **grow** (the measure moved outside its usual range in the right direction, or an experiment supports it), **hold** (steady, no evidence either way), **cut** (the measure did not move across two periods, or the vendor duplicates another), **new** (nothing was spent on it last period). Every line of the proposal carries exactly one of these four words, never another label such as "no Q1 line". "Moved" uses the usual-range rule from `weekly-report`; a move inside range is not evidence.
 3. **List new asks.** Each new line carries the strategy bet it serves, what it costs, what is expected to change, and why the expectation is reasonable (a learning, an experiment, a benchmark the person supplied). An ask with no such reason is listed as "untested" and priced as a trial with an exit point, in measure terms.
 4. **Build tiers.** Tier 1 is the lines that keep the plan's measures where they are (holds and the contracts that cannot be cut). Tier 2 adds the grow lines. Tier 3 adds the new asks. Show the cumulative total at each tier. If the approver gave a cap, mark where it falls.
 5. **Write the cost of not funding.** For each tier above 1, name the measure that stays flat or the bet that stops, and what the strategy says about it. No forecast numbers unless an experiment or benchmark in Quiver supports them; otherwise "effect not estimated".
 6. **Add renewals.** Contracts renewing in the period, from the register, with notice-by dates. A renewal that is not proposed for renewal says so.
-7. **Write, score, save.** Write what the last period bought first, then the ask. Fill `references/budget-proposal-template.md`, score against the rubric, save as an artifact.
+7. **Write, score, save.** Section 1 opens with one sentence on what the last period bought, before the request, the tier table and the cap; section 2 holds the detail. Fill `references/budget-proposal-template.md`, score against the rubric, save as an artifact.
 8. **Raise the decision.** One `yes_no`.
 
 ## Output

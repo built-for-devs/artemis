@@ -4,16 +4,20 @@
 
 | Format | Shape | Length |
 |---|---|---|
-| `blog_post` | Problem as the reader meets it, why the usual fix fails, the approach with one worked example, where the product fits, the next step | 900 to 1,600 words |
+| `blog_post` | Problem as the reader meets it, why the usual fix fails, the approach with one worked example, where the product fits, the next step | 250 to 1,600 words, set by the evidence |
 | `doc` | Task title, prerequisites, numbered steps each with one expected result, troubleshooting table, next step | 400 to 1,200 words |
 | `social_thread` | Claim in post 1, one supporting point per post, one concrete example, one link in the last post | 5 to 9 posts, 40 to 70 words each |
 | `video_script` | Hook sentence, the problem on screen, the demonstration in steps with what to say and what to show, the close with one next step | 300 to 700 spoken words |
 
 A post for the `Onboarding Setup` or `First Value` stage carries commands and a result the reader can check. A post for `Discovery` carries an argument and one example. Match the stage the pillar names.
 
+The evidence sets the length. Count the sourced facts before drafting: six facts make a post of about 300 words, and twenty make one of about 1,200. Never write a sentence to reach a length.
+
 ## The claim-checking pass
 
-For each sentence that contains a number, a name, a date, a comparison or a verb of effect ("reduces", "prevents"):
+First read the body one sentence at a time. Each sentence is a row in the evidence table, a question to the reader, or an instruction to the reader. Cut every other sentence.
+
+Then, for each sentence that contains a number, a name, a date, a comparison or a verb of effect ("reduces", "prevents"):
 
 1. Find the source: a `proofPoints` entry, a research entry id, a quote id, a supplied document, a public URL.
 2. If the source supports a weaker claim than the sentence makes, rewrite the sentence to the weaker claim.

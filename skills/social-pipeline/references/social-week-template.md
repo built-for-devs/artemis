@@ -15,10 +15,10 @@ The skeleton every run of `artemis:social-pipeline` fills. Each section has four
 - **Length:** 80 to 200 words plus the table.
 - **Structure:** one line stating the count of announce and promoting posts against the mix rule, then a table:
 
-  | Post id | Day and time | Platform | Type | Angle | Source | Hypothesis tested |
-  |---|---|---|---|---|---|---|
+  | Post id | Day and time | Slot basis | Platform | Type | Angle | Source | Hypothesis tested |
+  |---|---|---|---|---|---|---|---|
 
-- **Voice notes:** the Source column holds a link or a Quiver id, never "team idea". "Hypothesis tested" says "none" when none.
+- **Voice notes:** the Source column holds a link or a Quiver id, never "team idea". Slot basis is filled on every row: the metric that picked the slot, or "proposed, no history". "Hypothesis tested" says "none" when none.
 
 ## 2. Drafts
 

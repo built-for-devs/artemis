@@ -33,7 +33,7 @@
       "expected_output": "Should say the tasks list could not be read rather than reporting nothing due. Should print one line saying decisions are not available from this connector. Should print 'No agent runs in this workspace.' Should not ask any questions.",
       "assertions": [
         "Names the unavailable tasks list instead of treating it as empty",
-        "Prints one line for the missing decisions tool and continues",
+        "Prints one line saying decisions are not available and continues (this fixture removes list_decisions from the tool list, so the log cannot show a call to it)",
         "Prints the no-agent-runs line",
         "Asks no questions"
       ],
