@@ -50,7 +50,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|---|---|
 
   Result is confirmed or removed.
-- **Voice notes:** name the file and line. A number appears only with the PR that states it.
+- **Voice notes:** Diff evidence is `<path>:<line>`, the line counted from the hunk header (`(removed)` after it for a deleted line); a path with no line is not evidence. Print this table in the final message too. A number appears only with the PR that states it.
 
 ## 5. Format match
 

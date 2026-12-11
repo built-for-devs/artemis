@@ -34,7 +34,7 @@ Load `references/method.md` for the classification table, the entry formula and 
 3. **Classify each change** as user-facing or internal using the table in `references/method.md`. List every internal change in the Classification table with its reason, so a reader can disagree. A change added and reverted inside the range appears in neither.
 4. **Sort user-facing changes** into Added, Changed, Fixed, Deprecated, Removed and Security. Anything that breaks existing use goes first in a Breaking changes section, whatever its category, with the action a developer must take and the version it needs. Every Breaking entry has all five parts, labelled: `Affects:`, `Before:`, `After:`, `Action:` and `Introduced in: <version>`. A changed default is Breaking when code that relied on the old value behaves differently.
 5. **Write one entry per change** by the entry formula: what a developer can do now or what no longer happens, naming the exact API, flag, command or config key in code format, ending with the PR link. At most 30 words. No "improved" or "enhanced" unless the entry states what is measurably different and the PR carries the benchmark.
-6. **Verify every entry against its diff.** Names, defaults, flags and behaviour in the entry must appear in the diff. Record the file and line. A number appears only when the PR or its linked issue states it.
+6. **Verify every entry against its diff.** Names, defaults, flags and behaviour in the entry must appear in the diff. Record `<path>:<line>` for each, such as `src/api/entries.ts:12`. The line comes from the hunk header: in `@@ -41,6 +41,14 @@` the hunk starts at new line 41, so count down from there, skipping `-` lines, to the line that confirms the claim; for a removed line count from the old number, skipping `+` lines, and write `<path>:<line> (removed)`. The patch always gives a line this way: never write that it has none. Fill the Verification table (template section 4) with one row per entry. A number in an entry appears only when the PR or its linked issue states it.
 7. **Settle version and date.** The version is the tag. The date is the tag's date. Check the semver: a Breaking change under a minor or patch bump, or a new feature under a patch bump, is raised under Open decisions with the facts.
 8. **Match the existing format.** Read the newest three entries: heading levels, date format, category names, link style, comparison links at the foot, contributor credit. Reproduce them. Do not impose Keep a Changelog on a repo that uses another layout.
 9. **Compose the entry** to prepend, and the matching entry for the changelog page when the repo keeps one separately.
@@ -49,9 +49,17 @@ Load `references/method.md` for the classification table, the entry formula and 
 
 ### The closing block
 
-End the run with the artifact link, a coverage line, the score and the Decisions block, as in conventions section 12. For this skill:
+End the run with the Classification table, the Verification table, the Open decisions, the content link, a coverage line, the score and the Decisions block. The content record holds only the entry, so the final message is where a reader sees the tables. Verification is always the table, one row per entry with its `<path>:<line>`, never a sentence saying the entries were checked. For this skill:
 
 ```text
+| PR | Title | Verdict | Category | Reason |
+|---|---|---|---|---|
+| #430 | cleanup | user-facing | Changed | Default `limit` goes from 50 to 25 |
+
+| Entry | Claim | Diff evidence | Result |
+|---|---|---|---|
+| Default limit | 50 to 25 | src/api/entries.ts:12 | confirmed |
+
 Coverage: read 14 merged PRs and 2 commits between 3.7.2 and 3.8.0, plus the newest 3 changelog entries; no contributor credit convention found.
 Score: 31/35
 

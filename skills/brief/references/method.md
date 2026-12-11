@@ -35,11 +35,11 @@ Print `headline` and `line` verbatim. Print a `noted` entry only when its `range
 
 | Section | Cap | Over the cap |
 |---|---|---|
-| Due | 4 lines | "and <n> more in Quiver" with the Tasks link |
-| Pending decisions | 4 lines | "and <n> more; run /artemis:decisions to see all" |
-| In review | 4 lines | "and <n> more in Quiver" |
-| Context proposals | 4 lines | "and <n> more in Quiver" |
-| Last agent runs | 4 jobs, failed first | "and <n> more in Quiver" |
+| Due | 3 lines | "and <n> more in Quiver" |
+| Pending decisions | 3 lines | "and <n> more in Quiver" |
+| In review | 3 lines | "and <n> more in Quiver" |
+| Context proposals | 3 lines | "and <n> more in Quiver" |
+| Last agent runs | 3 jobs, failed first | "and <n> more in Quiver" |
 
 ## Applying memory
 

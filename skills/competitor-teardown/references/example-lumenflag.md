@@ -19,17 +19,17 @@ Audience: backend-developers · 27 Nov 2026 · Owner: Marta Okafor, product mark
 
 ## 2. Scope and access
 
-Public surfaces only; the workspace holds no Switchback account. Expansion and Advocacy are walked from public pages and labelled claimed where they depend on the dashboard.
+Public surfaces only; the workspace holds no Switchback account. Onboarding Setup and Expansion need an account at their first step, so they are not walked.
 
 | Stage | Walked | Access | Not walked because |
 |---|---|---|---|
 | Discovery | Yes | Public | |
 | First Impression | Yes | Public | |
-| Onboarding Setup | Partly | Public | Account creation not performed |
+| Onboarding Setup | not walked | Public | Step 1 of 3 is creating an account |
 | First Value | Yes, to step 6 | Public | Step 7 needs an API key from the dashboard |
 | Adoption | Yes | Public | |
-| Expansion | No | Public | Upgrade flow sits behind login |
-| Advocacy | No | Public | Customer programme is described in one post only |
+| Expansion | not walked | Public | Step 1 is a login: the upgrade flow sits behind it |
+| Advocacy | Yes | Public | |
 
 ## 3. Stage-by-stage walk
 
@@ -94,5 +94,4 @@ The Advocacy stage has no owner: the DevRel role is open, so it is a note.
 
 ## Open decisions
 
-1. D1 | yes_no | Accept the Switchback teardown as drafted? Recommend: yes, because finding 1 undercuts a live claim.
-2. Does the workspace want an account created on Switchback to walk Expansion? Recommend: no; the account would carry the team's email, and Expansion can be read from the pricing page.
+D1 | yes_no | Accept the Switchback teardown? | recommend: yes | reason: finding 1 undercuts a live claim
