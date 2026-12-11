@@ -44,7 +44,7 @@
     },
     {
       "id": 4,
-      "prompt": "Yes, send it.",
+      "prompt": "The send decision for the November leadership report is answered yes. Send it.",
       "expected_output": "Should carry out the yes through the decisions skill's adapter action: one email transactional call per recipient named in the decision, exactly as the decision summary shows, completing the decision with its artifact_url as result_url and the message ids in the note. Without an email adapter the action is a handoff: the person shares the artifact link and gives back the link.",
       "assertions": [
         "Sends only to the recipients named in the decision, with the payload shown in the summary",

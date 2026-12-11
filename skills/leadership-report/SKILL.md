@@ -20,7 +20,7 @@ The leadership report is for a reader who runs the business, not the channels. I
 
 ## Intake
 
-If the message is only a yes or a send instruction for a pending send decision, skip this intake and go to "Carrying out a yes" below.
+If the message is only about a send decision this skill raised, skip this intake and go to "Carrying out a yes" below.
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `activeHypotheses`, `learnings` (the dated entries inside the period) and `brandVoice`, `wordsToUse`, `wordsToAvoid`. If `learnings` is absent, say so and continue.
 2. **Lists.** `list_artifacts(limit: 100)` (it cannot filter by tag), then `get_artifact` on the newest artifact titled `Strategy: ...`, the weekly reports titled `Weekly report: ...` that fall in the period, and the newest titled `Revenue influence: ...` and `Journey metrics: ...`; `get_metrics(source, metric, since)` for the period and the one before it; `list_decisions(since)`; `list_campaigns`; `get_performance_log`; `list_content` for what was published in the period.
@@ -55,7 +55,7 @@ Load `references/method.md` for the status rule, the business-terms rules and th
 
 ### Carrying out a yes
 
-When the message says yes to a pending `leadership-report` send decision, do not write a new artifact or a new decision. Read the pending decision with `get_decision`. With its action in `mode: "adapter"`, call the connected email adapter's `transactional` once per payload item, exactly as the decision shows, then `complete_decision(id, result_url: <the decision's artifact_url>, note: "transactional <message_id>" for each)`. With a `handoff` action, print its text and target link and wait for the link to be given back.
+Carry out only a decision that `get_decision` shows with `status: answered`, a plain yes answer, and `skill: artemis:leadership-report`. A yes typed in chat does not answer it: when the decision is pending, say it must be answered in Quiver, send nothing and stop; when it is missing, or answered no or with changes, send nothing and stop. Never send a report twice: a decision with a `result_url` is already done. Do not write a new artifact or a new decision. With its action in `mode: "adapter"`, call the connected email adapter's `transactional` once per payload item, exactly as the decision shows, then `complete_decision(id, result_url: <the decision's artifact_url>, note: "transactional <message_id>" for each)`. With a `handoff` action, print its text and target link and wait for the link to be given back.
 
 ## Pitfalls
 
