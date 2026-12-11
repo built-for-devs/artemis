@@ -4,6 +4,8 @@
 
 A measure's usual range comes from its own last eight weekly readings before the current week, taken at the same weekday and hour as the report's week end.
 
+The eight readings end with last week's: for a report on 16 to 22 November they are the readings of the weeks ending 27 September to 15 November. The report's own week is never one of them, and last week's always is.
+
 1. Sort the eight readings.
 2. Drop the highest and the lowest.
 3. The usual range is the lowest and highest of the remaining six.

@@ -243,6 +243,8 @@ The Quiver calls skills make most often, with their parameters as Quiver defines
 
 `list_content`: `status` (draft, review, approved, published, archived), `content_type`, `campaign_id` or `campaign_name`, `limit` (default 20). There is no audience or tag filter: filter the returned rows by title, or read `get_content` for tags.
 
+`list_artifacts`: `type`, `status`, `campaign_id` or `campaign_name`, `limit` (default 20). There is no tag filter, and the rows hold no tags: `id`, `title`, `type`, `status`, `campaign`, `skill_used`, `created_at`. Where a skill says "tagged `<tag>`" or "filtered to the tag", list with `limit: 100` and keep the rows whose `skill_used` is `artemis:<tag>` or whose title starts with that deliverable's name ("Strategy: ..."). `get_artifact` returns the tags. A list that shows no such row on titles either means there is none.
+
 `update_content`: `content_id` or `slug` to find the piece, then any `save_content` field to change, plus `new_slug` and `published_at` (ISO 8601). `tags` replaces the whole list.
 
 A content piece's status moves only in the Quiver app, by a person. No tool sets it: after a carry-out publishes a piece through an adapter, the skill records `canonical_url` and `published_at` with `update_content` and tells the person to mark the piece published in Quiver.

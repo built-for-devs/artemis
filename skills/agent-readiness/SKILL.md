@@ -31,7 +31,7 @@ Load `references/method.md` for how each check is run, what passes, and the evid
 
 1. **Magister first.** When the `magister` adapter is connected, read its latest AEO audit (`/v1/audits/aeo`) and map its checks to the twenty below; run only the checks it does not cover.
 2. **Fetch as the crawlers do.** Use the `browser` adapter twice per key page: once as a plain HTTP fetch with no JavaScript (what most AI crawlers see), once rendered. Without the browser adapter, stop: "This audit needs browser (Browserbase or Playwright local). Connect one and run again."
-3. **Run the twenty checks.** The first line of the final message is `Using: site <domain>, audience <slug>.`, with the site taken from `get_aeo_history` or the person's request. Each one is pass, fail, not applicable, or not run, and every result carries evidence as one line per check in the form `<URL> | <status> | <line matched or missing>`, naming the key URLs fetched and the status each returned in that line (for checks 5, 11, 12, 15 and 17 too).
+3. **Run the twenty checks.** The first line of the final message is `Using: site <domain>, audience <slug>.`, with the site taken from `get_aeo_history` or the person's request. Each one is pass, fail, not applicable, or not run, and every result carries evidence as one line per check in the form `<URL> | <status> | <line matched or missing>`, naming the key URLs fetched and the status each returned in that line (for checks 5, 11, 12, 15 and 17 too). A path alone ("/product names a log") is not evidence: write the full URL and its status. The saved artifact carries the same lines as the recorded audit, check 1's eight crawler lines included; never fold them into one row.
 
    | # | Check |
    |---|---|

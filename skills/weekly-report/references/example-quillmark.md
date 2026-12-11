@@ -27,6 +27,14 @@ Search clicks over 28 days were 612, above their usual range of 430 to 500.
 
 Measures come from the Strategy artifact "Strategy: Quillmark, Q4 2026-09-30".
 
+Readings behind the ranges:
+
+| Measure | Eight weekly readings before this week, oldest first (first date to last date) | Usual range |
+|---|---|---|
+| Search clicks, 28d | (410), 430, 445, 450, 470, 485, 500, (520) | 430 to 500 |
+| Sessions, 28d | 2,900, (2,840), 3,010, 3,120, 3,300, (3,360), 3,240, 3,185 | 2,900 to 3,300 |
+| Signups, 28d | (184), 190, 198, 205, 225, (231), 216, 209 | 190 to 225 |
+
 ## 3. AI visibility
 
 | Set | Run date | Score | Change vs previous run | Change vs four weeks back | Named in | Engines | Top gap |
