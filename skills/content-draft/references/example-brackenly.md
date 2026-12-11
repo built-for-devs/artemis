@@ -35,7 +35,7 @@ Overlap check: "Flag evaluation latency" (published 2 Oct) covers speed, not fai
 
 ### The failure nobody drills
 
-Most teams test what happens when a database goes down. Few test what happens when the flag service goes down, because flags feel like configuration. They are not: if `client.Bool(ctx, "new-checkout")` makes an HTTP call, every request that reads a flag now depends on that call.
+When did you last test what happens if the flag service goes down? Flags feel like configuration. They are not: if `client.Bool(ctx, "new-checkout")` makes an HTTP call, every request that reads a flag now depends on that call.
 
 ### What a timeout hides
 
@@ -71,9 +71,12 @@ Read the [local-evaluation quickstart](/docs/local-eval) and run the drill again
 
 | Claim | Source | Used in section |
 |---|---|---|
-| Library evaluates flags in process and refreshes the ruleset | docs page /docs/local-eval, proofPoints entry PP-7 | Evaluate locally |
-| Snapshot file loads when no network | docs page /docs/local-eval | Evaluate locally |
-| p99 41 ms to 1.9 s with remote lookups; within 3 ms with local | research entry R-88 (staging drill, run by Dev Okafor) | The drill |
+| "if `client.Bool(ctx, "new-checkout")` makes an HTTP call, every request that reads a flag now depends on that call" | docs page /docs/remote-eval | The failure nobody drills |
+| "A 200 ms timeout on the lookup looks safe. Under load it means each request waits 200 ms before falling back" | research entry R-88 (the drill ran with a 200 ms timeout) | What a timeout hides |
+| "Brackenly's Go library downloads the ruleset and evaluates flags in process." | docs page /docs/local-eval, proofPoints entry PP-7 | Evaluate locally |
+| "A lookup reads memory. The network is used only to refresh the ruleset." | docs page /docs/local-eval | Evaluate locally |
+| "the client keeps serving the last ruleset it has, and loads `flags.snapshot.json` when it starts with no network" | docs page /docs/local-eval | Evaluate locally |
+| "we blocked the flag endpoint for ten minutes. With remote lookups p99 went from 41 ms to 1.9 s. With local evaluation p99 stayed within 3 ms of baseline." | research entry R-88 (staging drill, run by Dev Okafor) | The drill |
 | "Flag evaluation latency" covers speed | content/brk-0377 | Brief |
 
 ## 4. Gaps

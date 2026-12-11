@@ -65,7 +65,7 @@ Load `references/method.md` for the scoring table, the option frames and a worke
   1. Calls `get_context`, then `propose_context_update` with the complete proposed `positioningStatement` (and `productCategory` and `coreProblem` when the chosen option changes them), a rationale citing the research entry ids and the memo link. "Keep current" files no proposal.
   2. Proposes additions to `objections` and `switchingDynamics` when the research behind the memo shows entries context lacks, never repeating existing items.
   3. Calls `create_task` once per claim in the "needs proof" table, with the owner and a concrete evidence request.
-  4. Calls `complete_decision(id, result_url)` with the `url` the proposal returned, or the memo's own artifact `url` when it returned none. Never without a `result_url`, and never an address you wrote yourself.
+  4. Calls `complete_decision(id, result_url)` where `result_url` is the memo's own artifact `url`: the proposal returns a log id and no link. Never without a `result_url`, and never an address you wrote yourself.
 
 ## Pitfalls
 

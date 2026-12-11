@@ -48,7 +48,7 @@ Load `references/method.md` for the value-ladder worked example, the pillar test
 - **Context proposal.** Prepared in section 10 of the artifact and filed only after the decision is answered yes: `get_context`, then `propose_context_update` with the complete proposed `messagingPillars` and `keyDifferentiators`, and the additions to `wordsToUse` and `wordsToAvoid`, each with a rationale citing the research entry ids and the artifact link. Never `apply_context_update`.
 - **Score.** Against the rubric, routed by conventions section 6.
 - **Final message.** Its literal first line is `Using: audience <slug>, positioning "<the positioningStatement's first 10 words>...", from context.` Then the score, the claims marked needs proof, any assumptions, and the decision. Positioning and audience never appear in the assumptions list instead.
-- **Ends with.** One `yes_no` decision: "Propose this messaging for <audience> to context, and use it as the source for site copy and launch work?", with the score, the biggest reason and the evidence link. `action: { "skill": "messaging-doc", "params": { "step": "propose", "artifact_id": <id> } }`. On a yes, the `decisions` skill or the agent runs the context proposal and calls `complete_decision(id, result_url)` with the proposal link.
+- **Ends with.** One `yes_no` decision: "Propose this messaging for <audience> to context, and use it as the source for site copy and launch work?", with the score, the biggest reason and the evidence link. `action: { "skill": "messaging-doc", "params": { "step": "propose", "artifact_id": <id> } }`. On a yes, the `decisions` skill or the agent runs the context proposal and calls `complete_decision(id, result_url)` with the artifact's link.
 
 ## Pitfalls
 

@@ -52,7 +52,7 @@ Load `references/method.md` for the evidence grades, the split and merge tests a
 - **Context proposal.** After a yes: `get_context`, then `propose_context_update` on `audiences` with the complete map (the new or revised entry plus every other entry unchanged), or on `icpDefinition` when the workspace has no map, with a rationale citing the research entry ids and the artifact link. Never `apply_context_update`.
 - **Field diff.** Section 1 lists a row only for a field that changes, with its Current, Proposed, Evidence and Grade. An unchanged field gets no row, not even one that says "No change". The complete map in section 9 still carries every entry.
 - **Score.** Against the rubric, routed by conventions section 6.
-- **Ends with.** One `yes_no` decision: "Propose the `<slug>` audience block to context as drafted?", with the score, the biggest reason and the strongest research link. `action: { "skill": "audiences", "params": { "step": "propose", "artifact_id": <id> } }`. On a yes, run the proposal and the tasks, then `complete_decision(id, result_url)` with the proposal link.
+- **Ends with.** One `yes_no` decision: "Propose the `<slug>` audience block to context as drafted?", with the score, the biggest reason and the strongest research link. `action: { "skill": "audiences", "params": { "step": "propose", "artifact_id": <id> } }`. On a yes, run the proposal and the tasks, then `complete_decision(id, result_url)` with the artifact's link.
 
 ## When the person answers yes
 
@@ -60,9 +60,9 @@ A message that says yes to proposing an audience is the answer to the decision t
 
 1. `list_decisions(status: "answered")`. Take the one whose `skill` is `artemis:audiences` and whose `action.params.step` is `propose`, and whose question names the audience in the message. Its `answer.choice` must be `yes`. When none matches, say so and stop.
 2. `get_artifact(id)` with its `action.params.artifact_id`. Read section 9 (the block) and section 8 (the claims to validate).
-3. `get_context`, then `propose_context_update` on `audiences` with the complete map: the block from section 9 plus every other entry copied unchanged. The rationale cites the research entry ids from section 2 and the artifact link.
+3. `get_context`, then `propose_context_update` on `audiences` with `op: "correct"`, `what_is_wrong` (a correction needs it: "The map has no `platform-security` entry.") and `value` the complete map: the block from section 9 plus every other entry copied unchanged. Never `op: "add"` with the new entry alone. The rationale cites the research entry ids from section 2 and the artifact link.
 4. `create_task` for each row of section 8, dated and concrete.
-5. `complete_decision(id, result_url)` with the `url` the proposal returned. When it returned none, use the artifact `url` that `get_artifact` or the decision gave. Never write a Quiver address yourself, such as the Context page's. Never `apply_context_update`.
+5. `complete_decision(id, result_url)` where `result_url` is the decision's own `artifact_url` from step 1. The proposal returns a log id and no link, and an address you put together yourself, such as the Context page's, is never a `result_url`. Never `apply_context_update`.
 
 ## Final message
 
