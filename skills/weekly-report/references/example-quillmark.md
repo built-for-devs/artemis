@@ -23,7 +23,7 @@ Search clicks over 28 days were 612, above their usual range of 430 to 500.
 | Search clicks, 28d | `search_clicks_28d` | 612 | 520 | +92 (+18%) | 430 to 500 | outside usual | search-console |
 | Sessions, 28d | `sessions_28d` | 3,140 | 3,185 | -45 (-1%) | 2,900 to 3,300 | usual | analytics |
 | Signups, 28d | `signups_28d` | 214 | 209 | +5 (+2%) | 190 to 225 | usual | analytics |
-| Open pipeline, USD | `pipeline_open` | not available | not available | not available | not established | not established | crm (not connected) |
+| Open pipeline, USD | `pipeline_open` | not available this week (crm not connected); last recorded $41,200 on 2026-10-18 | - | - | - | not established | crm |
 
 Measures come from the Strategy artifact "Strategy: Quillmark, Q4 2026-09-30".
 

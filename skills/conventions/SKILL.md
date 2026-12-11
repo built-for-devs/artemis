@@ -135,7 +135,7 @@ Rules:
 
 ### Decision actions
 
-`action.skill` names the skill that carries out a yes; `action.params` is what that skill's carry-out step takes. A skill that names itself documents its carry-out modes (for example `newsletter` with `mode: "push"` or `"send"`, `social-pipeline` with `mode: "schedule"`) in its own Output section.
+`action.skill` names the skill that carries out a yes; `action.params` is what that skill's carry-out step takes. A skill that names itself documents its carry-out modes (for example `mode: "push"`, `"send"` or `"schedule"`) in its own Output section.
 
 `action.skill: "decisions"` is reserved for three actions no other skill owns:
 
@@ -210,7 +210,7 @@ A skill that runs on a schedule ships `schedule.md`: the prompt for a Claude sch
 - **Cadence.** Hourly, daily, weekly or weekdays. Never more often than hourly. Pick the slowest cadence that still catches what the skill watches for.
 - **Idempotent.** A run that fires twice does the work once. Use Quiver's own keys rather than local state files: `last_seen(source)` and `mark_seen(source, keys)` for what was already handled, `update_artifact` on the same-day artifact instead of a second one, and the `idempotency_key` on every decision (section 13).
 - **Small.** Each MCP call finishes under 300 seconds and each result stays under 150,000 characters. A run that would cross either splits by set, audience or source, one per run or one per call, or hands the heavy part to a connector such as Treg.
-- **A way to stop.** A run that fails names the failing step in its finding, so `os-health` can flag a job that keeps failing. The person stops a schedule by pausing or deleting the scheduled task; say how in the recipe.
+- **A way to stop.** A run that fails names the failing step in its finding, so a job that keeps failing can be flagged. The person stops a schedule by pausing or deleting the scheduled task; say how in the recipe.
 - **Checked once by hand.** Run the recipe's prompt once by hand before relying on the schedule, then once more: the second run updates or says nothing new, never duplicates.
 
 ## 12. Output shape
@@ -231,7 +231,7 @@ The Quiver calls skills make most often, with their parameters as Quiver defines
     { "field": "customerLanguage", "op": "add", "items": ["\"my webhooks fail silently\""], "rationale": "Said in 4 of 6 interviews, research entries r_12, r_15, r_19, r_22" },
     { "field": "positioningStatement", "op": "correct", "value": "Webhook delivery you can see.", "what_is_wrong": "Names a feature, not the job", "rationale": "Positioning memo pick, decision d_41" }
   ],
-  "source_note": "artemis:positioning-memo, decision d_41"
+  "source_note": "artemis:<skill>, decision d_41"
 }
 ```
 
@@ -285,7 +285,7 @@ feedback; status: new; ticket: none; theme: webhook-retries
 
 `spend`: `{ "period": "today" | "7d" | "30d" | "month" }`, in USD, total and by job.
 
-`list_runs`: `{ "job": "weekly-report", "status": "failed", "limit": 10 }`, each row with its `summary` (the finding record). `list_jobs`: `{}`, each job with `paused`, `paused_reason` and its last run's finding.
+`list_runs`: `{ "job": "<job name>", "status": "failed", "limit": 10 }`, each row with its `summary` (the finding record). `list_jobs`: `{}`, each job with `paused`, `paused_reason` and its last run's finding.
 
 `get_integrations`: `{ "category": "crm" }` returns `{ "category": "crm", "configured": true, "tool": "attio", "fields": { } }`: the tool and the field mapping onboarding saved. Every value in `fields` is a string. Onboarding also stores the person's settings there: `crm` `fields.auto_sync` (`"true"` lets routine CRM syncs write without a decision), `treg` `fields.cap_usd_per_run`, `ai-visibility` `fields.cap_usd_per_run` and `enrichment` `fields.cap_usd_per_run` (USD, e.g. `"2.00"`). `set_integrations` is for the person in onboarding only.
 

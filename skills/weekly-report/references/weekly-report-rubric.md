@@ -21,7 +21,7 @@ Score each dimension 0 to 5 from the deliverable alone (the artifact and the fin
 - 0 = no scorecard, or numbers with no source
 - 2 = some measures missing, no ranges
 - 4 = all measures present, one without a range check or a source
-- 5 = all measures present, each with range check, source and units; missing readings marked "not available" with the source that would supply them
+- 5 = all measures present, each with range check, source and units; missing readings marked `not available this week` with the source that would supply them
 
 **Maps to:** Cross-cutting.
 

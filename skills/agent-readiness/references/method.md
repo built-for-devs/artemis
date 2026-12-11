@@ -1,6 +1,6 @@
 # Method detail
 
-How each of the twenty checks is run, what passes, and the evidence it records. Every check records at least: the URL fetched, the HTTP status, and the line matched or the thing missing. "Plain fetch" means an HTTP GET with no JavaScript, sent with a crawler user agent; "rendered" means the browser adapter's rendered DOM.
+How each of the twenty checks is run, what passes, and the evidence it records. Every check records one line per page it used, `<full URL> | <HTTP status> | <line matched or missing>`, separated by `; `; the "Evidence" notes below say what goes in the third part. "Plain fetch" means an HTTP GET with no JavaScript, sent with a crawler user agent; "rendered" means the browser adapter's rendered DOM.
 
 ## Results
 
@@ -55,22 +55,22 @@ Pages two or more path segments deep among the key pages and the sampled sitemap
 One model call per key page with the first 50 words of the main content from the plain fetch and two questions: does it say what this is, and does it say who it is for. Evidence: the 50 words quoted and the answer to each question. Pass when every key page answers both.
 
 ### 12. FAQ coverage
-Needs `aiVisibility.sets`; without it the check is not run. For each `problem_aware` prompt, search the site's pages (sitemap text from 4) for a page that answers it, then one model call per candidate page to confirm the page answers the prompt in words that match the prompt's terms. Pass when every problem-aware prompt has a page. Evidence: the prompts with no page.
+Needs `aiVisibility.sets`; without it the check is not run. For each `problem_aware` prompt, search the site's pages (sitemap text from 4) for a page that answers it, then one model call per candidate page to confirm the page answers the prompt in words that match the prompt's terms. Pass when every problem-aware prompt has a page. Evidence: one line per prompt, `<full URL of the page> | <status> | answers "<prompt>": <line quoted>`, or `<sitemap URL> | <status> | no page answers "<prompt>"`.
 
 ### 13. Comparison pages
-For each competitor in `list_competitors`, a page whose URL or title contains the competitor's name with "vs", "versus", "alternative" or "compare". Evidence: the URL found per competitor or "none".
+For each competitor in `list_competitors`, a page whose URL or title contains the competitor's name with "vs", "versus", "alternative" or "compare". Evidence: one line per competitor, `<full URL> | <status> | <title>`, or `<sitemap URL> | <status> | no page names <competitor>`.
 
 ### 14. Pricing without JavaScript
 Plain fetch the pricing page. Pass when the raw HTML contains a `<table>`, `<ul>` or `<ol>` holding at least one plan name and one number with a currency or "free". Not applicable when the site has no public pricing ("contact sales" only). Evidence: the matched plan line.
 
 ### 15. Main content without JavaScript
-For each key page, compare the plain fetch's visible text with the rendered text. Pass when the plain fetch contains the H1 and at least 80 percent of the rendered main-content words. Evidence: the ratio per page and the pages below it.
+For each key page, compare the plain fetch's visible text with the rendered text. Pass when the plain fetch contains the H1 and at least 80 percent of the rendered main-content words. Evidence: one line per page, `<full URL> | <status> | H1 present, <n>% of rendered words in the plain fetch`. The check needs both reads: when either the plain fetch or the rendered page could not be read, it is not run, and the evidence names the missing half and why. Never pass it on one half.
 
 ### 16. Core Web Vitals
-Home page plus the top three landing pages, measured in the browser adapter on a mobile profile. Thresholds: LCP at or under 2.5 s, CLS at or under 0.1, and INP at or under 200 ms. A lab run cannot measure INP, so Total Blocking Time at or under 200 ms stands in for it and the evidence says "lab, TBT for INP". Evidence: the three numbers per page. When the browser adapter returns no timings (its operations are open, read, screenshot and act), the check is not run: pass is null, and the evidence line says `none | not fetched | no timing operation in the connected browser adapter; a Lighthouse or PageSpeed run would unlock it`.
+Home page plus the top three landing pages, measured in the browser adapter on a mobile profile. Thresholds: LCP at or under 2.5 s, CLS at or under 0.1, and INP at or under 200 ms. A lab run cannot measure INP, so Total Blocking Time at or under 200 ms stands in for it and the evidence says "lab, TBT for INP". Evidence: the three numbers per page. When the browser adapter returns no timings (its operations are open, read, screenshot and act), the check is not run, and the evidence line says `none | not fetched | no timing operation in the connected browser adapter; a Lighthouse or PageSpeed run would unlock it`.
 
 ### 17. Headings outline
-One model call per key page with the heading list. Pass when there is exactly one H1 and the H2s read as questions or claims rather than labels ("Features", "More"). Evidence: the heading list for failing pages.
+One model call per key page with the heading list. Pass when there is exactly one H1 and the H2s read as questions or claims rather than labels ("Features", "More"). Evidence: one line per page, `<full URL> | <status> | H1: <text>; H2: <texts>`.
 
 ### 18. Author pages
 Not applicable when no blog post carries a named byline. Pass when every named author links to an author page with a bio and `sameAs` links (in a `Person` node or as profile links). Evidence: authors without a page.
@@ -87,7 +87,7 @@ Not applicable when the product has no API (context or the person says so). Othe
 |---|---|
 | 1 | a `robots.txt` diff against the file in the repo |
 | 2 | a complete `llms.txt` with every key page and a one-line description each |
-| 3 | `llms-full.txt` content, or the build change that emits `.md` versions |
+| 3 | `llms-full.txt` written out: each key page's title, URL and the text fetched from it; or, when the repo shows a build that can emit `.md` versions, that change |
 | 4, 5, 19 | the sitemap, canonical or navigation change, as a diff |
 | 6 to 10 | a JSON-LD block with the site's real values, and the template file it goes in |
 | 11 | a rewritten first paragraph in `brandVoice`, claims only from `proofPoints` |
@@ -120,13 +120,13 @@ Example Organization block:
 
 ## Recording
 
-`record_aeo_audit(site, checks[])`, one entry per check:
+`record_aeo_audit(site, checks[])`, one entry per check that applied and ran:
 
 ```json
-{ "number": 2, "name": "llms.txt present and lists key pages", "pass": false, "evidence": "GET https://corbelhook.dev/llms.txt returned 404" }
+{ "number": 2, "name": "llms.txt present and lists key pages", "pass": false, "evidence": "https://corbelhook.dev/llms.txt | 404 | file missing" }
 ```
 
-`pass` is `null` for not applicable and not run, with the reason as evidence. Then `record_metrics`:
+`pass` is `true` or `false`; Quiver refuses `null`. Not applicable and not run checks are not sent: they are in the artifact's section 5 with their reason. Then `record_metrics`:
 
 ```json
 [

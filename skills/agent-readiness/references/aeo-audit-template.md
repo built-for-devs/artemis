@@ -6,7 +6,7 @@ The skeleton every run of this skill fills. Fails come before passes. The result
 
 - **Purpose:** tells a reader which site, which run and what was compared.
 - **Length:** 25 to 60 words.
-- **Structure:** `# AEO audit: <site> <YYYY-MM-DD>`, then one line: key pages checked (count, and whether they came from the `pages` input or the navigation), compared with (date of the last audit or "first audit"), owner, Quiver artifact link.
+- **Structure:** `# AEO audit: <site> <YYYY-MM-DD>`, then `Using: site <domain> (from <source>), audience <slug>.`, then one line: key pages checked (count, and whether they came from the `pages` input or the navigation), compared with (date of the last audit or "first audit"), owner, Quiver artifact link.
 - **Voice notes:** no adjectives.
 
 ## 1. Result and change
@@ -24,37 +24,37 @@ The skeleton every run of this skill fills. Fails come before passes. The result
 ## 2. Fails
 
 - **Purpose:** the site owner sees exactly what failed and why.
-- **Length:** 80 to 400 words.
+- **Length:** 80 to 500 words.
 - **Structure:** a table, in check order:
 
   | # | Check | Evidence (URL, status, line) | Fix |
   |---|---|---|---|
 
-  Fix holds the fix number (F1, F2) or "deliberate per <source>". Then, when check 1 is among the fails or the passes, a crawler table:
+  Fix holds the fix number (F1, F2) or "deliberate per <source>". Then the crawler table, in every report:
 
-  | Crawler | Allowed | Matched line |
+  | Crawler | Allowed | Evidence |
   |---|---|---|
 
-  All eight crawlers listed, each separately.
-- **Voice notes:** evidence is what was fetched and found, quoted; must not explain why AEO matters.
+  Eight rows, one crawler each: GPTBot, ClaudeBot, Claude-Web, PerplexityBot, Google-Extended, Applebot-Extended, CCBot, Bytespider. The check 1 row above says "see the crawler table" for the allowed ones.
+- **Voice notes:** evidence is `<full URL> | <status> | <line matched or missing>`, one per page, with `<br>` between pages and the pipes written `\|` inside the table; must not explain why AEO matters.
 
 ## 3. Fixes
 
 - **Purpose:** each fix is ready to apply as written once a decision is answered yes.
 - **Length:** 100 to 700 words.
 - **Structure:** one sub-heading per fix, `### F<n>: <check number> <short name>`, then one line: the repo and path it touches. Then the fix itself in a code block (diff, file content or JSON-LD) or, for content fixes, the rewritten paragraph or the brief as a short list.
-- **Voice notes:** real values from the site only, no placeholders; rewritten copy follows `brandVoice` and uses claims from `proofPoints` only.
+- **Voice notes:** real values from the site only, no placeholders inside a fix (an unknown file path is `<needed: path>` in the line above it); rewritten copy follows `brandVoice` and uses claims from `proofPoints` only.
 
 ## 4. Passes
 
 - **Purpose:** the reader sees what holds, with the proof.
-- **Length:** 60 to 300 words.
+- **Length:** 60 to 600 words.
 - **Structure:** a table, in check order:
 
   | # | Check | Evidence (URL, status, line) |
   |---|---|---|
 
-- **Voice notes:** one evidence line per check; no praise.
+- **Voice notes:** the same evidence form as section 2, every URL in full; no praise.
 
 ## 5. Not applicable and not run
 
@@ -65,7 +65,7 @@ The skeleton every run of this skill fills. Fails come before passes. The result
   | # | Check | Result | Reason |
   |---|---|---|---|
 
-  Result is "not applicable" or "not run"; a not-run reason names what would unlock it.
+  Result is "not applicable" or "not run"; a not-run reason names what would unlock it, and starts with the page read and its status when one was read.
 - **Voice notes:** leave the section out when all twenty applied and ran.
 
 ## Open decisions

@@ -16,7 +16,7 @@ metadata:
 
 Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, scoring, decisions and memory.
 
-Onboarding runs on first use and any time the person asks to set up again. It is a conversation. It never shows a file path or a terminal command to a person in Claude chat or Cowork. A person in Claude Code may be given exactly one command: the `claude mcp add` line in step 1. Treat the session as Claude Code when it has a shell tool or the person says they are in Claude Code; otherwise treat it as chat or Cowork.
+Onboarding runs on first use and any time the person asks to set up again. It is a conversation. It never shows a file path or a terminal command to a person in Claude chat or Cowork. A person in Claude Code may be given exactly one command: the `claude mcp add` line in step 1. What the person says about where they are decides: "in Claude chat" is chat, even when the session has a shell tool. When they say nothing, a session with a shell tool is Claude Code, and any other is chat or Cowork.
 
 Every step checks Quiver first and skips what is already done, saying so in one line. A rerun on a set-up workspace is a short pass of confirmations.
 
