@@ -14,7 +14,7 @@
         "Compares plan measures with pro-rata targets from the Strategy artifact",
         "Proposes at most two tasks",
         "Writes the finding with headline, line, noted, produced, delivered, cost_usd and failed_step",
-        "Scores against the daily-review rubric",
+        "Looks up the daily-review rubric and, when it saves an artifact, scores it against it",
         "Ends with one yes_no decision per proposed task"
       ],
       "files": []
