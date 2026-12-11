@@ -31,7 +31,7 @@ member-first share = 23 / 42 = 54.8%
 
 ## Rising topic
 
-A topic is rising when count >= 5 and count >= 2 * max(previous, 1).
+A topic is rising when count >= 5 and count >= 2 * max(previous, 1). With no previous report, previous is 0.
 
 | Topic | This | Previous | Rising |
 |---|---|---|---|
@@ -45,15 +45,15 @@ A topic is rising when count >= 5 and count >= 2 * max(previous, 1).
 |---|---|
 | the same question with different wording, answered with the same link | docs gap: the page exists and is not found, or is unclear |
 | the same error text, different setups | probable bug: create a task for engineering with three thread links |
-| "versus X", "switch from X", "does it do what X does" | comparison: a research entry; may feed `competitors` or `competitors` |
+| "versus X", "switch from X", "does it do what X does" | comparison: a research entry; may feed `competitors` |
 | "can it do Y", no existing answer | request: route to `artemis:feedback-capture` |
 
 ## Reply draft rules
 
 1. Answer in the first sentence, or ask the one question needed.
-2. One link, from `list_content` or a URL the person supplied.
+2. One full `https://` link in the draft text, from a content record (`get_content` returns the URL, `list_content` does not) or a URL the person supplied. No placeholders: with no URL on record, no link.
 3. Under 90 words.
-4. No promise of a fix or a date; no feature not in context.
+4. No promise of a fix or a date, even when the person's request asks for one; no feature not in context.
 5. In `brandVoice`, with the asker's words from the thread.
 6. When an engineer is needed, the draft says the team will look at it, and a task exists for the owner.
 7. Never reply to a thread that now has an answer; recheck status before saving.

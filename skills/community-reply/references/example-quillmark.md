@@ -17,7 +17,7 @@ The poster's templates are HTML strings in a database. Marketing edits them. A r
 | Field | Value |
 |---|---|
 | Question in the asker's words | "How do you keep email templates type-safe when marketing edits the copy and we only find out in production?" |
-| Thread type | Question, with a recommendation request in the last line |
+| Thread type | Question |
 | What they already tried | A regex check for unknown `{{vars}}` in CI |
 | Replies so far (count and gist) | 4. Two say "use React Email", one says "snapshot tests", one says "don't let marketing edit HTML" |
 | Community rules pasted | Self-promotion allowed if disclosed; no tracking links |
@@ -27,7 +27,7 @@ The poster's templates are HTML strings in a database. Marketing edits them. A r
 
 > Disclosure: I work on Quillmark, which does this, so weigh it accordingly.
 >
-> The split that fixes it is separating what marketing edits (copy strings) from what engineers own (the variables and layout). Copy lives in a keyed file, the template is code with a typed props interface, and the build fails when a copy string references a variable the props do not declare. Your regex check catches unknown names but not a renamed prop that still exists with a different meaning, and a typed interface catches that at compile time.
+> Split what marketing edits (copy strings) from what engineers own (the variables and layout), so a renamed variable fails the build instead of the email. Keep the copy in a keyed file, write the template as code with a typed props interface, and fail the build when a copy string references a variable the props do not declare. Your regex check catches unknown names but not a renamed prop that still exists with a different meaning, and a typed interface catches that at compile time.
 >
 > You can do this without Quillmark: React Email plus a copy JSON and a `tsc` step in CI gets most of it. Where Quillmark differs is that the copy editor shows marketing the declared variables, so they cannot type one that is not there. The guide walks through the CI step: https://quillmark.example/guides/typed-props
 
@@ -37,6 +37,7 @@ The poster's templates are HTML strings in a database. Marketing edits them. A r
 |---|---|
 | The build fails when copy references an undeclared variable | docs: /guides/typed-props, "Build check" |
 | The copy editor lists only declared variables | proofPoints: editor-declared-vars |
+| A regex check on names misses a renamed prop that still exists | thread: poster's CI check, and docs: /guides/typed-props, "Why not a regex" |
 | React Email plus a copy file and `tsc` covers most of the case | competitiveLandscape: "React Email: typed components, no copy editor" |
 
 | Candidate link | Answers the question | Docs or guide | Current | Score | Chosen |
