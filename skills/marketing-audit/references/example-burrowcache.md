@@ -10,6 +10,8 @@ Burrowcache is an invented company: a remote build cache for Bazel, Nx and Turbo
 
 Audience: platform-teams · Full audit · Compared with: 2026-09-30 · Owner: Jonah Feld · Quiver: quivergtm.dev/a/art_9e22d1
 
+Auditing https://burrowcache.dev (from the search console property in Quiver) and the brand accounts LinkedIn: Burrowcache page, X: @burrowcache (from the social integration in Quiver).
+
 ## 1. Scorecard
 
 Overall 52 (mean of website, SEO, AI visibility, social). AI readiness: passes 11 of 17.

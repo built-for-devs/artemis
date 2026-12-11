@@ -5,8 +5,8 @@ The skeleton every run of this skill fills. A single-channel re-run replaces tha
 ## Title block
 
 - **Purpose:** tells a reader which site, which date, and whether this is a full audit or a one-channel re-run.
-- **Length:** 25 to 60 words.
-- **Structure:** `# Marketing audit: <site> <YYYY-MM-DD>`, then one line: audience, full audit or re-run of <channel>, compared with (date of last audit or "first audit"), owner, Quiver artifact link.
+- **Length:** 25 to 90 words.
+- **Structure:** `# Marketing audit: <site> <YYYY-MM-DD>`, then one line: audience, full audit or re-run of <channel>, compared with (date of last audit or "first audit"), owner, Quiver artifact link. In a full audit, then the site and accounts line: `Auditing <site> (from <source>) and the brand accounts <network: account, ...> (from the social integration in Quiver).`
 - **Voice notes:** no adjectives.
 
 ## 1. Scorecard

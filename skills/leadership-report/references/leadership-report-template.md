@@ -6,7 +6,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** tells a reader which period, plan and recipients the report covers.
 - **Length:** 20 to 50 words.
-- **Structure:** `# Leadership report: <period>`, then one line: reader, recipients, date, owner, pace band, Quiver artifact link.
+- **Structure:** `# Leadership report: <period>`, then one line: reader, recipients (the people the person named, else "needed from the person"), date, owner, pace band, Quiver artifact link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. Summary

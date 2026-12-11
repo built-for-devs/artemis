@@ -27,7 +27,7 @@ If the message is only about a send decision this skill raised, skip this intake
 3. **Adapters.** The workspace's `analytics` and `crm` adapters fill any reading the recorded metrics lack. The `search-console` and `ai-visibility` adapters are optional. The `email` adapter is optional and is used only by the send decision. If `analytics` or `crm` is missing and the recorded metrics do not cover a key result, stop at step 3 of the method with: "This step needs analytics (PostHog, GA4 or Plausible) and crm (Attio, HubSpot, Airtable, Folk or a Notion database). Connect them and run again."
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 5. **Rubric.** `get_rubric(output_type: "leadership-report")`; else offer `references/leadership-report-rubric.md` (conventions, section 5).
-6. **Questions.** Ask only what Quiver does not answer: the period (a calendar month or quarter), who reads it and who receives it, and any ask the person wants on it. Confirm the plan in one line: "The strategy for Q4 sets three key results. Report against those?"
+6. **Questions.** Ask only what Quiver does not answer: the period (a calendar month or quarter), who reads it, which people receive it (names or addresses), and any ask the person wants on it. Confirm the plan in one line: "The strategy for Q4 sets three key results. Report against those?"
 
 ## Method
 
@@ -49,7 +49,8 @@ Load `references/method.md` for the status rule, the business-terms rules and th
 - **Deliverable.** Follows `references/leadership-report-template.md`, every section in order and within its word range. Match the specificity of `references/example-tidewater.md`, not its lengths, measures or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Leadership report: <period> <YYYY-MM-DD>", skill_used: "artemis:leadership-report", tags: ["artemis", "leadership-report", "<audience slug>"])`. A same-day rerun for the same period uses `update_artifact`.
 - **Score.** Against the rubric, routed by conventions section 6. A public result always becomes a decision, whatever the score.
-- **Ends with.** One `yes_no` decision: "Send the <period> leadership report to <recipients>?", with the score, the biggest reason and the evidence link (the Strategy artifact). The skill never guesses recipients: they are the ones the person named.
+- **Ends with.** One `yes_no` decision: "Send the <period> leadership report to <recipients>?", with the score, the biggest reason and the evidence link (the Strategy artifact). The skill never guesses recipients. Before raising it, find each recipient's name or address in the person's own words. A group ("the exec team", "the board", "leadership") is the reader, not a recipient, and names found in Quiver are not recipients either.
+  - With no recipient named, the run ends with one `answer` decision in place of the `yes_no`: "Who should receive the <period> leadership report? Give each person's name and email address." It carries the score and the artifact, and suggests nobody. The title block reads "Recipients: needed from the person", and the final message says in its own line: "Recipients: needed from you. You named no one, so nothing is addressed or ready to send." The next run takes the answer and raises the `yes_no`.
   - With the `email` adapter connected, the action is `{ "skill": "decisions", "params": { "mode": "adapter", "adapter": "email", "operation": "transactional", "payload": [ { "to": "<recipient address>", "subject": "<period> leadership report", "body_html": "<html summary with the artifact link>", "body_text": "<text summary with the artifact link>", "idempotency_key": "leadership-report:<artifact id>:<recipient n>" } ] } }`, one item per named recipient, filled in. The decision's `summary` shows that payload in full: every recipient, the subject and the whole message (conventions section 9). On a yes the `decisions` skill sends exactly those messages and completes the decision with its `artifact_url` as `result_url` and a note with the counts and each `transactional <message_id>`.
   - Without it, the action is `{ "skill": "decisions", "params": { "mode": "handoff", "text": "Share the <period> leadership report with <recipients>: <the artifact's url>", "target_url": "<the artifact's url>" } }`. The person shares it and the decision completes with the link they give back.
 
@@ -65,7 +66,7 @@ Carry out only a decision that `get_decision` shows with `status: answered`, a p
 - Asks with no owner or needed-by date.
 - Inventing new bets in a report; they come from `strategy`.
 - Hiding a behind-pace result in the middle of a table.
-- Sending to people the person did not name.
+- Sending to people the person did not name, or treating "the exec team" as a recipient list.
 
 ## Related
 

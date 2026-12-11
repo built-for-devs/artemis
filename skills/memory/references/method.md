@@ -10,8 +10,8 @@ The test: would the fact still be true if a different person on the team were ru
 | "Never schedule anything on Fridays" | Preference, workspace when they say "we" | `remember` |
 | "Marco reviews anything about pricing" | Preference, workspace | `remember` |
 | "Shorter intros" | Preference, me | `remember` |
-| "We don't call it a platform, it's a toolkit" | Marketing truth (vocabulary) | context-proposal: `wordsToAvoid` add "platform", `wordsToUse` add "toolkit" |
-| "Our buyers are SREs now" | Marketing truth (audience) | context-proposal: the audience entry or `icpDefinition` |
+| "We don't call it a platform, it's a toolkit", "we're a toolkit, not a platform" | Marketing truth (vocabulary) | context-proposal: `wordsToAvoid` add "platform", `wordsToUse` add "toolkit" |
+| "Our buyers are SREs now" | Marketing truth (audience) | context-proposal, after saying the change needs evidence: an untested `activeHypotheses` item until there is some, never the audience entry on one sentence |
 | "We beat Vettro on cold-start time" | Marketing truth (claim) | context-proposal: `proofPoints`, only with evidence |
 | "Our devs hate long intros, so keep it short" | Mixed | split: "keep drafts short" to memory; the audience observation to a proposal when there is evidence, otherwise dropped |
 | "My API key is sk-..." | Secret | never stored |
