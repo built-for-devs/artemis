@@ -32,7 +32,7 @@ When two signals tie, choose the play the champion asked about in the last conta
 |---|---|
 | In onboarding | account created within the last 30 days |
 | Open deal | the CRM shows an open expansion or renewal deal |
-| Quiet account | `churn-watch` raised it in the same period |
+| Quiet account | the newest "Churn watch" artifact from this lookback raised it (`get_artifact(title: "Churn watch")`) |
 | Already raised | the account and signal are in `last_seen` |
 | Do not contact | CRM flag or owner's note |
 | No usage data | analytics returned nothing for the account |

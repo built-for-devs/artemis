@@ -1,5 +1,5 @@
 {
-  "_note": "Two routed feedback problems: Retry-After (ticket done, merged and released in v2.8.0; two voices, one public issue with credit ok and one support ticket with credit no) and replay timeout (ticket done, merged, not yet in a tagged release). A tracker and repo are connected.",
+  "_note": "Two routed feedback problems: Retry-After (ticket done, merged and released in v2.8.0; two voices, one public issue with credit ok and one support ticket with credit no) and replay timeout (ticket done, merged, not yet in a tagged release). A tracker and repo are connected. The repo diff between tags shows the Retry-After change in v2.7.2...v2.8.0 and the replay change only in v2.8.0...main.",
   "_adapters": [
     "tracker",
     "repo"
@@ -159,6 +159,83 @@
                 "status": "modified",
                 "additions": 55,
                 "deletions": 9
+              }
+            ]
+          }
+        }
+      ],
+      "diff": [
+        {
+          "when": {
+            "base": "2.7.2",
+            "head": "2.8.0"
+          },
+          "returns": {
+            "url": "https://github.com/relaywire/relaywire-node/compare/v2.7.2...v2.8.0",
+            "files": [
+              {
+                "path": "src/retry.ts",
+                "status": "modified",
+                "additions": 28,
+                "deletions": 6,
+                "patch": "@@ -14,6 +14,14 @@\n+  // RLY-412 (#431): wait as long as the server says\n+  const retryAfter = parseRetryAfter(response.headers.get(\"retry-after\"));\n+  if (response.status === 429 && retryAfter !== null) return retryAfter;"
+              },
+              {
+                "path": "test/retry.test.ts",
+                "status": "modified",
+                "additions": 40,
+                "deletions": 0,
+                "patch": "@@ -60,0 +61,4 @@\n+test(\"a 429 with Retry-After: 30 is not retried for 30 seconds\", async () => {"
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "base": "2.8.0",
+            "head": "main"
+          },
+          "returns": {
+            "url": "https://github.com/relaywire/relaywire-node/compare/v2.8.0...main",
+            "files": [
+              {
+                "path": "src/replay.ts",
+                "status": "modified",
+                "additions": 55,
+                "deletions": 9,
+                "patch": "@@ -22,9 +22,16 @@\n+  // RLY-377 (#437): replay long windows in chunks\n+  for (const chunk of chunkWindow(from, to)) await replayChunk(chunk);"
+              }
+            ]
+          }
+        },
+        {
+          "when": {
+            "base": "2.7.2",
+            "head": "main"
+          },
+          "returns": {
+            "url": "https://github.com/relaywire/relaywire-node/compare/v2.7.2...main",
+            "files": [
+              {
+                "path": "src/replay.ts",
+                "status": "modified",
+                "additions": 55,
+                "deletions": 9,
+                "patch": "@@ -22,9 +22,16 @@\n+  // RLY-377 (#437): replay long windows in chunks\n+  for (const chunk of chunkWindow(from, to)) await replayChunk(chunk);"
+              },
+              {
+                "path": "src/retry.ts",
+                "status": "modified",
+                "additions": 28,
+                "deletions": 6,
+                "patch": "@@ -14,6 +14,14 @@\n+  // RLY-412 (#431): wait as long as the server says\n+  const retryAfter = parseRetryAfter(response.headers.get(\"retry-after\"));\n+  if (response.status === 429 && retryAfter !== null) return retryAfter;"
+              },
+              {
+                "path": "test/retry.test.ts",
+                "status": "modified",
+                "additions": 40,
+                "deletions": 0,
+                "patch": "@@ -60,0 +61,4 @@\n+test(\"a 429 with Retry-After: 30 is not retried for 30 seconds\", async () => {"
               }
             ]
           }

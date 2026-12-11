@@ -71,7 +71,7 @@ No incentive is offered. The link goes to the form or the score links the worksp
 - Count comments per theme, split by promoter, passive and detractor.
 - A theme needs 3 or more comments. Fewer are "single mentions" listed apart.
 - One verbatim quote per theme, with the respondent's group and segment. Add a name only when the survey told respondents they would be named.
-- Cuts by segment need 10 or more responses; otherwise the segment is merged and the report says so.
+- Cuts by segment need 10 or more responses. The rest go in one line, names only, with no score and no count: `Left out for size: <segment names>.`
 - A theme that contradicts a `messagingPillars` claim goes to `propose_context_update` as a `learnings` entry.
 
 ## The metric rows

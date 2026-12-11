@@ -32,7 +32,7 @@ Exploratory: scroll depth, docs clicks from the page.
 
 ## 4. Sample and duration
 
-n = 16 * 0.04 * 0.96 / 0.01^2 = 6,144 per variant. About 2,200 pricing-page visitors a week, 1,100 per variant, gives 5.6 weeks; rounded to 6 weeks.
+p * (1 - p) = 0.04 * 0.96 = 0.0384; 16 * 0.0384 = 0.6144; d^2 = 0.01 * 0.01 = 0.0001; n = 0.6144 / 0.0001 = 6,144 per variant. Check: 6,144 * 0.0001 = 0.6144. About 2,200 pricing-page visitors a week, 1,100 per variant, gives 5.6 weeks; rounded to 6 weeks.
 
 | Per-variant sample | Weekly eligible traffic | Weeks | Planned start | Planned end |
 |---|---|---|---|---|

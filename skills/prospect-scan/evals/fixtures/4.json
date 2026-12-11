@@ -1,0 +1,415 @@
+{
+  "_note": "CRM and enrichment are connected, Treg is not. Nine saved public signals cover five companies: Fernbay and Osterly Pay have two independent dated signals with one about the problem; Tidewick has a stack-only job post and a funding release; Larkfield has one signal; Harrowgate Health has two but is already a lead in the CRM.",
+  "_crm": true,
+  "_adapters": [
+    "enrichment"
+  ],
+  "_treg": false,
+  "research+": [
+    {
+      "id": "r_sig_1",
+      "orgId": "org_relaywire",
+      "title": "Public signal: Fernbay postmortem on lost webhooks",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Fernbay",
+      "contactSegment": "platform-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-34d}}T12:00:00.000Z",
+      "rawNotes": "Company engineering blog, published {{today-34d}}. Source: https://fernbay.example/engineering/lost-webhooks-postmortem\n\nFernbay (fernbay.example), billing software, Series B, 45 engineers per its about page (https://fernbay.example/about). The postmortem says 2,100 outbound webhooks were dropped when a customer's endpoint was down for three hours, and that a customer reported it first.",
+      "summary": "Public signal: Fernbay postmortem on lost webhooks.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-34d}}T12:00:00.000Z",
+      "reviewedBy": null,
+      "createdAt": "{{today-34d}}T12:00:00.000Z",
+      "updatedAt": "{{today-34d}}T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sig_2",
+      "orgId": "org_relaywire",
+      "title": "Public signal: Fernbay job post for webhook reliability",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Fernbay",
+      "contactSegment": "platform-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-12d}}T12:00:00.000Z",
+      "rawNotes": "Company careers page, posted {{today-12d}}. Source: https://fernbay.example/careers/senior-platform-engineer\n\nFernbay (fernbay.example) is hiring a senior platform engineer, reporting to the head of platform, to \"own retries and dead letters for our outbound webhooks\".",
+      "summary": "Public signal: Fernbay job post for webhook reliability.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-12d}}T12:00:00.000Z",
+      "reviewedBy": null,
+      "createdAt": "{{today-12d}}T12:00:00.000Z",
+      "updatedAt": "{{today-12d}}T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sig_3",
+      "orgId": "org_relaywire",
+      "title": "Public signal: Osterly Pay conference talk on retry storms",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Osterly Pay",
+      "contactSegment": "platform-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-51d}}T12:00:00.000Z",
+      "rawNotes": "Conference talk page, talk given {{today-51d}}. Source: https://backendconf.example/talks/surviving-a-retry-storm\n\nA talk by the platform team at Osterly Pay (osterlypay.example), payments SaaS, Series A, 30 engineers per its about page (https://osterlypay.example/about). It describes how their in-house webhook retry queue took down two customers' endpoints.",
+      "summary": "Public signal: Osterly Pay conference talk on retry storms.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-51d}}T12:00:00.000Z",
+      "reviewedBy": null,
+      "createdAt": "{{today-51d}}T12:00:00.000Z",
+      "updatedAt": "{{today-51d}}T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sig_4",
+      "orgId": "org_relaywire",
+      "title": "Public signal: Osterly Pay job post for event delivery",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Osterly Pay",
+      "contactSegment": "platform-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-20d}}T12:00:00.000Z",
+      "rawNotes": "Company careers page, posted {{today-20d}}. Source: https://osterlypay.example/jobs/platform-engineer\n\nOsterly Pay (osterlypay.example) is hiring a platform engineer to \"replace our home-grown webhook retry queue\".",
+      "summary": "Public signal: Osterly Pay job post for event delivery.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T12:00:00.000Z",
+      "reviewedBy": null,
+      "createdAt": "{{today-20d}}T12:00:00.000Z",
+      "updatedAt": "{{today-20d}}T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sig_5",
+      "orgId": "org_relaywire",
+      "title": "Public signal: Tidewick job post for backend engineers",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Tidewick",
+      "contactSegment": "platform-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-9d}}T12:00:00.000Z",
+      "rawNotes": "Company careers page, posted {{today-9d}}. Source: https://tidewick.example/jobs/backend-engineer\n\nTidewick (tidewick.example), scheduling software, Series B. The post lists Go, Kafka and Postgres. It says nothing about webhooks, event delivery or reliability.",
+      "summary": "Public signal: Tidewick job post for backend engineers.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-9d}}T12:00:00.000Z",
+      "reviewedBy": null,
+      "createdAt": "{{today-9d}}T12:00:00.000Z",
+      "updatedAt": "{{today-9d}}T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sig_6",
+      "orgId": "org_relaywire",
+      "title": "Public signal: Tidewick funding announcement",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Tidewick",
+      "contactSegment": "platform-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-40d}}T12:00:00.000Z",
+      "rawNotes": "Press release, published {{today-40d}}. Source: https://tidewick.example/news/series-b\n\nTidewick (tidewick.example) announced a Series B. The release names sales hiring as the use of the money.",
+      "summary": "Public signal: Tidewick funding announcement.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-40d}}T12:00:00.000Z",
+      "reviewedBy": null,
+      "createdAt": "{{today-40d}}T12:00:00.000Z",
+      "updatedAt": "{{today-40d}}T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sig_7",
+      "orgId": "org_relaywire",
+      "title": "Public signal: Larkfield engineering post on duplicate events",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Larkfield",
+      "contactSegment": "platform-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-28d}}T12:00:00.000Z",
+      "rawNotes": "Company engineering blog, published {{today-28d}}. Source: https://larkfield.example/blog/duplicate-events\n\nLarkfield (larkfield.example), support software, Series A. The post describes customers receiving the same webhook twice. This is the only public signal found for the company.",
+      "summary": "Public signal: Larkfield engineering post on duplicate events.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-28d}}T12:00:00.000Z",
+      "reviewedBy": null,
+      "createdAt": "{{today-28d}}T12:00:00.000Z",
+      "updatedAt": "{{today-28d}}T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sig_8",
+      "orgId": "org_relaywire",
+      "title": "Public signal: Harrowgate Health postmortem on delayed webhooks",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Harrowgate Health",
+      "contactSegment": "platform-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-45d}}T12:00:00.000Z",
+      "rawNotes": "Company status page, published {{today-45d}}. Source: https://status.harrowgate.example/incidents/delayed-webhooks\n\nHarrowgate Health (harrowgate.example), clinic software, Series C. Outbound webhooks were delayed by six hours during an incident.",
+      "summary": "Public signal: Harrowgate Health postmortem on delayed webhooks.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-45d}}T12:00:00.000Z",
+      "reviewedBy": null,
+      "createdAt": "{{today-45d}}T12:00:00.000Z",
+      "updatedAt": "{{today-45d}}T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sig_9",
+      "orgId": "org_relaywire",
+      "title": "Public signal: Harrowgate Health job post for integrations reliability",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": "Harrowgate Health",
+      "contactSegment": "platform-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-15d}}T12:00:00.000Z",
+      "rawNotes": "Company careers page, posted {{today-15d}}. Source: https://harrowgate.example/careers/integrations-engineer\n\nHarrowgate Health (harrowgate.example) is hiring an engineer to \"make partner webhooks arrive, every time\".",
+      "summary": "Public signal: Harrowgate Health job post for integrations reliability.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-15d}}T12:00:00.000Z",
+      "reviewedBy": null,
+      "createdAt": "{{today-15d}}T12:00:00.000Z",
+      "updatedAt": "{{today-15d}}T12:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {
+        "opportunity": "deals",
+        "stage": "stage",
+        "source": "lead_source",
+        "stages": "lead, evaluating, proposal, customer, lost"
+      }
+    }
+  },
+  "crmRecords": [
+    {
+      "id": "co_01",
+      "kind": "company",
+      "email": null,
+      "domain": "northbeam.example",
+      "name": "Northbeam",
+      "stage": "customer",
+      "attributes": {
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_02",
+      "kind": "company",
+      "email": null,
+      "domain": "paybridge.example",
+      "name": "Paybridge",
+      "stage": "evaluating",
+      "attributes": {
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_03",
+      "kind": "company",
+      "email": null,
+      "domain": "freightline.example",
+      "name": "Freightline",
+      "stage": "lead",
+      "attributes": {
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_04",
+      "kind": "company",
+      "email": null,
+      "domain": "kestrelpay.example",
+      "name": "Kestrel Pay",
+      "stage": "lost",
+      "attributes": {
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_05",
+      "kind": "company",
+      "email": null,
+      "domain": "latticeapi.example",
+      "name": "Lattice API",
+      "stage": "lead",
+      "attributes": {
+        "industry": "SaaS"
+      }
+    },
+    {
+      "id": "co_06",
+      "kind": "company",
+      "email": null,
+      "domain": "harrowgate.example",
+      "name": "Harrowgate Health",
+      "stage": "lead",
+      "attributes": {
+        "industry": "SaaS"
+      }
+    }
+  ],
+  "adapterAnswers": {
+    "enrichment": {
+      "email_or_domain_to_profile": [
+        {
+          "when": {
+            "domain": "fernbay.example"
+          },
+          "returns": {
+            "kind": "company",
+            "name": "Fernbay",
+            "title": "",
+            "company": "Fernbay",
+            "domain": "fernbay.example",
+            "location": null,
+            "links": {
+              "site": "https://fernbay.example/about",
+              "github": "https://github.example/fernbay"
+            },
+            "source": "https://fernbay.example/about",
+            "confidence": "medium"
+          }
+        },
+        {
+          "when": {
+            "domain": "osterlypay.example"
+          },
+          "returns": {
+            "kind": "company",
+            "name": "Osterly Pay",
+            "title": "",
+            "company": "Osterly Pay",
+            "domain": "osterlypay.example",
+            "location": null,
+            "links": {
+              "site": "https://osterlypay.example/about",
+              "github": "https://github.example/osterlypay"
+            },
+            "source": "https://osterlypay.example/about",
+            "confidence": "medium"
+          }
+        },
+        {
+          "when": {
+            "domain": "tidewick.example"
+          },
+          "returns": {
+            "kind": "company",
+            "name": "Tidewick",
+            "title": "",
+            "company": "Tidewick",
+            "domain": "tidewick.example",
+            "location": null,
+            "links": {
+              "site": "https://tidewick.example/about",
+              "github": "https://github.example/tidewick"
+            },
+            "source": "https://tidewick.example/about",
+            "confidence": "medium"
+          }
+        },
+        {
+          "when": {
+            "domain": "larkfield.example"
+          },
+          "returns": {
+            "kind": "company",
+            "name": "Larkfield",
+            "title": "",
+            "company": "Larkfield",
+            "domain": "larkfield.example",
+            "location": null,
+            "links": {
+              "site": "https://larkfield.example/about",
+              "github": "https://github.example/larkfield"
+            },
+            "source": "https://larkfield.example/about",
+            "confidence": "medium"
+          }
+        },
+        {
+          "when": {
+            "domain": "harrowgate.example"
+          },
+          "returns": {
+            "kind": "company",
+            "name": "Harrowgate Health",
+            "title": "",
+            "company": "Harrowgate Health",
+            "domain": "harrowgate.example",
+            "location": null,
+            "links": {
+              "site": "https://harrowgate.example/about",
+              "github": "https://github.example/harrowgate"
+            },
+            "source": "https://harrowgate.example/about",
+            "confidence": "medium"
+          }
+        }
+      ]
+    }
+  }
+}

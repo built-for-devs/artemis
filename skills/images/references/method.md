@@ -50,7 +50,7 @@ def contrast(a, b):
 print(round(contrast("0B1F33", "FFFFFF"), 2))
 ```
 
-Pass hex colors without the leading `#`. Use the colors in the template's fields, not colors sampled by eye.
+Pass hex colors without the leading `#`. Use the colors sent in the template's color fields, or the brand guidelines' color table when the template has no color fields, not colors sampled by eye. The adapter returning no colors with the render changes nothing: you already have the two values. With no way to run code, work the formula by hand. Write the result as "16.69 to 1 (FFFFFF on 0B1F33)" for every image. Only when neither source lists a hex color, write "fail: no hex colors in the template or the brand guidelines".
 
 ## Check list
 
@@ -70,4 +70,4 @@ State the message in 125 characters or fewer: "Tidemark cover: Why your migratio
 
 ## File names
 
-`<slug>-<format>.png`, lowercase kebab-case: `why-your-migration-locks-the-table-cover.png`. Format words: cover, square, wide, header.
+`<slug>-<format>.png`, where the slug is the item's `slug` field copied as it is, not the title or headline. An item with slug `postgres-add-column-lock` gives `postgres-add-column-lock-cover.png`, whatever its headline says. Format words: cover, square, wide, header.

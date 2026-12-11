@@ -11,7 +11,7 @@ Only these fields are collected. Each carries its source, the date read and a co
 | Company engineering size | A band, as published | Company site, public job listings count, Treg |
 | Company stage | Funding stage as announced | Company announcement, Treg |
 | Role | Title as the person published it | Company team page, public GitHub bio, speaker page |
-| Seniority | Individual contributor, lead, manager or executive | Stated in the title only |
+| Seniority | Individual contributor, lead, manager or executive | The title only, never another field. Labelled inferred, with the title quoted, unless the source states the level |
 | Stack | Languages and tools | Public repositories, the person's own posts |
 | Public footprint | Up to 3 items: repository, talk, post | Public URLs |
 | Country | Country only, when the person states it | Public profile |
@@ -23,7 +23,7 @@ Only these fields are collected. Each carries its source, the date read and a co
 |---|---|
 | confirmed | Two independent sources agree, or the source is first-party (the person's own site or the company's team page) |
 | single source | One public source |
-| inferred | Derived from other fields; the inference is stated |
+| inferred | Derived from other fields (seniority from a title, stack from repositories, a company name from a domain); the basis is stated, and the URL is the page the basis came from |
 
 When sources disagree on a field, keep every value with its source, label it single source (sources disagree), and never call it confirmed or pick one silently.
 

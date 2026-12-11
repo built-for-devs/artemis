@@ -51,7 +51,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Segment | Valid responses | NPS |
   |---|---|---|
 
-- **Voice notes:** show only segments with 10 or more responses; say what was merged.
+- **Voice notes:** show only segments with 10 or more responses. Below the table, one line for the rest, names only, no counts: `Left out for size: <segment names>.`
 
 ## 5. Themes
 

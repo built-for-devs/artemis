@@ -93,8 +93,8 @@ The skeleton every run of `office-hours` fills. Each section has four parts: **P
 
 - **Purpose:** the owner knows how the program is judged.
 - **Length:** 40 to 100 words.
-- **Structure:** the number of sessions before review, the attendance number the person set, the feedback-item test and the keep, change and stop outcomes.
-- **Voice notes:** numbers are the person's.
+- **Structure:** the number of sessions before review, the attendance number, the feedback-item number and the keep, change and stop outcomes.
+- **Voice notes:** the person sets the numbers. When they gave none, write proposed numbers and the "You set these numbers" line from `SKILL.md`, plan run step 7.
 
 ## Open decisions
 

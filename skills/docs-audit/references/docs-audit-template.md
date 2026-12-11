@@ -6,7 +6,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** tells a reader in one glance what was audited, against which version and when.
 - **Length:** 20 to 40 words.
-- **Structure:** `# Docs audit: <product>`, then one line: audience, date, docs path, source commit, Quiver artifact link.
+- **Structure:** `# Docs audit: <product>`, then one line: audience (the context entry's slug), date, docs path, source commit, Quiver artifact link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. Scorecard
@@ -99,10 +99,10 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Length:** 0 to 120 words.
 - **Structure:** a table.
 
-  | Measure | Last audit | This audit | Cause |
-  |---|---|---|---|
+  | Measure | Last audit | This audit | Change | Cause |
+  |---|---|---|---|---|
 
-- **Voice notes:** leave the section out when there is no earlier audit, and say so in one line.
+- **Voice notes:** one row per measure. Cause names the done task, the commit, the difference on the page or the difference in measuring, with its evidence. Leave the section out when there is no earlier audit, and say so in one line.
 
 ## Open decisions
 

@@ -32,7 +32,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Dependency | Used in | Direct or indirect | Maintainers | Last release | Funding file |
   |---|---|---|---|---|---|
 
-- **Voice notes:** every cell comes from the `repo` read. Mark unreadable cells "not readable".
+- **Voice notes:** every cell comes from the `repo` read. Mark unreadable cells "not readable". Without the `repo` adapter, this section is the one line from `SKILL.md`, Intake 5, and the document ends here.
 
 ## 3. Projects to support
 

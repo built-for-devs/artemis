@@ -43,7 +43,7 @@ Capacity rule: the number of supported projects is limited by the budget the per
 | Governance | Who decides, how someone becomes a maintainer |
 | Sign-off | DCO or CLA, flagged for counsel |
 | Labels | A good-first-issue label with real issues behind it |
-| Response time | A commitment the owner can keep, stated in CONTRIBUTING |
+| Response time | A commitment the owner can keep, stated in CONTRIBUTING with its owner on the same line |
 
 The skill compares the repository to this list with the `repo` adapter and writes a proposal only for the gaps.
 
@@ -80,7 +80,7 @@ No logos, no quotes requested, no "partnership".
         "base_branch": "main",
         "branch": "artemis/contributing",
         "path": "CONTRIBUTING.md",
-        "content": "# Contributing to hollowpool\n\nOpen an issue before a large change. We reply within five working days.\n",
+        "content": "# Contributing to hollowpool\n\nOpen an issue before a large change.\n\nWe send a first reply within five working days. Owner: the engineer on the program.\n",
         "title": "Add CONTRIBUTING.md",
         "body": "Adds a contribution guide: how to open an issue, how triage works, and the five-day reply commitment.",
         "draft": false

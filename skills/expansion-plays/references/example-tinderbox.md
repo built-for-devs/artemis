@@ -54,6 +54,8 @@ Accounts 2 and 3 follow in the saved artifact in the same format.
 
 Adapters used: crm, analytics. Period: 2026-10-30 to 2026-11-26 against 2026-10-02 to 2026-10-29. Two accounts had no analytics data (Heron Works, Dunmore Print) and were skipped. The advocacy signal was not computed: no promoter scores exist in research entries.
 
+Exclusion checks: onboarding Tamsin Audio; open deal Galloway Mutual; churn watch Ostrander (report of 2026-11-24); already raised Fable Row (capacity); do not contact Quill & Ink.
+
 ## Open decisions
 
 1. Raise Brindle & Co for seats now, or after the owner's call on 2026-12-03? Recommend: raise now; the depth signal is four days old and the note is a question, not an offer.

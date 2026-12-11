@@ -40,18 +40,19 @@ State the formula and the severity scores under the table. The weight orders the
 
 ## Movement labels
 
-Compare voices in the period with voices in the previous period of the same length.
+Compare voices in the period with voices in the previous period of the same length. Go down the table and take the first label whose test passes.
 
 | Label | Test |
 |---|---|
 | new | No records in the previous period, three or more voices in this one |
-| rising | Voices up by 50 percent or more and by at least 2 voices |
-| steady | Between rising and falling |
-| falling | Voices down by 50 percent or more and by at least 2 voices |
-| quiet | Fewer than 2 voices in this period, at least 2 in the previous |
 | resolved | The theme's records are all shipped or declined and no new voice arrived in the period |
+| steady (small base) | Under 4 voices in both periods, 0 included |
+| quiet | Fewer than 2 voices in this period, 4 or more in the previous |
+| rising | Voices up by 50 percent or more and by at least 2 voices |
+| falling | Voices down by 50 percent or more and by at least 2 voices |
+| steady | Everything else |
 
-Report both counts: "rising: 4 voices to 9". A label alone is not evidence. When both periods are under 4 voices, label the theme steady and say the base is small.
+Report both counts: "rising: 4 voices to 9". A label alone is not evidence. For a small base, write "steady: 1 to 0, small base".
 
 ## Journey stage
 

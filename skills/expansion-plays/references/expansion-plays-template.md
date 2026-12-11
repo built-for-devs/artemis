@@ -62,8 +62,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 ## 5. Data coverage
 
 - **Purpose:** the reader knows what the numbers rest on.
-- **Length:** 40 to 100 words.
-- **Structure:** adapters used, period, accounts without data, signals that could not be computed and why.
+- **Length:** 40 to 140 words.
+- **Structure:** adapters used, period, accounts without data, signals that could not be computed and why, then the line "Exclusion checks:" with all five checks (onboarding, open deal, churn watch, already raised, do not contact) and what each found.
 - **Voice notes:** state gaps plainly.
 
 ## Open decisions

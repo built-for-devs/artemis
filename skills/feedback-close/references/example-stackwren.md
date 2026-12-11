@@ -31,12 +31,12 @@ Releases checked: v2.8.0, v2.8.1 · Records checked: 7 · Verified shipped: 2 ·
 **D1: public issue: github.example/stackwren/gen/issues/771**
 Who: backend developer, `credit: ok`.
 
-> You asked for a way to set a timeout on the generated Python client. Release v2.8.0 (github.example/stackwren/gen/releases/tag/v2.8.0) adds a `timeout` argument to the client constructor. Update with `pip install --upgrade stackwren==2.8.0`. Thanks for the report. If the timeout does not apply to streaming calls in your setup, reply here with the call you make.
+> You asked for a way to set a timeout on the generated Python client. Release v2.8.0 (github.example/stackwren/gen/releases/tag/v2.8.0) adds a `timeout` argument to the client constructor. Update with `pip install --upgrade stackwren==2.8.0`. Thanks for the report. If it does not fix it for your setup, reply here and say what you see.
 
 **D2: public issue: github.example/stackwren/gen/issues/790**
 Who: platform engineer, `credit: anonymous`.
 
-> Enum values with dashes no longer break the TypeScript output as of v2.8.1 (github.example/stackwren/gen/releases/tag/v2.8.1). Values that start with a digit are still not handled. Update with `npm install -g stackwren@2.8.1`. If leading digits matter for your spec, add your case to SW-230.
+> Enum values with dashes no longer break the TypeScript output as of v2.8.1 (github.example/stackwren/gen/releases/tag/v2.8.1). Values that start with a digit are still not handled. Update with `npm install -g stackwren@2.8.1`. Thanks for the report. If it does not fix it for your setup, reply here and say what you see.
 
 **D3: community forum: forum.example/stackwren/t/retry-button**
 Who: staff engineer, `credit: anonymous`.
@@ -62,7 +62,7 @@ Who: staff engineer, `credit: anonymous`.
 | Source | Read | Not read |
 |---|---|---|
 | Tracker (Linear) | 7 tickets | none |
-| Repo (GitHub) | releases v2.8.0, v2.8.1, 3 merged PRs | private repo `stackwren/gen-internal` |
+| Repo (GitHub) | diffs v2.7.0 to v2.8.0 and v2.8.0 to v2.8.1, 3 merged PRs | private repo `stackwren/gen-internal` |
 | Feedback records (`product_signal: true`, `status: routed`) | 7 records | none |
 | Threads | 3 public threads | 1 email thread, no adapter can post |
 
