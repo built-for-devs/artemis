@@ -80,4 +80,3 @@ Context proposal on `learnings`: booth events produced matching contacts at unde
 ## Open decisions
 
 1. The recap video invoice is missing. Supply it, or accept ratios understated by the editing cost. Recommend: supply it.
-2. The CRM stack field is empty for sourced contacts. Fill it from the badge scan export, or keep matching on title and size. Recommend: fill it.

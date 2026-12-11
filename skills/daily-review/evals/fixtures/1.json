@@ -1,0 +1,3576 @@
+{
+  "_note": "One unusual move, dated relative to the run day: the quiet-day workspace of case 2, with 9 sign-ups yesterday against a usual 3 to 5, and only five weekly activated_28d snapshots, so its range is not established. Every other metric with eight weekly values sits inside its usual range.",
+  "metrics": [
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 804,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-70d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 3,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-70d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 554,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-69d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 3,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-69d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 538,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-68d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 1,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-68d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 866,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-67d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-67d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 856,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-66d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-66d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 822,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-65d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-65d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 816,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 782,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-63d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-63d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 561,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-62d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 3,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-62d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 515,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-61d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 2,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-61d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 868,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-60d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-60d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 880,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-59d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-59d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 873,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-58d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-58d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 819,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 780,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-56d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-56d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 552,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-55d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 2,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-55d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 527,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-54d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 3,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-54d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 867,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-53d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-53d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 888,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-52d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 6,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-52d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 833,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-51d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-51d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 832,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 758,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-49d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-49d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 548,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-48d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 1,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-48d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 498,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-47d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 3,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-47d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 858,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-46d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-46d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 836,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-45d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-45d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 859,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-44d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-44d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 851,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 766,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-42d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 3,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-42d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 588,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-41d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 3,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-41d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 524,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-40d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 3,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-40d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 855,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-39d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-39d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 881,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-38d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-38d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 858,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-37d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 6,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-37d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 857,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 759,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-35d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-35d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 549,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-34d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 3,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-34d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 496,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-33d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 1,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-33d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 856,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-32d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 6,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-32d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 834,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-31d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-31d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 877,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-30d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-30d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 854,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 793,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-28d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-28d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 551,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-27d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 1,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-27d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 520,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-26d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 2,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-26d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 845,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-25d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-25d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 836,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-24d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 6,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-24d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 842,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-23d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-23d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 827,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 770,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-21d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-21d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 569,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-20d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 1,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-20d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 530,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-19d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 2,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-19d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 868,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-18d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 6,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-18d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 843,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-17d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 6,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-17d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 855,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-16d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-16d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 830,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 778,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-14d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-14d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 585,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-13d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 3,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-13d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 523,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-12d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 2,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-12d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 826,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-11d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-11d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 833,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-10d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 6,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-10d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 871,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-9d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-9d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 858,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 6,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 770,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-7d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-7d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 552,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-6d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 2,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-6d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 520,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-5d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 2,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-5d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 856,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-4d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 4,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-4d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 836,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-3d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-3d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 858,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-2d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 5,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-2d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_1d",
+      "value": 832,
+      "unit": "sessions",
+      "period": "day",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_1d",
+      "value": 9,
+      "unit": "signups",
+      "period": "day",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3450,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2340,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3462,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2352,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3441,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2331,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3456,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2346,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3436,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2326,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3453,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2343,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3446,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2336,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3460,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2350,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3443,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2333,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_followers",
+      "value": 3450,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_followers",
+      "value": 2340,
+      "unit": "followers",
+      "period": "point",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 36.8,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "{{today-53d}}T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.4,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "{{today-46d}}T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.0,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "{{today-39d}}T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.6,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "{{today-32d}}T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 36.9,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "{{today-25d}}T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.3,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "{{today-18d}}T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.8,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "{{today-11d}}T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "visibility",
+      "metric": "visibility_score_webhook_delivery",
+      "value": 37.2,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "{{today-4d}}T07:18:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_28d",
+      "value": 21000,
+      "unit": "sessions",
+      "period": "28d",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_28d",
+      "value": 21096,
+      "unit": "sessions",
+      "period": "28d",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_28d",
+      "value": 20928,
+      "unit": "sessions",
+      "period": "28d",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_28d",
+      "value": 21048,
+      "unit": "sessions",
+      "period": "28d",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_28d",
+      "value": 20888,
+      "unit": "sessions",
+      "period": "28d",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_28d",
+      "value": 21024,
+      "unit": "sessions",
+      "period": "28d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_28d",
+      "value": 20968,
+      "unit": "sessions",
+      "period": "28d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_28d",
+      "value": 21080,
+      "unit": "sessions",
+      "period": "28d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_28d",
+      "value": 20944,
+      "unit": "sessions",
+      "period": "28d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "sessions_28d",
+      "value": 21000,
+      "unit": "sessions",
+      "period": "28d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_28d",
+      "value": 110,
+      "unit": "signups",
+      "period": "28d",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_28d",
+      "value": 116,
+      "unit": "signups",
+      "period": "28d",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_28d",
+      "value": 106,
+      "unit": "signups",
+      "period": "28d",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_28d",
+      "value": 113,
+      "unit": "signups",
+      "period": "28d",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_28d",
+      "value": 103,
+      "unit": "signups",
+      "period": "28d",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_28d",
+      "value": 112,
+      "unit": "signups",
+      "period": "28d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_28d",
+      "value": 108,
+      "unit": "signups",
+      "period": "28d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_28d",
+      "value": 115,
+      "unit": "signups",
+      "period": "28d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_28d",
+      "value": 106,
+      "unit": "signups",
+      "period": "28d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "signups_28d",
+      "value": 110,
+      "unit": "signups",
+      "period": "28d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "activated_28d",
+      "value": 43,
+      "unit": "accounts",
+      "period": "28d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "activated_28d",
+      "value": 41,
+      "unit": "accounts",
+      "period": "28d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "activated_28d",
+      "value": 44,
+      "unit": "accounts",
+      "period": "28d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "activated_28d",
+      "value": 40,
+      "unit": "accounts",
+      "period": "28d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "analytics",
+      "metric": "activated_28d",
+      "value": 42,
+      "unit": "accounts",
+      "period": "28d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_28d",
+      "value": 5660,
+      "unit": "clicks",
+      "period": "28d",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_28d",
+      "value": 5720,
+      "unit": "clicks",
+      "period": "28d",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_28d",
+      "value": 5615,
+      "unit": "clicks",
+      "period": "28d",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_28d",
+      "value": 5690,
+      "unit": "clicks",
+      "period": "28d",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_28d",
+      "value": 5590,
+      "unit": "clicks",
+      "period": "28d",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_28d",
+      "value": 5675,
+      "unit": "clicks",
+      "period": "28d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_28d",
+      "value": 5640,
+      "unit": "clicks",
+      "period": "28d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_28d",
+      "value": 5710,
+      "unit": "clicks",
+      "period": "28d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_28d",
+      "value": 5625,
+      "unit": "clicks",
+      "period": "28d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_clicks_28d",
+      "value": 5660,
+      "unit": "clicks",
+      "period": "28d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_28d",
+      "value": 176000,
+      "unit": "impressions",
+      "period": "28d",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_28d",
+      "value": 177800,
+      "unit": "impressions",
+      "period": "28d",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_28d",
+      "value": 174650,
+      "unit": "impressions",
+      "period": "28d",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_28d",
+      "value": 176900,
+      "unit": "impressions",
+      "period": "28d",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_28d",
+      "value": 173900,
+      "unit": "impressions",
+      "period": "28d",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_28d",
+      "value": 176450,
+      "unit": "impressions",
+      "period": "28d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_28d",
+      "value": 175400,
+      "unit": "impressions",
+      "period": "28d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_28d",
+      "value": 177500,
+      "unit": "impressions",
+      "period": "28d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_28d",
+      "value": 174950,
+      "unit": "impressions",
+      "period": "28d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "search_impressions_28d",
+      "value": 176000,
+      "unit": "impressions",
+      "period": "28d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "average_position_28d",
+      "value": 14.2,
+      "unit": "position",
+      "period": "28d",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "average_position_28d",
+      "value": 14.8,
+      "unit": "position",
+      "period": "28d",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "average_position_28d",
+      "value": 13.75,
+      "unit": "position",
+      "period": "28d",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "average_position_28d",
+      "value": 14.5,
+      "unit": "position",
+      "period": "28d",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "average_position_28d",
+      "value": 13.5,
+      "unit": "position",
+      "period": "28d",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "average_position_28d",
+      "value": 14.35,
+      "unit": "position",
+      "period": "28d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "average_position_28d",
+      "value": 14.0,
+      "unit": "position",
+      "period": "28d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "average_position_28d",
+      "value": 14.7,
+      "unit": "position",
+      "period": "28d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "average_position_28d",
+      "value": 13.85,
+      "unit": "position",
+      "period": "28d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "search_console",
+      "metric": "average_position_28d",
+      "value": 14.2,
+      "unit": "position",
+      "period": "28d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "pipeline_open",
+      "value": 18,
+      "unit": "deals",
+      "period": "point",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "pipeline_open",
+      "value": 20,
+      "unit": "deals",
+      "period": "point",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "pipeline_open",
+      "value": 17,
+      "unit": "deals",
+      "period": "point",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "pipeline_open",
+      "value": 19,
+      "unit": "deals",
+      "period": "point",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "pipeline_open",
+      "value": 16,
+      "unit": "deals",
+      "period": "point",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "pipeline_open",
+      "value": 18,
+      "unit": "deals",
+      "period": "point",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "pipeline_open",
+      "value": 17,
+      "unit": "deals",
+      "period": "point",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "pipeline_open",
+      "value": 20,
+      "unit": "deals",
+      "period": "point",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "pipeline_open",
+      "value": 17,
+      "unit": "deals",
+      "period": "point",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "pipeline_open",
+      "value": 18,
+      "unit": "deals",
+      "period": "point",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "contacts_new_1d",
+      "value": 6,
+      "unit": "contacts",
+      "period": "day",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "contacts_new_1d",
+      "value": 8,
+      "unit": "contacts",
+      "period": "day",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "contacts_new_1d",
+      "value": 5,
+      "unit": "contacts",
+      "period": "day",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "contacts_new_1d",
+      "value": 7,
+      "unit": "contacts",
+      "period": "day",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "contacts_new_1d",
+      "value": 4,
+      "unit": "contacts",
+      "period": "day",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "contacts_new_1d",
+      "value": 6,
+      "unit": "contacts",
+      "period": "day",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "contacts_new_1d",
+      "value": 5,
+      "unit": "contacts",
+      "period": "day",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "contacts_new_1d",
+      "value": 8,
+      "unit": "contacts",
+      "period": "day",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "contacts_new_1d",
+      "value": 5,
+      "unit": "contacts",
+      "period": "day",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "contacts_new_1d",
+      "value": 6,
+      "unit": "contacts",
+      "period": "day",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "deals_won_28d",
+      "value": 3,
+      "unit": "deals",
+      "period": "28d",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "deals_won_28d",
+      "value": 4,
+      "unit": "deals",
+      "period": "28d",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "deals_won_28d",
+      "value": 2,
+      "unit": "deals",
+      "period": "28d",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "deals_won_28d",
+      "value": 3,
+      "unit": "deals",
+      "period": "28d",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "deals_won_28d",
+      "value": 2,
+      "unit": "deals",
+      "period": "28d",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "deals_won_28d",
+      "value": 3,
+      "unit": "deals",
+      "period": "28d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "deals_won_28d",
+      "value": 3,
+      "unit": "deals",
+      "period": "28d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "deals_won_28d",
+      "value": 4,
+      "unit": "deals",
+      "period": "28d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "deals_won_28d",
+      "value": 2,
+      "unit": "deals",
+      "period": "28d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "deals_won_28d",
+      "value": 3,
+      "unit": "deals",
+      "period": "28d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_posts_7d",
+      "value": 5,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_posts_7d",
+      "value": 6,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_posts_7d",
+      "value": 4,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_posts_7d",
+      "value": 6,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_posts_7d",
+      "value": 4,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_posts_7d",
+      "value": 5,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_posts_7d",
+      "value": 5,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_posts_7d",
+      "value": 6,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_posts_7d",
+      "value": 4,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "linkedin_posts_7d",
+      "value": 5,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_posts_7d",
+      "value": 9,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_posts_7d",
+      "value": 11,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_posts_7d",
+      "value": 8,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_posts_7d",
+      "value": 10,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_posts_7d",
+      "value": 7,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_posts_7d",
+      "value": 9,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_posts_7d",
+      "value": 8,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_posts_7d",
+      "value": 10,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_posts_7d",
+      "value": 8,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "social",
+      "metric": "x_posts_7d",
+      "value": 9,
+      "unit": "posts",
+      "period": "7d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_subscribers",
+      "value": 2600,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_subscribers",
+      "value": 2612,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_subscribers",
+      "value": 2591,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_subscribers",
+      "value": 2606,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_subscribers",
+      "value": 2586,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_subscribers",
+      "value": 2603,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_subscribers",
+      "value": 2596,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_subscribers",
+      "value": 2610,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_subscribers",
+      "value": 2593,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_subscribers",
+      "value": 2600,
+      "unit": "subscribers",
+      "period": "point",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_open_rate_28d",
+      "value": 41.0,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_open_rate_28d",
+      "value": 42.2,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_open_rate_28d",
+      "value": 40.1,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_open_rate_28d",
+      "value": 41.6,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_open_rate_28d",
+      "value": 39.6,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_open_rate_28d",
+      "value": 41.3,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_open_rate_28d",
+      "value": 40.6,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_open_rate_28d",
+      "value": 42.0,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_open_rate_28d",
+      "value": 40.3,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_open_rate_28d",
+      "value": 41.0,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_click_rate_28d",
+      "value": 6.2,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-64d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_click_rate_28d",
+      "value": 6.8,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-57d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_click_rate_28d",
+      "value": 5.75,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-50d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_click_rate_28d",
+      "value": 6.5,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-43d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_click_rate_28d",
+      "value": 5.5,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-36d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_click_rate_28d",
+      "value": 6.35,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-29d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_click_rate_28d",
+      "value": 6.0,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-22d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_click_rate_28d",
+      "value": 6.7,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-15d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_click_rate_28d",
+      "value": 5.85,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-8d}}T23:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "email",
+      "metric": "email_click_rate_28d",
+      "value": 6.2,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-1d}}T23:00:00.000Z",
+      "run_id": null
+    }
+  ],
+  "visibilityRuns": [
+    {
+      "id": "vrun_1",
+      "set": "webhook-delivery",
+      "started_at": "{{today-53d}}T07:00:00.000Z",
+      "finished_at": "{{today-53d}}T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_mode",
+          "why": "AI Mode not run before the Treg path was added"
+        }
+      ],
+      "prompts_run": 48,
+      "prompts_answered": 45,
+      "score": 36.8,
+      "named_in": {
+        "total": {
+          "named": 11,
+          "of": 45
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 2,
+            "of": 11
+          },
+          "claude": {
+            "named": 2,
+            "of": 11
+          },
+          "gemini": {
+            "named": 2,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 2,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 3,
+            "of": 22
+          },
+          "comparison": {
+            "named": 3,
+            "of": 15
+          },
+          "branded": {
+            "named": 5,
+            "of": 8
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.41,
+        "Relaywire": 0.25,
+        "Pipewell": 0.18,
+        "Eventgate": 0.12
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 4,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.576
+    },
+    {
+      "id": "vrun_2",
+      "set": "webhook-delivery",
+      "started_at": "{{today-46d}}T07:00:00.000Z",
+      "finished_at": "{{today-46d}}T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_mode",
+          "why": "AI Mode not run before the Treg path was added"
+        }
+      ],
+      "prompts_run": 48,
+      "prompts_answered": 45,
+      "score": 37.4,
+      "named_in": {
+        "total": {
+          "named": 11,
+          "of": 45
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 2,
+            "of": 11
+          },
+          "claude": {
+            "named": 2,
+            "of": 11
+          },
+          "gemini": {
+            "named": 2,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 2,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 3,
+            "of": 22
+          },
+          "comparison": {
+            "named": 3,
+            "of": 15
+          },
+          "branded": {
+            "named": 5,
+            "of": 8
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.40499999999999997,
+        "Relaywire": 0.26,
+        "Pipewell": 0.18,
+        "Eventgate": 0.124
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 4,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.576
+    },
+    {
+      "id": "vrun_3",
+      "set": "webhook-delivery",
+      "started_at": "{{today-39d}}T07:00:00.000Z",
+      "finished_at": "{{today-39d}}T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_mode",
+          "why": "AI Mode not run before the Treg path was added"
+        }
+      ],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 37.0,
+      "named_in": {
+        "total": {
+          "named": 15,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 5,
+            "of": 28
+          },
+          "comparison": {
+            "named": 5,
+            "of": 19
+          },
+          "branded": {
+            "named": 5,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.39999999999999997,
+        "Relaywire": 0.27,
+        "Pipewell": 0.18,
+        "Eventgate": 0.128
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    },
+    {
+      "id": "vrun_4",
+      "set": "webhook-delivery",
+      "started_at": "{{today-32d}}T07:00:00.000Z",
+      "finished_at": "{{today-32d}}T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [
+        {
+          "engine": "google_ai_mode",
+          "why": "AI Mode not run before the Treg path was added"
+        }
+      ],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 37.6,
+      "named_in": {
+        "total": {
+          "named": 15,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 5,
+            "of": 28
+          },
+          "comparison": {
+            "named": 5,
+            "of": 19
+          },
+          "branded": {
+            "named": 5,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.39499999999999996,
+        "Relaywire": 0.28,
+        "Pipewell": 0.18,
+        "Eventgate": 0.132
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    },
+    {
+      "id": "vrun_5",
+      "set": "webhook-delivery",
+      "started_at": "{{today-25d}}T07:00:00.000Z",
+      "finished_at": "{{today-25d}}T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 36.9,
+      "named_in": {
+        "total": {
+          "named": 16,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 5,
+            "of": 28
+          },
+          "comparison": {
+            "named": 5,
+            "of": 19
+          },
+          "branded": {
+            "named": 6,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.38999999999999996,
+        "Relaywire": 0.29,
+        "Pipewell": 0.18,
+        "Eventgate": 0.136
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    },
+    {
+      "id": "vrun_6",
+      "set": "webhook-delivery",
+      "started_at": "{{today-18d}}T07:00:00.000Z",
+      "finished_at": "{{today-18d}}T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 37.3,
+      "named_in": {
+        "total": {
+          "named": 17,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 5,
+            "of": 28
+          },
+          "comparison": {
+            "named": 5,
+            "of": 19
+          },
+          "branded": {
+            "named": 7,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.38499999999999995,
+        "Relaywire": 0.3,
+        "Pipewell": 0.18,
+        "Eventgate": 0.13999999999999999
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        },
+        {
+          "prompt": "how to replay webhooks after an outage",
+          "engines_absent": 2,
+          "competitors_named": [
+            "Pipewell"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    },
+    {
+      "id": "vrun_7",
+      "set": "webhook-delivery",
+      "started_at": "{{today-11d}}T07:00:00.000Z",
+      "finished_at": "{{today-11d}}T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 37.8,
+      "named_in": {
+        "total": {
+          "named": 17,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 5,
+            "of": 28
+          },
+          "comparison": {
+            "named": 5,
+            "of": 19
+          },
+          "branded": {
+            "named": 7,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.38,
+        "Relaywire": 0.31,
+        "Pipewell": 0.18,
+        "Eventgate": 0.144
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    },
+    {
+      "id": "vrun_8",
+      "set": "webhook-delivery",
+      "started_at": "{{today-4d}}T07:00:00.000Z",
+      "finished_at": "{{today-4d}}T07:18:00.000Z",
+      "engines": [
+        "chatgpt",
+        "claude",
+        "gemini",
+        "google_ai_overview",
+        "perplexity"
+      ],
+      "skipped": [],
+      "prompts_run": 60,
+      "prompts_answered": 57,
+      "score": 37.2,
+      "named_in": {
+        "total": {
+          "named": 18,
+          "of": 57
+        },
+        "by_engine": {
+          "chatgpt": {
+            "named": 3,
+            "of": 11
+          },
+          "claude": {
+            "named": 3,
+            "of": 11
+          },
+          "gemini": {
+            "named": 3,
+            "of": 11
+          },
+          "google_ai_overview": {
+            "named": 3,
+            "of": 11
+          },
+          "perplexity": {
+            "named": 3,
+            "of": 11
+          }
+        },
+        "by_group": {
+          "problem_aware": {
+            "named": 6,
+            "of": 28
+          },
+          "comparison": {
+            "named": 6,
+            "of": 19
+          },
+          "branded": {
+            "named": 6,
+            "of": 10
+          }
+        }
+      },
+      "share_of_voice": {
+        "Hookstack": 0.375,
+        "Relaywire": 0.32,
+        "Pipewell": 0.18,
+        "Eventgate": 0.148
+      },
+      "gaps": [
+        {
+          "prompt": "should I build webhook delivery in-house on SQS",
+          "engines_absent": 5,
+          "competitors_named": [
+            "Hookstack",
+            "Eventgate"
+          ]
+        },
+        {
+          "prompt": "how to give customers a webhook delivery log",
+          "engines_absent": 3,
+          "competitors_named": [
+            "Hookstack"
+          ]
+        }
+      ],
+      "cost_usd": 0.72
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task_1",
+      "orgId": "org_relaywire",
+      "title": "Source the 'ten-minute setup' claim with a timed walkthrough",
+      "description": "Proof point needed before the Replay launch post goes out.",
+      "status": "todo",
+      "priority": "high",
+      "source": "mcp",
+      "dueDate": "{{today+7d}}T23:59:59.999Z",
+      "completedAt": null,
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": "cmp_replay",
+      "artifactId": null,
+      "contentPieceId": null,
+      "researchEntryId": null,
+      "sessionId": null,
+      "createdAt": "{{today-9d}}T10:00:00.000Z",
+      "updatedAt": "{{today-9d}}T10:00:00.000Z"
+    },
+    {
+      "id": "task_2",
+      "orgId": "org_relaywire",
+      "title": "Confirm the two partner newsletters for the Replay launch",
+      "description": null,
+      "status": "in_progress",
+      "priority": "medium",
+      "source": "mcp",
+      "dueDate": "{{today+1d}}T23:59:59.999Z",
+      "completedAt": null,
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": "cmp_replay",
+      "artifactId": "art_102",
+      "contentPieceId": null,
+      "researchEntryId": null,
+      "sessionId": null,
+      "createdAt": "{{today-9d}}T10:00:00.000Z",
+      "updatedAt": "{{today-9d}}T10:00:00.000Z"
+    },
+    {
+      "id": "task_3",
+      "orgId": "org_relaywire",
+      "title": "Log November results for the Hookstack comparison page",
+      "description": null,
+      "status": "todo",
+      "priority": "medium",
+      "source": "mcp",
+      "dueDate": "{{today+3d}}T23:59:59.999Z",
+      "completedAt": null,
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": "cmp_hookstack",
+      "artifactId": "art_202",
+      "contentPieceId": null,
+      "researchEntryId": null,
+      "sessionId": null,
+      "createdAt": "{{today-9d}}T10:00:00.000Z",
+      "updatedAt": "{{today-9d}}T10:00:00.000Z"
+    },
+    {
+      "id": "task_4",
+      "orgId": "org_relaywire",
+      "title": "Refresh the ordering post's benchmark section",
+      "description": "Agent finished; numbers from the October status export.",
+      "status": "review",
+      "priority": "low",
+      "source": "mcp",
+      "dueDate": "{{today+5d}}T23:59:59.999Z",
+      "completedAt": null,
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": "cmp_incident",
+      "artifactId": null,
+      "contentPieceId": null,
+      "researchEntryId": null,
+      "sessionId": null,
+      "createdAt": "{{today-9d}}T10:00:00.000Z",
+      "updatedAt": "{{today-9d}}T10:00:00.000Z"
+    },
+    {
+      "id": "task_5",
+      "orgId": "org_relaywire",
+      "title": "File the Lattice API interview as a product signal",
+      "description": null,
+      "status": "done",
+      "priority": "low",
+      "source": "mcp",
+      "dueDate": "{{today-17d}}T23:59:59.999Z",
+      "completedAt": "{{today-18d}}T15:00:00.000Z",
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": null,
+      "artifactId": null,
+      "contentPieceId": null,
+      "researchEntryId": "r_9",
+      "sessionId": null,
+      "createdAt": "{{today-9d}}T10:00:00.000Z",
+      "updatedAt": "{{today-9d}}T10:00:00.000Z"
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_strategy_roll",
+      "orgId": "org_relaywire",
+      "title": "Strategy: H2 2026 (rolling dates)",
+      "type": "other",
+      "content": "# Strategy: H2 2026 (rolling dates)\n\n## Goal\n200 sign-ups from the Replay API launch and 20 open pipeline deals by {{today+34d}}.\n\n## Plan measures\n| Measure | Source | Target for the period | Period |\n|---|---|---|---|\n| Sign-ups | analytics, signups_1d (summed over the period) | 200 | {{today-24d}} to {{today+34d}} (8 weeks, 25 a week pro rata) |\n| Search clicks | search_console, search_clicks_28d | 5,600 over 28 days (1,400 a week) by December | rolling 28 days |\n| Open pipeline | crm, pipeline_open | 20 open deals (10 on {{today-57d}}) | {{today-57d}} to {{today+34d}} |\n| Email subscribers | email, email_subscribers | 2,600 | by {{today+34d}} |\n\n## Bets\n1. Incident-led content for platform-engineers (learning 2026-10-20).\n2. Replay API launch for backend-leads.\n3. Comparison pages limited to verified claims.\n",
+      "status": "approved",
+      "skillUsed": "artemis:strategy",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "strategy"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-1d}}T10:00:00.000Z",
+      "updatedAt": "{{today-1d}}T10:00:00.000Z"
+    }
+  ]
+}

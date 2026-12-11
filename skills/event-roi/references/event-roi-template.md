@@ -87,7 +87,7 @@ The skeleton every run of `event-roi` fills. Each section has four parts: **Purp
 
 ## Open decisions
 
-- **Purpose:** what a person has to supply before this report is final.
+- **Purpose:** the cost figures and the day rate a person has to supply before this report is final, and nothing else.
 - **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one item per line, each with the recommended answer.
+- **Structure:** one item naming every missing cost and the day rate, with the recommended answer. Other unknowns are assumptions, written where they are used.
 - **Voice notes:** leave the section out when nothing is open. Never pad it.

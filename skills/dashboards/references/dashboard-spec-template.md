@@ -17,7 +17,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
   | Role | Holder | Cadence | Questions |
   |---|---|---|---|
-- **Voice notes:** questions are in the role's words; three to five each.
+- **Voice notes:** questions are in the role's words; three to five each, numbered by role (`F1 Are signups moving?`), one measure per question.
 
 ## 2. Dashboards
 
@@ -27,7 +27,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
   | Tile | Question | Metric slug | Definition | Source | Where | Chart | Benchmark |
   |---|---|---|---|---|---|---|---|
-- **Voice notes:** eight tiles at most; "needs tracking" for a question with no event, naming the event to add.
+- **Voice notes:** eight tiles at most; the Question cell copies the number and words from section 1; every cell is filled. A question with no event still has its slug, its definition on the event to add and its chart, and the Benchmark cell says "needs tracking: `<event>` is not recorded; add it".
 
 ## 3. Benchmarks
 

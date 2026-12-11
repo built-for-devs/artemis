@@ -31,7 +31,7 @@ A co-sell plan says how our sellers and a named partner's sellers help each othe
 
 Load `references/method.md` for the overlap table, the play scoring and the ownership rules.
 
-1. **Confirm the relationship.** Find the partner in the CRM. Record what exists: an integration live (from artifacts), joint customers, past joint work. If the partner is not in the CRM, say so; the person decides whether to add it (the skill does not upsert without a decision).
+1. **Confirm the relationship.** Find the partner in the CRM. Record what exists: an integration live (from artifacts), joint customers, past joint work. If the partner is not in the CRM, say so; the person decides whether to add it: write it as a line in Open decisions, not as a Quiver decision, and never upsert it here.
 2. **Measure the overlap.** From the CRM, count our accounts that use the partner's product (by the mapped field), our open opportunities at each stage that use it, and, where the partner shared a list, accounts on their list that are in our CRM and at which stage, matched by domain. When no list can be found, count what the CRM holds, say which group could not be counted, and finish the whole plan. Show counts and the top accounts by stage. Counts come from the CRM only; a figure the person says aloud is labelled "stated by <name>".
 3. **Write the joint pitch.** One sentence: for `<audience>` who `<job>`, using `<our product>` with `<partner's product>` lets them `<outcome>`, instead of `<alternative from competitiveLandscape>`. Our half comes from `positioningStatement` and `proofPoints`. The partner's half comes from their public site or what their contact said in a research entry, cited by URL or id. A clause uses the source's own facts and adds none; one with no source is cut. The sentence never holds a bracket, a placeholder or "to confirm". If the two products overlap in part, name the boundary in one line.
 4. **Choose up to three plays** from the list in `references/method.md`. Score each on evidence an account list exists, effort and owner capacity. Write every skipped play with its reason.
@@ -46,7 +46,7 @@ Load `references/method.md` for the overlap table, the play scoring and the owne
 - **Deliverable.** Follows `references/co-sell-plan-template.md`, every section in order and within its word range. Match the specificity of `references/example-switchyard.md`, not its lengths, plays or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Co-sell plan: <partner> <YYYY-MM-DD>", skill_used: "artemis:co-sell", tags: ["artemis", "co-sell", "<audience slug>"])`. A same-day rerun uses `update_artifact`.
 - **Score.** Against the rubric, routed by conventions section 6.
-- **Ends with.** One `yes_no` decision: "Share this co-sell plan with <partner contact>?", with the score, the biggest reason and the evidence link (the CRM view or the research entry). On a yes the owner shares it; the skill does not send it. The action is `{ "skill": "co-sell", "params": { "mode": "handoff", "artifact_id": "<id>" } }`.
+- **Ends with.** One `yes_no` decision, the only one this run raises and its last step (adding the partner to the CRM, an owner's term or a missing date is a line in Open decisions): "Share this co-sell plan with <partner contact>?", with the score, the biggest reason and the evidence link (the CRM view or the research entry). On a yes the owner shares it; the skill does not send it. The action is `{ "skill": "co-sell", "params": { "mode": "handoff", "artifact_id": "<id>" } }`.
 
 ### Handoff mode
 

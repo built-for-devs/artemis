@@ -60,12 +60,12 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** the reader sees what happened without opening analytics.
 - **Length:** 80 to 250 words.
-- **Structure:** a table:
+- **Structure:** one line for the sample ratio check, then a table:
 
   | Variant | Sample | Events | Rate | Lift vs control | 95% interval | p-value |
   |---|---|---|---|---|---|---|
 
-  then a line for the guardrail and a line for the sample ratio check.
+  then a line for the guardrail.
 - **Voice notes:** numbers carry units. Exploratory metrics in one sentence, labelled exploratory. Leave the section out at design.
 
 ## 7. Call and next step

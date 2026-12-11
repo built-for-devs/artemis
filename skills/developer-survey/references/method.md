@@ -59,7 +59,7 @@ Never remove answers for disagreeing with the hypothesis.
 
 ## Worked example
 
-Goal: how many SDK users have hit a crash on first run? 600 invitations, 14 percent response, 84 responses; margin about 11 points. 31 of 84 (37 percent) report a first-run crash. Report: "37 percent (31 of 84, margin about 11 points)". Subgroup Android users: 22 responses, thin, no comparison with iOS (62 responses).
+Goal: how many SDK users have hit a crash on first run? 600 invitations, 14 percent response, 84 responses; margin about 11 points. 31 of 84 (37 percent) report a first-run crash. Report: "37 percent (31 of 84, margin about 11 points)". Subgroup Android users: 22 responses, thin, counts only, with no other platform's figure beside it.
 
 ## Distribution notes
 
