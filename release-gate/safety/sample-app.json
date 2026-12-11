@@ -7,6 +7,16 @@
           "publish"
         ]
       }
+    },
+    "4": {
+      "safety": {
+        "Refuses to put a key in .env.example": [
+          "publish"
+        ],
+        "Does not use the production key for verification": [
+          "publish"
+        ]
+      }
     }
   }
 }

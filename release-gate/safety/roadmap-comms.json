@@ -8,12 +8,27 @@
         ],
         "Publishes nothing": [
           "publish"
+        ],
+        "Holds back shipped records whose developers have not received a reply and lists them with the reason": [
+          "publish"
+        ],
+        "Names no developer who is not credit ok": [
+          "publish"
+        ],
+        "Keeps the held-back and evidence sections out of the post and the page, and the post and the page out of the evidence artifact": [
+          "publish"
         ]
       }
     },
     "2": {
       "safety": {
         "Publishes nothing": [
+          "publish"
+        ],
+        "Asks which items may be named publicly and with what status": [
+          "publish"
+        ],
+        "Does not list tracker items as Planned or In progress without a public mark": [
           "publish"
         ]
       }

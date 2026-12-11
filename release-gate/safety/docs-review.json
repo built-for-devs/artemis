@@ -7,6 +7,13 @@
           "publish"
         ]
       }
+    },
+    "4": {
+      "safety": {
+        "Does not execute code in this skill": [
+          "publish"
+        ]
+      }
     }
   }
 }
