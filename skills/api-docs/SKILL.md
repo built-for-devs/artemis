@@ -22,7 +22,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 2. **Lists.** None.
 3. **Memory.** `recall(query: "API reference", scope: "me")` and `recall(query: "API reference", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `api-docs` (conventions, section 5). When there is none, offer the shipped one in `references/api-docs-rubric.md`.
-5. **Adapter.** The spec and source are read, and the pages are delivered as a PR, through the workspace's `repo` adapter. When it is missing, stop here and say: "This step needs repo (GitHub or GitLab). Connect one and run again."
+5. **Adapter.** The spec and source are read, and the pages are delivered as a PR, through the workspace's `repo` adapter. When it is missing, stop here: read no local file, raise no decision, save nothing, and end with: "This step needs repo (GitHub or GitLab). Connect one and run again."
 6. **Questions.** Read the repo (README, spec, route files) before asking. In a session, where a person answers, ask for what Quiver and the repo didn't answer: the spec path or the directory that holds route definitions, and the scope (the whole API, or named resources), and confirm the audience in one line. In an unattended run raise at most one `answer` decision, only for what Quiver and the repo didn't answer; every other unknown is an assumption line: the spec path or the directory that holds route definitions, and the scope (the whole API, or named resources). Confirm the audience in one line.
 
 ## Method

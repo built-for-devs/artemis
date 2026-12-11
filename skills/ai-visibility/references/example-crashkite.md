@@ -21,6 +21,8 @@ Set score 34.9, named in 76 of 169 answered prompts. Up 2.6 on the previous run 
 | branded | 83.5 | 33 of 34 | +2.6 | +6.5 |
 | Set | 34.9 | 76 of 169 | +2.6 | +6.4 |
 
+Score working: mentioned 16.9 + cited 8.9 + position 6.3 + framing 2.8 = 34.9.
+
 Closed since the previous run: pa-06 "How do I see which app version introduced a crash?" (now named on 4 of 6 engines).
 
 ## 2. By engine
