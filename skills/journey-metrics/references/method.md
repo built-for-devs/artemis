@@ -27,8 +27,8 @@ Adoption needs a stated threshold (for example, the core job on 3 distinct days)
 
 - Stage conversion = units that reached the next milestone within W days of reaching this one / units that reached this milestone, over included cohorts.
 - Change = this period's conversion minus the prior period's, in percentage points, same definitions.
-- Time in stage = median and 75th percentile of the days from this milestone to the next, read from funnel windows of 1, 7 and 28 days (the smallest window holding half, and three quarters, of those who reached the next stage in 28 days).
-- Time to value = the same, from the First Impression milestone to the First Value milestone.
+- Time in stage = median and 75th percentile of (date of next milestone minus date of this milestone) over units that reached both. When the tool returns only counts, read it from funnel windows of 1, 7 and 28 days: the smallest window holding half, and three quarters, of those who reached the next stage in 28 days.
+- Time to value = median and 75th percentile of (First Value date minus First Impression date), by the same fallback when only counts exist.
 - Small sample = entered count under 30 (default).
 
 Worked example: 389 accounts reached Onboarding Setup in the included cohorts; 171 reached First Value within 28 days. Conversion = 171 / 389 = 44.0%. The prior period was 52.1%. Change = -8.1 points.
