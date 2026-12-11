@@ -1,5 +1,5 @@
 {
-  "_note": "One unusual move, dated relative to the run day: the quiet-day workspace of case 2, with 9 sign-ups yesterday against a usual 3 to 5, and only five weekly activated_28d snapshots, so its range is not established. Every other metric with eight weekly values sits inside its usual range.",
+  "_note": "One unusual move, dated relative to the run day: the quiet-day workspace of case 2, with 9 sign-ups yesterday against a usual 4 to 5, and only five weekly activated_28d snapshots, so its range is not established. Every other metric with eight weekly values sits inside its usual range.",
   "metrics": [
     {
       "source": "analytics",
@@ -3555,7 +3555,7 @@
       "orgId": "org_relaywire",
       "title": "Strategy: H2 2026 (rolling dates)",
       "type": "other",
-      "content": "# Strategy: H2 2026 (rolling dates)\n\n## Goal\n200 sign-ups from the Replay API launch and 20 open pipeline deals by {{today+34d}}.\n\n## Plan measures\n| Measure | Source | Target for the period | Period |\n|---|---|---|---|\n| Sign-ups | analytics, signups_1d (summed over the period) | 200 | {{today-24d}} to {{today+34d}} (8 weeks, 25 a week pro rata) |\n| Search clicks | search_console, search_clicks_28d | 5,600 over 28 days (1,400 a week) by December | rolling 28 days |\n| Open pipeline | crm, pipeline_open | 20 open deals (10 on {{today-57d}}) | {{today-57d}} to {{today+34d}} |\n| Email subscribers | email, email_subscribers | 2,600 | by {{today+34d}} |\n\n## Bets\n1. Incident-led content for platform-engineers (learning 2026-10-20).\n2. Replay API launch for backend-leads.\n3. Comparison pages limited to verified claims.\n",
+      "content": "# Strategy: H2 2026 (rolling dates)\n\n## Goal\n200 sign-ups from the Replay API launch and 18 open pipeline deals held by {{today+34d}}.\n\n## Plan measures\n| Measure | Source | Target for the period | Period |\n|---|---|---|---|\n| Sign-ups | analytics, signups_1d (summed over the period) | 200 | {{today-24d}} to {{today+34d}} (8 weeks, 25 a week pro rata) |\n| Search clicks | search_console, search_clicks_28d | 5,600 over 28 days (1,400 a week) | rolling 28 days |\n| Open pipeline | crm, pipeline_open | hold at 18 open deals (18 on {{today-64d}}) | {{today-64d}} to {{today+34d}} |\n| Email subscribers | email, email_subscribers | hold at 2,600 | to {{today+34d}} |\n\n## Bets\n1. Incident-led content for platform-engineers (learning {{today-50d}}).\n2. Replay API launch for backend-leads.\n3. Comparison pages limited to verified claims.\n",
       "status": "approved",
       "skillUsed": "artemis:strategy",
       "campaignId": "cmp_unassigned",

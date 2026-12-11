@@ -1,5 +1,5 @@
 {
-  "_note": "The relaywire/docs repo as the person's checkout: 15 pages under /content, a sidebar that reaches 12 of them, and two pages (a legacy setup page and an internal replay draft) that no navigation reaches. The repo adapter is connected.",
+  "_note": "The relaywire/docs repo as the person's checkout: 15 pages under /content, a sidebar that reaches 12 of them, and three it does not list: the index, which is the root page, and two pages (a legacy setup page and an internal replay draft) that no navigation reaches. The repo adapter is connected.",
   "_adapters": [
     "repo"
   ],

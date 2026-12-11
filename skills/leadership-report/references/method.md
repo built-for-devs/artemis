@@ -49,6 +49,6 @@ Recommendation values: continue, stop, adjust. Stop is recommended when the kill
 Added when the period is a quarter:
 
 1. A table of each key result's month-end values across the quarter with the status at each month end.
-2. The journey metrics summary: conversion at each stage with the change from the previous quarter, and time to value, from the latest `journey-metrics` artifact covering the quarter.
+2. The journey metrics summary: conversion at each stage with the change from the previous quarter, and time to value, from the latest `journey-metrics` artifact covering the quarter. When it covers only part, show that part under its own dates and write "Run `artemis:journey-metrics` for <the missing months>." Work out no stage number here.
 3. AI visibility: score per set at each month end, from `get_visibility_history`.
 4. Decisions: answered, completed, and the share carried out.

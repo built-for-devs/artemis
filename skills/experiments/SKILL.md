@@ -48,7 +48,7 @@ Load `references/method.md` for the sample size formula, the read-out arithmetic
 10. **Make the call.** Apply the stored rule, nothing else. The call is one of: ship, keep control, inconclusive. Write what the number allows and what it does not. Exploratory metrics are listed without a call.
 11. **Log it.** `record_metrics(rows)` with the primary measure per variant. Update the artifact with the result.
 12. **Feed context.** A result with a clear call becomes a `propose_context_update` to `learnings` (add) with the evidence and the link to the record. If it confirms or kills an item in `activeHypotheses`, propose a `correct` with `what_is_wrong` stating what the result showed. Never apply it.
-13. **Hand off.** `create_task` for the owner to ship the variant or remove it, with the measure to watch afterward. The description's first line is "Owner: <name>" from the record, and `assigneeId` is set when their id is known. Say in the final message only what the call held.
+13. **Hand off.** `create_task` for the owner to ship the variant or remove it, with the measure to watch afterward. The description's first line is "Owner: <name>" from the record, and `assignee_id` is set when their id is known. Say in the final message only what the call held.
 
 ### Before you finish
 
