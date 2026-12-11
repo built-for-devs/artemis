@@ -121,5 +121,5 @@ The skeleton every run of `messaging-doc` fills. Each section has four parts: **
 
 - **Purpose:** what a person has to choose before this doc is final.
 - **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per line, each with the recommended answer. The first line is the `yes_no` decision to propose the messaging to context.
+- **Structure:** a numbered list, one decision per line, each with the recommended answer. The first line is the `yes_no` decision to propose the messaging to context. The second, when claims lack proof, names each claim missing from `proofPoints` and asks what evidence exists. Nothing else is asked here: not whether the position or the audience holds, not for interviews. Those are assumptions or tasks.
 - **Voice notes:** leave out any item that is not a real choice. Never pad it.

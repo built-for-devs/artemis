@@ -72,10 +72,10 @@ Market size stays out of the narrative; Dana Ruiz supplies a cited count to add 
 
 ## 8. How developers adopt it
 
-| Channel or motion | What it has produced | Metric | Period | Source |
-|---|---|---|---|---|
-| Open-source CLI on GitHub | 62 percent of new teams | Teams with a CLI install before signup | Q2 2026 | analytics |
-| Migration guide from the cloud provider | 140 signups | Signups with the guide as referrer | May to June 2026 | analytics |
+| Channel or motion | What it has produced | Metric | Period | Source | Status |
+|---|---|---|---|---|---|
+| Open-source CLI on GitHub | 62 percent of new teams | Teams with a CLI install before signup | Q2 2026 | analytics | measured |
+| Migration guide from the cloud provider | 140 signups | Signups with the guide as referrer | May to June 2026 | analytics | measured |
 
 ## 9. Team
 

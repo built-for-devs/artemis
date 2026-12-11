@@ -113,4 +113,4 @@ Two pillars are unshared. "Cheap to leave on" is partly shared, so the claim is 
 ## Open decisions
 
 1. Propose this messaging for staff-engineers to context, and use it as the source for site copy and launch work? Recommend: yes.
-2. Should P-2 be cleared for use on the site once the method is published? Recommend: yes, owner Ines Brandt.
+2. What evidence is there for "reviews finish a day sooner" (section 5, needs proof)? Recommend: Ines Brandt supplies a source, or the claim stays out.

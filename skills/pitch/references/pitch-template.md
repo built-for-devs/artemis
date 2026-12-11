@@ -93,8 +93,8 @@ The skeleton every run of `pitch` fills. Each section has four parts: **Purpose*
 - **Length:** 100 to 250 words plus the table.
 - **Structure:**
 
-  | Channel or motion | What it has produced | Metric | Period | Source |
-  |---|---|---|---|---|
+  | Channel or motion | What it has produced | Metric | Period | Source | Status |
+  |---|---|---|---|---|---|
 
 - **Voice notes:** only channels with results. Results come from `learnings` or analytics. No channel listed because it is common.
 
