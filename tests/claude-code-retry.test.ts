@@ -63,6 +63,19 @@ describe("retrying the run", () => {
     expect(lines.map((l) => [l.what, l.retry])).toEqual([["run", 1], ["run", 2]]);
   });
 
+  it("runs the case again when a server it needs was not connected at the start, whatever the model answered", async () => {
+    const started = (status: string): ClaudeRun => ({ ...ANSWER, stdout: `${JSON.stringify({ type: "system", subtype: "init", mcp_servers: [{ name: "quiver", status }] })}\n${ANSWER.stdout}` });
+    fake.sessions = [started("failed"), started("pending"), started("connected")];
+    const r = await run();
+    expect([r.status, r.retries, r.costUsd, calls(true).length]).toEqual(["graded", 2, 3, 1]);
+    expect(lines[0]?.why).toContain("quiver");
+
+    fake.calls = [];
+    fake.sessions = [started("failed")];
+    expect(await run()).toMatchObject({ status: "error", unfinished: true, retries: 2, error: expect.stringContaining("quiver") });
+    expect(calls(true)).toHaveLength(0);
+  });
+
   it("gives up after 2 more tries, records the error and does not grade it", async () => {
     for (const failure of [DIED, OVERLOADED, BRIEF]) {
       fake.calls = [];

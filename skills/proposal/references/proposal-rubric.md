@@ -48,13 +48,13 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 **Maps to:** Onboarding Setup.
 
 ### 4. Plan with owners and dates
-**What's scored:** whether milestones have deliverables, owners on both sides and dates from the delivery owner.
+**What's scored:** whether milestones have deliverables, owners on both sides and dates that are confirmed or marked `proposed`.
 
 **Score guide:**
 - 0 = no plan.
 - 2 = milestones without owners.
-- 4 = owners both sides; dates or efforts estimated by the skill.
-- 5 = every milestone with deliverable, both owners, date or `[owner to supply]`, what they provide; ends with a criteria review.
+- 4 = owners both sides; a date the delivery owner did not give is not marked, or effort is estimated by the skill.
+- 5 = every milestone with deliverable, both owners, a date (confirmed, or marked `proposed`; `[owner to supply]` only for an undated go-live promise), what they provide; ends with a criteria review.
 
 **Maps to:** Adoption.
 

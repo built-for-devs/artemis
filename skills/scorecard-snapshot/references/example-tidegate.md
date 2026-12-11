@@ -26,7 +26,7 @@ Saved to Quiver, snapshot gtm_41.
 
 ## The change that matters most
 
-Time to first value fell to 38 minutes from 52, a drop of 27%.
+Time to first value fell 27%, from 52 minutes to 38.
 
 ## Notes
 

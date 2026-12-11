@@ -13,7 +13,7 @@ The skeleton every run of this skill fills. It is the strategy artifact, output 
 
 - **Purpose:** the approver sees the facts the strategy rests on and the stage's biggest risk.
 - **Length:** 150 to 350 words.
-- **Structure:** a paragraph naming the stage and its failure mode with the supporting fact, then a table:
+- **Structure:** a paragraph naming the stage and one failure mode from that stage's row in `method.md`, with the supporting fact, then a table:
 
   | Fact | Value | Source |
   |---|---|---|
@@ -63,7 +63,7 @@ The skeleton every run of this skill fills. It is the strategy artifact, output 
 
 ## 6. Context proposals
 
-- **Purpose:** the approver sees what will be proposed to context.
+- **Purpose:** the approver sees what this run proposes to context.
 - **Length:** 50 to 200 words.
 - **Structure:** the proposed `activeHypotheses` items, one per bet, with the evidence for each.
 - **Voice notes:** none repeat existing items.

@@ -30,7 +30,7 @@ For a different length, scale core teaching and questions; keep welcome, live el
 
 ## Email rules
 
-- One next step per email.
+- One next step per email: one action, one link. A second action waits for the next email.
 - Subject line 50 characters or fewer; write two options and choose one.
 - Invite emails state the outcome and the date in the first two lines, with time zone.
 - Follow-up emails go within 24 hours of the end for attendees and no-shows.

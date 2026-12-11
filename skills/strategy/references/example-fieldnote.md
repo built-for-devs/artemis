@@ -26,7 +26,7 @@ Stage: Series A. The biggest risk is spreading across too many channels. Evidenc
 
 | Objective | Key result | Metric slug | Baseline | Target | Source | Owner |
 |---|---|---|---|---|---|---|
-| Backend leads find Fieldnote when they search for API docs tooling | Search clicks, 28d | `search_clicks_28d` | 520, 2026-11-23 | 600 (proposed: top of the last eight readings, 430 to 520, plus the largest weekly gain of 40) | search-console | Aiko Brandt |
+| Backend leads find Fieldnote when they search for API docs tooling | Search clicks, 28d | `search_clicks_28d` | 520, 2026-11-23 | 560 (proposed: top of the last eight readings, 430 to 520, plus the largest weekly gain of 40) | search-console | Aiko Brandt |
 | New accounts reach a generated reference page | Accounts with a published reference page, 28d | `accounts_first_reference_28d` | baseline to establish | set after the first reading | analytics | Tomasz Wirth |
 
 ## 3. Bets
@@ -60,5 +60,4 @@ Stage: Series A. The biggest risk is spreading across too many channels. Evidenc
 
 ## Open decisions
 
-1. The target for `search_clicks_28d` is proposed at 600. Confirm or replace. Recommend: confirm.
-2. Approve 10 hours of product work for the checklist bet. Recommend: yes.
+1. Adopt this strategy as drafted? Recommend: yes.

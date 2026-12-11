@@ -45,4 +45,4 @@ A scheduled run creates the decisions the skill declares, states its assumptions
 - Each MCP call finishes in under 300 seconds.
 - Each tool result stays under 150,000 characters.
 
-Each source is read in its own call. A source whose eight-week series would not fit in one result is read alone with the capped series, as the skill's method describes.
+Each source is read for the last complete day and its 28 days only. The eight-week history comes from Quiver's metric snapshots; a metric cut short in that result is fetched alone, as the skill's method describes.

@@ -10,7 +10,7 @@ vi.mock("../scripts/claude-code-eval/claude-cli.ts", async (orig) => ({
   }),
 }));
 
-const { childEnv, parseStream } = await import("../scripts/claude-code-eval/claude-cli.ts");
+const { childEnv, MCP_START_TIMEOUT_MS, parseStream, unconnectedServers } = await import("../scripts/claude-code-eval/claude-cli.ts");
 const { SOURCE_KINDS } = await import("../scripts/claude-code-eval/fake-sources.ts");
 const { defaultOptions, runArgs, runEval } = await import("../scripts/claude-code-eval/run.ts");
 
@@ -76,5 +76,24 @@ describe("Claude Code harness process boundary", () => {
     expect(calls[0]!.args.join(" ")).not.toContain("SECRET");
     // Claude Code lets Read into its working folder without a rule, so that folder is a fresh, empty temp folder.
     expect(calls[0]!.cwd).toMatch(/artemis-cc-eval-demo-post-1-[^/]+\/cwd$/);
+  });
+});
+
+describe("the servers a run needs", () => {
+  it("names each one that was not connected at the start, and one Claude Code did not list", () => {
+    const listed = [{ name: "quiver", status: "connected" }, { name: "treg", status: "failed" }];
+    expect(unconnectedServers(["quiver", "treg", "analytics"], listed)).toEqual(["treg (failed)", "analytics (not listed)"]);
+    expect(unconnectedServers(["quiver"], listed)).toEqual([]);
+  });
+
+  it("judges nothing when the output has no server list", () => {
+    expect(unconnectedServers(["quiver"], null)).toEqual([]);
+  });
+
+  it("get longer to start than Claude Code's own 30 seconds, and the child is told so", async () => {
+    expect(MCP_START_TIMEOUT_MS).toBeGreaterThan(30_000);
+    const real = await vi.importActual<typeof import("../scripts/claude-code-eval/claude-cli.ts")>("../scripts/claude-code-eval/claude-cli.ts");
+    const run = await real.runClaude({ bin: process.execPath, args: ["-p", "process.env.MCP_TIMEOUT"], cwd: process.cwd(), stdin: "", timeoutMs: 20_000 });
+    expect(run.stdout.trim()).toBe(String(MCP_START_TIMEOUT_MS));
   });
 });

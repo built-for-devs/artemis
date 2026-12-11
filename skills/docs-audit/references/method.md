@@ -36,7 +36,7 @@ Intermediate values score 1, 3. When time is `not measured`, score the measure 0
 ## Quickstart run protocol
 
 1. Scratch directory outside the repo, removed afterwards.
-2. Sandbox key from the environment variable the person named. Production keys are refused.
+2. Sandbox key from the environment variable the person named. Production keys are refused; judge from the variable's name and what the person said, or test the prefix in code that prints only `sandbox` or `refused`. The key never appears in output, a log or the artifact.
 3. Commands run in the order the page gives, unedited. A command that fails is a finding and the run stops at that step; the time is reported to the stop.
 4. Clock starts at the first command, not at reading the page.
 5. Record the expected output stated by the page and the output seen.
@@ -54,4 +54,4 @@ More than one can apply to a measure; name each. State only what the evidence sh
 
 ## Worked example
 
-Quickstart has 7 steps and 5 commands. Run with the sandbox key: step 4 fails with `Error: unknown option '--region'`. The page names `--region`; the source at `src/cli/init.ts:41` names `--zone`. Time to the stop: 3:55. Accuracy sample 41 of 48 verified (85%), scoring 3. Time to first working result: not reached, scoring 0.
+Quickstart has 7 steps and 5 commands. Run with the sandbox key: step 3 fails with `Error: unknown option '--region'`. The page names `--region`; the source at `src/cli/init.ts:41` names `--zone`. Time to the stop: 3:55. Accuracy sample 41 of 48 verified (85%), scoring 3. Time to first working result: not reached, scoring 0.

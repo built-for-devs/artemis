@@ -17,7 +17,7 @@ Learn how an integration engineer finds and fixes a failed webhook, and where Pa
 | Hypothesis | Question that could return no | Evidence already in research |
 |---|---|---|
 | H1: engineers fix failures from the payload, not from delivery metadata | "Tell me about the last failure. What did you open first?" | Entry "Call 2025-03-11" supports; no contradiction |
-| H2: replay is used within a day of the failure | "When did you last replay one? How long after it failed?" | None |
+| H2: replay is used within a day of the failure | "Tell me about the last time a webhook failed. What did you do next?" | None |
 | H3: teams build their own retry layer before buying | "What did you have before this?" | Entry "Survey free text Feb" mixed |
 
 ## 2. Opening and consent
@@ -38,26 +38,26 @@ Learn how an integration engineer finds and fixes a failed webhook, and where Pa
 
 | Stage | Opening question | Probes | Minutes |
 |---|---|---|---|
-| First thought | "Think of the last time a webhook failure made you look for something better. What was going on?" | When, who was paged, what it cost | 5 |
+| First thought | "Think of the last time you changed how you handle webhook failures. What was going on?" | When, who else was involved, what you did that day | 5 |
 | Passive looking | "What had you seen or heard about options before that?" | Where, from whom | 3 |
 | Active looking | "Walk me through what you did when you started looking." | Tools compared, time spent | 5 |
-| Deciding | "How did you decide?" | Who, what nearly stopped it | 5 |
+| Deciding | "How did you decide?" | Who decided, what you compared | 5 |
 | First use | "What happened the first time you used it?" | First action, what surprised you | 4 |
 
 ## 5. Force probes
 
 | Force | Question | Listen for | Source field |
 |---|---|---|---|
-| Push | "What happened the last time your own retry code failed?" | lost events, manual re-sends | switchingDynamics |
-| Pull | "What did you picture being different?" | replay, search by id | coreProblem |
-| Anxiety | "What made you hesitate to route production traffic through a service?" | data residency, latency | objections |
-| Habit | "What do you still do outside it?" | scripts, spreadsheets | switchingDynamics |
+| Push | "Walk me through the last time you fixed a failed webhook before [the change they named]. What happened?" | lost events, manual re-sends | switchingDynamics |
+| Pull | "You mentioned [the change they named]. What had you seen, read or heard before that?" | replay, search by id | coreProblem |
+| Anxiety | "Before [the change they named], what did you check or ask about?" | data residency, latency | objections |
+| Habit | "The last time you fixed a failure, what else did you use?" | scripts, spreadsheets | switchingDynamics |
 
 ## 6. Hypothesis probes
 
 H1 probe: "Tell me about the last failure. What did you open first?" Follow-up: "What did you look for there?" Contradiction: they open delivery logs and never read the payload.
 
-H2 probe: "When did you last replay a webhook?" Follow-up: "How long after it failed?" Contradiction: replays happen weeks later, in a batch.
+H2 probe: "Tell me about the last time a webhook failed. What did you do next?" Follow-up: "How long after the failure was that?" Contradiction: they never replay it, or replay it weeks later in a batch.
 
 H3 probe: "What did you have before this?" Follow-up: "Who built it, and who still maintains it?" Contradiction: nobody built anything; they started with the vendor.
 
@@ -65,9 +65,24 @@ H3 probe: "What did you have before this?" Follow-up: "Who built it, and who sti
 
 "What did I not ask that I should have?" "Who else deals with this?" "May I follow up if I have a question?" Thank them by name and say when the notes will be filed.
 
+## Time plan
+
+The four force probes get a little over a minute each. The three hypothesis probes get a little over two.
+
+| Section | Minutes |
+|---|---|
+| 2. Opening and consent | 3 |
+| 3. Context questions | 5 |
+| 4. Timeline questions | 22 |
+| 5. Force probes | 5 |
+| 6. Hypothesis probes | 7 |
+| 7. Close | 3 |
+| Total | 45 |
+
 ## 8. Interviewer notes
 
 - If they pitch a feature, ask: "When did that last come up? What did you do?"
+- If the interviewee has stopped using it, open section 4 with: "Tell me about the day you stopped using it. What were you working on?"
 - Leave five seconds of silence after every answer before probing.
 - Cut first if short of time: section 3 question 3, the passive looking stage, H3.
 
@@ -76,7 +91,3 @@ H3 probe: "What did you have before this?" Follow-up: "Who built it, and who sti
 | Timeline | event date, who, cost | |
 | Forces | each force in their words | |
 | Hypotheses | support or contradiction with the quote | |
-
-## Open decisions
-
-1. Interview churned users in the same round? Recommend: no, run a separate guide, because the timeline anchors differ.

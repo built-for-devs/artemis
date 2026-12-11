@@ -42,9 +42,15 @@ export function childEnv(env: Record<string, string | undefined>): Record<string
   return out;
 }
 
+/**
+ * How long a run's fake servers get to start. Claude Code's default is 30 seconds; on a busy
+ * machine they can take longer, and the session then starts without their tools.
+ */
+export const MCP_START_TIMEOUT_MS = 120_000;
+
 export function runClaude(opts: ClaudeRunOptions): Promise<ClaudeRun> {
   return new Promise((resolve, reject) => {
-    const child = spawn(opts.bin ?? process.env["CLAUDE_BIN"] ?? "claude", opts.args, { cwd: opts.cwd, stdio: ["pipe", "pipe", "pipe"], env: opts.env ?? childEnv(process.env) });
+    const child = spawn(opts.bin ?? process.env["CLAUDE_BIN"] ?? "claude", opts.args, { cwd: opts.cwd, stdio: ["pipe", "pipe", "pipe"], env: { MCP_TIMEOUT: String(MCP_START_TIMEOUT_MS), ...(opts.env ?? childEnv(process.env)) } });
     let stdout = "";
     let stderr = "";
     let timedOut = false;
@@ -188,6 +194,16 @@ export function transientFailure(run: ClaudeRun): string | null {
   if (end.status === 401 || end.status === 403 || end.texts.some((t) => LOGIN_TEXT.test(t))) return "the API refused the login";
   if (typeof end.status === "number" ? end.status >= 500 : end.texts.some((t) => API_DOWN_TEXT.test(t))) return "the API failed or was overloaded";
   return null;
+}
+
+/**
+ * The servers in `expected` that the session started without, each with its status. `listed` is the
+ * init event's `mcp_servers`; output without that list says nothing about the servers.
+ */
+export function unconnectedServers(expected: readonly string[], listed: unknown): string[] {
+  if (!Array.isArray(listed)) return [];
+  const status = new Map(listed.map((s: { name?: unknown; status?: unknown }) => [s.name, s.status]));
+  return expected.filter((name) => status.get(name) !== "connected").map((name) => `${name} (${status.has(name) ? String(status.get(name)) : "not listed"})`);
 }
 
 /** Parses `--output-format stream-json --verbose` output. */

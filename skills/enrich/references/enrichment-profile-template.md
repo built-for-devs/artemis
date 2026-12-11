@@ -47,12 +47,17 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Contact id | Field | Value | Source URL | Read on | Confidence |
   |---|---|---|---|---|---|
 
+  Then, only when a lookup returned an unverified match, the candidate matches:
+
+  | Contact id | Candidate field | Value | Source | Read on | Confidence |
+  |---|---|---|---|---|---|
+
   Then the public footprint, at most three items per contact:
 
   | Contact id | Item | URL | Why it matters to the audience |
   |---|---|---|---|
 
-- **Voice notes:** one row per contact and field, so each field has its own label; repeat the URL when one page supports several. URLs are public; a note such as "person record" is not a source. An inferred field reads "Inferred from <basis>" in the Confidence column. A field whose sources disagree gets one row per value, each with its source, and its Profiles cell shows both values.
+- **Voice notes:** one row per contact and field, so each field has its own label; repeat the URL when one page supports several. URLs are public; a note such as "person record" is not a source. An inferred field reads "Inferred from <basis>" in the Confidence column. A field whose sources disagree gets one row per value, each with its source, and its Profiles cell shows both values. Candidate matches has one row per field and value too, and its Source column names the source, with the URL when the lookup gave one; its values stay out of Profiles.
 
 ## 4. Fit
 

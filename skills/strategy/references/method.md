@@ -9,7 +9,7 @@
 | Series B+ | adding channels and segments without losing the message | messaging that splits by segment; teams disputing attribution; channels that saturate; process outgrowing signal | one source for definitions, messaging per segment from one positioning, marginal return per channel |
 | Enterprise | winning accounts with long cycles and several buyers | measures that lag by quarters; user love mistaken for buyer budget; security and procurement blockers; sales enablement gaps | leading measures with a lag stated, buyer-side proof, objection handling, a security and trust page |
 
-Stage comes from the person. The evidence check: the strategy cites at least one fact from step 1 that supports the named failure mode.
+Stage comes from the person, and the failure mode comes from that stage's row only. The evidence check: the strategy cites at least one fact from step 1 that supports the named failure mode.
 
 ## Objective format
 
@@ -21,7 +21,7 @@ Stage comes from the person. The evidence check: the strategy cites at least one
 - Metric slug: lowercase snake case with the period, such as `sessions_28d`, `search_clicks_28d`, `pipeline_open`. Use slugs `get_metrics` returns. A measure with no recorded slug gets a new one, and `daily-review` records it once its source is connected.
 - Baseline: the latest recorded value and its date, or "baseline to establish".
 - Source: the tool that holds the reading. For an event not recorded yet: "analytics, event to add: `<event>`".
-- Target: the person's number ("given by <name>"), a proposed number with its basis, or "set after the first reading" when there is no baseline. A target in words is turned into a number and labelled the same way. The basis is the change the metric made across its last eight points, shown beside it.
+- Target: the person's number as they gave it ("given by <name>"), whatever an earlier strategy or the latest reading says, a proposed number with its basis, or "set after the first reading" when there is no baseline. A target in words is turned into a number and labelled the same way. The basis is the change the metric made across its last eight points, shown beside it.
 
 Worked example: `search_clicks_28d` has eight weekly readings from 410 to 520. The proposal is "proposed: 560, the top of the last eight readings plus the largest weekly gain". The person confirms or replaces it.
 

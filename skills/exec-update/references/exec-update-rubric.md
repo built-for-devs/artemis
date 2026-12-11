@@ -70,7 +70,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 **Maps to:** Cross-cutting.
 
 ### 6. Length and shape
-**What's scored:** an update holds to 150 to 300 words; a one-pager to 350 to 550; sections in order.
+**What's scored:** an update holds to 150 to 300 words; a one-pager to 350 to 550; sections in order. Headings, table cells and link text count; link addresses do not.
 
 **Score guide:**
 - 0 = well outside the range

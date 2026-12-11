@@ -10,6 +10,7 @@ Only these fields are collected. Each carries its source, the date read and a co
 | Company what-it-does | One sentence | Company site |
 | Company engineering size | A band, as published | Company site, public job listings count, Treg |
 | Company stage | Funding stage as announced | Company announcement, Treg |
+| Profile link | URL of the public profile the lookup returned | Public profile |
 | Role | Title as the person published it | Company team page, public GitHub bio, speaker page |
 | Seniority | Individual contributor, lead, manager or executive | The title only, never another field. Labelled inferred, with the title quoted, unless the source states the level |
 | Stack | Languages and tools | Public repositories, the person's own posts |
@@ -26,6 +27,17 @@ Only these fields are collected. Each carries its source, the date read and a co
 | inferred | Derived from other fields (seniority from a title, stack from repositories, a company name from a domain); the basis is stated, and the URL is the page the basis came from |
 
 When sources disagree on a field, keep every value with its source, label it single source (sources disagree), and never call it confirmed or pick one silently.
+
+## Candidate matches
+
+A match the adapter marks unverified may be someone else. It still goes in the artifact, in the Candidate matches table of section 3, so a person can check it:
+
+- One row per person field returned (profile link, role, country), with its value, its source and the label its sources give it. A field whose sources disagree gets one row per value: the conflict is shown here, not only mentioned under gaps.
+- A name the lookup returned is not on the field list. Its row reads "Returned, not kept", with the source and label.
+- In Profiles, the person cells read "not found", and section 5 gives the reason: "unverified candidate, see section 3". Company fields come from the domain, not the match, so they stay in Profiles.
+- A candidate's fields never count toward fit.
+
+A role mailbox has no candidate: the account matched to it is dropped.
 
 An inferred field is shown in italics with the inference: "stack: Go (inferred from 6 of 8 public repositories)".
 

@@ -646,8 +646,10 @@ the CLI's own error result, so a skill that writes about limits does not set it 
 tries each, after a wait of 5 and then 20 seconds:
 
 - *The run*, when the process died or the API failed (a lost connection, a 5xx, an overload) before
-  the model gave a result. It starts over in a fresh temporary folder. Any result from the model
-  stands, the turn limit included, and so does a run that reached our own timeout.
+  the model gave a result, or when the session started without one of the case's fake servers
+  (Quiver, treg or a source), so the model had no tools to work with. Those servers get 2 minutes to
+  start. The run starts over in a fresh temporary folder. Any other result from the model
+  stands, the turn limit included, and so does a run that had its servers and reached our own timeout.
 - *The grading*, when the grader call failed, timed out or gave output that does not parse. It gets
   the same transcript. A completed grade is never asked for again, whatever it says.
 

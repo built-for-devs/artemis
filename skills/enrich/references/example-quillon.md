@@ -18,8 +18,8 @@ Audience: security-minded-backend-engineers · 2026-11-27 · Score 26/30 · Quiv
 | After cleaning | 5 (1 role mailbox on a free-mail domain, no person and no company) |
 | Resolved to a company | 4 |
 | Resolved to a person | 3 |
-| Not found | 2 persons (sg_1044, sg_1046) |
-| Sources used | Company sites, public GitHub |
+| Not found | 2 persons (sg_1044, one unverified candidate; sg_1046) |
+| Sources used | Dev Trace free layers (Gravatar, GitHub), company sites, public GitHub |
 | Paid calls made and cap | 0 calls; no cap set; Treg not connected |
 
 ## 2. Profiles
@@ -55,6 +55,17 @@ Audience: security-minded-backend-engineers · 2026-11-27 · Score 26/30 · Quiv
 | sg_1045 | Seniority | Individual contributor | https://bellwether-data.example/about | 2026-11-27 | Inferred from the title "Senior backend engineer" |
 | sg_1045 | Stack | Python, Rust | https://github.example/ines-varga | 2026-11-27 | Inferred from 5 of 6 public repositories |
 
+Candidate matches, unverified:
+
+| Contact id | Candidate field | Value | Source | Read on | Confidence |
+|---|---|---|---|---|---|
+| sg_1044 | Profile | https://github.example/jo-pike | GitHub | 2026-11-27 | Single source, candidate |
+| sg_1044 | Name | Returned, not kept | GitHub, https://github.example/jo-pike | 2026-11-27 | Single source, candidate |
+| sg_1044 | Country | Norway | GitHub, https://github.example/jo-pike | 2026-11-27 | Single source (sources disagree), candidate |
+| sg_1044 | Country | Denmark | Gravatar, no URL returned | 2026-11-27 | Single source (sources disagree), candidate |
+
+Public footprint:
+
 | Contact id | Item | URL | Why it matters to the audience |
 |---|---|---|---|
 | sg_1042 | Repository: a Terraform module for rotating database credentials | https://github.example/lioba-okonkwo/rotate-db | Solves the rotation problem the product addresses |
@@ -74,7 +85,7 @@ Audience: security-minded-backend-engineers · 2026-11-27 · Score 26/30 · Quiv
 
 | Contact id | Field | Why empty | What would fill it |
 |---|---|---|---|
-| sg_1044 | Role | No public team page; no public GitHub profile for the address | The signup form asking for a role |
+| sg_1044 | Role | No public team page; the only profile match is an unverified candidate, see section 3 | The signup form asking for a role |
 | sg_1042 | Engineering size | Company does not publish it | Treg company data |
 | sg_1043 | Stack | No public repositories | The signup form asking for a stack |
 | sg_1046 | Company | Role mailbox on a free-mail domain | The person replying |

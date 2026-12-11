@@ -18,7 +18,7 @@ import { UNATTENDED_RULE } from "../../src/eval/unattended.ts";
 import { isUsageLimit, stopsRelease, TreeChangedError, UsageLimitError } from "../../src/errors.ts";
 import { packageRoot } from "../../src/paths.ts";
 import { allDone, limiter, type Limiter } from "../../src/util/limiter.ts";
-import { hitUsageLimit, parseStream, runClaude, transientFailure, type ClaudeRun, type OtherToolUse } from "./claude-cli.ts";
+import { hitUsageLimit, parseStream, runClaude, transientFailure, unconnectedServers, type ClaudeRun, type OtherToolUse } from "./claude-cli.ts";
 import { brandNames, buildEvalWorkspace, loadOverlay, skillAdapters, sourceStates, stripFixtureNote, wantsTreg } from "./eval-workspace.ts";
 import { cutText, MAX_LOGGED_RESULT } from "./log-text.ts";
 import { SOURCE_KINDS, type SourceKind } from "./fake-sources.ts";
@@ -356,13 +356,17 @@ async function attempt(skill: string, c: EvalCase, opts: Options, prep: Prepared
     const mcpConfig = join(work, "mcp.json");
     const wsFile = join(work, "workspace.json");
     writeFileSync(wsFile, JSON.stringify(prep.workspace));
-    writeFileSync(mcpConfig, JSON.stringify({ mcpServers: mcpServers(prep, wsFile, callLog) }));
+    const servers = mcpServers(prep, wsFile, callLog);
+    writeFileSync(mcpConfig, JSON.stringify({ mcpServers: servers }));
     const args = runArgs(opts, prep, skill, mcpConfig, prep.workspace.repoFiles ? cwd : undefined);
     // A process that could not start gave no result either.
     const run = await runClaude({ args, cwd, stdin: prep.prompt, timeoutMs: opts.runTimeoutMs }).catch((err: unknown): ClaudeRun => ({ stdout: "", stderr: err instanceof Error ? err.message : String(err), code: null, timedOut: false }));
     if (hitUsageLimit(run)) throw new UsageLimitError();
     const stream = parseStream(run.stdout);
-    const again = transientFailure(run);
+    // Without its servers the model never had the tools the case is about, so its answer is no result.
+    const missing = unconnectedServers(Object.keys(servers), stream.mcpServers);
+    const noServers = missing.length ? `the run started without ${missing.join(", ")}` : null;
+    const again = noServers ?? transientFailure(run);
     if (again && !last) return { again, spent: spentOn(stream.result) };
     const calls = readCalls(callLog);
     const otherToolUses = withSkillText(stream.otherToolUses, opts.pluginDir);
@@ -378,7 +382,7 @@ async function attempt(skill: string, c: EvalCase, opts: Options, prep: Prepared
       otherToolUses,
     };
     if (!stream.result || again) {
-      const detail = stream.result ? `run ended on an API error: ${stream.finalText.slice(0, 400)}` : `run produced no result (exit ${run.code}${run.timedOut ? ", timed out" : ""}): ${run.stderr.slice(0, 400)}`;
+      const detail = noServers ?? (stream.result ? `run ended on an API error: ${stream.finalText.slice(0, 400)}` : `run produced no result (exit ${run.code}${run.timedOut ? ", timed out" : ""}): ${run.stderr.slice(0, 400)}`);
       return { record: { ...record, error: detail, results: failed(c, "run failed"), ...(again ? { unfinished: true } : {}) } };
     }
     const runNote = subtype === "success" ? "completed" : `ended early: ${subtype} after ${record.numTurns ?? "?"} turns (limit ${opts.maxTurns})`;
@@ -417,7 +421,7 @@ function withSpent(record: EvalRecord, earlier: Spent[]): EvalRecord {
 
 /**
  * Runs and grades one case. When the process or the API failed before the model gave a result
- * (transientFailure), it runs the case again from the start, at most MAX_RETRIES times. A result
+ * (transientFailure), or the run started without a server it needs, it runs the case again from the start, at most MAX_RETRIES times. A result
  * from the model is final, and so is a run that reached our timeout. Throws UsageLimitError.
  */
 export async function runEval(skill: string, c: EvalCase, opts: Options, prep: Prepared): Promise<EvalRecord> {

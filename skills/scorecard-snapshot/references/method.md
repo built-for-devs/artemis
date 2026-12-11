@@ -104,7 +104,7 @@ Don't add up daily or weekly users: the same person is in several days. Read the
 - `members_active` has a start date and no end date, so it can't count a finished period. Use `read_channels` and keep the messages inside the dates.
 - Quiver feedback records are `list_research_entries(product_signal: true)` rows whose `productNote` starts with `feedback;`, read in full as conventions section 13 says.
 - **`revenueInfluenced`** needs `currency`, `attributionRule` and `dealCount`. The attribution rule holds the whole rule, with what counts as DevRel work. Match people to deals with the join rules in `artemis:revenue-influence` (its `references/method.md`), but not its coverage threshold.
-- **Every won deal has to be checked.** List all deals won in the period (not those created in it). A deal is checked when its contacts or account could be looked up in every source of DevRel touches the rule names, whether or not a touch was found. Found only when all were checked, and then 0 is a real 0. Otherwise it is missing, with both counts: "3 of 5 won deals could be checked for DevRel work". The same holds for `prior`: leave it out when the prior period's won deals couldn't all be checked. No won deals at all is a real 0 from 0 deals.
+- **Every won deal has to be checked.** List all deals won in the period (not those created in it). A deal is checked when its contacts or account could be looked up in every source of DevRel touches the rule names, whether or not a touch was found. Found only when all were checked, and then 0 is a real 0. Otherwise it is missing, and the reason starts with both counts: "<n> of <m> won deals could be checked for DevRel work", where `<n>` is the deals that could be checked. Why the others couldn't comes after it, never instead of it. The same holds for `prior`: leave it out when the prior period's won deals couldn't all be checked. No won deals at all is a real 0 from 0 deals.
 - **One currency.** When the won deals that count are in several currencies, it is missing unless the source gives a converted total: "The deals are in USD and EUR, and HubSpot gives no converted total". Never convert or add them yourself.
 - The `crm` adapters read contacts and companies, not deals. Deals need the CRM's own read tool. Without one this number is missing: "The CRM connection can't read deals".
 - `byTouchpoint` is optional: the kind of work ("Workshops"), never a person, an account or a deal. Each deal is in one row, its first touch, so the rows never add up to more than `value`.
@@ -182,6 +182,7 @@ A reason is one plain sentence of at most 300 characters. It says what is in the
 | "N/A" | "No billing tool is connected" |
 | the tool's own error text | "PostHog refused the connection; reconnect it" |
 | "Not enough data" | "No event for this stage in the tracking plan" |
+| "Some won deals have no account, so they could not be checked" | "7 of 9 won deals could be checked for DevRel work; the others have no account in the CRM" |
 
 ## The save
 
@@ -222,4 +223,4 @@ Pick one, by this order:
 2. Work out the change as a share of the prior. For percentages use points instead, and count 10 points like 10%.
 3. Take the largest, up or down.
 
-State the number, the prior and the change. Don't give a cause. With nothing to compare, write "Nothing to compare yet: this is the first snapshot" or why.
+State the number, the change in percent (or points), the prior and the value now. Don't give a cause. With nothing to compare, write "Nothing to compare yet: this is the first snapshot" or why.

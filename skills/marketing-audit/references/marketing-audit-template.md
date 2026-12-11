@@ -1,6 +1,6 @@
 # Marketing audit template
 
-The skeleton every run of this skill fills. A single-channel re-run replaces that channel's section and its scorecard row, and keeps the rest. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**.
+The skeleton every run of this skill fills. A single-channel re-run replaces that channel's section and its scorecard row, recomputes the overall and the top fixes, and copies every other row and channel section unchanged. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**.
 
 ## Title block
 
@@ -18,14 +18,14 @@ The skeleton every run of this skill fills. A single-channel re-run replaces tha
   | Channel | Score | Checks passed | Last audit | Change | Scored on |
   |---|---|---|---|---|---|
 
-  Rows: Website, SEO, AI visibility, AI readiness (N of M in the Score column), Social, Paid. Not scored and not running channels say so in the Score column.
+  Rows: Website, SEO, AI visibility, AI readiness (N of M in the Score column), Social, Paid. Not scored and not running channels say so in the Score column. Scored on is the date the channel was last checked, filled on every row, including not scored and not running ones.
 - **Voice notes:** numbers only; no grade letters, no colours described in words.
 
 ## 2. Website
 
 - **Purpose:** the owner sees which website checks passed and why the number is what it is.
 - **Length:** 80 to 250 words.
-- **Structure:** one line with the score and points earned of available. Then a table:
+- **Structure:** one line with the score and both sums, added up from the table: `Earned <points of each pass> = <n>. Available <n> + <points of each fail> = <m>. Score <n> / <m> = <score>.` Then a table:
 
   | Id | Check | Points | Result | Evidence |
   |---|---|---|---|---|

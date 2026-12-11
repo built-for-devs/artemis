@@ -6,7 +6,7 @@ The skeleton for a daily review that has something to report. A silent day produ
 
 - **Purpose:** tells a reader which day and which sources.
 - **Length:** 20 to 50 words.
-- **Structure:** `# Daily review: <YYYY-MM-DD>`, then one line: sources read, run id, Quiver artifact link.
+- **Structure:** `# Daily review: <YYYY-MM-DD>` (the run day, or the `date` given), then one line: the day the numbers are for, sources read, run id, Quiver artifact link.
 - **Voice notes:** no adjectives.
 
 ## 1. Headline
@@ -31,13 +31,13 @@ The skeleton for a daily review that has something to report. A silent day produ
 ## 3. Everything else
 
 - **Purpose:** the person sees what held and what has no range yet.
-- **Length:** 30 to 200 words.
+- **Length:** 30 to 200 words, page rows not counted.
 - **Structure:** a table:
 
   | Metric | Source | Value | Delta | Usual range |
   |---|---|---|---|---|
 
-  Usual range shows the band, or "not established (<k> of 8 weeks)".
+  Usual range shows the band, or "not established (<k> of 8 weeks)". Page rows go in a second table, one line per page with its clicks, impressions, CTR and position; breakdown rows read to explain a move go in one sentence under it.
 - **Voice notes:** every number read appears here or in section 2.
 
 ## 4. Plan measures

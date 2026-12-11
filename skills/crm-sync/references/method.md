@@ -79,7 +79,7 @@ The skill builds its change set in this shape before writing, so the report can 
 }
 ```
 
-The report lists the record id from the CRM, not the hash or the email.
+The report lists the record id from the CRM, not the hash or the email. A contact that is not in the CRM yet is listed by `<window end YYYY-MM-DD>:<position in the change set>`, marked "new".
 
 ## Batch decision payload
 

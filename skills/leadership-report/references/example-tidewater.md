@@ -12,13 +12,13 @@ Reader: Naledi Mokoena, CEO · Recipients: Naledi Mokoena, Idris Falk · 2026-11
 
 ## 1. Summary
 
-| Number | This period | Previous period | Plan | Source |
-|---|---|---|---|---|
-| New accounts, 28d | 214 | 209 | 207 expected | analytics |
-| Activated accounts, 28d | 79 | 71 | 84 expected | analytics |
-| Opportunities created | 21 | 17 | no target | crm |
-| Open pipeline | $561,000 | $498,000 | $514,000 expected | crm |
-| Won | 4 deals, $96,000 | 3 deals, $61,000 | no target | crm |
+| Headline | This period | Against previous period | Source |
+|---|---|---|---|
+| New accounts | 214 | up | analytics |
+| Open pipeline | $561,000 | up | crm |
+| Revenue won | $96,000 | up | crm |
+| Opportunities created, part of the period | 21 | up | crm |
+| Activated accounts | 79 | up | analytics |
 
 ## 2. Results against the plan
 
@@ -36,9 +36,16 @@ Source period for influence figures: "Revenue influence: 2026-08-02 to 2026-10-3
 
 | Measure | This period | Previous period | Source |
 |---|---|---|---|
+| New accounts, 28d | 214 (2026-10-04 to 2026-10-31) | 209 (2026-09-03 to 2026-09-30) | analytics |
+| Open pipeline | $561,000 (2026-10-31) | $498,000 (2026-09-30) | crm |
+| Revenue won | $96,000 (4 deals, 2026-10-01 to 2026-10-31) | $61,000 (3 deals, 2026-09-01 to 2026-09-30) | crm |
+| Opportunities created, part of the period | 21 (2026-10-01 to 2026-10-28) | 17 (2026-09-01 to 2026-09-28) | crm |
+| Activated accounts, 28d | 79 (2026-10-04 to 2026-10-31) | 71 (2026-09-03 to 2026-09-30) | analytics |
 | Pipeline touched by content, each opportunity once | $318,000 | $244,000 | revenue-influence |
 | Won, touched by content | $52,000 | $30,000 | revenue-influence |
 | Won where the account had asked for a shipped feature | $64,000 (1 deal) | $0 | revenue-influence |
+
+Revenue won and open pipeline have recorded readings to 2026-10-31. The readings for opportunities created stop at 2026-10-28, so that row compares the first 28 days of each month.
 
 Figures show association with content and shipped feedback, not cause.
 

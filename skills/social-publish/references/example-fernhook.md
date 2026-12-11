@@ -24,15 +24,19 @@ Decision dec_8f3a21 · mode schedule · outcome done · run 2026-12-01 08:12 UTC
 
 ## 2. Preflight
 
+```text
+Length: 1,042 of 3,000 characters (counted with code)
+Link: 1 link, UTMs present
+Vocabulary: none found
+Placeholders: none found
+```
+
 | Check | Result | Detail |
 |---|---|---|
 | Decision status and answer | pass | answered, yes |
 | Parameters | pass | all present |
 | Adapter | pass | the social adapter (Typefully) supports LinkedIn |
 | Text match | pass | post p1 starts with the approved opening line |
-| Length | pass | 1,042 of 3,000 characters |
-| Links | pass | one link, four UTM parameters |
-| Vocabulary | pass | no wordsToAvoid word found |
 | Time | pass | 2026-12-02T09:00:00Z is after the run time |
 
 ## 3. Result
@@ -68,7 +72,7 @@ Decision dec_8f3a22 · mode schedule · outcome failed · run 2026-12-01 08:13 U
 | Adapter | pass | Typefully supports X |
 | Text match | fail | post p2 in the artifact now starts "Retries hide failures." The approved opening line was "Retries hide the bug. Dead-letter queues show it." The artifact was updated at 2026-11-30 21:05 UTC, after the answer. |
 
-Checks after the text match were not run.
+Checks after the text match were not run, so there are no length, link, vocabulary or placeholder lines.
 
 ## 3. Result
 

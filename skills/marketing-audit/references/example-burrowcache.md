@@ -27,7 +27,7 @@ Overall 52 (mean of website, SEO, AI visibility, social). AI readiness: passes 1
 
 ## 2. Website
 
-65 of 100 points.
+Earned 15 + 10 + 10 + 10 + 10 + 10 = 65. Available 65 + 15 + 10 + 10 = 100. Score 65 / 100 = 65.
 
 | Id | Check | Points | Result | Evidence |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ Overall 52 (mean of website, SEO, AI visibility, social). AI readiness: passes 1
 
 ## 3. SEO
 
-55 of 85 points available = 65. S7 not run.
+Earned 15 + 15 + 10 + 15 = 55. Available 55 + 15 + 15 = 85. Score 55 / 85 = 65. S7 not run.
 
 | Id | Check | Points | Result | Evidence |
 |---|---|---|---|---|

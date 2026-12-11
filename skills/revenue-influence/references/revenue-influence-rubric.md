@@ -15,13 +15,13 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 ## Dimensions
 
 ### 1. Coverage first
-**What's scored:** coverage of source and matched contacts is shown before any total, and totals computed in the run are withheld below the threshold. A recorded reading shown with its date and the coverage is not a computed total.
+**What's scored:** coverage of source and matched contacts is shown before any total, and content amounts computed in the run are withheld below the threshold. Counts of matched opportunities may still be shown. A recorded reading shown with its date and the coverage is not a computed total.
 
 **Score guide:**
 - 0 = totals with no coverage
 - 2 = coverage stated as one number
 - 4 = coverage by source, matched and domain-only; threshold not stated
-- 5 = coverage by each, threshold stated, totals withheld when below it
+- 5 = coverage by each, threshold stated, content amounts withheld when below it
 
 **Maps to:** Cross-cutting.
 

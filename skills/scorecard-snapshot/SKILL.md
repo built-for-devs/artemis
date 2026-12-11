@@ -71,7 +71,7 @@ Load `references/method.md` for the dates, the reading rules and the save shape.
    - Anything else (not connected, refused, timed out after two retries, only part of the pages, only today's value for a past day, deals that couldn't all be read or checked, an event that was never recorded, a percentage of nothing): `missing`, with one plain sentence that says why. Never 0, an estimate or last period's value.
    - One failing tool makes only its own numbers missing. Go on with the rest.
    - A missing number keeps its definition, target, currency and attribution rule.
-   - The reason starts with the cause the request or tool states for that number. For a share over zero items that cause is that there were none; a second cause (a read cut off) follows it.
+   - The reason starts with the cause the request or tool states for that number. For a share over zero items that cause is that there were none; a second cause (a read cut off) follows it. For influenced revenue with unchecked deals it starts with the count that could be checked, "<n> of <m> won deals could be checked for DevRel work", then says why the rest couldn't.
 6. **Check, then save once.** Every number of every section that is on is present. The four optional revenue numbers are there only when the setup or the last snapshot has them. Totals only: no names, emails, companies, ids, raw events or keys, in any field or title. Write `definition`, `reason` and `attributionRule` yourself: no text copied from a tool's records, titles or error messages. Saved links have no query string and no fragment. Score the snapshot and the drafted summary against the rubric and fix what is low. Then `save_gtm_snapshot(period, period_start, period_end, sections)`, and always with the `run_id` when a run is open: on a person's sign-in it is the only sign that a run made the snapshot. Leave `captured_at` out for a normal run.
 7. **When Quiver refuses.** Read the message and act on its kind:
    - **A number or its text is wrong.** Fix that field from what the tools returned and save again, at most twice. If a number can't be fixed, make it missing. Never touch `period`, `period_start`, `period_end` or `captured_at` after a refusal, even when the message suggests another day. If one of them is refused, stop and report it.
@@ -97,14 +97,20 @@ For people who don't use Quiver. This is an exception to conventions section 1, 
 
 ## Output
 
-- **Deliverable.** A short plain summary that follows `references/scorecard-summary-template.md`: total company revenue first (also when it is missing), what was saved, what is missing and why, and the one change that matters most. Match the specificity of `references/example-tidegate.md`, not its numbers.
+- **Deliverable.** The final message: a short plain summary that follows `references/scorecard-summary-template.md`. After a save it always has these headings, in this order:
+  1. `## What was saved`: how many numbers, then total company revenue first, also when it is missing.
+  2. `## What was filled in`, only when you filled gaps in a run's snapshot (step 2), else no such heading: every number that was missing before and is found now, each with its value, also one already listed above.
+  3. `## What is missing`: each number and why, or "Nothing."
+  4. `## The change that matters most`: one sentence with the number, the change in percent (points for a percentage), the value before and the value now, and no cause. Pick it as "The change that matters most" in `references/method.md` says.
+
+  Notes and the score come after these four and never replace one. Match the specificity of `references/example-tidegate.md`, not its numbers.
 - **Becomes.** One snapshot per period in Quiver, or the files under "No Quiver". No artifact and no `record_metrics`.
 - **Score.** Against the rubric, before saving. A missing number never lowers it. After one fix, save and print the score: it needs no decision.
 - **Before you finish.** Check the final message against this list:
   - Total company revenue is the first number named, also when it is missing, with the reason.
-  - When you filled gaps in a run's snapshot (step 2), say which numbers were filled in, each with its value.
+  - Every heading the deliverable needs is there, the change that matters most included.
   - When you saved past periods (step 8), say the numbers were read today.
-  - No account, company, contact, email address or site name appears in the summary or in any field of the snapshot. Describe them by role or kind ("a customer's site", "one account"), and write no domain or hostname, even to say it was left out. A source that would name a customer goes under the catch-all channel the method names, and is never relabelled as another channel.
+  - No account, company, contact, email address or site name appears in the summary or in any field of the snapshot. Describe them by role or kind ("a customer's site", "one account"). Never write the name, domain or hostname to say it was left out: that line names it too, also in the notes and assumptions. A source that would name a customer goes under the catch-all channel the method names, and is never relabelled as another channel.
   - Influenced revenue appears only in a line marked DevRel, never in the line about the change that matters most.
   - When nothing was saved, the first line says so and gives the reason.
   - With a dashboard file: list each section left out and why, say which found numbers the file leaves out because it has no target for them, and that importing replaces the parts of the dashboard it names, including saved milestones and stage metrics.

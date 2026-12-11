@@ -6,12 +6,13 @@
 |---|---|
 | signups | new accounts |
 | activation rate | share of new accounts that reach first use |
-| open pipeline | value of open deals |
+| open pipeline | value of open deals, or number of open deals when the measure is a count |
 | search clicks | visits from search |
 | CAC | cost to win a customer, only if both cost and customers won are in a report |
 | content published | pieces shipped |
 | AI visibility score | share of buyer questions where AI assistants name us |
 | decision pending | approval waiting |
+| team shorthand (a post type, a test name, a launch kit) | what it is, in plain words: "posts about outages", "launch materials" |
 
 Use the business term, then the workspace's measure name in brackets the first time.
 
@@ -19,7 +20,7 @@ Use the business term, then the workspace's measure name in brackets the first t
 
 | Reader | Prefer |
 |---|---|
-| CEO | open pipeline, new accounts, spend against plan |
+| CEO | open deals, new accounts, spend against plan |
 | CFO | spend against plan, renewals due, cost per result where both numbers are reported |
 | Product lead | activation, feedback volume by theme, docs visits |
 | Sales lead | pipeline influenced, content used in deals, win-loss signals |

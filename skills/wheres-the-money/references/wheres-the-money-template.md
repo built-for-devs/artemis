@@ -1,6 +1,6 @@
 # Where's the money template
 
-The skeleton every run of this skill fills. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**. Every line is labelled `Sourced` with its link or `Judgment`, per `references/method.md`.
+The skeleton every run of this skill fills. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**. Every claim is its own bullet with one label, `Sourced: <fact> (<link>)` or `Judgment: <reading>`, per the Labelling rule in `references/method.md`. The artifact ends at Open decisions: coverage and score go in the final message.
 
 ## Title block
 
@@ -13,8 +13,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** a reader who reads nothing else knows which use cases bring in money and the one option to test first.
 - **Length:** 60 to 150 words.
-- **Structure:** three to five sentences: the top pattern and why, what buyers ask for most, the top option and its test. Then one line on how thin the price evidence is.
-- **Voice notes:** each sentence labelled. No hedging words in place of a label.
+- **Structure:** four to six bullets: the top pattern and why, what buyers ask for most, the top option and its test, and last `- Judgment: price evidence is <thin or solid>: <what sources give, and what none gives> (<link>)`.
+- **Voice notes:** one label per bullet; a fact and what you make of it are two bullets. No hedging words in place of a label.
 
 ## 2. Ranking
 
@@ -22,10 +22,10 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Length:** 40 to 150 words.
 - **Structure:** a table:
 
-  | Rank | Pattern | Rows | Named paying customers | Public figures | Compliance signals | Switching for price | Product fit | Decided by | Basis |
+  | Rank | Pattern | Rows | Named paying customers | Public figures | Compliance signals | Switching for price | Product fit | Decided by (Judgment) | Basis |
   |---|---|---|---|---|---|---|---|---|---|
 
-- **Voice notes:** "Decided by" names the ranking line from `references/method.md`.
+- **Voice notes:** "Decided by" names the ranking line from `references/method.md`, and whether the demotion applied and why. Basis holds `Sourced:` and the links. Nothing follows the table: a note on a count or a rank goes in the "Decided by (Judgment)" cell.
 
 ## 3. What buyers ask for
 
@@ -36,7 +36,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Requirement | Rows | Patterns | Example rows | Basis |
   |---|---|---|---|---|
 
-  Then one line per thing the team assumed matters that no source names.
+  Then one bullet per thing the team assumed matters that no source names: `- Judgment: no source names <thing>.`
 - **Voice notes:** only what a source names.
 
 ## 4. Differentiators
@@ -45,10 +45,10 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Length:** 60 to 250 words.
 - **Structure:** a table:
 
-  | Claim | Evidence for | Evidence against | Verdict | Basis |
+  | Claim | Evidence for | Evidence against | Verdict (Judgment) | Basis |
   |---|---|---|---|---|
 
-- **Voice notes:** verdicts from the method table only; each piece of evidence linked.
+- **Voice notes:** verdicts from the method table only; each piece of evidence linked. Basis is `Sourced:` and the links, or `Judgment: no source either way` for a claim with no evidence.
 
 ## 5. Options
 
@@ -56,24 +56,24 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Length:** 100 to 350 words.
 - **Structure:** a table, best first:
 
-  | # | Option | Who pays | Deal size | Time to first dollar | What the product lacks | 30-day test | Kills it | Basis |
+  | # | Option (Judgment) | Who pays | Deal size | What the product lacks | Time to first dollar (Judgment) | 30-day test (Judgment) | Kills it (Judgment) | Basis |
   |---|---|---|---|---|---|---|---|---|
 
-  Then "Doesn't survive", one line per dropped option with the reason, then "The strongest case against option 1" in two to four sentences.
-- **Voice notes:** deal size shows its source or `no source`; time to first dollar is Judgment. Basis lists the sources, then `Judgment:` naming the cells that are (method, Labelling rule). Each "Doesn't survive" line and the case against option 1 carry their own label.
+  Then the heading `### Doesn't survive`, one bullet per dropped option with the reason, then the heading `### The strongest case against option 1`, two to four bullets.
+- **Voice notes:** deal size shows its source or `no source`. Basis holds `Sourced:` and the links for who pays, deal size and what the product lacks; the headers already mark the rest as Judgment. Every bullet under the two headings starts with one label.
 
 ## 6. What every option needs first
 
 - **Purpose:** the team sees the work no option can skip.
 - **Length:** 40 to 150 words.
-- **Structure:** bullets, each with its basis.
+- **Structure:** bullets, each `Sourced: <gap> (<link>)` or `Judgment: <what is needed and why>`.
 - **Voice notes:** things, not tasks for named people.
 
 ## 7. Readout by team
 
 - **Purpose:** each team knows what to read and what not to claim.
 - **Length:** 100 to 300 words.
-- **Structure:** one subsection per team named in intake, each with: Read (section links), Use (what the evidence lets them do), Don't (what not to claim or promise). Each Use and Don't line starts with one label, `Sourced: <fact> (<link>)` or `Judgment: <reading>`; a second point is a second line.
+- **Structure:** one subsection per team named in intake, each with: Read (section links), Use (what the evidence lets them do), Don't (what not to claim or promise). Forms: `- **Read:** <section links only>`, `- **Use:** Sourced: <fact> (<link>)`, `- **Use:** Judgment: <what to do with it>`, `- **Don't:** Judgment: <what not to say or do> (<link to the reason>)`. Every team gets at least one of each **Use** form: the fact on its own line, then what to do with it on the next. For marketing that is the buyers' words or proof (`Sourced:`), then the message to lead with (`Judgment:`).
 - **Voice notes:** plain and specific; no team gets a claim whose verdict is not `holds`.
 
 ## Open decisions

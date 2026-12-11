@@ -16,7 +16,7 @@ metadata:
 
 Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, scoring, decisions and memory.
 
-This skill turns a use case harvest into a money answer. Every line is either a sourced fact with its link, or a judgment labelled `Judgment`. The two never mix in one sentence.
+This skill turns a use case harvest into a money answer. Every claim is either a sourced fact with its link, or a judgment labelled `Judgment`. A line carries one label: a sourced line holds only the fact, and a judgment may name the facts it rests on.
 
 ## Intake
 
@@ -38,7 +38,7 @@ Load `references/method.md` for the ranking order, the differentiator verdicts, 
 4. **Test the differentiators.** For each item in `keyDifferentiators` and each claim in `messagingPillars`: the evidence for and against from the harvest, the builds, `whyAlternativesFallShort` and the competitor list, and one verdict per claim: `holds`, `parity`, `fails` or `unproven`. When a claim fails or is unproven, `create_task` to review it with the evidence; this skill proposes no context change.
 5. **Options.** Three to six options. For each: who pays, the offer, the deal size with its source (or `no source`), time to first dollar (Judgment), what the product lacks for it (from builds and buyer asks), a 30-day test, and the result that kills it. Then the strongest case against the top option.
 6. **What every option needs first.** The things no option can skip (a way to take payment, a contract, a compliance document, a missing feature), from the evidence.
-7. **Label.** Mark every line in every section, readout included, `Sourced` with its link, or `Judgment`; a link is a URL or a Quiver reference with its id (`references/method.md`, Labelling rule). One label per line: split a sentence that mixes the two. Before saving, go through the artifact line by line, Open decisions included, and fix every line that has no label, two labels, or `Sourced` with no link. On a Don't line the label comes after the bold word: `- **Don't:** Judgment: <text>` or `- **Don't:** Sourced: <fact> (<link>)`; `Assumed:` is for run assumptions only, never for a decision. A revenue range appears only when the person asks for one, and only as Judgment with its assumptions.
+7. **Label.** Follow the Labelling rule in `references/method.md`. Each claim is its own bullet with one label. `Sourced: <one sentence> (<link>)` is only for a sentence a reader can confirm in full by opening the link, and the link ends the bullet. Everything else is `Judgment:`, including what to do, what it means for us, and that no source exists; a judgment may name the facts it rests on. When unsure, write `Judgment:`. Headings state no claim, and no line of text introduces a list or table. Before saving, reread every bullet that starts with `Sourced:`, readout included: when it holds a second sentence or has no link, move the extra sentence to its own `Judgment:` bullet (a second **Use** line in the readout) or change the label. A revenue range appears only when the person asks for one, and only as Judgment with its assumptions.
 8. **Readout per team.** For each team the person named: what to read (links to sections), what the evidence lets them say or do, and what not to claim or promise yet. Sales gets the target list (named paying customers by pattern) and what can't be sold yet; marketing gets the message the evidence supports and the claims that failed; product gets buyer asks and fit gaps; engineering gets the product problems from the builds.
 
 ## Output
@@ -46,10 +46,10 @@ Load `references/method.md` for the ranking order, the differentiator verdicts, 
 - **Deliverable.** Follows `references/wheres-the-money-template.md`, every section in order and within its word range. Match the specificity of `references/example-rillway.md`, not its lengths, options or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", output_type: "wheres-the-money", title: "Where's the money: <product> <YYYY-MM-DD>", skill_used: "artemis:wheres-the-money", tags: ["artemis", "wheres-the-money", "<audience slug>"])`. A same-day rerun uses `update_artifact` with `output_type: "wheres-the-money"`. One task per differentiator that failed or is unproven.
 - **Score.** Against the rubric, routed by conventions section 6. The run ends with its own decision, so the score goes in that decision and the save carries no `score`.
-- **Final message.** Its literal first line is `Using: harvest <artifact id>, builds <artifact id or not built>, product <name>.` The confirmation is never left to the assumptions list.
+- **Final message.** Its literal first line is `Using: harvest <artifact id>, builds <artifact id or not built>, product <name>.` The confirmation is never left to the assumptions list. The rest fills the Final message skeleton in `references/method.md`, line for line, with no headline, recap or other block added: every finding, flag, coverage and score line in it carries one label, like the artifact. Coverage and score go here, not in the artifact.
 - **Ends with.** One `pick_one` decision: "Which option gets its 30-day test first?", with the top three options as `options` (keys are lowercase slugs), the top-ranked one recommended, the line that decided the rank as the reason, and as evidence the harvest's research entry for the pattern the recommended option targets (`Use cases: <pattern>`; the harvest saves one for each of its five largest patterns, found by that title), else the harvest artifact's URL. The action is `{ "skill": "wheres-the-money", "params": { "mode": "record", "artifact_id": "<id>" } }`. The pick starts no test on its own: its carry-out only records it as a task (below).
 
-The run ends with the artifact link, the coverage line (harvest and builds read, rows and patterns weighed, CRM read or not), the score and the Decisions block.
+The coverage line says which harvest and builds were read, the rows and patterns weighed, and whether the CRM was read.
 
 ## Carrying out a pick
 

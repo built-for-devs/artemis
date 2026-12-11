@@ -71,7 +71,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Record id | Class | Reason | Action | Task |
   |---|---|---|---|---|
 
-- **Voice notes:** record ids only; never emails or names. One task per class, not per record.
+- **Voice notes:** one row per class, with the id of every record in it; never emails or names, and never a count or a source value in place of the ids. A contact that is not in the CRM yet has no record id: list `<window end YYYY-MM-DD>:<position in the change set>`, marked "new". One task per class, not per record.
 
 ## 6. Guards
 

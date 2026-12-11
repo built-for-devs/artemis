@@ -20,7 +20,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry, `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `brandVoice`, `wordsToAvoid`, `proofPoints`, and `aiVisibility` (its `brand_terms` split branded from non-branded search queries).
 2. **Site and accounts.** Call `get_integrations` with no category before `get_aeo_history` and before any page is opened, even when the request names the site. The site is the domain in the request, else the search console entry's `fields.property` (`sc-domain:example.com` means `https://example.com`). The brand accounts are the social entry's `fields`, one per network, as written there. Never build either from the company name or infer an account from a follower metric. When either is missing, the line says "none found in Quiver" for it. Then write this line and keep it: "Auditing <site> (from <the request or the search console property in Quiver>) and the brand accounts <network: account, network: account> (from the social integration in Quiver)." It is the first line of the final message and sits under the artifact's title line, in a full audit.
-3. **Lists.** `list_competitors`. `get_visibility_history` for each set and `get_aeo_history(site)` for the AI channels. `get_metrics(since: <56 days back>)` for the numbers `daily-review` already recorded. `list_artifacts` filtered to the tag `marketing-audit` for the last audit to compare against. `list_tasks` so a top fix that already has an open task is not raised again.
+3. **Lists.** `list_competitors`. `get_visibility_history` for each set and `get_aeo_history(site)` for the AI channels; when the request names one channel, skip both unless it is that channel. `get_metrics(since: <56 days back>)` for the numbers `daily-review` already recorded. `list_artifacts` filtered to the tag `marketing-audit` for the last audit to compare against. `list_tasks` so a top fix that already has an open task is not raised again.
 4. **Memory.** `recall(query: "marketing audit", scope: "me")` and `recall(query: "marketing audit", scope: "workspace")` when the memory tools exist. Apply working preferences (owners per channel, channels the team does not run), never facts about the market.
 5. **Rubric.** Look up the workspace rubric for `marketing-audit` (conventions, section 5). When there is none, offer the shipped one in `references/marketing-audit-rubric.md`.
 6. **Scope.** All six channels, unless `channel` names one. Paid is audited only when analytics shows paid traffic or a public ad library shows running ads; otherwise it is "not running" and left out of the overall.
@@ -30,7 +30,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 Load `references/method.md` for the checks per channel, their points and their evidence.
 
-1. **Each channel is a list of checks with points that sum to 100.** A check passes or fails with evidence (URL, query, metric and value, or matched line), or is not run when its adapter is missing. Channel score = points earned divided by points available, times 100, rounded. A not-run check leaves the available points and is named in the coverage line.
+1. **Each channel is a list of checks with points that sum to 100.** A check passes or fails with evidence (URL, query, metric and value, or matched line), or is not run when its adapter is missing. Channel score = points earned divided by points available, times 100, rounded. A not-run check leaves the available points and is named in the coverage line. Fill the check table first, then work the score out from its rows: add the points of the passes, add the points of the passes and fails, divide. Write both sums on the channel's score line, and add them up again from the table before saving.
 2. **Website** with the `browser` adapter (home and key pages, desktop and a 375 px mobile viewport) and the `analytics` adapter (signup event in the last 28 days). Messaging checks compare page copy with `messagingPillars`, `proofPoints` and `wordsToAvoid`.
 3. **SEO** with the `search-console` adapter (indexed pages, clicks, queries, positions) and `analytics`. Non-branded means a query with no term from `brand_terms`. With Treg connected, referring domains and keyword difficulty add a check; without it, that check is not run and the coverage line says Treg would add backlink and difficulty data.
 4. **AI visibility** from the latest `ai-visibility` run: the channel score is that run's set score, weighted by prompts across sets, with the rollups as the checks behind it. When no run exists, or the person re-runs this channel, run `artemis:ai-visibility` in `run` mode first and use its result.
@@ -45,7 +45,13 @@ Load `references/method.md` for the checks per channel, their points and their e
 
 ### Re-running one channel
 
-With `channel` set: run that channel's checks only, then `update_artifact` on the latest audit with that channel's section replaced and its date shown, the scorecard row updated and the overall recomputed. The other channels keep their scores and dates. Top fixes are re-ranked across all channels.
+When the request names one channel, only that channel's result changes:
+
+1. `get_artifact` on the latest audit. Its text is what you edit.
+2. Run the named channel's checks only, and record only that channel's metric row.
+3. Replace the named channel's section and its scorecard row, with today in Scored on. Then recompute the overall from the scorecard, re-rank the top fixes across all channels, and update the title block and the coverage line.
+4. Copy every other scorecard row and channel section from the old text exactly as it is: score, checks passed, last audit, change and date, on "not scored" and "not running" rows too. Evidence keeps its exact words, including a word from `wordsToAvoid` quoted as what the check found, and copied sections get no added notes: the Scored on dates already show what was not re-run. A newer result in Quiver for another channel does not go in; it waits for a re-run of that channel. If an old row looks wrong, leave it and say so in the final message.
+5. Before saving, put the old and new text side by side and compare each scorecard cell, then each channel section. Only the named channel's row and section may differ. Put back anything else that changed, then `update_artifact` on that same audit.
 
 ## Output
 

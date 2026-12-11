@@ -30,7 +30,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Stage | Jobs | Served | Partly | Unserved | Score | Largest gap |
   |---|---|---|---|---|---|---|
 
-- **Voice notes:** name the job in the audience's words in Largest gap. Mark jobs with no research source `assumed`.
+  Jobs names every job at the stage, not a count. Served, Partly and Unserved are counts.
+- **Voice notes:** write each job, in Jobs and in Largest gap, in the words its source uses. Quotation marks only around words that appear in that source. Mark jobs with no research source `assumed` and leave the quotation marks off.
 
 ## 3. Accuracy sample
 
@@ -54,7 +55,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|---|---|---|
 
   When the quickstart was not run: counts of steps, commands, prerequisites and context switches, and the line `Time: not measured`.
-- **Voice notes:** state who gave permission to run it, or that no permission was given.
+- **Voice notes:** state who gave permission to run it, or that no permission was given and that the run asked for it.
 
 ## 5. Freshness and findability
 

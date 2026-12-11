@@ -26,7 +26,7 @@ What the skill prints: the list first, then, after the person answers, the read-
 
 - **Purpose:** the person sees exactly what will be recorded before anything happens.
 - **Length:** 10 to 80 words.
-- **Structure:** one line: `Recording: D1 yes, D3 no, D4 option b. D2 stays pending.`
+- **Structure:** one line before recording: `Recording: D1 yes, D3 no, D4 option b. D2 stays pending.` The final message repeats it above the results table as `Recorded: D1 yes, D3 no, D4 option b. D2 stays pending.` When the run only carried out answers already in Quiver, the line is `Already answered: D1 yes, D2 no.` instead.
 - **Voice notes:** name every untouched item as "stays pending".
 
 ## 3. Results

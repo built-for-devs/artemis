@@ -12,7 +12,7 @@ Signatory: Dolores Achebe, VP Engineering · Owner: Hamid Rao · Valid to 2026-1
 
 ## 1. Summary
 
-Orrin's compliance team told us that answering a regulator request for one claim takes about two days because they stitch exports from four systems by hand. This proposal covers a six-week pilot that routes audit events from the claims system into Granite Ledger and gives the compliance team a one-step export per claim. The pilot is priced at 18,000 euros fixed. It starts on 2027-01-11, subject to acceptance by 2026-12-31.
+Answering a regulator request for one claim takes Orrin's compliance team about two days, because they stitch exports from four systems by hand (call 2026-11-19: Jun Okeke). This proposal covers a six-week pilot that routes audit events from the claims system into Granite Ledger and gives the compliance team a one-step export per claim. The pilot is priced at 18,000 euros fixed. It starts on 2027-01-11, subject to acceptance by 2026-12-31.
 
 ## 2. What we heard
 
@@ -27,7 +27,7 @@ Orrin's compliance team told us that answering a regulator request for one claim
 
 | Criterion | Measure | Baseline | Target | Who measures | Status |
 |---|---|---|---|---|---|
-| Time to produce an audit trail for one claim | working hours from request to complete export | about 16 (Jun Okeke) | to agree | Orrin compliance | to agree by 2026-12-18 |
+| Time to produce an audit trail for one claim | working hours from request to complete export | about 16 (Jun Okeke) | to agree | Orrin compliance | to agree by 2027-01-08 (proposed) |
 | Claims-system events captured | share of audit event types flowing to Granite Ledger | 0 of 23 | 23 of 23 | Granite Ledger event report | agreed |
 
 ## 4. Scope
@@ -48,8 +48,8 @@ Orrin's compliance team told us that answering a regulator request for one claim
 | Milestone | Delivered | Owner (ours) | Owner (theirs) | Date | They provide |
 |---|---|---|---|---|---|
 | 1. Access | tenant, SSO, 10 users | Hamid Rao | Pavel Hruska | 2027-01-15 | SSO metadata |
-| 2. Ingestion | 23 event types flowing | Mei Tanaka | Jun Okeke | 2027-02-05 | test environment, event list |
-| 3. Export | per-claim export, three real claims | Mei Tanaka | Jun Okeke | 2027-02-19 | three claim ids |
+| 2. Ingestion | 23 event types flowing | Mei Tanaka | Jun Okeke | 2027-02-05 (proposed) | test environment, event list |
+| 3. Export | per-claim export, three real claims | Mei Tanaka | Jun Okeke | 2027-02-19 (proposed) | three claim ids |
 | 4. Review | results against the criteria | Hamid Rao | Dolores Achebe | 2027-02-22 | compliance sign-off |
 
 ## 6. Commercials
@@ -78,5 +78,4 @@ Dolores Achebe signs the order form and returns it to Hamid Rao. Within 3 busine
 
 ## Open decisions
 
-1. Confirm the 2027-01-11 start with Mei Tanaka's schedule. Recommend: yes, confirm before sending.
-2. Target for the first criterion is open. Recommend: agree by 2026-12-18 on a call with Jun Okeke and keep `to agree` in the proposal.
+1. Confirm the 2027-01-11 start and the two proposed dates with Mei Tanaka's schedule. Recommend: yes, confirm before sending.
