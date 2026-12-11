@@ -181,7 +181,7 @@ Memory holds how to work with each person, never marketing truth.
 A run is unattended when it runs in the agent, or when the session says no person will answer (an eval, a scheduled task). In an unattended run:
 
 1. **Don't ask and don't wait.** Where the skill would ask, take the most reasonable reading of the request and Quiver, and continue.
-2. **State each assumption in the run summary**, one line each: in the final message, and in the `run_finished` `summary` when there is a `run_id`: in its `line`, which is what people see in Quiver, and as an `assumptions` list. Also state it in the deliverable when its template has a place for it, such as **Open decisions**. A silent run (section 7) still prints only its one line.
+2. **State each assumption in the run summary**, one line each: in the final message, and in the `run_finished` `summary` when there is a `run_id`: in its `line`, which is what people see in Quiver, and as an `assumptions` list. Also state it in the deliverable when its template has a place for it, such as **Open decisions**. A silent run (section 7) still prints only its one line, and a skill whose own text keeps assumptions out of the final message prints none.
 3. **Create no decision for an assumption**, of any type.
 4. **Finish every step that needs no approval**, and create the decisions the skill declares as its output. Submitting a context proposal needs no approval unless the skill names a decision for it (section 2).
 5. **Keep every approval gate.** Never spend, publish, send or delete without approval (section 10). Never accept or apply a context proposal at all, approval or not: a person does that (section 2). Raise the decision the skill names, then finish the steps that don't depend on it. When the skill says the run ends at that decision, end there.
@@ -264,7 +264,7 @@ feedback; status: new; ticket: none; theme: webhook-retries
 ```json
 {
   "type": "yes_no",
-  "skill": "artemis:content-draft",
+  "skill": "artemis:<skill>",
   "question": "Publish 'Why webhooks fail silently' to the blog as drafted?",
   "summary": "1,400-word post for platform engineers; scored 8.4/10.",
   "artifact_id": "art_123",
@@ -273,7 +273,7 @@ feedback; status: new; ticket: none; theme: webhook-retries
   "reason": "Above the high line; every claim traces to proofPoints.",
   "score": 8.4,
   "action": { "skill": "content-publish", "params": { "content_id": "c_88", "target": "blog" } },
-  "idempotency_key": "content-draft:c_88:2026-11-27"
+  "idempotency_key": "<skill>:c_88:2026-11-27"
 }
 ```
 

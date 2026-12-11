@@ -74,7 +74,7 @@ Tooling alone did not change behaviour. 41 of 312 (13.1%, 95% interval 9.8 to 17
 
 ## 5. Method and limits
 
-Respondents answered an online questionnaire (v3, 14 questions). Responses were deduplicated by email address; incomplete responses were dropped. Proportions are reported with 95% Wilson intervals; two groups are said to differ only when their intervals do not overlap. Respondents came from Tallowmark's newsletter and one Slack community, so the sample describes readers of those channels, not engineering teams in general. The survey asks for recall of weekly frequency, which respondents may misjudge. Cross-tabulations show association and say nothing about cause.
+Respondents answered an online questionnaire (v3, 14 questions). Responses were deduplicated by email address; incomplete responses were dropped. Proportions are reported with 95 percent Wilson intervals; two groups are said to differ only when their intervals do not overlap. Respondents came from Tallowmark's newsletter and one Slack community, so the sample describes readers of those channels, not engineering teams in general. The survey asks for recall of weekly frequency, which respondents may misjudge. Cross-tabulations show association and say nothing about cause.
 
 ## 6. Landing page
 

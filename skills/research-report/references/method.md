@@ -67,7 +67,7 @@ Each chart is a table in the report, rendered from it afterwards:
 | Type | bar, stacked bar, dot plot or line; pie charts are not used |
 | X axis | what it shows, with units |
 | Y axis | what it shows; bars start at zero |
-| Data | each bar as count, n, percent and interval |
+| Data | each bar as count, n, percent and interval; a subgroup bar computed by hand is its count and n alone |
 | Title | the finding as a sentence, with no percent |
 | Source line | "n = <n>, <recruitment>, <field dates>" |
 

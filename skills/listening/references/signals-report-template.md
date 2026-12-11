@@ -30,7 +30,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | # | Platform | Thread (title, URL) | Cited by assistant | Audience | Open | Fresh | Fit | Reach | Recommend |
   |---|---|---|---|---|---|---|---|---|---|
 
-- **Voice notes:** one row per thread read, reply-worthy ones first and cited ones at the top; past 15 threads, the dropped ones are only counted in section 6. Audience, Open, Fresh and Fit each read `pass` or `fail` with the reason in a few words; Fresh gives the age and the platform's window. Recommend is yes or no with a reason in the decision, not here.
+- **Voice notes:** one row per thread read, reply-worthy ones first and cited ones at the top; past 15 threads, the dropped ones that don't fit the table are only counted in section 6. Audience, Open, Fresh and Fit each read `pass` or `fail` with the reason in a few words; Fresh gives the age and the platform's window. Recommend is yes or no with a reason in the decision, not here.
 
 ## 3. Reply drafts
 

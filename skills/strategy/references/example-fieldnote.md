@@ -34,7 +34,7 @@ Stage: Series A. The biggest risk is spreading across too many channels. Evidenc
 | Bet | Hypothesis | Key result | Owner | Cost | Kill criterion |
 |---|---|---|---|---|---|
 | Comparison pages for the three tools buyers name | If we publish three comparison pages, search clicks for comparison queries rise by 60 per 28 days (proposed: one and a half times the largest weekly gain of 40) | `search_clicks_28d` | Aiko Brandt | 6 hours per week | Under 20 added clicks after eight weeks (proposed: half the largest weekly gain) |
-| Working example in every post (continue) | If every post carries a runnable example, replies per post stay at or above last quarter's 4 | `search_clicks_28d` | Imani Cole | 2 hours per week | Replies fall below 2 per post for four posts (proposed: half of last quarter's 4) |
+| Working example in every post (continue) | If every post carries a runnable example, search clicks stay at or above the latest reading of 520 | `search_clicks_28d` | Imani Cole | 2 hours per week | Clicks under 430 for two readings (proposed: the lowest of the last eight) |
 | First-run checklist in the app | If new accounts see a three-step checklist, accounts with a published reference page rise | `accounts_first_reference_28d` | Tomasz Wirth | 10 hours of product work | No rise after two readings |
 
 ## 4. Not doing

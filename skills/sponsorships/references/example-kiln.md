@@ -25,8 +25,8 @@ Goal: trial starts · Budget ceiling: 6,000 USD · 2026-12-02 · Owner: Lena Har
 
 | Rank | Creator | Format | Score of 20 | Published count and date read | Published price | Price per 1,000 | Treg data |
 |---|---|---|---|---|---|---|---|
-| 1 | The Deploy Log (Ana Souza) | Dedicated send | 18 | 12,400 subscribers (published, media kit, read 2026-11-30) | 1,800 USD (published, media kit, read 2026-11-30) | 145 USD per 1,000 published subscribers | not connected |
-| 2 | Staging Notes (Idris Bello) | Classified slot | 15 | 5,100 subscribers (published, about page, read 2026-11-30) | 400 USD (published, about page, read 2026-11-30) | 78 USD per 1,000 published subscribers | not connected |
+| 1 | The Deploy Log (Ana Souza) | Dedicated send | 18 | 12,400 subscribers (published, media kit, read 2026-11-30) | 1,800 USD (published, media kit, read 2026-11-30) | 1,800 / 12.4 = 145 USD per 1,000 published subscribers | not connected |
+| 2 | Staging Notes (Idris Bello) | Classified slot | 15 | 5,100 subscribers (published, about page, read 2026-11-30) | 400 USD (published, about page, read 2026-11-30) | 400 / 5.1 = 78 USD per 1,000 published subscribers | not connected |
 | 3 | Rebase with Kit | Video read | 14 | 38,000 subscribers (published, channel page, read 2026-11-30) | none published | not computable | not connected |
 
 Running total of lowest published prices in rank order: 1,800, then 2,200. Rank 3 has no published price, so it is not added. The ceiling of 6,000 is not crossed.
@@ -56,7 +56,7 @@ Notes in the artifact in the same form. Staging Notes scores 15 (match 4, eviden
 >
 > Kiln gives every pull request a preview environment that runs locally first, so reviewers open a change without waiting for a deploy (https://kiln.example/docs/previews). Could you send rates, availability for a dedicated send in January, and the audience data you share with sponsors, such as role and geography?
 
-Numbers in this pitch: 3 developers interviewed (research r-12, r-19, r-33, read 2026-12-02). Claim source: docs /docs/previews, "Local-first previews".
+Numbers in this pitch: 3 of 9 interviewed developers named The Deploy Log (research r-12, r-19, r-33, read 2026-12-02). Claim source: docs /docs/previews, "Local-first previews".
 
 Pitches for Staging Notes and Rebase with Kit follow in the artifact in the same form.
 

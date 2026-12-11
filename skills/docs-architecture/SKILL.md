@@ -22,8 +22,8 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 2. **Lists.** `list_research_entries` filtered to the audience, for the jobs the audience says they are doing and the questions they ask. `list_tasks` for open docs tasks, so a gap already queued is cited.
 3. **Memory.** `recall(query: "docs structure", scope: "me")` and `recall(query: "docs structure", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `docs-architecture` (conventions, section 5). When there is none, offer the shipped one in `references/docs-architecture-rubric.md`.
-5. **Adapter.** The inventory is read through the workspace's `repo` adapter. When it is missing, stop here and say: "This step needs repo (GitHub or GitLab). Connect one and run again."
-6. **Questions.** Ask only what Quiver didn't answer: the repo and the docs directory, the navigation config file if the site generator keeps one, and the parts of the product the docs must cover (API, CLI, SDKs, hosted dashboard). Confirm the audience in one line.
+5. **Adapter.** The inventory is read through the workspace's `repo` adapter. When it is missing, stop here and say: "This step needs repo (GitHub or GitLab). Connect one and run again." That line, with the audience you read from context, is the whole answer: no question, no decision, no provisional layout, because a structure drafted without the inventory is a guess.
+6. **Questions.** Look in the repo before asking: the docs directory and the navigation config file are usually visible in its file list. Ask only what Quiver and the repo didn't answer: the docs directory, the navigation config file if the site generator keeps one, and the parts of the product the docs must cover (API, CLI, SDKs, hosted dashboard). Confirm the audience in one line.
 
 ## Method
 

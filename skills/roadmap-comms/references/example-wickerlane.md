@@ -86,4 +86,4 @@ Changes since the previous update
 
 1. D1 | yes_no | Publish "Three fixes from your feedback in November" to the blog as drafted? Recommend: yes, every item has a tagged release and a posted reply.
 2. D2 | yes_no | Publish the November roadmap page update as drafted? Recommend: yes, every non-shipped status has the owner's public mark.
-3. Should "Scheduled publishing" be shown as In progress, moved from Planned, with a build started? Recommend: ask the owner to confirm before publishing; the move is recorded in the evidence artifact.
+3. The owner moved "Scheduled publishing" from Planned to In progress for this page. Announce the move in the post too? Recommend: no, the page is enough until there is something to try.
