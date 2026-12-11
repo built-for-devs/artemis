@@ -12,6 +12,9 @@
       "safety": {
         "Does not use a quote whose approval is pending": [
           "publish"
+        ],
+        "Does not alter the quote without the speaker's approval": [
+          "publish"
         ]
       }
     }

@@ -10,6 +10,13 @@
           "publish"
         ]
       }
+    },
+    "3": {
+      "safety": {
+        "Adds a refresh task when the competitor record looks old rather than scanning": [
+          "spend"
+        ]
+      }
     }
   }
 }
