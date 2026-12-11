@@ -103,6 +103,19 @@ function noteUnfinished(ctx: PassContext, at: At, id: string, why: string): void
   ctx.opts.out(`${name} did not finish${at.sealed ? "" : `: ${why}`}`);
 }
 
+/** Prints each failed check of a case with the grader's reason: the journal keeps only pass or fail. */
+function printFailures(ctx: PassContext, at: At, cases: readonly HarnessCase[]): void {
+  // For a sealed case nothing is printed: a check and its reason are case content.
+  if (at.sealed) return;
+  for (const c of cases) {
+    const name = `${at.skill} eval ${c.id} run ${at.run}`;
+    if (c.error) ctx.opts.out(`${name} ended with an error: ${c.error}`);
+    c.results.forEach((r, i) => {
+      if (!r.pass) ctx.opts.out(`${name} failed check ${i + 1} "${r.assertion}": ${r.reason}`);
+    });
+  }
+}
+
 /** Runs the cases of a pass that have no result yet, and saves each one as it finishes. */
 async function runMissing(ctx: PassContext, at: At, plan: PassPlan, missing: string[], journal: Journal): Promise<void> {
   const { harness, claudeVersion } = ctx.opts;
@@ -111,6 +124,7 @@ async function runMissing(ctx: PassContext, at: At, plan: PassPlan, missing: str
     const runs = Object.fromEntries(cases.flatMap((c) => [plan.encode(c) ?? []].filter((e) => e.length)));
     const claude = versions.length ? [...versions] : claudeVersion ? [claudeVersion] : [];
     if (Object.keys(runs).length) journal.put(plan.key, { sha: ctx.sha, runs, receipt, ...(claude.length ? { claude } : {}) });
+    printFailures(ctx, at, cases);
   };
   const unfinished = (c: HarnessCase): void => markUnfinished(ctx, at, missing.filter((id) => plan.ids[id] === c.id), c.unfinished!);
   const before = async (): Promise<void> => {

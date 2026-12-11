@@ -63,7 +63,7 @@ The skeleton every run of `ambassador-program` fills. Each section has four part
   | Step | Who | What happens | Response commitment |
   |---|---|---|---|
 
-  Then one line: `Owner time: <applications per week> x <minutes each> + welcomes + monthly calls = <hours> of <owner hours> per week`. Then the application fields as a numbered list (at most six), then the welcome message text with the first-week checklist.
+  Then one line: `Owner time: <applications per week> x <minutes each> + welcomes + monthly calls = <hours> of <owner hours> per week`, every term in minutes per week, so the terms as printed add up to the total. Then the application fields as a numbered list (at most six), then the welcome message text with the first-week checklist.
 - **Voice notes:** the welcome message is 80 to 120 words in brand voice. The response commitment is one the owner can meet.
 
 ## 6. Rules

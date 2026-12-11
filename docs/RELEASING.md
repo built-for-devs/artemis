@@ -659,6 +659,10 @@ saved for it, no record is written, and the release stops and exits 1, naming th
 command again: it runs only the cases without a result. With `--runs-only` the other cases and skills
 finish first; a usage limit still stops everything.
 
+**A failed check says why.** As each case of a skill ends, the release prints every check that failed
+with the grader's reason. The saved runs hold only pass or fail, so keep the output. Nothing is
+printed for a sealed case.
+
 **What is run again, and what never is.** When the grader never returns a readable grade after its
 retries, the case has no result and is run again, because nobody has seen a pass or a fail. A graded
 FAIL, a run that ended on its own limit (`error_max_*`) and a run that reached our own timeout are

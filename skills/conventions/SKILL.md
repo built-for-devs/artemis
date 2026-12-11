@@ -98,6 +98,7 @@ A recurring skill with nothing new above its threshold produces nothing: no arti
 ## 8. Writing to Quiver
 
 - Deliverables are artifacts: `save_artifact` with `type` from Quiver's list (use `other` when none fits), markdown `content`, `skill_used: "artemis:<skill>"`, `tags: ["artemis", "<skill>", "<audience slug>"]`.
+- The artifact holds the whole deliverable. When the publishable text is also saved as a content record, the artifact still carries that text in full, never a pointer or a summary of it.
 - Same-day rerun of the same skill and audience: `update_artifact` on the one already saved, never a second artifact.
 - Research goes to `save_research_entry`; follow-up work to `create_task` (dated, concrete, imperative). An agent cannot mark a task done; it calls `submit_task_for_review`.
 - If a save fails twice, print the full deliverable in the session and say `Quiver save failed: <error>`.

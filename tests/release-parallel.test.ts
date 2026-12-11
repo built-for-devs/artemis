@@ -163,8 +163,13 @@ describe("a parallel release", { timeout: 60_000 }, () => {
       const { sha: _s, trees: _t, skill_trees: _k, fingerprints: _f, probe: _p, ...record } = await s.run(harness(s, delay));
       const { [`${s.repo.first}.json`]: text } = Object.fromEntries(readdirSync(s.dir).map((f) => [f, readFileSync(join(s.dir, f), "utf8")]));
       expect(Object.keys((JSON.parse(text!) as { skills: object }).skills)).toEqual(["alpha", "beta", "gamma"]);
-      const blocks = s.lines.slice(0, -4).join("\n").split(/\n(?=eval )/).sort();
-      results.push({ record: JSON.stringify(record), blocks, rest: s.lines.slice(-4, -1) });
+      // A failed check is told as it happens, so only the set of those lines is fixed, not their place.
+      const live = (l: string): boolean => / run \d failed check /.test(l);
+      const failures = s.lines.filter(live).sort();
+      expect(failures.length).toBeGreaterThan(0);
+      const lines = s.lines.filter((l) => !live(l));
+      const blocks = lines.slice(0, -4).join("\n").split(/\n(?=eval )/).sort();
+      results.push({ record: JSON.stringify(record), blocks, failures, rest: lines.slice(-4, -1) });
     }
     expect(results[1]).toEqual(results[0]);
     expect(results[2]).toEqual(results[0]);

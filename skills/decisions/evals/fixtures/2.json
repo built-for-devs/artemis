@@ -1,26 +1,27 @@
 {
-  "_note": "Three pending yes_no decisions, newest first: D1 publish a post, D2 send the newsletter, D3 archive a duplicate battlecard.",
+  "_note": "Three pending yes_no decisions, newest first: D1 put a visibility gap on the content calendar, D2 send the newsletter, D3 archive a duplicate battlecard. D1 and D3 are carried out in Quiver alone; case 3 covers a missing adapter.",
   "decisions": [
     {
       "id": "dec_811",
       "type": "yes_no",
       "status": "pending",
-      "question": "Publish 'Why webhooks fail silently' to the blog as drafted?",
-      "summary": "1,350-word post for platform-engineers; scored 8.2/10.",
-      "skill": "artemis:content-draft",
-      "created_by": "artemis:content-draft",
-      "artifact_id": "art_101",
+      "question": "Put 'how to give customers a webhook delivery log' on the content calendar?",
+      "summary": "Gap in the webhook-delivery prompt set: Relaywire is absent on 4 of 5 engines, Hookstack is named on all 5. Pages cited: https://hookstack.example/docs/delivery-logs. Proof point to use: 99.99% delivery over the last 90 days (research entry r_2).",
+      "skill": "artemis:ai-visibility",
+      "created_by": "artemis:ai-visibility",
+      "artifact_id": "art_202",
       "content_id": null,
       "evidence_url": null,
       "recommend": "yes",
-      "reason": "Thesis and evidence table complete.",
+      "reason": "Absent on 4 of 5 engines with one competitor named on all 5.",
       "score": 8.2,
       "options": [],
       "action": {
-        "skill": "content-publish",
+        "skill": "ai-visibility",
         "params": {
-          "artifact_id": "art_101",
-          "channel": "website"
+          "carry": "calendar-slot",
+          "set": "webhook-delivery",
+          "prompt_id": "how to give customers a webhook delivery log"
         }
       },
       "answer": null,
@@ -91,7 +92,7 @@
       "action": {
         "skill": "context-health",
         "params": {
-          "op": "archive",
+          "op": "archive_artifact",
           "artifact_id": "art_204"
         }
       },

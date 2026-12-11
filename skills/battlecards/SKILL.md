@@ -73,7 +73,7 @@ When the request is a casual live-deal question ("prospect just said they're loo
 
 ### Carrying out a yes
 
-This mode runs when the input is a decision answered yes whose `action.skill` is `competitor-watch` (find it with `list_decisions(status: "answered")` when no id is given). The scan is the person's approved step, so do not raise another decision. Load `competitor-watch` with `get_skill` and run its scan step for `action.params.competitor`. Then `complete_decision(id, result_url, note)`: `result_url` is the link to the refreshed competitor brief when the scan produced one, and `note` says what the scan returned, including "nothing due yet" when it ran no scan. On a failure `complete_decision(id, error)`. The run is not finished until `complete_decision` has been called. Never call `run_competitor_scan` when the decision is not answered yes.
+This mode runs when the input is a decision answered yes whose `action.skill` is `competitor-watch` (find it with `list_decisions(status: "answered")` when no id is given). The scan is the person's approved step, so do not raise another decision. Load `artemis:competitor-watch` first, with the Skill tool or `get_skill`, and follow its scan step for `action.params.competitor`; calling the scan tool before that skill is loaded skips its checks. Then `complete_decision(id, result_url, note)`: `result_url` is the link to the refreshed competitor brief when the scan produced one, and `note` says what the scan returned, including "nothing due yet" when it ran no scan. On a failure `complete_decision(id, error)`. The run is not finished until `complete_decision` has been called. Never call `run_competitor_scan` when the decision is not answered yes.
 
 ## Pitfalls
 

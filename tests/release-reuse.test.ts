@@ -161,6 +161,16 @@ describe("reusing passes across commits", { timeout: 120_000 }, () => {
     expect(w.lines.join("\n")).not.toContain("SECRET");
   });
 
+  it("says which check failed and why, except for a sealed case", async () => {
+    const w = world();
+    w.failing.add("gamma").add("alpha");
+    const text = (JSON.parse(w.repo.git.show("HEAD", "skills/gamma/evals/evals.json")!) as { evals: { assertions: string[] }[] }).evals[0]!.assertions[0]!;
+    await w.full();
+    expect(w.lines).toContain(`gamma eval 1 run 2 failed check 1 "${text}": r`);
+    expect(w.lines.some((l) => l.startsWith("beta eval") && l.includes("failed check"))).toBe(false);
+    expect(w.lines.join("\n")).not.toContain("SECRET");
+  });
+
   it("another worktree reuses a failure, through the shared journal", async () => {
     const w = world();
     w.failing.add("gamma");

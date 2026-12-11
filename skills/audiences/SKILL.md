@@ -62,7 +62,7 @@ A message that says yes to proposing an audience is the answer to the decision t
 2. `get_artifact(id)` with its `action.params.artifact_id`. Read section 9 (the block) and section 8 (the claims to validate).
 3. `get_context`, then `propose_context_update` on `audiences` with the complete map: the block from section 9 plus every other entry copied unchanged. The rationale cites the research entry ids from section 2 and the artifact link.
 4. `create_task` for each row of section 8, dated and concrete.
-5. `complete_decision(id, result_url)` with the `url` the proposal returned (or the artifact `url` when it returns none). Never `apply_context_update`.
+5. `complete_decision(id, result_url)` with the `url` the proposal returned. When it returned none, use the artifact `url` that `get_artifact` or the decision gave. Never write a Quiver address yourself, such as the Context page's. Never `apply_context_update`.
 
 ## Final message
 

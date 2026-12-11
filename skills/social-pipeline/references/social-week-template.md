@@ -24,7 +24,7 @@ The skeleton every run of `artemis:social-pipeline` fills. Each section has four
 
 - **Purpose:** the approver reads the exact text that would go out and approves or rejects it.
 - **Length:** per post, within the platform limit; section total 300 to 1,800 words.
-- **Structure:** for each post, in slot order: a heading `### p1 · LinkedIn · Tue 1 Dec 09:00 UTC`, the post text in a block quote, the link line with UTMs, then the claims table:
+- **Structure:** for each post, in slot order: a heading `### p1 · LinkedIn · Tue 1 Dec 09:00 UTC`, the post text in a block quote, the link line with UTMs, a line with the character count against the platform limit, then the claims table:
 
   | Claim | Source |
   |---|---|

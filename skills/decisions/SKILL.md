@@ -20,8 +20,8 @@ This skill runs as the person, with their own Quiver key, so `answer_decision` i
 
 ## Intake
 
-1. **Connection.** `get_context`, reading no fields. Stop on the conventions errors.
-2. **Lists.** `list_decisions(status: "pending")`. When the `decisions` tools don't exist, read the `## Decisions` blocks at the end of artifacts instead: `list_artifacts(status: "review")`, then `get_artifact` for each, and parse the D-lines. Say that answers can't be recorded in Quiver without the decisions tools, and that a yes is carried out in session only after the person confirms each one.
+1. **Connection.** `get_context` is the first Quiver call and goes out alone, before `list_decisions`, reading no fields. Stop on the conventions errors.
+2. **Lists.** Once `get_context` has answered, `list_decisions(status: "pending")`. When the `decisions` tools don't exist, read the `## Decisions` blocks at the end of artifacts instead: `list_artifacts(status: "review")`, then `get_artifact` for each, and parse the D-lines. Say that answers can't be recorded in Quiver without the decisions tools, and that a yes is carried out in session only after the person confirms each one.
 3. **Memory.** `recall(query: "answering and carrying out decisions", scope: "me")` and the same with `scope: "workspace"`, when the memory tools exist. Examples that apply: "never post on Fridays", "send me the PR link for every publish".
 4. **Rubric.** None. This skill doesn't score; each decision carries the score its originating skill gave it.
 5. **Questions.** None before showing the list. When the person's message already contains answers ("yes to 1 and 3"), show the list once with those answers marked and confirm before acting.

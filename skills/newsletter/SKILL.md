@@ -41,7 +41,7 @@ Load `references/method.md` for item selection, subject lines and the carry-out 
 5. **Subject and preview.** Three subject options, the strongest recommended, each under 50 characters and specific to the lead. Preview text of 40 to 90 characters that adds to the subject.
 6. **Links.** One link per item. UTMs: `utm_source=newsletter`, `utm_medium=email`, `utm_campaign=newsletter-<number>`, `utm_content=<item slot>`.
 7. **Check claims.** Every number, name and comparison traces to the item's source or `proofPoints`. The newsletter may shorten a source's claim; it may not strengthen it.
-8. **Score** against the rubric. A sure-no hit is a low. Below `low`: redraft once against the two lowest dimensions and rescore.
+8. **Score** against the rubric, and show the working in the final message: one row per rubric dimension with its 0 to 5 score, then the sum over the maximum, times 10. A sure-no hit is a low. Below `low`: redraft once against the two lowest dimensions and rescore.
 9. **Save and decide.** As in Output.
 
 ## Output
