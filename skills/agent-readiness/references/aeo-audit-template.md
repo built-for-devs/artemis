@@ -35,7 +35,7 @@ The skeleton every run of this skill fills. Fails come before passes. The result
   | Crawler | Allowed | Evidence |
   |---|---|---|
 
-  Eight rows, one crawler each: GPTBot, ClaudeBot, Claude-Web, PerplexityBot, Google-Extended, Applebot-Extended, CCBot, Bytespider. The check 1 row above says "see the crawler table" for the allowed ones.
+  Eight rows, one crawler each: GPTBot, ClaudeBot, Claude-Web, PerplexityBot, Google-Extended, Applebot-Extended, CCBot, Bytespider. When check 1 fails, its row above carries the lines of the blocked crawlers; this table carries the lines of all eight.
 - **Voice notes:** evidence is `<full URL> | <status> | <line matched or missing>`, one per page, with `<br>` between pages and the pipes written `\|` inside the table; must not explain why AEO matters.
 
 ## 3. Fixes

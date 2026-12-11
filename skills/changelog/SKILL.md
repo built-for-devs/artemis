@@ -54,7 +54,7 @@ End the run with the Classification table, the Verification table, the Open deci
 ```text
 | PR | Title | Verdict | Category | Reason |
 |---|---|---|---|---|
-| #430 | cleanup | user-facing | Changed | Default `limit` goes from 50 to 25 |
+| #430 | cleanup | user-facing | Breaking | Default `limit` goes from 50 to 25 |
 
 | Entry | Claim | Diff evidence | Result |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Coverage: read 14 merged PRs and 2 commits between 3.7.2 and 3.8.0, plus the new
 Score: 31/35
 
 ## Decisions
-- D1 | yes_no | changelog | Open a PR adding the 3.8.0 entry to CHANGELOG.md? | recommend: yes | reason: 1 Breaking change with an action, every entry confirmed in its diff | score: 31/35 | evidence: https://github.com/parchly-example/parchly/compare/3.7.2..3.8.0 | artifact: chg-0112
+- D1 | yes_no | changelog | Open a PR adding the 3.8.0 entry to CHANGELOG.md? | recommend: yes | reason: 2 Breaking changes, each with an action, every entry confirmed in its diff | score: 31/35 | evidence: https://github.com/parchly-example/parchly/compare/3.7.2..3.8.0 | artifact: chg-0112
 ```
 
 ### Carrying out a yes

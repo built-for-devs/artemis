@@ -40,4 +40,4 @@ Each draft ends with a table of the claims it makes:
 |---|---|
 | CI reruns 14% of jobs at the median customer | proofPoints: "Median rerun rate across 212 pipelines, Q3 data" |
 
-A claim with no source is cut.
+A claim with no source is cut. The Source cell names the Quiver object whose own text says the claim. "Slot brief", "calendar", "advice" and "editorial" are never a source.

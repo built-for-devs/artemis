@@ -1,6 +1,6 @@
 # Brief template
 
-What the brief prints at session start. The whole brief is 20 to 300 words, not counting link URLs; aim for 200. Links are markdown links on the title. A section shows at most three items, then `and <n> more in Quiver`. Nothing is printed besides the title line, the five sections and the closing line: no assumptions, coverage or score line. All five numbered sections print every run, in order; an empty section is its heading and the line `none.` (for Last agent runs, `No agent runs in this workspace.` when there is no run state). Each section has **Purpose**, **Length**, **Structure** and **Voice notes**.
+What the brief prints at session start. The whole brief is 20 to 250 words, not counting link URLs; aim for 200. The section lengths below are ceilings, not targets: all of them at once is too long. Links are markdown links on the title. A section shows at most three items, then `and <n> more in Quiver`. Nothing is printed besides the title line, the five sections and the closing line: no assumptions, coverage or score line. All five numbered sections print every run, in order; an empty section is its heading and the line `none.` (for Last agent runs, `No agent runs in this workspace.` when there is no run state). Each section has **Purpose**, **Length**, **Structure** and **Voice notes**.
 
 ## Title block
 
