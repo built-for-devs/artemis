@@ -20,7 +20,7 @@ This skill drafts. It never posts and never schedules. Each draft becomes one de
 
 ## Intake
 
-1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry, `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `activeHypotheses`, `learnings` when present.
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, `coreProblem`, the audience entry (read it on its own with `get_audience(slug)`; the full context is long), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `activeHypotheses`, `learnings` when present.
 2. **Lists.**
    - `get_content_calendar` for the week starting `week_start` (Monday). With no `week_start`, "this week" is the Monday-to-Sunday week that contains today, even late in the week, and only days still ahead get posts; "next week" is the one after it. The slots marked social, and any piece publishing that week, are the anchors.
    - `list_content` for pieces published or drafted in the last 14 days, with their distributions.

@@ -25,7 +25,7 @@ A dashboard is a set of answers to the questions one role asks on a rhythm. This
 3. **Adapter.** The workspace's `analytics` adapter: query events, funnel, page results by UTM. The tool's existing dashboards are listed when the connected tool exposes them. If the adapter is not connected, stop at step 3 of the method with: "This step needs analytics (PostHog, GA4 or Plausible). Connect one and run again."
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
 5. **Rubric.** `get_rubric(output_type: "dashboard-spec")`; else offer `references/dashboard-spec-rubric.md` (conventions, section 5).
-6. **Questions.** Ask only what Quiver does not answer: which roles exist and who holds each, how often each role looks (the cadence), and who is notified for alerts. Confirm measures from the strategy in one line: "The strategy sets two key results. Use them as the founder's top tiles?"
+6. **Questions.** Ask only what Quiver does not answer: which roles exist and who holds each, how often each role looks (the cadence), and who is notified for alerts. None of these holds the spec back: a missing audience, tracking plan or strategy is an assumption line, the spec is written and saved anyway, and the run still ends with the `yes_no` build decision, never an `answer` decision. Confirm measures from the strategy in one line: "The strategy sets two key results. Use them as the founder's top tiles?"
 
 ## Method
 

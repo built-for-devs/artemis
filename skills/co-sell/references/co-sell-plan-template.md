@@ -27,7 +27,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
   | Clause | Source |
   |---|---|
-- **Voice notes:** every clause has a `proofPoints` entry or a cited partner page.
+- **Voice notes:** every clause has a `proofPoints` entry, a context field, a cited partner page or a research entry id, and says no more than that source does.
 
 ## 3. Plays
 

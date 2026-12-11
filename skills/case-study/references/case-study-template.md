@@ -58,7 +58,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Channel | Text | Link | Asset needed | Poster | Approval |
   |---|---|---|---|---|---|
 
-- **Voice notes:** the client set is in the client's voice, each creator's posts in that creator's words, the workspace set in `brandVoice`. Nothing is posted by this skill.
+- **Voice notes:** the client set is in the client's voice, each creator's posts in the first person and in that creator's voice, with no wording from a quote still pending, the workspace set in `brandVoice`. Nothing is posted by this skill.
 
 ## 6. Proof point proposals
 
