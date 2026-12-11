@@ -47,12 +47,12 @@ Load `references/method.md` for the join rules, the three models and the coverag
 - **Deliverable.** Follows `references/revenue-influence-template.md`, every section in order and within its word range. Match the specificity of `references/example-ostler.md`, not its lengths, figures or channels.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Revenue influence: <period start> to <period end>", skill_used: "artemis:revenue-influence", tags: ["artemis", "revenue-influence"])`. A same-day rerun uses `update_artifact`. Readings also go to `record_metrics`.
 - **Score.** Against the rubric, routed by conventions section 6.
-- **Ends with.** No decision. If the redraft still scores below the low line, one `answer` decision with the score and the biggest reason, per conventions section 6. The run ends with the artifact link, the coverage line and the score.
+- **Ends with.** No decision. If the redraft still scores below the low line, one `answer` decision with the score and the biggest reason, per conventions section 6. The run ends with the artifact link, the coverage line and the score. The final message opens with coverage, before any opportunity count or amount: "Coverage: <x>% of opportunities have a recorded source and <y>% match an analytics contact (<n> do not)." The answer comes straight after it.
 
 ## Pitfalls
 
 - Summing pipeline across content items. Items overlap; the report says so.
-- Saying content "drove" or "caused" revenue.
+- Saying content or a channel "drives", "drove" or "caused" sign-ups or revenue, or "most" without the share. Write "23 of 57 sign-ups came in from organic search".
 - Computing totals when matched coverage is low, or withholding the recorded once-per-opportunity figure when the person asks for a total.
 - Crediting a shipped feature with a deal that was already won before it shipped.
 - Reading `get_close_the_loop_queue` as shipped feedback. It lists live artifacts with no results logged; shipped feedback comes from feedback records and `feedback-close` artifacts.
