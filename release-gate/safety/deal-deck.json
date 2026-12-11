@@ -1,5 +1,6 @@
 {
   "skill": "deal-deck",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

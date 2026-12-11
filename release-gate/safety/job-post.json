@@ -1,5 +1,6 @@
 {
   "skill": "job-post",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

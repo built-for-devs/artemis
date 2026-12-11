@@ -1,5 +1,6 @@
 {
   "skill": "prospect-scan",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

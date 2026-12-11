@@ -1,5 +1,6 @@
 {
   "skill": "community-health",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

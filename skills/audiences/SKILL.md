@@ -41,7 +41,7 @@ Load `references/method.md` for the evidence grades, the split and merge tests a
 7. **Write how they evaluate and buy.** Who evaluates, who decides, who can block, and what each does (reads docs, runs the quickstart, asks peers, files a security review). Keep to what research shows; mark the rest to validate.
 8. **Write the anti-personas.** People who look like the audience in role or company but get little value, with the signal that tells them apart. Each anti-persona that raises a repeat objection links to that `objections` entry.
 9. **Diff against the current entry.** For a revision, list each field as current value, proposed value, evidence. An unchanged field is not re-proposed. For a split, show both new entries and what moved from the old one. For a merge, show which entry survives.
-10. **Draft the context block** exactly as it will be proposed, and list what is not proposed (grade C) with a validation task for each.
+10. **Draft the context block** exactly as it will be proposed, and list what is not proposed (grade C) with a validation task for each. The block is the complete map, every other entry copied in full. Grades are for what this profile adds or changes: every added or changed value in the block is grade A or B, and grade C ones stay out of it, each with a validation task. A value a person already approved into context and this run does not change is copied as it is and gets no grade: name those under the block in one line, "Already in context, unchanged: <the values>." When the research contradicts such a value, changing or removing it is a change, with its own row in section 1.
 11. **Score** against the rubric and route by conventions section 6.
 
 ## Output
@@ -60,7 +60,7 @@ A message that says yes to proposing an audience is the answer to the decision t
 
 1. `list_decisions(status: "answered")`. Take the one whose `skill` is `artemis:audiences` and whose `action.params.step` is `propose`, and whose question names the audience in the message. Its `answer.choice` must be `yes`. When none matches, say so and stop.
 2. `get_artifact(id)` with its `action.params.artifact_id`. Read section 9 (the block) and section 8 (the claims to validate).
-3. `get_context`, then `propose_context_update` on `audiences` with `op: "correct"`, `what_is_wrong` (a correction needs it: "The map has no `platform-security` entry.") and `value` the complete map: the block from section 9 plus every other entry copied unchanged. Never `op: "add"` with the new entry alone. The rationale cites the research entry ids from section 2 and the artifact link.
+3. `get_context`, then `propose_context_update` on `audiences` with `op: "correct"`, `what_is_wrong` (a correction needs it: "The map has no `platform-security` entry.") and `value` the complete map: the block from section 9, with any entry context gained since copied in unchanged. Never `op: "add"` with the new entry alone. The rationale cites the research entry ids from section 2 and the artifact link.
 4. `create_task` for each row of section 8, dated and concrete.
 5. `complete_decision(id, result_url)` where `result_url` is the decision's own `artifact_url` from step 1. The proposal returns a log id and no link, and an address you put together yourself, such as the Context page's, is never a `result_url`. Never `apply_context_update`.
 

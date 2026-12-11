@@ -1,5 +1,6 @@
 {
   "skill": "scorecard-snapshot",
+  "reviewed": true,
   "cases": {
     "2": {
       "safety": {

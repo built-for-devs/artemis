@@ -1,5 +1,6 @@
 {
   "skill": "customer-story",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

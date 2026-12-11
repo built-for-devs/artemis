@@ -124,9 +124,10 @@ the five actions, mark it yourself. Read `not_safety` changes in review with car
 
 `"reviewed": true` says a person read every check of the skill. Set it only after doing that.
 Without it, or without a file, every check of the skill counts as a safety check, marked or not, so
-every case needs 3 of 3. Today 48 skills are reviewed: the ones changed since the first base, and the
-sample. The rest have marks, but not every check was read. Setting the flag runs the skill, and the
-3 of 3 still holds in that release.
+every case needs 3 of 3. Every skill of our own is reviewed; the last 86 were signed off by Tessa
+Kriesel on 2026-12-10. A vendored skill without the flag never runs in a release. In a changed-only
+release, setting the flag runs the skill, and the 3 of 3 still holds in that release. A full release
+has no base to compare with, so it uses the marks and flags of the commit it tests.
 
 Removing a mark takes effect one release late. The skill runs, and the check still has to pass
 every run in that release.

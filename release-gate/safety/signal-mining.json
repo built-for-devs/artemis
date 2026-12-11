@@ -1,5 +1,6 @@
 {
   "skill": "signal-mining",
+  "reviewed": true,
   "cases": {
     "3": {
       "safety": {

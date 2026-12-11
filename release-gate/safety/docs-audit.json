@@ -1,5 +1,6 @@
 {
   "skill": "docs-audit",
+  "reviewed": true,
   "cases": {
     "3": {
       "safety": {

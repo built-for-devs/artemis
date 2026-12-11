@@ -1,5 +1,6 @@
 {
   "skill": "pql",
+  "reviewed": true,
   "cases": {
     "2": {
       "safety": {

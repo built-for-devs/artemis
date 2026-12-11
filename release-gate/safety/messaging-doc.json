@@ -1,5 +1,6 @@
 {
   "skill": "messaging-doc",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

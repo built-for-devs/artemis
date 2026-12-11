@@ -1,5 +1,6 @@
 {
   "skill": "competitor-teardown",
+  "reviewed": true,
   "cases": {
     "2": {
       "safety": {
