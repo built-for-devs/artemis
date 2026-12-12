@@ -149,7 +149,7 @@ Settle this at setup, so that a number isn't defined in a way no connected tool 
 
 ## The setup question
 
-For a first run with nobody there. Quiver refuses a question over 500 characters, and a `summary` or a serialized `action` over 10,000. Stay under 9,000 for both.
+For a first run with nobody there, when no snapshot of this period type exists. Quiver refuses a question over 500 characters, and a `summary` or a serialized `action` over 10,000. Stay under 9,000 for both.
 
 - `create_decision(type: "answer", skill: "artemis:scorecard-snapshot", idempotency_key: "scorecard-snapshot:setup:<period>:v<n>")`. Quiver returns the old decision for a key it has seen, whatever its answer, so `<n>` goes up only when the setup changes:
   - Find the last setup question for this period in `list_decisions` (`pending`, `answered`, `done`, each with `limit: 200`). None: `v1`.

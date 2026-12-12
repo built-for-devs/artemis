@@ -89,6 +89,6 @@ The skeleton every run of `artemis:sponsorships` fills. Each section has four pa
 ## Open decisions
 
 - **Purpose:** what a person has to choose before anyone is contacted.
-- **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one per creator, each with the recommended answer.
-- **Voice notes:** any number in a decision or reason carries its tag again, and a derived one its sum; leave the section out when nothing is open. Never pad it.
+- **Length:** 0 to 350 words.
+- **Structure:** a numbered list, one per creator: the decision question, the recommended answer, and the reason in the same fixed form as the Quiver decision: `Score <n> of 20. Audience evidence: <research or quote ids, or the creator's published reader description and its page>. Figures with their sources: section 2.`
+- **Voice notes:** no figure, count or number word except the score and, in the reason for the creator whose price crosses the ceiling, the running-total line from section 2 copied word for word with its tags; the other figures are in section 2 with their tags. Leave the section out when nothing is open. Never pad it.

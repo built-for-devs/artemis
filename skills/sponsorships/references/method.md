@@ -18,7 +18,7 @@ Each criterion 0 to 5. Total out of 20. Shortlist at 14 or more, at most eight.
 | Source | A URL or a document name, such as "media kit PDF, page 2" |
 | Date read | The day the number was read, in ISO form |
 | Label | `published` for the creator's own number; `Treg` for adapter data; `told by <name>`; `research <entry id>`; `proof point <entry id>` |
-| Form | `<number> <unit> (<label>, <source>, read <YYYY-MM-DD>)`, written in the cell or sentence itself, never only in a column header, and repeated with the number in every task, decision and the final message |
+| Form | `<number> <unit> (<label>, <source>, read <YYYY-MM-DD>)`, written in the cell or sentence itself, never only in a column header, and repeated wherever the number appears again in the artifact. Tasks carry no figures. Decisions carry only the score and, where the ceiling is crossed, the running-total line copied word for word; they point to the artifact for the rest |
 | Derived | The sum with each input's tag: `4,200 USD left = 6,000 ceiling (told by <name>, read <date>) - 1,800 committed (published, media kit, read <date>)` |
 | Age | A media kit older than 12 months is flagged "old" and scores 2 at most on evidence quality |
 | Missing | Written as `none published`, never estimated |

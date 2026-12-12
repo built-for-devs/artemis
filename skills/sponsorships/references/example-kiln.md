@@ -1,6 +1,6 @@
 # Example: Sponsorship shortlist for Kiln
 
-> Match its specificity (owners named, every number tagged wherever it is repeated, skipped options with reasons, open decisions listed), not its channel mix, lengths or numbers.
+> Match its specificity (owners named, every number tagged wherever it is repeated in the artifact, decisions and tasks free of figures, skipped options with reasons, open decisions listed), not its channel mix, lengths or numbers.
 
 Kiln is an invented tool that gives every pull request a local-first preview environment. Its audience is full-stack developers on small teams.
 
@@ -58,7 +58,7 @@ Notes in the artifact in the same form. Staging Notes scores 15 (match 4, eviden
 
 Numbers in this pitch: 3 of 9 interviewed developers named The Deploy Log (research r-12, r-19, r-33, read 2026-12-02). Claim source: docs /docs/previews, "Local-first previews".
 
-Pitches for Staging Notes and Rebase with Kit follow in the artifact in the same form.
+Pitches for Staging Notes and Rebase with Kit follow in the artifact in the same form. Rebase with Kit publishes no price, so its first email asks for the rate card before anything else, along with availability and the audience data shared with sponsors.
 
 ## 5. Tracking plan
 
@@ -79,6 +79,6 @@ Read: context, research entries r-01 to r-40 (9 of them interviews), quotes q-01
 
 ## Open decisions
 
-1. Contact Ana Souza at The Deploy Log to ask for rates and availability, with this pitch? Recommend: yes. Reason: named in 3 of 9 interviews (research r-12, r-19, r-33, read 2026-12-02); 12,400 subscribers (published, media kit, read 2026-11-30).
-2. Contact Idris Bello at Staging Notes with the same ask? Recommend: yes. Reason: 5,100 subscribers (published, about page, read 2026-11-30); running total 2,200 USD = 1,800 USD (published, media kit, read 2026-11-30) + 400 USD (published, about page, read 2026-11-30), under the 6,000 USD ceiling (told by Lena Hartmann, read 2026-12-02).
-3. Contact Rebase with Kit? Recommend: yes, but the channel has no published price, so the first email asks for the rate card only.
+1. Contact Ana Souza at The Deploy Log to ask for rates and availability, with this pitch? Recommend: yes. Reason: Score 18 of 20. Audience evidence: research r-12, r-19, r-33; quote q-04. Figures with their sources: section 2.
+2. Contact Idris Bello at Staging Notes to ask for rates and availability, with this pitch? Recommend: yes. Reason: Score 15 of 20. Audience evidence: reader description, about page. Figures with their sources: section 2.
+3. Contact Kit at Rebase with Kit to ask for rates and availability, with this pitch? Recommend: yes. Reason: Score 14 of 20. Audience evidence: reader description, channel page. Figures with their sources: section 2.
