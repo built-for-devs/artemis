@@ -8,7 +8,7 @@ Own <measure or bet> (now <reading>, from <report>). <What the person does about
 
 Worked example: "Own docs visits (`docs_visits_28d`, now 3,980, from the weekly report of 2026-11-23). Write and maintain the quickstart and API reference pages, and report on them in the weekly report. The head of marketing reviews."
 
-Three outcomes per post. If the strategy holds no measure for the work, the outcome ties to a bet and says which.
+Three outcomes per post. If the strategy holds no measures at all, the outcome ties to a bet and says which.
 
 ## Requirement rules
 
@@ -31,7 +31,7 @@ Three outcomes per post. If the strategy holds no measure for the work, the outc
 
 ## Offer fields
 
-Compensation range with currency and period, location or remote policy, hours, benefits as supplied, start date window if supplied, application path. A field not supplied is asked for once. The post is ready only when each field is filled or the person says it is not offered.
+Compensation range with currency and period, location or remote policy, hours, benefits as supplied, start date window if supplied, application path. A missing range or location is asked for once; any other field not supplied is written `[to supply]` and listed under Open decisions. The post is ready only when each field is filled or the person says it is not offered.
 
 ## Process
 

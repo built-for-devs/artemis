@@ -54,8 +54,16 @@ export interface Workspace {
   gtmSnapshots?: Row[];
   /** Records the Claude Code harness's fake CRM serves; only an eval's overlay sets them. */
   crmRecords?: Row[];
+  /** Issues the Claude Code harness's fake tracker serves; only an eval's overlay sets them. */
+  trackerIssues?: Row[];
   /** Files in the session's working folder, by relative path (the person's repo); only an overlay sets them. */
   repoFiles?: Record<string, string>;
+  /** What the harness's fake adapter servers answer, by source kind and operation; only an overlay sets it. */
+  adapterAnswers?: Record<string, Record<string, unknown>>;
+  /** The source kinds the overlay's `_adapters` connected; absent without that key. */
+  connectedAdapters?: string[];
+  /** The adapter tool the overlay's `_adapterTools` names for a connected kind; absent without that key. */
+  adapterTools?: Record<string, string>;
 }
 
 const LIST_FILES = {

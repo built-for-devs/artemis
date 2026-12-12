@@ -32,6 +32,24 @@ export class RateLimitError extends ArtemisError {
   }
 }
 
+/** The Claude plan behind the `claude` CLI reached a usage or rate limit: every further run would fail too. */
+export class UsageLimitError extends ArtemisError {
+  constructor(message = "the Claude plan reached a usage limit") {
+    super(message);
+  }
+}
+
+export const isUsageLimit = (err: unknown): err is UsageLimitError => err instanceof UsageLimitError;
+
+/** Files a release reads changed while it ran, so its results would not be the commit's. */
+export class TreeChangedError extends ArtemisError {}
+
+/** Some cases have no result because the API or the process failed, so there is nothing to judge them on. */
+export class UnfinishedError extends ArtemisError {}
+
+/** An error that ends the whole release, not one run: nothing new may start after it. */
+export const stopsRelease = (err: unknown): boolean => isUsageLimit(err) || err instanceof TreeChangedError || err instanceof UnfinishedError;
+
 export class SpendCapError extends ArtemisError {
   readonly scope: "job" | "day";
   readonly capUsd: number;

@@ -32,7 +32,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 - 0 = dates, promise verbs or vague timing words on items with no owner wording
 - 2 = no dates, but verbs promise ("we will add")
 - 4 = present-tense descriptions; dates only where the owner supplied them verbatim
-- 5 = also the page states the date the owner confirmed it, and its status-changes table matches the statuses shown
+- 5 = also the page says the statuses are as given by the owner, and its status-changes table matches the statuses shown, with a date only on Shipped rows or where the owner supplied one
 
 **Maps to:** Cross-cutting.
 

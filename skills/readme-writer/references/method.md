@@ -5,9 +5,10 @@
 | # | Section | Limit | Contains |
 |---|---|---|---|
 | 0 | Name and badges | 1 line, at most 3 badges | Project name; CI status, version, license |
-| 1 | Opening | 50 words | What it is, who it is for, the problem it removes |
+| 1 | Opening | 40 to 50 words | What it is, who it is for, the problem it removes |
 | 2 | First success | 5 commands | Prerequisites with versions, commands, expected output |
 | 3 | Usage | 3 tasks | A short block per task |
+| 3b | Troubleshooting | 3 errors | The three most common errors from research, error text as reported, each with its reported fix, kept even when the repo does not confirm the fix |
 | 4 | Configuration | one table | Name, default, effect, from the source |
 | 5 | Docs and help | 5 links | Docs, issues, changelog, where to ask |
 | 6 | Contributing | 2 lines | Link to CONTRIBUTING and the test command |
@@ -34,6 +35,8 @@ Failing the test is reported in the deliverable's first-success table, with what
 3. The source that parses the flag.
 4. An example in the repo that uses it.
 5. The existing README. Not accepted alone.
+
+A fix for an error reported in research is the exception: its source is the research entry. Package names appear in plain words as a reported fix, with no install command, and the fix has an Open decisions line.
 
 ## Prerequisite sources
 

@@ -47,7 +47,7 @@ The skeleton every run of `feedback-close` fills. Each section has four parts: *
   | Record | Voice | Reason no reply |
   |---|---|---|
 
-- **Voice notes:** in `brandVoice`; none of `wordsToAvoid`; no promises; a command in a reply runs as written; reasons for no reply are one of: no channel, `credit: no`, awaiting an answer.
+- **Voice notes:** in `brandVoice`; none of `wordsToAvoid`; no promises (no "we will"); a command in a reply runs as written; reasons for no reply are one of: no channel, `credit: no`, awaiting an answer.
 
 ## 4. Not closed
 

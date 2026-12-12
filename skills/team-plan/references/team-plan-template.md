@@ -29,7 +29,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Pillar | Demand over 0.6 | Measure off range | Skill missing | Slow handoff | Triggers met | Specialise |
   |---|---|---|---|---|---|---|
 
-- **Voice notes:** each cell cites its evidence or "no evidence". Specialise is "yes" at two or more.
+- **Voice notes:** each cell cites its evidence, "no evidence", or `cannot be computed: <the missing input>`. Specialise is "yes" at two or more; "no, provisional: <the missing input>" when any cell cannot be computed.
 
 ## 3. Hires, ranked
 

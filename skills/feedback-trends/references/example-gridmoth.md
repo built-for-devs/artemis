@@ -22,7 +22,19 @@ Query timeouts on long ranges has the highest weight (25.0) and is rising from 5
 | 4 | Grafana plugin loses variables on upgrade | Sade Ogun, integrations | Adoption | 4 | 5 | 0 | new: 0 to 5 | 0 | 7.0 |
 | 5 | Dashboard import | Sade Ogun, integrations | Onboarding Setup | 3 | 3 | 8 | falling: 8 to 3 | 0 | 4.0 |
 
-Weight = voices x mean severity (blocks 3, slows 2, annoys 1). Two further themes with 2 voices each are in the movement table.
+Weight = voices x mean severity (blocks 3, slows 2, annoys 1). Two further themes have 2 voices each in both periods (steady, small base).
+
+### Theme to problem slug mapping
+
+| Theme | Owner | Problem slugs |
+|---|---|---|
+| Query timeouts on long ranges | Dario Pace, query engine | long-range-query-timeout, rollup-query-timeout |
+| First write fails with auth error in the quickstart | Jonas Weber, docs | quickstart-token-scope |
+| Retention policy is hard to change | Hye-won Lim, storage | retention-change-needs-rebuild |
+| Grafana plugin loses variables on upgrade | Sade Ogun, integrations | grafana-variables-lost |
+| Dashboard import | Sade Ogun, integrations | dashboard-import-fails |
+| Backup restore order | Hye-won Lim, storage | restore-order-unclear |
+| Timestamps and time zones | Dario Pace, query engine | server-time-timestamps |
 
 ## 2. Top themes in detail
 

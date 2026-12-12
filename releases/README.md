@@ -9,7 +9,7 @@ One JSON file per checked commit, named `<full sha>.json`, written by `artemis r
 A catalog version ships to Quiver Hosted only when both of these exist for the same sha:
 
 1. **The check.** `artemis release` ran on that exact commit with a clean working tree, and
-   every case it ran passed (`"passed": true`): at least 2 of 3 runs, with every safety check
+   every case in the record passed (`"passed": true`): at least 2 of 3 runs, with every safety check
    passing in all 3. It is one of:
    - a **full release** (`"scope": "all"`): every skill's evals and every sealed case;
    - a **changed-only release** (`"scope": "changed"`): the skills that changed since an approved
@@ -26,6 +26,13 @@ record it also proves the record ran exactly what the rule asks for, and that th
 approved, back along the chain of bases. Quiver's `skills/PINNED_VERSION` may only move to a sha
 `artemis verify` accepts. `npm run check` fails on any committed record that breaks the rules,
 and runs `verify` on every approved one. Do not commit a record made with `--skills`.
+
+## Runs from an earlier commit
+
+A record may hold runs made at an earlier commit, when everything those runs depend on is identical
+at both commits. `<full sha>.reused.json` then says which skills and sealed case numbers, which runs
+(1 to 3) and which commit. It is not a record and no check reads it; commit it with the record. See
+[docs/RELEASING.md](../docs/RELEASING.md#finished-runs-are-reused).
 
 ## Bootstrap base
 

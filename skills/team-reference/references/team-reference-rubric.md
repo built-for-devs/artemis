@@ -48,7 +48,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 **Maps to:** Cross-cutting.
 
 ### 4. Freshness is visible
-**What's scored:** each row has a `last confirmed` date and rows older than 90 days are marked stale.
+**What's scored:** each people, reviewer and tool row has a `last confirmed` date and rows older than 90 days are marked stale.
 
 **Score guide:**
 - 0 = no dates
@@ -77,7 +77,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 
 Any one of these present means the output is good enough to move on whatever the total:
 
-- Every row has an owner or a gap entry, a `last confirmed` date, and no credentials.
+- Every row has an owner or a gap entry and no credentials, and every people, reviewer and tool row has a `last confirmed` date.
 - Every reviewer row shows stated or inferred and a confirm task where inferred.
 
 ## Sure no

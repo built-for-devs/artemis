@@ -36,15 +36,20 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Contact id | Company | What it does | Engineering size | Role | Seniority | Stack | Country | Fit | Confidence |
   |---|---|---|---|---|---|---|---|---|---|
 
-- **Voice notes:** every cell with a value is covered by a row in section 3 for the same contact id. Empty cells read "not found". No names beyond what the supplied list contained.
+- **Voice notes:** every cell with a value, Company and Seniority included, has its own row in section 3 for the same contact id. An inferred value is in italics with its basis: "*Individual contributor (inferred from title)*". Empty cells read "not found". No names beyond what the supplied list contained.
 
 ## 3. Sources and footprint
 
 - **Purpose:** the reader checks every claim against a public URL.
-- **Length:** 40 to 120 words per contact.
+- **Length:** 40 to 160 words per contact.
 - **Structure:** one table:
 
-  | Contact id | Fields | Value | Source URL | Read on | Confidence |
+  | Contact id | Field | Value | Source URL | Read on | Confidence |
+  |---|---|---|---|---|---|
+
+  Then, only when a lookup returned an unverified match, the candidate matches:
+
+  | Contact id | Candidate field | Value | Source | Read on | Confidence |
   |---|---|---|---|---|---|
 
   Then the public footprint, at most three items per contact:
@@ -52,7 +57,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Contact id | Item | URL | Why it matters to the audience |
   |---|---|---|---|
 
-- **Voice notes:** one row per source page; a row lists every field that page supports. URLs are public. An inferred field states its inference in the Value column.
+- **Voice notes:** one row per contact and field, so each field has its own label; repeat the URL when one page supports several. URLs are public and each is one a tool returned or a page that was read; a note such as "person record", or a URL built from the email domain, is not a source. An inferred field reads "Inferred from <basis>" in the Confidence column. A field whose sources disagree gets one row per value, each with its source, and its Profiles cell shows both values. Candidate matches has one row per field and value too, and its Source column names the source, with the URL when the lookup gave one; its values stay out of Profiles.
 
 ## 4. Fit
 

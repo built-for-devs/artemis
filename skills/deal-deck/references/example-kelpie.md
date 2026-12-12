@@ -34,7 +34,7 @@ Priya told us two release trains collide on one staging environment. A release t
 | Proof | none; their words | none; their figure |
 | Source | call 2026-11-20 | call 2026-11-20 |
 
-Slides 3 to 8 follow in the saved artifact in the same format: 3. Each train gets its own flag environment (proof: Orchard Bank, name usable in sales; do not say the 60 percent figure, it is restricted to the website). 4. Moving from your config service takes one SDK change per service (source: Kelpie docs, migration page). 5. Where config data lives and who can read it (the trust page; Sam sends the data-flow diagram before the meeting). 6. What can go wrong: flag sprawl, with the cleanup report (hypothesis, "do not say as fact" before the report is checked with product). 7. The trial. 8. Questions.
+Slides 3 to 8 follow in the saved artifact in the same format: 3. Each train gets its own flag environment (proof: Orchard Bank, name usable in sales; do not say the 60 percent figure, it is restricted to the website). 4. Moving from your config service takes one SDK change per service (source: Kelpie docs, migration page). 5. Where config data lives and who can read it (the trust page; Sam sends the data-flow diagram before the meeting). 6. What can go wrong: flag sprawl, with the cleanup report (hypothesis, "do not say as fact" before the report is checked with product). 7. What the trial covers and what each side provides. 8. Two weeks on the checkout service show whether trains stop waiting; on the slide: "Two-week trial on the checkout service", "Sam Ruiz and Priya Nair", "Kickoff 8 December 2026".
 
 ## 4. The ask
 

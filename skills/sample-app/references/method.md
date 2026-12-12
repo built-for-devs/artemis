@@ -5,7 +5,7 @@
 | Rule | Limit |
 |---|---|
 | Product capabilities used | the core loop from `coreProblem`, nothing else |
-| Production concerns | exactly one of: authentication, error handling, configuration, tests |
+| Production concerns | exactly one of: authentication, error handling, configuration, tests. No code for the others: no env var check, input validation, `try`/`catch` or error middleware unless it is the chosen one. The single smoke test is always allowed |
 | Files | 15 at most |
 | Commands from clone to running | 3 at most: install, copy env file, start |
 | Languages | 1 |

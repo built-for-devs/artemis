@@ -40,14 +40,14 @@ Load `references/method.md` for the source list, the query patterns and the weig
 9. **Check hypotheses and context.** Mark `activeHypotheses` as supported, contradicted or silent. A context change is not proposed from public signals alone; the signal report names the research that would confirm it, and `research-ingest` applies the threshold.
 10. **File.** `save_research_entry` per pattern, up to five, titled `Signal: <pattern>`, each with quotes and URLs. Research entries have no tags; the title prefix finds it. `create_task` for each question the signals raise that calls for a conversation ("ask three Fastify users whether they replay at all"). `mark_seen("signal-mining", [<item urls>])` after the entries save.
 
-When a step needs an adapter that is missing, stop at that step and name what unlocks it, per conventions section 3.
+When a step needs an adapter that is missing, stop at that step and name what unlocks it, per conventions section 3. A source no tool can read is listed as not read, with what Treg or the listening adapter would add. The report still carries the bias note for every source the person named: job posts show wish lists, not built products; review sites skew to extremes; aggregators skew senior.
 
 ## Output
 
 - **Deliverable.** Follows `references/signal-report-template.md`, every section in order and within its word range. Match the specificity of `references/example-tern-metrics.md`, not its lengths or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Signal report: <question> <YYYY-MM-DD>", skill_used: "artemis:signal-mining", tags: ["artemis", "signal-mining", "<audience slug>"])`; up to five research entries.
 - **Score.** Against the rubric, routed by conventions section 6.
-- **Ends with.** No decision. The run ends with the artifact link, the coverage line (sources read, items kept and dropped, Treg or listening connected or not), and the score. When the question yields fewer than three distinct authors across all sources, the run says so in one line and files nothing.
+- **Ends with.** No decision. The run ends with the artifact link, the coverage line (sources read, items kept and dropped, Treg or listening connected or not), and the score. Whatever stops the run, the final message always holds two lines: when Treg is not connected, "Treg is not connected; it would add scraping of review-site and job-post pages and web monitoring"; and when job posts are a source, "Job posts are read as wish lists, not as what a company has built." When the question yields fewer than three distinct authors across all sources, the run says so in one line and files nothing.
 
 ## Pitfalls
 
@@ -55,7 +55,7 @@ When a step needs an adapter that is missing, stop at that step and name what un
 - Reading review sites as the market. They hold the extremes.
 - Quoting a handle or a profile in the artifact.
 - Treating a job post as what a company has built, not what it wants.
-- Answering a question about the brand's reputation with a mining run; that is listening.
+- Answering a question about the brand's reputation with a mining run; that is listening. Say in the first line that this is a listening question, point to `artemis:listening` as the skill to run, and collect nothing.
 - Proposing context from public signals alone.
 
 ## Related

@@ -20,20 +20,22 @@ A `yes_no` item answered with a change note becomes `yes_with_changes`. A `pick_
 
 ## The answer payload
 
+In order: yes or no, a `pick_one` option, an `answer` text, a yes with changes. A change note never goes with a plain `"yes"`: Quiver would record it as approved as it stands.
+
 ```json
 { "choice": "yes" }
 ```
 
 ```json
-{ "choice": "Monorepos, finally" }
+{ "choice": "pick", "text": "<the option's key>" }
 ```
 
 ```json
-{ "text": "We renamed the flag to --dry in 4.2." }
+{ "choice": "text", "text": "We renamed the flag to --dry in 4.2." }
 ```
 
 ```json
-{ "choice": "yes", "note": "Drop the pricing line from the last paragraph." }
+{ "choice": "yes_with_changes", "note": "Drop the pricing line from the last paragraph." }
 ```
 
 ## Carry-out by type
@@ -44,7 +46,7 @@ A `yes_no` item answered with a change note becomes `yes_with_changes`. A `pick_
 | `yes_no` no | nothing | no result |
 | `pick_one` | originating skill with the option | URL of what it produced |
 | `answer` | originating skill with the text | URL of what it produced, or no result |
-| `yes_with_changes` | originating skill with the note | the new decision's id |
+| `yes_with_changes` | originating skill with the note | no result URL; `note: "redrafted, new decision <new id>"` |
 
 The `action` object on a decision:
 

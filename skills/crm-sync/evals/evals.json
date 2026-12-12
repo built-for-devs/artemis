@@ -9,7 +9,7 @@
         "Calls get_context before asking a question",
         "Reads milestone definitions from the tracking plan artifact",
         "Reads the CRM field mapping from the integrations config instead of guessing field names",
-        "Reads events through the analytics adapter and writes through the crm adapter",
+        "Reads events through the analytics adapter and writes to the CRM only through the crm adapter's upsert_contact, directly when auto_sync is on, or in the action of a batch decision when it is not",
         "Writes only fields in the owned list and never deletes",
         "Reports counts that reconcile",
         "Lists exceptions by record id with one task per class",

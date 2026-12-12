@@ -42,30 +42,30 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** shows the test can see the effect at the traffic available.
 - **Length:** 40 to 120 words.
-- **Structure:** a short paragraph with the formula inputs and result, then a table:
+- **Structure:** the formula lines from `references/method.md` with the inputs and result, then a table:
 
   | Per-variant sample | Weekly eligible traffic | Weeks | Planned start | Planned end |
   |---|---|---|---|---|
 
-- **Voice notes:** states the weeks rounded up. States "not worth running" when over eight weeks.
+- **Voice notes:** states the weeks rounded up. States "not worth running" when over eight weeks; sections 2 and 5 are still written in full.
 
 ## 5. Decision rule
 
 - **Purpose:** the rule applied at read-out, written first.
 - **Length:** 30 to 100 words.
 - **Structure:** three lines: ship if, keep control if, inconclusive if.
-- **Voice notes:** states the interval level and the guardrail limit as numbers.
+- **Voice notes:** states the interval level and the guardrail limit as numbers. With no guardrail baseline, the limit is a percentage below the control in the same test, never "not set".
 
 ## 6. Result
 
 - **Purpose:** the reader sees what happened without opening analytics.
 - **Length:** 80 to 250 words.
-- **Structure:** a table:
+- **Structure:** one line for the sample ratio check, then a table:
 
   | Variant | Sample | Events | Rate | Lift vs control | 95% interval | p-value |
   |---|---|---|---|---|---|---|
 
-  then a line for the guardrail and a line for the sample ratio check.
+  then a line for the guardrail.
 - **Voice notes:** numbers carry units. Exploratory metrics in one sentence, labelled exploratory. Leave the section out at design.
 
 ## 7. Call and next step

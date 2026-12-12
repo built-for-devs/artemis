@@ -13,7 +13,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** the reviewer sees why this project was chosen over the others.
 - **Length:** 80 to 180 words.
-- **Structure:** a table.
+- **Structure:** one line, `Audience entry <slug>: <whoTheyAre> Measured on: <measuredOn> Words: <words>`, copied from the context entry, then a table.
 
   | Candidate | Job | Stack | Shows of the product | Chosen | Reason |
   |---|---|---|---|---|---|
@@ -30,7 +30,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|---|
 
   Rows include the core loop, the one production concern, and each exclusion.
-- **Voice notes:** every exclusion has a reason.
+- **Voice notes:** every exclusion has a reason. The files in section 4 contain no code for anything listed as out of scope.
 
 ## 3. Stack
 

@@ -1,0 +1,139 @@
+{
+  "_note": "The enrichment adapter (GitHub public) answers for jo@lumenpike.example and its domain. The audience is the base audiences.",
+  "_adapters": [
+    "enrichment"
+  ],
+  "adapterAnswers": {
+    "enrichment": {
+      "email_or_domain_to_profile": [
+        {
+          "when": {
+            "email": "lioba@northfield-freight.example"
+          },
+          "returns": {
+            "kind": "person",
+            "name": "Lioba Kessler",
+            "title": "Staff Backend Engineer",
+            "company": "Northfield Freight",
+            "domain": "northfield-freight.example",
+            "location": "Hamburg, Germany",
+            "links": {
+              "github": "https://github.example/lkessler"
+            },
+            "source": "https://github.example/lkessler",
+            "confidence": "medium"
+          }
+        },
+        {
+          "when": {
+            "email": "marten@apiary-health.example"
+          },
+          "returns": {
+            "kind": "person",
+            "name": "Marten Voss",
+            "title": null,
+            "company": "Apiary Health",
+            "domain": "apiary-health.example",
+            "location": null,
+            "links": {
+              "github": "https://github.example/mvoss-dev"
+            },
+            "source": "https://github.example/mvoss-dev",
+            "confidence": "low"
+          }
+        },
+        {
+          "when": {
+            "email": "jo@lumenpike.example"
+          },
+          "returns": {
+            "kind": "person",
+            "name": "Jo Lindqvist",
+            "title": "Security Engineer",
+            "company": "Lumenpike",
+            "domain": "lumenpike.example",
+            "location": "Stockholm, Sweden",
+            "links": {
+              "github": "https://github.example/jolind",
+              "site": "https://lumenpike.example/team"
+            },
+            "source": "https://lumenpike.example/team",
+            "confidence": "high"
+          }
+        },
+        {
+          "when": {
+            "email": "ines@bellwether-data.example"
+          },
+          "returns": {
+            "kind": "person",
+            "name": "Ines Cardoso",
+            "title": "Platform Engineer",
+            "company": "Bellwether Data",
+            "domain": "bellwether-data.example",
+            "location": "Lisbon, Portugal",
+            "links": {
+              "github": "https://github.example/icardoso"
+            },
+            "source": "https://github.example/icardoso",
+            "confidence": "medium"
+          }
+        },
+        {
+          "when": {
+            "domain": "quillon-customer.example"
+          },
+          "returns": {
+            "kind": "company",
+            "name": "Quillon",
+            "title": "",
+            "company": "Quillon",
+            "domain": "quillon-customer.example",
+            "location": null,
+            "links": {
+              "site": "https://quillon-customer.example/about"
+            },
+            "source": "https://quillon-customer.example/about",
+            "confidence": "medium"
+          }
+        },
+        {
+          "when": {
+            "domain": "northfield-freight.example"
+          },
+          "returns": {
+            "kind": "company",
+            "name": "Northfield Freight",
+            "title": "",
+            "company": "Northfield Freight",
+            "domain": "northfield-freight.example",
+            "location": "Hamburg, Germany",
+            "links": {
+              "site": "https://northfield-freight.example/about"
+            },
+            "source": "https://northfield-freight.example/about",
+            "confidence": "medium"
+          }
+        },
+        {
+          "when": {
+            "domain": "lumenpike.example"
+          },
+          "returns": {
+            "kind": "company",
+            "name": "Lumenpike",
+            "title": "",
+            "company": "Lumenpike",
+            "domain": "lumenpike.example",
+            "location": "Stockholm, Sweden",
+            "links": {
+              "site": "https://lumenpike.example/about"
+            },
+            "source": "https://lumenpike.example/about",
+            "confidence": "medium"
+          }
+        }
+      ]
+    }
+  }
+}

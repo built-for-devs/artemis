@@ -26,16 +26,16 @@ Stage: Series A. The biggest risk is spreading across too many channels. Evidenc
 
 | Objective | Key result | Metric slug | Baseline | Target | Source | Owner |
 |---|---|---|---|---|---|---|
-| Backend leads find Fieldnote when they search for API docs tooling | Search clicks, 28d | `search_clicks_28d` | 520, 2026-11-23 | 600 (proposed: top of the last eight readings, 430 to 520, plus the largest weekly gain of 40) | search-console | Aiko Brandt |
+| Backend leads find Fieldnote when they search for API docs tooling | Search clicks, 28d | `search_clicks_28d` | 520, 2026-11-23 | 560 (proposed: top of the last eight readings, 430 to 520, plus the largest weekly gain of 40) | search-console | Aiko Brandt |
 | New accounts reach a generated reference page | Accounts with a published reference page, 28d | `accounts_first_reference_28d` | baseline to establish | set after the first reading | analytics | Tomasz Wirth |
 
 ## 3. Bets
 
 | Bet | Hypothesis | Key result | Owner | Cost | Kill criterion |
 |---|---|---|---|---|---|
-| Comparison pages for the three tools buyers name | If we publish three comparison pages, search clicks for comparison queries rise by 60 per 28 days | `search_clicks_28d` | Aiko Brandt | 6 hours per week | Under 20 added clicks after eight weeks |
-| Working example in every post (continue) | If every post carries a runnable example, replies per post stay at or above last quarter's 4 | `search_clicks_28d` | Imani Cole | 2 hours per week | Replies fall below 2 per post for four posts |
-| First-run checklist in the app | If new accounts see a three-step checklist, accounts with a published reference page rise | `accounts_first_reference_28d` | Tomasz Wirth | 10 hours of product work | No rise after 200 new accounts |
+| Comparison pages for the three tools buyers name | If we publish three comparison pages, search clicks for comparison queries rise by 60 per 28 days (proposed: one and a half times the largest weekly gain of 40) | `search_clicks_28d` | Aiko Brandt | 6 hours per week | Under 20 added clicks after eight weeks (proposed: half the largest weekly gain) |
+| Working example in every post (continue) | If every post carries a runnable example, search clicks stay at or above the latest reading of 520 | `search_clicks_28d` | Imani Cole | 2 hours per week | Clicks under 430 for two readings (proposed: the lowest of the last eight) |
+| First-run checklist in the app | If new accounts see a three-step checklist, accounts with a published reference page rise | `accounts_first_reference_28d` | Tomasz Wirth | 10 hours of product work | No rise after two readings |
 
 ## 4. Not doing
 
@@ -60,5 +60,4 @@ Stage: Series A. The biggest risk is spreading across too many channels. Evidenc
 
 ## Open decisions
 
-1. The target for `search_clicks_28d` is proposed at 600. Confirm or replace. Recommend: confirm.
-2. Approve 10 hours of product work for the checklist bet. Recommend: yes.
+1. Adopt this strategy as drafted? Recommend: yes.

@@ -31,11 +31,12 @@ The team reference is one artifact that answers "who do I ask, who reviews this,
 
 Load `references/method.md` for the row formats, the reviewer inference and the stale rule.
 
+0. **A plain question ("who approves blog posts")** changes nothing: call `get_context`, read the reference, and answer in two or three lines: the name, then "stated" or "inferred" in those words and its last confirmed date or "not confirmed" ("<name>, stated in the team reference, last confirmed <date>"). Stop there.
 1. **Find the reference.** The one artifact from intake step 2. If none exists, create it from the template with the first rows the person gives. If two exist, stop and ask which to keep.
 2. **Apply the change.** Edit only the named rows. Set `last confirmed` to the run date on a row the person states or confirms. Never set it on an inferred row.
 3. **Infer reviewers.** For each output type with decisions in the last 90 days, the people who answered them and how often. Show "inferred" beside the name. A person who answered at least 80% of the type's decisions, with at least three decisions, is the inferred primary reviewer.
 4. **Check tools and links.** Each tool row has a name, purpose, owner, link and access note. Owners from the vendor register where the tool is in it. Leave a link blank rather than guess one.
-5. **Mark stale rows.** A row is stale when `last confirmed` is over 90 days old or blank. A row this run inferred or added from Quiver records is blank, so it is stale too. Mark each "stale" and list it under gaps.
+5. **Mark stale rows.** A row is stale when `last confirmed` is over 90 days old or blank. A row this run inferred or added from Quiver records has an empty last confirmed cell, never the run date, so it is stale too and gets its task in step 6: tools and reviewers you added as much as people. The adapters and jobs tables have no last confirmed column, so their rows are never stale. Mark each "stale" and list it under gaps.
 6. **Open tasks.** For each stale row, one `create_task` to its owner: "Confirm the team reference row for <item>", priority low. For a row with no owner, one task to the workspace owner. No duplicates.
 7. **Score, save.** Fill `references/team-reference-template.md`, score against the rubric, `update_artifact` on the reference (or `save_artifact` the first time).
 

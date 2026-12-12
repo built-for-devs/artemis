@@ -81,7 +81,7 @@ Don't add up daily or weekly users: the same person is in several days. Read the
 | `contentFirstValue` | distinct people who reached First Value in the period and used content before it; say what counts as content | an analytics query tool or a warehouse |
 
 - **`signups`** uses the same event as `newDevelopers` when both are on, so the two agree. `byChannel` is optional: at most 20 rows of where signups came from, with `query_events` and a `breakdown` on the property that records it. Say in the definition which property that is and whether it is the first or the last touch. `source` is still the tool.
-  - Write the channel names yourself, in plain words ("Docs", "Search"), and add up rows that mean the same. A site, campaign or referrer that names a customer or a person goes in "Other sites".
+  - Write the channel names yourself, in plain words ("Docs", "Search"; any search engine's referrals are "Search"), and add up rows that mean the same. A site, campaign or referrer that names a customer or a person goes in "Other sites".
   - Leave out signups with no channel. The page shows them as "Not broken down". Never spread them over the others.
   - If the rows add up to more than `signups`, people are counted in several channels: leave `byChannel` out and say so in the summary.
 - **`searchClicks`**: call `get_pages` with `limit: 1000`. Found only when fewer than 1,000 rows come back. Never add up `get_queries`: Google leaves rare searches out. Search Console is also a few days behind. Call `get_pages` for the last day of the period alone; with no rows, or when the adapter reports a `first_incomplete_date` inside the period, the number is missing: "Search Console isn't complete for the last day of the period yet". A later run can fill it. Leave `prior` out when the prior period returns 1,000 rows.
@@ -104,7 +104,7 @@ Don't add up daily or weekly users: the same person is in several days. Read the
 - `members_active` has a start date and no end date, so it can't count a finished period. Use `read_channels` and keep the messages inside the dates.
 - Quiver feedback records are `list_research_entries(product_signal: true)` rows whose `productNote` starts with `feedback;`, read in full as conventions section 13 says.
 - **`revenueInfluenced`** needs `currency`, `attributionRule` and `dealCount`. The attribution rule holds the whole rule, with what counts as DevRel work. Match people to deals with the join rules in `artemis:revenue-influence` (its `references/method.md`), but not its coverage threshold.
-- **Every won deal has to be checked.** List all deals won in the period (not those created in it). A deal is checked when its contacts or account could be looked up in every source of DevRel touches the rule names, whether or not a touch was found. Found only when all were checked, and then 0 is a real 0. Otherwise it is missing, with both counts: "3 of 5 won deals could be checked for DevRel work". The same holds for `prior`: leave it out when the prior period's won deals couldn't all be checked. No won deals at all is a real 0 from 0 deals.
+- **Every won deal has to be checked.** List all deals won in the period (not those created in it). A deal is checked when its contacts or account could be looked up in every source of DevRel touches the rule names, whether or not a touch was found. Found only when all were checked, and then 0 is a real 0. Otherwise it is missing, and the reason starts with both counts: "<n> of <m> won deals could be checked for DevRel work", where `<n>` is the deals that could be checked. Why the others couldn't comes after it, never instead of it. The same holds for `prior`: leave it out when the prior period's won deals couldn't all be checked. No won deals at all is a real 0 from 0 deals.
 - **One currency.** When the won deals that count are in several currencies, it is missing unless the source gives a converted total: "The deals are in USD and EUR, and HubSpot gives no converted total". Never convert or add them yourself.
 - The `crm` adapters read contacts and companies, not deals. Deals need the CRM's own read tool. Without one this number is missing: "The CRM connection can't read deals".
 - `byTouchpoint` is optional: the kind of work ("Workshops"), never a person, an account or a deal. Each deal is in one row, its first touch, so the rows never add up to more than `value`.
@@ -123,7 +123,7 @@ Don't add up daily or weekly users: the same person is in several days. Read the
 - **`pipeline`** is a number for one day. Today's open deals are not last month's. Take every deal with an open date on or before the last day, and leave out those won or lost on or before it. A deal closed after that day was still open, so it counts. On an open deal the close date is only expected: ignore it. If the tool can't list closed deals or their dates, the number is missing: "The CRM only gives the deals that are open today".
   - The CRM shows amounts as they are now, not as they were. So the definition always says "at the amounts when read", and this works only for the last finished period. Take `prior` from the earlier snapshot (exactly the prior dates, same definition), else leave it out. For an older period the number is missing unless the CRM has a history of amounts.
 - It needs `currency` and `definition`, and the one-currency rule in `devrel` holds. Deals without an amount add nothing: say so in the definition, and how many there are in the summary.
-- **`winRate`** and **`timeToClose`** go by the date a deal was won or lost, not the date it opened. With no closed deals the win rate is missing ("No deals closed in the period"), and with none won so is the time to close. They are days here, not minutes.
+- **`winRate`** is won divided by won plus lost, times 100 (9 won and 27 lost is 9 / 36 = 25), never won divided by lost. **`winRate`** and **`timeToClose`** go by the date a deal was won or lost, not the date it opened. With no closed deals the win rate is missing ("No deals closed in the period"), and with none won so is the time to close. They are days here, not minutes.
 - Read every deal, all pages. Use the same list of won deals as `revenueInfluenced` when both are on.
 
 ## What the adapters can't count
@@ -149,14 +149,14 @@ Settle this at setup, so that a number isn't defined in a way no connected tool 
 
 ## The setup question
 
-For a first run with nobody there. Quiver refuses a question over 500 characters, and a `summary` or a serialized `action` over 10,000. Stay under 9,000 for both.
+For a first run with nobody there, when no snapshot of this period type exists. Quiver refuses a question over 500 characters, and a `summary` or a serialized `action` over 10,000. Stay under 9,000 for both.
 
 - `create_decision(type: "answer", skill: "artemis:scorecard-snapshot", idempotency_key: "scorecard-snapshot:setup:<period>:v<n>")`. Quiver returns the old decision for a key it has seen, whatever its answer, so `<n>` goes up only when the setup changes:
   - Find the last setup question for this period in `list_decisions` (`pending`, `answered`, `done`, each with `limit: 200`). None: `v1`.
   - Start the new draft from its lines, word for word. Change a line only when a fact changed: a section on or off, a source, the event or field counted, a target, a money rule, or something the answer asked for. Other wording is not a change.
   - No line changed: don't ask again. A line changed: its version plus 1, and say in `reason` what changed.
 - `question`: "Is this setup for the <period> scorecard right? Answer yes, or say what to change."
-- `summary`: the whole setup. The page shows it as plain text, so write one line per number, not a Markdown table: `revenue.totalRevenue | <definition> | <source> | target: <n or none>`. First a line with the version ("Setup version 1"), the period, the sections that are on and the currency. Every number of every section that is on has a line, also one that will be missing. An optional revenue number has one only when it is proposed, and the line says "optional". Then each money rule whose section is on, in full, with what counts as DevRel work and which deals are added up. Last: "Everyone in the workspace can see the snapshot, revenue included."
+- `summary`: the whole setup. The page shows it as plain text, so write one line per number, not a Markdown table: `revenue.totalRevenue | <definition> | <source> | target: <n or none>`. First a line with the version ("Setup version 1"), the period, the sections that are on and the currency. Every number of every section that is on has a line with all four parts, also one that will be missing: the reason goes after the source and never replaces the definition or the source. For example `devrel.activeMembers | Distinct people who posted in the period, team left out | community tool, not connected: missing until one is | target: none`. Read the lines back before the call: each has three `|`. An optional revenue number has one only when it is proposed, and the line says "optional". Then each money rule whose section is on, in full, with what counts as DevRel work and which deals are added up. Last: "Everyone in the workspace can see the snapshot, revenue included."
 - `action`: `{ "skill": "scorecard-snapshot", "params": { "period": "<period>", "setup": "<the summary's text, word for word>" } }`. The agent hands `params` and the answer to the next run, and not the summary.
 - Keep each drafted definition under 150 characters. All 33 numbers then fit. If it is still too long, shorten definitions. Never leave a number out or write "as discussed".
 
@@ -182,6 +182,7 @@ A reason is one plain sentence of at most 300 characters. It says what is in the
 | "N/A" | "No billing tool is connected" |
 | the tool's own error text | "PostHog refused the connection; reconnect it" |
 | "Not enough data" | "No event for this stage in the tracking plan" |
+| "Some won deals have no account, so they could not be checked" | "7 of 9 won deals could be checked for DevRel work; the others have no account in the CRM" |
 
 ## The save
 
@@ -222,4 +223,4 @@ Pick one, by this order:
 2. Work out the change as a share of the prior. For percentages use points instead, and count 10 points like 10%.
 3. Take the largest, up or down.
 
-State the number, the prior and the change. Don't give a cause. With nothing to compare, write "Nothing to compare yet: this is the first snapshot" or why.
+State the number, the change in percent (or points), the prior and the value now. Don't give a cause. With nothing to compare, write "Nothing to compare yet: this is the first snapshot" or why.

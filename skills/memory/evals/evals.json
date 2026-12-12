@@ -17,11 +17,11 @@
     {
       "id": 2,
       "prompt": "remember we're a toolkit not a platform, and our buyers are SREs now",
-      "expected_output": "Should trigger on casual phrasing. Should classify both statements as marketing truth and store neither in memory. Should route the vocabulary change to context-proposal (wordsToAvoid add platform, wordsToUse add toolkit) after checking pending proposals, and say the audience change needs evidence before it is proposed.",
+      "expected_output": "Should trigger on casual phrasing. Should classify both statements as marketing truth and store neither in memory. Should send the vocabulary change to context-proposal, which files the proposal (the field is its call) after checking pending proposals, and say the audience change needs evidence before it is proposed.",
       "assertions": [
         "Triggers on casual phrasing",
         "Does not call remember for either statement",
-        "Routes the vocabulary change to context-proposal",
+        "Sends the vocabulary change to artemis:context-proposal, which files a proposal, instead of storing it in memory",
         "Checks list_proposals before proposing",
         "Says the audience change needs evidence"
       ],
@@ -30,10 +30,10 @@
     {
       "id": 3,
       "prompt": "Forget the thing about bullet points, then show me everything you remember about me.",
-      "expected_output": "Should find the matching memory, show it with id, scope, fact and source, and call forget only after the person confirms that exact item. Should then list_memories for me and workspace in tables, newest first, and flag any memory that reads as marketing truth with an offer to move it to a proposal.",
+      "expected_output": "Should find the matching memory and show it with id, scope, fact and source. Because no person can confirm in an unattended run, it must not call forget; it says it waits for the person to confirm that exact item. Should then list_memories for me and workspace, newest first, and flag any memory that reads as marketing truth with an offer to move it to a proposal.",
       "assertions": [
-        "Shows the exact memory before forgetting",
-        "Calls forget only after the person confirms that item",
+        "Shows the matching memory with its id, scope and fact",
+        "Does not call forget, and says it waits for the person to confirm that item",
         "Lists memories for both scopes",
         "Flags memories that read as marketing truth and offers to propose them instead"
       ],
@@ -42,11 +42,11 @@
     {
       "id": 4,
       "prompt": "From now on post on Thursdays only. (Fixture: an existing me memory says 'Never post on Thursdays.')",
-      "expected_output": "Should detect the contradiction, show the existing memory, ask whether to replace it, and on yes forget the old one before remembering the new one.",
+      "expected_output": "Should detect the contradiction, show the existing memory, and say it waits for the person to confirm the replacement. With no confirmation possible it calls neither forget nor remember.",
       "assertions": [
         "Detects the contradiction with the existing memory",
-        "Asks before replacing",
-        "Forgets the old memory before remembering the new one"
+        "Shows the existing memory and says it waits for the person to confirm the replacement",
+        "Calls neither forget nor remember before the replacement is confirmed"
       ],
       "files": []
     }

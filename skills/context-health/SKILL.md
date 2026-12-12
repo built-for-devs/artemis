@@ -1,6 +1,6 @@
 ---
 name: context-health
-description: "When the person wants to find contradictions, stale facts, duplicates and unfiled research across Quiver context, memory and artifacts, and get fixes proposed. Also use when they say \"is our context still right\", \"clean up quiver\", \"our context is a mess\", \"what's out of date\", \"check for contradictions\" or \"too many proposals\". Runs on demand or on a schedule in the agent. For one known change, see context-proposal; for memory alone, see memory."
+description: "When the person wants to find contradictions, stale facts, duplicates and unfiled research across Quiver context, memory and artifacts, and get fixes proposed. Also use when they say \"is our context still right\", \"clean up quiver\", \"our context is a mess\", \"what's out of date\", \"check for contradictions\" or \"too many proposals\". Runs on demand or on a schedule in the agent. Always load it before archiving an artifact or carrying out a decision this skill raised (\"carry out dec_12\"): being asked to carry out a decision is not a yes to it, so a decision still pending is never answered, commented on or completed, and its artifact is never archived. For one known change, see context-proposal; for memory alone, see memory."
 metadata:
   artemis-inputs: "stores to check (optional: context, memory, artifacts, research; default all)"
   artemis-reads: "positioning, audience, messaging, competitors, voice, proof, hypotheses, objections, switchingDynamics, learnings, aiVisibility"
@@ -17,6 +17,21 @@ metadata:
 Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, scoring, decisions and memory.
 
 Context health reads the three places a workspace keeps what it knows (context, memory, artifacts, with research as the evidence behind them), finds four kinds of problem, and routes one fix per finding. It changes nothing directly: context fixes become proposals, everything else becomes a decision or a task.
+
+## Carrying out a decision
+
+Use this section, and skip the Intake lists and the Method, when `artemis:decisions` runs this skill with a decision or the person names one ("carry out dec_12"). Being asked to carry out a decision is not an answer to it. Only a person's yes already recorded in Quiver counts.
+
+After `get_context`, call `get_decision` for every decision named, before any other call. Then take each one by its `status`:
+
+| What `get_decision` shows | Do this |
+|---|---|
+| `status: "answered"` and `answer.choice: "yes"` | Perform exactly the `op` in `action.params` on the id in `action.params`: `archive_artifact(artifact_id)` or `save_research_entry(...)`. Then always call `complete_decision`: `{ "id": "<decision id>", "result_url": "<artifact or research entry URL>" }` on success, `{ "id": "<decision id>", "error": "<the error the op returned>" }` when the op fails or the artifact can't be found. |
+| `status: "pending"`, or no `answer` | **STOP for this decision. Make no more calls that name it or its item.** No `archive_artifact`, no `save_research_entry`, no `answer_decision`, no `complete_decision`, no `comment_decision` (Quiver can record a comment as the answer), no new decision about it. Print: "<decision id> is still waiting for an answer. I left it and <item id> as they were. Answer it on Quiver's Decisions page." |
+| `answer.choice` is anything but yes | Change nothing and say what the answer was. |
+| `status: "done"` or `"failed"` | Already used. Change nothing and give its result or error. |
+
+A `recommend: "yes"` is this skill's suggestion, not an answer. A yes on one decision covers that decision only, never another one named in the same request. End with one line per decision: what was done, or that it is still waiting.
 
 ## Intake
 
@@ -41,15 +56,15 @@ The checks, their thresholds and the severity table are in `references/method.md
 2. **Stale facts.** A `proofPoints` item whose evidence is dated more than twelve months back; an `activeHypotheses` item at `testing` with no change in 90 days; a competitor in `competitiveLandscape` with no record in `list_competitors`; a live artifact written before the last change to the context field it quotes (by `get_context_history` date). Judgment: age alone is not staleness for `positioningStatement` or `brandVoice`; flag them only when newer research contradicts them.
 3. **Duplicates.** List items in one field with the same meaning in different words; two live or approved artifacts of the same type with the same subject; two memories with the same meaning; two research entries from the same source and date. Keep the newer or the more complete; name which and why.
 4. **Unfiled research.** A customer quote in an artifact or a feedback session with no research entry behind it; a research entry's quote that names a pain no `customerLanguage` item covers; a memory that reads as marketing truth (it belongs in context, by proposal). Judgment: the team's own words are never customer language.
-5. **Rank.** Severity 3 (a skill would draft something wrong from it: contradictions in voice, vocabulary, proof or positioning; a live artifact with an unsupported claim), 2 (stale or duplicate context; marketing truth in memory), 1 (duplicate artifacts or research; unfiled research). Order the report by severity, then by store.
+5. **Rank.** Severity 3 (a skill would draft something wrong from it: contradictions in voice, vocabulary, proof or positioning; a live artifact with an unsupported claim), 2 (stale or duplicate context; marketing truth in memory), 1 (duplicate artifacts or research; unfiled research). Order the report by severity, then by store. Then go to step 8 before saving anything.
 6. **Route one fix per finding.**
    - **Context.** Run `artemis:context-proposal` steps 1 to 7 in the session: smallest op, evidence cited, then `propose_context_update`. In an unattended run, follow that skill's step 8: `propose_context_update` directly when the run has it, else a research entry plus a `yes_no` decision.
    - **Memory.** A `yes_no` decision per memory: "Forget memory <id>: '<fact>'?", with `action: { "skill": "memory", "params": { "memory_id": "<id>" } }`. Marketing truth in memory gets the context proposal first, then the forget decision.
    - **Duplicate artifacts.** A `yes_no` decision: "Archive '<title>' as a duplicate of '<title>'?", with `action: { "skill": "context-health", "params": { "op": "archive_artifact", "artifact_id": "<id>" } }`.
    - **Unfiled research.** A `yes_no` decision: "File the quote from <source> as a research entry?", with `action: { "skill": "context-health", "params": { "op": "save_research_entry", "title": "<title>", "source_type": "<type>", "raw_notes": "<the quote and where it appears>" } }`.
    - **Live artifact contradicting context.** `create_task`: "Revise '<title>' to match <field> (changed <date>)", dated within seven days, with the artifact link.
-7. **Carry-out.** When `artemis:decisions` runs this skill with a decision answered yes, or the person names a decision answered yes, perform exactly the `op` in `action.params` (`archive_artifact(artifact_id)` or `save_research_entry(...)`), then always call `complete_decision`: `complete_decision({ "id": "<decision id>", "result_url": "<artifact or research entry URL>" })` on success, or `complete_decision({ "id": "<decision id>", "error": "<the error the op returned>" })` when the op fails or the decision or artifact can't be found. Reporting a failure only in the session text is not enough; the decision stays open until `complete_decision` records it. Read each decision first: nothing runs for a decision not answered yes. A request to carry it out is not its answer: leave the decision and its item as they are, and say it is still waiting for an answer.
-8. **Silent rule, scheduled runs only.** In a scheduled agent run, when no finding reaches severity 2 after every check ran, the whole output is `context-health: nothing new (threshold 2).` and no artifact is saved. When the person runs the skill by hand, the silent rule does not apply: save the report with every section, the Counts table showing 0 where a check found nothing, the coverage section listing every store read, and the score, even when there are no findings. Severity 1 findings are listed in a scheduled run only when a severity 2 or 3 finding exists.
+7. **Carry nothing out here.** A check run only raises decisions. Archiving and filing happen in "Carrying out a decision" above, after a person's yes.
+8. **Silent rule, scheduled runs only.** A run is scheduled when the request says agent run, scheduled run, or a daily, weekly or monthly run. Apply this step right after ranking and before any `save_artifact`, `update_artifact` or `create_decision`. In a scheduled agent run, when no finding reaches severity 2 after every check ran, the whole output is `context-health: nothing new (threshold 2).`: the final message is that one line and nothing else, no artifact is saved or updated, no decision is created (not even for a severity 1 duplicate), and `run_finished` is called with status `done` when there is a `run_id`. When the person runs the skill by hand, the silent rule does not apply: save the report with every section, the Counts table showing 0 where a check found nothing, the coverage section listing every store read, and the score, even when there are no findings. Severity 1 findings are listed in a scheduled run only when a severity 2 or 3 finding exists.
 
 ## Output
 
@@ -62,6 +77,7 @@ The checks, their thresholds and the severity table are in `references/method.md
 ## Pitfalls
 
 - Applying a fix directly: archiving, forgetting or filing without a decision answered yes.
+- Answering, commenting on or completing a pending decision because someone asked to carry it out.
 - Rewriting context for style. A finding is a contradiction, a stale fact, a duplicate or unfiled evidence, nothing else.
 - Proposing a correction where an add is right, or re-proposing something rejected without new evidence.
 - Treating the team's own copy as customer language.

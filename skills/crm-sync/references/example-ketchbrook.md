@@ -66,7 +66,7 @@ The 3 human-edited skips are Source fields a salesperson set by hand.
 | Record id | Class | Reason | Action | Task |
 |---|---|---|---|---|
 | ct_20931, ct_20944 | Ambiguous match | Two CRM contacts share one email | Not written | Task: merge duplicates, owner Wen Zhao |
-| src_partner-meridian | Unmapped source | No CRM value for `partner-meridian` | Written as unmapped | Task: add mapping, owner Wen Zhao |
+| ct_21877, ct_21902, ct_21915 | Unmapped source | No CRM value for `partner-meridian` | Written as unmapped | Task: add mapping, owner Wen Zhao |
 
 ## 6. Guards
 

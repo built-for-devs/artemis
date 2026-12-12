@@ -19,6 +19,25 @@ Worked example. 112 valid responses: 58 promoters, 31 passives, 23 detractors.
 
 Report the counts beside the score: "NPS 31 (58 promoters, 31 passives, 23 detractors; 112 valid of 140 sent, 80 percent response)."
 
+## Counting the segments
+
+With a script, count every value of every field by promoter, passive and detractor, then run the checks below in the same script.
+
+Without one, tally by hand. Do it as working notes before the first save, never in the report:
+
+1. Take one field at a time. A blank value is its own segment, `not given`.
+2. Go down the export row by row. For each segment write three numbered lists of response ids, so the last number is the count: `<segment>, promoters: 1 <id>, 2 <id>, 3 <id>`, then passives, then detractors. When rows have no id, use the row number.
+3. Read the counts off the lists. Compute each segment's NPS from its own three counts.
+
+Checks, for every field, before anything is saved or shown:
+
+- The counts of all its segments, the ones under 10 included, add up to the valid responses.
+- Its promoters add up to the overall promoters, its passives to the overall passives and its detractors to the overall detractors.
+- No response id is in two lists.
+- Totals can add up while a row sits in the wrong segment. For each segment counted at 7 to 13, look up every id in its lists in the export again and confirm the row's value, then look for rows with that value that are missing from the lists.
+
+When a check fails, recount that field from the export. Never adjust a number to make the total fit. When it still fails, leave the field out and say: `<field> cut not shown: its counts do not add up to the valid responses.`
+
 ## Whether a change is movement
 
 With n valid responses, the NPS has a standard error of about sqrt((p + d - (p - d)^2) / n) * 100, where p is the promoter share and d the detractor share as fractions. Two scores differ with reasonable confidence when their difference exceeds about 1.96 times the square root of the sum of their squared standard errors. When the earlier sample size is not known, use twice the current standard error as a rough bound.
@@ -71,7 +90,7 @@ No incentive is offered. The link goes to the form or the score links the worksp
 - Count comments per theme, split by promoter, passive and detractor.
 - A theme needs 3 or more comments. Fewer are "single mentions" listed apart.
 - One verbatim quote per theme, with the respondent's group and segment. Add a name only when the survey told respondents they would be named.
-- Cuts by segment need 10 or more responses; otherwise the segment is merged and the report says so.
+- Cuts by segment need 10 or more responses. The rest go in one line, names only, with no score and no count: `Left out for size: <segment names>.`
 - A theme that contradicts a `messagingPillars` claim goes to `propose_context_update` as a `learnings` entry.
 
 ## The metric rows

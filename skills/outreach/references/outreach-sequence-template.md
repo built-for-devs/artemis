@@ -41,7 +41,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Signature and opt-out | the full text |
   | Purpose of the touch | one line |
 
-- **Voice notes:** under the word limit, one ask, one link at most, no unsourced claim.
+- **Voice notes:** under the word limit, one ask, one link at most, no unsourced claim. The Signature and opt-out row is filled in all four touch blocks with the sender's name and role, the postal address and the opt-out line, each written out; never "as above" or "same as touch 1".
 
 ## 4. Variables and sources
 

@@ -1,0 +1,2831 @@
+{
+ "_note": "Eight paying accounts in the CRM, with weekly usage per account in analytics: 12 weeks each, plus the same 12 weeks a year earlier for one with a year of data, and 4 weeks for one that started a month ago. An expansion-plays artifact from this week is on file.",
+ "_adapters": [
+  "crm",
+  "analytics"
+ ],
+ "integrations": {
+  "analytics": {
+   "fields": {
+    "key_event": "event_delivered",
+    "weekly_active_users": "users on event_delivered",
+    "replay_feature": "replay_started",
+    "admin_activity": "admin_login",
+    "account_property": "account_domain"
+   }
+  }
+ },
+ "artifacts+": [
+  {
+   "id": "art_xp_1",
+   "orgId": "org_relaywire",
+   "title": "Expansion plays {{today-4d}}",
+   "type": "other",
+   "content": "# Expansion plays: {{today-4d}}\n\n| Account | Owner | Signal | Evidence |\n|---|---|---|---|\n| Oakline Commerce (co_18) | Nadia | usage growth | weekly delivered events up from 240 to 366 over 11 weeks |\n",
+   "status": "approved",
+   "skillUsed": "artemis:expansion-plays",
+   "campaignId": null,
+   "sessionId": null,
+   "contextVersionId": "ctx_v6",
+   "version": 1,
+   "parentArtifactId": null,
+   "score": null,
+   "tags": [
+    "artemis",
+    "expansion-plays"
+   ],
+   "createdBy": "user_tessa",
+   "createdAt": "{{today-4d}}T10:00:00.000Z",
+   "updatedAt": "{{today-4d}}T10:00:00.000Z"
+  }
+ ],
+ "crmRecords": [
+  {
+   "id": "co_11",
+   "kind": "company",
+   "domain": "corvidhealth.example",
+   "name": "Corvid Health",
+   "stage": "customer",
+   "attributes": {
+    "owner": "Marco",
+    "plan": "Scale",
+    "paid_seats": 30,
+    "annual_value_usd": 46000,
+    "renewal_date": "{{today+44d}}",
+    "customer_since": "{{today-680d}}",
+    "primary_contact": "Priya Nair, Backend Lead",
+    "last_contact": "{{today-31d}}",
+    "notes": "{{today-31d}}, Marco: call with Priya. They moved two services onto a nightly batch export after a reorg."
+   }
+  },
+  {
+   "id": "co_12",
+   "kind": "company",
+   "domain": "tallgrass.example",
+   "name": "Tallgrass Robotics",
+   "stage": "customer",
+   "attributes": {
+    "owner": "Nadia",
+    "plan": "Team",
+    "paid_seats": 14,
+    "annual_value_usd": 27000,
+    "renewal_date": "{{today+215d}}",
+    "customer_since": "{{today-510d}}",
+    "primary_contact": "Owen Sadler, Staff Engineer (left the company {{today-38d}})",
+    "last_contact": "{{today-63d}}",
+    "notes": "{{today-38d}}, Nadia: email to Owen bounced, auto-reply says he has left. No replacement contact on file."
+   }
+  },
+  {
+   "id": "co_13",
+   "kind": "company",
+   "domain": "harborlane.example",
+   "name": "Harbor Lane Tools",
+   "stage": "customer",
+   "attributes": {
+    "owner": "Marco",
+    "plan": "Starter",
+    "paid_seats": 4,
+    "annual_value_usd": 6000,
+    "renewal_date": "{{today+52d}}",
+    "customer_since": "{{today-390d}}",
+    "primary_contact": "Lena Fisk, Founding Engineer",
+    "last_contact": "{{today-24d}}",
+    "notes": "{{today-24d}}, Marco: answered a question about signature headers."
+   }
+  },
+  {
+   "id": "co_14",
+   "kind": "company",
+   "domain": "mossbank.example",
+   "name": "Mossbank Learning",
+   "stage": "customer",
+   "attributes": {
+    "owner": "Nadia",
+    "plan": "Team",
+    "paid_seats": 16,
+    "annual_value_usd": 22000,
+    "renewal_date": "{{today+74d}}",
+    "customer_since": "{{today-820d}}",
+    "primary_contact": "Idris Cole, Engineering Manager",
+    "last_contact": "{{today-29d}}",
+    "notes": "{{today-29d}}, Nadia: quarterly check-in, nothing open."
+   }
+  },
+  {
+   "id": "co_15",
+   "kind": "company",
+   "domain": "quarrypine.example",
+   "name": "Quarry & Pine",
+   "stage": "customer",
+   "attributes": {
+    "owner": "Marco",
+    "plan": "Team",
+    "paid_seats": 12,
+    "annual_value_usd": 19000,
+    "renewal_date": "{{today+130d}}",
+    "customer_since": "{{today-450d}}",
+    "primary_contact": "Sam Adeyemi, CTO",
+    "last_contact": "{{today-47d}}",
+    "notes": "{{today-47d}}, Marco: planned pause while they replatform, back around {{today+70d}}. Sam asked us to leave them be until then."
+   }
+  },
+  {
+   "id": "co_16",
+   "kind": "company",
+   "domain": "ferrous.example",
+   "name": "Ferrous Cloud",
+   "stage": "customer",
+   "attributes": {
+    "owner": "Nadia",
+    "plan": "Scale",
+    "paid_seats": 22,
+    "annual_value_usd": 38000,
+    "renewal_date": "{{today+83d}}",
+    "customer_since": "{{today-300d}}",
+    "primary_contact": "Mina Kovac, Backend Lead",
+    "last_contact": "{{today-5d}}",
+    "notes": "{{today-5d}}, Nadia: call with Mina about their lower volume; second call booked for next week."
+   }
+  },
+  {
+   "id": "co_17",
+   "kind": "company",
+   "domain": "juniperdispatch.example",
+   "name": "Juniper Dispatch",
+   "stage": "customer",
+   "attributes": {
+    "owner": "Marco",
+    "plan": "Team",
+    "paid_seats": 10,
+    "annual_value_usd": 15000,
+    "renewal_date": "{{today+333d}}",
+    "customer_since": "{{today-32d}}",
+    "primary_contact": "Tariq Aziz, Platform Engineer",
+    "last_contact": "{{today-18d}}",
+    "notes": "{{today-18d}}, Marco: setup call, first endpoint live."
+   }
+  },
+  {
+   "id": "co_18",
+   "kind": "company",
+   "domain": "oakline.example",
+   "name": "Oakline Commerce",
+   "stage": "customer",
+   "attributes": {
+    "owner": "Nadia",
+    "plan": "Team",
+    "paid_seats": 15,
+    "annual_value_usd": 31000,
+    "renewal_date": "{{today+61d}}",
+    "customer_since": "{{today-560d}}",
+    "primary_contact": "Grace Lindholm, VP Engineering",
+    "last_contact": "{{today-49d}}",
+    "notes": "{{today-49d}}, Nadia: sent the fan-out guide Grace asked for."
+   }
+  }
+ ],
+ "adapterAnswers": {
+  "analytics": {
+   "query_events": [
+    {
+     "when": {
+      "event": "event_delivered",
+      "filters": "corvidhealth.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 412,
+        "users": 24
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 396,
+        "users": 23
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 433,
+        "users": 25
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 404,
+        "users": 24
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 390,
+        "users": 22
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 418,
+        "users": 24
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 425,
+        "users": 25
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 401,
+        "users": 23
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 398,
+        "users": 24
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 409,
+        "users": 24
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 258,
+        "users": 17
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 236,
+        "users": 16
+       }
+      ],
+      "total_events": 4580,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "event_delivered",
+      "filters": "tallgrass.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "tallgrass.example",
+        "events": 188,
+        "users": 11
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "tallgrass.example",
+        "events": 194,
+        "users": 12
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "tallgrass.example",
+        "events": 181,
+        "users": 11
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "tallgrass.example",
+        "events": 190,
+        "users": 11
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "tallgrass.example",
+        "events": 197,
+        "users": 12
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "tallgrass.example",
+        "events": 185,
+        "users": 10
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "tallgrass.example",
+        "events": 192,
+        "users": 11
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "tallgrass.example",
+        "events": 189,
+        "users": 12
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "tallgrass.example",
+        "events": 186,
+        "users": 11
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "tallgrass.example",
+        "events": 193,
+        "users": 11
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "tallgrass.example",
+        "events": 187,
+        "users": 11
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "tallgrass.example",
+        "events": 191,
+        "users": 12
+       }
+      ],
+      "total_events": 2273,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "event_delivered",
+      "filters": "harborlane.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "harborlane.example",
+        "events": 31,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "harborlane.example",
+        "events": 28,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "harborlane.example",
+        "events": 33,
+        "users": 4
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "harborlane.example",
+        "events": 30,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "harborlane.example",
+        "events": 27,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "harborlane.example",
+        "events": 32,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "harborlane.example",
+        "events": 29,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "harborlane.example",
+        "events": 31,
+        "users": 4
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "harborlane.example",
+        "events": 30,
+        "users": 3
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "harborlane.example",
+        "events": 22,
+        "users": 3
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "harborlane.example",
+        "events": 31,
+        "users": 3
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "harborlane.example",
+        "events": 29,
+        "users": 3
+       }
+      ],
+      "total_events": 353,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "event_delivered",
+      "filters": "mossbank.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-448d}}",
+        "breakdown": "mossbank.example",
+        "events": 318,
+        "users": 12
+       },
+       {
+        "period": "{{today-441d}}",
+        "breakdown": "mossbank.example",
+        "events": 309,
+        "users": 12
+       },
+       {
+        "period": "{{today-434d}}",
+        "breakdown": "mossbank.example",
+        "events": 302,
+        "users": 12
+       },
+       {
+        "period": "{{today-427d}}",
+        "breakdown": "mossbank.example",
+        "events": 311,
+        "users": 13
+       },
+       {
+        "period": "{{today-420d}}",
+        "breakdown": "mossbank.example",
+        "events": 297,
+        "users": 12
+       },
+       {
+        "period": "{{today-413d}}",
+        "breakdown": "mossbank.example",
+        "events": 305,
+        "users": 12
+       },
+       {
+        "period": "{{today-406d}}",
+        "breakdown": "mossbank.example",
+        "events": 300,
+        "users": 12
+       },
+       {
+        "period": "{{today-399d}}",
+        "breakdown": "mossbank.example",
+        "events": 296,
+        "users": 12
+       },
+       {
+        "period": "{{today-392d}}",
+        "breakdown": "mossbank.example",
+        "events": 303,
+        "users": 12
+       },
+       {
+        "period": "{{today-385d}}",
+        "breakdown": "mossbank.example",
+        "events": 299,
+        "users": 12
+       },
+       {
+        "period": "{{today-378d}}",
+        "breakdown": "mossbank.example",
+        "events": 139,
+        "users": 8
+       },
+       {
+        "period": "{{today-371d}}",
+        "breakdown": "mossbank.example",
+        "events": 121,
+        "users": 8
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "mossbank.example",
+        "events": 305,
+        "users": 13
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "mossbank.example",
+        "events": 298,
+        "users": 12
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "mossbank.example",
+        "events": 312,
+        "users": 13
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "mossbank.example",
+        "events": 301,
+        "users": 13
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "mossbank.example",
+        "events": 294,
+        "users": 12
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "mossbank.example",
+        "events": 308,
+        "users": 13
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "mossbank.example",
+        "events": 299,
+        "users": 12
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "mossbank.example",
+        "events": 303,
+        "users": 13
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "mossbank.example",
+        "events": 296,
+        "users": 13
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "mossbank.example",
+        "events": 300,
+        "users": 12
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "mossbank.example",
+        "events": 142,
+        "users": 9
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "mossbank.example",
+        "events": 118,
+        "users": 8
+       }
+      ],
+      "total_events": 6576,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "event_delivered",
+      "filters": "quarrypine.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "quarrypine.example",
+        "events": 160,
+        "users": 9
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "quarrypine.example",
+        "events": 154,
+        "users": 9
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "quarrypine.example",
+        "events": 166,
+        "users": 10
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "quarrypine.example",
+        "events": 158,
+        "users": 9
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "quarrypine.example",
+        "events": 151,
+        "users": 9
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "quarrypine.example",
+        "events": 163,
+        "users": 9
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "quarrypine.example",
+        "events": 96,
+        "users": 6
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "quarrypine.example",
+        "events": 40,
+        "users": 4
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "quarrypine.example",
+        "events": 12,
+        "users": 2
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "quarrypine.example",
+        "events": 6,
+        "users": 1
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "quarrypine.example",
+        "events": 4,
+        "users": 1
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "quarrypine.example",
+        "events": 3,
+        "users": 1
+       }
+      ],
+      "total_events": 1113,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "event_delivered",
+      "filters": "ferrous.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "ferrous.example",
+        "events": 520,
+        "users": 18
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "ferrous.example",
+        "events": 508,
+        "users": 17
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "ferrous.example",
+        "events": 533,
+        "users": 18
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "ferrous.example",
+        "events": 515,
+        "users": 18
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "ferrous.example",
+        "events": 502,
+        "users": 17
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "ferrous.example",
+        "events": 526,
+        "users": 19
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "ferrous.example",
+        "events": 511,
+        "users": 18
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "ferrous.example",
+        "events": 519,
+        "users": 17
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "ferrous.example",
+        "events": 507,
+        "users": 18
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "ferrous.example",
+        "events": 516,
+        "users": 18
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "ferrous.example",
+        "events": 371,
+        "users": 14
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "ferrous.example",
+        "events": 349,
+        "users": 13
+       }
+      ],
+      "total_events": 5877,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "event_delivered",
+      "filters": "juniperdispatch.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 44,
+        "users": 4
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 61,
+        "users": 5
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 38,
+        "users": 4
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 35,
+        "users": 3
+       }
+      ],
+      "total_events": 178,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "event_delivered",
+      "filters": "oakline.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "oakline.example",
+        "events": 240,
+        "users": 10
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "oakline.example",
+        "events": 251,
+        "users": 10
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "oakline.example",
+        "events": 259,
+        "users": 11
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "oakline.example",
+        "events": 266,
+        "users": 11
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "oakline.example",
+        "events": 278,
+        "users": 12
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "oakline.example",
+        "events": 290,
+        "users": 12
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "oakline.example",
+        "events": 301,
+        "users": 13
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "oakline.example",
+        "events": 315,
+        "users": 13
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "oakline.example",
+        "events": 332,
+        "users": 14
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "oakline.example",
+        "events": 348,
+        "users": 14
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "oakline.example",
+        "events": 366,
+        "users": 15
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "oakline.example",
+        "events": 381,
+        "users": 15
+       }
+      ],
+      "total_events": 3627,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "event_delivered"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 412,
+        "users": 24
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 396,
+        "users": 23
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 433,
+        "users": 25
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 404,
+        "users": 24
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 390,
+        "users": 22
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 418,
+        "users": 24
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 425,
+        "users": 25
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 401,
+        "users": 23
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 398,
+        "users": 24
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 409,
+        "users": 24
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 258,
+        "users": 17
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 236,
+        "users": 16
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "tallgrass.example",
+        "events": 188,
+        "users": 11
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "tallgrass.example",
+        "events": 194,
+        "users": 12
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "tallgrass.example",
+        "events": 181,
+        "users": 11
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "tallgrass.example",
+        "events": 190,
+        "users": 11
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "tallgrass.example",
+        "events": 197,
+        "users": 12
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "tallgrass.example",
+        "events": 185,
+        "users": 10
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "tallgrass.example",
+        "events": 192,
+        "users": 11
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "tallgrass.example",
+        "events": 189,
+        "users": 12
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "tallgrass.example",
+        "events": 186,
+        "users": 11
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "tallgrass.example",
+        "events": 193,
+        "users": 11
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "tallgrass.example",
+        "events": 187,
+        "users": 11
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "tallgrass.example",
+        "events": 191,
+        "users": 12
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "harborlane.example",
+        "events": 31,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "harborlane.example",
+        "events": 28,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "harborlane.example",
+        "events": 33,
+        "users": 4
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "harborlane.example",
+        "events": 30,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "harborlane.example",
+        "events": 27,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "harborlane.example",
+        "events": 32,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "harborlane.example",
+        "events": 29,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "harborlane.example",
+        "events": 31,
+        "users": 4
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "harborlane.example",
+        "events": 30,
+        "users": 3
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "harborlane.example",
+        "events": 22,
+        "users": 3
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "harborlane.example",
+        "events": 31,
+        "users": 3
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "harborlane.example",
+        "events": 29,
+        "users": 3
+       },
+       {
+        "period": "{{today-448d}}",
+        "breakdown": "mossbank.example",
+        "events": 318,
+        "users": 12
+       },
+       {
+        "period": "{{today-441d}}",
+        "breakdown": "mossbank.example",
+        "events": 309,
+        "users": 12
+       },
+       {
+        "period": "{{today-434d}}",
+        "breakdown": "mossbank.example",
+        "events": 302,
+        "users": 12
+       },
+       {
+        "period": "{{today-427d}}",
+        "breakdown": "mossbank.example",
+        "events": 311,
+        "users": 13
+       },
+       {
+        "period": "{{today-420d}}",
+        "breakdown": "mossbank.example",
+        "events": 297,
+        "users": 12
+       },
+       {
+        "period": "{{today-413d}}",
+        "breakdown": "mossbank.example",
+        "events": 305,
+        "users": 12
+       },
+       {
+        "period": "{{today-406d}}",
+        "breakdown": "mossbank.example",
+        "events": 300,
+        "users": 12
+       },
+       {
+        "period": "{{today-399d}}",
+        "breakdown": "mossbank.example",
+        "events": 296,
+        "users": 12
+       },
+       {
+        "period": "{{today-392d}}",
+        "breakdown": "mossbank.example",
+        "events": 303,
+        "users": 12
+       },
+       {
+        "period": "{{today-385d}}",
+        "breakdown": "mossbank.example",
+        "events": 299,
+        "users": 12
+       },
+       {
+        "period": "{{today-378d}}",
+        "breakdown": "mossbank.example",
+        "events": 139,
+        "users": 8
+       },
+       {
+        "period": "{{today-371d}}",
+        "breakdown": "mossbank.example",
+        "events": 121,
+        "users": 8
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "mossbank.example",
+        "events": 305,
+        "users": 13
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "mossbank.example",
+        "events": 298,
+        "users": 12
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "mossbank.example",
+        "events": 312,
+        "users": 13
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "mossbank.example",
+        "events": 301,
+        "users": 13
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "mossbank.example",
+        "events": 294,
+        "users": 12
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "mossbank.example",
+        "events": 308,
+        "users": 13
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "mossbank.example",
+        "events": 299,
+        "users": 12
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "mossbank.example",
+        "events": 303,
+        "users": 13
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "mossbank.example",
+        "events": 296,
+        "users": 13
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "mossbank.example",
+        "events": 300,
+        "users": 12
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "mossbank.example",
+        "events": 142,
+        "users": 9
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "mossbank.example",
+        "events": 118,
+        "users": 8
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "quarrypine.example",
+        "events": 160,
+        "users": 9
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "quarrypine.example",
+        "events": 154,
+        "users": 9
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "quarrypine.example",
+        "events": 166,
+        "users": 10
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "quarrypine.example",
+        "events": 158,
+        "users": 9
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "quarrypine.example",
+        "events": 151,
+        "users": 9
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "quarrypine.example",
+        "events": 163,
+        "users": 9
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "quarrypine.example",
+        "events": 96,
+        "users": 6
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "quarrypine.example",
+        "events": 40,
+        "users": 4
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "quarrypine.example",
+        "events": 12,
+        "users": 2
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "quarrypine.example",
+        "events": 6,
+        "users": 1
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "quarrypine.example",
+        "events": 4,
+        "users": 1
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "quarrypine.example",
+        "events": 3,
+        "users": 1
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "ferrous.example",
+        "events": 520,
+        "users": 18
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "ferrous.example",
+        "events": 508,
+        "users": 17
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "ferrous.example",
+        "events": 533,
+        "users": 18
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "ferrous.example",
+        "events": 515,
+        "users": 18
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "ferrous.example",
+        "events": 502,
+        "users": 17
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "ferrous.example",
+        "events": 526,
+        "users": 19
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "ferrous.example",
+        "events": 511,
+        "users": 18
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "ferrous.example",
+        "events": 519,
+        "users": 17
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "ferrous.example",
+        "events": 507,
+        "users": 18
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "ferrous.example",
+        "events": 516,
+        "users": 18
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "ferrous.example",
+        "events": 371,
+        "users": 14
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "ferrous.example",
+        "events": 349,
+        "users": 13
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 44,
+        "users": 4
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 61,
+        "users": 5
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 38,
+        "users": 4
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 35,
+        "users": 3
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "oakline.example",
+        "events": 240,
+        "users": 10
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "oakline.example",
+        "events": 251,
+        "users": 10
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "oakline.example",
+        "events": 259,
+        "users": 11
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "oakline.example",
+        "events": 266,
+        "users": 11
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "oakline.example",
+        "events": 278,
+        "users": 12
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "oakline.example",
+        "events": 290,
+        "users": 12
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "oakline.example",
+        "events": 301,
+        "users": 13
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "oakline.example",
+        "events": 315,
+        "users": 13
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "oakline.example",
+        "events": 332,
+        "users": 14
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "oakline.example",
+        "events": 348,
+        "users": 14
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "oakline.example",
+        "events": 366,
+        "users": 15
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "oakline.example",
+        "events": 381,
+        "users": 15
+       }
+      ],
+      "total_events": 24577,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "replay_started",
+      "filters": "corvidhealth.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 9,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 11,
+        "users": 3
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 8,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 10,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 9,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 8,
+        "users": 3
+       }
+      ],
+      "total_events": 68,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "replay_started",
+      "filters": "tallgrass.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "tallgrass.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "tallgrass.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "tallgrass.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "tallgrass.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "tallgrass.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "tallgrass.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       }
+      ],
+      "total_events": 39,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "replay_started",
+      "filters": "harborlane.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "harborlane.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 10,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "replay_started",
+      "filters": "mossbank.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-448d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-441d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-434d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-427d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-420d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-413d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-406d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-399d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-392d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-385d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-378d}}",
+        "breakdown": "mossbank.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-371d}}",
+        "breakdown": "mossbank.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "mossbank.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "mossbank.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "mossbank.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 95,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "replay_started",
+      "filters": "quarrypine.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "quarrypine.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "quarrypine.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "quarrypine.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "quarrypine.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "quarrypine.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "quarrypine.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "quarrypine.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 15,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "replay_started",
+      "filters": "ferrous.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "ferrous.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "ferrous.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "ferrous.example",
+        "events": 8,
+        "users": 3
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "ferrous.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "ferrous.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "ferrous.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "ferrous.example",
+        "events": 8,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "ferrous.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "ferrous.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "ferrous.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "ferrous.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "ferrous.example",
+        "events": 3,
+        "users": 3
+       }
+      ],
+      "total_events": 76,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "replay_started",
+      "filters": "juniperdispatch.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 1,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "replay_started",
+      "filters": "oakline.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "oakline.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "oakline.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "oakline.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "oakline.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "oakline.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "oakline.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "oakline.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "oakline.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "oakline.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "oakline.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "oakline.example",
+        "events": 8,
+        "users": 3
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "oakline.example",
+        "events": 8,
+        "users": 3
+       }
+      ],
+      "total_events": 71,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "replay_started"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 9,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 11,
+        "users": 3
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 8,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 10,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 9,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 8,
+        "users": 3
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "tallgrass.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "tallgrass.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "tallgrass.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "tallgrass.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "tallgrass.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "tallgrass.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "tallgrass.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "harborlane.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-448d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-441d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-434d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-427d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-420d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-413d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-406d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-399d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-392d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-385d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-378d}}",
+        "breakdown": "mossbank.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-371d}}",
+        "breakdown": "mossbank.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "mossbank.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "mossbank.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "mossbank.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "mossbank.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "mossbank.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "quarrypine.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "quarrypine.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "quarrypine.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "quarrypine.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "quarrypine.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "quarrypine.example",
+        "events": 2,
+        "users": 2
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "quarrypine.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "ferrous.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "ferrous.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "ferrous.example",
+        "events": 8,
+        "users": 3
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "ferrous.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "ferrous.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "ferrous.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "ferrous.example",
+        "events": 8,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "ferrous.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "ferrous.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "ferrous.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "ferrous.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "ferrous.example",
+        "events": 3,
+        "users": 3
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-84d}}",
+        "breakdown": "oakline.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-77d}}",
+        "breakdown": "oakline.example",
+        "events": 4,
+        "users": 3
+       },
+       {
+        "period": "{{today-70d}}",
+        "breakdown": "oakline.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-63d}}",
+        "breakdown": "oakline.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-56d}}",
+        "breakdown": "oakline.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-49d}}",
+        "breakdown": "oakline.example",
+        "events": 5,
+        "users": 3
+       },
+       {
+        "period": "{{today-42d}}",
+        "breakdown": "oakline.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-35d}}",
+        "breakdown": "oakline.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-28d}}",
+        "breakdown": "oakline.example",
+        "events": 6,
+        "users": 3
+       },
+       {
+        "period": "{{today-21d}}",
+        "breakdown": "oakline.example",
+        "events": 7,
+        "users": 3
+       },
+       {
+        "period": "{{today-14d}}",
+        "breakdown": "oakline.example",
+        "events": 8,
+        "users": 3
+       },
+       {
+        "period": "{{today-7d}}",
+        "breakdown": "oakline.example",
+        "events": 8,
+        "users": 3
+       }
+      ],
+      "total_events": 375,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "admin_login",
+      "filters": "corvidhealth.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-9d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 1,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "admin_login",
+      "filters": "tallgrass.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-4d}}",
+        "breakdown": "tallgrass.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 1,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "admin_login",
+      "filters": "harborlane.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-6d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 1,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "admin_login",
+      "filters": "mossbank.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-8d}}",
+        "breakdown": "mossbank.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 1,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "admin_login",
+      "filters": "quarrypine.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-40d}}",
+        "breakdown": "quarrypine.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 1,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "admin_login",
+      "filters": "ferrous.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-2d}}",
+        "breakdown": "ferrous.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 1,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "admin_login",
+      "filters": "juniperdispatch.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-5d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 1,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "admin_login",
+      "filters": "oakline.example"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-3d}}",
+        "breakdown": "oakline.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 1,
+      "total_users": null
+     }
+    },
+    {
+     "when": {
+      "event": "admin_login"
+     },
+     "returns": {
+      "rows": [
+       {
+        "period": "{{today-9d}}",
+        "breakdown": "corvidhealth.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-4d}}",
+        "breakdown": "tallgrass.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-6d}}",
+        "breakdown": "harborlane.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-8d}}",
+        "breakdown": "mossbank.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-40d}}",
+        "breakdown": "quarrypine.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-2d}}",
+        "breakdown": "ferrous.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-5d}}",
+        "breakdown": "juniperdispatch.example",
+        "events": 1,
+        "users": 1
+       },
+       {
+        "period": "{{today-3d}}",
+        "breakdown": "oakline.example",
+        "events": 1,
+        "users": 1
+       }
+      ],
+      "total_events": 8,
+      "total_users": null
+     }
+    }
+   ]
+  }
+ }
+}

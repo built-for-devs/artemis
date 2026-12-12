@@ -17,7 +17,7 @@ Loaded when a step in `SKILL.md` needs the working rules.
 | Risks and objections | What goes wrong? | `objections` |
 | Start | What happens on Monday? | the trial or pilot path |
 
-Eight to twelve slides. When the context has no entry for a role, the slide is dropped and the gap is listed in Open decisions; the outline does not fill the slot with a feature slide.
+Use these roles in exactly this order, one slide each, and add no other slide before Start (a demo or a feature tour goes after Start or not at all). Up to eight slides, plus an appendix after Start when it is needed. When the context has no entry for a role, the slide is dropped and the gap is listed in Open decisions; the outline does not fill the slot with a feature slide.
 
 ## The objection entry
 
@@ -29,7 +29,7 @@ Five fields, in this order.
 4. **The proof point it uses.** The `proofPoints` entry, by its claim.
 5. **When to stop.** If the objection comes from an anti-persona, the entry says to stop and names the cleaner fit. A real mismatch is not argued.
 
-An objection with fewer than two research entries and no `objections` entry is not written. It goes to Open decisions with the question that would produce the evidence.
+An objection with fewer than two research entries, no `objections` entry and no mention in the request is not written. One the request names is written when a research quote matches it. Any other goes to Open decisions with the question that would produce the evidence.
 
 ## Demo script rules
 
@@ -38,7 +38,7 @@ An objection with fewer than two research entries and no `objections` entry is n
 - One scenario in the buyer's data shape (their language for the objects, not the product's sample data).
 - A failure path for each step that can break in a live environment: what to say, what to switch to.
 - A close that names the next step and who owns it.
-- Steps that depend on product behaviour not in Quiver context are asked of the person before drafting. The script never describes a screen nobody has confirmed exists.
+- Steps that depend on product behaviour not in Quiver context are written as "to confirm in the demo environment" with a `create_task`; in a session, ask the person first. The script never describes a screen nobody has confirmed exists.
 
 ## One-pager tests
 

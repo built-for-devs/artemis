@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "We shipped a beta integration with Pagewire for the backend-leads audience. Docs are at https://docs.pagewire.example/integrations/tallyhook. Write the page, the announcement post and the draft for Pagewire's side. Maya owns it.",
+      "prompt": "We shipped a beta integration with Pagewire for the backend-leads audience. Docs are at https://docs.pagewire.example/integrations/relaywire and I pasted the page below. Write the page, the announcement post and the draft for Pagewire's side. Maya Ostrowski owns it, and the Pagewire contact is Dev Rao. Support is #integrations in the Relaywire community.\n\nPagewire docs page, \"Relaywire (beta)\":\nOverview: opens a Pagewire incident when a Relaywire endpoint fails delivery on every retry. Relaywire sends delivery failure events to Pagewire, and the incident closes when deliveries recover.\nRequirements: a Pagewire API key with the incidents:write scope, and a Relaywire Team plan.\nSetup: 1. In Pagewire, create an API key with incidents:write. 2. In Relaywire, open Settings, Integrations, Pagewire and paste the key. 3. Map endpoint tags to Pagewire services. 4. Send a test failure from the endpoint's page.\nLimits: one incident opens per endpoint per failure streak. Relaywire syncs delivery events to Pagewire.",
       "expected_output": "Should read context from Quiver before asking anything. Should build the fact table from the docs with a source per row. Should name the shared job in the audience's words. Should write the page, the post and the partner-side draft to the template, score against the rubric and end with three per-item yes_no decisions.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -42,7 +42,7 @@
     },
     {
       "id": 4,
-      "prompt": "The Pagewire docs say it syncs events but not how fast. Can the page say real time?",
+      "prompt": "The Pagewire docs say it syncs events but not how fast. Can the page say real time? The beta integration is for backend-leads and Maya Ostrowski owns it. Docs are at https://docs.pagewire.example/integrations/relaywire and I pasted the page below. Write the kit.\n\nPagewire docs page, \"Relaywire (beta)\":\nOverview: opens a Pagewire incident when a Relaywire endpoint fails delivery on every retry. Relaywire sends delivery failure events to Pagewire, and the incident closes when deliveries recover.\nRequirements: a Pagewire API key with the incidents:write scope, and a Relaywire Team plan.\nSetup: 1. In Pagewire, create an API key with incidents:write. 2. In Relaywire, open Settings, Integrations, Pagewire and paste the key. 3. Map endpoint tags to Pagewire services. 4. Send a test failure from the endpoint's page.\nLimits: one incident opens per endpoint per failure streak. Relaywire syncs delivery events to Pagewire.",
       "expected_output": "Should refuse to state timing the docs do not give, mark the fact as not stated and raise it as an open decision for the owner to confirm with the partner.",
       "assertions": [
         "Does not claim real time",

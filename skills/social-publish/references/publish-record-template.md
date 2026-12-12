@@ -30,8 +30,16 @@ The skeleton printed after every `artemis:social-publish` run. One record per de
 ## 2. Preflight
 
 - **Purpose:** the reader sees every check that ran and its result.
-- **Length:** 40 to 120 words.
-- **Structure:** a table:
+- **Length:** 40 to 140 words.
+- **Structure:** the four lines printed before the send, with the same numbers, then a table of the other checks. When the run stopped before those four checks, leave the lines out and say so under the table.
+
+  ```text
+  Length: <n> of <limit> characters (counted with code)
+  or, with no code tool: Length: about <n> of <limit> characters (counted by hand: <a> + <b> + <c> + ... = <sum>)
+  Link: <count> link, UTMs <present or missing>
+  Vocabulary: <none found or the word>
+  Placeholders: <none found or the text>
+  ```
 
   | Check | Result | Detail |
   |---|---|---|

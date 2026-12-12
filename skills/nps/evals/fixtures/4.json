@@ -1,0 +1,52 @@
+{
+  "artifacts+": [
+    {
+      "id": "art_nps_oct",
+      "orgId": "org_relaywire",
+      "title": "NPS: backend-leads {{today-100d}}",
+      "type": "other",
+      "outputType": null,
+      "content": "# NPS: backend-leads\nSurvey wording (kept for comparison)\n\nScore question: \"How likely are you to recommend Relaywire to a colleague?\" 0 (not at all likely) to 10 (extremely likely)\nOpen question: \"What is the main reason for your score?\"\nContact question: \"May we follow up with you about your answer?\"\n\nSegment: backend-leads customers past their first 30 days. Sender: Priya Raman, developer relations. Recipients: 140. Sent {{today-100d}}.\nExclusions: surveyed in the last 90 days, accounts in their first 30 days, do-not-contact list from support.\n",
+      "status": "draft",
+      "skillUsed": "artemis:nps",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "nps",
+        "backend-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-100d}}T10:00:00.000Z",
+      "updatedAt": "{{today-100d}}T10:00:00.000Z"
+    }
+  ],
+  "metrics+": [
+    {
+      "source": "custom",
+      "metric": "nps_score",
+      "value": 34,
+      "unit": "score",
+      "period": "point",
+      "captured_at": "{{today-105d}}T10:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "custom",
+      "metric": "nps_responses",
+      "value": 98,
+      "unit": "responses",
+      "period": "point",
+      "captured_at": "{{today-105d}}T10:00:00.000Z",
+      "run_id": null
+    }
+  ],
+  "_note": "An earlier nps_score of 34 from 98 responses. A small export, nps-export.csv, is in the working folder: 18 responses.",
+  "repoFiles": {
+    "nps-export.csv": "response_id,score,comment,role,plan,ok_to_follow_up,email\nR01,10,Replay saved us.,backend developer,Team,no,\nR02,9,Delivery is solid.,backend developer,Team,no,\nR03,9,Ordering fixed our ledger.,platform engineer,Team,no,\nR04,10,Docs are clear.,backend developer,Free,no,\nR05,9,Support is quick.,platform engineer,Free,no,\nR06,8,Fine for our needs.,backend developer,Team,no,\nR07,8,Works fine.,engineering manager,Team,no,\nR08,7,Pricing is steep at volume.,backend developer,Free,no,\nR09,7,Dashboard is slow.,platform engineer,Team,no,\nR10,9,Reliable delivery.,backend developer,Team,no,\nR11,10,Replay is the reason.,backend developer,Team,no,\nR12,6,Setup took two days.,backend developer,Free,yes,\nR13,5,Pricing jumped.,platform engineer,Team,no,\nR14,3,Support took four days.,backend developer,Team,yes,\nR15,9,Delivery log is great.,platform engineer,Free,no,\nR16,10,Ordered delivery works.,backend developer,Team,no,\nR17,8,Good.,engineering manager,Team,no,\nR18,2,Quickstart took hours.,backend developer,Free,yes,\n"
+  }
+}

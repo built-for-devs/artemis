@@ -64,7 +64,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** the reader knows what the numbers rest on.
 - **Length:** 40 to 100 words.
-- **Structure:** adapters used, the eight points used for each usual range, accounts without enough data, signals that could not be computed and why.
+- **Structure:** adapters used, the eight points used for each usual range, accounts without enough data, signals that could not be computed and why, exclusion checks that matched nothing.
 - **Voice notes:** state gaps plainly.
 
 ## Open decisions

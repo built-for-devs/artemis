@@ -76,7 +76,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 - 0 = no implications
 - 2 = implications without owners
 - 4 = owner, skill and output on each; some dates missing
-- 5 = every row is a yes-or-no task a person can start, and the decision's follow-up tasks match the table
+- 5 = every row is a yes-or-no task a person can start, and the follow-up tasks created match the table
 
 **Maps to:** Cross-cutting.
 

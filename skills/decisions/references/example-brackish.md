@@ -25,7 +25,7 @@ a) Sample logs by namespace in 2.8
 b) What's new in Brackish
 
 D4 · answer · The case study draft says Haldane Freight cut log storage 62%. Their engineer said "about 60%" on the call. Which figure may we publish?
-recommend: ask Haldane · reason: the draft and the transcript disagree · score: n/a
+recommend: ask Haldane · reason: the draft and the transcript disagree · score: none
 evidence: https://brackish.quivergtm.dev/research/res_80 · artifact: https://brackish.quivergtm.dev/artifacts/art_498
 
 D5 · yes_no · Send the 2.8 upgrade guide to the 14 customers on 2.6 or older?
@@ -43,6 +43,8 @@ Recording: D1 yes, D2 yes, D3 option a, D4 answer "use about 60%, that's what th
 All four answers recorded with `answer_decision` before any carry-out.
 
 ## 3. Results
+
+Recorded: D1 yes, D2 yes, D3 option a, D4 answer. D5 stays pending.
 
 | Decision | Answer | Carried out by | Result |
 |---|---|---|---|

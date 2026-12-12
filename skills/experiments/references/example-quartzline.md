@@ -32,7 +32,7 @@ Exploratory: scroll depth, docs clicks from the page.
 
 ## 4. Sample and duration
 
-n = 16 * 0.04 * 0.96 / 0.01^2 = 6,144 per variant. About 2,200 pricing-page visitors a week, 1,100 per variant, gives 5.6 weeks; rounded to 6 weeks.
+p * (1 - p) = 0.04 * 0.96 = 0.0384; 16 * 0.0384 = 0.6144; d^2 = 0.01 * 0.01 = 0.0001; n = 0.6144 / 0.0001 = 6,144 per variant. Check: 6,144 * 0.0001 = 0.6144. About 2,200 pricing-page visitors a week, 1,100 per variant, gives 5.6 weeks; rounded to 6 weeks.
 
 | Per-variant sample | Weekly eligible traffic | Weeks | Planned start | Planned end |
 |---|---|---|---|---|
@@ -46,12 +46,14 @@ n = 16 * 0.04 * 0.96 / 0.01^2 = 6,144 per variant. About 2,200 pricing-page visi
 
 ## 6. Result
 
+Sample ratio checked first: 50.04% against a planned 50%, within 1 point.
+
 | Variant | Sample | Events | Rate | Lift vs control | 95% interval | p-value |
 |---|---|---|---|---|---|---|
 | Control | 6,200 | 250 | 4.03% | n/a | n/a | n/a |
 | B | 6,190 | 301 | 4.86% | +0.83 points | +0.10 to +1.56 points | 0.025 |
 
-Guardrail: checkout starts 1.18% control, 1.21% B, above the 1.0% limit. Sample ratio 50.04%, within 1 point. Run reached the planned sample.
+Guardrail: checkout starts 1.18% control, 1.21% B, above the 1.0% limit. Run reached the planned sample.
 
 Exploratory: B visitors clicked through to docs 31% more often; labelled exploratory, no call made.
 

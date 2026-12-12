@@ -25,15 +25,15 @@ Formulas for the person to confirm:
 
 | Status | Rule |
 |---|---|
-| measured | Read from the `analytics` adapter or `get_metrics` in this run, with source, period and the date read |
+| measured | Read in this run from the `analytics` adapter, `get_metrics`, a research entry, a quote or a cited page, with source, period and the date read |
 | provided | Typed by the person, with the name of the owner of the source and the period. Not verified here |
 | missing | Not available. Value reads `none`. A task names the owner and the exact figure needed |
 
 Rules:
 
-1. A figure with no status is removed.
+1. A figure with no status is removed, wherever it sits: tables, the story paragraph, the product lines, competition cells and hard-question answers. A number with no source is never written, not even as "about" or "under"; the case is described in words instead. Dates and periods, section numbers, and counts of things read or listed are exempt.
 2. Never convert a missing figure to an estimate, a range or an industry benchmark.
-3. The narrative uses a figure only if it appears in the section 5 or section 7 table with the same value.
+3. The narrative uses a figure only if it appears in the section 5, 7 or 10 table with the same value.
 4. When the analytics adapter is connected, `measured` takes precedence over a provided number; if they differ, show both and ask which is right.
 5. When `get_metrics` holds a snapshot, state its date.
 

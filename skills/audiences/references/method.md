@@ -16,7 +16,7 @@ Counting rules:
 - A quote and the research entry it comes from count once.
 - A teammate's summary with no research entry is grade C.
 - Win-loss notes count as research entries for the buyer who gave them.
-- An existing context field counts as a source only when it links to research. A field with no evidence behind it is grade C, and moves up when a source is found.
+- An existing context field counts as a source only when it links to research. A field this profile leaves unchanged is copied and not graded; one it changes or adds is graded like any other statement.
 
 ## Split and merge tests
 
@@ -54,7 +54,7 @@ The context field `audiences` is a map from slug to entry. The proposal's value 
 4. Validate that the JSON parses.
 5. Cite the research entry ids in the rationale and link the artifact.
 
-Entry keys used in the example: `slug`, `name`, `who`, `measuredOn`, `fears`, `words`. Match the keys of the workspace's own entries when they differ.
+Copy the key names of the workspace's own entries (most use `slug`, `name`, `whoTheyAre`, `measuredOn`, `fears`, `words`; the example uses `who`).
 
 ## Tasks for grade C
 

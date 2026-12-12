@@ -1,0 +1,138 @@
+{
+  "_note": "Q4 plan with key results, baselines and dates; three November weekly reports; a revenue-influence artifact for November; a journey-metrics artifact for October only. The recorded metrics (base fixture) carry the key results' readings.",
+  "artifacts+": [
+    {
+      "id": "art_lr_strategy",
+      "orgId": "org_relaywire",
+      "title": "Strategy: Q4 2026",
+      "type": "other",
+      "content": "# Strategy: Q4 2026\n\nOwner: Hana \u00b7 2026-10-01 to 2026-12-31 \u00b7 Quiver: art_lr_strategy\n\n## Objectives\n1. Turn the Replay API launch into new accounts and pipeline.\n2. Be found by platform engineers when they search after an incident.\n\n## Key results\n| Key result | Source | Baseline | Target | By |\n|---|---|---|---|---|\n| Open pipeline (deals) | crm, pipeline_open | 10 (2026-10-01) | 20 | 2026-12-31 |\n| Search clicks, rolling 28 days | search_console, search_clicks_28d | 3,845 (2026-09-21) | 5,600 | 2026-12-31 |\n| Email subscribers | email, email_subscribers | 2,240 (2026-09-21) | 2,600 | 2026-12-31 |\n\n## Bets\n| Bet | Owner | Cost | Kill criterion |\n|---|---|---|---|\n| Incident-led content for platform-engineers | Hana | 2 posts a month | Fewer than 40 sign-ups from the posts by 2026-12-15 |\n| Replay API launch for backend-leads | Tomas Eide | launch kit and 2 webinars | Fewer than 5 opportunities touched by 2026-12-31 |\n| Comparison pages limited to verified claims | Mina Hallberg | 3 pages | Any legal complaint |\n",
+      "status": "approved",
+      "skillUsed": "artemis:strategy",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "strategy"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-60d}}",
+      "updatedAt": "{{today-60d}}"
+    },
+    {
+      "id": "art_wr_1",
+      "orgId": "org_relaywire",
+      "title": "Weekly report: 2026-11-02 to 2026-11-08",
+      "type": "other",
+      "content": "# Weekly report: 2026-11-02 to 2026-11-08\n\ncompared with the week before \u00b7 UTC \u00b7 Quiver: art_wr_1\n\n## 1. Headline\n0 unusual moves. Open pipeline held at 14 deals.\n\n## 2. Scorecard\n| Measure | This week | Last week | Usual range | Status |\n|---|---|---|---|---|\n| Sign-ups (7d) | 25 | 24 | 19 to 31 | usual |\n| Open pipeline | 14 | 14 | 9 to 16 | usual |\n",
+      "status": "approved",
+      "skillUsed": "artemis:weekly-report",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "weekly-report"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-09T09:00:00.000Z",
+      "updatedAt": "2026-11-09T09:00:00.000Z"
+    },
+    {
+      "id": "art_wr_2",
+      "orgId": "org_relaywire",
+      "title": "Weekly report: 2026-11-09 to 2026-11-15",
+      "type": "other",
+      "content": "# Weekly report: 2026-11-09 to 2026-11-15\n\ncompared with the week before \u00b7 UTC \u00b7 Quiver: art_wr_2\n\n## 1. Headline\n1 unusual moves. Open pipeline held at 15 deals.\n\n## 2. Scorecard\n| Measure | This week | Last week | Usual range | Status |\n|---|---|---|---|---|\n| Sign-ups (7d) | 31 | 25 | 19 to 31 | usual |\n| Open pipeline | 15 | 14 | 9 to 16 | usual |\n",
+      "status": "approved",
+      "skillUsed": "artemis:weekly-report",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "weekly-report"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-16T09:00:00.000Z",
+      "updatedAt": "2026-11-16T09:00:00.000Z"
+    },
+    {
+      "id": "art_wr_3",
+      "orgId": "org_relaywire",
+      "title": "Weekly report: 2026-11-16 to 2026-11-22",
+      "type": "other",
+      "content": "# Weekly report: 2026-11-16 to 2026-11-22\n\ncompared with the week before \u00b7 UTC \u00b7 Quiver: art_wr_3\n\n## 1. Headline\n0 unusual moves. Open pipeline held at 15 deals.\n\n## 2. Scorecard\n| Measure | This week | Last week | Usual range | Status |\n|---|---|---|---|---|\n| Sign-ups (7d) | 24 | 31 | 19 to 31 | usual |\n| Open pipeline | 15 | 15 | 9 to 16 | usual |\n",
+      "status": "approved",
+      "skillUsed": "artemis:weekly-report",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "weekly-report"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-23T09:00:00.000Z",
+      "updatedAt": "2026-11-23T09:00:00.000Z"
+    },
+    {
+      "id": "art_ri_nov",
+      "orgId": "org_relaywire",
+      "title": "Revenue influence: 2026-11-01 to 2026-11-30",
+      "type": "other",
+      "content": "# Revenue influence: 2026-11-01 to 2026-11-30\n\nAny-touch and first-touch models \u00b7 coverage threshold 60% \u00b7 USD as the CRM holds it \u00b7 {{today-5d}} \u00b7 Quiver: art_ri_nov\n\n## 1. Scope and coverage\n\n| Measure | Count | Share |\n|---|---|---|\n| Opportunities created | 9 | 100% |\n| With a recorded source | 7 | 78% |\n| With a matched contact | 6 | 67% |\n| Matched by domain only | 1 | 11% |\n\n## 2. Content to pipeline\n\nAssociation only. Rows overlap; do not add them.\n\n| Content | Type | Contacts | Opportunities, any touch | Pipeline, any touch | Won, any touch | First-touch opportunities | Last-touch opportunities |\n|---|---|---|---|---|---|---|---|\n| Why webhooks fail silently | blog_post | 11 | 4 | 62,000 | 0 | 2 | 1 |\n| Replay API launch kit | launch | 8 | 3 | 48,000 | 1 (12,000) | 1 | 2 |\n\n## 3. Channels\n\n| Channel | First-touch opportunities | Amount |\n|---|---|---|\n| organic search | 3 | 41,000 |\n| referral | 2 | 30,000 |\n| direct | 2 | 24,000 |\n",
+      "status": "approved",
+      "skillUsed": "artemis:revenue-influence",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "revenue-influence"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-5d}}",
+      "updatedAt": "{{today-5d}}"
+    },
+    {
+      "id": "art_jm_oct",
+      "orgId": "org_relaywire",
+      "title": "Journey metrics: platform-engineers {{today-40d}}",
+      "type": "other",
+      "content": "# Journey metrics: platform-engineers {{today-40d}}\n\nCovers 2026-10-01 to 2026-10-31 \u00b7 Quiver: art_jm_oct\n\n## 1. Stage conversion\n\n| Stage | Entered | Moved on | Rate |\n|---|---|---|---|\n| Visit to sign-up | 5,200 | 104 | 2.0% |\n| Sign-up to first event | 104 | 61 | 58.7% |\n",
+      "status": "approved",
+      "skillUsed": "artemis:journey-metrics",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "journey-metrics",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-40d}}",
+      "updatedAt": "{{today-40d}}"
+    }
+  ]
+}

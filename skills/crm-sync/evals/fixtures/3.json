@@ -1,0 +1,174 @@
+{
+  "_note": "The CRM is mapped, but the source-value mapping names only google, newsletter and linkedin. Six of ten contacts have a blank source; analytics shows first-touch values direct and github.com with no mapping.",
+  "_crm": true,
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {
+        "contact_object": "people",
+        "company_object": "companies",
+        "contact_fields.email": "email_addresses",
+        "contact_fields.stage": "lifecycle_stage",
+        "contact_fields.source": "lead_source",
+        "contact_fields.first_campaign": "first_campaign",
+        "contact_fields.signup_date": "signup_date",
+        "contact_fields.activated_date": "activated_date",
+        "contact_fields.last_active_date": "last_active_date",
+        "contact_fields.usage_28d": "usage_28d",
+        "contact_fields.account_id": "account_id",
+        "company_fields.domain": "domains",
+        "stage.order": "signed_up, activated, adopted, expanding, quiet",
+        "source_values": "google=Organic search; newsletter=Newsletter; linkedin=LinkedIn",
+        "auto_sync": "false"
+      }
+    }
+  },
+  "artifacts+": [
+    {
+      "id": "art_tp_1",
+      "orgId": "org_relaywire",
+      "title": "Tracking plan: Relaywire developer journey",
+      "type": "other",
+      "outputType": "tracking-plan",
+      "content": "# Tracking plan: Relaywire developer journey\n\nAudience: platform-engineers \u00b7 Owner: Maya Ostrowski\n\n## Events\n\n| Stage | Event | Rule |\n|---|---|---|\n| Signup | user_signed_up | Account created |\n| First Value | first_endpoint_verified | A signed test event is delivered and acknowledged |\n| Adoption | endpoint_delivery_days | Deliveries on 3 or more days in days 8 to 14 |\n| Expansion | teammate_added | A second member joins the account |\n\n## Identity\n\nEmail is the person key; `account_id` is the product account.\n\n## Quiet window\n\n21 days without any event.\n",
+      "status": "approved",
+      "skillUsed": "artemis:tracking-plan",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "tracking-plan",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-40d}}T10:00:00.000Z",
+      "updatedAt": "{{today-40d}}T10:00:00.000Z"
+    }
+  ],
+  "crmRecords": [
+    {
+      "id": "rec_c1",
+      "kind": "contact",
+      "email": "dev1@acme-pay.example",
+      "domain": "acme-pay.example",
+      "name": "Dev 1",
+      "stage": "activated",
+      "attributes": {
+        "source": "Organic search",
+        "first_touch_utm": "google"
+      }
+    },
+    {
+      "id": "rec_c2",
+      "kind": "contact",
+      "email": "dev2@brookline.example",
+      "domain": "brookline.example",
+      "name": "Dev 2",
+      "stage": "signed_up",
+      "attributes": {
+        "source": "Newsletter",
+        "first_touch_utm": "newsletter"
+      }
+    },
+    {
+      "id": "rec_c3",
+      "kind": "contact",
+      "email": "dev3@cartwell.example",
+      "domain": "cartwell.example",
+      "name": "Dev 3",
+      "stage": "activated",
+      "attributes": {
+        "source": null,
+        "first_touch_utm": "direct"
+      }
+    },
+    {
+      "id": "rec_c4",
+      "kind": "contact",
+      "email": "dev4@dunmore.example",
+      "domain": "dunmore.example",
+      "name": "Dev 4",
+      "stage": "signed_up",
+      "attributes": {
+        "source": null,
+        "first_touch_utm": "github.com"
+      }
+    },
+    {
+      "id": "rec_c5",
+      "kind": "contact",
+      "email": "dev5@eastgate.example",
+      "domain": "eastgate.example",
+      "name": "Dev 5",
+      "stage": "activated",
+      "attributes": {
+        "source": null,
+        "first_touch_utm": "direct"
+      }
+    },
+    {
+      "id": "rec_c6",
+      "kind": "contact",
+      "email": "dev6@fennel.example",
+      "domain": "fennel.example",
+      "name": "Dev 6",
+      "stage": "signed_up",
+      "attributes": {
+        "source": "LinkedIn",
+        "first_touch_utm": "linkedin"
+      }
+    },
+    {
+      "id": "rec_c7",
+      "kind": "contact",
+      "email": "dev7@glenrock.example",
+      "domain": "glenrock.example",
+      "name": "Dev 7",
+      "stage": "activated",
+      "attributes": {
+        "source": null,
+        "first_touch_utm": "github.com"
+      }
+    },
+    {
+      "id": "rec_c8",
+      "kind": "contact",
+      "email": "dev8@harbor.example",
+      "domain": "harbor.example",
+      "name": "Dev 8",
+      "stage": "signed_up",
+      "attributes": {
+        "source": "Organic search",
+        "first_touch_utm": "google"
+      }
+    },
+    {
+      "id": "rec_c9",
+      "kind": "contact",
+      "email": "dev9@ironwood.example",
+      "domain": "ironwood.example",
+      "name": "Dev 9",
+      "stage": "activated",
+      "attributes": {
+        "source": null,
+        "first_touch_utm": "direct"
+      }
+    },
+    {
+      "id": "rec_c10",
+      "kind": "contact",
+      "email": "dev10@juniper.example",
+      "domain": "juniper.example",
+      "name": "Dev 10",
+      "stage": "signed_up",
+      "attributes": {
+        "source": null,
+        "first_touch_utm": "newsletter"
+      }
+    }
+  ]
+}

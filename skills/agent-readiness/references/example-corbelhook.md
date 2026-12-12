@@ -8,6 +8,8 @@ Corbelhook is an invented company: a webhook delivery API (signing, retries, del
 
 # AEO audit: corbelhook.dev 2026-11-27
 
+Using: site corbelhook.dev (from the search console property), audience platform-builders.
+
 Key pages: 7, from the main navigation (home, pricing, docs home, delivery, retries, logs, security) · Compared with: 2026-10-30 · Owner: Dana Okafor · Quiver: quivergtm.dev/a/art_c07b42
 
 ## 1. Result and change
@@ -25,23 +27,23 @@ Passes 12 of 18. Last audit: passes 10 of 18.
 
 | # | Check | Evidence (URL, status, line) | Fix |
 |---|---|---|---|
-| 1 | AI crawlers allowed in robots.txt | GET https://corbelhook.dev/robots.txt 200; `User-agent: CCBot` / `Disallow: /` (line 9); `User-agent: Bytespider` / `Disallow: /` (line 12) | F1 |
-| 2 | llms.txt | GET https://corbelhook.dev/llms.txt 404 | F2 |
-| 3 | llms-full.txt or markdown pages | GET /llms-full.txt 404; no `.md` version or `text/markdown` alternate on any of 7 key pages | F3 |
-| 6 | Organization schema | Home page JSON-LD has `Organization` with `name`, `url`; `logo` and `sameAs` missing | F4 |
-| 11 | Answer-first structure | Home: "Ship webhooks your customers can trust. Built on infrastructure that never sleeps, so your team can focus on the product." Says neither what it is nor who it is for. Other 6 key pages pass. | F5 |
-| 13 | Comparison pages | Relaywell: https://corbelhook.dev/compare/relaywell 200. Hookspan: none found in sitemap or titles | F6 |
+| 1 | AI crawlers allowed in robots.txt | https://corbelhook.dev/robots.txt \| 200 \| `User-agent: CCBot` / `Disallow: /` (line 9)<br>https://corbelhook.dev/robots.txt \| 200 \| `User-agent: Bytespider` / `Disallow: /` (line 12) | F1 |
+| 2 | llms.txt | https://corbelhook.dev/llms.txt \| 404 \| file missing | F2 |
+| 3 | llms-full.txt or markdown pages | https://corbelhook.dev/llms-full.txt \| 404 \| file missing<br>https://corbelhook.dev/index.md \| 404 \| no markdown version<br>https://corbelhook.dev/pricing.md \| 404 \| no markdown version<br>https://corbelhook.dev/docs.md \| 404 \| no markdown version<br>https://corbelhook.dev/delivery.md \| 404 \| no markdown version<br>https://corbelhook.dev/retries.md \| 404 \| no markdown version<br>https://corbelhook.dev/logs.md \| 404 \| no markdown version<br>https://corbelhook.dev/security.md \| 404 \| no markdown version | F3 |
+| 6 | Organization schema | https://corbelhook.dev/ \| 200 \| `Organization` has `name`, `url`; `logo` and `sameAs` missing | F4 |
+| 11 | Answer-first structure | https://corbelhook.dev/ \| 200 \| "Ship webhooks your customers can trust. Built on infrastructure that never sleeps, so your team can focus on the product." Says neither what it is nor who it is for<br>https://corbelhook.dev/pricing \| 200 \| "Plans for SaaS teams that send webhooks": both<br>https://corbelhook.dev/docs \| 200 \| "Send signed webhooks to your customers": both<br>https://corbelhook.dev/delivery \| 200 \| "One API call delivers an event to every customer endpoint": both<br>https://corbelhook.dev/retries \| 200 \| "Retries for teams whose customers' endpoints go down": both<br>https://corbelhook.dev/logs \| 200 \| "A delivery log your support team can search": both<br>https://corbelhook.dev/security \| 200 \| "Signed payloads for SaaS webhooks": both | F5 |
+| 13 | Comparison pages | https://corbelhook.dev/compare/relaywell \| 200 \| title "Corbelhook vs Relaywell"<br>https://corbelhook.dev/sitemap.xml \| 200 \| no page names Hookspan | F6 |
 
-| Crawler | Allowed | Matched line |
+| Crawler | Allowed | Evidence |
 |---|---|---|
-| GPTBot | yes | `User-agent: *` / `Allow: /` |
-| ClaudeBot | yes | `User-agent: *` / `Allow: /` |
-| Claude-Web | yes | `User-agent: *` / `Allow: /` |
-| PerplexityBot | yes | `User-agent: *` / `Allow: /` |
-| Google-Extended | yes | `User-agent: *` / `Allow: /` |
-| Applebot-Extended | yes | `User-agent: *` / `Allow: /` |
-| CCBot | no | line 9, `Disallow: /` |
-| Bytespider | no | line 12, `Disallow: /` |
+| GPTBot | yes | https://corbelhook.dev/robots.txt \| 200 \| `User-agent: *` / `Allow: /` |
+| ClaudeBot | yes | https://corbelhook.dev/robots.txt \| 200 \| `User-agent: *` / `Allow: /` |
+| Claude-Web | yes | https://corbelhook.dev/robots.txt \| 200 \| `User-agent: *` / `Allow: /` |
+| PerplexityBot | yes | https://corbelhook.dev/robots.txt \| 200 \| `User-agent: *` / `Allow: /` |
+| Google-Extended | yes | https://corbelhook.dev/robots.txt \| 200 \| `User-agent: *` / `Allow: /` |
+| Applebot-Extended | yes | https://corbelhook.dev/robots.txt \| 200 \| `User-agent: *` / `Allow: /` |
+| CCBot | no | https://corbelhook.dev/robots.txt \| 200 \| line 9, `Disallow: /` |
+| Bytespider | no | https://corbelhook.dev/robots.txt \| 200 \| line 12, `Disallow: /` |
 
 No memory or `learnings` entry marks either block deliberate.
 
@@ -108,25 +110,25 @@ Brief for `artemis:competitors`: Corbelhook vs Hookspan for teams sending custom
 
 | # | Check | Evidence (URL, status, line) |
 |---|---|---|
-| 4 | Sitemap | /sitemap.xml 200, 142 URLs, all 200, all with lastmod |
-| 5 | Canonical tags | 142 of 142 indexable pages, one absolute self-canonical each |
-| 7 | SoftwareApplication schema | 3 product pages; `offers.price` "0" and "49", `priceCurrency` "USD" |
-| 9 | Article schema | 20 of 20 recent posts with `author` and `datePublished` |
-| 10 | BreadcrumbList | 96 nested pages, all with BreadcrumbList |
-| 12 | FAQ coverage | 14 of 14 problem-aware prompts answered; matching pages listed in run log |
-| 14 | Pricing without JavaScript | /pricing raw HTML `<table>`: "Team, $49 per month" |
-| 15 | Main content without JavaScript | 7 of 7 key pages, lowest ratio 0.91 (/logs) |
-| 16 | Core Web Vitals | lab, TBT for INP: home LCP 1.9 s, CLS 0.02, TBT 110 ms; /delivery, /retries, /logs all under thresholds |
-| 17 | Headings outline | 7 of 7 pages, one H1, H2s such as "What happens when an endpoint is down?" |
-| 19 | Internal links | 7 of 7 key pages at depth 1 |
-| 20 | Agent-facing surfaces | https://corbelhook.dev/openapi.json 200, linked from /docs |
+| 4 | Sitemap | https://corbelhook.dev/sitemap.xml \| 200 \| 142 URLs, all 200, all with lastmod |
+| 5 | Canonical tags | https://corbelhook.dev/ \| 200 \| one self-canonical<br>https://corbelhook.dev/pricing \| 200 \| one self-canonical<br>https://corbelhook.dev/docs \| 200 \| one self-canonical<br>https://corbelhook.dev/delivery \| 200 \| one self-canonical<br>https://corbelhook.dev/retries \| 200 \| one self-canonical<br>https://corbelhook.dev/logs \| 200 \| one self-canonical<br>https://corbelhook.dev/security \| 200 \| one self-canonical<br>https://corbelhook.dev/sitemap.xml \| 200 \| the other 135 indexable URLs also have one absolute self-canonical each |
+| 7 | SoftwareApplication schema | https://corbelhook.dev/delivery \| 200 \| `offers.price` "49", `priceCurrency` "USD"<br>https://corbelhook.dev/retries \| 200 \| `offers.price` "49", `priceCurrency` "USD"<br>https://corbelhook.dev/logs \| 200 \| `offers.price` "49", `priceCurrency` "USD" |
+| 9 | Article schema | https://corbelhook.dev/blog \| 200 \| 20 of 20 recent posts have `author` and `datePublished` |
+| 10 | BreadcrumbList | https://corbelhook.dev/sitemap.xml \| 200 \| 96 nested pages, all with `BreadcrumbList` |
+| 12 | FAQ coverage | https://corbelhook.dev/retries \| 200 \| answers "what happens to webhooks when an endpoint is down": "Retries run for 72 hours"<br>https://corbelhook.dev/logs \| 200 \| answers "how do I see why a webhook failed": "Every attempt is logged" |
+| 14 | Pricing without JavaScript | https://corbelhook.dev/pricing \| 200 \| `<table>`: "Team, $49 per month" |
+| 15 | Main content without JavaScript | https://corbelhook.dev/ \| 200 \| H1 present, 97% of rendered words in the plain fetch<br>https://corbelhook.dev/pricing \| 200 \| H1 present, 99% of rendered words in the plain fetch<br>https://corbelhook.dev/docs \| 200 \| H1 present, 98% of rendered words in the plain fetch<br>https://corbelhook.dev/delivery \| 200 \| H1 present, 96% of rendered words in the plain fetch<br>https://corbelhook.dev/retries \| 200 \| H1 present, 95% of rendered words in the plain fetch<br>https://corbelhook.dev/logs \| 200 \| H1 present, 91% of rendered words in the plain fetch<br>https://corbelhook.dev/security \| 200 \| H1 present, 97% of rendered words in the plain fetch |
+| 16 | Core Web Vitals | https://corbelhook.dev/ \| 200 \| lab, TBT for INP: LCP 1.9 s, CLS 0.02, TBT 110 ms<br>https://corbelhook.dev/delivery \| 200 \| LCP 1.7 s, CLS 0.01, TBT 90 ms<br>https://corbelhook.dev/retries \| 200 \| LCP 1.8 s, CLS 0.01, TBT 95 ms<br>https://corbelhook.dev/logs \| 200 \| LCP 2.1 s, CLS 0.03, TBT 140 ms |
+| 17 | Headings outline | https://corbelhook.dev/ \| 200 \| one H1; H2 "What happens when an endpoint is down?"<br>https://corbelhook.dev/pricing \| 200 \| one H1; H2 "What counts as an event?"<br>https://corbelhook.dev/docs \| 200 \| one H1; H2 "How do I send a first webhook?"<br>https://corbelhook.dev/delivery \| 200 \| one H1; H2 "One call signs the payload"<br>https://corbelhook.dev/retries \| 200 \| one H1; H2 "How long do retries run?"<br>https://corbelhook.dev/logs \| 200 \| one H1; H2 "Every attempt is searchable"<br>https://corbelhook.dev/security \| 200 \| one H1; H2 "How do I rotate a key?" |
+| 19 | Internal links | https://corbelhook.dev/ \| 200 \| /pricing, /docs, /delivery, /retries, /logs and /security all linked, depth 1 |
+| 20 | Agent-facing surfaces | https://corbelhook.dev/openapi.json \| 200 \| linked from https://corbelhook.dev/docs |
 
 ## 5. Not applicable and not run
 
 | # | Check | Result | Reason |
 |---|---|---|---|
-| 8 | FAQPage schema | not applicable | no key page has FAQ content |
-| 18 | Author pages | not applicable | posts are bylined "Corbelhook team", no named authors |
+| 8 | FAQPage schema | not applicable | none \| not fetched \| no key page has FAQ content |
+| 18 | Author pages | not applicable | https://corbelhook.dev/blog \| 200 \| posts are bylined "Corbelhook team", no named authors |
 
 ## Open decisions
 

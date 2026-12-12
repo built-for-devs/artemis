@@ -1,0 +1,28 @@
+{
+  "_note": "One Vendor register artifact tagged vendor-tracker with four rows: Halden PR (agency, active, owner Ines Varga, 4,000 USD monthly), Mapstone, Pipewatch (tool, renewal in 60 days, 30 notice days) and Dockwise (trial). No ended vendors, no open renewal tasks.",
+  "artifacts+": [
+    {
+      "id": "art_vendor_reg",
+      "orgId": "org_relaywire",
+      "title": "Vendor register",
+      "type": "other",
+      "outputType": null,
+      "content": "# Vendor register\n\n3 active \u00b7 1 trial \u00b7 0 ended \u00b7 last reviewed {{today-30d}} \u00b7 Quiver: artifact \"Vendor register\"\n\n## 1. Needs attention\n\n| Vendor | Flag | Detail | Owner | Task |\n|---|---|---|---|---|\n| Nothing needs attention | | | | |\n\n## 2. Active vendors\n\n| Vendor | Kind | Function | Scope | Owner | Amount | Term end | Renewal | Notice days | Notice by | Status | Last deliverable |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| Halden PR | agency | press | Product launch press and analyst briefings; no social | Ines Varga | 4,000 USD monthly | {{today+120d}} | {{today+120d}} | 30 | {{today+90d}} | active | {{today-40d}} |\n| Mapstone | agency | SEO content | Four posts a month for platform-engineers; no social | Ines Varga | 24,000 USD annual | {{today+200d}} | {{today+200d}} | 60 | {{today+140d}} | active | {{today-6d}} |\n| Pipewatch | tool | analytics | Event analytics for the docs site | Marcus Lee | 6,000 USD annual | {{today+60d}} | {{today+60d}} | 30 | {{today+30d}} | active | n/a |\n| Dockwise | tool | docs hosting | Hosted docs and search | Marcus Lee | 1,200 USD annual | {{today+300d}} | {{today+300d}} | 30 | {{today+270d}} | trial | n/a |\n\n## 3. Ended vendors\n\nNone.\n\n## 4. Gaps\n\nNone.\n\n## 5. Change log\n\n| Date | Vendor | Change | Source |\n|---|---|---|---|\n| {{today-30d}} | All | register created | person said |\n",
+      "status": "draft",
+      "skillUsed": "artemis:vendor-tracker",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "vendor-tracker"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z"
+    }
+  ]
+}

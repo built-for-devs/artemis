@@ -6,12 +6,12 @@
 |---|---|---|---|
 | Day 30 | learn | people met, systems accessed, artifacts read, conversations reviewed, one written summary | none |
 | Day 60 | change one thing | one small change per owned pillar, each with a measure, a hypothesis and a reviewer | on the change's output only |
-| Day 90 | own a result | one measure end to end, first report in their own words | the strategy's target, or "set with the manager at day 45" |
-| Day 365 | outcomes | three outcomes tied to strategy objectives, handoffs, what they taught | from the strategy; marked unset where none |
+| Day 90 | own a result | one measure end to end, first report in their own words | the strategy's target, or `unset: set with <manager> by day 45` |
+| Day 365 | outcomes | three outcomes tied to strategy objectives, handoffs, what they taught | from the strategy, or `unset: set with <manager> by day 45` |
 
 ## Target rule
 
-A target for a measure appears only if the Strategy artifact holds one for that measure. Otherwise the plan says "target set with the manager at day <n>" and names the manager. A target is never derived from a benchmark the workspace has not saved.
+A target for a measure appears only if the Strategy artifact holds one for that measure. Otherwise the target is unset, and its cell reads `unset: set with <manager> by day 45` in every table the measure appears in, with the manager named. An unset measure the role touches stays in the situation and day 365 tables, and in the day 90 table when it is the owned measure; it is never dropped for lacking a target. A target is never derived from a benchmark the workspace has not saved.
 
 ## Change format (day 60)
 

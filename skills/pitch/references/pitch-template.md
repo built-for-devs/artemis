@@ -45,7 +45,7 @@ The skeleton every run of `pitch` fills. Each section has four parts: **Purpose*
 - **Purpose:** the reader can explain the product to a colleague.
 - **Length:** 120 to 250 words.
 - **Structure:** the `positioningStatement` in a quote block, then three short lines on how it works, then a line on who it is for and who it is not for.
-- **Voice notes:** plain description of what the product does. Claims come from `proofPoints`. No category inflation.
+- **Voice notes:** plain description of what the product does. Claims come from `proofPoints`. No category inflation. Who it is for and not for is said in words; a size, volume or effort number appears only with its status and source.
 
 ## 5. Traction and fundraising metrics
 
@@ -56,7 +56,7 @@ The skeleton every run of `pitch` fills. Each section has four parts: **Purpose*
   | Group | Metric | Value | Period | Source | Status |
   |---|---|---|---|---|---|
 
-  Groups are growth, satisfaction, retention, engagement, unit economics. Status is `measured`, `provided` or `missing`. One sentence under the table per group on what sits behind it.
+  Groups are growth, satisfaction, retention, engagement, unit economics. Status is `measured`, `provided` or `missing`. One sentence under the table per group on what sits behind it, in words; a figure repeated there carries its bracketed status, `(measured, <source>)`.
 - **Voice notes:** a `missing` row shows `none` in Value and names the task. No estimates. Cohort or period stated for every retention and engagement figure.
 
 ## 6. Competition
@@ -93,8 +93,8 @@ The skeleton every run of `pitch` fills. Each section has four parts: **Purpose*
 - **Length:** 100 to 250 words plus the table.
 - **Structure:**
 
-  | Channel or motion | What it has produced | Metric | Period | Source |
-  |---|---|---|---|---|
+  | Channel or motion | What it has produced | Metric | Period | Source | Status |
+  |---|---|---|---|---|---|
 
 - **Voice notes:** only channels with results. Results come from `learnings` or analytics. No channel listed because it is common.
 

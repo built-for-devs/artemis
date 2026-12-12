@@ -6,8 +6,8 @@ A program is warranted when at least two of these hold. The person may change th
 
 | Evidence | Counted from | Line |
 |---|---|---|
-| Integrations that exist and are documented | the person, `integrations-marketing` artifacts | 3 or more |
-| Inbound partner or agency requests | research entries | 3 or more |
+| Integrations that exist and are documented | the person's stated count, `integrations-marketing` artifacts | 3 or more |
+| Inbound partner or agency requests | the person's stated count, research entries | 3 or more |
 | Agencies or consultancies already building with the product | the person, CRM if connected | 2 or more |
 
 Below the line, the output is a short note: the counts, the recommendation to run `integrations-marketing` per integration and keep a list of agencies, and the open decision "revisit when the counts change", with the counts to watch.
@@ -16,9 +16,11 @@ Below the line, the output is a short note: the counts, the recommendation to ru
 
 | Tier | Criteria (verifiable) | Benefits (each with owner and cost) | Asks | Our cost |
 |---|---|---|---|---|
-| Listed | integration live in docs | listing in the partner directory (web owner, 1 hour per partner) | keep integration current, name a contact | hours |
-| Certified | Listed plus the verification the team defines | technical contact, early access to changes (DevRel owner) | respond to breaking-change notices | hours |
-| Preferred | Certified plus counted referred signups at the proposed threshold | joint content slot (marketing owner) | one joint piece per period | hours and content |
+| Listed | integration live in docs | listing in the partner directory (program owner, unless the person names someone else; 1 hour per partner) | keep integration current, name a contact | hours |
+| Certified | Listed plus the verification the team defines | technical contact, early access to changes (program owner, unless the person names someone else) | respond to breaking-change notices | hours |
+| Preferred | Certified plus counted referred signups at the proposed threshold | joint content slot (program owner, unless the person names someone else) | one joint piece per period | hours and content |
+
+Write the owner's name in the table, never "program owner", a bare role or "unassigned".
 
 Agency partners follow the same shape with criteria such as projects shipped with the product that the team can verify, certified developers, and a reference client who agrees to be named.
 

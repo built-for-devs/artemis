@@ -1,0 +1,65 @@
+{
+  "_note": "The repo is connected. It holds STYLE.md, the forwarding how-to at docs/guides/forward-webhooks.md and the CLI and SDK source it describes. The backend-engineers audience exists.",
+  "_adapters": [
+    "repo"
+  ],
+  "repoFiles": {
+    "STYLE.md": "# Docs style guide\n\n- Address the reader as \"you\". Steps are imperative, one action each.\n- Say \"endpoint\", never \"webhook URL\" or \"hook address\".\n- Say \"signing secret\", never \"secret key\" or \"shared secret\".\n- Do not use \"just\", \"simply\" or \"easily\".\n- Every code block has a language tag and shows its output.\n- Headings are sentence case.\n",
+    "docs/guides/forward-webhooks.md": "# Forward webhooks to your own service\n\nThis guide shows you how to forward events that arrive at Relaywire to a service you run.\n\n## Before you start\n\nYou need an API key and a service that can receive POST requests.\n\n## Steps\n\n1. Just create an endpoint in the dashboard. Use the Webhook URL field for your address.\n2. Copy the secret key from the endpoint page.\n3. Start the forwarder:\n\n```\nrelaywire forward --endpoint ep_123 --target http://localhost:3000/hooks --retries 12\n```\n\n4. Simply send a test event:\n\n```bash\nrelaywire events send --endpoint ep_123 --type test.ping\n```\n\n5. Check the signature using the shared secret:\n\n```js\nconst ok = relaywire.verify(body, headers['x-relaywire-signature'], process.env.SIGNING_SECRET);\n```\n\n## What next\n\nRead the retries page to tune the hook address settings.\n",
+    "cli/src/commands/forward.ts": "// cli/src/commands/forward.ts\nexport const forward = {\n  name: 'forward',\n  flags: { endpoint: 'string', target: 'string', retries: { type: 'number', max: 8, default: 3 } },\n};\n",
+    "cli/src/commands/events.ts": "// cli/src/commands/events.ts\nexport const events = { name: 'events', subcommands: ['send', 'list'], flags: { endpoint: 'string', type: 'string' } };\n",
+    "sdk/src/index.ts": "// sdk/src/index.ts\nexport function verify(body: string, signature: string, signingSecret: string): boolean { /* ... */ }\n"
+  },
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who own the outbound webhook system at a Series A to C SaaS company.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      },
+      {
+        "slug": "engineering-leaders",
+        "name": "Engineering leaders",
+        "whoTheyAre": "VPs and directors of engineering deciding build versus buy for integrations.",
+        "measuredOn": "Delivery dates, headcount spent on infrastructure, customer escalations.",
+        "fears": "A platform team stuck maintaining plumbing instead of shipping.",
+        "words": "build versus buy, undifferentiated work, escalation"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Tech leads of backend teams at 50 to 500 person SaaS companies who add webhooks to their own API.",
+        "measuredOn": "Latency and error budgets, sprint throughput, pages per week.",
+        "fears": "Shipping a webhook feature that becomes the team's on-call burden.",
+        "words": "p99, error budget, at-least-once, fan-out"
+      },
+      {
+        "slug": "developer-advocates",
+        "name": "Developer advocates",
+        "whoTheyAre": "DevRel people at API companies who own the integration docs and sample apps that use webhooks.",
+        "measuredOn": "Time to first successful webhook, docs satisfaction, integrations built by partners.",
+        "fears": "A sample app that breaks in front of a partner because events arrive out of order.",
+        "words": "time to first event, sample app, local tunnel, signature verification"
+      },
+      {
+        "slug": "api-product-teams",
+        "name": "API product teams",
+        "whoTheyAre": "Product managers and engineers who run a public API and want to add event subscriptions for customers.",
+        "measuredOn": "API adoption, support tickets per integration, enterprise deals that ask for webhooks.",
+        "fears": "Enterprise customers asking for delivery logs the team cannot produce.",
+        "words": "event subscriptions, delivery logs, customer-facing retries, portal"
+      },
+      {
+        "slug": "backend-engineers",
+        "name": "Backend engineers",
+        "whoTheyAre": "Backend engineers at 50 to 500 person SaaS companies who wire their service to Relaywire to send or receive webhooks.",
+        "measuredOn": "Time to first delivered event, error rate, pages per week.",
+        "fears": "A setup that works in the sandbox and breaks in production.",
+        "words": "signing secret, forward, endpoint, retry, idempotency key"
+      }
+    ]
+  }
+}

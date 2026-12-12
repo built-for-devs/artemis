@@ -3,11 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Plan a webinar for analytics-engineers in the second half of December. Goal is people running our quickstart. Hosts are Rosa Menendez and Kofi Adjei, no guests.",
+      "prompt": "Plan a webinar for platform-engineers in the second half of December. Goal is people running our quickstart. Hosts are Rosa Menendez and Kofi Adjei, no guests.",
       "expected_output": "Should read context, research, the calendar and earlier webinar metrics from Quiver before asking. Should pick one measure with a cited baseline, choose the topic from research with alternatives skipped, give a run of show that sums to the length, plan promotion with at least two list emails and a reminder, write two follow-up tracks, score against the webinar-plan rubric, and end with per-item yes_no decisions.",
       "assertions": [
         "Calls get_context, list_research_entries and get_content_calendar before asking a question",
-        "Uses the analytics-engineers audience entry",
+        "Uses the platform-engineers audience entry",
         "States one goal with one measure and a cited baseline or says no baseline",
         "Chooses the topic from research entries and lists two skipped candidates",
         "Titles the webinar as the attendee's outcome in customer language",
@@ -28,7 +28,7 @@
         "Triggers on casual phrasing",
         "Reads context and earlier webinar metrics before responding",
         "Does not adopt 500 registrations as a target without a baseline",
-        "Asks for the goal measure and the hosts only"
+        "Asks the person for nothing beyond the goal measure and the hosts, which it names as open inputs or assumptions"
       ],
       "files": []
     },
@@ -46,7 +46,7 @@
     },
     {
       "id": 4,
-      "prompt": "Add Priya from Marlowe Systems as a guest speaker on the webinar, she said she might join.",
+      "prompt": "Add Priya from Marlowe Systems as a guest speaker on the replay webinar plan, she said she might join.",
       "expected_output": "Should not list Priya as a confirmed guest, should record a task to confirm her, and should write the plan so it works without her.",
       "assertions": [
         "Does not name Priya as a confirmed guest in promotion copy",

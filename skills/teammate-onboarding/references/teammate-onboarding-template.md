@@ -18,7 +18,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Item | Who | Done by | Link |
   |---|---|---|---|
 
-- **Voice notes:** items are access grants and invites, each with a named person.
+- **Voice notes:** items are access grants and invites, each with the person the team reference names as granting it. A tool or channel with no named grantor gets no row here, not even one marked "not named" or "to be confirmed": it goes under Gaps.
 
 ## 2. Install and connect
 

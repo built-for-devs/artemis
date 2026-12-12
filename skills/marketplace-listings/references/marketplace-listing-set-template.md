@@ -40,7 +40,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Field | Text | Count and limit | Status |
   |---|---|---|---|
 
-  Rows: title, short description, long description, tags, pricing text, links. Then a screenshot table: `| Screen | State shown | Caption |`.
+  Rows: title, short description, long description, tags, pricing text, links. Counts are exact, in the limit's unit, never estimated. Then a screenshot table: `| Screen | State shown | Caption |`.
 - **Voice notes:** the audience's job comes first, then the product, then proof; uses `wordsToUse`; no claim outside the facts sheet.
 
 ## 4. Existing listings
@@ -65,7 +65,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 ## Open decisions
 
-- **Purpose:** what a person has to choose before this set is final.
-- **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per line, each with the recommended answer.
-- **Voice notes:** leave the section out when nothing is open. Never pad it.
+- **Purpose:** the submit decision for each recommended listing.
+- **Length:** 20 to 150 words, or omit the section when no marketplace is recommended.
+- **Structure:** a numbered list, one line per recommended listing: "Submit the <marketplace> listing as drafted?", with the recommended answer and any unconfirmed limits.
+- **Voice notes:** only these `yes_no` lines. Missing requirements, owners and claims to confirm go in the submission plan's Unknown column, never here as a question.

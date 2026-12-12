@@ -22,7 +22,7 @@ A plain answer with no plan scores dimension 6 on its next action only: 5 when t
 **Score guide:**
 - 0 = no framework, generic advice
 - 2 = an area named but its framework not used (the seven stages, the North Stars, the feedback loop steps), or no reference file cited
-- 4 = the right area, its framework applied, the reference file and section cited
+- 4 = the right area (a question about a competitor's move is Competitive), its framework applied, the reference file and section cited, and the Framework line repeated in the final reply
 - 5 = as 4, plus a second file brought in only where the question crosses it, and the stage-specific guidance used for the company's stage
 
 **Maps to:** the framework area named (Journey and TTV, Metrics and OKRs, Reporting, Budget and ROI, Feedback, Content, Competitive, Team).
@@ -55,7 +55,7 @@ A plain answer with no plan scores dimension 6 on its next action only: 5 when t
 **Score guide:**
 - 0 = invented numbers, customers or competitors
 - 2 = some facts unsourced, or context ignored where it answers the question
-- 4 = names this product, audience and competitors, every fact in the facts table with a source
+- 4 = names this product, audience and competitors, every fact in the facts table with a source, and every competitor fact worded no stronger than its source
 - 5 = as 4, plus every missing number named as missing with how to get it
 
 **Maps to:** Cross-cutting.

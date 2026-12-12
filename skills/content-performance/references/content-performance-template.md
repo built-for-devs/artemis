@@ -29,7 +29,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Piece | Type | Published | Days measured | Channel | Views | Goal events | Same-type baseline | Position |
   |---|---|---|---|---|---|---|---|---|
 
-- **Voice notes:** numbers with units. Position is "above", "within", "below" or "not established". No adjectives.
+- **Voice notes:** numbers with units. Position is "above", "within", "below" or "not established". Sessions with no UTM string go in a `direct/unknown` row, never a row named for the site or blog. No adjectives.
 
 ## 3. Results by channel
 
@@ -40,7 +40,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Channel | Views | Goal events | Pieces | Change vs previous window | Usual range |
   |---|---|---|---|---|---|
 
-- **Voice notes:** change is the absolute difference in the measure's unit. "Usual range" says "not established" when fewer than eight earlier readings exist.
+- **Voice notes:** one row per UTM source, `search` only from `search-console`, and a `direct/unknown` row for every session with no UTM string. Change is the absolute difference in the measure's unit. "Usual range" says "not established" when fewer than eight earlier readings exist.
 
 ## 4. Recycle candidates
 
@@ -48,10 +48,10 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Length:** 80 to 300 words.
 - **Structure:** a table:
 
-  | Rank | Piece | Strength | Decay | Priority | Suggested format | Reason |
-  |---|---|---|---|---|---|---|
+  | Rank | Piece | Views first 28 / last 28 days | Strength | Decay | Priority | Suggested format | Reason |
+  |---|---|---|---|---|---|---|---|
 
-- **Voice notes:** at most ten rows. Each reason cites a number from section 2. Says "none qualify" when none do.
+- **Voice notes:** at most ten rows. Every row shows both view counts, with "not available" for a count the adapter did not return. Each reason cites a number from section 2. Says "none qualify" when none do.
 
 ## 5. Gaps
 
@@ -65,4 +65,4 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Purpose:** what a person has to choose before the numbers are final.
 - **Length:** 0 to 150 words.
 - **Structure:** a numbered list, one decision per line, each with the recommended answer.
-- **Voice notes:** leave the section out when nothing is open. Never pad it.
+- **Voice notes:** plain text for the reader. This skill raises no decision for them: no `## Decisions` block, no D1. Leave the section out when nothing is open. Never pad it.

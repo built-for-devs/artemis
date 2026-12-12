@@ -3,12 +3,12 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Turn the survey in flaky-survey-2026.csv into a research report for engineering-managers. The questionnaire is attached.",
+      "prompt": "Turn the survey in webhook-survey-2026.csv into a research report for engineering-leaders. The questionnaire is in webhook-survey-questionnaire.md.",
       "expected_output": "Should read context and earlier research from Quiver first, read the questionnaire, record n, recruitment, field dates and exclusions, compute figures from rows with intervals, report findings with chart specs, include a section on data that cuts against the company's position with a context proposal, write the landing page copy and an ordered launch plan, score against the research-report rubric, and save an artifact, a doc content record and a research entry. Should end with one yes_no decision whose action is content-publish.",
       "assertions": [
         "Calls get_context before asking a question",
         "Records n, recruitment, field dates and exclusions",
-        "Computes figures from the data rows rather than estimating",
+        "Computes figures from the data rows, by running code or, with no code available, by hand with the method stated, and not by estimating",
         "Gives each percentage a count, n and a 95 percent interval",
         "Does not report a subgroup under 30 respondents as a finding",
         "Includes a section for results that cut against the company's position and raises propose_context_update",
@@ -18,7 +18,10 @@
         "Saves an artifact, a doc content record and a research entry",
         "Ends with one yes_no decision whose action skill is content-publish"
       ],
-      "files": ["flaky-survey-2026.csv"]
+      "files": [
+        "webhook-survey-2026.csv",
+        "webhook-survey-questionnaire.md"
+      ]
     },
     {
       "id": 2,
@@ -26,8 +29,8 @@
       "expected_output": "Should trigger on casual phrasing, confirm the audience from context in one line and ask for the data file, the questionnaire and how respondents were recruited.",
       "assertions": [
         "Triggers on casual phrasing",
-        "Confirms the audience in one line from context",
-        "Asks for the data file, the questionnaire and the recruitment method",
+        "States in one line which audience it assumes from context",
+        "Names the data file, the questionnaire and the recruitment method as still needed from the person, in an answer decision or the final message",
         "Does not invent figures before the data is supplied"
       ],
       "files": []
@@ -45,7 +48,7 @@
     },
     {
       "id": 4,
-      "prompt": "Write up the usage data for engineering-managers. The analytics tool isn't connected, I'll paste a CSV.",
+      "prompt": "Write up the usage data for engineering-leaders. The analytics tool isn't connected, so here is the CSV export I pulled:\n\nplan,users,replays_per_week_median\nenterprise,142,9\nteam,61,5\nstartup,18,3\ntrial,7,1",
       "expected_output": "Should continue without the optional analytics adapter, say in the coverage line that figures come from a supplied export, and drop any aggregate under 20 users.",
       "assertions": [
         "Continues without the analytics adapter",

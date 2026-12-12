@@ -18,7 +18,7 @@ The skeleton every `run` of this skill fills. One report per set per run. Five s
   | Group | Score | Named in | vs previous | vs four weeks back |
   |---|---|---|---|---|
 
-  One row per group (`problem_aware`, `comparison`, `branded`) and one for the set. Then one line of closed gaps since the previous run, when any.
+  One row per group (`problem_aware`, `comparison`, `branded`) and one for the set. Then the working behind the set score, in points out of 40, 30, 20 and 10: "Score working: mentioned <a> + cited <b> + position <c> + framing <d> = <set score>." Then one line of closed gaps since the previous run, when any.
 - **Voice notes:** must give N of M beside every rate; must say "first run" when there is no history; must not describe the change as good or bad.
 
 ## 2. By engine

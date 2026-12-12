@@ -19,13 +19,23 @@ The skeleton every saved piece of advice fills. Each section has four parts: **P
   |---|---|---|
 
   Facts come from Quiver context, research entries, the latest journey audit, weekly report or leadership report, the analytics adapter, or the person.
-- **Voice notes:** a missing number is named as missing ("TTV not measured"), never estimated. Every row has a source.
+- **Voice notes:** a missing number is named as missing ("TTV not measured"), never estimated. Every row has a source. A competitor fact is written as its source states it, no wider; what the source doesn't say is "unknown" ("Free tier limits: unknown, not in Quiver").
 
 ## 2. The answer
 
 - **Purpose:** what to do, stated as one recommendation.
 - **Length:** 60 to 300 words.
-- **Structure:** the recommendation in one bold sentence, then the reasoning from the framework, citing the reference file and section used (`metrics-framework.md`, The budget defense formula).
+- **Structure:** the recommendation in one bold sentence, then this line, always, in the saved artifact and repeated word for word in the reply:
+
+  **Framework:** `<file>.md`, <section>: "<the line from it the recommendation rests on>"
+
+  The file is the one for the question's area: a question about a competitor's move cites `competitive-framework.md`, even when the answer is a piece of content.
+
+  then the reasoning from the framework. When the advice involves content (anything to write, record or publish), the section ends with this line, always, plain answer or plan:
+
+  **Distribution:** <channel> · <who does it> · <when>
+
+  A destination ("goes in the docs") is not distribution: name where developers will see it, from the channel table in `content-framework.md`.
 - **Voice notes:** opinionated. One recommendation, not a menu; a rejected alternative may appear in one sentence with the reason. Outcome metrics only; an activity metric appears only as an input to an outcome. Nothing from `wordsToAvoid`.
 
 ## 3. Why it matters for revenue
@@ -59,7 +69,7 @@ The skeleton every saved piece of advice fills. Each section has four parts: **P
   |---|---|---|---|---|
 
   `Moves` names the North Star or Key Number the step moves. Then one line: "Raised as one decision: create these <n> tasks?"
-- **Voice notes:** every row is a task a person can start without another meeting. Dates are real dates. An owner the team hasn't named is written "unassigned", never invented.
+- **Voice notes:** every row is a task a person can start without another meeting. Dates are real dates. An owner the team hasn't named is written as a role read from context ("DevRel lead"), never an invented name; "unassigned" only when context names no role that fits.
 
 ## 7. The full work
 

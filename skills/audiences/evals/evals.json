@@ -20,12 +20,12 @@
     {
       "id": 2,
       "prompt": "Update the devrel-leads audience with what we learned in the last five interviews.",
-      "expected_output": "Should confirm the current devrel-leads entry from context in one line and not ask for it again. Should treat the job as a revision, list_research_entries for the new interviews, and produce a field by field diff of current, proposed and evidence. Should not re-propose unchanged fields.",
+      "expected_output": "Should confirm the current devrel-leads entry from context in one line and not ask for it again. Should treat the job as a revision, list_research_entries for the new interviews, and produce a field by field diff of current, proposed and evidence. Should list only the fields that change in the diff, with no row for an unchanged field.",
       "assertions": [
         "Confirms the current devrel-leads entry from context",
         "Treats the job as a revision",
         "Produces a field by field diff with current, proposed and evidence",
-        "Does not re-propose unchanged fields"
+        "Lists only changed fields in the field diff, with no row for an unchanged field"
       ],
       "files": []
     },

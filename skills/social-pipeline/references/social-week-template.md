@@ -15,16 +15,16 @@ The skeleton every run of `artemis:social-pipeline` fills. Each section has four
 - **Length:** 80 to 200 words plus the table.
 - **Structure:** one line stating the count of announce and promoting posts against the mix rule, then a table:
 
-  | Post id | Day and time | Platform | Type | Angle | Source | Hypothesis tested |
-  |---|---|---|---|---|---|---|
+  | Post id | Day and time | Slot basis | Platform | Type | Angle | Source | Hypothesis tested |
+  |---|---|---|---|---|---|---|---|
 
-- **Voice notes:** the Source column holds a link or a Quiver id, never "team idea". "Hypothesis tested" says "none" when none.
+- **Voice notes:** the Source column holds a link or a Quiver id, never "team idea". Slot basis is filled on every row: the metric that picked the slot, or "proposed, no history". "Hypothesis tested" says "none" when none.
 
 ## 2. Drafts
 
 - **Purpose:** the approver reads the exact text that would go out and approves or rejects it.
 - **Length:** per post, within the platform limit; section total 300 to 1,800 words.
-- **Structure:** for each post, in slot order: a heading `### p1 · LinkedIn · Tue 1 Dec 09:00 UTC`, the post text in a block quote, the link line with UTMs, then the claims table:
+- **Structure:** for each post, in slot order: a heading `### p1 · LinkedIn · Tue 1 Dec 09:00 UTC`, the post text in a block quote, the link line with UTMs, a line with the character count against the platform limit, then the claims table:
 
   | Claim | Source |
   |---|---|

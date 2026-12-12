@@ -17,6 +17,16 @@ Worked example: baseline 180, target 260, strategy runs 2026-10-01 to 2026-12-31
 
 A key result with no target or baseline reads "no status". A strategy with no dates: no statuses are computed and the coverage line says so.
 
+## Comparing periods
+
+For a count that adds up over time (new accounts, opportunities created, revenue won):
+
+1. Find the last day the source has data for. When that is the period's last day, compare the whole period with the whole previous period.
+2. When the data stops earlier, the period is not complete. Compare it with the same number of days from the start of the previous period, never with the whole previous period. Data for the first 20 days of a month compares with the first 20 days of the month before.
+3. When the source cannot give those same days, there is no comparison: the direction is "unknown".
+
+A reading taken at one moment, such as open pipeline, compares the last reading in each period.
+
 ## Business terms
 
 | Channel term | Business term to lead with |
@@ -49,6 +59,6 @@ Recommendation values: continue, stop, adjust. Stop is recommended when the kill
 Added when the period is a quarter:
 
 1. A table of each key result's month-end values across the quarter with the status at each month end.
-2. The journey metrics summary: conversion at each stage with the change from the previous quarter, and time to value, from the latest `journey-metrics` artifact covering the quarter.
+2. The journey metrics summary: conversion at each stage with the change from the previous quarter, and time to value, from the latest `journey-metrics` artifact covering the quarter. When it covers only part, show that part under its own dates and write "Run `artemis:journey-metrics` for <the missing months>." Work out no stage number here.
 3. AI visibility: score per set at each month end, from `get_visibility_history`.
 4. Decisions: answered, completed, and the share carried out.

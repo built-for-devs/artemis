@@ -6,7 +6,7 @@ Ten points, four parts.
 
 | Part | Points | How to score |
 |---|---|---|
-| Performance | 0 to 4 | Rank the audience's published posts by the workspace's primary metric from `get_content_metrics`. Top tenth: 4. Top quarter: 3. Top half: 2. Else: 0 |
+| Performance | 0 to 4 | Rank the audience's published posts by the workspace's primary metric from `get_content_metrics`, called once per post. Top tenth: 4. Top quarter: 3. Top half: 2. Else: 0 |
 | Evergreen | 0 to 3 | 3: no dated references, no version numbers, claims all in `proofPoints`. 2: one dated reference. 1: several. 0: the post is about an event or release |
 | Format gap | 0 to 2 | 2: no derived piece in any format. 1: one derived format exists. 0: two or more |
 | Recency of last recycle | 0 to 1 | 1: never recycled, or last recycled more than 90 days ago. 0 otherwise |

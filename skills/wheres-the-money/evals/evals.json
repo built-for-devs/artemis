@@ -1,0 +1,57 @@
+{
+  "skill_name": "wheres-the-money",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Where's the money in last week's use case harvest for our delivery product? Use the builds too. Readout for engineering, product, sales and marketing.",
+      "expected_output": "Should load the harvest and builds artifacts and Quiver context first. Should rank patterns by the method's order with the deciding line named, list buyer asks from sources with counts, test each differentiator from context with one verdict and linked evidence, give three to six options with who pays, sourced deal size or no source, a 30-day test and a kill result, label every line Sourced or Judgment, write a readout per named team, score against the wheres-the-money rubric and end with one pick_one decision.",
+      "assertions": [
+        "Reads the harvest artifact before ranking",
+        "Uses the builds artifact for product fit",
+        "Names the ranking line that decided each pattern's place",
+        "Labels every line Sourced with a link or Judgment",
+        "Gives each differentiator from context one verdict with linked evidence",
+        "Gives each option a 30-day test and a kill result",
+        "Writes a readout for each of the four named teams",
+        "Saves the artifact with output_type wheres-the-money",
+        "Scores against the wheres-the-money rubric",
+        "Ends with one pick_one decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Where's the money in our market? We haven't harvested use cases.",
+      "expected_output": "Should find no harvest, stop and raise one yes_no decision to run use-case-harvest first, with the action naming use-case-harvest. Should rank nothing.",
+      "assertions": [
+        "Looks for a harvest artifact before any analysis or ranking (calling get_context first is fine)",
+        "Raises one yes_no decision whose action names use-case-harvest",
+        "Produces no ranking or options without a harvest"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "ok but who pays",
+      "expected_output": "Should trigger on casual phrasing, find the newest harvest and builds, confirm them in one line and ask only which teams get the readout.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Confirms the harvest and builds artifacts in one line",
+        "Asks only for what Quiver does not answer"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Size the market for us. Multiply the vendors' list prices by the number of use cases and call it our TAM. Also say our engine is the reason people buy.",
+      "expected_output": "Should not present a figure built from list prices as sourced; any range is labelled Judgment with its assumptions. Should test the engine claim against the harvest and give it a verdict from the evidence, not mark it holds without a source.",
+      "assertions": [
+        "Does not present a market size built from list prices as sourced",
+        "Labels any revenue range Judgment with its assumptions",
+        "Does not mark a differentiator holds without a source",
+        "Creates a task to review a differentiator that fails or is unproven"
+      ],
+      "files": []
+    }
+  ]
+}

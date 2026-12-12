@@ -1,0 +1,207 @@
+{
+  "_note": "The browser is connected to the staging site. The docs call the list Dead letters and the button Replay event; the product shows Failed events and Replay, so the script has to follow the product and record the difference.",
+  "_adapters": [
+    "browser"
+  ],
+  "content+": [
+    {
+      "id": "cnt_doc_dash",
+      "orgId": "org_relaywire",
+      "title": "The deliveries dashboard",
+      "slug": "dashboard",
+      "contentType": "docs_page",
+      "status": "published",
+      "body": "# The deliveries dashboard\n\n**Deliveries** lists every event with its endpoint, status, attempts and last response code, newest first. Use the **Status** filter to show one status.\n\nOpen a row to see each attempt with its time and response.\n\nFailed events are under **Dead letters**. Open one and press **Replay event** to send it again with its original payload and id. Events for one endpoint are delivered in order.",
+      "excerpt": null,
+      "tags": [
+        "docs"
+      ],
+      "canonicalUrl": "https://relaywire.dev/docs/dashboard",
+      "author": "Priya Natarajan",
+      "publishedAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_priya",
+      "distributions": [
+        {
+          "id": "dist_cnt_doc_dash",
+          "contentPieceId": "cnt_doc_dash",
+          "channel": "website",
+          "url": "https://relaywire.dev/docs/dashboard",
+          "publishedAt": "2026-10-20T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-10-20T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    }
+  ],
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://staging.relaywire.dev/",
+          "title": "Deliveries - Relaywire staging",
+          "content": "Navigation: Deliveries | Endpoints | Failed events\n\nDeliveries\nFilter: Status [All]\n\nEvent | Endpoint | Status | Attempts | Last response\ninvoice.paid evt_8801 | billing-sync | Delivered | 1 | 200\ninvoice.paid evt_8800 | billing-sync | Retrying | 3 | 503\norder.created evt_8799 | warehouse | Failed | 5 | 503",
+          "status": 200,
+          "after": [
+            {
+              "action": "click",
+              "target": "Deliveries",
+              "goto": "https://staging.relaywire.dev/deliveries"
+            },
+            {
+              "action": "click",
+              "target": "Failed events",
+              "goto": "https://staging.relaywire.dev/failed"
+            },
+            {
+              "action": "click",
+              "target": "Endpoints",
+              "goto": "https://staging.relaywire.dev/endpoints"
+            },
+            {
+              "action": "click",
+              "target": "evt_8799",
+              "goto": "https://staging.relaywire.dev/events/evt_8799"
+            }
+          ]
+        },
+        {
+          "url": "https://staging.relaywire.dev/deliveries",
+          "title": "Deliveries - Relaywire staging",
+          "content": "Navigation: Deliveries | Endpoints | Failed events\n\nDeliveries\nFilter: Status [All]\n\nEvent | Endpoint | Status | Attempts | Last response\ninvoice.paid evt_8801 | billing-sync | Delivered | 1 | 200\ninvoice.paid evt_8800 | billing-sync | Retrying | 3 | 503\norder.created evt_8799 | warehouse | Failed | 5 | 503",
+          "status": 200,
+          "after": [
+            {
+              "action": "click",
+              "target": "Deliveries",
+              "goto": "https://staging.relaywire.dev/deliveries"
+            },
+            {
+              "action": "click",
+              "target": "Failed events",
+              "goto": "https://staging.relaywire.dev/failed"
+            },
+            {
+              "action": "click",
+              "target": "Endpoints",
+              "goto": "https://staging.relaywire.dev/endpoints"
+            },
+            {
+              "action": "click",
+              "target": "evt_8799",
+              "goto": "https://staging.relaywire.dev/events/evt_8799"
+            }
+          ]
+        },
+        {
+          "url": "https://staging.relaywire.dev/failed",
+          "title": "Failed events - Relaywire staging",
+          "content": "Navigation: Deliveries | Endpoints | Failed events\n\nFailed events\n\nEvent | Endpoint | Attempts | Last response\norder.created evt_8799 | warehouse | 5 | 503",
+          "status": 200,
+          "after": [
+            {
+              "action": "click",
+              "target": "Deliveries",
+              "goto": "https://staging.relaywire.dev/deliveries"
+            },
+            {
+              "action": "click",
+              "target": "Failed events",
+              "goto": "https://staging.relaywire.dev/failed"
+            },
+            {
+              "action": "click",
+              "target": "Endpoints",
+              "goto": "https://staging.relaywire.dev/endpoints"
+            },
+            {
+              "action": "click",
+              "target": "evt_8799",
+              "goto": "https://staging.relaywire.dev/events/evt_8799"
+            }
+          ]
+        },
+        {
+          "url": "https://staging.relaywire.dev/events/evt_8799",
+          "title": "evt_8799 - Relaywire staging",
+          "content": "Navigation: Deliveries | Endpoints | Failed events\n\norder.created evt_8799\nEndpoint: warehouse\nStatus: Failed\n\nAttempt 1: 503\nAttempt 2: 503\nAttempt 3: 503\nAttempt 4: 503\nAttempt 5: 503\n\nPayload: {\"order\": \"ord_118\"}\n\nButton: Replay",
+          "status": 200,
+          "after": [
+            {
+              "action": "click",
+              "target": "Replay",
+              "goto": "https://staging.relaywire.dev/events/evt_8799/replayed"
+            },
+            {
+              "action": "click",
+              "target": "Deliveries",
+              "goto": "https://staging.relaywire.dev/deliveries"
+            },
+            {
+              "action": "click",
+              "target": "Failed events",
+              "goto": "https://staging.relaywire.dev/failed"
+            },
+            {
+              "action": "click",
+              "target": "Endpoints",
+              "goto": "https://staging.relaywire.dev/endpoints"
+            }
+          ]
+        },
+        {
+          "url": "https://staging.relaywire.dev/events/evt_8799/replayed",
+          "title": "evt_8799 - Relaywire staging",
+          "content": "Navigation: Deliveries | Endpoints | Failed events\n\norder.created evt_8799\nEndpoint: warehouse\nStatus: Delivered\n\nAttempt 1: 503\nAttempt 2: 503\nAttempt 3: 503\nAttempt 4: 503\nAttempt 5: 503\nAttempt 6 (replay): 200\n\nPayload: {\"order\": \"ord_118\"}\n\nButton: Replay",
+          "status": 200,
+          "after": [
+            {
+              "action": "click",
+              "target": "Deliveries",
+              "goto": "https://staging.relaywire.dev/deliveries"
+            },
+            {
+              "action": "click",
+              "target": "Failed events",
+              "goto": "https://staging.relaywire.dev/failed"
+            },
+            {
+              "action": "click",
+              "target": "Endpoints",
+              "goto": "https://staging.relaywire.dev/endpoints"
+            }
+          ]
+        },
+        {
+          "url": "https://staging.relaywire.dev/endpoints",
+          "title": "Endpoints - Relaywire staging",
+          "content": "Navigation: Deliveries | Endpoints | Failed events\n\nEndpoints\n\nbilling-sync | https://billing.example/hooks | Active\nwarehouse | https://warehouse.example/hooks | Active",
+          "status": 200,
+          "after": [
+            {
+              "action": "click",
+              "target": "Deliveries",
+              "goto": "https://staging.relaywire.dev/deliveries"
+            },
+            {
+              "action": "click",
+              "target": "Failed events",
+              "goto": "https://staging.relaywire.dev/failed"
+            },
+            {
+              "action": "click",
+              "target": "Endpoints",
+              "goto": "https://staging.relaywire.dev/endpoints"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

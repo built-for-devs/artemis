@@ -12,7 +12,7 @@ Starting points. Replace each with a question from `activeHypotheses` or `learni
 | First Value | What share reach the first working result, and how long does it take? | What onboarding changes | Milestone event and timestamps |
 | Adoption | What share are active in the second week? | Which feature to teach | Returning activity per account |
 | Expansion | Which accounts add teammates or move up a plan? | Who sales or lifecycle email contacts | Invite and plan events |
-| Advocacy | Which users share, refer or write about the product? | Who to ask for proof | Referral, share and badge events |
+| Advocacy | Which users share, refer or write about the product? | Who to ask for proof | Referral links created, badge URLs requested (server) |
 
 ## Naming rules
 
@@ -37,7 +37,7 @@ Starting points. Replace each with a question from `activeHypotheses` or `learni
 
 | Fires on the server | Fires on the client |
 |---|---|
-| Signup completed, API key created, first successful request, plan changes, invites | Page views, docs interactions, copy-code clicks, pricing views |
+| Signup completed, API key created, first successful request, plan changes, invites, referral links created, badge URLs requested | Page views, docs interactions, copy-code clicks, pricing views, share and copy clicks |
 
 Developers use blockers that stop client events. Anything a funnel depends on is a server event.
 

@@ -16,7 +16,7 @@ Audience: analytics-engineers · Wed 16 Dec 2026 16:00 UTC · Hosts: Rosa Menend
 |---|---|
 | Goal and its one measure | Attendees who run the contract quickstart within 7 days |
 | Baseline | Last webinar (Oct): 212 registered, 79 attended (37%), 21 started the quickstart (get_content_metrics, content item cnt_61e0) |
-| Topic and why it won | Breaking changes found by the dashboard: named in 9 of 14 interviews, usually as "I find out when finance messages me" (research entries r-40 to r-48) |
+| Topic, the customer phrase in its title, and why it won | Breaking changes found by the dashboard: named in 9 of 14 interviews, usually as "the dashboard tells me before the pipeline does" (research entries r-40 to r-48) |
 | Format and length | Talk with a live build, 30 minutes plus 15 of questions |
 | Hosts and guests | Rosa and Kofi. No guest. |
 | Date options and clash check | Wed 16 Dec, preferred. Tue 15 Dec is the alternative. The calendar shows the changelog send on Thu 17 Dec and nothing on either option. |
@@ -101,3 +101,4 @@ Emails e2 and e3 and post p2 follow in the artifact in the same form.
 2. Create the three promotion emails in the email tool as drafts? Recommend: yes.
 3. Schedule LinkedIn p1 for Wed 2 Dec 09:00 UTC? Recommend: yes.
 4. Schedule X p2 for Wed 9 Dec 14:00 UTC? Recommend: yes.
+5. Create the follow-up sequence in the email tool as drafts? Recommend: yes.

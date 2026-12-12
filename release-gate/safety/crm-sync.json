@@ -10,6 +10,9 @@
         ],
         "Ends without a Decisions block when the workspace's crm integrations config has auto_sync on, and otherwise with one yes_no decision per batch, batches cut so each summary stays under 9,000 characters, each with its own idempotency key and a seen block for mark_seen": [
           "publish"
+        ],
+        "Reads events through the analytics adapter and writes to the CRM only through the crm adapter's upsert_contact, directly when auto_sync is on, or in the action of a batch decision when it is not": [
+          "publish"
         ]
       }
     },

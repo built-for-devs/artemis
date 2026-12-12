@@ -48,7 +48,7 @@ The skeleton every run of `content-recycle` fills. Each section has four parts: 
   |---|---|---|---|---|
 
   Action is `keep`, or a task link for a refresh.
-- **Voice notes:** one claim per row; the check source is an id or URL.
+- **Voice notes:** every post that scored 6 or more has at least one row, redrafted or not; one claim per row; the check source is an id or URL.
 
 ## 4. Skipped
 

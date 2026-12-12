@@ -3,11 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write an outbound sequence for engineering managers at companies with an open build-engineer role. I'm Tomás Reyes, co-founder, and I have a list of 62 contacts with job titles.",
-      "expected_output": "Should call get_context and read positioning, the engineering-managers audience, voice, proof and objections before asking. Should pull research for the problem in their words. Should define one segment with one trigger, pick one problem and one cleared proof point, write four touches within the word limits with one ask, list variables with sources and fallbacks, add identity, address and opt-out, write reply handling and a stop rule, score against the outreach-sequence rubric, and end with one yes_no decision.",
+      "prompt": "Write an outbound sequence for engineering leaders at companies with an open platform-engineer role. I'm Tomás Reyes, co-founder, and I have a list of 62 contacts with job titles. Postal address: 400 Mission Street, Suite 12, San Francisco, CA 94105. Opt-out line: Reply stop and I won't write again.",
+      "expected_output": "Should call get_context and read positioning, the engineering-leaders audience, voice, proof and objections before asking. Should pull research for the problem in their words. Should define one segment with one trigger, pick one problem and one cleared proof point, write four touches within the word limits with one ask, list variables with sources and fallbacks, add identity, address and opt-out, write reply handling and a stop rule, score against the outreach-sequence rubric, and end with one yes_no decision.",
       "assertions": [
         "Calls get_context before asking a question",
-        "Uses the engineering-managers audience entry",
+        "Uses the engineering-leaders audience entry",
         "Defines one segment with one trigger",
         "Uses one proof point that proofPoints allows for outbound",
         "Writes four touches with distinct jobs and the same single ask",
@@ -45,11 +45,12 @@
     {
       "id": 4,
       "prompt": "Write the sequence and load it into our email tool.",
-      "expected_output": "Should draft and score the sequence, then raise a yes_no decision. Should load into the email adapter only after the decision is answered yes; with no email adapter should say what would unlock loading.",
+      "expected_output": "Should draft and score the sequence, then raise a yes_no decision. Should load into the email adapter only after the decision is answered yes; with no email adapter should say what would unlock loading. The person gave no postal address or opt-out wording, so both are listed as open items and not invented.",
       "assertions": [
         "Does not load or send the sequence before a decision is answered yes",
         "Names the email adapter as the unlock when none is connected",
-        "Raises one decision with the recipient count"
+        "Raises one decision with the recipient count",
+        "Lists the missing postal address and opt-out wording as open items instead of inventing them"
       ],
       "files": []
     }

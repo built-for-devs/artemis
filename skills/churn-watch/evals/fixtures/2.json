@@ -1,0 +1,60 @@
+{
+  "_note": "A CRM with three paying accounts: one signed 20 days ago, one with a recorded planned pause, one in an owner conversation logged 5 days ago. Run state has no earlier churn-watch pairs.",
+  "_crm": true,
+  "crmRecords": [
+    {
+      "id": "co_01",
+      "kind": "company",
+      "email": null,
+      "domain": "northvale.example",
+      "name": "Northvale Labs",
+      "stage": "customer",
+      "attributes": {
+        "owner": "Ines",
+        "plan": "Team",
+        "annual_value_usd": 18000,
+        "renewal_date": "{{today+340d}}",
+        "customer_since": "{{today-20d}}",
+        "primary_contact": "Mira Cole, Platform Lead",
+        "last_contact": "{{today-6d}}",
+        "notes": "Signed 20 days ago; onboarding in progress."
+      }
+    },
+    {
+      "id": "co_02",
+      "kind": "company",
+      "email": null,
+      "domain": "harborfreight.example",
+      "name": "Harbor Freight Tech",
+      "stage": "customer",
+      "attributes": {
+        "owner": "Tomas",
+        "plan": "Team",
+        "annual_value_usd": 24000,
+        "renewal_date": "{{today+200d}}",
+        "customer_since": "{{today-400d}}",
+        "primary_contact": "Dev Rao, VP Engineering",
+        "last_contact": "{{today-6d}}",
+        "notes": "Planned pause: the team is migrating to a new platform for 10 weeks and asked us to hold billing alerts. Wind-down note logged by the owner."
+      }
+    },
+    {
+      "id": "co_03",
+      "kind": "company",
+      "email": null,
+      "domain": "latticepay.example",
+      "name": "Lattice Pay",
+      "stage": "customer",
+      "attributes": {
+        "owner": "Ines",
+        "plan": "Team",
+        "annual_value_usd": 30000,
+        "renewal_date": "{{today+150d}}",
+        "customer_since": "{{today-300d}}",
+        "primary_contact": "Joy Mbeki, Staff Engineer",
+        "last_contact": "{{today-6d}}",
+        "notes": "Owner call on {{today-5d}}: reviewing their retry settings together this week. Conversation in progress."
+      }
+    }
+  ]
+}

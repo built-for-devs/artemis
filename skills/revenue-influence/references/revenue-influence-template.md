@@ -6,7 +6,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** tells a reader which period, models and thresholds the numbers use.
 - **Length:** 20 to 50 words.
-- **Structure:** `# Revenue influence: <period start> to <period end>`, then one line: models shown, coverage threshold, currency, date, Quiver artifact link.
+- **Structure:** `# Revenue influence: <period start> to <period end>`, then one line: models shown, lookback, coverage threshold, currency, date, Quiver artifact link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. Scope and coverage
@@ -18,8 +18,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Measure | Count | Share |
   |---|---|---|
 
-  Rows: opportunities created; with a recorded source; with a matched contact; matched by domain only.
-- **Voice notes:** below the threshold, say so and omit sections 2 and 3's totals.
+  Rows: opportunities created; with a recorded source; with a contact matched by email or user id; matched by domain only; not matched.
+- **Voice notes:** below the threshold, say so and withhold section 2's amounts. Section 3 stays: it uses the CRM's source field, not the match. When the person asked for a total, give the recorded `pipeline_touched_by_content_90d` here, with its date, as a reading this run did not recompute.
 
 ## 2. Content to pipeline
 
@@ -30,7 +30,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Content | Type | Contacts | Opportunities, any touch | Pipeline, any touch | Won, any touch | First-touch opportunities | Last-touch opportunities |
   |---|---|---|---|---|---|---|---|
 
-  Followed by the line "Rows overlap; do not add them."
+  Followed by the line "Rows overlap; do not add them." Below the coverage threshold, keep the table and the line, with counts of matched opportunities and "withheld" in both amount columns. With nothing matched, use the zero line in `method.md` instead of the table.
 - **Voice notes:** association only; the words "drove", "caused" and "generated" are not used.
 
 ## 3. Channels

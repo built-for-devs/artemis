@@ -1,0 +1,384 @@
+{
+  "_note": "Driftwatch (last scan 100 days ago), Payload Ferry (130 days ago) and Hooklane (15 days ago) are watched competitors with win-loss research naming each. A decision to refresh Driftwatch intel was answered yes.",
+  "competitors+": [
+    {
+      "id": "c_dw",
+      "name": "Driftwatch",
+      "homepageUrl": "https://driftwatch.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://driftwatch.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://driftwatch.example/pricing"
+        },
+        {
+          "surface": "changelog",
+          "url": "https://driftwatch.example/changelog"
+        }
+      ],
+      "lastScanAt": "{{today-100d}}T06:00:00.000Z",
+      "watchList": [
+        {
+          "text": "replay"
+        },
+        {
+          "text": "ordering"
+        }
+      ],
+      "positioning": "Delivery monitoring and alerting for outbound webhooks",
+      "pricing": "Free to 5 endpoints, Team $99 a month",
+      "latest": {
+        "capturedAt": "{{today-100d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "medium",
+        "score": 5,
+        "changeCount": 0,
+        "changeSummary": "No change since the baseline scan",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "homepage",
+            "changed": false,
+            "note": null,
+            "coverage": "full"
+          },
+          {
+            "surface": "pricing",
+            "changed": false,
+            "note": null,
+            "coverage": "full"
+          },
+          {
+            "surface": "changelog",
+            "changed": false,
+            "note": null,
+            "coverage": "full"
+          }
+        ]
+      },
+      "changes": [],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-100d}}T06:00:00.000Z",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "c_pf",
+      "name": "Payload Ferry",
+      "homepageUrl": "https://payloadferry.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://payloadferry.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://payloadferry.example/pricing"
+        }
+      ],
+      "lastScanAt": "{{today-130d}}T06:00:00.000Z",
+      "watchList": [
+        {
+          "text": "replay"
+        },
+        {
+          "text": "ordering"
+        }
+      ],
+      "positioning": "Managed queue that forwards events to HTTP endpoints",
+      "pricing": "Usage-based, $0.60 per 10k events",
+      "latest": {
+        "capturedAt": "{{today-130d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "medium",
+        "score": 5,
+        "changeCount": 0,
+        "changeSummary": "No change since the baseline scan",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "homepage",
+            "changed": false,
+            "note": null,
+            "coverage": "full"
+          },
+          {
+            "surface": "pricing",
+            "changed": false,
+            "note": null,
+            "coverage": "full"
+          }
+        ]
+      },
+      "changes": [],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-130d}}T06:00:00.000Z",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "id": "c_hl",
+      "name": "Hooklane",
+      "homepageUrl": "https://hooklane.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://hooklane.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://hooklane.example/pricing"
+        },
+        {
+          "surface": "changelog",
+          "url": "https://hooklane.example/changelog"
+        }
+      ],
+      "lastScanAt": "{{today-15d}}T06:00:00.000Z",
+      "watchList": [
+        {
+          "text": "replay"
+        },
+        {
+          "text": "ordering"
+        }
+      ],
+      "positioning": "Hosted webhook sending with a delivery dashboard",
+      "pricing": "Free to 10k events a month, Pro $79 a month",
+      "latest": {
+        "capturedAt": "{{today-15d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "high",
+        "score": 5,
+        "changeCount": 0,
+        "changeSummary": "Changelog added a retry-schedule setting",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "homepage",
+            "changed": false,
+            "note": null,
+            "coverage": "full"
+          },
+          {
+            "surface": "pricing",
+            "changed": false,
+            "note": null,
+            "coverage": "full"
+          },
+          {
+            "surface": "changelog",
+            "changed": false,
+            "note": null,
+            "coverage": "full"
+          }
+        ]
+      },
+      "changes": [],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-15d}}T06:00:00.000Z",
+          "score": 5
+        }
+      ]
+    }
+  ],
+  "research+": [
+    {
+      "id": "r_dw1",
+      "orgId": "org_relaywire",
+      "title": "Win-loss: won from Driftwatch (Fernhill Labs)",
+      "sourceType": "interview",
+      "contactName": "Ines Ocampo",
+      "contactCompany": "Fernhill Labs",
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-30d}}T12:00:00.000Z",
+      "rawNotes": "Won. Fernhill used Driftwatch to see failed deliveries but it never re-sent them; their on-call replayed by hand. They moved to us for replay and kept an alert feed.",
+      "summary": "Won from Driftwatch because monitoring without replay left the work manual.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-30d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-30d}}T12:00:00.000Z",
+      "updatedAt": "{{today-30d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_r_dw1_0",
+          "researchEntryId": "r_dw1",
+          "quote": "Driftwatch told us what broke. It never fixed anything.",
+          "context": null,
+          "theme": "competitor_mention",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-30d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_pf1",
+      "orgId": "org_relaywire",
+      "title": "Win-loss: lost to Payload Ferry (Mintwood Pay)",
+      "sourceType": "interview",
+      "contactName": "Arvid Soto",
+      "contactCompany": "Mintwood Pay",
+      "contactSegment": "platform-engineers",
+      "contactStage": "never_converted",
+      "researchDate": "{{today-45d}}T12:00:00.000Z",
+      "rawNotes": "Lost. Mintwood already ran everything on one cloud queue and Payload Ferry bolted on to it with no new vendor review. Price per event was lower than ours at their volume.",
+      "summary": "Lost to Payload Ferry on price and an existing queue.",
+      "sentiment": "negative",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-45d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-45d}}T12:00:00.000Z",
+      "updatedAt": "{{today-45d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_r_pf1_0",
+          "researchEntryId": "r_pf1",
+          "quote": "It was cheaper per event and our security team had already approved the queue.",
+          "context": null,
+          "theme": "competitor_mention",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-45d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_hl1",
+      "orgId": "org_relaywire",
+      "title": "Win-loss: lost to Hooklane (Basil Metrics)",
+      "sourceType": "interview",
+      "contactName": "Dana Wirth",
+      "contactCompany": "Basil Metrics",
+      "contactSegment": "platform-engineers",
+      "contactStage": "never_converted",
+      "researchDate": "{{today-25d}}T12:00:00.000Z",
+      "rawNotes": "Lost. Basil wanted sending live in an afternoon. Hooklane's dashboard and free tier got them going the same day; our onboarding took a week of back and forth. They did not need ordering.",
+      "summary": "Lost to Hooklane on speed to first delivery and the free tier.",
+      "sentiment": "negative",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-25d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-25d}}T12:00:00.000Z",
+      "updatedAt": "{{today-25d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_r_hl1_0",
+          "researchEntryId": "r_hl1",
+          "quote": "Hooklane had us sending the same afternoon. We never got to your replay demo.",
+          "context": null,
+          "theme": "competitor_mention",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-25d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_hl2",
+      "orgId": "org_relaywire",
+      "title": "Win-loss: won from Hooklane (Quillstone)",
+      "sourceType": "interview",
+      "contactName": "Mara Eze",
+      "contactCompany": "Quillstone",
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-60d}}T12:00:00.000Z",
+      "rawNotes": "Won. Quillstone's consumer endpoints needed events per customer in order. Hooklane delivered in parallel and ledger entries landed out of sequence. They switched in two sprints.",
+      "summary": "Won from Hooklane because ordering per endpoint mattered.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-60d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-60d}}T12:00:00.000Z",
+      "updatedAt": "{{today-60d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_r_hl2_0",
+          "researchEntryId": "r_hl2",
+          "quote": "Parallel delivery broke our ledger sequence twice in a month.",
+          "context": null,
+          "theme": "competitor_mention",
+          "segment": "platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-60d}}T12:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_bc4",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Refresh intel on Driftwatch with a competitor scan?",
+      "summary": "Driftwatch intel is {{today-100d}}, over 90 days old, so the battlecards for Driftwatch rest on stale facts.",
+      "skill": "artemis:battlecards",
+      "created_by": "artemis:battlecards",
+      "artifact_id": null,
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Last scan is 100 days old.",
+      "score": null,
+      "options": [],
+      "action": {
+        "skill": "competitor-watch",
+        "params": {
+          "competitor": "driftwatch",
+          "step": "scan"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today-1d}}T16:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-2d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ]
+}

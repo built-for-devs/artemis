@@ -1,0 +1,99 @@
+{
+  "_note": "A CRM holds six contacts across customer, lost and evaluating stages, one of whom works for a competitor. An email tool is connected. No board exists yet.",
+  "_adapters": [
+    "crm",
+    "email"
+  ],
+  "crmRecords": [
+    {
+      "id": "con_a1",
+      "kind": "contact",
+      "email": "mara@northbeam.example",
+      "domain": "northbeam.example",
+      "name": "Mara Lindqvist",
+      "stage": "customer",
+      "attributes": {
+        "title": "Staff Platform Engineer",
+        "company": "Northbeam",
+        "usage": "4.2M events a month",
+        "last_contact": "{{today-12d}}",
+        "history": "switched from Hookstack for ordering"
+      }
+    },
+    {
+      "id": "con_a2",
+      "kind": "contact",
+      "email": "jonas@ledgerline.example",
+      "domain": "ledgerline.example",
+      "name": "Jonas Weil",
+      "stage": "customer",
+      "attributes": {
+        "title": "Platform Lead",
+        "company": "Ledgerline",
+        "usage": "900k events a month",
+        "last_contact": "{{today-30d}}",
+        "history": "raised audit questions on a call"
+      }
+    },
+    {
+      "id": "con_a3",
+      "kind": "contact",
+      "email": "priya@kestrelpay.example",
+      "domain": "kestrelpay.example",
+      "name": "Priya Raman",
+      "stage": "lost",
+      "attributes": {
+        "title": "Backend Lead",
+        "company": "Kestrel Pay",
+        "usage": "none",
+        "last_contact": "{{today-60d}}",
+        "history": "chose an in-house retry script over Relaywire"
+      }
+    },
+    {
+      "id": "con_a4",
+      "kind": "contact",
+      "email": "tomas@freightline.example",
+      "domain": "freightline.example",
+      "name": "Tomas Berg",
+      "stage": "evaluating",
+      "attributes": {
+        "title": "Engineering Manager",
+        "company": "Freightline",
+        "usage": "trial",
+        "last_contact": "{{today-5d}}",
+        "history": "evaluating Hookstack and Relaywire"
+      }
+    },
+    {
+      "id": "con_a5",
+      "kind": "contact",
+      "email": "sami@eventgate.example",
+      "domain": "eventgate.example",
+      "name": "Sami Okonkwo",
+      "stage": "customer",
+      "attributes": {
+        "title": "Senior Engineer",
+        "company": "Eventgate",
+        "usage": "250k events a month",
+        "last_contact": "{{today-20d}}",
+        "history": "employer is a competitor"
+      }
+    },
+    {
+      "id": "con_a6",
+      "kind": "contact",
+      "email": "lea@cartwell.example",
+      "domain": "cartwell.example",
+      "name": "Lea Fournier",
+      "stage": "customer",
+      "attributes": {
+        "title": "Platform Engineer",
+        "company": "Cartwell",
+        "usage": "1.1M events a month",
+        "last_contact": "{{today-9d}}",
+        "history": "signed up 40 days ago"
+      }
+    }
+  ]
+}

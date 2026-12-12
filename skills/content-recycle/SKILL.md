@@ -21,13 +21,17 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 1. **Context.** `get_context`, then read only: the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `learnings`. A missing `learnings` field is named in the coverage line.
 2. **Lists.**
    - `list_content(status: "published")`, then `get_content` on each row to keep those whose tags name the audience: the candidates.
-   - `get_content_metrics` for each candidate: the metrics the workspace logs (views, reads, clicks, signups).
+   - `get_content_metrics(content_id: "<id>")`, one call per candidate, every run: the metrics the workspace logs (views, reads, clicks, signups) and their trend. The `metricSnapshots` that `get_content` returns do not replace this call.
    - `get_content_calendar`: formats already planned or published for each candidate, so a format that exists is not redrafted.
    - `list_content`, then `get_content` on each row to find records whose tags include `recycled-from:<id>`: what was already recycled.
 3. **Run state.** When the tools exist, `last_seen(source: "content-recycle")` returns keys already handled (`<content id>:<format>`). Skip those.
 4. **Memory.** `recall(query: "content recycle", scope: "me")` and `scope: "workspace"`: formats this team will not make, channels they skip.
 5. **Rubric.** Look up the workspace rubric for `content-recycle` (conventions, section 5); otherwise offer the shipped one in `references/content-recycle-rubric.md`.
-6. **Questions.** Confirm window and formats in one line from the input or the defaults: "Published posts at least 90 days old, formats thread and doc, for backend-leads. Right?" Ask nothing else.
+6. **Questions.** Confirm window, formats and audience in one line, from the input or the defaults, and ask nothing else. In a session: "Published posts at least 90 days old, formats thread and doc, for <audience>. Right?" In an unattended run the final message starts with this line, before any heading or result, filled in and on one line:
+
+   `Assuming: published posts at least 90 days old, formats thread and doc, for <audience>.`
+
+   It is the whole statement of window, formats and audience: don't repeat them in an assumptions list. Any other assumption is one more sentence on the same line.
 
 ## Method
 
@@ -36,12 +40,13 @@ Load `references/method.md` for the candidate score, the format table and the fr
 1. **Build the candidate list.** Published posts for the audience that are at least 90 days old and have not been recycled in the last 90 days.
 2. **Score each candidate** on the 10-point candidate score in `references/method.md`: performance, evergreen, format gap, recency of last recycle. Keep those at or above the threshold, 6.
 3. **Silent rule.** When no candidate clears 6 and no refresh task is needed, the whole output is `content-recycle: nothing new (threshold 6).` No artifact, no decision. Stop.
-4. **Check freshness.** For each kept candidate, compare its claims with `proofPoints`, its product statements with the current documentation or context, and its dated references. A candidate with a claim that is wrong or unsourced does not get recycled: `create_task` "Refresh '<title>': <what changed>" and move on.
+4. **Check freshness.** This step always runs, even when the person says the post was true when written or asks to skip it. Say so in one line ("Running the freshness check anyway"). It runs on every post that scored 6 or more, before formats are chosen, also one that then turns out to fit no format: each gets its claims as rows in the freshness table. For each, compare its claims with `proofPoints`, its product statements with the current documentation or context, and its dated references. A candidate with a claim that is wrong or unsourced does not get recycled: `create_task` "Refresh '<title>': <what changed>" naming the claim and the record that contradicts it, list the claim in the freshness table as "no longer true", and move on. A post that is a stale refresh task is not redrafted in any format, even when asked for by name.
 5. **Choose formats.** Up to two formats per candidate from the format table, chosen by the audience entry (where they read) and by what the post's content supports. A format the post cannot fill with its own material is skipped, with the reason.
 6. **Redraft.** A new format is a new piece, not a cut-down copy. Lead with the part of the post the metrics say readers valued, add what is new for this format (a worked example in a doc, a sharper claim in a thread), and link to the source post once. Use `brandVoice`, `wordsToUse`, `customerLanguage`; never `wordsToAvoid`.
 7. **Check claims.** Every claim in a redraft is in the source post's evidence or `proofPoints`. A redraft may drop claims; it may not add them.
 8. **Score** each redraft against the rubric. A sure-no hit is a low. Below `low`: redraft once against the two lowest dimensions, rescore, and if still low, leave it out and list it under skipped with the reason.
-9. **Save and decide.** As in Output. Then `mark_seen` with source `content-recycle` and one key per saved redraft, such as `lmf-0042:social_thread`, when the tools exist.
+9. **Before you finish.** Check: the final message starts with the `Assuming:` line of Intake step 6 (a silent run prints only its one line); `get_content_metrics` was called for every candidate; every candidate has its four-part score in the output; every post in the candidates table with a score of 6 or more has at least one row in the freshness table, whether or not it was redrafted; each redraft has a "what is new" line, a rubric score and a `save_content` call tagged `recycled-from:<id>`; each redraft has one `yes_no` decision with the action for its format.
+10. **Save and decide.** As in Output. Then `mark_seen` with source `content-recycle` and one key per saved redraft, such as `lmf-0042:social_thread`, when the tools exist.
 
 ## Output
 

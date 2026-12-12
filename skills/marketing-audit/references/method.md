@@ -2,7 +2,7 @@
 
 The checks per channel, their points and the evidence each records. Points in each channel sum to 100. Channel score = points earned / points available x 100, rounded to a whole number. A check that is not run (adapter missing) leaves the available points and is named.
 
-Worked example: SEO earns 55 of the 85 points available because the Treg check (15) was not run: 55 / 85 x 100 = 65.
+Work the score out from the finished check table, never before it. Worked example: SEO passes S1, S2, S5 and S6, fails S3 and S4, and S7 (Treg) was not run. Earned: 15 + 15 + 10 + 15 = 55. Available: 55 + 15 + 15 = 85. Score: 55 / 85 x 100 = 65.
 
 ## Website
 

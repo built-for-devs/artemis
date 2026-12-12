@@ -37,13 +37,13 @@ The skeleton every run of `content-draft` fills. Each section has four parts: **
 ## 3. Evidence
 
 - **Purpose:** the approver checks any claim in under a minute.
-- **Length:** 40 to 200 words, as a table.
+- **Length:** 60 to 700 words, as a table.
 - **Structure:**
 
   | Claim | Source | Used in section |
   |---|---|---|
 
-- **Voice notes:** one claim per row; the source is an id or URL, never "internal".
+- **Voice notes:** one claim per row, in the order of the body, the Claim cell quoting the body's own sentence; every body sentence that is not a question or an instruction to the reader has a row, the thesis included, and a conclusion's row names the ids it follows from; the source is an id or URL, never "internal".
 
 ## 4. Gaps
 

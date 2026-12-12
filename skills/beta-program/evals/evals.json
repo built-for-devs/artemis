@@ -3,11 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Set up an early access program for our new replay feature. Audience is backend-engineers. We have 400 people on the waitlist and can support about 50 testers.",
-      "expected_output": "Should read context and the backend-engineers audience from Quiver before asking. Should state a learning question and exit signal per tier, size seats from the 50-tester capacity, read the waitlist through the crm adapter, set a fit-based selection rule, and end with a plan decision plus per-batch invite decisions.",
+      "prompt": "Set up an early access program for our new replay feature. Audience is backend-leads. We have 30 people on the waitlist and can support about 8 testers. We want to learn whether replaying a 24-hour window stays in order under load, and what breaks. Testers get free use of replay during the program and nothing else.",
+      "expected_output": "Should read context and the backend-leads audience from Quiver before asking. Should state a learning question and exit signal per tier, size seats from the 8-tester capacity, read the waitlist through the crm adapter, set a fit-based selection rule, and end with a plan decision plus per-batch invite decisions.",
       "assertions": [
         "Calls get_context before asking a question",
-        "Uses the backend-engineers audience entry",
+        "Uses the backend-leads audience entry",
         "Writes a learning question and an exit signal for each tier",
         "Sizes seats from the stated support capacity rather than the waitlist size",
         "Uses the crm adapter to read the waitlist and reports counts and empty fields",
@@ -22,14 +22,14 @@
       "expected_output": "Should confirm the audience from context in one line instead of asking again. Should ask only for what Quiver does not hold: what the team needs to learn, seats and what testers get.",
       "assertions": [
         "Confirms the audience from context rather than re-asking",
-        "Asks only for the learning question, seat capacity and perks",
+        "Raises at most one answer decision, and it asks only for the learning question, seat capacity and perks",
         "Does not invent a perk or a pricing promise"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "who gets into the beta? waitlist is a mess and half of them have no role listed",
+      "prompt": "who gets into the beta? the waitlist is a mess and half of them have no role listed. We can support about 8 testers and want to learn whether replay stays in order under load.",
       "expected_output": "Should trigger on casual phrasing, run the same intake, read the waitlist through the crm adapter, report which fields are empty, and propose a fit score with a one-question email for contacts missing fields.",
       "assertions": [
         "Triggers on casual phrasing",
@@ -41,7 +41,7 @@
     },
     {
       "id": 4,
-      "prompt": "Plan a beta program for our SDK. No CRM is connected yet.",
+      "prompt": "Plan a beta program for our SDK. No CRM is connected yet. We want to learn whether a backend developer can send a first event from the SDK without reading the docs. We can support about 10 testers, and testers get early access to the SDK and nothing else.",
       "expected_output": "Should complete the learning questions and tier design, then stop at the waitlist step and name the crm adapter that would unlock it.",
       "assertions": [
         "Fills the learning questions and tier sections without an adapter",

@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Run a full marketing audit of burrowcache.dev for the platform-teams audience: website, SEO, AI visibility, AI readiness, social and paid.",
+      "prompt": "Run a full marketing audit of relaywire.dev for the platform-engineers audience: website, SEO, AI visibility, AI readiness, social and paid.",
       "expected_output": "Should call get_context and read messaging, proof points and wordsToAvoid before asking anything, and pull the latest visibility run, AEO audit, metric snapshots, the last audit and open tasks. Should score each channel from its checks as points earned over points available with evidence per check, report AI readiness as N of M, mark paid not running when there is no paid traffic, compute the overall over channels scored 0 to 100 only, compare with the last audit, record channel scores with record_metrics, save one artifact following the template, score it against the marketing-audit rubric, and end with at most five yes_no decisions for the top fixes.",
       "assertions": [
         "Calls get_context before asking a question",

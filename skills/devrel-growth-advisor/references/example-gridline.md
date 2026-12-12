@@ -28,11 +28,15 @@ The CEO asked DevRel for one slide in the Q4 board deck. The team's current mont
 
 **Put the three North Stars on the slide, with median TTV as the headline, and move talks, posts and Discord members to the appendix.**
 
-From `metrics-framework.md`, The Three North Stars and Reporting to leadership: a board reads outcomes, and activity reads as cost. Gridline already has two of the three North Stars. Developer Active Users is 22 percent of 1,840 signups, about 405 a month. Median TTV is three days, and the journey audit shows why: 41 percent of developers stall at "connect a device" in Onboarding Setup. That is the story the slide tells: where growth leaks, what DevRel is doing about it, and the number that will show it worked.
+**Framework:** `metrics-framework.md`, Reporting to leadership: "Lead with the most important story. Three sentences:"
+
+A board reads outcomes, and activity reads as cost. Gridline already has two of the three North Stars. Developer Active Users is 22 percent of 1,840 signups, about 405 a month. Median TTV is three days, and the journey audit shows why: 41 percent of developers stall at "connect a device" in Onboarding Setup. That is the story the slide tells: where growth leaks, what DevRel is doing about it, and the number that will show it worked.
 
 Use the executive summary formula from the same file. Headline: "405 developers reached First Value in October; median time to get there is 3 days." Evidence: "41 percent drop at device connection; the simulated-device quickstart ships this quarter to remove it." Watch item: "Revenue influenced is not measured yet; accounts are tagged by source from November, and the Q1 slide will carry it."
 
 Discord members stays, but in the appendix as top-of-funnel health, one of the Five Key Numbers. I considered leading with devs in production (118) instead of TTV; it is the stronger revenue proxy, but the board can't see DevRel's hand in it until revenue influenced is measured, while TTV is a number DevRel moves directly.
+
+**Distribution:** the simulated-device quickstart, once shipped, goes out as a newsletter feature and a post in the IoT platform community channels Gridline's developers use · Sam Patel · the week of 2026-12-14
 
 ## 3. Why it matters for revenue
 

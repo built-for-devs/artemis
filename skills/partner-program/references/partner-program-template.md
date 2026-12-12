@@ -38,7 +38,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Tier | Criteria | Benefits | Asks | Our cost | Owner | Status |
   |---|---|---|---|---|---|---|
 
-  Status is `approved` or `needs approval` per benefit.
+  Our cost is a number with its unit in every row, marked "proposed" when it is an estimate. Owner is a person's name in every row: the program owner when nobody else is named. Status is `approved` or `needs approval` per benefit.
 - **Voice notes:** criteria are verifiable; money terms always show `needs approval` unless the person confirmed them.
 
 ## 4. Capacity

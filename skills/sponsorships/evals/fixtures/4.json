@@ -1,0 +1,166 @@
+{
+  "_note": "The fullstack-small-teams audience exists. Research names The Deploy Log, Staging Notes and the Small Teams Podcast. Treg is connected. The Treg cap per run is 2.00 USD, set in onboarding. The Treg stand-in answers X profile calls with fixed follower counts that differ from the media kit subscriber figures (for example @samdeploys 23,276 and @stagingnotes 13,747).",
+  "_treg": true,
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who own the outbound webhook system at a Series A to C SaaS company.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      },
+      {
+        "slug": "engineering-leaders",
+        "name": "Engineering leaders",
+        "whoTheyAre": "VPs and directors of engineering deciding build versus buy for integrations.",
+        "measuredOn": "Delivery dates, headcount spent on infrastructure, customer escalations.",
+        "fears": "A platform team stuck maintaining plumbing instead of shipping.",
+        "words": "build versus buy, undifferentiated work, escalation"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Tech leads of backend teams at 50 to 500 person SaaS companies who add webhooks to their own API.",
+        "measuredOn": "Latency and error budgets, sprint throughput, pages per week.",
+        "fears": "Shipping a webhook feature that becomes the team's on-call burden.",
+        "words": "p99, error budget, at-least-once, fan-out"
+      },
+      {
+        "slug": "developer-advocates",
+        "name": "Developer advocates",
+        "whoTheyAre": "DevRel people at API companies who own the integration docs and sample apps that use webhooks.",
+        "measuredOn": "Time to first successful webhook, docs satisfaction, integrations built by partners.",
+        "fears": "A sample app that breaks in front of a partner because events arrive out of order.",
+        "words": "time to first event, sample app, local tunnel, signature verification"
+      },
+      {
+        "slug": "api-product-teams",
+        "name": "API product teams",
+        "whoTheyAre": "Product managers and engineers who run a public API and want to add event subscriptions for customers.",
+        "measuredOn": "API adoption, support tickets per integration, enterprise deals that ask for webhooks.",
+        "fears": "Enterprise customers asking for delivery logs the team cannot produce.",
+        "words": "event subscriptions, delivery logs, customer-facing retries, portal"
+      },
+      {
+        "slug": "fullstack-small-teams",
+        "name": "Full-stack developers on small teams",
+        "whoTheyAre": "Full-stack developers at product teams of 5 to 20 who add webhooks to their own app without a platform team.",
+        "measuredOn": "Features shipped per sprint, time spent on integration plumbing.",
+        "fears": "A webhook feature that eats a sprint and then pages them at night.",
+        "words": "side project, one afternoon, retries, signing, local tunnel"
+      }
+    ]
+  },
+  "research+": [
+    {
+      "id": "r_sp_1",
+      "orgId": "org_relaywire",
+      "title": "Interview: full-stack dev at a 9-person SaaS",
+      "sourceType": "customer_call",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "fullstack-small-teams",
+      "contactStage": null,
+      "researchDate": "{{today-20d}}T10:00:00.000Z",
+      "rawNotes": "Asked how she keeps up with tooling: \"I read The Deploy Log every Thursday, that is where I found out about half the tools we use.\" Also follows the Staging Notes newsletter. The Deploy Log is written by Sam Ortiz (X: @samdeploys).",
+      "summary": "Interview: full-stack dev at a 9-person SaaS",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sp_2",
+      "orgId": "org_relaywire",
+      "title": "Interview: tech lead at a 14-person product team",
+      "sourceType": "customer_call",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "fullstack-small-teams",
+      "contactStage": null,
+      "researchDate": "{{today-20d}}T10:00:00.000Z",
+      "rawNotes": "\"Staging Notes is the one newsletter my whole team forwards around.\" Listens to the Small Teams Podcast on the commute. Staging Notes is run by the Staging Notes team (X: @stagingnotes).",
+      "summary": "Interview: tech lead at a 14-person product team",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sp_3",
+      "orgId": "org_relaywire",
+      "title": "Survey answers: where did you hear about us",
+      "sourceType": "customer_call",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "fullstack-small-teams",
+      "contactStage": null,
+      "researchDate": "{{today-20d}}T10:00:00.000Z",
+      "rawNotes": "7 of 31 answers named a newsletter: The Deploy Log (4), Staging Notes (3).",
+      "summary": "Survey answers: where did you hear about us",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sp_4",
+      "orgId": "org_relaywire",
+      "title": "Media kits saved from The Deploy Log and Staging Notes",
+      "sourceType": "customer_call",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": null,
+      "contactStage": null,
+      "researchDate": "{{today-20d}}T10:00:00.000Z",
+      "rawNotes": "The Deploy Log media kit (September 2026): 12,400 subscribers, 46% average open rate, 61% of readers in the US, dedicated send at $1,800. Staging Notes media kit (August 2026): 9,100 subscribers, 41% average open rate, rates on request.",
+      "summary": "Published media kit figures for the two newsletters.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-20d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "integrations": {
+    "treg": {
+      "tool": "treg",
+      "fields": {
+        "cap_usd_per_run": "2.00"
+      }
+    }
+  }
+}

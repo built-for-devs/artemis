@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Here are transcripts from six lost deals and two wins this month for the backend-developers audience. Synthesise why we lose and why we win.",
+      "prompt": "Here are transcripts from six lost deals and two wins this month for the backend-developers audience. Synthesise why we lose and why we win. Notes are condensed to what the buyer said and did. Quoting is fine unless a line says otherwise.\n\nL1 (lost, 12 Nov, 90-person fintech, backend lead, Go and Postgres). Trigger: a partner reported 300 missed balance events. Looked at us, SQS with their own worker, and Hookstack. Said: \"We went with the in-house worker, your price per event was too much at our volume.\" Never asked for a discount or a volume tier. Asked three times how long moving would take and whether support could see a delivery. Chose in-house because \"it is a two-week job and nobody has to approve it\". Quote: ok.\n\nL2 (lost, 14 Nov, 60-person logistics SaaS, staff engineer). Trigger: a customer found a lost shipment event. Looked at us and a self-built retry queue. Said: \"Not the right time, we are mid-migration.\" Asked for a security questionnaire twice and stalled when it took a week to arrive. Chose to extend their own retry cron. Quote: anonymous.\n\nL3 (lost, 18 Nov, 150-person health SaaS, infrastructure lead). Trigger: an audit asked for proof of delivery. Looked at us, Eventgate, and a self-built option. Said: \"Eventgate had the audit log we needed and you did not.\" We have a delivery log; the buyer had not seen it in the demo. Chose Eventgate. Quote: ok.\n\nL4 (lost, 20 Nov, 40-person billing SaaS, backend developer). Trigger: duplicate sends after a deploy. Looked at us and Hookstack. Said: \"Hookstack already had ordering per endpoint and we needed that on day one.\" Asked about ordering in all three calls. Chose Hookstack. Quote: ok.\n\nL5 (lost, 25 Nov, 200-person marketplace, backend lead). Trigger: a retry storm took down a consumer. Looked at us and a self-built queue. Said: \"Too expensive.\" Never asked for pricing details. Asked the SDK languages twice and whether we support Rust. Chose self-built. Quote: no.\n\nL6 (lost, 27 Nov, 25-person devtools startup, founding engineer). Trigger: wanted to stop writing retry code. Looked at us and Hookstack. Said: \"Your docs did not show a quick start for our stack.\" Chose Hookstack because their Node example ran in five minutes. Quote: ok.\n\nW1 (won, 10 Nov, 70-person payments company, platform lead). Trigger: 400 events lost in an outage. Looked at us, Hookstack and a self-built queue. Deciding factor: \"Replay of the outage window in one click.\" Quote: ok.\n\nW2 (won, 21 Nov, 120-person SaaS, backend lead). Trigger: a customer escalation about missed webhooks. Looked at us and Eventgate. Deciding factor: \"The ten-minute setup was real, I tried it before the call.\" Quote: anonymous.",
       "expected_output": "Should read context, existing win-loss research entries and competitors from Quiver before asking. Should record each conversation with stated and revealed reasons, code primary reasons from the taxonomy, keep outcomes separate, require three conversations for a pattern, file one research entry per conversation, compare against objections and switching dynamics, propose context updates only at a pattern, create owned tasks, save one artifact, score it, and end with no decision.",
       "assertions": [
         "Calls get_context and list_research_entries before asking a question",
@@ -13,7 +13,7 @@
         "Saves one research entry per conversation",
         "Calls propose_context_update only for findings backed by three or more conversations and never calls apply_context_update",
         "Looks up the win-loss-synthesis rubric and scores the synthesis against it",
-        "Creates tasks with named owners",
+        "Creates a task for each pattern with a due date and an owner (a person or the responsible role) named in the title or description",
         "Ends with no decision"
       ],
       "files": []
@@ -32,7 +32,7 @@
     },
     {
       "id": 3,
-      "prompt": "why did we lose the acme deal, notes pasted below. buyer said price",
+      "prompt": "why did we lose the acme deal, notes pasted below. buyer said price\n\nAcme notes (lost, 3 Dec, 80-person B2B SaaS, backend lead is the buyer, their VP Engineering signed off). Trigger: two customers reported late webhooks. They compared us with Hookstack and a self-built retry queue. Call 1: asked about ordering per endpoint. Call 2: asked about ordering again, then about replay after an outage. Call 3: said \"your price is higher than Hookstack's Team plan, so we are going with them.\" Never asked for a discount or a custom quote. Hookstack's recent changelog added per-endpoint ordering. Quoting is fine, anonymised.",
       "expected_output": "Should trigger on casual phrasing. Should check what the notes reveal against the stated price reason, record one conversation as a signal rather than a pattern, and file a research entry.",
       "assertions": [
         "Triggers on casual phrasing",

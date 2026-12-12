@@ -1,0 +1,70 @@
+{
+  "_note": "A changelog entry for quarantine globs exists and proofPoints holds the rerun-rate figure.",
+  "context": {
+    "proofPoints": [
+      {
+        "claim": "99.99% delivery over the last 90 days",
+        "evidence": "status page export, research entry r_2",
+        "whereUsable": [
+          "site",
+          "sales"
+        ]
+      },
+      {
+        "claim": "3.1% of deliveries were re-run by hand over the last 90 days, down from 5.4% the 90 days before",
+        "evidence": "delivery log export, research entry r_2",
+        "whereUsable": [
+          "site",
+          "social",
+          "sales"
+        ]
+      }
+    ]
+  },
+  "content+": [
+    {
+      "id": "cnt_q1",
+      "orgId": "org_relaywire",
+      "title": "Quarantine globs",
+      "slug": "cnt-q1",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "Hold events whose type matches a glob, for example `invoice.*`, in quarantine until you release them. Set the globs per endpoint in the dashboard or the API. Shipped {{today-4d}}.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "platform-engineers"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "{{today-4d}}T09:00:00.000Z",
+      "updatedAt": "{{today-4d}}T09:00:00.000Z",
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [
+        {
+          "id": "dist_cnt_q1",
+          "contentPieceId": "cnt_q1",
+          "channel": "website",
+          "url": "https://relaywire.dev/changelog/quarantine-globs",
+          "publishedAt": "{{today-4d}}T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "{{today-4d}}T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    }
+  ]
+}

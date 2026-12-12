@@ -1,0 +1,51 @@
+{
+  "_note": "One interview with Dara Whitlock at Fenwick Retail and two of her quotes. No permission is recorded in Quiver.",
+  "research+": [
+    {
+      "orgId": "org_relaywire",
+      "sourceType": "interview",
+      "contactStage": "customer",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedBy": "user_tessa",
+      "id": "r_cs_5",
+      "title": "Interview: platform lead at a retail company",
+      "contactName": "Dara Whitlock",
+      "contactCompany": "Fenwick Retail",
+      "contactSegment": "backend-developers",
+      "researchDate": "2026-11-18T15:00:00.000Z",
+      "rawNotes": "40-minute interview with Dara Whitlock, platform lead at Fenwick Retail. Her team exports order data every night to three warehouse partners, and each export had a retry cron beside it. When a partner endpoint was slow the cron and the original job overlapped and the partner got the file twice, which meant a morning of manual de-duplication. They moved the exports to the hosted delivery service and stopped adding retry code to new jobs within two weeks.",
+      "summary": "Retry crons removed after moving nightly exports to the hosted service.",
+      "reviewedAt": "2026-11-18T15:00:00.000Z",
+      "createdAt": "2026-11-18T15:00:00.000Z",
+      "updatedAt": "2026-11-18T15:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_cs_5",
+          "researchEntryId": "r_cs_5",
+          "quote": "We ran the retry cron every five minutes, it kept double-sending, and honestly after the second week we just deleted it.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "backend-developers",
+          "isFeatured": false,
+          "createdAt": "2026-11-18T15:00:00.000Z"
+        },
+        {
+          "id": "q_cs_6",
+          "researchEntryId": "r_cs_5",
+          "quote": "Nobody on my team writes retry code for a new export any more.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "backend-developers",
+          "isFeatured": false,
+          "createdAt": "2026-11-18T15:00:00.000Z"
+        }
+      ]
+    }
+  ]
+}

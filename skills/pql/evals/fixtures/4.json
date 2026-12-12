@@ -1,0 +1,648 @@
+{
+  "_note": "34 accounts in the CRM, 4 of which ever paid, with usage fields synced onto each record. No earlier PQL rule.",
+  "_adapters": [
+    "crm"
+  ],
+  "crmRecords": [
+    {
+      "id": "acc_001",
+      "kind": "company",
+      "email": null,
+      "domain": "birchline1.example",
+      "name": "Birchline 1",
+      "stage": "customer",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Bootstrapped",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 551,
+        "requests_prior_28d": 345,
+        "first_paid_date": "{{today-45d}}",
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_002",
+      "kind": "company",
+      "email": null,
+      "domain": "cobalt2.example",
+      "name": "Cobalt 2",
+      "stage": "customer",
+      "attributes": {
+        "company_size": 900,
+        "funding_stage": "Bootstrapped",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 1,
+        "requests_28d": 502,
+        "requests_prior_28d": 395,
+        "first_paid_date": "{{today-45d}}",
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_003",
+      "kind": "company",
+      "email": null,
+      "domain": "dunmore3.example",
+      "name": "Dunmore 3",
+      "stage": "customer",
+      "attributes": {
+        "company_size": 12,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 1,
+        "requests_28d": 423,
+        "requests_prior_28d": 713,
+        "first_paid_date": "{{today-45d}}",
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_004",
+      "kind": "company",
+      "email": null,
+      "domain": "elmstead4.example",
+      "name": "Elmstead 4",
+      "stage": "customer",
+      "attributes": {
+        "company_size": 400,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 130,
+        "requests_prior_28d": 647,
+        "first_paid_date": "{{today-45d}}",
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_005",
+      "kind": "company",
+      "email": null,
+      "domain": "fernhill5.example",
+      "name": "Fernhill 5",
+      "stage": "free",
+      "attributes": {
+        "company_size": 900,
+        "funding_stage": "Series C",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 1,
+        "requests_28d": 111,
+        "requests_prior_28d": 496,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_006",
+      "kind": "company",
+      "email": null,
+      "domain": "gable6.example",
+      "name": "Gable 6",
+      "stage": "free",
+      "attributes": {
+        "company_size": 900,
+        "funding_stage": "Bootstrapped",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 132,
+        "requests_prior_28d": 323,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_007",
+      "kind": "company",
+      "email": null,
+      "domain": "harrow7.example",
+      "name": "Harrow 7",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 12,
+        "requests_prior_28d": 590,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_008",
+      "kind": "company",
+      "email": null,
+      "domain": "ivywood8.example",
+      "name": "Ivywood 8",
+      "stage": "free",
+      "attributes": {
+        "company_size": 400,
+        "funding_stage": "Bootstrapped",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 634,
+        "requests_prior_28d": 810,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_009",
+      "kind": "company",
+      "email": null,
+      "domain": "juniper9.example",
+      "name": "Juniper 9",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Series C",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 2,
+        "requests_28d": 125,
+        "requests_prior_28d": 822,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_010",
+      "kind": "company",
+      "email": null,
+      "domain": "kiln10.example",
+      "name": "Kiln 10",
+      "stage": "free",
+      "attributes": {
+        "company_size": 400,
+        "funding_stage": "Bootstrapped",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 2,
+        "requests_28d": 543,
+        "requests_prior_28d": 747,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_011",
+      "kind": "company",
+      "email": null,
+      "domain": "larkspur11.example",
+      "name": "Larkspur 11",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Series C",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 1,
+        "requests_28d": 542,
+        "requests_prior_28d": 463,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_012",
+      "kind": "company",
+      "email": null,
+      "domain": "marlow12.example",
+      "name": "Marlow 12",
+      "stage": "free",
+      "attributes": {
+        "company_size": 12,
+        "funding_stage": "Bootstrapped",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 2,
+        "requests_28d": 223,
+        "requests_prior_28d": 842,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_013",
+      "kind": "company",
+      "email": null,
+      "domain": "nettle13.example",
+      "name": "Nettle 13",
+      "stage": "free",
+      "attributes": {
+        "company_size": 12,
+        "funding_stage": "Bootstrapped",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 2,
+        "requests_28d": 139,
+        "requests_prior_28d": 538,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_014",
+      "kind": "company",
+      "email": null,
+      "domain": "oakhurst14.example",
+      "name": "Oakhurst 14",
+      "stage": "free",
+      "attributes": {
+        "company_size": 400,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 2,
+        "requests_28d": 322,
+        "requests_prior_28d": 499,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_015",
+      "kind": "company",
+      "email": null,
+      "domain": "pinecrest15.example",
+      "name": "Pinecrest 15",
+      "stage": "free",
+      "attributes": {
+        "company_size": 12,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 245,
+        "requests_prior_28d": 435,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_016",
+      "kind": "company",
+      "email": null,
+      "domain": "quarry16.example",
+      "name": "Quarry 16",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Series C",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 445,
+        "requests_prior_28d": 731,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_017",
+      "kind": "company",
+      "email": null,
+      "domain": "rowan17.example",
+      "name": "Rowan 17",
+      "stage": "free",
+      "attributes": {
+        "company_size": 12,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 2,
+        "requests_28d": 701,
+        "requests_prior_28d": 318,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_018",
+      "kind": "company",
+      "email": null,
+      "domain": "sable18.example",
+      "name": "Sable 18",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 2,
+        "requests_28d": 366,
+        "requests_prior_28d": 669,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_019",
+      "kind": "company",
+      "email": null,
+      "domain": "thistle19.example",
+      "name": "Thistle 19",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Bootstrapped",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 2,
+        "requests_28d": 776,
+        "requests_prior_28d": 651,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_020",
+      "kind": "company",
+      "email": null,
+      "domain": "umber20.example",
+      "name": "Umber 20",
+      "stage": "free",
+      "attributes": {
+        "company_size": 12,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 24,
+        "requests_prior_28d": 338,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_021",
+      "kind": "company",
+      "email": null,
+      "domain": "vale21.example",
+      "name": "Vale 21",
+      "stage": "free",
+      "attributes": {
+        "company_size": 900,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 117,
+        "requests_prior_28d": 508,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_022",
+      "kind": "company",
+      "email": null,
+      "domain": "willow22.example",
+      "name": "Willow 22",
+      "stage": "free",
+      "attributes": {
+        "company_size": 12,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 2,
+        "requests_28d": 97,
+        "requests_prior_28d": 893,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_023",
+      "kind": "company",
+      "email": null,
+      "domain": "yarrow23.example",
+      "name": "Yarrow 23",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 1,
+        "requests_28d": 79,
+        "requests_prior_28d": 399,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_024",
+      "kind": "company",
+      "email": null,
+      "domain": "zephyr24.example",
+      "name": "Zephyr 24",
+      "stage": "free",
+      "attributes": {
+        "company_size": 400,
+        "funding_stage": "Series C",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 527,
+        "requests_prior_28d": 663,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_025",
+      "kind": "company",
+      "email": null,
+      "domain": "alder25.example",
+      "name": "Alder 25",
+      "stage": "free",
+      "attributes": {
+        "company_size": 900,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 1,
+        "requests_28d": 13,
+        "requests_prior_28d": 341,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_026",
+      "kind": "company",
+      "email": null,
+      "domain": "birchline26.example",
+      "name": "Birchline 26",
+      "stage": "free",
+      "attributes": {
+        "company_size": 12,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 368,
+        "requests_prior_28d": 679,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_027",
+      "kind": "company",
+      "email": null,
+      "domain": "cobalt27.example",
+      "name": "Cobalt 27",
+      "stage": "free",
+      "attributes": {
+        "company_size": 900,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 1,
+        "requests_28d": 97,
+        "requests_prior_28d": 824,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_028",
+      "kind": "company",
+      "email": null,
+      "domain": "dunmore28.example",
+      "name": "Dunmore 28",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Series C",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 2,
+        "requests_28d": 644,
+        "requests_prior_28d": 714,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_029",
+      "kind": "company",
+      "email": null,
+      "domain": "elmstead29.example",
+      "name": "Elmstead 29",
+      "stage": "free",
+      "attributes": {
+        "company_size": 12,
+        "funding_stage": "Bootstrapped",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 1,
+        "requests_28d": 780,
+        "requests_prior_28d": 564,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_030",
+      "kind": "company",
+      "email": null,
+      "domain": "fernhill30.example",
+      "name": "Fernhill 30",
+      "stage": "free",
+      "attributes": {
+        "company_size": 400,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 1,
+        "active_users_28d": 2,
+        "requests_28d": 796,
+        "requests_prior_28d": 463,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    }
+  ],
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {
+        "stage": "stage",
+        "stages": "free, customer",
+        "paid_stage": "customer"
+      }
+    }
+  }
+}

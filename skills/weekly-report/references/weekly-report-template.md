@@ -19,14 +19,17 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 ## 2. Scorecard
 
 - **Purpose:** the reader sees every plan measure this week against last week and its usual range.
-- **Length:** 80 to 300 words.
+- **Length:** 80 to 400 words.
 - **Structure:** a table:
 
   | Measure | Slug | This week | Last week | Change | Usual range | Range check | Source |
   |---|---|---|---|---|---|---|---|
 
-  Followed by one line naming the Strategy artifact the measures came from.
-- **Voice notes:** a missing reading reads "not available" with the source that would supply it; units shown; no commentary in the table.
+  Followed by one line naming the Strategy artifact the measures came from, then "Readings behind the ranges", one row per measure, the two dropped readings in brackets:
+
+  | Measure | Eight weekly readings before this week, oldest first (first date to last date) | Usual range |
+  |---|---|---|
+- **Voice notes:** a missing reading is written `not available this week (<source> not connected)` in the This week cell, with `; last recorded <value> on <date>` after it when Quiver holds an older one. Last week, Change and Usual range are then `-`, and the measure has no row in "Readings behind the ranges", so the old value stands nowhere else; units shown; no commentary in the table.
 
 ## 3. AI visibility
 

@@ -94,6 +94,7 @@ Reading a competitor's homepage tells you how they want to be perceived. Using t
 - Major integration announcements
 - Enterprise sales team expansion
 - Conference keynote slots secured
+- Pricing moves that lower the entry cost (a new free tier, a price cut): a push for adoption, aimed at the developers you would otherwise win at the start
 
 ### Developer satisfaction signals (from reviews)
 - "Best thing they praise" → what you need to match or exceed
@@ -126,6 +127,7 @@ Use:
 | Major competitor outage or failure | "How [Your Product] handles [what failed]": helpful, not predatory |
 | Competitor weakness in reviews | Tutorial solving the problem they fail at |
 | Competitor price increase | Comparison page updated with new pricing math |
+| Competitor lowers its entry price | Honest comparison: what each costs at the reader's scale, from both published pricing pages |
 | Competitor launches new feature | "Our approach to [same problem]": differentiation piece |
 
 ### Product feedback from competitive analysis
@@ -176,6 +178,8 @@ Anything longer than this won't get used. Three bullets gets read.
 ---
 
 ## Honesty Rule
+
+State a competitor fact only as far as its source states it. If the source says they lack one thing, don't add a second; a source that doesn't mention something says nothing about it either way ("not in the last scan", never "they have none"); what nobody has checked is unknown, and using their product (top of this file) is how to find out.
 
 Never recommend positioning against a competitor strength as if it's their weakness. Developers will notice. They've used the product, they've read the same reviews you have, and they'll catch the gap between your positioning and reality.
 

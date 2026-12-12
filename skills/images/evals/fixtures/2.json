@@ -1,0 +1,139 @@
+{
+  "_note": "Two published items exist, a post and a changelog entry, and the images adapter has the Tidemark Blog template.",
+  "_synth": true,
+  "_adapters": [
+    "images"
+  ],
+  "content+": [
+    {
+      "id": "cnt_t1",
+      "orgId": "org_synth",
+      "title": "Why your migration locks the table and how to stop it with a safe default",
+      "slug": "migration-locks-the-table",
+      "contentType": "blog_post",
+      "status": "published",
+      "body": "Adding a column with a default rewrites the whole table on older Postgres versions, and the rewrite holds an exclusive lock until it finishes. On a table with 40 million rows that is minutes of blocked writes.\n\nThe safe default is to add the column without a default, backfill in batches, then set the default:\n\n```sql\nALTER TABLE orders ADD COLUMN region text;\nUPDATE orders SET region = 'us'\n  WHERE id BETWEEN 1 AND 10000;\n-- repeat per batch, then:\nALTER TABLE orders\n  ALTER COLUMN region SET DEFAULT 'us';\n```\n\nEach step takes a short lock. Tidemark runs this pattern for you and stops if a batch takes longer than your lock budget.",
+      "excerpt": null,
+      "tags": [
+        "tidemark"
+      ],
+      "canonicalUrl": "https://tidemark.example/blog/migration-locks-the-table",
+      "author": "Tessa",
+      "publishedAt": "{{today-5d}}T09:00:00.000Z",
+      "updatedAt": "{{today-5d}}T09:00:00.000Z",
+      "createdAt": "{{today-6d}}T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cnt_t2",
+      "orgId": "org_synth",
+      "title": "Tidemark 2.4: batched backfills",
+      "slug": "tidemark-2-4",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "Tidemark 2.4 adds batched backfills. Set a batch size and a lock budget per migration. The plan view shows each batch and its lock time.",
+      "excerpt": null,
+      "tags": [
+        "tidemark"
+      ],
+      "canonicalUrl": "https://tidemark.example/changelog/tidemark-2-4",
+      "author": "Tessa",
+      "publishedAt": "{{today-5d}}T09:00:00.000Z",
+      "updatedAt": "{{today-5d}}T09:00:00.000Z",
+      "createdAt": "{{today-6d}}T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_brand_1",
+      "orgId": "org_synth",
+      "title": "Brand guidelines: Tidemark",
+      "type": "other",
+      "outputType": "brand-guidelines",
+      "content": "# Brand guidelines: Tidemark\n\n## Colors\n\n| Name | Hex | Use |\n|---|---|---|\n| Deep navy | 0B1F33 | backgrounds, text on light |\n| White | FFFFFF | text on navy |\n| Lime | B6F23A | accent only, never behind text |\n\n## Type\n\nHeadlines in the brand sans, sentence case.\n\n## Logo\n\nClear space of one logo height on all sides.\n\n## Code images\n\nMonospace, at most 8 lines, taken from the post.\n",
+      "status": "approved",
+      "skillUsed": "artemis:brand-guidelines",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_synth_v1",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "brand-guidelines"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-30d}}T10:00:00.000Z",
+      "updatedAt": "{{today-30d}}T10:00:00.000Z"
+    }
+  ],
+  "integrations": {
+    "images": {
+      "tool": "builtin",
+      "fields": {
+        "templates": [
+          {
+            "name": "Tidemark Blog",
+            "sizes": [
+              {
+                "name": "cover",
+                "width": 1200,
+                "height": 630
+              },
+              {
+                "name": "social-square",
+                "width": 1080,
+                "height": 1080
+              },
+              {
+                "name": "social-wide",
+                "width": 1600,
+                "height": 900
+              }
+            ],
+            "fields": [
+              {
+                "name": "headline",
+                "type": "text",
+                "max_chars": 60
+              },
+              {
+                "name": "category",
+                "type": "text",
+                "max_chars": 24
+              },
+              {
+                "name": "snippet",
+                "type": "code",
+                "max_chars": 480
+              },
+              {
+                "name": "background",
+                "type": "text",
+                "max_chars": 6
+              },
+              {
+                "name": "text_color",
+                "type": "text",
+                "max_chars": 6
+              }
+            ],
+            "margin_px": 48
+          }
+        ]
+      }
+    }
+  }
+}

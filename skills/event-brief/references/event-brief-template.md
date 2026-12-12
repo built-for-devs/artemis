@@ -15,10 +15,10 @@ The skeleton every run of `event-brief` fills. Each section has four parts: **Pu
 - **Length:** 80 to 200 words.
 - **Structure:** one sentence naming the total cost of every recommended event and the budget it was compared with, then a table:
 
-  | Event | Dates | Location | Mode | Mode score | Cost | Cost per matching attendee | Owner | First deadline | Calendar flag |
-  |---|---|---|---|---|---|---|---|---|---|
+  | Event | Dates | Location | Mode | Mode score | Cost | Cost per matching attendee | Owner | First deadline | Calendar flag | Earlier report |
+  |---|---|---|---|---|---|---|---|---|---|---|
 
-  Rows for recommended events first, in order of mode score, then one line naming the skipped events and pointing to section 4.
+  The Earlier report cell quotes the verdict and cost per matching contact of an `event-roi` artifact for the event, or says "none". Rows for recommended events first, in order of mode score, then one line naming the skipped events and pointing to section 4.
 - **Voice notes:** state costs as numbers with currency; mark estimates "est." Must not use "great opportunity", "must-attend" or any adjective about the event.
 
 ## 2. Scoring

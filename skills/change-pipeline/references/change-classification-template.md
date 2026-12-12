@@ -49,10 +49,10 @@ The skeleton for an event with at least one user-facing change. An event with no
 - **Length:** 0 to 100 words.
 - **Structure:** a table:
 
-  | Change | PR | Flag | State in production config |
-  |---|---|---|---|
+  | Change | PR | Flag | State in production config | Class |
+  |---|---|---|---|---|
 
-- **Voice notes:** leave out when none.
+- **Voice notes:** Class is `internal` on every row, written out. Leave the section out when none.
 
 ## 5. Launch runs started
 

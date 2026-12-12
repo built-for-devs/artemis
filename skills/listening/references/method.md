@@ -2,7 +2,7 @@
 
 ## Qualification test
 
-A thread is reply-worthy when all four hold.
+A thread is reply-worthy when all four hold. Record all four results for each thread, kept or dropped.
 
 | Test | Pass | Fail |
 |---|---|---|
@@ -39,12 +39,12 @@ Show the factors in the table, not a combined score.
 2. Say who you are: "I work on <product>."
 3. Mention the product only when it answers what was asked; otherwise answer without it.
 4. Link only when asked or when the page is the answer.
-5. Use `proofPoints` for any claim; no invented numbers.
+5. Every statement about our product is a `proofPoints` claim, kept to what the entry says; a product fact from any other context field is cut. No invented numbers.
 6. Match the platform's length: X under 280 characters, Reddit two to five short paragraphs, LinkedIn under 120 words.
 7. Never argue with a competitor's user; correct facts, once, politely.
 8. No words from `wordsToAvoid`.
 
-Worked example. Thread: "How do you replay a failed webhook without rewriting the payload?" Draft: "You can store the raw body at receipt and replay from that. Most libraries re-serialise, which changes signatures. I work on Pagewire, which keeps the raw body for 30 days and replays it with the original signature; happy to explain how it does it either way." Link omitted because none was asked for.
+Worked example. Thread: "How do you replay a failed webhook without rewriting the payload?" Draft: "You can store the raw body at receipt and replay from that. Most libraries re-serialise, which changes signatures. I work on Pagewire, which keeps the raw body for 30 days and replays it with the original signature; happy to explain how it does it either way." The two product statements (30 days of raw bodies, replay with the original signature) are both `proofPoints` entries. Link omitted because none was asked for.
 
 ## Signals to research
 

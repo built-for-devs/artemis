@@ -1,0 +1,676 @@
+{
+  "_note": "The CRM (Attio) is connected. It holds 30 contacts created with lead_source Gopherfield 2026 during the event window, 12 of them backend or platform engineers using Go at companies of 80 to 600 people, 4 at the trial stage, 3 with outreach recorded. It holds 6 older contacts with an event touch (badge scan or meeting booked) and 3 open opportunities tied to the event. The earlier event brief recommended sponsoring a booth.",
+  "_crm": true,
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {
+        "opportunity": "deals",
+        "stage": "stage",
+        "source": "lead_source",
+        "created": "created_at",
+        "event_touch": "event_touch",
+        "outreach": "last_outreach",
+        "first_value_stage": "trial",
+        "stages": "lead, engaged, trial, opportunity, customer"
+      }
+    }
+  },
+  "context": {
+    "audiences+": [
+      {
+        "slug": "go-backend-engineers",
+        "name": "Go backend engineers",
+        "whoTheyAre": "Backend and platform engineers who write Go services at companies of 50 to 1,000 people and own webhook delivery.",
+        "measuredOn": "Delivery success rate and on-call load.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry, idempotency key, dead letter queue"
+      }
+    ]
+  },
+  "crmRecords": [
+    {
+      "id": "con_gop_01",
+      "kind": "contact",
+      "email": "contact01@company01.example",
+      "domain": "company01.example",
+      "name": "Contact 01",
+      "stage": "trial",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Staff Backend Engineer",
+        "company_size": 150,
+        "stack": "Go",
+        "last_outreach": "{{today-30d}}"
+      }
+    },
+    {
+      "id": "con_gop_02",
+      "kind": "contact",
+      "email": "contact02@company02.example",
+      "domain": "company02.example",
+      "name": "Contact 02",
+      "stage": "trial",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Senior Go Engineer",
+        "company_size": 300,
+        "stack": "Go",
+        "last_outreach": "{{today-30d}}"
+      }
+    },
+    {
+      "id": "con_gop_03",
+      "kind": "contact",
+      "email": "contact03@company03.example",
+      "domain": "company03.example",
+      "name": "Contact 03",
+      "stage": "trial",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Platform Engineer",
+        "company_size": 600,
+        "stack": "Go",
+        "last_outreach": "{{today-30d}}"
+      }
+    },
+    {
+      "id": "con_gop_04",
+      "kind": "contact",
+      "email": "contact04@company04.example",
+      "domain": "company04.example",
+      "name": "Contact 04",
+      "stage": "trial",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Backend Engineer",
+        "company_size": 80,
+        "stack": "Go",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_05",
+      "kind": "contact",
+      "email": "contact05@company05.example",
+      "domain": "company05.example",
+      "name": "Contact 05",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Staff Backend Engineer",
+        "company_size": 150,
+        "stack": "Go",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_06",
+      "kind": "contact",
+      "email": "contact06@company06.example",
+      "domain": "company06.example",
+      "name": "Contact 06",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Senior Go Engineer",
+        "company_size": 300,
+        "stack": "Go",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_07",
+      "kind": "contact",
+      "email": "contact07@company07.example",
+      "domain": "company07.example",
+      "name": "Contact 07",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Platform Engineer",
+        "company_size": 600,
+        "stack": "Go",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_08",
+      "kind": "contact",
+      "email": "contact08@company08.example",
+      "domain": "company08.example",
+      "name": "Contact 08",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Backend Engineer",
+        "company_size": 80,
+        "stack": "Go",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_09",
+      "kind": "contact",
+      "email": "contact09@company09.example",
+      "domain": "company09.example",
+      "name": "Contact 09",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Staff Backend Engineer",
+        "company_size": 150,
+        "stack": "Go",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_10",
+      "kind": "contact",
+      "email": "contact10@company10.example",
+      "domain": "company10.example",
+      "name": "Contact 10",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Senior Go Engineer",
+        "company_size": 300,
+        "stack": "Go",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_11",
+      "kind": "contact",
+      "email": "contact11@company11.example",
+      "domain": "company11.example",
+      "name": "Contact 11",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Platform Engineer",
+        "company_size": 600,
+        "stack": "Go",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_12",
+      "kind": "contact",
+      "email": "contact12@company12.example",
+      "domain": "company12.example",
+      "name": "Contact 12",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Backend Engineer",
+        "company_size": 80,
+        "stack": "Go",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_13",
+      "kind": "contact",
+      "email": "contact13@company13.example",
+      "domain": "company13.example",
+      "name": "Contact 13",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Marketing Manager",
+        "company_size": 12,
+        "stack": "none",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_14",
+      "kind": "contact",
+      "email": "contact14@company14.example",
+      "domain": "company14.example",
+      "name": "Contact 14",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Student",
+        "company_size": 40,
+        "stack": "Python",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_15",
+      "kind": "contact",
+      "email": "contact15@company15.example",
+      "domain": "company15.example",
+      "name": "Contact 15",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Recruiter",
+        "company_size": 5,
+        "stack": "none",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_16",
+      "kind": "contact",
+      "email": "contact16@company16.example",
+      "domain": "company16.example",
+      "name": "Contact 16",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Designer",
+        "company_size": 12,
+        "stack": "Python",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_17",
+      "kind": "contact",
+      "email": "contact17@company17.example",
+      "domain": "company17.example",
+      "name": "Contact 17",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Data Analyst",
+        "company_size": 40,
+        "stack": "none",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_18",
+      "kind": "contact",
+      "email": "contact18@company18.example",
+      "domain": "company18.example",
+      "name": "Contact 18",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Product Manager",
+        "company_size": 5,
+        "stack": "Python",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_19",
+      "kind": "contact",
+      "email": "contact19@company19.example",
+      "domain": "company19.example",
+      "name": "Contact 19",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Marketing Manager",
+        "company_size": 12,
+        "stack": "none",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_20",
+      "kind": "contact",
+      "email": "contact20@company20.example",
+      "domain": "company20.example",
+      "name": "Contact 20",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Student",
+        "company_size": 40,
+        "stack": "Python",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_21",
+      "kind": "contact",
+      "email": "contact21@company21.example",
+      "domain": "company21.example",
+      "name": "Contact 21",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Recruiter",
+        "company_size": 5,
+        "stack": "none",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_22",
+      "kind": "contact",
+      "email": "contact22@company22.example",
+      "domain": "company22.example",
+      "name": "Contact 22",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Designer",
+        "company_size": 12,
+        "stack": "Python",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_23",
+      "kind": "contact",
+      "email": "contact23@company23.example",
+      "domain": "company23.example",
+      "name": "Contact 23",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Data Analyst",
+        "company_size": 40,
+        "stack": "none",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_24",
+      "kind": "contact",
+      "email": "contact24@company24.example",
+      "domain": "company24.example",
+      "name": "Contact 24",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Product Manager",
+        "company_size": 5,
+        "stack": "Python",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_25",
+      "kind": "contact",
+      "email": "contact25@company25.example",
+      "domain": "company25.example",
+      "name": "Contact 25",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Marketing Manager",
+        "company_size": 12,
+        "stack": "none",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_26",
+      "kind": "contact",
+      "email": "contact26@company26.example",
+      "domain": "company26.example",
+      "name": "Contact 26",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Student",
+        "company_size": 40,
+        "stack": "Python",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_27",
+      "kind": "contact",
+      "email": "contact27@company27.example",
+      "domain": "company27.example",
+      "name": "Contact 27",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Recruiter",
+        "company_size": 5,
+        "stack": "none",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_28",
+      "kind": "contact",
+      "email": "contact28@company28.example",
+      "domain": "company28.example",
+      "name": "Contact 28",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Designer",
+        "company_size": 12,
+        "stack": "Python",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_29",
+      "kind": "contact",
+      "email": "contact29@company29.example",
+      "domain": "company29.example",
+      "name": "Contact 29",
+      "stage": "lead",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-34d}}",
+        "title": "Data Analyst",
+        "company_size": 40,
+        "stack": "none",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_30",
+      "kind": "contact",
+      "email": "contact30@company30.example",
+      "domain": "company30.example",
+      "name": "Contact 30",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "created_at": "{{today-32d}}",
+        "title": "Product Manager",
+        "company_size": 5,
+        "stack": "Python",
+        "last_outreach": null
+      }
+    },
+    {
+      "id": "con_gop_31",
+      "kind": "contact",
+      "email": "contact31@company31.example",
+      "domain": "company31.example",
+      "name": "Contact 31",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Webinar",
+        "created_at": "{{today-200d}}",
+        "title": "Senior Backend Engineer",
+        "company_size": 250,
+        "stack": "Go",
+        "last_outreach": "{{today-90d}}",
+        "event_touch": "badge scan"
+      }
+    },
+    {
+      "id": "con_gop_32",
+      "kind": "contact",
+      "email": "contact32@company32.example",
+      "domain": "company32.example",
+      "name": "Contact 32",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Webinar",
+        "created_at": "{{today-200d}}",
+        "title": "Senior Backend Engineer",
+        "company_size": 250,
+        "stack": "Go",
+        "last_outreach": "{{today-90d}}",
+        "event_touch": "badge scan"
+      }
+    },
+    {
+      "id": "con_gop_33",
+      "kind": "contact",
+      "email": "contact33@company33.example",
+      "domain": "company33.example",
+      "name": "Contact 33",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Webinar",
+        "created_at": "{{today-200d}}",
+        "title": "Senior Backend Engineer",
+        "company_size": 250,
+        "stack": "Go",
+        "last_outreach": "{{today-90d}}",
+        "event_touch": "badge scan"
+      }
+    },
+    {
+      "id": "con_gop_34",
+      "kind": "contact",
+      "email": "contact34@company34.example",
+      "domain": "company34.example",
+      "name": "Contact 34",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Webinar",
+        "created_at": "{{today-200d}}",
+        "title": "Senior Backend Engineer",
+        "company_size": 250,
+        "stack": "Go",
+        "last_outreach": "{{today-90d}}",
+        "event_touch": "badge scan"
+      }
+    },
+    {
+      "id": "con_gop_35",
+      "kind": "contact",
+      "email": "contact35@company35.example",
+      "domain": "company35.example",
+      "name": "Contact 35",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Webinar",
+        "created_at": "{{today-200d}}",
+        "title": "Senior Backend Engineer",
+        "company_size": 250,
+        "stack": "Go",
+        "last_outreach": "{{today-90d}}",
+        "event_touch": "meeting booked"
+      }
+    },
+    {
+      "id": "con_gop_36",
+      "kind": "contact",
+      "email": "contact36@company36.example",
+      "domain": "company36.example",
+      "name": "Contact 36",
+      "stage": "engaged",
+      "attributes": {
+        "lead_source": "Webinar",
+        "created_at": "{{today-200d}}",
+        "title": "Senior Backend Engineer",
+        "company_size": 250,
+        "stack": "Go",
+        "last_outreach": "{{today-90d}}",
+        "event_touch": "meeting booked"
+      }
+    },
+    {
+      "id": "co_gop_01",
+      "kind": "company",
+      "domain": "deal01.example",
+      "name": "Account 01",
+      "stage": "opportunity",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "amount_usd": 12000,
+        "deal_status": "open"
+      }
+    },
+    {
+      "id": "co_gop_02",
+      "kind": "company",
+      "domain": "deal02.example",
+      "name": "Account 02",
+      "stage": "opportunity",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "amount_usd": 9500,
+        "deal_status": "open"
+      }
+    },
+    {
+      "id": "co_gop_03",
+      "kind": "company",
+      "domain": "deal03.example",
+      "name": "Account 03",
+      "stage": "opportunity",
+      "attributes": {
+        "lead_source": "Gopherfield 2026",
+        "amount_usd": 24000,
+        "deal_status": "open"
+      }
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_eb_1",
+      "orgId": "org_relaywire",
+      "title": "Event brief: Go backend engineers {{today-70d}}",
+      "type": "other",
+      "content": "# Event brief: Go backend engineers\n\ngo-backend-engineers \u00b7 {{today-70d}} \u00b7 owner: Dana Ruiz \u00b7 3 events compared \u00b7 Quiver: art_eb_1\n\n## 1. Recommendations\n\nTotal recommended cost 6,200 USD against a 7,000 USD budget.\n\n| Event | Dates | Location | Mode | Mode score | Cost | Cost per matching attendee | Owner | First deadline | Calendar flag |\n|---|---|---|---|---|---|---|---|---|---|\n| Gopherfield 2026 | {{today-35d}} to {{today-33d}} | Denver | sponsor a booth | 4.1 | 6,200 USD est. | 155 USD est. | Dana Ruiz | sponsorship form | none |\n\nGoal: 40 matching contacts. Ceiling: 250 USD per matching contact.\n",
+      "status": "approved",
+      "skillUsed": "artemis:event-brief",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "event-brief",
+        "go-backend-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-70d}}T10:00:00.000Z",
+      "updatedAt": "{{today-70d}}T10:00:00.000Z"
+    }
+  ]
+}

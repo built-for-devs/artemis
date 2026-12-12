@@ -70,7 +70,7 @@ The skeleton every run of `community-health` fills. Each section has four parts:
 
 - **Purpose:** the person posting each reply copies it.
 - **Length:** under 90 words per draft; one per unanswered thread.
-- **Structure:** a heading per thread with the link, the draft, the link the draft uses and its source (content record or supplied URL), and the task created if an engineer is needed.
+- **Structure:** a heading per thread with the thread link, the link the draft uses and its source (content record or supplied URL), the draft with that link in its text, and the task created if an engineer is needed.
 - **Voice notes:** brand voice, one link, no promise of a fix or a date, no capability absent from context.
 
 ## 7. Routed

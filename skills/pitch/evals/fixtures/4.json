@@ -1,0 +1,28 @@
+{
+  "_note": "The base Relaywire workspace plus an earlier pitch narrative for Ashgrove Capital whose gross margin and market size are missing.",
+  "artifacts+": [
+    {
+      "id": "art_pitch_1",
+      "orgId": "org_relaywire",
+      "title": "Pitch: Ashgrove Capital {{today-14d}}",
+      "type": "pitch_deck",
+      "content": "# Pitch: Relaywire for Ashgrove Capital\n\nInvestor \u00b7 a 30-minute call about a seed round \u00b7 {{today-14d}} \u00b7 owner: Dana Ruiz \u00b7 Quiver: art_pitch_1\n\n## 5. Traction and fundraising metrics\n\n| Group | Metric | Value | Period | Source | Status |\n|---|---|---|---|---|---|\n| growth | sign-ups | 121 | November | analytics | measured |\n| unit economics | gross margin | none | | | missing |\n\n## 7. Market and business model\n\n| Item | Figure | How derived | Source | Status |\n|---|---|---|---|---|\n| market size | none | | | needs source |\n| gross margin | none | | | missing |\n\n## 10. The ask\n\n| Round | Amount | Use of funds | What it produces |\n|---|---|---|---|\n| seed | 2.5 million USD | as given | as given |\n\n## Open decisions\n\n1. Approve this pitch narrative for Ashgrove Capital as drafted? Recommend yes.\n2. Gross margin and market size are missing; Dana Ruiz holds them.\n",
+      "status": "draft",
+      "skillUsed": "artemis:pitch",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "pitch",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-14d}}T10:00:00.000Z",
+      "updatedAt": "{{today-14d}}T10:00:00.000Z"
+    }
+  ]
+}

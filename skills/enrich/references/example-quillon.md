@@ -18,33 +18,53 @@ Audience: security-minded-backend-engineers · 2026-11-27 · Score 26/30 · Quiv
 | After cleaning | 5 (1 role mailbox on a free-mail domain, no person and no company) |
 | Resolved to a company | 4 |
 | Resolved to a person | 3 |
-| Not found | 2 persons (sg_1044, sg_1046) |
-| Sources used | Company sites, public GitHub |
+| Not found | 2 persons (sg_1044, one unverified candidate; sg_1046) |
+| Sources used | Dev Trace free layers (Gravatar, GitHub), company sites, public GitHub |
 | Paid calls made and cap | 0 calls; no cap set; Treg not connected |
 
 ## 2. Profiles
 
 | Contact id | Company | What it does | Engineering size | Role | Seniority | Stack | Country | Fit | Confidence |
 |---|---|---|---|---|---|---|---|---|---|
-| sg_1042 | Northfield Freight Systems | Logistics software for carriers | Not found | Staff platform engineer | Individual contributor | Go, Terraform | Not found | Strong | Confirmed (role), single source (stack) |
-| sg_1043 | Apiary Health | Appointment software for clinics | 20 to 50 engineers, from careers page | Engineering manager | Manager | Not found | Not found | Partial | Single source |
+| sg_1042 | Northfield Freight Systems | Logistics software for carriers | Not found | Staff platform engineer | *Individual contributor (inferred from title)* | Go, Terraform | Not found | Strong | Confirmed (role), single source (company), inferred (seniority, stack) |
+| sg_1043 | Apiary Health | Appointment software for clinics | 20 to 50 engineers, from careers page | Engineering manager | *Manager (inferred from title)* | Not found | Not found | Partial | Single source (company, role), inferred (size, seniority) |
 | sg_1044 | Lumen & Pike | Design agency | Not found | Not found | Not found | Not found | Not found | Weak | Single source |
-| sg_1045 | Bellwether Data | Analytics warehouse | 200 to 500 engineers, from engineering blog | Senior backend engineer | Individual contributor | Python, Rust | Not found | Strong | Confirmed (role), single source (stack) |
+| sg_1045 | Bellwether Data | Analytics warehouse | 200 to 500 engineers, from engineering blog | Senior backend engineer | *Individual contributor (inferred from title)* | Python, Rust | Not found | Strong | Confirmed (role), single source (company), inferred (seniority, stack) |
 | sg_1046 | Not found (role mailbox) | Not found | Not found | Not found | Not found | Not found | Not found | Unknown | None |
 
 ## 3. Sources and footprint
 
-| Contact id | Fields | Value | Source URL | Read on | Confidence |
+| Contact id | Field | Value | Source URL | Read on | Confidence |
 |---|---|---|---|---|---|
-| sg_1042 | Company, what it does | Northfield Freight Systems, logistics software for carriers | https://northfield-freight.example/about | 2026-11-27 | Single source |
+| sg_1042 | Company | Northfield Freight Systems | https://northfield-freight.example/about | 2026-11-27 | Single source |
+| sg_1042 | What it does | Logistics software for carriers | https://northfield-freight.example/about | 2026-11-27 | Single source |
 | sg_1042 | Role | Staff platform engineer | https://northfield-freight.example/team | 2026-11-27 | Confirmed (team page, public GitHub bio) |
-| sg_1042 | Stack | Go, Terraform | https://github.example/lioba-okonkwo | 2026-11-27 | Single source; inferred from 7 of 9 public repositories |
-| sg_1043 | Company, what it does, engineering size | Apiary Health, appointment software for clinics, 20 to 50 engineers | https://apiary-health.example/careers | 2026-11-27 | Single source; size inferred from open roles listed |
+| sg_1042 | Seniority | Individual contributor | https://northfield-freight.example/team | 2026-11-27 | Inferred from the title "Staff platform engineer" |
+| sg_1042 | Stack | Go, Terraform | https://github.example/lioba-okonkwo | 2026-11-27 | Inferred from 7 of 9 public repositories |
+| sg_1043 | Company | Apiary Health | https://apiary-health.example/careers | 2026-11-27 | Single source |
+| sg_1043 | What it does | Appointment software for clinics | https://apiary-health.example/careers | 2026-11-27 | Single source |
+| sg_1043 | Engineering size | 20 to 50 engineers | https://apiary-health.example/careers | 2026-11-27 | Inferred from open roles listed |
 | sg_1043 | Role | Engineering manager | https://apiary-health.example/team | 2026-11-27 | Single source |
-| sg_1044 | Company, what it does | Lumen & Pike, design agency | https://lumenpike.example | 2026-11-27 | Single source |
-| sg_1045 | Company, what it does, engineering size | Bellwether Data, analytics warehouse, 200 to 500 engineers | https://bellwether-data.example/engineering | 2026-11-27 | Single source |
+| sg_1043 | Seniority | Manager | https://apiary-health.example/team | 2026-11-27 | Inferred from the title "Engineering manager" |
+| sg_1044 | Company | Lumen & Pike | https://lumenpike.example/about | 2026-11-27 | Single source |
+| sg_1044 | What it does | Design agency | https://lumenpike.example/about | 2026-11-27 | Single source |
+| sg_1045 | Company | Bellwether Data | https://bellwether-data.example/engineering | 2026-11-27 | Single source |
+| sg_1045 | What it does | Analytics warehouse | https://bellwether-data.example/engineering | 2026-11-27 | Single source |
+| sg_1045 | Engineering size | 200 to 500 engineers | https://bellwether-data.example/engineering | 2026-11-27 | Single source |
 | sg_1045 | Role | Senior backend engineer | https://bellwether-data.example/about | 2026-11-27 | Confirmed (team page, speaker page) |
-| sg_1045 | Stack | Python, Rust | https://github.example/ines-varga | 2026-11-27 | Single source; inferred from 5 of 6 public repositories |
+| sg_1045 | Seniority | Individual contributor | https://bellwether-data.example/about | 2026-11-27 | Inferred from the title "Senior backend engineer" |
+| sg_1045 | Stack | Python, Rust | https://github.example/ines-varga | 2026-11-27 | Inferred from 5 of 6 public repositories |
+
+Candidate matches, unverified:
+
+| Contact id | Candidate field | Value | Source | Read on | Confidence |
+|---|---|---|---|---|---|
+| sg_1044 | Profile | https://github.example/jo-pike | GitHub | 2026-11-27 | Single source, candidate |
+| sg_1044 | Name | Returned, not kept | GitHub, https://github.example/jo-pike | 2026-11-27 | Single source, candidate |
+| sg_1044 | Country | Norway | GitHub, https://github.example/jo-pike | 2026-11-27 | Single source (sources disagree), candidate |
+| sg_1044 | Country | Denmark | Gravatar, no URL returned | 2026-11-27 | Single source (sources disagree), candidate |
+
+Public footprint:
 
 | Contact id | Item | URL | Why it matters to the audience |
 |---|---|---|---|
@@ -65,7 +85,7 @@ Audience: security-minded-backend-engineers · 2026-11-27 · Score 26/30 · Quiv
 
 | Contact id | Field | Why empty | What would fill it |
 |---|---|---|---|
-| sg_1044 | Role | No public team page; no public GitHub profile for the address | The signup form asking for a role |
+| sg_1044 | Role | No public team page; the only profile match is an unverified candidate, see section 3 | The signup form asking for a role |
 | sg_1042 | Engineering size | Company does not publish it | Treg company data |
 | sg_1043 | Stack | No public repositories | The signup form asking for a stack |
 | sg_1046 | Company | Role mailbox on a free-mail domain | The person replying |

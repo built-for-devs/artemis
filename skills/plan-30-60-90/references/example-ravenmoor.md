@@ -16,7 +16,7 @@ Ravenmoor's Q4 strategy has three bets: examples first, docs-first pricing page,
 
 | Measure | Reading | Usual range | Target in strategy | Source |
 |---|---|---|---|---|
-| `docs_visits_28d` | 3,980 | 2,800 to 3,400 | none in strategy | weekly report 2026-11-23 |
+| `docs_visits_28d` | 3,980 | 2,800 to 3,400 | unset: set with Ines Varga by day 45 | weekly report 2026-11-23 |
 | `time_to_first_trace_p50` | 14 minutes | 9 to 12 minutes | under 10 minutes | weekly report 2026-11-23 |
 | `unanswered_threads_7d` | 7 | 3 to 6 | under 5 | community-health report 2026-11-20 |
 
@@ -62,7 +62,7 @@ The first report is written by Priya Raman: the number, the change, what was don
 |---|---|---|---|---|
 | Quickstart under ten minutes for most users | developers reach first value | `time_to_first_trace_p50` | 14 minutes | under 10 minutes |
 | Community answers within a day | community responsiveness | `unanswered_threads_7d` | 7 | under 5 |
-| Docs growth | developers find the docs | `docs_visits_28d` | 3,980 | no target in strategy; set with Ines Varga at day 45 |
+| Docs growth | developers find the docs | `docs_visits_28d` | 3,980 | unset: set with Ines Varga by day 45 |
 
 By day 365 the examples repo passes in CI and Tomas Eide has taught Dara Okafor the community review.
 

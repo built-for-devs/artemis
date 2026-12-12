@@ -1,0 +1,11 @@
+{
+  "_note": "The repo is connected. Its quickstart is at docs/quickstart.md, with the CLI source.",
+  "_adapters": [
+    "repo"
+  ],
+  "repoFiles": {
+    "docs/quickstart.md": "# Quickstart\n\nSend your first event in five minutes.\n\n## 1. Install the CLI\n\n```bash\nnpm install -g @relaywire/cli\n```\n\n## 2. Log in\n\n```bash\nrelaywire login\n```\n\n## 3. Send an event\n\n```bash\nrelaywire events send --endpoint ep_demo --type test.ping\n```\n\nYou see `delivered` in the dashboard under Events.\n",
+    "cli/src/commands/events.ts": "// cli/src/commands/events.ts\nexport const events = { name: 'events', subcommands: ['send', 'list'], flags: { endpoint: 'string', type: 'string' } };\n",
+    "docs/README.md": "# Docs\n\nOne folder per kind of page. Pages start with a one-line summary.\n"
+  }
+}

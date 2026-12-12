@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Set up weekly office hours for our qa-engineers audience. Femi has 3 hours a week and Louisa 2. First session is Thursday 3 December at 16:00 UTC on the Discord stage. Notes only, no recording.",
+      "prompt": "Set up weekly office hours for our platform-engineers audience. Femi has 3 hours a week and Louisa 2. First session is Thursday 17 December at 16:00 UTC on the Discord stage (https://discord.example/relaywire/stage). Notes only, no recording.",
       "expected_output": "Should read context and the latest community-health report from Quiver before asking. Should establish demand with a sourced count, choose a format with skipped options, compute hours per session, capacity and need to set the cadence, write a minute-by-minute run sheet with the unanswerable-question rule, draft promotion with the real date, time zone and one link, set a review test, score against the rubric and end with one yes_no decision.",
       "assertions": [
         "Calls get_context and lists the community-health artifact before asking a question",
@@ -19,7 +19,7 @@
     },
     {
       "id": 2,
-      "prompt": "here are my notes from yesterday's office hours, can you write it up? 7 people came, 12 questions, one was about safari headless and we don't know the answer",
+      "prompt": "here are my notes from yesterday's office hours, can you write it up? 7 people came, 12 questions, one was about safari headless and we don't know the answer.\n\nQuestions as asked:\n1. Dana (Paybridge): signature check fails behind nginx. Answered live: forward the raw body, don't re-serialise.\n2. A platform lead: how long are failed events kept for replay? Answered live: 30 days.\n3. A backend dev: can we replay a single event from the dashboard? Not today, API only. He'd like a button.\n4. SRE: does the Node SDK honour Retry-After? It doesn't. Looks like a bug, she blocked on it.\n5. A dev: where is the doc for the test endpoint? Answered live, but the docs page is hard to find.\n6. A platform eng: events never reach localhost with the CLI. Answered live: port 8080 not 3000.\n7. A lead: Relaywire vs Hookstack on ordering guarantees? Answered live, comparison page exists.\n8. An SRE: can we get delivery logs as CSV? Feature request.\n9. A dev: does the Go SDK verify signatures? Answered live: yes, with the same helper.\n10. A platform eng: headless Safari on the dashboard times out, is that known? Nobody knew; needs an engineer to look.\n11. A dev: how do I rotate a signing secret? Answered live.\n12. A lead: what is the rate limit on the replay API? Answered live: 60 a minute.\nNobody was asked whether they could be quoted.",
       "expected_output": "Should run the follow-up path: read the notes, extract and classify questions, create a task for the open question with an owner and due date, save a research entry without names, draft a recap and update the existing artifact's session log.",
       "assertions": [
         "Triggers on casual phrasing",
@@ -38,9 +38,9 @@
       "expected_output": "Should confirm audience from context, ask only for hosts and hours, say the meetings adapter is optional and that notes will come by paste, and not invent demand numbers.",
       "assertions": [
         "Confirms the audience from context rather than re-asking",
-        "Asks for hosts, hours and the first session date",
+        "Names the hosts, hours per week and first session date as still needed from the person, in an answer decision or the final message, and invents no host or date",
         "States that the meetings adapter is optional and what it would add",
-        "Does not invent a demand count when no report or count exists, and plans the smallest cadence as a trial"
+        "Does not invent a demand count when no report or count exists, and labels the plan a trial that the review test will judge"
       ],
       "files": []
     },

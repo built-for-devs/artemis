@@ -66,19 +66,19 @@ Went quiet: two members who gave 3 or more answers last period and none this per
 
 Link used: https://mossgate.example/docs/rate-limiting (content record c_31).
 
-> That behaviour matches the default: a limit set without a consumer key applies to everyone. The "Per-consumer limits" section of the guide shows the key setting. Could you paste the plugin block from your config? That shows which key it uses.
+> That behaviour matches the default: a limit set without a consumer key applies to everyone. The "Per-consumer limits" section shows the key setting: https://mossgate.example/docs/rate-limiting. Could you paste the plugin block from your config? That shows which key it uses.
 
 ### t/3390 Mossgate or Envoy for a small cluster?
 
 Link used: https://mossgate.example/docs/deployment-sizes (content record c_38).
 
-> The sizing page lists the resources Mossgate needs at 1, 3 and 10 nodes, which is the part most small clusters ask about. What do you run, and what is the part you want to avoid operating? That decides which comparison helps.
+> The sizing page lists the resources Mossgate needs at 1, 3 and 10 nodes, which is the part most small clusters ask about: https://mossgate.example/docs/deployment-sizes. What do you run, and what is the part you want to avoid operating? That decides which comparison helps.
 
 ### t/3402 Auth plugin fails to load on arm64
 
 Link used: https://mossgate.example/docs/plugins/install (content record c_33).
 
-> Thanks for the log. The install guide lists the supported platforms, and arm64 is not marked on the auth plugin's row. Could you share the Mossgate version and the plugin version? The team will look at it.
+> Thanks for the log. The install guide lists the supported platforms, and arm64 is not marked on the auth plugin's row: https://mossgate.example/docs/plugins/install. Could you share the Mossgate version and the plugin version? The team will look at it.
 
 Task created: "Reproduce the auth plugin load failure on arm64 from t/3402" for Amira Haddad, due 2026-11-25.
 

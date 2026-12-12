@@ -15,10 +15,10 @@ The skeleton every run of `audiences` fills. Each section has four parts: **Purp
 - **Length:** 60 to 150 words.
 - **Structure:** one paragraph stating the job and the reason, then a table:
 
-  | Field | Current | Proposed | Grade |
-  |---|---|---|---|
+  | Field | Current | Proposed | Evidence | Grade |
+  |---|---|---|---|---|
 
-  Only fields that change. For a new audience, the Current column reads `none`.
+  One row for each field that changes, and no row for a field that stays. Evidence names the research entry ids. For a new audience, the Current column reads `none`.
 - **Voice notes:** state whether a split or merge changes other audiences' entries. No claim here that the sections below do not support.
 
 ## 2. Evidence base
@@ -105,9 +105,9 @@ The skeleton every run of `audiences` fills. Each section has four parts: **Purp
 ## 9. Proposed context block
 
 - **Purpose:** shows exactly what will be proposed after the decision is answered yes.
-- **Length:** 80 to 300 words including the block.
-- **Structure:** a JSON code block with the audience entry (`slug`, `name`, `who`, `measuredOn`, `fears`, `words`), then one line saying whether the proposal targets `audiences` (complete map) or `icpDefinition`, and a list of entries unchanged.
-- **Voice notes:** the JSON parses as written. Key names match the existing entries in context. Only grade A and B statements appear, with grade B marked in the text as single source.
+- **Length:** as long as the map; every entry is written out.
+- **Structure:** a JSON code block with the complete `audiences` map: the new or revised entry, then every other entry copied unchanged from context and written out in full (never named in a sentence instead), with the key names those entries use (`slug`, `name`, `whoTheyAre`, `measuredOn`, `fears`, `words` in most workspaces). Then one line saying whether the proposal targets `audiences` (complete map) or `icpDefinition`, a list of entries unchanged, and the line "Already in context, unchanged: <values>." for what the revised entry keeps.
+- **Voice notes:** the JSON parses as written. Key names match the existing entries in context. Added and changed values are grade A or B only, with grade B marked in the text as single source.
 
 ## Open decisions
 

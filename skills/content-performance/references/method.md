@@ -3,9 +3,9 @@
 ## Attribution rules
 
 - A view belongs to a channel only through a UTM string on the distribution URL. `utm_source` is the channel, `utm_campaign` is the content slug, `utm_medium` is the format (post, thread, newsletter, doc).
-- Organic search is attributed to the piece's own URL with no UTM; report it as channel `search`, from the `search-console` figures if the workspace has that adapter, else from the analytics tool's referrer breakdown.
-- Direct and unknown traffic is shown as `direct/unknown` and never assigned to a channel.
-- A goal event counts for a piece when the visitor's session landed on the piece or carried its UTM campaign. Report the count of events, not a conversion claim, when the session count under 100.
+- Organic search is reported as channel `search` only from the `search-console` adapter's figures, with that source named. Without that adapter, search-referred sessions with no UTM stay in `direct/unknown`, and the gaps name `search-console` as the fill. A referrer is never enough to credit a channel.
+- Direct and unknown traffic, meaning every session with no UTM string, is shown as `direct/unknown` and never assigned to a channel, including one named for the site or blog.
+- A goal event counts for a piece when the visitor's session landed on the piece or carried its UTM campaign. Report the count of events, not a conversion claim, when the session count is under 100.
 
 ## Same-type baseline
 

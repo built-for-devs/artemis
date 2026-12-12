@@ -84,16 +84,44 @@ Nine research entries and eleven quotes, from eight people. Two entries (R-24, R
 
 ```json
 {
-  "slug": "platform-security",
-  "name": "Platform security engineers",
-  "who": "Security engineers and platform engineers with a security mandate, mid to staff level, at companies of 200 to 2,000 employees with a platform team of 6 to 15 running Kubernetes and an external secrets store.",
-  "measuredOn": "Audit findings closed on time and the count of credentials older than policy.",
-  "fears": "A rotation job that breaks a production deploy and lands the blame on them.",
-  "words": ["blast radius", "audit evidence", "rotation script that nobody owns"]
+  "platform-security": {
+    "slug": "platform-security",
+    "name": "Platform security engineers",
+    "whoTheyAre": "Security engineers and platform engineers with a security mandate, mid to staff level, at companies of 200 to 2,000 employees with a platform team of 6 to 15 running Kubernetes and an external secrets store.",
+    "measuredOn": "Audit findings closed on time and the count of credentials older than policy.",
+    "fears": "A rotation job that breaks a production deploy and lands the blame on them.",
+    "words": [
+      "blast radius",
+      "audit evidence",
+      "rotation script that nobody owns"
+    ]
+  },
+  "platform-engineers": {
+    "slug": "platform-engineers",
+    "name": "Platform engineers",
+    "whoTheyAre": "Platform engineers who run shared Kubernetes clusters for product teams.",
+    "measuredOn": "Uptime and deploy frequency.",
+    "fears": "Being paged for a job nobody on the team owns.",
+    "words": [
+      "toil",
+      "on-call"
+    ]
+  },
+  "devrel-leads": {
+    "slug": "devrel-leads",
+    "name": "DevRel leads",
+    "whoTheyAre": "Developer relations leads at infrastructure companies.",
+    "measuredOn": "Sign-ups from docs and talks.",
+    "fears": "A demo that fails on stage.",
+    "words": [
+      "time to first value",
+      "sample repo"
+    ]
+  }
 }
 ```
 
-The proposal targets `audiences` with the complete map: the new `platform-security` entry, the revised `platform-engineers` entry (fields above) and the `devrel-leads` entry, copied unchanged.
+The proposal targets `audiences` with the complete map: the new `platform-security` entry, the revised `platform-engineers` entry (two fields changed, see section 1) and the `devrel-leads` entry, copied unchanged. Already in context, unchanged: `platform-engineers` who they are, fears, "toil" and "on-call".
 
 ## Open decisions
 

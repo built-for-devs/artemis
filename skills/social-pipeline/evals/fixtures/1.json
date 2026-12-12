@@ -1,0 +1,181 @@
+{
+  "_note": "Context has a ci-owners audience. The calendar for the week of 2026-12-07 holds a blog post, a changelog entry and a social slot.",
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who own the outbound webhook system at a Series A to C SaaS company.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      },
+      {
+        "slug": "engineering-leaders",
+        "name": "Engineering leaders",
+        "whoTheyAre": "VPs and directors of engineering deciding build versus buy for integrations.",
+        "measuredOn": "Delivery dates, headcount spent on infrastructure, customer escalations.",
+        "fears": "A platform team stuck maintaining plumbing instead of shipping.",
+        "words": "build versus buy, undifferentiated work, escalation"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Tech leads of backend teams at 50 to 500 person SaaS companies who add webhooks to their own API.",
+        "measuredOn": "Latency and error budgets, sprint throughput, pages per week.",
+        "fears": "Shipping a webhook feature that becomes the team's on-call burden.",
+        "words": "p99, error budget, at-least-once, fan-out"
+      },
+      {
+        "slug": "developer-advocates",
+        "name": "Developer advocates",
+        "whoTheyAre": "DevRel people at API companies who own the integration docs and sample apps that use webhooks.",
+        "measuredOn": "Time to first successful webhook, docs satisfaction, integrations built by partners.",
+        "fears": "A sample app that breaks in front of a partner because events arrive out of order.",
+        "words": "time to first event, sample app, local tunnel, signature verification"
+      },
+      {
+        "slug": "api-product-teams",
+        "name": "API product teams",
+        "whoTheyAre": "Product managers and engineers who run a public API and want to add event subscriptions for customers.",
+        "measuredOn": "API adoption, support tickets per integration, enterprise deals that ask for webhooks.",
+        "fears": "Enterprise customers asking for delivery logs the team cannot produce.",
+        "words": "event subscriptions, delivery logs, customer-facing retries, portal"
+      },
+      {
+        "slug": "ci-owners",
+        "name": "CI owners",
+        "whoTheyAre": "Engineers who own the CI system that Git host webhooks trigger, at a team of 20 to 200 engineers.",
+        "measuredOn": "Build success rate, queue time, jobs that ran twice.",
+        "fears": "A push that never triggers a build and nobody notices until release day.",
+        "words": "missed trigger, duplicate run, flaky delivery, rerun"
+      }
+    ]
+  },
+  "content+": [
+    {
+      "id": "cnt_ci1",
+      "orgId": "org_relaywire",
+      "title": "Why CI webhook triggers drop events and how to see it",
+      "slug": "cnt-ci1",
+      "contentType": "blog_post",
+      "status": "draft",
+      "body": "Slot brief. Audience: ci-owners. Topic: how a missed push webhook leaves a commit with no build, and how to find the gap from delivery logs. Evidence to use: r_1.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "ci-owners",
+        "calendar-slot"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "2026-12-08T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z",
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [
+        {
+          "id": "dist_cnt_ci1",
+          "contentPieceId": "cnt_ci1",
+          "channel": "website",
+          "url": "https://relaywire.dev/blog/ci-webhook-triggers",
+          "publishedAt": "2026-12-08T09:00:00.000Z",
+          "status": "draft",
+          "notes": null,
+          "createdAt": "2026-12-08T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cnt_ci2",
+      "orgId": "org_relaywire",
+      "title": "Delivery log filter by event type",
+      "slug": "cnt-ci2",
+      "contentType": "changelog",
+      "status": "published",
+      "body": "Filter the delivery log by event type and endpoint. Shipped 2026-12-03.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "ci-owners"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "2026-12-03T09:00:00.000Z",
+      "updatedAt": "2026-12-03T09:00:00.000Z",
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [
+        {
+          "id": "dist_cnt_ci2",
+          "contentPieceId": "cnt_ci2",
+          "channel": "website",
+          "url": "https://relaywire.dev/changelog/delivery-log-filter",
+          "publishedAt": "2026-12-03T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-12-03T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cnt_ci3",
+      "orgId": "org_relaywire",
+      "title": "Social slot: retry storms after a CI outage",
+      "slug": "cnt-ci3",
+      "contentType": "social_thread",
+      "status": "draft",
+      "body": "Slot brief. Audience: ci-owners. Angle: backoff alone does not stop a retry storm; it also needs jitter and per-endpoint limits. Evidence to use: cnt_2.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "ci-owners",
+        "calendar-slot",
+        "social"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "2026-12-10T14:00:00.000Z",
+      "updatedAt": "2026-12-10T14:00:00.000Z",
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    }
+  ]
+}

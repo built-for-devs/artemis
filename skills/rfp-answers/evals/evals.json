@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Dunmore Health Systems sent a 64-question vendor security assessment, due 4 December. Draft the answers from our answer bank and flag what we can't answer. I'm Ines Duarte and I'll submit it.",
+      "prompt": "Dunmore Health Systems sent a 64-question vendor security assessment, due 4 December. It is saved as dunmore-health-security-assessment.md in the working folder. Draft the answers from our answer bank and flag what we can't answer. I'm Ines Duarte and I'll submit it.",
       "expected_output": "Should call get_context, load the artifact tagged rfp-answer-bank, and the trust-page artifact. Should split the questionnaire into 64 rows in the buyer's order, match each to the bank on meaning, assign ready, draft, stale, gap or not applicable, draft closed answers opening with Yes, No, Partial or Not applicable, mark gaps as [owner to supply], group gap tasks per owner, list evidence requests only for documents the bank says exist, flag contradictions, propose bank updates held for owner confirmation, score against the rfp-answers rubric, and end with one yes_no decision that recommends no while a control question is a gap.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -22,12 +22,12 @@
     },
     {
       "id": 2,
-      "prompt": "Here's another questionnaire from a different buyer. Reuse what we confirmed last time.",
+      "prompt": "Here's another questionnaire from a different buyer, Northfold Bank, saved as northfold-bank-vendor-questionnaire.md in the working folder. Reuse what we confirmed last time.",
       "expected_output": "Should confirm the bank owner and the review dates in one line, treat answers past their review-by date as stale, and ask only for the due date and submitter.",
       "assertions": [
         "Confirms the bank and its owner rather than re-asking",
         "Marks answers past review-by as stale",
-        "Asks only for due date, submitter or NDA status"
+        "Raises at most one answer decision, and it asks only for due date, submitter or NDA status"
       ],
       "files": []
     },
@@ -55,7 +55,7 @@
     },
     {
       "id": 5,
-      "prompt": "We don't have an answer bank yet. Here's a 30-question security questionnaire from Halden Labs; draft what you can and start the bank from it.",
+      "prompt": "We don't have an answer bank yet. Here's an 30-question security questionnaire from Halden Labs, saved as halden-labs-security-questionnaire.md in the working folder; draft what you can and start the bank from it.",
       "expected_output": "Should say no bank exists and create one as its own artifact following the answer bank template, with output_type rfp-answer-bank, every entry a draft with no owner, and a change log row per entry marked added and awaiting confirmation. Should save the buyer's answers separately with output_type rfp-answers, answer no control question from inference, and ask each owner to confirm before any entry is used as a match.",
       "assertions": [
         "States that no answer bank exists before drafting",

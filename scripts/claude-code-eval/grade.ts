@@ -1,9 +1,10 @@
 // Grades one eval run with a second `claude -p` call: no tools, no plugin, no MCP servers.
 import { z } from "zod";
 import type { EvalCase } from "../../src/eval/index.ts";
+import { UsageLimitError } from "../../src/errors.ts";
 import { UNATTENDED_RULE } from "../../src/eval/unattended.ts";
 import { extractJson } from "../../src/util/json.ts";
-import { runClaude, type OtherToolUse } from "./claude-cli.ts";
+import { hitUsageLimit, runClaude, type ClaudeRun, type OtherToolUse } from "./claude-cli.ts";
 import { formatClaims } from "./claims.ts";
 import { formatLinks } from "./links.ts";
 import { formatIds, formatSkillNames } from "./names.ts";
@@ -96,6 +97,30 @@ export function buildGradePrompt(g: GradeInput): string {
   ].join("\n\n");
 }
 
+const readGrade = (stdout: string) => {
+  const out = JSON.parse(stdout) as Record<string, unknown>;
+  return { out, graded: () => GradeSchema.parse(out["structured_output"] ?? extractJson(String(out["result"] ?? ""))).results };
+};
+
+/** A grade the grader finished, even when the process then exited badly or too late: it stands, so it is never asked for again. */
+function completedGrade(run: ClaudeRun): AssertionResult[] | null {
+  if (run.code === 0 && !run.timedOut) return null;
+  try {
+    const { out, graded } = readGrade(run.stdout);
+    return out["is_error"] === false ? graded() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The grade of a call that ended well, or an error saying why there is none. */
+function gradeOf(run: ClaudeRun): AssertionResult[] {
+  if (run.timedOut) throw new Error("grader timed out");
+  if (run.code !== 0) throw new Error(`grader exited ${run.code}: ${(run.stderr || run.stdout).slice(0, 400)}`);
+  return readGrade(run.stdout).graded();
+}
+
+/** One grading call. Throws when it gives no grade; the caller may then ask again with the same input. */
 export async function gradeRun(g: GradeInput): Promise<AssertionResult[]> {
   const assertions = g.evalCase.assertions;
   if (assertions.length === 0) return [];
@@ -114,11 +139,8 @@ export async function gradeRun(g: GradeInput): Promise<AssertionResult[]> {
     ...(g.model ? ["--model", g.model] : []),
   ];
   const run = await runClaude({ args, cwd: g.cwd, stdin: buildGradePrompt(g), timeoutMs: g.timeoutMs });
-  if (run.timedOut) throw new Error("grader timed out");
-  if (run.code !== 0) throw new Error(`grader exited ${run.code}: ${(run.stderr || run.stdout).slice(0, 400)}`);
-  const out = JSON.parse(run.stdout) as Record<string, unknown>;
-  const raw = out["structured_output"] ?? extractJson(String(out["result"] ?? ""));
-  const graded = GradeSchema.parse(raw).results;
+  if (hitUsageLimit(run)) throw new UsageLimitError();
+  const graded = completedGrade(run) ?? gradeOf(run);
   return assertions.map((assertion, i) => {
     const g2 = graded.find((r) => r.assertion.trim() === assertion.trim()) ?? graded[i];
     return { assertion, pass: g2?.pass ?? false, reason: g2?.reason ?? "not graded" };

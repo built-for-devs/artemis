@@ -33,12 +33,12 @@
     {
       "id": 3,
       "prompt": "we need a doc so everyone writes the same way, we keep getting different tones from different people",
-      "expected_output": "Should trigger on casual phrasing. Should read context and published content from Quiver, run in build mode if no guidelines exist, and ask only for the visual rules and owners that context cannot answer.",
+      "expected_output": "Should trigger on casual phrasing. Should read context and published content from Quiver, run in build mode if no guidelines exist, and treat only the visual rules and owners that context cannot answer as missing, settling everything else from Quiver or stating it as an assumption.",
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context from Quiver before drafting",
         "Checks list_artifacts to decide between build and sync",
-        "Asks only for visual rules that Quiver does not hold"
+        "Treats only the visual rules and their owner as missing, and settles everything else from Quiver or states it as an assumption"
       ],
       "files": []
     },

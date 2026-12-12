@@ -8,7 +8,7 @@ Ostler is an invented secrets manager for platform teams. Competitor Vaultline i
 
 # Revenue influence: 2026-08-26 to 2026-11-23
 
-Models: first touch, last touch, any touch · coverage threshold 50% · currency USD · 2026-11-24 · Quiver: artifact "Revenue influence: 2026-08-26 to 2026-11-23"
+Models: first touch, last touch, any touch · lookback 90 days before each opportunity · coverage threshold 50% · currency USD · 2026-11-24 · Quiver: artifact "Revenue influence: 2026-08-26 to 2026-11-23"
 
 ## 1. Scope and coverage
 
@@ -18,6 +18,7 @@ Models: first touch, last touch, any touch · coverage threshold 50% · currency
 | With a recorded source | 41 | 70.7% |
 | With a contact matched by email | 44 | 75.9% |
 | Matched by domain only | 6 | 10.3% |
+| Not matched | 8 | 13.8% |
 
 Matched coverage is 75.9%, above the 50% threshold.
 
@@ -57,6 +58,7 @@ Lost deals in `Win-loss: lost` research entries that name SCIM: 2 (research entr
 ## 5. Gaps and limits
 
 - 17 opportunities (29.3%) have no recorded source. Setting the CRM source field as required closes it; `revops` can define the rule.
+- 8 opportunities (13.8%) have no matched contact; storing the contact's email on each opportunity closes it.
 - 6 opportunities matched by domain only; email capture on the docs signup would match them.
 - Median creation-to-close for won deals is 61 days, so opportunities created in the last 61 days are mostly open.
 - 12 docs reference pages have no content record; `content-strategy` can register them.

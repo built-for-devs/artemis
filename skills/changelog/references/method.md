@@ -26,9 +26,23 @@
 | Improved the export command | Added `--format json` to `parchly export`. ([#412](https://github.com/parchly-example/parchly/pull/412)) |
 | Fixed a bug with pagination | Fixed `GET /entries` returning a duplicate entry at page boundaries when `sort=updated_at`. ([#418](https://github.com/parchly-example/parchly/pull/418)) |
 
+## File and line from a patch
+
+The header `@@ -<old start>,<count> +<new start>,<count> @@` gives the first line number on each side.
+
+```diff
+@@ -10,2 +10,3 @@ export async function list(params) {
+   const { cursor } = params
+-  const { limit = 50 } = params
++  const { limit = 25 } = params
++  const size = Math.min(limit, 100)
+```
+
+New side: `cursor` is line 10, `limit = 25` is 11, `size` is 12. Old side: `limit = 50` was line 11. The entry "default `limit` from 50 to 25" records `src/api/list.ts:11`; a removed option records its old line, `src/client/options.ts:31 (removed)`. The diff's line is the evidence even when the file itself was not opened.
+
 ## Breaking changes entry shape
 
-`**<What changed>.** <Who is affected.> Before: <old>. After: <new>. Action: <what to change>.` Each breaking entry names the version that introduces it.
+`**<What changed>.** Affects: <who is affected>. Before: <old>. After: <new>. Action: <what to change>. Introduced in: <version>.`
 
 ## Semver check
 

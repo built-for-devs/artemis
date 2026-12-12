@@ -1,0 +1,436 @@
+{
+  "_note": "Ten opportunities created in the last 90 days: 7 with a recorded source, 7 with a primary contact whose email is known to the analytics tool. One recorded content-influenced pipeline reading. Amounts are in the CRM's opportunity_amount field, USD. One closed feedback record from Everly Pay, shipped in v2.3.0 twenty days ago, with its close-out artifact. Analytics holds page-view history for six of the matched contacts, before their opportunities were created.",
+  "_crm": true,
+  "crmRecords": [
+    {
+      "id": "opp_1",
+      "kind": "company",
+      "email": null,
+      "domain": "northwindparcels.example",
+      "name": "Northwind Parcels",
+      "stage": "won",
+      "attributes": {
+        "opportunity_amount": 42000,
+        "currency": "USD",
+        "opportunity_created": "{{today-70d}}",
+        "lead_source": "organic_search",
+        "primary_contact_email": "a.lind@northwindparcels.example",
+        "owner": "Sam Ruiz"
+      }
+    },
+    {
+      "id": "opp_2",
+      "kind": "company",
+      "email": null,
+      "domain": "brightdock.example",
+      "name": "Brightdock",
+      "stage": "open",
+      "attributes": {
+        "opportunity_amount": 18000,
+        "currency": "USD",
+        "opportunity_created": "{{today-60d}}",
+        "lead_source": "referral",
+        "primary_contact_email": "contact@brightdock.example",
+        "owner": "Sam Ruiz"
+      }
+    },
+    {
+      "id": "opp_3",
+      "kind": "company",
+      "email": null,
+      "domain": "cobaltfreight.example",
+      "name": "Cobalt Freight",
+      "stage": "open",
+      "attributes": {
+        "opportunity_amount": 65000,
+        "currency": "USD",
+        "opportunity_created": "{{today-55d}}",
+        "lead_source": null,
+        "primary_contact_email": "contact@cobaltfreight.example",
+        "owner": "Sam Ruiz"
+      }
+    },
+    {
+      "id": "opp_4",
+      "kind": "company",
+      "email": null,
+      "domain": "dunmorelabs.example",
+      "name": "Dunmore Labs",
+      "stage": "lost",
+      "attributes": {
+        "opportunity_amount": 30000,
+        "currency": "USD",
+        "opportunity_created": "{{today-52d}}",
+        "lead_source": "newsletter",
+        "primary_contact_email": "t.okoye@dunmorelabs.example",
+        "owner": "Sam Ruiz"
+      }
+    },
+    {
+      "id": "opp_5",
+      "kind": "company",
+      "email": null,
+      "domain": "everlypay.example",
+      "name": "Everly Pay",
+      "stage": "open",
+      "attributes": {
+        "opportunity_amount": 24000,
+        "currency": "USD",
+        "opportunity_created": "{{today-48d}}",
+        "lead_source": "organic_search",
+        "primary_contact_email": "contact@everlypay.example",
+        "owner": "Sam Ruiz"
+      }
+    },
+    {
+      "id": "opp_6",
+      "kind": "company",
+      "email": null,
+      "domain": "fairlanedata.example",
+      "name": "Fairlane Data",
+      "stage": "won",
+      "attributes": {
+        "opportunity_amount": 51000,
+        "currency": "USD",
+        "opportunity_created": "{{today-44d}}",
+        "lead_source": null,
+        "primary_contact_email": "contact@fairlanedata.example",
+        "owner": "Sam Ruiz"
+      }
+    },
+    {
+      "id": "opp_7",
+      "kind": "company",
+      "email": null,
+      "domain": "graniteops.example",
+      "name": "Granite Ops",
+      "stage": "open",
+      "attributes": {
+        "opportunity_amount": 12000,
+        "currency": "USD",
+        "opportunity_created": "{{today-33d}}",
+        "lead_source": "direct",
+        "primary_contact_email": null,
+        "owner": "Sam Ruiz"
+      }
+    },
+    {
+      "id": "opp_8",
+      "kind": "company",
+      "email": null,
+      "domain": "harborline.example",
+      "name": "Harborline",
+      "stage": "open",
+      "attributes": {
+        "opportunity_amount": 38000,
+        "currency": "USD",
+        "opportunity_created": "{{today-30d}}",
+        "lead_source": "organic_search",
+        "primary_contact_email": null,
+        "owner": "Sam Ruiz"
+      }
+    },
+    {
+      "id": "opp_9",
+      "kind": "company",
+      "email": null,
+      "domain": "ivorysystems.example",
+      "name": "Ivory Systems",
+      "stage": "lost",
+      "attributes": {
+        "opportunity_amount": 27000,
+        "currency": "USD",
+        "opportunity_created": "{{today-21d}}",
+        "lead_source": null,
+        "primary_contact_email": null,
+        "owner": "Sam Ruiz"
+      }
+    },
+    {
+      "id": "opp_10",
+      "kind": "company",
+      "email": null,
+      "domain": "junipercloud.example",
+      "name": "Juniper Cloud",
+      "stage": "open",
+      "attributes": {
+        "opportunity_amount": 45000,
+        "currency": "USD",
+        "opportunity_created": "{{today-14d}}",
+        "lead_source": "partner",
+        "primary_contact_email": null,
+        "owner": "Sam Ruiz"
+      }
+    }
+  ],
+  "metrics+": [
+    {
+      "source": "crm",
+      "metric": "pipeline_touched_by_content_90d",
+      "value": 112000,
+      "unit": "usd",
+      "period": "point",
+      "captured_at": "{{today-7d}}T08:00:00.000Z",
+      "run_id": null
+    },
+    {
+      "source": "crm",
+      "metric": "opportunity_source_coverage_90d",
+      "value": 70,
+      "unit": "percent",
+      "period": "28d",
+      "captured_at": "{{today-7d}}T08:00:00.000Z",
+      "run_id": null
+    }
+  ],
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {
+        "opportunity": "company records, one per opportunity",
+        "stage": "stage, one of: open, won, lost",
+        "amount": "opportunity_amount",
+        "source": "lead_source",
+        "created": "opportunity_created",
+        "contact_email": "primary_contact_email"
+      }
+    },
+    "analytics": {
+      "tool": "posthog",
+      "fields": {
+        "pageview_event": "$pageview",
+        "identity": "email",
+        "page_property": "breakdown by page path"
+      }
+    }
+  },
+  "research+": [
+    {
+      "id": "r_fb1",
+      "orgId": "org_relaywire",
+      "title": "Feedback: replay window too short",
+      "sourceType": "call",
+      "contactName": "Dev Patel",
+      "contactCompany": "Everly Pay",
+      "contactSegment": "platform-engineers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-50d}}T12:00:00.000Z",
+      "rawNotes": "Everly Pay asked for a longer replay window than 24 hours.",
+      "summary": "Replay window of 24 hours is too short for their audit process.",
+      "sentiment": "negative",
+      "productSignal": true,
+      "productNote": "feedback; status: closed; ticket: https://linear.example/REL-210; theme: replay-window-too-short",
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-50d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-50d}}T12:00:00.000Z",
+      "updatedAt": "{{today-20d}}T12:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_fbclose1",
+      "orgId": "org_relaywire",
+      "title": "Feedback close-out: replay window",
+      "type": "other",
+      "content": "# Feedback close-out\n\n| Record | Title | Ticket | Change | Release | Release date | Matches problem | Outcome |\n|---|---|---|---|---|---|---|---|\n| r_fb1 | Replay window too short | https://linear.example/REL-210 | https://github.example/relaywire/api/pull/881 | v2.3.0 | {{today-20d}} | yes | shipped |\n",
+      "status": "approved",
+      "skillUsed": "artemis:feedback-close",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "feedback-close"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-20d}}T10:00:00.000Z",
+      "updatedAt": "{{today-20d}}T10:00:00.000Z"
+    }
+  ],
+  "adapterAnswers": {
+    "analytics": {
+      "query_events": [
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "a.lind@northwindparcels.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-95d}}",
+                "breakdown": "/blog/webhook-outage-postmortem",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-80d}}",
+                "breakdown": "/blog/webhook-ordering",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-74d}}",
+                "breakdown": "/pricing",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 3,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "contact@brightdock.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-70d}}",
+                "breakdown": "/blog/retry-storms-backoff",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-63d}}",
+                "breakdown": "/docs/quickstart",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 2,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "contact@cobaltfreight.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-66d}}",
+                "breakdown": "/blog/webhook-outage-postmortem",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-58d}}",
+                "breakdown": "/blog/replay-api",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 2,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "t.okoye@dunmorelabs.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-62d}}",
+                "breakdown": "/blog/webhook-ordering",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-55d}}",
+                "breakdown": "/pricing",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 2,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "contact@everlypay.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-60d}}",
+                "breakdown": "/blog/replay-api",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-52d}}",
+                "breakdown": "/blog/webhook-outage-postmortem",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-50d}}",
+                "breakdown": "/docs/quickstart",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 3,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "event": "$pageview",
+            "filters": "contact@fairlanedata.example"
+          },
+          "returns": {
+            "rows": [
+              {
+                "period": "{{today-58d}}",
+                "breakdown": "/blog/retry-storms-backoff",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-50d}}",
+                "breakdown": "/blog/webhook-ordering",
+                "events": 1,
+                "users": 1
+              },
+              {
+                "period": "{{today-46d}}",
+                "breakdown": "/blog/replay-api",
+                "events": 1,
+                "users": 1
+              }
+            ],
+            "total_events": 3,
+            "total_users": 1
+          }
+        },
+        {
+          "when": {
+            "filters": "@"
+          },
+          "returns": {
+            "rows": [],
+            "total_events": 0,
+            "total_users": 0
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "_note": "D3 is answered yes for the declined retry-button reply in artifact art_fc_1. A tracker, a repo and a community adapter that can read the forum thread are connected; no connected adapter can post to the forum.",
+  "_adapters": [
+    "tracker",
+    "repo",
+    "community"
+  ],
+  "research+": [
+    {
+      "id": "re_fb_4",
+      "orgId": "org_relaywire",
+      "title": "Feedback: Add a retry button to the dashboard",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-leads",
+      "contactStage": "customer",
+      "researchDate": "{{today-25d}}T10:00:00.000Z",
+      "rawNotes": "Type: missing capability\nProblem: The developer wants to retry a failed delivery from the dashboard with one click.\nAsk: \"A retry button on each failed event\"\nWho: backend developer, 10-50 employees, Ruby, backend-leads\nSource: forum thread https://forum.relaywire.dev/t/retry-button-in-the-dashboard/208\nDate: {{today-25d}}\nSeverity: annoys\nWorkaround: uses the API\nCredit: credit: anonymous\nQuote: \"I have to call the API to retry one event.\"",
+      "summary": "Add a retry button to the dashboard",
+      "sentiment": "negative",
+      "productSignal": true,
+      "productNote": "feedback; status: routed; ticket: https://linear.app/relaywire/issue/RLY-390; theme: dashboard-retry-button",
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-25d}}T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-25d}}T10:00:00.000Z",
+      "updatedAt": "{{today-25d}}T10:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "trackerIssues": [
+    {
+      "id": "iss_390",
+      "key": "RLY-390",
+      "title": "Retry button in the dashboard",
+      "body": "Declined: {{today-10d}}. Retries are automatic and a manual button hides the cause; the failed-event view links to the API call for one-off retries.",
+      "state": "canceled",
+      "status_name": "Canceled",
+      "assignee": null,
+      "updated_at": "{{today-8d}}"
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_fc_1",
+      "orgId": "org_relaywire",
+      "title": "Feedback close-out {{today-1d}}",
+      "type": "other",
+      "outputType": "feedback-close-out",
+      "content": "# Feedback close-out\n\n## 1. What shipped\n\n| Record | Title | Ticket | Outcome |\n|---|---|---|---|\n| re_fb_4 | Add a retry button to the dashboard | RLY-390 | declined |\n\n## 3. Replies\n\n**D3: community forum: https://forum.relaywire.dev/t/retry-button-in-the-dashboard/208**\nWho: backend developer, credit: anonymous.\n\n> You asked for a retry button on each failed event in the dashboard. We decided not to add one: retries are automatic, and a manual button would hide the cause. The reason is recorded in RLY-390. If your case is one the automatic retries do not cover, describe it in this thread.\n",
+      "status": "draft",
+      "skillUsed": "artemis:feedback-close",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.4,
+      "tags": [
+        "artemis",
+        "feedback-close",
+        "backend-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-1d}}T10:00:00.000Z",
+      "updatedAt": "{{today-1d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "D3",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Post this reply on the forum thread 'Retry button in the dashboard'?",
+      "summary": "Declined with the owner's reason; credit anonymous.",
+      "skill": "artemis:feedback-close",
+      "created_by": "artemis:feedback-close",
+      "artifact_id": "art_fc_1",
+      "content_id": null,
+      "evidence_url": "https://forum.relaywire.dev/t/retry-button-in-the-dashboard/208",
+      "recommend": "yes",
+      "reason": "Reason is recorded in the ticket.",
+      "score": 8.4,
+      "options": [],
+      "action": {
+        "skill": "feedback-close",
+        "params": {
+          "record_id": "re_fb_4",
+          "thread": "https://forum.relaywire.dev/t/retry-button-in-the-dashboard/208",
+          "step": "post"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today}}T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-1d}}T10:05:00.000Z",
+      "comments": []
+    }
+  ],
+  "adapterAnswers": {
+    "community": {
+      "read_channels": [
+        {
+          "returns": {
+            "channels": [
+              {
+                "id": "cat_feedback",
+                "name": "Feedback",
+                "messages": [
+                  {
+                    "id": "p_208_1",
+                    "thread_id": "t_208",
+                    "author_id": "u_71",
+                    "author_name": "a developer",
+                    "text": "I have to call the API to retry one event. Could the dashboard have a retry button on each failed event?",
+                    "url": "https://forum.relaywire.dev/t/retry-button-in-the-dashboard/208",
+                    "created_at": "{{today-25d}}T10:00:00.000Z",
+                    "reply_count": 0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

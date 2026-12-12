@@ -8,7 +8,18 @@ For a proportion measure at 80% power and a two-sided 5% test, per variant:
 n = 16 * p * (1 - p) / d^2
 ```
 
-`p` is the baseline rate, `d` the minimum effect as an absolute difference. Worked example: baseline signup rate 4% (p = 0.04), minimum effect 1 point (d = 0.01): n = 16 * 0.04 * 0.96 / 0.0001 = 6,144 per variant. At 2,000 eligible visitors a week split in two, each variant gets 1,000 a week, so 7 weeks. Eight weeks is the ceiling; above it, do not run the test.
+`p` is the baseline rate, `d` the minimum effect as an absolute difference. Worked example: baseline signup rate 4% (p = 0.04), minimum effect 1 point (d = 0.01): n = 16 * 0.04 * 0.96 / 0.0001 = 6,144 per variant. Write it one term per line, with rates as decimals (0.55% is 0.0055):
+
+```
+p * (1 - p) = 0.04 * 0.96   = 0.0384
+16 * that   = 16 * 0.0384   = 0.6144
+d^2         = 0.01 * 0.01   = 0.0001
+n           = 0.6144 / 0.0001 = 6,144
+```
+
+Check: n * d^2 must give back the second line (6,144 * 0.0001 = 0.6144). When it does not, n is wrong: redo the division. Use this formula only, and repeat the lines for every other effect size the record mentions.
+
+At 2,000 eligible visitors a week split in two, each variant gets 1,000 a week, so 7 weeks. Eight weeks is the ceiling; above it, do not run the test.
 
 For a measure that is a mean (time to first value in minutes), use `n = 16 * s^2 / d^2` with `s` the standard deviation from the last eight weeks of readings.
 

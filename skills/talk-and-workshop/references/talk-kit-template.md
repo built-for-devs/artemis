@@ -32,7 +32,7 @@ The skeleton every run of `artemis:talk-and-workshop` fills. Each section has fo
 
 - **Purpose:** the speaker pastes each field into the CFP form.
 - **Length:** within each field's limit; section total 450 to 800 words.
-- **Structure:** a heading per field: title, short abstract, long abstract, takeaways, level, prerequisites (workshop), speaker bio, notes to organizers, answers to other CFP questions. Each ends with its word or character count against the limit.
+- **Structure:** a heading per field: title, short abstract, long abstract, takeaways, level, prerequisites (workshop), speaker bio, notes to organizers, answers to other CFP questions. Every heading, with no exception, carries its count against the limit: `### Speaker bio (37 of 100 words)`, `### Takeaways (3 of 3 bullets)`. Level is one word and needs none.
 - **Voice notes:** the first sentence of each abstract states the audience's problem in `customerLanguage`; no hype; no word from `wordsToAvoid`; no em dashes; the product named only if the event allows it.
 
 ## 4. Outline
@@ -61,7 +61,7 @@ The skeleton every run of `artemis:talk-and-workshop` fills. Each section has fo
   | Exercise | Minutes | Task | Expected result | Common failure | Hint |
   |---|---|---|---|---|---|
 
-- **Voice notes:** speaker notes are spoken English; every figure on a slide has a source.
+- **Voice notes:** speaker notes are spoken English; every slide row has a source, never "none"; every title is a sentence with a verb; questions get no slide row.
 
 ## 6. Skipped options
 

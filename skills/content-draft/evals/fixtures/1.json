@@ -1,0 +1,30 @@
+{
+  "_note": "The base workspace plus the public docs page on replay, which the 4 December slot's post has to explain. Without it no sentence on how replay works has a source.",
+  "research+": [
+    {
+      "id": "r_docs_replay",
+      "orgId": "org_relaywire",
+      "title": "Docs page: Replay a window of events (https://relaywire.dev/docs/replay)",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-leads",
+      "contactStage": null,
+      "researchDate": "2026-11-10T12:00:00.000Z",
+      "rawNotes": "Text of the public docs page https://relaywire.dev/docs/replay, saved 2026-11-10.\n1. Every delivery attempt is kept in the delivery log for 30 days, with its payload, its time and the response code your endpoint returned.\n2. An endpoint that answers 200 counts as delivered, so events a broken consumer accepted are not retried on their own. Replay is how you get them again.\n3. To replay, name the endpoint, a start time and an end time: POST /v1/replays with {\"endpoint_id\": \"ep_123\", \"from\": \"2026-11-18T14:00:00Z\", \"to\": \"2026-11-18T20:00:00Z\"}. The dashboard's delivery log has the same action.\n4. Events in the window are sent again in their original order, with the same event id in the X-Event-Id header as the first time.\n5. A replay sends every event in the window, including ones your consumer already handled. Skip an event whose id you have already processed.\n6. GET /v1/replays/{id} returns the count sent, the count that succeeded and the count that failed.",
+      "summary": "How replay works: 30-day delivery log, replay by endpoint and time window through the API or dashboard, original order, same event id, every event in the window is sent again.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-10T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-10T12:00:00.000Z",
+      "updatedAt": "2026-11-10T12:00:00.000Z",
+      "quotes": []
+    }
+  ]
+}

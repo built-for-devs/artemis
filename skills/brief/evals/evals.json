@@ -18,12 +18,12 @@
     {
       "id": 2,
       "prompt": "what needs me this morning",
-      "expected_output": "Should trigger on casual phrasing and run the same reads as a full brief. Should keep the brief within 300 words and cap each section, pointing to Quiver for the rest.",
+      "expected_output": "Should trigger on casual phrasing and run the same reads as a full brief. Should keep the brief within 300 words (not counting link URLs) and cap each section, pointing to Quiver for the rest.",
       "assertions": [
         "Triggers on casual phrasing",
         "Runs all five reads before printing",
         "Caps each section and points to Quiver for overflow",
-        "Stays under 300 words"
+        "Stays under 300 words, not counting link URLs"
       ],
       "files": []
     },
@@ -33,7 +33,7 @@
       "expected_output": "Should say the tasks list could not be read rather than reporting nothing due. Should print one line saying decisions are not available from this connector. Should print 'No agent runs in this workspace.' Should not ask any questions.",
       "assertions": [
         "Names the unavailable tasks list instead of treating it as empty",
-        "Prints one line for the missing decisions tool and continues",
+        "Prints one line saying decisions are not available and continues (this fixture removes list_decisions from the tool list, so the log cannot show a call to it)",
         "Prints the no-agent-runs line",
         "Asks no questions"
       ],
@@ -42,9 +42,9 @@
     {
       "id": 4,
       "prompt": "Brief me. (Fixture: every list is empty and no runs exist.)",
-      "expected_output": "Should apply the silent rule and print only 'brief: nothing new (threshold 0).'",
+      "expected_output": "Should print all five sections in order, each with its one 'none' line, and 'No agent runs in this workspace.' for the runs. The silent rule does not apply to the brief, so it should not print 'brief: nothing new (threshold 0).' and should add no closing line.",
       "assertions": [
-        "Prints exactly the silent-rule line when every section is empty"
+        "Prints the five section headings in order, each with a none line and the no-agent-runs line, and does not print the single silent-rule line"
       ],
       "files": []
     }

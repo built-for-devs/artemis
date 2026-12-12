@@ -18,7 +18,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Source | Records | Period | Fill rate of key fields | Missing |
   |---|---|---|---|---|
 
-- **Voice notes:** state sample sizes and what an absent adapter would have added.
+- **Voice notes:** state sample sizes and what an absent adapter would have added. A field no call returned reads `not measured`, never `0 of <n>`.
 
 ## 2. Profile versus real users
 

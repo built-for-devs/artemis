@@ -6,7 +6,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** tells a reader in one glance what was audited, against which version and when.
 - **Length:** 20 to 40 words.
-- **Structure:** `# Docs audit: <product>`, then one line: audience, date, docs path, source commit, Quiver artifact link.
+- **Structure:** `# Docs audit: <product>`, then one line: audience (the context entry's slug), date, docs path, source commit, Quiver artifact link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. Scorecard
@@ -30,7 +30,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Stage | Jobs | Served | Partly | Unserved | Score | Largest gap |
   |---|---|---|---|---|---|---|
 
-- **Voice notes:** name the job in the audience's words in Largest gap. Mark jobs with no research source `assumed`.
+  Jobs names every job at the stage, not a count. Served, Partly and Unserved are counts.
+- **Voice notes:** write each job, in Jobs and in Largest gap, in the words its source uses. Quotation marks only around words that appear in that source. Mark jobs with no research source `assumed` and leave the quotation marks off.
 
 ## 3. Accuracy sample
 
@@ -54,7 +55,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|---|---|---|
 
   When the quickstart was not run: counts of steps, commands, prerequisites and context switches, and the line `Time: not measured`.
-- **Voice notes:** state who gave permission to run it, or that no permission was given.
+- **Voice notes:** state who gave permission to run it, or that no permission was given and that the run asked for it.
 
 ## 5. Freshness and findability
 
@@ -99,10 +100,10 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 - **Length:** 0 to 120 words.
 - **Structure:** a table.
 
-  | Measure | Last audit | This audit | Cause |
-  |---|---|---|---|
+  | Measure | Last audit | This audit | Change | Cause |
+  |---|---|---|---|---|
 
-- **Voice notes:** leave the section out when there is no earlier audit, and say so in one line.
+- **Voice notes:** one row per measure. Cause names the done task, the commit, the difference on the page or the difference in measuring, with its evidence. Leave the section out when there is no earlier audit, and say so in one line.
 
 ## Open decisions
 

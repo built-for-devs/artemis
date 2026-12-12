@@ -6,7 +6,7 @@ The skeleton every run of `images` fills. Each section has four parts: **Purpose
 
 - **Purpose:** tells the reader which item the images belong to and which template made them.
 - **Length:** 20 to 40 words.
-- **Structure:** `# Image set: <item title>`, then one line: content record or artifact link, date, template name, number of images, Quiver artifact link.
+- **Structure:** `# Image set: <item title>`, then one line: content record or artifact link with the item's slug, date, template name, number of images, Quiver artifact link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. Images
@@ -19,7 +19,7 @@ The skeleton every run of `images` fills. Each section has four parts: **Purpose
   |---|---|---|---|---|---|---|
 
   Below the table, one line listing uses with no matching template size.
-- **Voice notes:** headline is the exact text on the image. Alt text is 125 characters or fewer.
+- **Voice notes:** every file name starts with the item's slug from the title block. Headline is the exact text on the image. Alt text is 125 characters or fewer.
 
 ## 2. Template and fields
 
@@ -43,7 +43,7 @@ The skeleton every run of `images` fills. Each section has four parts: **Purpose
   |---|---|---|---|
 
   Checks: headline fits, safe margin, contrast, logo clearance, file size, headline matches the item, snippet legible.
-- **Voice notes:** results are pass or fail. "Measured" holds the number (contrast ratio, file size in KB).
+- **Voice notes:** results are pass or fail. "Measured" holds the number (contrast ratio with its two hex colors, file size in KB). Every image has its own contrast row with a ratio.
 
 ## 4. Source of claims
 

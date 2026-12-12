@@ -38,7 +38,7 @@ Load `references/method.md` for the fact table, the page outline and the trackin
 4. **Write the page.** The first 50 words say what the integration does and who it is for, so an assistant that reads only the top of the page can answer. Then: what you can do with it, setup in the docs' order, what it does not do, a short FAQ drawn from research questions, links to both docs. Use `wordsToUse`; avoid `wordsToAvoid`. Claims about our product come from `proofPoints`; claims about the partner's product come from the partner's public docs, cited.
 5. **Write the post.** One angle: a single use case, from research or the docs, told in the order a developer would do it. Link to the page. No launch language the facts do not support: a beta integration is called beta in the first paragraph.
 6. **Write the partner-side draft.** Three parts: the listing blurb for the partner's integrations directory (written to fit what they list, as given by the person), a short message to the named contact, and the asks, each concrete (a listing, a link from their docs, a mention in one channel they name). Add what we do in return, with an owner. Partners are not told what to say about their own product beyond the blurb.
-7. **Build the links.** Every link between the kit's pieces and to the partner carries `utm_source=<partner-slug>`, `utm_medium=integration`, `utm_campaign=<integration-slug>`. List them in one table so the person can paste them.
+7. **Build the links.** Every link in the page, the post and the partner draft (to our pages, to the partner's pages and to either docs) carries `utm_source=<partner-slug>`, `utm_medium=integration`, `utm_campaign=<integration-slug>`. List them in one table so the person can paste them. Before you finish, reread the whole kit for URLs: any URL in the page, post, partner message or the kit's Links lines carries the three parameters, docs URLs included; the fact table's Source column names the docs section without a URL.
 8. **Check against what exists.** Compare against the pages and posts found in `list_content`. If an integration page for this partner exists, this run updates it; say which sections changed.
 9. **Score and decide.** Score against the rubric, then raise the decisions below.
 
@@ -51,6 +51,7 @@ Load `references/method.md` for the fact table, the page outline and the trackin
   - D1: "Publish the <partner> integration page as drafted?" action `{ "skill": "content-publish", "params": { "content_id": "<the page's content id>" } }`.
   - D2: "Publish the <partner> announcement post as drafted?" action `{ "skill": "content-publish", "params": { "content_id": "<the post's content id>" } }`.
   - D3: "Hand the partner-side draft to <owner> to send to <contact>?" action `{ "skill": "integrations-marketing", "params": { "mode": "handoff", "artifact_id": "<id>" } }`.
+- The kit is the deliverable, so the run ends with these three `yes_no` decisions even when facts are still open. Open facts go in the fact table (marked not stated) and the kit's Open decisions section; in an unattended run raise no `answer` decision for them.
 - Each decision carries the score, the biggest reason and the evidence link (the docs URL).
 
 ### Handoff mode

@@ -23,9 +23,17 @@ Search clicks over 28 days were 612, above their usual range of 430 to 500.
 | Search clicks, 28d | `search_clicks_28d` | 612 | 520 | +92 (+18%) | 430 to 500 | outside usual | search-console |
 | Sessions, 28d | `sessions_28d` | 3,140 | 3,185 | -45 (-1%) | 2,900 to 3,300 | usual | analytics |
 | Signups, 28d | `signups_28d` | 214 | 209 | +5 (+2%) | 190 to 225 | usual | analytics |
-| Open pipeline, USD | `pipeline_open` | not available | not available | not available | not established | not established | crm (not connected) |
+| Open pipeline, USD | `pipeline_open` | not available this week (crm not connected); last recorded $41,200 on 2026-10-18 | - | - | - | not established | crm |
 
 Measures come from the Strategy artifact "Strategy: Quillmark, Q4 2026-09-30".
+
+Readings behind the ranges:
+
+| Measure | Eight weekly readings before this week, oldest first (first date to last date) | Usual range |
+|---|---|---|
+| Search clicks, 28d | 2026-09-27 to 2026-11-15: (410), 430, 445, 450, 470, 485, 500, (520) | 430 to 500 |
+| Sessions, 28d | 2026-09-27 to 2026-11-15: 2,900, (2,840), 3,010, 3,120, 3,300, (3,360), 3,240, 3,185 | 2,900 to 3,300 |
+| Signups, 28d | 2026-09-27 to 2026-11-15: (184), 190, 198, 205, 225, (231), 216, 209 | 190 to 225 |
 
 ## 3. AI visibility
 

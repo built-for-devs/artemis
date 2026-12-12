@@ -40,7 +40,7 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context from Quiver before asking",
-        "Asks for stage and capacity only"
+        "States stage and capacity as labelled assumptions and asks nothing beyond them"
       ],
       "files": []
     },

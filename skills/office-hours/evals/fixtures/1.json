@@ -1,0 +1,80 @@
+{
+  "_note": "A community-health report for the Discord with the live-answer count, and two research entries where platform engineers ask to talk to someone on the team.",
+  "artifacts+": [
+    {
+      "id": "art_oh_ch",
+      "orgId": "org_relaywire",
+      "title": "Community health: Relaywire Discord {{today-3d}}",
+      "type": "other",
+      "content": "# Community health: Relaywire Discord\n\nAudience: platform-engineers \u00b7 Period: last 28 days \u00b7 As of {{today-3d}} \u00b7 Reply target: 24 hours \u00b7 Owner: Femi Adeyemi \u00b7 Quiver: art_oh_ch\n\n## 1. Measures\n\nRead the #help and #sdk-node channels, 64 threads.\n\n| Measure | This period | Previous period | Change | How counted |\n|---|---|---|---|---|\n| Threads opened | 64 | 58 | +6 | threads started in the period |\n| Threads eligible | 52 | 49 | +3 | excludes announcements and bot posts |\n| Threads unanswered | 9 of 52 (17%) | 6 of 49 (12%) | +5 pts | no reply from anyone after 24 hours |\n| Median time to first reply | 7 hours | 5 hours | +2 hours | first reply by anyone |\n| Threads needing a live answer | 21 of 52 | 14 of 49 | +7 | 3 or more replies, or no answer |\n\n## 3. What is being asked\n\n| Topic | Threads | Previous | Change | Answered share | Example thread |\n|---|---|---|---|---|---|\n| Signature checks behind a proxy | 8 | 5 | +3 | 75% | \"signature mismatch after nginx\" |\n| Replay after a failed deploy | 6 | 3 | +3 | 67% | \"can I replay last night's events?\" |\n| Local testing and tunnels | 5 | 6 | -1 | 100% | \"events never reach localhost\" |\n| Retry timing | 4 | 4 | 0 | 50% | \"retry schedule for 429\" |\n\n## 5. Gaps\n\n- 9 threads wait more than 24 hours; 4 of them are about headless browser testing of the dashboard.\n",
+      "status": "approved",
+      "skillUsed": "artemis:community-health",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "community-health",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-3d}}",
+      "updatedAt": "{{today-3d}}"
+    }
+  ],
+  "research+": [
+    {
+      "id": "r_oh_1",
+      "orgId": "org_relaywire",
+      "title": "Discord: asking for a call about proxies",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "platform-engineers",
+      "contactStage": "prospect",
+      "researchDate": "{{today-9d}}",
+      "rawNotes": "A member in #help asked whether the team runs open sessions: 'is there a place I can show an engineer our nginx config?'. Three replies, none from the team.",
+      "summary": "Asks for a live session about proxy config.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-9d}}",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-9d}}",
+      "updatedAt": "{{today-9d}}",
+      "quotes": []
+    },
+    {
+      "id": "r_oh_2",
+      "orgId": "org_relaywire",
+      "title": "Discord: wants to talk to someone about replay",
+      "sourceType": "forum",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-16d}}",
+      "rawNotes": "A customer in #help: 'Could someone on the team jump on a call about replaying after a bad deploy? Docs cover the API but not our case.'",
+      "summary": "Asks for a call about replay.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-16d}}",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-16d}}",
+      "updatedAt": "{{today-16d}}",
+      "quotes": []
+    }
+  ]
+}

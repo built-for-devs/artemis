@@ -13,8 +13,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** the signatory reads the offer in one paragraph.
 - **Length:** 80 to 140 words.
-- **Structure:** one paragraph: their problem in their words, the outcome they want, what we will do, the price, the start.
-- **Voice notes:** their vocabulary. The price appears with its basis.
+- **Structure:** one paragraph, in this order: their problem, opening with a quote or a number from one row of section 2 and closing with that row's source tag in brackets, such as `(call 2026-11-19: Jun Okeke)`; what we will do about it; the price with its basis; the start.
+- **Voice notes:** their vocabulary. No background on the prospect (its size, partners, systems or history): that belongs in section 2, with its tag.
 
 ## 2. What we heard
 
@@ -25,7 +25,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Fact | Source tag | Used in section |
   |---|---|---|
 
-- **Voice notes:** their words where possible. No inferred facts.
+- **Voice notes:** their words where possible. No inferred facts. Every prospect fact used in any section has a row here, counts and system names included.
 
 ## 3. Success criteria
 
@@ -36,7 +36,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Criterion | Measure | Baseline | Target | Who measures | Status |
   |---|---|---|---|---|---|
 
-- **Voice notes:** two to four rows. Baseline and target come from the prospect; otherwise `to agree` with a date.
+- **Voice notes:** two to four rows. Baseline and target come from the prospect; otherwise the status is `to agree by <date>`, with a calendar date proposed by the run and marked `proposed`.
 
 ## 4. Scope
 
@@ -54,7 +54,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Milestone | Delivered | Owner (ours) | Owner (theirs) | Date | They provide |
   |---|---|---|---|---|---|
 
-- **Voice notes:** the last milestone reviews the success criteria. Dates and efforts come from the owner; otherwise `[owner to supply]`.
+- **Voice notes:** the last milestone reviews the success criteria. Dates the delivery owner has not given are proposed and marked `proposed`: calendar dates when there is a start date, `start + n days` when there is none. That includes milestones the prospect owns, such as its own review. `[owner to supply]` is only for a go-live or delivery promise the delivery owner has not dated. Our owner is the team member the deal deck or the person names; their owner is a named contact, marked `proposed` when no one has given them the job. Before you finish, reread the table row by row: every owner cell holds a name and every date cell a date or `[owner to supply]`.
 
 ## 6. Commercials
 
@@ -96,5 +96,5 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** what a person has to choose before the proposal is sent.
 - **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per line, each with the recommended answer.
+- **Structure:** a numbered list, one decision per line, each with the recommended answer. Choices only: a missing fact is a marked cell and a task, not a line here.
 - **Voice notes:** leave the section out when nothing is open. Never pad it.

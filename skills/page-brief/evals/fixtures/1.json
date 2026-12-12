@@ -1,0 +1,94 @@
+{
+  "_note": "Approved site copy for /get-started, the site architecture, brand guidelines and an asset library inventory exist.",
+  "artifacts+": [
+    {
+      "id": "art_sa_1",
+      "orgId": "org_relaywire",
+      "title": "Site architecture: relaywire.dev {{today-40d}}",
+      "type": "other",
+      "content": "# Site architecture: relaywire.dev {{today-40d}}\n\nAudiences: backend-leads, platform-engineers \u00b7 Platform: Next.js marketing site, docs on a separate subdomain \u00b7 Quiver: art_sa_1\n\n## 1. Goals and constraints\n\n| Item | Value |\n|---|---|\n| Top three goals | Sign-ups from the Replay API launch; pricing clarity; one path from docs to sign-up |\n| Audiences and what each does on the site | backend-leads start a trial from /get-started; platform-engineers compare plans on /pricing |\n| Platform and constraints | Next.js, existing component library, docs on docs.relaywire.dev |\n| Five most important pages | /, /get-started, /pricing, /replay, /docs |\n| URLs that must be preserved | /pricing, /docs |\n\n## 3. What each page is for\n\n| Page | Audience | Job | Primary action | Messaging pillar | Status |\n|---|---|---|---|---|---|\n| /get-started | backend-leads | Get a developer from interest to a first delivered webhook in ten minutes | Create a free account | Ten-minute setup | copy approved |\n| /pricing | platform-engineers | Choose a plan and see what usage costs | Start on the Team plan | Every event arrives | needs copy |\n| /replay | platform-engineers | Understand replay and try it | Open the replay guide | Replay anything | live |\n| / | both | Say what Relaywire is and send each audience on | Create a free account | Every event arrives | live |\n\n## 5. URL map\n\n| Page | URL | Parent | Nav location | Priority |\n|---|---|---|---|---|\n| Get started | /get-started | home | header | high |\n| Pricing | /pricing | home | header | high |\n| Replay | /replay | home | header | medium |\n",
+      "status": "approved",
+      "skillUsed": "artemis:site-architecture",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.3,
+      "tags": [
+        "artemis",
+        "site-architecture"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-25d}}T10:00:00.000Z",
+      "updatedAt": "{{today-25d}}T10:00:00.000Z"
+    },
+    {
+      "id": "art_sc_1",
+      "orgId": "org_relaywire",
+      "title": "Site copy: /get-started {{today-25d}}",
+      "type": "landing_page",
+      "content": "# Site copy: /get-started {{today-25d}}\n\nAudience: backend-leads \u00b7 Status: approved \u00b7 Quiver: art_sc_1\n\n## 1. Page job and visitor\n\n| Field | Value |\n|---|---|\n| Job | Get a developer to a first delivered webhook in ten minutes |\n| Primary call to action | Create a free account |\n| Visitor arrives from | Search and the docs landing page |\n| Visitor's question, in their words | \"How fast can I get this working in my service?\" |\n| Success measure | Accounts created from /get-started per week |\n\n## 3. Hero\n\n| Element | Recommended | Alternate 1 | Alternate 2 |\n|---|---|---|---|\n| H1 | Your first webhook, delivered in ten minutes | Send, sign and deliver your first webhook today | Start with one endpoint |\n| Subhead | Create an account, copy one request, and watch an ordered, signed event arrive at your endpoint. | | |\n| Primary call to action | Create a free account | | |\n| Secondary call to action | Read the quickstart | | |\n\n## 4. Sections\n\n### Section 1: Three steps\nHeading: Three steps to a delivered event\nBody: 1. Create an account and copy your key. 2. Send one request from your service. 3. See the event arrive, signed and in order, in the dashboard.\n\n### Section 2: Code sample\nHeading: The whole request\nBody: A Node and a Python sample that send one event, with the signature check shown below it.\n\n### Section 3: What you get on the free plan\nHeading: Free until you need more\nBody: Free plan includes ordered delivery per endpoint, signed payloads and seven days of replay.\n\n### Section 4: Closing call to action\nHeading: Ready when you are\nBody: Create a free account. No card needed.\n",
+      "status": "approved",
+      "skillUsed": "artemis:site-copy",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.3,
+      "tags": [
+        "artemis",
+        "site-copy",
+        "backend-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-25d}}T10:00:00.000Z",
+      "updatedAt": "{{today-25d}}T10:00:00.000Z"
+    },
+    {
+      "id": "art_bg_1",
+      "orgId": "org_relaywire",
+      "title": "Brand guidelines {{today-60d}}",
+      "type": "other",
+      "content": "# Brand guidelines {{today-60d}}\n\nQuiver: art_bg_1\n\n## 6. Visual rules\n\n| Rule | Value | Status |\n|---|---|---|\n| Typeface | Inter for text, JetBrains Mono for code | approved |\n| Primary color | Not recorded in the guidelines | missing |\n| Imagery | Product screenshots and diagrams; no stock photos | approved |\n| Illustration | Flat line diagrams, one accent color | proposed |\n| Code blocks | Dark background, copy button on every block | approved |\n",
+      "status": "approved",
+      "skillUsed": "artemis:brand-guidelines",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.3,
+      "tags": [
+        "artemis",
+        "brand-guidelines"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-25d}}T10:00:00.000Z",
+      "updatedAt": "{{today-25d}}T10:00:00.000Z"
+    },
+    {
+      "id": "art_al_1",
+      "orgId": "org_relaywire",
+      "title": "Asset library {{today-30d}}",
+      "type": "other",
+      "content": "# Asset library {{today-30d}}\n\nQuiver: art_al_1\n\n## 1. Summary\n\n| Status | Count | Examples |\n|---|---|---|\n| current | 3 | dashboard screenshot, Node sample, Relaywire logo |\n| stale | 1 | quickstart diagram |\n| missing | 2 | Python sample, replay demo video |\n\n## 3. Inventory\n\n| Asset | Type | Format | Location | Last updated | Status |\n|---|---|---|---|---|---|\n| Relaywire logo | logo | SVG | https://assets.relaywire.dev/brand/logo.svg | {{today-90d}} | current |\n| Dashboard screenshot, delivery log | screenshot | PNG, 2400x1500 | https://assets.relaywire.dev/screens/delivery-log.png | {{today-30d}} | current |\n| Node quickstart sample | code sample | text | https://github.com/relaywire/examples/node | {{today-20d}} | current |\n| Quickstart diagram, three steps | diagram | SVG | https://assets.relaywire.dev/diagrams/quickstart.svg | {{today-300d}} | stale |\n",
+      "status": "approved",
+      "skillUsed": "artemis:asset-library",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.3,
+      "tags": [
+        "artemis",
+        "asset-library"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-25d}}T10:00:00.000Z",
+      "updatedAt": "{{today-25d}}T10:00:00.000Z"
+    }
+  ]
+}

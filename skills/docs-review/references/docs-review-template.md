@@ -42,8 +42,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Location | Severity | Found | Replace with | Why |
   |---|---|---|---|---|
 
-  Repeats are one row with a count in Found.
-- **Voice notes:** Replace with is paste-ready text. Why cites the source line, the repo rule or the wordsToAvoid entry. Leave a category out when it has no findings, and say so in the verdict.
+  One row per line: a problem on three lines is three rows, never a count, a range or "(2 occurrences)". Location is `<file path>:<line>` in every row, with the full path each time. Found is that line's text copied exactly, in quotes, never a description and never empty. Replace with is the text that takes Found's place, ready to paste: for a bare fence `"```"` becomes `"```bash"`; for missing output the closing fence `"```"` becomes `"```<br>```text<br><output><br>```"`, with the source's output string or `<paste the output of '<command>' here>`; for missing text, the neighbouring line plus the new text, in reading order. Before you finish, reread the table row by row: every row one line, one quote from that line, one paste-ready replacement.
+- **Voice notes:** Replace with is never advice. Why cites the source line, the repo rule or the wordsToAvoid entry. Leave a category out when it has no findings, and say so in the verdict.
 
 ## 4. Term table
 

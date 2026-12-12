@@ -30,7 +30,7 @@ Audience: frontend-engineers · 2026-11-24 · Owner: release manager · range 3.
 | #421 | drop node 16 | user-facing | Breaking | `engines.node` changes to `>=18` |
 | #425 | rename env var | user-facing | Deprecated | `PARCHLY_KEY` still read, warns; `PARCHLY_API_KEY` added |
 | #427 | bump eslint | internal | | Dev dependency only |
-| #430 | cleanup | user-facing | Changed | Diff changes default `limit` from 50 to 25 |
+| #430 | cleanup | user-facing | Breaking | Diff changes default `limit` from 50 to 25 |
 | #433 | revert #431 | omitted | | #431 and its revert net to zero |
 
 ## 3. The entry
@@ -40,15 +40,12 @@ Audience: frontend-engineers · 2026-11-24 · Owner: release manager · range 3.
 
 ### Breaking changes
 
-- **Dropped Node 16.** Affects anyone running the client on Node 16. Before: `engines.node` was `>=16`. After: `>=18`. Action: upgrade to Node 18 or higher before installing 3.8.0. ([#421](https://github.com/parchly-example/parchly/pull/421))
+- **Dropped Node 16.** Affects: anyone running the client on Node 16. Before: `engines.node` was `>=16`. After: `>=18`. Action: upgrade to Node 18 or higher before installing 3.8.0. Introduced in: 3.8.0. ([#421](https://github.com/parchly-example/parchly/pull/421))
+- **`GET /entries` returns 25 entries per page by default.** Affects: anyone calling it without `limit`. Before: 50. After: 25. Action: pass `limit=50` to keep the previous page size. Introduced in: 3.8.0. ([#430](https://github.com/parchly-example/parchly/pull/430))
 
 ### Added
 
 - Added `--format json` to `parchly export`. ([#412](https://github.com/parchly-example/parchly/pull/412))
-
-### Changed
-
-- Changed the default `limit` of `GET /entries` from 50 to 25. Pass `limit=50` to keep the previous page size. ([#430](https://github.com/parchly-example/parchly/pull/430))
 
 ### Fixed
 

@@ -25,7 +25,7 @@ The public skeleton every run of `roadmap-comms` fills, output type `roadmap-upd
 
 - **Purpose:** developers read this to see what the team is building and what it decided against.
 - **Length:** 120 to 450 words across the tables.
-- **Structure:** one line stating the date range and the date the owner confirmed it, then one table per status in this order: Shipped, In progress, Planned, Exploring, Not planned:
+- **Structure:** the line "Covers <period start> to <period end>. Statuses as given by the owner.", then one table per status in this order: Shipped, In progress, Planned, Exploring, Not planned:
 
   | Item | What it is | Asked by | Link |
   |---|---|---|---|
@@ -34,6 +34,8 @@ The public skeleton every run of `roadmap-comms` fills, output type `roadmap-upd
 
   | Item | Previous status | New status | Date |
   |---|---|---|---|
+
+  Date is the release date for a Shipped row and "no date given" for every other row, unless the owner wrote a date for the page.
 - **Voice notes:** present tense, no "will", no dates unless the owner supplied them, a reason on every Not planned item.
 
 ## Open decisions

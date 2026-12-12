@@ -2,9 +2,11 @@
 
 ## Thread types and their shape
 
+One type per thread. When several fit, take the first that fits: complaint about the product, complaint about a competitor or the category, recommendation request, question, show-and-tell, off-topic.
+
 | Thread type | Shape of the reply | Link |
 |---|---|---|
-| Question | Answer in two sentences, one example or command, one caveat | Docs page that goes further, if one exists |
+| Question | Two sentences that say what to do, then one example or command, one caveat. The cause comes after, if at all | Docs page that goes further, if one exists |
 | Recommendation request ("what do you use for X") | Disclose, say what the product does and does not do for that case, name what else fits when the product does not | Only if the poster asks for one |
 | Complaint about the product | Acknowledge the specific problem, state the cause if known, state the fix or the limit | Issue or changelog entry, if one exists |
 | Complaint about a competitor or the category | Do not pile on. Answer the underlying need, disclose, one fact from context | None |
@@ -17,7 +19,7 @@
 |---|---|
 | Employee, speaking for the company | "Disclosure: I work on Quillmark." (the product's name, from `positioningStatement`) |
 | Founder | "Disclosure: I'm the founder of Quillmark." |
-| Employee, personal view | "Disclosure: I work at Quillmark, so take this with that in mind." |
+| Employee, personal view | "Disclosure: I work on Quillmark. This is my own view." |
 
 The line comes before the answer when the reply recommends the product, and before the first mention otherwise. Some communities require a specific format; a pasted rule overrides these lines.
 
@@ -38,4 +40,4 @@ Score each candidate from `list_content` on three questions: does it answer the 
 |---|---|
 | Templates compile against a typed props interface | proofPoints: typed-props, docs page /guides/typed-props |
 
-A claim with no row is cut.
+A claim with no row is cut. A row whose source is the writer's own knowledge is a claim with no source: cut the row and its sentence.

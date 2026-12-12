@@ -13,7 +13,7 @@ Verdicts:
 | 30 to 59 percent | drifted | thin |
 | under 30 percent | wrong | thin |
 
-Share is the portion of records with the attribute among records where the attribute is known. Always report the fill rate (known records over all records). Under 50 percent fill, the claim is `unmeasurable`, and the review says which field to fix.
+Share is the portion of records with the attribute among records where the attribute is known. Always report the fill rate (known records over all records). A fill rate needs a call that returned the field: `31 of 47` when some records have it empty. When no call returned the field at all, its fill rate and its share both read `not measured`, and the claim's verdict is "not measurable"; `0 of 47` would say the records were checked and found empty. Under 50 percent fill, the claim is `unmeasurable`, and the review says which field to fix.
 
 ## Attribute sources
 

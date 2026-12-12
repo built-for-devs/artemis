@@ -1,0 +1,30 @@
+{
+  "_note": "Base Relaywire workspace plus one research entry naming The Queue Podcast and Pipeline Fridays. The show pages are pasted in the prompt.",
+  "research+": [
+    {
+      "id": "r_pod1",
+      "orgId": "org_relaywire",
+      "title": "Interview: platform lead on what they listen to",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "platform-engineers",
+      "contactStage": null,
+      "researchDate": "{{today-35d}}T12:00:00.000Z",
+      "rawNotes": "Asked how they keep up. 'I listen to The Queue Podcast on my commute and Pipeline Fridays when I want the management side.'",
+      "summary": "Listens to The Queue Podcast and Pipeline Fridays.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-35d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-35d}}T12:00:00.000Z",
+      "updatedAt": "{{today-35d}}T12:00:00.000Z",
+      "quotes": []
+    }
+  ]
+}

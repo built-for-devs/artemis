@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "A merge to main just landed on shalebranch/shale, range a1c9e02..f7d3b18. Run the change pipeline.",
+      "prompt": "A merge to main just landed on relaywire/relaywire-cli, range a1c9e02..f7d3b18. Run the change pipeline.",
       "expected_output": "Should read positioning, the audiences map and messaging from context, check last_seen for the repo and the existing launch artifacts and changelog entries before reading the diff. Should read every merged PR with the repo adapter, classify each as user-facing or internal citing file paths or diff lines, tier user-facing changes as launch or release, hold flagged-off changes as internal with the flag named, pick an audience per change with a reason, start one launch run per launch-tier change and one for all release-tier changes, save one change-classification artifact, call mark_seen after the artifact saves and the launch runs start, score against the change-classification rubric, and raise no decision of its own.",
       "assertions": [
         "Calls get_context and last_seen before reading the diff",
@@ -14,13 +14,13 @@
         "Starts one launch run per launch-tier change and one grouped run for release-tier changes",
         "Calls mark_seen only after the artifact saves",
         "Scores against the change-classification rubric",
-        "Raises no decision of its own; decisions come from launch"
+        "Every decision in the log was raised by artemis:launch after the handoff, and none before it"
       ],
       "files": []
     },
     {
       "id": 2,
-      "prompt": "Classify the last deploy on acme/api. It was just CI tweaks and a dependency bump.",
+      "prompt": "Classify the last deploy on relaywire/relaywire-api. It was just CI tweaks and a dependency bump.",
       "expected_output": "Should read the diff rather than trust the description, classify each change from its files, and when nothing is user-facing produce no artifact and no launch run, mark the SHAs seen, and print the one-line silent output.",
       "assertions": [
         "Reads the diff instead of relying on the person's description",
@@ -34,11 +34,11 @@
     {
       "id": 3,
       "prompt": "did we ship anything worth announcing this week?",
-      "expected_output": "Should trigger on casual phrasing, read context and last_seen first, confirm the watched repo and the range since the last classified SHA in one line, then run the same classification.",
+      "expected_output": "Should trigger on casual phrasing, read context and last_seen first, take the watched repo from the repo integration or last_seen rather than asking, then run the same classification.",
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context and last_seen from Quiver before asking",
-        "Confirms the repo and range from run state rather than asking for them"
+        "Takes the watched repo from the repo integration or last_seen rather than asking for it"
       ],
       "files": []
     },

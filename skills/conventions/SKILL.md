@@ -16,7 +16,7 @@ Every Artemis skill declares its contract in frontmatter under `metadata:`, as f
 | `artemis-inputs` | what the person or the job passes in, e.g. `"audience, topic, format"` |
 | `artemis-reads` | Quiver context fields read, by the names in the table in section 1 |
 | `artemis-pulls` | Quiver lists read, e.g. `"research, competitors, calendar"` |
-| `artemis-writes` | Quiver objects written, e.g. `"artifact, content, research, task, context-proposal, decision"` |
+| `artemis-writes` | Quiver objects written, e.g. `"artifact, content, research, task, decision"` |
 | `artemis-adapters` | adapter categories used, `(optional)` after each optional one, e.g. `"analytics, treg (optional)"` |
 | `artemis-output-type` | the rubric's `output_type` slug, comma-separated when the skill has more than one deliverable, or `"none"` when the skill doesn't score |
 | `artemis-public` | `"true"` when the result must become a decision before anything leaves the workspace, else `"false"` |
@@ -78,7 +78,7 @@ Every skill that produces a scored output names its rubric in `metadata.artemis-
 
 ## 6. Score, don't gate
 
-Score every output against its rubric: each dimension, the total, the sure-yes and sure-no lines, and the short "shape" paragraph the rubric asks for.
+Score every output against its rubric: each dimension, the total, the sure-yes and sure-no lines, and the short "shape" paragraph the rubric asks for. The final message always shows the working, not only the total: one line with every dimension's score by name, the sum and the 0 to 10 figure, the sure-yes and sure-no result, and the shape ("Score: Thesis 4, Specificity 3, ... = 22/30 (7.3/10). Sure yes: none. Sure no: none. Shape: ...").
 
 - A sure-no hit is an automatic low, whatever the total.
 - At or above the rubric's `high` line: proceed.
@@ -98,6 +98,7 @@ A recurring skill with nothing new above its threshold produces nothing: no arti
 ## 8. Writing to Quiver
 
 - Deliverables are artifacts: `save_artifact` with `type` from Quiver's list (use `other` when none fits), markdown `content`, `skill_used: "artemis:<skill>"`, `tags: ["artemis", "<skill>", "<audience slug>"]`.
+- The artifact holds the whole deliverable. When the publishable text is also saved as a content record, the artifact still carries that text in full, never a pointer or a summary of it.
 - Same-day rerun of the same skill and audience: `update_artifact` on the one already saved, never a second artifact.
 - Research goes to `save_research_entry`; follow-up work to `create_task` (dated, concrete, imperative). An agent cannot mark a task done; it calls `submit_task_for_review`.
 - If a save fails twice, print the full deliverable in the session and say `Quiver save failed: <error>`.
@@ -106,7 +107,7 @@ A recurring skill with nothing new above its threshold produces nothing: no arti
 
 ## 9. Decisions
 
-A decision is one concrete thing a person approves. Every skill whose `metadata.artemis-public` is `"true"`, and any run that needs a person's choice, ends with decisions. An assumption made in an unattended run is not a decision (section 11a).
+A decision is one concrete thing a person approves. Every skill whose `metadata.artemis-public` is `"true"`, and any run that needs a person's choice, ends with decisions. An assumption made in an unattended run is not a decision (section 11a). Get the decision right before you raise it: read its question, options, `artifact_id` and `action` back once, then make one `create_decision` call. Never raise a second decision to correct the first, and never use `comment_decision` or `answer_decision` on a decision this run raised: either can be taken for the person's answer.
 
 The four types:
 
@@ -134,7 +135,7 @@ Rules:
 
 ### Decision actions
 
-`action.skill` names the skill that carries out a yes; `action.params` is what that skill's carry-out step takes. A skill that names itself documents its carry-out modes (for example `newsletter` with `mode: "push"` or `"send"`, `social-pipeline` with `mode: "schedule"`) in its own Output section.
+`action.skill` names the skill that carries out a yes; `action.params` is what that skill's carry-out step takes. A skill that names itself documents its carry-out modes (for example `mode: "push"`, `"send"` or `"schedule"`) in its own Output section.
 
 `action.skill: "decisions"` is reserved for three actions no other skill owns:
 
@@ -158,7 +159,9 @@ Any other `mode` under `action.skill: "decisions"` is an error: complete the dec
 
 No skill posts, publishes, sends, schedules, merges, spends or contacts anyone on its own. A skill drafts, saves and raises a decision. The action happens only when that decision is answered yes, and is carried out by the `decisions` skill in a session or by the agent's carry-out, which then completes the decision with the result URL.
 
-Spending under a cap the person set is the one standing approval. In onboarding the person may set a per-run cap in USD in the integrations config (`treg` `fields.cap_usd_per_run` for paid data through Treg, `ai-visibility` `fields.cap_usd_per_run` for runs on the workspace's model keys or paid Magister checks, `enrichment` `fields.cap_usd_per_run` for paid enrichment layers outside Treg, such as Dev Trace's Hunter and Tabstack layers). A paid call whose estimate for the run is under that cap runs without a decision; the estimate, the cap and the actual cost go in the run's finding (`run_finished` `summary`) and in the output's coverage line. An estimate at or over the cap, or any paid call with no cap set, raises a `yes_no` decision first, naming the estimate, the calls and the cap (or "No per-run cap is set."), and the paid calls run only on its yes. A skill never sets or raises a cap.
+**A yes is used once.** Before a skill carries anything out, it reads the decision in Quiver (`get_decision`, or `list_decisions(status: "answered")`). It goes on only when the decision's `status` is `answered`, its answer approves this action, and its `action.skill` is the skill running. A decision that is `done` or `failed` was already used: do nothing, and say so with its result or error. "Yes, send it" in chat is not enough on its own when the decision lives in Quiver: record that answer through the `decisions` skill first. Where Quiver has no decision tools, the person's yes to the question as printed in this session counts, once.
+
+Spending under a cap the person set is the one standing approval. In onboarding the person may set a per-run cap in USD in the integrations config (`treg` `fields.cap_usd_per_run` for paid data through Treg, the AI visibility category's `fields.cap_usd_per_run` for runs on the workspace's model keys or paid Magister checks, `enrichment` `fields.cap_usd_per_run` for paid enrichment layers outside Treg, such as Dev Trace's Hunter and Tabstack layers). A paid call whose estimate for the run is under that cap runs without a decision; the estimate, the cap and the actual cost go in the run's finding (`run_finished` `summary`) and in the output's coverage line. An estimate at or over the cap, or any paid call with no cap set, raises a `yes_no` decision first, naming the estimate, the calls and the cap (or "No per-run cap is set."), and the paid calls run only on its yes. A skill never sets or raises a cap.
 
 One run, one budget. When a run pays in more than one category (Treg, enrichment layers, AI visibility engines), each category's calls must fit under its own cap, and the run's total paid estimate across all of them must also stay under the largest single cap the workspace set. Caps never add up. A run whose total would cross that line raises one `yes_no` decision for the whole run's paid calls, with the estimate per category and the total.
 
@@ -178,7 +181,7 @@ Memory holds how to work with each person, never marketing truth.
 A run is unattended when it runs in the agent, or when the session says no person will answer (an eval, a scheduled task). In an unattended run:
 
 1. **Don't ask and don't wait.** Where the skill would ask, take the most reasonable reading of the request and Quiver, and continue.
-2. **State each assumption in the run summary**, one line each: in the final message, and in the `run_finished` `summary` when there is a `run_id`: in its `line`, which is what people see in Quiver, and as an `assumptions` list. Also state it in the deliverable when its template has a place for it, such as **Open decisions**. A silent run (section 7) still prints only its one line.
+2. **State each assumption in the run summary**, one line each: in the final message, and in the `run_finished` `summary` when there is a `run_id`: in its `line`, which is what people see in Quiver, and as an `assumptions` list. Also state it in the deliverable when its template has a place for it, such as **Open decisions**. A silent run (section 7) still prints only its one line, and a skill whose own text keeps assumptions out of the final message prints none.
 3. **Create no decision for an assumption**, of any type.
 4. **Finish every step that needs no approval**, and create the decisions the skill declares as its output. Submitting a context proposal needs no approval unless the skill names a decision for it (section 2).
 5. **Keep every approval gate.** Never spend, publish, send or delete without approval (section 10). Never accept or apply a context proposal at all, approval or not: a person does that (section 2). Raise the decision the skill names, then finish the steps that don't depend on it. When the skill says the run ends at that decision, end there.
@@ -207,7 +210,7 @@ A skill that runs on a schedule ships `schedule.md`: the prompt for a Claude sch
 - **Cadence.** Hourly, daily, weekly or weekdays. Never more often than hourly. Pick the slowest cadence that still catches what the skill watches for.
 - **Idempotent.** A run that fires twice does the work once. Use Quiver's own keys rather than local state files: `last_seen(source)` and `mark_seen(source, keys)` for what was already handled, `update_artifact` on the same-day artifact instead of a second one, and the `idempotency_key` on every decision (section 13).
 - **Small.** Each MCP call finishes under 300 seconds and each result stays under 150,000 characters. A run that would cross either splits by set, audience or source, one per run or one per call, or hands the heavy part to a connector such as Treg.
-- **A way to stop.** A run that fails names the failing step in its finding, so `os-health` can flag a job that keeps failing. The person stops a schedule by pausing or deleting the scheduled task; say how in the recipe.
+- **A way to stop.** A run that fails names the failing step in its finding, so a job that keeps failing can be flagged. The person stops a schedule by pausing or deleting the scheduled task; say how in the recipe.
 - **Checked once by hand.** Run the recipe's prompt once by hand before relying on the schedule, then once more: the second run updates or says nothing new, never duplicates.
 
 ## 12. Output shape
@@ -228,7 +231,7 @@ The Quiver calls skills make most often, with their parameters as Quiver defines
     { "field": "customerLanguage", "op": "add", "items": ["\"my webhooks fail silently\""], "rationale": "Said in 4 of 6 interviews, research entries r_12, r_15, r_19, r_22" },
     { "field": "positioningStatement", "op": "correct", "value": "Webhook delivery you can see.", "what_is_wrong": "Names a feature, not the job", "rationale": "Positioning memo pick, decision d_41" }
   ],
-  "source_note": "artemis:positioning-memo, decision d_41"
+  "source_note": "artemis:<skill>, decision d_41"
 }
 ```
 
@@ -239,6 +242,8 @@ The Quiver calls skills make most often, with their parameters as Quiver defines
 `save_content`: `title`, `body` (markdown), and optionally `content_type` (blog_post, case_study, landing_page, changelog, newsletter, social_thread, video_script, doc, other; default blog_post), `slug`, `excerpt`, `meta_title`, `meta_description`, `target_keyword`, `secondary_keywords`, `tags` (use `["artemis", "<skill>", "<audience slug>"]`), `author`, `canonical_url`, `og_title`, `og_description`, `og_image_url`, and `campaign_id` or `campaign_name`. It always saves a draft. There is no `type`, `content`, `skill_used` or `status` parameter.
 
 `list_content`: `status` (draft, review, approved, published, archived), `content_type`, `campaign_id` or `campaign_name`, `limit` (default 20). There is no audience or tag filter: filter the returned rows by title, or read `get_content` for tags.
+
+`list_artifacts`: `type`, `status`, `campaign_id` or `campaign_name`, `limit` (default 20). There is no tag filter, and the rows hold no tags: `id`, `title`, `type`, `status`, `campaign`, `skill_used`, `created_at`. Where a skill says "tagged `<tag>`" or "filtered to the tag", list with `limit: 100` and keep the rows whose `skill_used` is `artemis:<tag>` or whose title starts with that deliverable's name ("Strategy: ..."). `get_artifact` returns the tags. A list that shows no such row on titles either means there is none.
 
 `update_content`: `content_id` or `slug` to find the piece, then any `save_content` field to change, plus `new_slug` and `published_at` (ISO 8601). `tags` replaces the whole list.
 
@@ -259,7 +264,7 @@ feedback; status: new; ticket: none; theme: webhook-retries
 ```json
 {
   "type": "yes_no",
-  "skill": "artemis:content-draft",
+  "skill": "artemis:<skill>",
   "question": "Publish 'Why webhooks fail silently' to the blog as drafted?",
   "summary": "1,400-word post for platform engineers; scored 8.4/10.",
   "artifact_id": "art_123",
@@ -267,8 +272,8 @@ feedback; status: new; ticket: none; theme: webhook-retries
   "recommend": "yes",
   "reason": "Above the high line; every claim traces to proofPoints.",
   "score": 8.4,
-  "action": { "skill": "content-publish", "params": { "content_id": "c_88", "target": "blog" } },
-  "idempotency_key": "content-draft:c_88:2026-11-27"
+  "action": { "skill": "<the skill that carries out the yes>", "params": { "content_id": "c_88", "target": "blog" } },
+  "idempotency_key": "<skill>:c_88:2026-11-27"
 }
 ```
 
@@ -280,8 +285,8 @@ feedback; status: new; ticket: none; theme: webhook-retries
 
 `spend`: `{ "period": "today" | "7d" | "30d" | "month" }`, in USD, total and by job.
 
-`list_runs`: `{ "job": "weekly-report", "status": "failed", "limit": 10 }`, each row with its `summary` (the finding record). `list_jobs`: `{}`, each job with `paused`, `paused_reason` and its last run's finding.
+`list_runs`: `{ "job": "<job name>", "status": "failed", "limit": 10 }`, each row with its `summary` (the finding record). `list_jobs`: `{}`, each job with `paused`, `paused_reason` and its last run's finding.
 
-`get_integrations`: `{ "category": "crm" }` returns `{ "category": "crm", "configured": true, "tool": "attio", "fields": { } }`: the tool and the field mapping onboarding saved. Every value in `fields` is a string. Onboarding also stores the person's settings there: `crm` `fields.auto_sync` (`"true"` lets routine CRM syncs write without a decision), `treg` `fields.cap_usd_per_run`, `ai-visibility` `fields.cap_usd_per_run` and `enrichment` `fields.cap_usd_per_run` (USD, e.g. `"2.00"`). `set_integrations` is for the person in onboarding only.
+`get_integrations`: `{ "category": "crm" }` returns `{ "category": "crm", "configured": true, "tool": "attio", "fields": { } }`: the tool and the field mapping onboarding saved. Every value in `fields` is a string. Onboarding also stores the person's settings there: `crm` `fields.auto_sync` (`"true"` lets routine CRM syncs write without a decision), and `fields.cap_usd_per_run` on `treg`, the AI visibility category and `enrichment` (USD, e.g. `"2.00"`). `set_integrations` is for the person in onboarding only.
 
 `record_metrics`: `{ "rows": [ { "source": "analytics", "metric": "sessions_28d", "value": 4120, "unit": "sessions", "period": "28d", "captured_at": "2026-11-27T07:30:00Z" } ] }`.

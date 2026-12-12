@@ -4,19 +4,12 @@ The report every run fills. Each section has four parts: **Purpose**, **Length**
 
 ## Title block
 
-- **Purpose:** tells a reader which repos were checked, when, and what came of it.
-- **Length:** 15 to 40 words.
-- **Structure:** `# Product sync: <YYYY-MM-DD>`, then one line: repos, releases since, run by (person or agent).
-- **Voice notes:** no adjectives.
+- **Purpose:** tells a reader which repos were checked, when, and whether anything waits for review.
+- **Length:** 20 to 60 words.
+- **Structure:** `# Product sync: <YYYY-MM-DD>`, then one line: repos, releases since, run by (person or agent). Then the headline count on its own line: `<n> proposals from <m> repos`, then ` · <k> skipped`. With no proposals: `0 proposals from <m> repos`.
+- **Voice notes:** no adjectives; the headline is counts only.
 
-## Headline
-
-- **Purpose:** the reader knows in one line whether anything waits for review.
-- **Length:** 5 to 20 words.
-- **Structure:** one line: `<n> proposals from <m> repos`, then ` · <k> skipped`. With no proposals: `0 proposals from <m> repos`.
-- **Voice notes:** counts only.
-
-## One section per repo
+## Repo sections (only for repos that were read)
 
 - **Purpose:** the reader sees what was read, what was proposed with its evidence, and what was left out and why.
 - **Length:** 60 to 400 words per repo.

@@ -45,11 +45,11 @@
     {
       "id": 4,
       "prompt": "Carry out decision D-5120, answered yes: push issue 15 to the email tool.",
-      "expected_output": "Should run only because the decision is a plain yes with action skill newsletter, create the draft broadcast without sending, read it back, raise a second yes_no decision to send, and complete the first decision with the draft URL.",
+      "expected_output": "Should run only because the decision is a plain yes with action skill newsletter, create the draft broadcast without sending, confirm the draft status from the create result and re-read the content record afterwards (the email adapter has no read operation), raise a second yes_no decision to send, and complete the first decision with the draft URL.",
       "assertions": [
         "Checks the decision is answered yes and names the newsletter skill",
         "Creates a draft broadcast and does not send",
-        "Reads the draft back",
+        "Confirms the draft after creating it: the create result's status is draft, and the content record is read again after the push",
         "Creates a second yes_no decision for sending with the draft URL as evidence",
         "Completes the first decision with the draft URL"
       ],

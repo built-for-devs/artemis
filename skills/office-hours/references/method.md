@@ -66,4 +66,4 @@ Title: "Office hours <date>". Body: counts per class, three to five themes, para
 
 ## Review test
 
-After 8 sessions. Keep when average attendance meets the person's number and at least half the sessions produced one filed feedback item. Change when one of the two holds. Stop when neither holds.
+After 8 sessions. The person sets the attendance number; when they gave none, propose one and ask them to set it. Keep when average attendance meets the person's number and at least half the sessions produced one filed feedback item. Change when one of the two holds. Stop when neither holds.

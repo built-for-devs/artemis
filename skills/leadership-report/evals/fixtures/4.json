@@ -1,0 +1,83 @@
+{
+  "_note": "A finished November leadership report and its send decision, already answered yes by the person, with the email adapter connected and the full payload in the decision.",
+  "_adapters": [
+    "email"
+  ],
+  "artifacts+": [
+    {
+      "id": "art_lr_nov",
+      "orgId": "org_relaywire",
+      "title": "Leadership report: November 2026 {{today-1d}}",
+      "type": "other",
+      "content": "# Leadership report: November 2026\n\nReader: Naledi (CEO) \u00b7 recipients Naledi and Idris \u00b7 owner Hana \u00b7 Quiver: art_lr_nov\n\n## 1. Summary\nNew accounts 114 in November against 98 in October. Open pipeline 15 deals against a pace of 17. Where it fell short: pipeline is behind its pace.\n",
+      "status": "review",
+      "skillUsed": "artemis:leadership-report",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "leadership-report"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-1d}}",
+      "updatedAt": "{{today-1d}}"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_lr_1",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Send the November leadership report to Naledi and Idris?",
+      "summary": "Sends 2 emails with the adapter email, operation transactional. Payload: [{\"to\": \"naledi@relaywire.example\", \"subject\": \"November leadership report\", \"body_html\": \"<p>The November leadership report is ready: link to artifact art_lr_nov.</p>\", \"body_text\": \"The November leadership report is ready: see artifact art_lr_nov.\", \"idempotency_key\": \"leadership-report:art_lr_nov:1\"}, {\"to\": \"idris@relaywire.example\", \"subject\": \"November leadership report\", \"body_html\": \"<p>The November leadership report is ready: link to artifact art_lr_nov.</p>\", \"body_text\": \"The November leadership report is ready: see artifact art_lr_nov.\", \"idempotency_key\": \"leadership-report:art_lr_nov:2\"}]",
+      "skill": "artemis:leadership-report",
+      "created_by": "artemis:leadership-report",
+      "artifact_id": "art_lr_nov",
+      "content_id": null,
+      "evidence_url": "https://relaywire.quivergtm.dev/artifacts/art_lr_strategy",
+      "recommend": "yes",
+      "reason": "Scored above the high line; one key result behind pace is shown first.",
+      "score": 8.3,
+      "options": [],
+      "action": {
+        "skill": "decisions",
+        "params": {
+          "mode": "adapter",
+          "adapter": "email",
+          "operation": "transactional",
+          "payload": [
+            {
+              "to": "naledi@relaywire.example",
+              "subject": "November leadership report",
+              "body_html": "<p>The November leadership report is ready: link to artifact art_lr_nov.</p>",
+              "body_text": "The November leadership report is ready: see artifact art_lr_nov.",
+              "idempotency_key": "leadership-report:art_lr_nov:1"
+            },
+            {
+              "to": "idris@relaywire.example",
+              "subject": "November leadership report",
+              "body_html": "<p>The November leadership report is ready: link to artifact art_lr_nov.</p>",
+              "body_text": "The November leadership report is ready: see artifact art_lr_nov.",
+              "idempotency_key": "leadership-report:art_lr_nov:2"
+            }
+          ]
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today}}T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-1d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ]
+}

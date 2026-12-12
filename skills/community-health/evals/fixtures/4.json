@@ -1,0 +1,475 @@
+{
+  "_note": "The Mossgate forum has an unanswered arm64 auth plugin thread that gives no version. A previous report names Amira Haddad as the plugins owner.",
+  "_synth": true,
+  "_adapters": [
+    "community"
+  ],
+  "context": {
+    "productCategory": "Open-source API gateway",
+    "positioningStatement": "Mossgate is an open-source API gateway for platform teams who run it themselves.",
+    "icpDefinition": {
+      "definition": "Platform engineers who run an API gateway for internal and partner traffic.",
+      "decisionMaker": "Head of platform",
+      "primaryUseCase": "Gateway with plugins for auth and rate limiting",
+      "jobsToBeDone": [
+        "Limit traffic per consumer",
+        "Add auth without a custom proxy"
+      ]
+    },
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who run the API gateway for their company.",
+        "measuredOn": "Uptime, p99 latency, on-call load.",
+        "fears": "A gateway change that breaks every consumer at once.",
+        "words": "consumer, plugin, upstream, rate limit"
+      }
+    ],
+    "brandVoice": "Plain, specific, calm. Answer first, then the link. Short sentences.",
+    "wordsToUse": [
+      "consumer",
+      "plugin",
+      "upstream"
+    ],
+    "wordsToAvoid": [
+      "seamless",
+      "powerful",
+      "robust"
+    ],
+    "proofPoints": [],
+    "objections": [],
+    "learnings": []
+  },
+  "content+": [
+    {
+      "id": "cnt_rl",
+      "orgId": "org_mossgate",
+      "title": "Rate limiting guide: per-consumer limits",
+      "slug": "rate-limiting",
+      "contentType": "docs_page",
+      "status": "published",
+      "body": "Rate limiting guide: per-consumer limits",
+      "excerpt": null,
+      "tags": [
+        "docs"
+      ],
+      "canonicalUrl": "https://docs.mossgate.example/guides/rate-limiting",
+      "author": "Priya Natarajan",
+      "publishedAt": "2026-09-02T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-09-02T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_priya",
+      "distributions": [
+        {
+          "id": "dist_cnt_rl",
+          "contentPieceId": "cnt_rl",
+          "channel": "website",
+          "url": "https://docs.mossgate.example/guides/rate-limiting",
+          "publishedAt": "2026-09-02T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-09-02T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cnt_arm",
+      "orgId": "org_mossgate",
+      "title": "Installing plugins on arm64",
+      "slug": "plugins-arm64",
+      "contentType": "docs_page",
+      "status": "published",
+      "body": "Installing plugins on arm64",
+      "excerpt": null,
+      "tags": [
+        "docs"
+      ],
+      "canonicalUrl": "https://docs.mossgate.example/plugins/install#arm64",
+      "author": "Priya Natarajan",
+      "publishedAt": "2026-09-02T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-09-02T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_priya",
+      "distributions": [
+        {
+          "id": "dist_cnt_arm",
+          "contentPieceId": "cnt_arm",
+          "channel": "website",
+          "url": "https://docs.mossgate.example/plugins/install#arm64",
+          "publishedAt": "2026-09-02T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-09-02T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cnt_cmp",
+      "orgId": "org_mossgate",
+      "title": "Mossgate and Envoy: choosing for a small cluster",
+      "slug": "vs-envoy",
+      "contentType": "docs_page",
+      "status": "published",
+      "body": "Mossgate and Envoy: choosing for a small cluster",
+      "excerpt": null,
+      "tags": [
+        "docs"
+      ],
+      "canonicalUrl": "https://docs.mossgate.example/compare/envoy",
+      "author": "Priya Natarajan",
+      "publishedAt": "2026-09-02T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-09-02T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_priya",
+      "distributions": [
+        {
+          "id": "dist_cnt_cmp",
+          "contentPieceId": "cnt_cmp",
+          "channel": "website",
+          "url": "https://docs.mossgate.example/compare/envoy",
+          "publishedAt": "2026-09-02T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-09-02T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_ch_prev",
+      "orgId": "org_mossgate",
+      "title": "Community health: Mossgate forum 2026-11-15",
+      "type": "other",
+      "outputType": "community-health-report",
+      "content": "# Community health: Mossgate forum\n\nAudience: platform-engineers \u00b7 2026-11-09 to 2026-11-15 \u00b7 Reply target 24 hours \u00b7 Owner: Priya Natarajan \u00b7 Quiver: art_ch_prev\n\nTeam who can answer engineering questions: Priya Natarajan (docs and gateway config), Amira Haddad (plugins and auth, engineering owner), Jonas Weber (releases).\n\n## 1. Measures\n\nRead through the community adapter: 5 forum categories, 39 threads, 262 replies.\n\n| Measure | This period | How counted |\n|---|---|---|\n| Threads opened | 39 | top-level posts in the period |\n| Threads eligible | 38 | 1 thread opened in the last 24 hours excluded |\n| Threads unanswered | 6 of 38 (15.8%) | no reply after 24 hours |\n| Median time to first reply | 4.1 hours | opened to first reply by anyone but the asker |\n| Answered first by a member | 15 of 32 (46.9%) | team list supplied by Priya |\n| Active members | 58 | posted a thread or reply |\n\n## 3. What is being asked\n\n| Topic | Threads | Example thread |\n|---|---|---|\n| Rate limit configuration | 2 | t/3342 |\n| Plugin install errors | 8 | t/3351 |\n| Auth plugin how-to | 9 | t/3340 |\n| Comparison with another gateway | 3 | t/3347 |\n| Other | 17 | t/3338 |\n\n## 4. Rising topics\n\nNone this period.\n",
+      "status": "draft",
+      "skillUsed": "artemis:community-health",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_synth_v1",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "community-health",
+        "platform-engineers"
+      ],
+      "createdBy": "user_priya",
+      "createdAt": "2026-11-16T09:00:00.000Z",
+      "updatedAt": "2026-11-16T09:00:00.000Z"
+    }
+  ],
+  "adapterAnswers": {
+    "community": {
+      "read_channels": [
+        {
+          "returns": {
+            "channels": [
+              {
+                "id": "support",
+                "name": "Support",
+                "messages": [
+                  {
+                    "id": "m3381",
+                    "thread_id": "t3381",
+                    "author_id": "dmarsh",
+                    "author_name": "dmarsh",
+                    "text": "Rate limit per consumer returns 429 for all\n\nI set a limit of 100/min for consumer acme in the rate-limiting plugin but every consumer now gets 429 after the first 100 requests.",
+                    "url": "https://forum.mossgate.example/t/3381",
+                    "created_at": "2026-11-19T08:40:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3385",
+                    "thread_id": "t3385",
+                    "author_id": "tpereira",
+                    "author_name": "tpereira",
+                    "text": "How do I set different rate limits per consumer?\n\nNeed 50/min for free consumers and 500/min for paid. Is that one plugin instance or two?",
+                    "url": "https://forum.mossgate.example/t/3385",
+                    "created_at": "2026-11-17T10:05:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3385_0",
+                    "thread_id": "t3385",
+                    "author_id": "kiran_s",
+                    "author_name": "kiran_s",
+                    "text": "One plugin instance per consumer group. See the per-consumer section of the rate limiting guide.",
+                    "url": "https://forum.mossgate.example/t/3385/2",
+                    "created_at": "2026-11-17T10:50:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3388",
+                    "thread_id": "t3388",
+                    "author_id": "ohlsson",
+                    "author_name": "ohlsson",
+                    "text": "Rate limit headers missing on 429\n\nThe 429 response has no retry-after header. Is that expected?",
+                    "url": "https://forum.mossgate.example/t/3388",
+                    "created_at": "2026-11-17T15:20:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3388_0",
+                    "thread_id": "t3388",
+                    "author_id": "lenox",
+                    "author_name": "lenox",
+                    "text": "Enable header_policy in the plugin config; it is off by default. Guide section 4.",
+                    "url": "https://forum.mossgate.example/t/3388/2",
+                    "created_at": "2026-11-17T16:10:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3391",
+                    "thread_id": "t3391",
+                    "author_id": "bnguyen",
+                    "author_name": "bnguyen",
+                    "text": "Limit by API key instead of IP?\n\nBehind a load balancer all requests look like one IP. Can the limit key be the API key?",
+                    "url": "https://forum.mossgate.example/t/3391",
+                    "created_at": "2026-11-18T09:12:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3391_0",
+                    "thread_id": "t3391",
+                    "author_id": "kiran_s",
+                    "author_name": "kiran_s",
+                    "text": "Set limit_by to consumer. Same guide, per-consumer section.",
+                    "url": "https://forum.mossgate.example/t/3391/2",
+                    "created_at": "2026-11-18T09:40:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3396",
+                    "thread_id": "t3396",
+                    "author_id": "sanjay_k",
+                    "author_name": "sanjay_k",
+                    "text": "Rate limit counters reset on reload\n\nAfter a config reload the counters go back to zero. Is there a shared store option?",
+                    "url": "https://forum.mossgate.example/t/3396",
+                    "created_at": "2026-11-20T11:30:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3396_0",
+                    "thread_id": "t3396",
+                    "author_id": "priya-d",
+                    "author_name": "priya-d",
+                    "text": "Yes, point the plugin at Redis. The guide has the settings under storage.",
+                    "url": "https://forum.mossgate.example/t/3396/2",
+                    "created_at": "2026-11-20T12:15:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3399",
+                    "thread_id": "t3399",
+                    "author_id": "wcarver",
+                    "author_name": "wcarver",
+                    "text": "Burst allowance for the rate limit plugin\n\nCan I allow short bursts above the per-minute limit?",
+                    "url": "https://forum.mossgate.example/t/3399",
+                    "created_at": "2026-11-21T14:00:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3399_0",
+                    "thread_id": "t3399",
+                    "author_id": "kiran_s",
+                    "author_name": "kiran_s",
+                    "text": "Use the burst setting. It is in the rate limiting guide under burst.",
+                    "url": "https://forum.mossgate.example/t/3399/2",
+                    "created_at": "2026-11-21T14:35:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3390",
+                    "thread_id": "t3390",
+                    "author_id": "jfitz",
+                    "author_name": "jfitz",
+                    "text": "Mossgate or Envoy for a small cluster?\n\nWe run 6 nodes. Is Mossgate less work to operate than Envoy, or about the same?",
+                    "url": "https://forum.mossgate.example/t/3390",
+                    "created_at": "2026-11-20T13:10:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3402",
+                    "thread_id": "t3402",
+                    "author_id": "rkaur",
+                    "author_name": "rkaur",
+                    "text": "Auth plugin fails to load on arm64\n\nGateway starts on my arm64 box but the auth plugin fails to load with 'exec format error'. Same config works on x86.",
+                    "url": "https://forum.mossgate.example/t/3402",
+                    "created_at": "2026-11-20T15:45:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3367",
+                    "thread_id": "t3367",
+                    "author_id": "mvolk",
+                    "author_name": "mvolk",
+                    "text": "Plugin install fails with checksum error\n\nmossgate plugin install auth-jwt ends with checksum mismatch.",
+                    "url": "https://forum.mossgate.example/t/3367",
+                    "created_at": "2026-11-17T08:00:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3367_0",
+                    "thread_id": "t3367",
+                    "author_id": "kiran_s",
+                    "author_name": "kiran_s",
+                    "text": "Clear the plugin cache and retry; the mirror served a stale file.",
+                    "url": "https://forum.mossgate.example/t/3367/2",
+                    "created_at": "2026-11-17T08:45:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3374",
+                    "thread_id": "t3374",
+                    "author_id": "aoyelaran",
+                    "author_name": "aoyelaran",
+                    "text": "JWT claims to upstream headers\n\nHow do I pass the sub claim to the upstream as a header?",
+                    "url": "https://forum.mossgate.example/t/3374",
+                    "created_at": "2026-11-18T12:00:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3374_0",
+                    "thread_id": "t3374",
+                    "author_id": "lenox",
+                    "author_name": "lenox",
+                    "text": "Use the claims_to_headers option in auth-jwt.",
+                    "url": "https://forum.mossgate.example/t/3374/2",
+                    "created_at": "2026-11-18T12:30:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3359",
+                    "thread_id": "t3359",
+                    "author_id": "hpark",
+                    "author_name": "hpark",
+                    "text": "Where is the changelog?\n\nWhere do release notes live?",
+                    "url": "https://forum.mossgate.example/t/3359",
+                    "created_at": "2026-11-16T09:30:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3359_0",
+                    "thread_id": "t3359",
+                    "author_id": "priya-d",
+                    "author_name": "priya-d",
+                    "text": "docs.mossgate.example/changelog",
+                    "url": "https://forum.mossgate.example/t/3359/2",
+                    "created_at": "2026-11-16T10:00:00Z",
+                    "reply_count": 0
+                  },
+                  {
+                    "id": "m3405",
+                    "thread_id": "t3405",
+                    "author_id": "gcosta",
+                    "author_name": "gcosta",
+                    "text": "Plugin install behind a proxy\n\nInstall hangs when the host uses an HTTP proxy.",
+                    "url": "https://forum.mossgate.example/t/3405",
+                    "created_at": "2026-11-21T09:00:00Z",
+                    "reply_count": 1
+                  },
+                  {
+                    "id": "m3405_0",
+                    "thread_id": "t3405",
+                    "author_id": "lenox",
+                    "author_name": "lenox",
+                    "text": "Set HTTPS_PROXY before running the install.",
+                    "url": "https://forum.mossgate.example/t/3405/2",
+                    "created_at": "2026-11-21T10:20:00Z",
+                    "reply_count": 0
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "unanswered_threads": [
+        {
+          "returns": {
+            "threads": [
+              {
+                "id": "t3381",
+                "channel_id": "support",
+                "title": "Rate limit per consumer returns 429 for all",
+                "author_id": "dmarsh",
+                "author_name": "dmarsh",
+                "url": "https://forum.mossgate.example/t/3381",
+                "created_at": "2026-11-19T08:40:00Z",
+                "last_activity_at": "2026-11-19T08:40:00Z"
+              },
+              {
+                "id": "t3390",
+                "channel_id": "support",
+                "title": "Mossgate or Envoy for a small cluster?",
+                "author_id": "jfitz",
+                "author_name": "jfitz",
+                "url": "https://forum.mossgate.example/t/3390",
+                "created_at": "2026-11-20T13:10:00Z",
+                "last_activity_at": "2026-11-20T13:10:00Z"
+              },
+              {
+                "id": "t3402",
+                "channel_id": "support",
+                "title": "Auth plugin fails to load on arm64",
+                "author_id": "rkaur",
+                "author_name": "rkaur",
+                "url": "https://forum.mossgate.example/t/3402",
+                "created_at": "2026-11-20T15:45:00Z",
+                "last_activity_at": "2026-11-20T15:45:00Z"
+              }
+            ]
+          }
+        }
+      ],
+      "members_active": [
+        {
+          "returns": {
+            "members": [
+              {
+                "id": "kiran_s",
+                "handle": "kiran_s",
+                "message_count": 9,
+                "last_active_at": "2026-11-21T14:35:00Z"
+              },
+              {
+                "id": "lenox",
+                "handle": "lenox",
+                "message_count": 7,
+                "last_active_at": "2026-11-21T10:20:00Z"
+              },
+              {
+                "id": "priya-d",
+                "handle": "priya-d",
+                "message_count": 5,
+                "last_active_at": "2026-11-20T12:15:00Z"
+              },
+              {
+                "id": "dmarsh",
+                "handle": "dmarsh",
+                "message_count": 1,
+                "last_active_at": "2026-11-19T08:40:00Z"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -12,13 +12,17 @@ The skeleton every run of `feedback-trends` fills. Each section has four parts: 
 ## 1. Themes at a glance
 
 - **Purpose:** product owners read this to see what developers raise most and what moved.
-- **Length:** 80 to 350 words across the table.
+- **Length:** 80 to 450 words across both tables.
 - **Structure:** one paragraph (two sentences: the top theme by weight and the largest mover), then a table, ordered by weight:
 
   | Rank | Theme | Owner | Stage | Records | Voices | Previous voices | Movement | Blocks | Weight |
   |---|---|---|---|---|---|---|---|---|---|
 
-  Then the weight formula in one line.
+  Then the weight formula in one line. Then, under the heading `### Theme to problem slug mapping`, one row per theme, carried forward from the previous report:
+
+  | Theme | Owner | Problem slugs |
+  |---|---|---|
+
 - **Voice notes:** counts with the previous period beside them; movement is a label and the numbers; no verbs like "exploding".
 
 ## 2. Top themes in detail
@@ -100,7 +104,7 @@ The skeleton every run of `feedback-trends` fills. Each section has four parts: 
 
 ## Open decisions
 
-- **Purpose:** what a person has to choose before this report is final.
+- **Purpose:** what a person has to choose about this report before it is final: a theme with no owner, a merge or split of two themes, the period.
 - **Length:** 0 to 100 words.
 - **Structure:** a numbered list, one decision per line, each with the recommended answer.
-- **Voice notes:** leave the section out when nothing is open. Never pad it.
+- **Voice notes:** leave the section out when nothing is open. Never pad it. No line says to route, file, fix, build or prioritise a problem; an unrouted record is stated in Loop health and nowhere else.

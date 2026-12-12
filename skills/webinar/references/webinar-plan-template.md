@@ -19,12 +19,12 @@ The skeleton every run of `artemis:webinar` fills. Each section has four parts: 
   |---|---|
   | Goal and its one measure | |
   | Baseline | |
-  | Topic and why it won | |
+  | Topic, the customer phrase in its title, and why it won | |
   | Format and length | |
   | Hosts and guests | |
   | Date options and clash check | |
 
-- **Voice notes:** baseline is a number with its source or "no baseline"; no target without a baseline.
+- **Voice notes:** baseline is a number with its source or "no baseline"; no target without a baseline. A goal measure the request did not give is marked "assumed".
 
 ## 2. Outline and run of show
 
@@ -71,7 +71,7 @@ The skeleton every run of `artemis:webinar` fills. Each section has four parts: 
   | Send | Segment | Subject | Purpose | Next step |
   |---|---|---|---|---|
 
-- **Voice notes:** one next step per email; the recording linked in the first send.
+- **Voice notes:** one next step per email, one action with no "then" or "and" after it; the recording linked in the first send.
 
 ## 7. Measurement
 
@@ -99,5 +99,5 @@ The skeleton every run of `artemis:webinar` fills. Each section has four parts: 
 
 - **Purpose:** what a person has to choose before anything goes out.
 - **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one per decision item, each with the recommended answer.
-- **Voice notes:** leave the section out when nothing is open. Never pad it.
+- **Structure:** a numbered list, one per decision item, each with the recommended answer: the plan, the promotion emails, each post on its own, the follow-up sequence. The final message's Decisions block has the same items in the same order.
+- **Voice notes:** this is the last section; tasks and assumptions never follow it. Never pad it.

@@ -12,7 +12,7 @@ Window 3 to 26 Nov 2026 · Written 27 Nov 2026 · Owner: Imani Brooks, product m
 
 ## 1. What the conversations say
 
-Lost (6): four of six buyers named copy time on large databases as what ended the evaluation. Stated, three of those four said "price"; the conversations show they never asked for a discount and each asked how long a branch takes on a 500 GB database. One buyer named a missing Terraform provider; one named support response time. Won (2) and churned (1) are too few for patterns; the signals are in section 3. Pattern: branch creation time on large databases. Signals: Terraform provider, support, onboarding docs.
+Lost (6): four of six buyers named copy time on large databases as what ended the evaluation. Stated, all four said "price"; the conversations show they never asked for a discount and each asked how long a branch takes at their own size, or tested it. One buyer named a missing Terraform provider; one paused the project. Won (2) and churned (1) are too few for patterns; the signals are in section 3. Pattern: branch creation time on large databases. Signals: Terraform provider, timing, support response time (churned).
 
 ## 2. Conversations
 
@@ -34,11 +34,21 @@ Lost (6)
 
 | Primary reason | Conversations | Of total | Secondary mentions | Competitors involved | Pattern or signal |
 |---|---|---|---|---|---|
-| time to value | 4 | 4 of 6 | price (3) | Forkbase, Snapdb | Pattern |
+| time to value | 4 | 4 of 6 | price (4) | Forkbase, Snapdb | Pattern |
 | integration | 1 | 1 of 6 | none | Forkbase | Signal, one conversation |
 | timing and priority | 1 | 1 of 6 | none | none | Signal, one conversation |
 
-Won (2): both name branch speed on their own data; two of two conversations, a signal. Churned (1): support response time; one conversation, a signal.
+Won (2)
+
+| Primary reason | Conversations | Of total | Secondary mentions | Competitors involved | Pattern or signal |
+|---|---|---|---|---|---|
+| time to value | 2 | 2 of 2 | none | Forkbase | Signal, two conversations |
+
+Churned (1)
+
+| Primary reason | Conversations | Of total | Secondary mentions | Competitors involved | Pattern or signal |
+|---|---|---|---|---|---|
+| support | 1 | 1 of 1 | none | none | Signal, one conversation |
 
 ## 4. Forces
 
@@ -53,7 +63,7 @@ Won (2): both name branch speed on their own data; two of two conversations, a s
 
 | Context entry (quoted) | Field | Conversations touching it | Verdict | Context proposal |
 |---|---|---|---|---|
-| "Branches in seconds, at any size" | `keyDifferentiators` | 6 | contradicted for databases above 400 GB (4 of 4 above that size) | Yes: qualify the claim with the measured size range |
+| "Branches in seconds, at any size" | `keyDifferentiators` | 6 | contradicted for databases above 400 GB (3 of 3 above that size) | Yes: qualify the claim with the measured size range |
 | "Won't scale past our data" | `objections` | 4 | supported as an objection; the answer in context has no benchmark | Yes: add a benchmark to the answer once measured |
 | "One shared staging is tolerated" | `switchingDynamics` | 5 | supported | No |
 

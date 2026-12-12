@@ -1,0 +1,29 @@
+{
+  "_note": "The last beta plan was for backend-leads.",
+  "artifacts+": [
+    {
+      "id": "art_beta_prev",
+      "orgId": "org_relaywire",
+      "title": "Beta program: Replay API early access 2026-10-20",
+      "type": "other",
+      "outputType": "beta-program-plan",
+      "content": "# Beta program: Replay API early access\n\nAudience: backend-leads \u00b7 2026-10-20\n\n## 1. Tiers\n\n| Tier | Learning question | Seats | Exit signal |\n|---|---|---|---|\n| Alpha | Does replay of a 24-hour window finish without help? | 10 | Two successful replays |\n",
+      "status": "approved",
+      "skillUsed": "artemis:beta-program",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "beta-program",
+        "backend-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    }
+  ]
+}

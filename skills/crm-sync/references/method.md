@@ -32,6 +32,7 @@ Fields the skill writes. Names are the workspace's, from the mapping.
 | Last active date | Each run | From the analytics read |
 | Usage, 28 days | Each run | A count of milestone events, not payloads |
 | Account id | Empty | Product account identifier used for matching |
+| Company domain | Company created or empty | The match key that links a contact to its company; never for free-mail domains |
 
 Any other field is untouched.
 
@@ -78,11 +79,11 @@ The skill builds its change set in this shape before writing, so the report can 
 }
 ```
 
-The report lists the record id from the CRM, not the hash or the email.
+The report lists the record id from the CRM, not the hash or the email. A contact that is not in the CRM yet is listed by `<window end YYYY-MM-DD>:<position in the change set>`, marked "new".
 
 ## Batch decision payload
 
-Batches are cut by serialized size, never by count: a batch's `summary` stays under 9,000 characters, its `action.params` under 14 KB and its whole serialized `action` under 9,000 characters (Quiver rejects 10,000 characters of `summary` or `action`, and 16 KB of `action.params`). In practice that is 20 to 25 records. A change set of 60 records becomes three decisions, keys `crm-sync:<artifact id>:batch-1` to `batch-3`. Each batch carries `seen` with one `email_hash` per record, in payload order, so the `decisions` skill can `mark_seen` what it wrote.
+Batches are cut by serialized size, never by count: a batch's `summary` stays under 9,000 characters, its `action.params` under 14 KB and its whole serialized `action` under 9,000 characters (Quiver rejects 10,000 characters of `summary` or `action`, and 16 KB of `action.params`). In practice that is 20 to 25 records. A change set of 60 records becomes three decisions, keys `crm-sync:<artifact id>:batch-1` to `batch-3`. Each batch carries `seen` with one key per record, in payload order (the `email_hash`, or `<window end YYYY-MM-DD>:<position in the change set>` when the session cannot compute a hash), so the `decisions` skill can `mark_seen` what it wrote.
 
 ```json
 {

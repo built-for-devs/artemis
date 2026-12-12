@@ -20,6 +20,7 @@ This skill writes or revises one audience block from research and quotes. Every 
 
 ## Intake
 
+0. **Route first.** When the message is a yes (or "go ahead") to proposing an audience block, skip everything below and follow "When the person answers yes". Do not redraft and do not raise a new decision.
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: the `audiences` map (every entry, so the new block can be compared and kept consistent), `icpDefinition` when there is no map, `positioningStatement`, `productCategory`, `coreProblem`, `messagingPillars`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections`, `switchingDynamics`, `learnings`.
 2. **Which job.** Decide from the input and the map: create (the slug is not in the map), revise (it is), split (one entry holds two groups), or merge (two entries are one group). If the person's wording is ambiguous, ask one question: "Is this a new audience or a revision of `<slug>`?"
 3. **Lists.** `list_research_entries(segment: <audience slug>)` (research entries carry the audience as `contact_segment`; they have no tags), then `get_research_entry` for each entry cited. For a new audience with no segment yet, list all entries and select those whose participants match the description. `list_quotes` for the same people. `list_competitors` only when competitor reviews name this group's complaints. `list_artifacts(type: "other")` titled "Audience" for an earlier profile.
@@ -40,7 +41,7 @@ Load `references/method.md` for the evidence grades, the split and merge tests a
 7. **Write how they evaluate and buy.** Who evaluates, who decides, who can block, and what each does (reads docs, runs the quickstart, asks peers, files a security review). Keep to what research shows; mark the rest to validate.
 8. **Write the anti-personas.** People who look like the audience in role or company but get little value, with the signal that tells them apart. Each anti-persona that raises a repeat objection links to that `objections` entry.
 9. **Diff against the current entry.** For a revision, list each field as current value, proposed value, evidence. An unchanged field is not re-proposed. For a split, show both new entries and what moved from the old one. For a merge, show which entry survives.
-10. **Draft the context block** exactly as it will be proposed, and list what is not proposed (grade C) with a validation task for each.
+10. **Draft the context block** exactly as it will be proposed, and list what is not proposed (grade C) with a validation task for each. The block is the complete map, every other entry copied in full. Grades are for what this profile adds or changes: every added or changed value in the block is grade A or B, and grade C ones stay out of it, each with a validation task. A value a person already approved into context and this run does not change is copied as it is and gets no grade: name those under the block in one line, "Already in context, unchanged: <the values>." When the research contradicts such a value, changing or removing it is a change, with its own row in section 1.
 11. **Score** against the rubric and route by conventions section 6.
 
 ## Output
@@ -49,8 +50,23 @@ Load `references/method.md` for the evidence grades, the split and merge tests a
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Audience: <name> <YYYY-MM-DD>", skill_used: "artemis:audiences", tags: ["artemis", "audiences", "<audience slug>"])`. A same-day rerun for the same audience calls `update_artifact`.
 - **Tasks.** One `create_task` per grade C statement worth validating, filed after the decision is answered yes: a dated, concrete request (for example, "Interview three security engineers about who signs off on rotation tooling").
 - **Context proposal.** After a yes: `get_context`, then `propose_context_update` on `audiences` with the complete map (the new or revised entry plus every other entry unchanged), or on `icpDefinition` when the workspace has no map, with a rationale citing the research entry ids and the artifact link. Never `apply_context_update`.
+- **Field diff.** Section 1 lists a row only for a field that changes, with its Current, Proposed, Evidence and Grade. An unchanged field gets no row, not even one that says "No change". The complete map in section 9 still carries every entry.
 - **Score.** Against the rubric, routed by conventions section 6.
-- **Ends with.** One `yes_no` decision: "Propose the `<slug>` audience block to context as drafted?", with the score, the biggest reason and the strongest research link. `action: { "skill": "audiences", "params": { "step": "propose", "artifact_id": <id> } }`. On a yes, run the proposal and the tasks, then `complete_decision(id, result_url)` with the proposal link.
+- **Ends with.** One `yes_no` decision: "Propose the `<slug>` audience block to context as drafted?", with the score, the biggest reason and the strongest research link. `action: { "skill": "audiences", "params": { "step": "propose", "artifact_id": <id> } }`. On a yes, run the proposal and the tasks, then `complete_decision(id, result_url)` with the artifact's link.
+
+## When the person answers yes
+
+A message that says yes to proposing an audience is the answer to the decision this skill raised. Do not redraft. In order:
+
+1. `list_decisions(status: "answered")`. Take the one whose `skill` is `artemis:audiences` and whose `action.params.step` is `propose`, and whose question names the audience in the message. Its `answer.choice` must be `yes`. When none matches, say so and stop.
+2. `get_artifact(id)` with its `action.params.artifact_id`. Read section 9 (the block) and section 8 (the claims to validate).
+3. `get_context`, then `propose_context_update` on `audiences` with `op: "correct"`, `what_is_wrong` (a correction needs it: "The map has no `platform-security` entry.") and `value` the complete map: the entries this profile adds or changes come from the block in section 9, and every other entry is copied as `get_context` returns it now, so an edit made since the draft is not undone. Never `op: "add"` with the new entry alone. The rationale cites the research entry ids from section 2 and the artifact link.
+4. `create_task` for each row of section 8, dated and concrete.
+5. `complete_decision(id, result_url)` where `result_url` is the decision's own `artifact_url` from step 1. The proposal returns a log id and no link, and an address you put together yourself, such as the Context page's, is never a `result_url`. Never `apply_context_update`.
+
+## Final message
+
+The first line of the final message is: `Using: <job> of <slug>; current entry: <whoTheyAre of the entry in context, one line>; <n> research entries.` For a create, the current entry reads `none`. Then the artifact link, the score and the decision.
 
 ## Pitfalls
 

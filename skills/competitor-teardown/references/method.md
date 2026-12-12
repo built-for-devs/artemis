@@ -33,7 +33,7 @@ For each of the seven stages, record: **what the competitor offers**, **what the
 | Expansion | Upgrade path, team features, SSO, limits at the next tier, price at 10x usage |
 | Advocacy | Community presence, referral or showcase programs, public customer stories, contributor activity |
 
-A stage that needs an account the workspace does not hold is "not walked" and carries only what public pages state, labelled "claimed, not verified".
+A stage that asks at its first step for an account the workspace does not hold is "not walked" and carries only what public pages state, labelled "claimed, not verified".
 
 ## Timing a quickstart
 
@@ -43,7 +43,7 @@ Start the clock when the first docs page loads. Stop at the first working output
 
 1. Take three usage points from the audience entry and research: the median, ten times the median and one tenth of it. Name the research entry that supports each.
 2. For each, compute the monthly cost on the competitor's published tiers, with the arithmetic shown.
-3. Compute the same for the workspace's published price from the workspace's own pricing page (read it with the browser adapter; do not take it from memory).
+3. Compute the same for the workspace's published price from the workspace's own pricing page (read it with the browser adapter; do not take it from memory). When the page cannot be read and context has no price, the column says "not read" and the coverage table names it; no decision is raised for it.
 4. Show the break-even usage where the cheaper option changes, when there is one.
 5. List everything excluded: unpublished overage, support plans, annual discounts.
 

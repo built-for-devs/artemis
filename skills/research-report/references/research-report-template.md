@@ -2,6 +2,8 @@
 
 The skeleton every run of `research-report` fills. Sections 2 to 5 are the publishable body saved as the content record; the rest stay in the artifact. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**.
 
+A short report (signals asked to support a prevalence claim) keeps every heading below; a section the data cannot fill holds one line, "Not applicable: <reason>", and the lengths do not apply.
+
 ## Title block
 
 - **Purpose:** tells the approver what the report is, for whom and on what data.
@@ -31,21 +33,21 @@ The skeleton every run of `research-report` fills. Sections 2 to 5 are the publi
 
 - **Purpose:** a reader gets the answer in a minute.
 - **Length:** 80 to 150 words.
-- **Structure:** one paragraph with the three strongest findings, each with its number and n.
+- **Structure:** one paragraph with the three strongest findings, each number written as `<count> of <n> (<percent>%, 95% interval <low> to <high>)`.
 - **Voice notes:** open with the question's answer; no adjectives about the findings.
 
 ## 3. Findings
 
 - **Purpose:** the reader sees each claim, its number and the chart that proves it.
 - **Length:** 80 to 150 words per finding; three to seven findings.
-- **Structure:** one subsection per finding: the claim as a heading; a paragraph opening with the number; a figure line (`count of n, percent, 95% interval`); the chart table (`references/method.md`); one sentence on what it means for the audience.
+- **Structure:** one subsection per finding: the claim as a heading; a paragraph opening with the number; a figure line (`<count> of <n> (<percent>%, 95% interval <low> to <high>)`); the chart table (`references/method.md`); one sentence on what it means for the audience.
 - **Voice notes:** no causal words; subgroup findings only at n of 30 or more; quotes only if marked publishable.
 
 ## 4. Where the data cuts against us
 
 - **Purpose:** the reader sees the result that complicates the company's position.
 - **Length:** 60 to 200 words.
-- **Structure:** one or two findings in the same format as section 3, then the context proposal raised.
+- **Structure:** one or two findings in the same format as section 3, each with its own chart table (never "see the chart above"), then the context proposal raised.
 - **Voice notes:** state it as plainly as a favourable finding. Leave the section out only when no hypothesis was contradicted, and say so in one line.
 
 ## 5. Method and limits
@@ -60,7 +62,7 @@ The skeleton every run of `research-report` fills. Sections 2 to 5 are the publi
 - **Purpose:** the web team builds the page from this copy.
 - **Length:** 120 to 300 words.
 - **Structure:** the table from `references/method.md` filled with final copy, then the gating choice and its reason.
-- **Voice notes:** `brandVoice`; the headline is a finding, not a title.
+- **Voice notes:** `brandVoice`; the headline is a finding, not a title. Numbers are counts of n, with no percent sign.
 
 ## 7. Launch plan
 

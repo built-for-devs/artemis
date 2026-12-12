@@ -19,8 +19,8 @@ import { recordProblems } from "./rules.ts";
 import { isBootstrapBase } from "./schema.ts";
 import { usableBaseProblems } from "./verify.ts";
 
-/** What a change to an AFTER_PROMPT_CODE entry is compared on: the whole file, or a part of it. */
-type Compare = (before: string | null, after: string | null) => boolean;
+/** The part of an AFTER_PROMPT_CODE file that counts, when it is not the whole file. */
+type Pick = (text: string | null) => unknown;
 
 const parseJson = (text: string | null): Record<string, unknown> => {
   try {
@@ -32,22 +32,16 @@ const parseJson = (text: string | null): Record<string, unknown> => {
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 
 /** The runtime dependencies in package.json; its version and scripts change no eval. */
-const dependencies: Compare = (a, b) => {
-  const pick = (t: string | null) => {
-    const j = parseJson(t);
-    return { dependencies: j["dependencies"], overrides: j["overrides"], type: j["type"], engines: j["engines"] };
-  };
-  return !same(pick(a), pick(b));
+const dependencies: Pick = (text) => {
+  const j = parseJson(text);
+  return { dependencies: j["dependencies"], overrides: j["overrides"], type: j["type"], engines: j["engines"] };
 };
 
 /** Every locked package except the root entry, whose version moves with each release. */
-const lockedPackages: Compare = (a, b) => {
-  const pick = (t: string | null) => {
-    const packages = { ...((parseJson(t)["packages"] ?? {}) as Record<string, unknown>) };
-    delete packages[""];
-    return packages;
-  };
-  return !same(pick(a), pick(b));
+const lockedPackages: Pick = (text) => {
+  const packages = { ...((parseJson(text)["packages"] ?? {}) as Record<string, unknown>) };
+  delete packages[""];
+  return packages;
 };
 
 /**
@@ -60,25 +54,19 @@ export const MANIFEST_METADATA = [
 ] as const;
 
 /** The plugin manifest without its metadata fields. */
-const manifestRuntime: Compare = (a, b) => {
-  const pick = (t: string | null) => {
-    const kept = { ...parseJson(t) };
-    for (const key of MANIFEST_METADATA) delete kept[key];
-    return kept;
-  };
-  return !same(pick(a), pick(b));
+const manifestRuntime: Pick = (text) => {
+  const kept = { ...parseJson(text) };
+  for (const key of MANIFEST_METADATA) delete kept[key];
+  return kept;
 };
 
 /** The spend caps in src/config.ts DEFAULTS; the model ids there reach the fingerprint. */
-const spendDefaults: Compare = (a, b) => {
-  const pick = (t: string | null) => ["perJobUsd", "perDayUsd"].map((k) => (t ? (new RegExp(`\\b${k}:\\s*([0-9.]+)`).exec(t)?.[1] ?? null) : null));
-  return !same(pick(a), pick(b));
-};
+const spendDefaults: Pick = (text) => ["perJobUsd", "perDayUsd"].map((k) => (text ? (new RegExp(`\\b${k}:\\s*([0-9.]+)`).exec(text)?.[1] ?? null) : null));
 
 /**
  * What changes eval results and the fingerprint probe cannot run, so any change here runs every
  * skill. A path ending in "/" is a folder; any other path also matches files that start with it.
- * Markdown never counts. `compare` narrows a file to the part that matters.
+ * Markdown never counts. `pick` narrows a file to the part that matters.
  *
  * Not listed, because the probe runs it: the agent loop (src/runner/loop.ts), the tool runner and
  * its handlers (src/runner/tools.ts), every fake-Quiver tool (src/eval/fake-quiver*), how the
@@ -86,14 +74,14 @@ const spendDefaults: Compare = (a, b) => {
  * (src/quiver/), grading and pass/fail (src/eval/), reading the grader's reply (src/util/json.ts)
  * and the skill loader (src/skills/loader.ts).
  */
-export const AFTER_PROMPT_CODE: readonly { path: string; why: string; compare?: Compare }[] = [
+export const AFTER_PROMPT_CODE: readonly { path: string; why: string; pick?: Pick }[] = [
   // Retries, backoff and spend caps act only on model errors and real costs; the probe's scripted
   // adapter never fails and costs nothing.
   { path: "src/gateway/index.ts", why: "the gateway's retries and spend caps" },
   // Prices turn tokens into the cost the spend caps stop a run at.
   { path: "src/gateway/prices.ts", why: "the model prices behind the spend caps" },
   // The default spend caps can stop a run part-way.
-  { path: "src/config.ts", why: "the default spend caps", compare: spendDefaults },
+  { path: "src/config.ts", why: "the default spend caps", pick: spendDefaults },
   // Turns each request into a provider SDK call. The probe replaces the providers, and their SDKs
   // would reach the network.
   { path: "src/gateway/providers/", why: "the gateway's provider requests" },
@@ -104,10 +92,10 @@ export const AFTER_PROMPT_CODE: readonly { path: string; why: string; compare?: 
   { path: "scripts/claude-code-eval/", why: "the Claude Code harness" },
   // `claude --plugin-dir` loads the plugin from this manifest: its name (every skill is named
   // under it), component paths, MCP servers, hooks and settings. Metadata fields do not count.
-  { path: ".claude-plugin/plugin.json", why: "the plugin manifest Claude Code loads", compare: manifestRuntime },
+  { path: ".claude-plugin/plugin.json", why: "the plugin manifest Claude Code loads", pick: manifestRuntime },
   // A dependency bump can change the MCP SDK, zod schemas and error text the evals see.
-  { path: "package.json", why: "the runtime dependencies", compare: dependencies },
-  { path: "package-lock.json", why: "the locked dependencies", compare: lockedPackages },
+  { path: "package.json", why: "the runtime dependencies", pick: dependencies },
+  { path: "package-lock.json", why: "the locked dependencies", pick: lockedPackages },
 ];
 
 /** The path rule, used only when a commit cannot be fingerprinted. `code` inputs ignore Markdown and the release CLI. */
@@ -198,10 +186,19 @@ function afterPromptReasons(git: Git, base: string, head: string): string[] {
   const byWhy = new Map<string, string[]>();
   for (const entry of AFTER_PROMPT_CODE) {
     const changed = changedFiles(git.blobs(base, entry.path) ?? {}, git.blobs(head, entry.path) ?? {}, (p) => !p.endsWith(".md") && p.startsWith(entry.path));
-    const real = entry.compare ? changed.filter((p) => entry.compare!(git.show(base, p), git.show(head, p))) : changed;
+    const real = entry.pick ? changed.filter((p) => !same(entry.pick!(git.show(base, p)), entry.pick!(git.show(head, p)))) : changed;
     if (real.length) byWhy.set(entry.why, [...(byWhy.get(entry.why) ?? []), ...real]);
   }
   return [...byWhy].map(([why, files]) => `${why} changed (${listed(files)}), which the eval fingerprint cannot check`);
+}
+
+/** What AFTER_PROMPT_CODE holds at a commit: per file, its blob id or the part of it that counts. Equal at two commits exactly when afterPromptReasons finds no change. */
+export function afterPromptState(git: Git, rev: string): [string, unknown][] {
+  return AFTER_PROMPT_CODE.flatMap((entry) =>
+    Object.entries(git.blobs(rev, entry.path) ?? {})
+      .filter(([p]) => !p.endsWith(".md") && p.startsWith(entry.path))
+      .map(([p, blob]): [string, unknown] => [p, entry.pick ? entry.pick(git.show(rev, p)) : blob]),
+  );
 }
 
 function pathRuleReasons(git: Git, base: string, head: string): string[] {

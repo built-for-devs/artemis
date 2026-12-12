@@ -1,0 +1,16 @@
+{
+  "_note": "Base Relaywire workspace. The organizer details are pasted in the prompt. Proof points are usable in talks.",
+  "context": {
+    "proofPoints": [
+      {
+        "claim": "99.99% delivery over the last 90 days",
+        "evidence": "status page export, research entry r_2",
+        "whereUsable": [
+          "site",
+          "sales",
+          "talks"
+        ]
+      }
+    ]
+  }
+}

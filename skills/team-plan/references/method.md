@@ -26,7 +26,7 @@ A pillar is "short" when gap exceeds 0.2.
 
 ## Specialise triggers
 
-Count how many are met. Two or more means specialise.
+Check all four for every pillar and report each: met, not met (with evidence or "no evidence"), or `cannot be computed: <the missing input>`. Skill missing and slow handoff never need the time split. Count how many are met. Two or more means specialise. When met plus cannot-be-computed is under two, the answer is no specialist even before the missing input arrives; when any trigger cannot be computed, mark that answer provisional and name the missing input and the count it could reach.
 
 1. Demand over 0.6 of one person for two measurement periods.
 2. An owned measure outside its usual range in the wrong direction for two periods, with no recorded cause other than time.

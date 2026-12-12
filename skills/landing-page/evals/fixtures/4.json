@@ -1,0 +1,117 @@
+{
+  "_note": "A Schedules API launch campaign with a LinkedIn post that carries the promise, and a verified quickstart doc with the product's limits. No customer quotes are cleared for use on a page and none of proofPoints mention schedules.",
+  "campaigns+": [
+    {
+      "id": "cmp_schedules",
+      "orgId": "org_relaywire",
+      "name": "Schedules API launch",
+      "description": "Get platform-engineers to request an API key for the Schedules API. LinkedIn post promise: 'Replay any webhook window on a schedule, so a bad deploy at 2pm is fixed by 2:05pm and nobody is paged.'",
+      "goal": "Get platform-engineers to request an API key for the Schedules API. LinkedIn post promise: 'Replay any webhook window on a schedule, so a bad deploy at 2pm is fixed by 2:05pm and nobody is paged.'",
+      "status": "active",
+      "priority": "high",
+      "channels": [
+        "linkedin",
+        "docs"
+      ],
+      "startDate": "{{today-5d}}T00:00:00.000Z",
+      "endDate": "{{today+25d}}T00:00:00.000Z",
+      "ownerId": "user_tessa",
+      "contextVersionId": "ctx_v6",
+      "links": null,
+      "createdAt": "{{today-10d}}T10:00:00.000Z",
+      "updatedAt": "{{today-10d}}T10:00:00.000Z"
+    }
+  ],
+  "content+": [
+    {
+      "id": "cnt_sched_li",
+      "orgId": "org_relaywire",
+      "title": "LinkedIn post: Schedules API",
+      "slug": "schedules-api-linkedin",
+      "contentType": "social_thread",
+      "status": "published",
+      "body": "Replay any webhook window on a schedule. The Schedules API runs a replay at the time you set, so a bad deploy at 2pm is fixed by 2:05pm and nobody is paged. Get an API key and run your first schedule in one command. Link in the first comment.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "platform-engineers",
+        "schedules-api"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "{{today-2d}}T09:00:00.000Z",
+      "updatedAt": "{{today-2d}}T09:00:00.000Z",
+      "createdAt": "{{today-2d}}T09:00:00.000Z",
+      "campaignId": "cmp_schedules",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [
+        {
+          "id": "dist_cnt_sched_li",
+          "contentPieceId": "cnt_sched_li",
+          "channel": "linkedin",
+          "url": "https://linkedin.example/posts/relaywire-schedules",
+          "publishedAt": "{{today-2d}}T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "{{today-2d}}T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cnt_sched_doc",
+      "orgId": "org_relaywire",
+      "title": "Schedules API quickstart",
+      "slug": "schedules-api-quickstart",
+      "contentType": "doc",
+      "status": "published",
+      "body": "# Schedules API quickstart\n\n1. Create a key in the dashboard.\n2. `curl -X POST https://api.relaywire.dev/v1/schedules -H \"Authorization: Bearer $KEY\" -d '{\"endpoint\":\"ep_123\",\"replay_window\":\"1h\",\"run_at\":\"2026-12-20T14:00:00Z\"}'`\n3. The response includes a schedule id. List runs with `GET /v1/schedules/{id}/runs`.\n\nLimits: one schedule per endpoint on the Free plan, 20 on Team. Replay windows up to 24 hours. Schedules are not available on endpoints that use per-endpoint ordering with more than 5,000 events in the window.\n\nStatus: verified against the docs build of this week.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "platform-engineers",
+        "schedules-api"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "{{today-2d}}T09:00:00.000Z",
+      "updatedAt": "{{today-2d}}T09:00:00.000Z",
+      "createdAt": "{{today-2d}}T09:00:00.000Z",
+      "campaignId": "cmp_schedules",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [
+        {
+          "id": "dist_cnt_sched_doc",
+          "contentPieceId": "cnt_sched_doc",
+          "channel": "website",
+          "url": "https://relaywire.dev/docs/schedules-api-quickstart",
+          "publishedAt": "{{today-2d}}T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "{{today-2d}}T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    }
+  ]
+}

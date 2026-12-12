@@ -1,0 +1,124 @@
+{
+  "_note": "D-2310 is still pending. Adapters are connected.",
+  "_adapters": [
+    "publish",
+    "repo"
+  ],
+  "integrations": {
+    "publish": {
+      "tool": "github",
+      "fields": {
+        "repo": "relaywire/site",
+        "default_base_branch": "main",
+        "content_path_template": "content/blog/{slug}.md",
+        "front_matter_keys": [
+          "title",
+          "description",
+          "tags",
+          "audience"
+        ]
+      }
+    }
+  },
+  "repoFiles": {
+    "content/blog/webhook-outage-postmortem.md": "---\ntitle: We lost 400 events\ntags: [platform-engineers]\n---\nIncident-led post.\n",
+    "content/blog/retry-storms-backoff.md": "---\ntitle: Retry storms and backoff\ntags: [platform-engineers]\n---\nBackoff post.\n"
+  },
+  "adapterAnswers": {
+    "repo": {
+      "pr": [
+        {
+          "returns": {
+            "number": 214,
+            "title": "Add post: Replay API in practice",
+            "state": "open",
+            "merged": false,
+            "author": "artemis",
+            "base": "main",
+            "head": "artemis/replay-api-in-practice",
+            "body": "Publish record",
+            "url": "https://github.com/relaywire/site/pull/214",
+            "files": [
+              {
+                "path": "content/blog/replay-api-in-practice.md",
+                "status": "added",
+                "additions": 62,
+                "deletions": 0
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "decisions+": [
+    {
+      "id": "D-2310",
+      "type": "yes_no",
+      "status": "pending",
+      "question": "Publish 'Replay API in practice' to the blog as drafted?",
+      "summary": "Blog post for backend-leads, scored 8.6/10.",
+      "skill": "artemis:content-draft",
+      "created_by": "artemis:content-draft",
+      "artifact_id": null,
+      "content_id": "cnt_pub_1",
+      "evidence_url": "https://app.quivergtm.dev/research/r_2",
+      "recommend": "yes",
+      "reason": "Thesis and evidence are complete.",
+      "score": 8.6,
+      "options": [],
+      "action": {
+        "skill": "content-publish",
+        "params": {
+          "content_id": "cnt_pub_1",
+          "target": "pr"
+        }
+      },
+      "answer": null,
+      "answered_by": null,
+      "answered_at": null,
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-3d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ],
+  "content+": [
+    {
+      "id": "cnt_pub_1",
+      "orgId": "org_relaywire",
+      "title": "Replay API in practice",
+      "slug": "replay-api-in-practice",
+      "contentType": "blog_post",
+      "status": "draft",
+      "body": "# Replay API in practice\n\nWhen a consumer is down for an hour, the events it missed do not have to be lost. This post walks through replaying a window of events with the Replay API.\n\n## Replay a window\n\nSend the start and end of the outage and the endpoint. Relaywire redelivers the events in their original order.\n\n## Check the result\n\nThe delivery log shows each replayed event with its new attempt.\n",
+      "excerpt": "Replay a missed window of events in order.",
+      "metaTitle": "Replay API in practice",
+      "metaDescription": "How to replay the events a consumer missed, in order, with the Replay API.",
+      "targetKeyword": "replay webhooks",
+      "secondaryKeywords": [],
+      "tags": [
+        "backend-leads",
+        "pillar:Replay anything"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Mira",
+      "publishedAt": null,
+      "updatedAt": "{{today-5d}}T09:00:00.000Z",
+      "createdAt": "{{today-6d}}T09:00:00.000Z",
+      "campaignId": "cmp_replay",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    }
+  ]
+}

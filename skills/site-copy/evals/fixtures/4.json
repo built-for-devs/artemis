@@ -1,0 +1,95 @@
+{
+  "_note": "A drafted /product/replay page, an answered yes decision to open a PR for it, and the publish adapter connected to relaywire/site.",
+  "_adapters": [
+    "publish"
+  ],
+  "integrations": {
+    "publish": {
+      "tool": "github",
+      "fields": {
+        "repo": "relaywire/site",
+        "base_branch": "main"
+      }
+    }
+  },
+  "artifacts+": [
+    {
+      "id": "art_sc_replay",
+      "orgId": "org_relaywire",
+      "title": "Site copy: /product/replay {{today-2d}}",
+      "type": "landing_page",
+      "outputType": "site-copy",
+      "content": "# Site copy: /product/replay\n\nAudience: platform-engineers \u00b7 Page job: convince a visitor to try replay \u00b7 Primary call to action: Replay your first event\n\n## Hero\n\n**H1:** Replay any webhook after an outage\n\n**Subhead:** Pick a time window, press replay and every missed event is redelivered in order. 99.99% delivery over the last 90 days.\n\n**Call to action:** Replay your first event\n\n## Sections\n\n### What if a consumer was down for an hour?\n\nReplay redelivers the window to the same endpoint, in the original order, from the dashboard or the API.\n\n### Can I replay one endpoint only?\n\nYes. Choose an endpoint and a window; other endpoints are untouched.\n\n## FAQ\n\n### Does replay change the order of events?\n\nNo. Replayed events keep their original order per endpoint. Each event carries its original id so consumers can skip duplicates.\n\n## Meta\n\nTitle: Replay webhooks after an outage | Relaywire (46 characters)\nDescription: Redeliver every missed webhook in order from the dashboard or the API. (75 characters)\n\n## Claims ledger\n\n| Claim | Where it appears | Source | Usable on this page |\n|---|---|---|---|\n| 99.99% delivery over the last 90 days | Hero subhead | proofPoints, status page export r_2 | yes |\n| Replay keeps per-endpoint order | FAQ | keyDifferentiators | yes |\n| Replay from the dashboard or the API | Sections | keyDifferentiators | yes |\n\n## Decisions\n\n- D1 | yes_no | site-copy | Open a PR with the copy for content/product/replay.md in relaywire/site? | recommend: yes\n",
+      "status": "draft",
+      "skillUsed": "artemis:site-copy",
+      "campaignId": "cmp_replay",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "site-copy",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-2d}}T10:00:00.000Z",
+      "updatedAt": "{{today-2d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_sc4",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Open a PR with the copy for content/product/replay.md in relaywire/site?",
+      "summary": "Site copy for /product/replay, ledger has no rows marked no.",
+      "skill": "artemis:site-copy",
+      "created_by": "artemis:site-copy",
+      "artifact_id": "art_sc_replay",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Every claim has a usable proof point.",
+      "score": 8.1,
+      "options": [],
+      "action": {
+        "skill": "site-copy",
+        "params": {
+          "step": "publish",
+          "artifact_id": "art_sc_replay",
+          "repo": "relaywire/site",
+          "path": "content/product/replay.md"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today-1d}}T16:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-2d}}T11:00:00.000Z",
+      "comments": []
+    }
+  ],
+  "repoFiles": {
+    "content/product/replay.md": "---\ntitle: Replay\nslug: replay\n---\n\n# Replay events\n\nOld copy of the replay page.\n"
+  },
+  "adapterAnswers": {
+    "publish": {
+      "open_pr_to_repo_path": [
+        {
+          "returns": {
+            "pr_number": 57,
+            "url": "https://github.example/relaywire/site/pull/57",
+            "branch": "copy/product-replay"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -29,7 +29,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Group | Accounts | Converted | Rate |
   |---|---|---|---|
 
-- **Voice notes:** counts always. No lift without the minimum converted accounts. Say when the rule is a hypothesis.
+- **Voice notes:** counts always. No lift without the minimum converted accounts. When the rule is a hypothesis, say so and give the date its validation task falls due.
 
 ## 3. This run
 

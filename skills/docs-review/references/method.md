@@ -58,6 +58,10 @@ The source of truth is the code, the UI string file or the OpenAPI spec, in that
 | Should fix | A reader succeeds but loses time or doubts the doc: missing output, two names for one thing, a step with two actions |
 | Nit | A matter of polish with a ready replacement |
 
-## Worked finding
+## Worked findings
 
-Location `docs/guides/forward-webhooks.md:41`. Category Code. Severity Must fix. Found: `tidewire listen --forward 3000`. Replace with: `tidewire listen --port 3000 --forward http://localhost:3000/hooks`. Why: `--forward` takes a URL; `src/cli/listen.ts:58` rejects a bare port.
+One row per line. Found is that line's text, copied. Replace with takes its place, ready to paste.
+
+- `docs/guides/relay-events.md:41`, Code, Must fix. Found: "tidewire listen --forward 3000". Replace with: "tidewire listen --port 3000 --forward http://localhost:3000/events". Why: `--forward` takes a URL; `src/cli/listen.ts:58` rejects a bare port.
+- `docs/guides/relay-events.md:67`, Code, Should fix. Found: "```". Replace with: "```bash". Why: the fence has no language tag.
+- `docs/guides/relay-events.md:70`, Code, Should fix. Found: "```". Replace with: "```<br>```text<br><paste the output of 'tidewire send --event invoice.paid' here><br>```". Why: no output shown, and the source prints no fixed string, so the placeholder marks where it goes.

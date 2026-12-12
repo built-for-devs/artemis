@@ -43,8 +43,9 @@ lift = conversion rate of the group meeting the rule / conversion rate of the gr
 Rules for reporting:
 
 - Show the counts, not only the rates.
-- If either group has fewer than the minimum converted accounts the person sets (ask if unset), mark the rule "hypothesis, not validated" and do not report a lift.
-- If lift is below 2, say the rule does not separate accounts well and propose changing the thresholds or signals.
+- If either group has fewer than the minimum converted accounts the person sets (ask if unset), mark the rule "hypothesis, not validated", do not calculate or report a lift or any ratio between the groups, and create the validation task in the same run, due 30 days after the run date (SKILL.md, Method step 9).
+- Check the minimum again for each variant you compare (one signal alone, a signal added or dropped). A variant with a group under it gets counts and no lift, even when the main rule has one.
+- When both groups meet the minimum and the lift is below 2, say the rule does not separate accounts well and propose changing the thresholds or signals.
 
 Worked example. 212 accounts reached First Value. 38 meet the rule; 17 of them converted (44.7 percent). 174 do not; 14 converted (8.0 percent). Lift is 44.7 / 8.0 = 5.6.
 
@@ -113,4 +114,4 @@ Report with counts. A rule is flagged for revision when precision falls below th
 
 ## Silent rule
 
-Threshold 1: at least one account that meets the rule and is not excluded. Below it the output is `pql: nothing new (threshold 1).`
+Flag mode only. Threshold 1: at least one account that meets the rule and is not excluded. Below it the output is `pql: nothing new (threshold 1).`

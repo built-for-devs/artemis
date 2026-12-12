@@ -1,0 +1,296 @@
+{
+  "_note": "An adopted PQL rule from two weeks ago, and 15 CRM accounts, none of which meets it now.",
+  "artifacts+": [
+    {
+      "id": "art_pql_1",
+      "orgId": "org_relaywire",
+      "title": "PQL brief: platform-engineers {{today-14d}}",
+      "type": "other",
+      "outputType": "pql-brief",
+      "content": "# PQL brief: platform-engineers {{today-14d}}\n\nAudience: platform-engineers \u00b7 {{today-14d}} \u00b7 Sales owner: Dana Whitfield \u00b7 Mode: define \u00b7 Quiver: art_pql_1\n\n## 1. Rule\n\nA product-qualified account meets all of: fit (company size 20 to 200 and funding stage Seed or Series A) and at least two of: first endpoint deployed in the last 90 days (endpoints_deployed_90d of 1 or more); 3 or more active users in 28 days; requests in the last 28 days at least double the 28 days before.\n\nCool-down: 30 days after the owner's last contact. Paying accounts and accounts with an open deal are excluded. Minimum converted accounts per group: 5.\n\n## 2. Evidence\n\n24 accounts met the rule; 11 converted (45.8 percent). 46 did not; 7 converted (15.2 percent). Lift 3.0.\n\n## Decisions\n\n- D1 | yes_no | pql | Adopt this PQL rule as drafted? | recommend: yes | reason: lift 3.0 | score: 8/10 | evidence: CRM | artifact: art_pql_1\n",
+      "status": "approved",
+      "skillUsed": "artemis:pql",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "pql",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-14d}}T10:00:00.000Z",
+      "updatedAt": "{{today-14d}}T10:00:00.000Z"
+    }
+  ],
+  "_adapters": [
+    "crm"
+  ],
+  "crmRecords": [
+    {
+      "id": "acc_001",
+      "kind": "company",
+      "email": null,
+      "domain": "flagbirchline1.example",
+      "name": "Flag Birchline 1",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_002",
+      "kind": "company",
+      "email": null,
+      "domain": "flagcobalt2.example",
+      "name": "Flag Cobalt 2",
+      "stage": "free",
+      "attributes": {
+        "company_size": 500,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_003",
+      "kind": "company",
+      "email": null,
+      "domain": "flagdunmore3.example",
+      "name": "Flag Dunmore 3",
+      "stage": "free",
+      "attributes": {
+        "company_size": 500,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_004",
+      "kind": "company",
+      "email": null,
+      "domain": "flagelmstead4.example",
+      "name": "Flag Elmstead 4",
+      "stage": "free",
+      "attributes": {
+        "company_size": 500,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_005",
+      "kind": "company",
+      "email": null,
+      "domain": "flagfernhill5.example",
+      "name": "Flag Fernhill 5",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_006",
+      "kind": "company",
+      "email": null,
+      "domain": "flaggable6.example",
+      "name": "Flag Gable 6",
+      "stage": "free",
+      "attributes": {
+        "company_size": 500,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_007",
+      "kind": "company",
+      "email": null,
+      "domain": "flagharrow7.example",
+      "name": "Flag Harrow 7",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_008",
+      "kind": "company",
+      "email": null,
+      "domain": "flagivywood8.example",
+      "name": "Flag Ivywood 8",
+      "stage": "free",
+      "attributes": {
+        "company_size": 500,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_009",
+      "kind": "company",
+      "email": null,
+      "domain": "flagjuniper9.example",
+      "name": "Flag Juniper 9",
+      "stage": "free",
+      "attributes": {
+        "company_size": 500,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_010",
+      "kind": "company",
+      "email": null,
+      "domain": "flagkiln10.example",
+      "name": "Flag Kiln 10",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_011",
+      "kind": "company",
+      "email": null,
+      "domain": "flaglarkspur11.example",
+      "name": "Flag Larkspur 11",
+      "stage": "free",
+      "attributes": {
+        "company_size": 500,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    },
+    {
+      "id": "acc_012",
+      "kind": "company",
+      "email": null,
+      "domain": "flagmarlow12.example",
+      "name": "Flag Marlow 12",
+      "stage": "free",
+      "attributes": {
+        "company_size": 5,
+        "funding_stage": "Pre-seed",
+        "endpoints_deployed_90d": 0,
+        "active_users_28d": 1,
+        "requests_28d": 100,
+        "requests_prior_28d": 90,
+        "first_paid_date": null,
+        "last_contact": null,
+        "open_deal": false,
+        "owner": null,
+        "signup_date": "{{today-120d}}"
+      }
+    }
+  ],
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {
+        "stage": "stage",
+        "stages": "free, customer",
+        "paid_stage": "customer"
+      }
+    }
+  }
+}

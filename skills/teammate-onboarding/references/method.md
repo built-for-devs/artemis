@@ -22,7 +22,7 @@ By role, add or move up:
 
 ## Access list
 
-For each tool the role needs: tool, why, who grants access (from the team reference), link or "ask <owner>". Order by what the first-week tasks need.
+For each tool the role needs: tool, why, who grants access (from the team reference), link or "ask <owner>". Order by what the first-week tasks need. A row with no named grantor in the team reference is not an access row: list it under Gaps.
 
 ## Commands for the first week
 

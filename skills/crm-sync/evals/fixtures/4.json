@@ -1,0 +1,10 @@
+{
+  "_note": "The CRM is connected, but its integrations config holds no field mapping and no source-value mapping.",
+  "_crm": true,
+  "integrations": {
+    "crm": {
+      "tool": "attio",
+      "fields": {}
+    }
+  }
+}

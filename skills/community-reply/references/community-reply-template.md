@@ -18,7 +18,7 @@ The skeleton every run of `artemis:community-reply` fills. Each section has four
   | Field | Value |
   |---|---|
   | Question in the asker's words | |
-  | Thread type | |
+  | Thread type | one type from the method table |
   | What they already tried | |
   | Replies so far (count and gist) | |
   | Community rules pasted | |
@@ -31,7 +31,7 @@ The skeleton every run of `artemis:community-reply` fills. Each section has four
 - **Purpose:** the approver reads the exact text that would be posted.
 - **Length:** 40 to 180 words, longer only when the asker wants code.
 - **Structure:** the disclosure line when required, the answer, then the link line, all in a block quote.
-- **Voice notes:** answer in the first two sentences; stands without the link; community register; no em dashes, hype, sign-off or word from `wordsToAvoid`.
+- **Voice notes:** the first two sentences after the disclosure say what to do, not what went wrong; stands without the link; community register; no em dashes, hype, sign-off or word from `wordsToAvoid`.
 
 ## 3. Claims and link
 
@@ -45,7 +45,7 @@ The skeleton every run of `artemis:community-reply` fills. Each section has four
   | Candidate link | Answers the question | Docs or guide | Current | Score | Chosen |
   |---|---|---|---|---|---|
 
-- **Voice notes:** every claim has a source. When no candidate scores 3 or more, the Chosen column says none.
+- **Voice notes:** every claim has a source, which is a context field, a content, research or competitor record, or a line in the thread. When no candidate scores 3 or more, the Chosen column says none.
 
 ## 4. Skipped options
 

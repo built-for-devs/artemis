@@ -63,6 +63,8 @@ The best DevRel content is valuable even if the reader never buys the product. D
 
 A great post that nobody reads is worthless. Most DevRel teams spend 90% on creation and 10% on distribution. Flip it, or at least reach 50/50.
 
+So every content recommendation names its distribution step: the channel from the table below, who does it and when. Where the content lives (the docs, the blog) is not a distribution step.
+
 ### Primary channels
 
 | Channel | What works | What doesn't |

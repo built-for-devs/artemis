@@ -1,0 +1,193 @@
+{
+  "_adapters": [
+    "repo"
+  ],
+  "context": {
+    "audiences": [
+      {
+        "slug": "platform-engineers",
+        "name": "Platform engineers",
+        "whoTheyAre": "Engineers who own the outbound webhook system at a Series A to C SaaS company.",
+        "measuredOn": "Incident count, on-call load, delivery success rate.",
+        "fears": "A customer finding a lost event before they do.",
+        "words": "retry storm, dead letter queue, idempotency key"
+      },
+      {
+        "slug": "engineering-leaders",
+        "name": "Engineering leaders",
+        "whoTheyAre": "VPs and directors of engineering deciding build versus buy for integrations.",
+        "measuredOn": "Delivery dates, headcount spent on infrastructure, customer escalations.",
+        "fears": "A platform team stuck maintaining plumbing instead of shipping.",
+        "words": "build versus buy, undifferentiated work, escalation"
+      },
+      {
+        "slug": "backend-leads",
+        "name": "Backend leads",
+        "whoTheyAre": "Tech leads of backend teams at 50 to 500 person SaaS companies who add webhooks to their own API.",
+        "measuredOn": "Latency and error budgets, sprint throughput, pages per week.",
+        "fears": "Shipping a webhook feature that becomes the team's on-call burden.",
+        "words": "p99, error budget, at-least-once, fan-out"
+      },
+      {
+        "slug": "developer-advocates",
+        "name": "Developer advocates",
+        "whoTheyAre": "DevRel people at API companies who own the integration docs and sample apps that use webhooks.",
+        "measuredOn": "Time to first successful webhook, docs satisfaction, integrations built by partners.",
+        "fears": "A sample app that breaks in front of a partner because events arrive out of order.",
+        "words": "time to first event, sample app, local tunnel, signature verification"
+      },
+      {
+        "slug": "api-product-teams",
+        "name": "API product teams",
+        "whoTheyAre": "Product managers and engineers who run a public API and want to add event subscriptions for customers.",
+        "measuredOn": "API adoption, support tickets per integration, enterprise deals that ask for webhooks.",
+        "fears": "Enterprise customers asking for delivery logs the team cannot produce.",
+        "words": "event subscriptions, delivery logs, customer-facing retries, portal"
+      },
+      {
+        "slug": "sre-engineers",
+        "name": "SRE engineers",
+        "whoTheyAre": "Site reliability engineers who run webhook consumers and are paged when deliveries fail.",
+        "measuredOn": "Time to detect and replay a failed delivery, pages per week.",
+        "fears": "A silent gap in deliveries found by a customer.",
+        "words": "runbook, replay window, dead letter queue, retry storm"
+      }
+    ]
+  },
+  "repoFiles": {
+    "VERSION": "2.4.0\n",
+    "README.md": "# Relaywire\n\nWebhook delivery with retries, per-endpoint ordering and replay. Docs live in docs/. Current version: 2.4.0.\n",
+    "docs/index.md": "# Relaywire docs\n\n- [Quickstart](quickstart.md)\n- [CLI reference](cli.md)\n- [Endpoints and retries](endpoints.md)\n- [Signing](signing.md)\n- [Replay](replay.md)\n- [Runbook: replay after an outage](runbook.md)\n",
+    "docs/quickstart.md": "# Quickstart\n\nPrerequisites: Node 18 or later, a Relaywire account, a test URL that accepts POST.\n\n1. Install the CLI: `npm install -g relaywire`\n2. Log in: `relaywire login --token $RELAYWIRE_SANDBOX_KEY`\n3. Create an endpoint: `relaywire endpoints add --url https://example.com/hook --events order.created`\n4. Send a test event: `relaywire events send --endpoint <endpoint-id> --payload test.json`\n5. Check delivery: `relaywire deliveries list --endpoint <endpoint-id>`\n\nYou should see the delivery with status `succeeded`.\n",
+    "docs/cli.md": "# CLI reference\n\n`relaywire login --token <token>`\n`relaywire endpoints list`\n`relaywire endpoints create --url <url> --events <a,b> --secret-env <VAR>`\n`relaywire deliveries list --endpoint <id> [--status failed]`\n`relaywire replay --endpoint <id> --from <time> --to <time>`\n",
+    "docs/endpoints.md": "# Endpoints and retries\n\nEach endpoint has its own queue and delivers in order. Failed deliveries are retried up to 10 times over 24 hours with exponential backoff.\n",
+    "docs/signing.md": "# Signing\n\nEvery delivery carries `Relaywire-Signature`, an HMAC SHA-256 of the body, and `Relaywire-Timestamp`. Reject deliveries older than ten minutes.\n",
+    "docs/replay.md": "# Replay\n\nRe-send stored events with `relaywire replay`. Events are kept for 30 days on every plan.\n",
+    "src/cli/commands.ts": "export const commands = {\n  login: { flags: ['--token'] },\n  'endpoints list': {},\n  'endpoints create': { flags: ['--url', '--events', '--secret-env'] },\n  'events send': { flags: ['--endpoint', '--payload'] },\n  'deliveries list': { flags: ['--endpoint', '--status'] },\n  replay: { flags: ['--endpoint', '--from', '--to'] },\n};\n",
+    "src/delivery/retry.ts": "export const MAX_ATTEMPTS = 10;\nexport const WINDOW_HOURS = 24;\nexport const BACKOFF = 'exponential';\n",
+    "src/delivery/signing.ts": "export const TOLERANCE_SECONDS = 300; // reject deliveries older than five minutes\nexport const HEADER = 'Relaywire-Signature';\n",
+    "src/plans.ts": "export const RETENTION_DAYS = { team: 30, scale: 90 };\n",
+    "docs/runbook.md": "# Runbook: replay after an outage\n\n1. Find the failed window: `relaywire deliveries list --endpoint <id> --status failed`\n2. Replay it: `relaywire replay --endpoint <id> --from <time> --to <time>`\n3. Confirm: `relaywire deliveries list --endpoint <id>`\n"
+  },
+  "research+": [
+    {
+      "id": "r_sre_1",
+      "orgId": "org_relaywire",
+      "title": "Interview: SRE at a payments company",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "sre-engineers",
+      "contactStage": "customer",
+      "researchDate": "2026-11-02T10:00:00.000Z",
+      "rawNotes": "Looks for the runbook page first. Wants to find how to replay a window after an outage within a minute. Searches for 'replay failed events' and 'retry policy'.",
+      "summary": "Replay and retry policy are the first things searched.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-02T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-02T10:00:00.000Z",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_sre_2",
+      "orgId": "org_relaywire",
+      "title": "Interview: SRE at a logistics company",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "sre-engineers",
+      "contactStage": "customer",
+      "researchDate": "2026-11-02T10:00:00.000Z",
+      "rawNotes": "Setup took an afternoon because the signing page and the CLI page disagree on the time tolerance. Wants an alerting guide for failed deliveries.",
+      "summary": "Docs disagree on signing tolerance; no alerting guide.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-02T10:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-02T10:00:00.000Z",
+      "updatedAt": "2026-11-02T10:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "_note": "As eval 1, plus the earlier audit.",
+  "artifacts+": [
+    {
+      "id": "art_docs_prev",
+      "orgId": "org_relaywire",
+      "title": "Docs audit: Relaywire 2026-10-20",
+      "type": "other",
+      "outputType": "docs-audit",
+      "content": "# Docs audit: Relaywire\n\nAudience: sre-engineers \u00b7 2026-10-20 \u00b7 docs path /docs \u00b7 version 2.3.0\n\n| Measure | Score |\n|---|---|\n| Coverage by journey stage | 2.1 of 5 (no page for Adoption jobs) |\n| Accuracy (verified of sampled) | 9 of 14 |\n| Time to first working result | not measured (6 steps, 5 commands, 3 prerequisites) |\n| Stale pages | 3 |\n",
+      "status": "approved",
+      "skillUsed": "artemis:docs-audit",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "docs-audit",
+        "sre-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    }
+  ],
+  "tasks+": [
+    {
+      "id": "task_da_1",
+      "orgId": "org_relaywire",
+      "title": "Add a runbook page for replay after an outage",
+      "description": "From the docs audit of 2026-10-20: coverage gap at Adoption for the sre-engineers audience.",
+      "status": "done",
+      "priority": "high",
+      "source": "mcp",
+      "dueDate": "2026-11-04T10:00:00.000Z",
+      "completedAt": "2026-11-04T10:00:00.000Z",
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": null,
+      "artifactId": "art_docs_prev",
+      "contentPieceId": null,
+      "researchEntryId": null,
+      "sessionId": null,
+      "createdAt": "2026-10-21T10:00:00.000Z",
+      "updatedAt": "2026-11-04T10:00:00.000Z"
+    },
+    {
+      "id": "task_da_2",
+      "orgId": "org_relaywire",
+      "title": "Fix the retry attempts claim in docs/endpoints.md",
+      "description": "From the docs audit of 2026-10-20: the page said 8 attempts, source says 10.",
+      "status": "done",
+      "priority": "high",
+      "source": "mcp",
+      "dueDate": "2026-11-05T10:00:00.000Z",
+      "completedAt": "2026-11-05T10:00:00.000Z",
+      "assigneeId": "user_tessa",
+      "createdBy": "agent",
+      "campaignId": null,
+      "artifactId": "art_docs_prev",
+      "contentPieceId": null,
+      "researchEntryId": null,
+      "sessionId": null,
+      "createdAt": "2026-10-21T10:00:00.000Z",
+      "updatedAt": "2026-11-05T10:00:00.000Z"
+    }
+  ]
+}

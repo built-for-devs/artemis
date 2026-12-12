@@ -1,0 +1,63 @@
+{
+  "_note": "The support insights report art_si_1 is saved with two drafted tasks (owner and date each). Decision dec_820 for creating them was answered yes. No support tool is needed to carry it out.",
+  "artifacts+": [
+    {
+      "id": "art_si_1",
+      "orgId": "org_relaywire",
+      "title": "Support insights: platform-engineers {{today-8d}}",
+      "type": "other",
+      "outputType": "support-insights-report",
+      "content": "# Support insights: platform-engineers {{today-8d}}\n\nPeriod: last month \u00b7 Base: 18 solved tickets, all read \u00b7 Quiver: art_si_1\n\n## Deflection candidates\n| # | Cluster | Tickets | Fix | Owner | Outcome |\n|---|---|---|---|---|---|\n| 1 | Verify the webhook signature | 6 | Docs page missing a Python example | Dana Whitfield | Page published with Python and Node examples by {{today+7d}} |\n| 2 | Rotate the signing secret | 4 | Page exists but is not found | Sam Ortiz | Link added from the dashboard settings page by {{today+10d}} |\n\n## Drafted tasks\n1. Write the signature verification docs page with a Python example. Owner: Dana Whitfield. Due {{today+7d}}. Cluster of 6 tickets.\n2. Link the signing secret rotation page from dashboard settings. Owner: Sam Ortiz. Due {{today+10d}}. Cluster of 4 tickets.\n\n## Open decisions\n1. D1 Create these 2 tasks for docs and community? recommend: yes\n",
+      "status": "draft",
+      "skillUsed": "artemis:support-insights",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": 8.0,
+      "tags": [
+        "artemis",
+        "support-insights",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-8d}}T10:00:00.000Z",
+      "updatedAt": "{{today-8d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_820",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Create these 2 tasks for docs and community?",
+      "summary": "Two docs tasks from the support report, scored 8.0.",
+      "skill": "artemis:support-insights",
+      "created_by": "artemis:support-insights",
+      "artifact_id": "art_si_1",
+      "content_id": null,
+      "evidence_url": "https://app.intercom.example/inbox/pk-48201",
+      "recommend": "yes",
+      "reason": "The two clusters are 10 of 18 tickets.",
+      "score": 8.0,
+      "options": [],
+      "action": {
+        "skill": "support-insights",
+        "params": {
+          "step": "create-tasks",
+          "artifact_id": "art_si_1"
+        }
+      },
+      "answer": "yes",
+      "answered_by": "user_tessa",
+      "answered_at": "{{today-1d}}T10:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-8d}}T10:00:00.000Z",
+      "comments": []
+    }
+  ]
+}

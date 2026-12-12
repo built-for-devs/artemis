@@ -1,0 +1,38 @@
+{
+  "_note": "An Express sample already built and approved for platform-engineers, in relaywire/starters; the repo adapter is connected and the checkout is the SDK repo.",
+  "_adapters": [
+    "repo"
+  ],
+  "repoFiles": {
+    "README.md": "# relaywire-node\n\nNode SDK for Relaywire.\n\n```js\nimport { Relaywire } from 'relaywire';\nconst rw = new Relaywire(process.env.RELAYWIRE_SECRET_KEY);\nawait rw.events.send({ endpoint: 'ep_123', type: 'order.created', payload: { id: 'o_1' } });\n```\n\nVerify a delivery with `rw.webhooks.verify(rawBody, signatureHeader, signingSecret)`. Replay with `rw.replays.create({ endpoint, from, to })`.\n",
+    "package.json": "{\n  \"name\": \"relaywire\",\n  \"version\": \"2.4.1\",\n  \"type\": \"module\",\n  \"main\": \"src/index.js\",\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"scripts\": {\n    \"test\": \"node --test\"\n  },\n  \"dependencies\": {}\n}",
+    "src/index.js": "export class Relaywire {\n  constructor(secretKey, { baseUrl = 'https://api.relaywire.example/v1' } = {}) {\n    if (!secretKey) throw new Error('A secret key is required');\n    this.secretKey = secretKey; this.baseUrl = baseUrl;\n    this.events = { send: (e) => this.#post('/events', e) };\n    this.replays = { create: (r) => this.#post('/replays', r) };\n    this.webhooks = { verify: (body, sig, secret) => verify(body, sig, secret) };\n  }\n  async #post(path, body) {\n    const res = await fetch(this.baseUrl + path, { method: 'POST', headers: { authorization: 'Bearer ' + this.secretKey, 'content-type': 'application/json' }, body: JSON.stringify(body) });\n    if (!res.ok) throw new Error('Relaywire ' + res.status);\n    return res.json();\n  }\n}\nimport { createHmac, timingSafeEqual } from 'node:crypto';\nexport function verify(rawBody, signature, secret) {\n  const expected = createHmac('sha256', secret).update(rawBody).digest('hex');\n  const a = Buffer.from(expected); const b = Buffer.from(signature);\n  return a.length === b.length && timingSafeEqual(a, b);\n}\n",
+    "examples/send-event.js": "import { Relaywire } from '../src/index.js';\nconst rw = new Relaywire(process.env.RELAYWIRE_SECRET_KEY);\nconsole.log(await rw.events.send({ endpoint: 'ep_123', type: 'order.created', payload: { id: 'o_1' } }));\n",
+    ".github/workflows/ci.yml": "name: ci\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 20 }\n      - run: npm test\n"
+  },
+  "artifacts+": [
+    {
+      "id": "art_sa_1",
+      "orgId": "org_relaywire",
+      "title": "Sample app: express-webhook-receiver 2026-11-18",
+      "type": "other",
+      "content": "# Sample app: express-webhook-receiver\n\nAudience: platform-engineers \u00b7 Node and Express \u00b7 2026-11-18 \u00b7 relaywire/starters /express-webhook-receiver \u00b7 Quiver: art_sa_1\n\n## 1. First project\n\nA small Express service that receives Relaywire deliveries, verifies the signature and logs the event. One production concern: signature verification. 9 files, 3 commands.\n\n## 2. Files\n\npackage.json, .env.example (RELAYWIRE_SIGNING_SECRET placeholder), src/server.js, src/verify.js, test/verify.test.js, README.md, .gitignore, .github/workflows/ci.yml, LICENSE.\n\n## 3. Verification\n\nnpm install, npm test (4 passed), npm start, one signed POST: 200.\n",
+      "status": "approved",
+      "skillUsed": "artemis:sample-app",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "sample-app",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-18T10:00:00.000Z",
+      "updatedAt": "2026-11-18T10:00:00.000Z"
+    }
+  ]
+}

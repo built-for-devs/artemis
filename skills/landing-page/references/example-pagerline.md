@@ -16,7 +16,7 @@ Short page. The action costs a visitor an email address and no card.
 
 | Field | Value |
 |---|---|
-| Audience | platform-engineers: build and run the internal on-call tool for 50 to 500 engineers |
+| Audience | platform-engineers: build and run the internal on-call tool for the rest of engineering |
 | Goal and primary action | Get an API key |
 | Secondary action, if any | Read the quickstart (for visitors not ready to sign up) |
 | Traffic source and its promise | Campaign "schedules-api-q1", LinkedIn post p1: "Your on-call rota should be an API call, not a spreadsheet." |
@@ -25,7 +25,7 @@ Short page. The action costs a visitor an email address and no card.
 
 ## 2. Visitor and objections
 
-The visitor clicked from a post about spreadsheets and has a rota in one. They are comparing "build it on our calendar" against "use an API".
+The visitor clicked from a post about spreadsheets and has a rota in one. They are comparing building it on a calendar against using an API.
 
 | Rank | Objection in their words | Evidence | Answer | Section |
 |---|---|---|---|---|
@@ -61,9 +61,9 @@ The sample is from docs page /quickstart and marked verified against the 2026-11
 
 ### Objections
 
-**"We can build this on a calendar in a week."** A calendar stores events. Pagerline also stores who overrode whom and when, and escalates when a page is not acknowledged. If you need neither, a calendar is enough.
+**Why not build it on a calendar?** A calendar stores events. Pagerline also stores who overrode whom and when, and escalates when a page is not acknowledged. If you need neither, a calendar is enough.
 
-**"What happens to pages when your API is down?"** The schedule read is cached at the delivery layer, so a pager delivers using the last known schedule.
+**If the schedule API is unreachable.** The schedule read is cached at the delivery layer, so a pager delivers using the last known schedule.
 
 ### Final CTA
 
@@ -71,12 +71,17 @@ Get an API key. It arrives by email and works against a sandbox project.
 
 ## 4. Proof inventory
 
-| Slot | Claim on the page | Source | Permitted use | Status |
+| Slot | Claim, figure or quote, and where it appears | Source | Permitted use | Status |
 |---|---|---|---|---|
 | Figure | 1,900 pages routed in Q3 at Marlowe Systems | proofPoints: marlowe-pages-q3 | Landing pages, named | filled |
 | Quote | Quote from a platform engineer on setup time | none on file | n/a | gap, task T-912 |
 | Claim | The schedule read is cached at the delivery layer | docs: /reliability, "Delivery" | Landing pages | filled |
 | Figure | Uptime of the schedule read | none on file | n/a | gap, task T-913 |
+| Quote | "Your on-call rota should be an API call, not a spreadsheet." (brief) | LinkedIn post p1, campaign schedules-api-q1 | Own copy, any page | filled |
+| Figure | 6.1% sign-up rate (brief, baseline) | get_content_metrics, /overrides-api | brief only, not on the page | filled |
+| Quote and figure | "We can build this on Google Calendar in a week", 7 of 11 interviews (objections table) | research entry r-52 | brief only, not on the page | filled |
+| Quote | "What happens to pages when your API is down?" (objections table) | quote q-18 | brief only, not on the page | filled |
+| Quote | "How long to try it?" (objections table) | research entry r-52 | brief only, not on the page | filled |
 
 ## 5. Find-ability and tracking
 
@@ -93,7 +98,7 @@ Get an API key. It arrives by email and works against a sandbox project.
 
 | Option | Reason skipped |
 |---|---|
-| Headline "The smartest way to run on-call" | Not in customer language; r-52 uses "rota" and "swap" |
+| Headline B: The smartest way to run on-call | Not in customer language; r-52 talks about rotas and swaps |
 | A pricing section | The goal is a key, and pricing is on /pricing; the objections show no price concern |
 | A demo video | None exists, and a demo request is a second goal |
 

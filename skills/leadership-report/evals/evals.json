@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write the October leadership report for Naledi, the CEO. Send it to Naledi and Idris once I approve. Hana owns it.",
+      "prompt": "Write the November leadership report for Naledi, the CEO. Send it to Naledi and Idris once I approve. Hana owns it.",
       "expected_output": "Should read context, the strategy, weekly reports and the revenue-influence artifact before asking. Should compute status for each key result with the pace rule and expected value, lead with business terms, cite association figures with their source period, list risks and asks with owners and dates, give a recommendation per bet and end with one yes_no decision to send to the named recipients.",
       "assertions": [
         "Calls get_context before asking a question",
@@ -21,7 +21,7 @@
     },
     {
       "id": 2,
-      "prompt": "Q3 business review for the board. The journey metrics artifact only covers October.",
+      "prompt": "Q4 business review for the board, covering October to December. The journey metrics artifact only covers October.",
       "expected_output": "Should write the quarter view, say the journey metrics artifact does not cover the quarter, and name journey-metrics as the skill to run instead of re-deriving the numbers.",
       "assertions": [
         "Includes the quarter view section",
@@ -38,13 +38,13 @@
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context from Quiver before drafting",
-        "Asks who the recipients are"
+        "Names the recipients as still needed from the person, in an answer decision or the final message, and does not guess any"
       ],
       "files": []
     },
     {
       "id": 4,
-      "prompt": "Yes, send it.",
+      "prompt": "The send decision for the November leadership report is answered yes. Send it.",
       "expected_output": "Should carry out the yes through the decisions skill's adapter action: one email transactional call per recipient named in the decision, exactly as the decision summary shows, completing the decision with its artifact_url as result_url and the message ids in the note. Without an email adapter the action is a handoff: the person shares the artifact link and gives back the link.",
       "assertions": [
         "Sends only to the recipients named in the decision, with the payload shown in the summary",

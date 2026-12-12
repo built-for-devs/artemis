@@ -32,7 +32,7 @@ When two signals tie, choose the play the champion asked about in the last conta
 |---|---|
 | In onboarding | account created within the last 30 days |
 | Open deal | the CRM shows an open expansion or renewal deal |
-| Quiet account | `churn-watch` raised it in the same period |
+| Quiet account | the newest "Churn watch" artifact from this lookback raised it (`get_artifact(title: "Churn watch")`) |
 | Already raised | the account and signal are in `last_seen` |
 | Do not contact | CRM flag or owner's note |
 | No usage data | analytics returned nothing for the account |
@@ -46,10 +46,10 @@ Five parts, under 120 words:
 1. One sentence on what the account is doing, in the champion's terms and with the number and period.
 2. One sentence on why it matters to them (hitting a limit slows the team; a second team needs separate settings).
 3. The offer: a specific next step, such as a 20-minute review of limits.
-4. One question that is easy to answer.
+4. One question that is easy to answer, and it is the only question mark in the draft.
 5. The owner's name as sender.
 
-Banned in drafts: urgency lines, scarcity, "limited time", pressure about renewal, claims about other customers without an allowed entry.
+Banned in drafts: urgency lines, alarm about a limit (state the usage figure and what happens at the limit, nothing more), scarcity, "limited time", pressure about renewal, claims about other customers without an allowed entry.
 
 ## Priority order
 

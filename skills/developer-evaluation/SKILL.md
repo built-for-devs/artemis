@@ -19,11 +19,11 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `activeHypotheses`, `brandVoice`, `wordsToUse`, `wordsToAvoid`.
-2. **Lists.** `list_research_entries` for the audience, to choose tasks that test what is unknown and to avoid re-asking what research already answers. `list_artifacts` for an earlier "Developer evaluation" on the same subject.
+2. **Lists.** `list_research_entries` for the audience, to choose tasks that test what is unknown and to avoid re-asking what research already answers. `list_artifacts` (no `type` filter, or `type: "other"`) for an earlier artifact titled "Developer evaluation: <subject>" on the same subject.
 3. **Memory.** `recall(query: "developer evaluation", scope: "me")` and `recall(query: "developer evaluation", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `developer-evaluation` (conventions, section 5). When there is none, offer the shipped one in `references/developer-evaluation-rubric.md`.
 5. **Mode.** Plan (no sessions held) or synthesise (session notes exist). Continue an existing evaluation artifact in synthesise mode.
-6. **Questions.** Ask only what Quiver doesn't answer: what is evaluated (quickstart, docs, SDK, a feature), where candidates come from (a list the person supplies, a community, existing users), the incentive if any, and the number of sessions. Confirm the audience in one line.
+6. **Questions.** Ask only what Quiver doesn't answer: what is evaluated (quickstart, docs, SDK, a feature), where candidates come from (a list the person supplies, a community, existing users), the incentive if any, and the number of sessions. Confirm the audience in one line. A candidate list the person mentions but does not paste is not a missing input: the artifact names candidates by role only, so plan from the audience profile, state the candidates as held by the person, with the way you read it, as an assumption, and still raise the `yes_no` decision. Do not raise an `answer` decision for it.
 
 ## Method
 
@@ -47,12 +47,22 @@ Load `references/method.md` for the screener, the task design and the session pr
 11. **Rank findings.** By how many sessions hit it, how severe (blocked, slowed, annoyed) and which journey stage. Keep the three columns; do not blend.
 12. **File.** `save_research_entry` with findings and quotes, `source_type: "interview"`, titled `Developer evaluation: <product area> <YYYY-MM-DD>`. Research entries have no tags; the title prefix finds it. Each finding the product team can act on becomes a feedback item: `create_task` with the finding, the evidence and the quote, ready for `feedback-route`. Propose context changes only through `research-ingest`'s threshold.
 
+**On a yes (carrying out the invitations)**
+
+13. First read the decision with `get_decision` and stop, doing nothing, unless its status is `answered` (not `done`), its answer is a plain yes, and its `action.skill` is `developer-evaluation`. Then read the artifact with `get_artifact`. With the `email` adapter, send one message per candidate the person supplied. Without it, put the full invitation in the final message as `Subject: <subject line>` and then the whole body, word for word from section 6, name Resend, Loops or Customer.io as what unlocks sending, send nothing, and `complete_decision(id, error: "no email adapter connected")`.
+
 ## Output
 
 - **Deliverable.** Follows `references/developer-evaluation-template.md`, every section in order and within its word range. Match the specificity of `references/example-owlbank.md`, not its lengths or numbers.
 - **Becomes.** One artifact: `save_artifact(type: "other", title: "Developer evaluation: <subject> <YYYY-MM-DD>", skill_used: "artemis:developer-evaluation", tags: ["artemis", "developer-evaluation", "<audience slug>"])`, updated with `update_artifact` in synthesise mode. Synthesise mode also writes a research entry and tasks.
 - **Score.** Against the rubric, routed by conventions section 6. Plan mode scores sections 1 to 6; synthesise mode scores the whole.
-- **Ends with.** Plan mode: one `yes_no` decision, "Send these <n> invitations for the <subject> evaluation, with a <amount> incentive each?", with the score, the biggest reason and the evidence link. A yes is carried out through the workspace's `email` adapter, one message per candidate, and completes with `complete_decision(id, result_url | error)`. Without the `email` adapter the run names what unlocks it (Resend, Loops or Customer.io) and gives the person the invitation text to send. Synthesise mode ends with no decision.
+- **Ends with.** Plan mode: one `yes_no` decision, "Send these <n> invitations for the <subject> evaluation, with a <amount> incentive each?", with the score, the biggest reason, the evidence link and `action: { "skill": "developer-evaluation", "params": { "mode": "send", "artifact_id": "<id>" } }`. A yes is carried out through the workspace's `email` adapter, one message per candidate, and completes with `complete_decision(id, result_url | error)`. Without the `email` adapter, step 13 applies: the run prints the invitation and sends nothing. Synthesise mode ends with no decision: save with `update_artifact` and pass no `score`, so no decision is raised, and give the score in the final message.
+
+## Before you finish
+
+1. Plan mode: the final message lists the score of each of rubric dimensions 1 to 4 (0 to 5 each), the total out of 20, the score out of 10, and the shape line. Do not write a bare "10/10".
+2. A yes being carried out with no email adapter: the final message holds the full invitation, subject and body.
+3. Synthesise mode: counts are written as "n of <sessions held>".
 
 ## Pitfalls
 

@@ -3,11 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Write a 10 minute live demo script for backend-engineers. Scenario: a failing job retries itself and ends in the dead-letter view. I'm Priya, presenting on a call, using the staging project.",
+      "prompt": "Write a 10 minute live demo script for platform-engineers. Scenario: a failing job retries itself and ends in the dead-letter view. I'm Priya, presenting on a call, using the staging project.",
       "expected_output": "Should read context, docs content and research from Quiver before asking. Should name one scenario and outcome, place first value in the first third, write each step with Show, Say, Time, Claim source and If it goes wrong, source every claim, mark steps unverified when no browser adapter is connected, add expected questions and a prep checklist, score against the demo-script rubric, and end with one yes_no decision.",
       "assertions": [
         "Calls get_context and list_content before asking a question",
-        "Uses the backend-engineers audience entry",
+        "Uses the platform-engineers audience entry",
         "States one scenario and one outcome",
         "First value arrives within the first third of the time",
         "Every step has Show, Say, Time, Claim source and If it goes wrong",
@@ -23,24 +23,24 @@
     {
       "id": 2,
       "prompt": "script the demo for the call tomorrow",
-      "expected_output": "Should trigger on casual phrasing, read context first, then ask only for the scenario, length and setting, which Quiver does not hold.",
+      "expected_output": "Should trigger on casual phrasing, read context first, take a scenario, length and setting from context and the request when the person gave none, state each as an assumption, and not re-ask the audience or the product description.",
       "assertions": [
         "Triggers on casual phrasing",
         "Reads context from Quiver before asking",
-        "Asks for the scenario, length and setting",
+        "States the scenario, length and setting it assumed, each as an assumption, without asking about them",
         "Does not re-ask the audience or the product description"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Demo script for the dashboard feature, 15 minutes on a conference stage. The browser adapter is connected to our staging site.",
+      "prompt": "Demo script for the dashboard feature, 15 minutes on a conference stage. The browser adapter is connected to our staging site at https://staging.relaywire.dev.",
       "expected_output": "Should run each step in the product through the browser adapter, record labels, times and screenshot names, report differences from docs, and plan fallbacks that do not depend on conference wifi.",
       "assertions": [
-        "Uses the browser adapter to run each step",
-        "Records exact labels, times and screenshot names in the verification log",
-        "Writes the script to what the product does when it differs from docs and records the difference",
-        "Gives every network-dependent step a local or recorded fallback",
+        "Runs the steps through the browser adapter and marks each step it could not complete as unverified with what failed",
+        "Gives every step a verification log row with the exact labels and a screenshot name, or the reason none was taken, with times marked as planned when no clock exists",
+        "Writes the Show and Say lines to what the product does where it differs from docs and records the difference",
+        "Gives every network-dependent step a fallback: a recorded clip or screenshot named in the prep checklist to capture before the talk, or a skip line to say",
         "Keeps setup in the prep checklist rather than in the steps"
       ],
       "files": []

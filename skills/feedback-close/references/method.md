@@ -9,8 +9,8 @@ All four must hold.
 | Check | Source | Pass when |
 |---|---|---|
 | Ticket status | `tracker` get status | Done (or the tracker's equivalent) |
-| Change merged | `repo` read | A merged change references the ticket or the record |
-| In a release | `repo` read | A tag or release contains the merge commit |
+| Change merged | `repo` `pr` | A merged change references the ticket or the record |
+| In a release | `repo` `diff` from the tag before to the release tag | The result lists the files the merged change touched. A changelog line alone does not pass |
 | Matches the problem | Record versus the change | The change addresses the Problem field and at least one acceptance outcome |
 
 Outcomes:
@@ -22,6 +22,7 @@ Outcomes:
 | Merged, awaiting release | unchanged | None |
 | Declined | `status: routed`; `status: closed` after the reply posts | Drafted with the owner's reason |
 | Duplicate | `ticket` set to the canonical issue URL | Reply under the canonical issue |
+| Unverified: the `diff` failed twice | unchanged | None |
 | Open | unchanged | None |
 
 The outcome, release and dates are written to the close-out artifact, never to the record: `update_research_entry` takes `product_note` only, because `raw_notes` would replace the record body.
@@ -33,13 +34,13 @@ The outcome, release and dates are written to the close-out artifact, never to t
 3. How to get it or try it: a version, a flag, a command. A command must be one that runs as written.
 4. If partial: what is not covered.
 5. Thanks, in one short sentence. Name the developer only when `credit: ok` and the thread is theirs.
-6. An invitation: "If it does not fix it for your setup, reply here and say what you see."
+6. An invitation, as the last sentence: "If it does not fix it for your setup, reply here and say what you see." Do not add what the team does with the answer ("we will check it" is a promise).
 
 Length: 40 to 90 words. No exclamation marks, no emoji unless `wordsToUse` includes them, no "we're excited". No promises about other work.
 
 Worked reply, public issue thread, `credit: ok`:
 
-> You reported that retries ignore the Retry-After header and hit your service five times in two seconds. Release 3.14.0 (github.example/mosswire/cli/releases/tag/v3.14.0) respects Retry-After on 429 responses. Update with `npm install -g mosswire@3.14.0`. Thanks for the report and the reproduction. If it still retries too fast on your setup, reply here with the response headers you see.
+> You reported that `mosswire export` writes dates in local time, so two machines produce different files. Release 3.14.0 (github.example/mosswire/cli/releases/tag/v3.14.0) writes every date in UTC. Update with `npm install -g mosswire@3.14.0`. Thanks for the report and the two sample files. If it does not fix it for your setup, reply here and say what you see.
 
 Declined, with the owner's reason:
 

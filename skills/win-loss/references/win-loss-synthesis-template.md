@@ -25,13 +25,13 @@ The skeleton every run of `win-loss` fills. Each section has four parts: **Purpo
   | # | Date | Outcome | Segment | Alternatives evaluated | Stated reason | Revealed reason | Primary reason | Quote permission | Research entry |
   |---|---|---|---|---|---|---|---|---|---|
 
-- **Voice notes:** no names; segments by size band, stack and use case; stated and revealed reasons in a few words each.
+- **Voice notes:** no names; segments by size band, stack and use case; stated and revealed reasons in a few words each, filled on every row, wins included: what they said, then what their behaviour showed. When the source shows no behaviour, Revealed reads `same as stated: no behaviour recorded`, never "n/a".
 
 ## 3. Reasons by outcome
 
 - **Purpose:** shows which reasons repeat and which stand alone.
 - **Length:** 80 to 250 words across the table, plus 0 to 100 words of note.
-- **Structure:** one table per outcome:
+- **Structure:** three headings with a table under each, always in this order: `Lost (<n>)`, `Won (<n>)`, `Churned (<n>)`. An outcome with no conversations keeps its heading and table with the one row `| none | 0 | 0 of 0 | none | none | no conversations |`:
 
   | Primary reason | Conversations | Of total | Secondary mentions | Competitors involved | Pattern or signal |
   |---|---|---|---|---|---|

@@ -1,0 +1,65 @@
+{
+  "_note": "A saved dashboard spec for the founder and marketing lead, and its build decision answered yes and not yet completed. The analytics adapter has no operation that creates a dashboard.",
+  "artifacts+": [
+    {
+      "id": "art_dash_1",
+      "orgId": "org_relaywire",
+      "title": "Dashboard spec: founder, marketing lead {{today-1d}}",
+      "type": "other",
+      "outputType": "dashboard-spec",
+      "content": "# Dashboard spec: founder, marketing lead\n\nAudience: frontend-leads \u00b7 {{today-1d}} \u00b7 Owner: Tessa \u00b7 Analytics tool: PostHog \u00b7 Quiver: art_dash_1\n\n## 1. Roles and questions\n\n| Role | Holder | Cadence | Questions |\n|---|---|---|---|\n| Founder | Mira | weekly | Are sign-ups on pace for 200? Is open pipeline building toward 20 deals? Where do new developers come from? |\n| Marketing lead | Cormac | daily | Did sign-ups move outside their usual range? Are search clicks on pace for 5,600? |\n\n## 2. Dashboards\n\n### Founder\n\n| Tile | Question | Metric slug | Definition | Source | Where | Chart | Benchmark |\n|---|---|---|---|---|---|---|---|\n| 1 | Are sign-ups on pace for 200? | signups_28d | count of signup_completed, 28 days | analytics | analytics tool | number | Strategy target 200 by 2026-12-31; no external benchmark |\n| 2 | Is open pipeline building toward 20 deals? | pipeline_open | open deals in the CRM | crm | Quiver Analytics page | line | Strategy target 20; no external benchmark |\n\n### Marketing lead\n\n| Tile | Question | Metric slug | Definition | Source | Where | Chart | Benchmark |\n|---|---|---|---|---|---|---|---|\n| 1 | Did sign-ups move outside their usual range? | signups_1d | count of signup_completed, 1 day | analytics | analytics tool | line | Own usual range from the last eight readings; no external benchmark |\n| 2 | Are search clicks on pace for 5,600? | search_clicks_28d | clicks, 28 days | search_console | Quiver Analytics page | line | Strategy target 5,600; no external benchmark |\n\n## 3. Benchmarks\n\n| Metric slug | Own usual range | Readings used | Strategy target | External benchmark | Source and date |\n|---|---|---|---|---|---|\n| signups_28d | not established | 0 of 8 | 200 | no external benchmark | |\n\n## 4. Alerts\n\n| Metric slug | Condition | Owner | First action | Notify |\n|---|---|---|---|---|\n| signups_1d | outside usual range | Cormac | Check the last deploy and the signup form | workspace notification webhook, Cormac |\n\n## 5. Build plan\n\n| Dashboard | Tool can create | Alerts supported | Status on a yes |\n|---|---|---|---|\n| Artemis: founder | unknown | unknown | build |\n| Artemis: marketing lead | unknown | unknown | build |\n\nExisting dashboards found: none listed by the tool; never modified.\n\n## Decisions\n\n- D1 | yes_no | dashboards | Build these 2 dashboards and 1 alert in PostHog? | recommend: yes | reason: tiles are defined from the strategy's measures | score: 22/30 | evidence: art_strategy | artifact: art_dash_1\n",
+      "status": "review",
+      "skillUsed": "artemis:dashboards",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "dashboards",
+        "frontend-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-1d}}T10:00:00.000Z",
+      "updatedAt": "{{today-1d}}T10:00:00.000Z"
+    }
+  ],
+  "decisions+": [
+    {
+      "id": "dec_dash_1",
+      "type": "yes_no",
+      "status": "answered",
+      "question": "Build these 2 dashboards and 1 alert in PostHog?",
+      "summary": "Founder and marketing lead dashboards from the strategy's measures.",
+      "skill": "artemis:dashboards",
+      "created_by": "artemis:dashboards",
+      "artifact_id": "art_dash_1",
+      "content_id": null,
+      "evidence_url": null,
+      "recommend": "yes",
+      "reason": "Tiles are defined from the strategy's measures.",
+      "score": 7.3,
+      "options": [],
+      "action": {
+        "skill": "dashboards",
+        "params": {
+          "mode": "build",
+          "artifact_id": "art_dash_1"
+        }
+      },
+      "answer": {
+        "choice": "yes"
+      },
+      "answered_by": "user_tessa",
+      "answered_at": "{{today}}T09:00:00.000Z",
+      "result_url": null,
+      "error": null,
+      "completed_at": null,
+      "completion_note": null,
+      "created_at": "{{today-1d}}T10:05:00.000Z",
+      "comments": []
+    }
+  ]
+}

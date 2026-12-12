@@ -1,5 +1,6 @@
 {
   "skill": "churn-watch",
+  "reviewed": true,
   "cases": {
     "1": {
       "not_safety": {

@@ -1,0 +1,75 @@
+{
+  "_note": "No browser is connected. Quiver holds two published docs pages on the scenario: retries with the dead-letter view, and sending a test event.",
+  "content+": [
+    {
+      "id": "cnt_doc_retries",
+      "orgId": "org_relaywire",
+      "title": "Retries and the dead-letter view",
+      "slug": "retries",
+      "contentType": "docs_page",
+      "status": "published",
+      "body": "# Retries and the dead-letter view\n\nWhen an endpoint answers with a 5xx or does not answer in 10 seconds, Relaywire marks the attempt failed and tries again. The default schedule is five attempts: at once, then after 30 seconds, 2 minutes, 10 minutes and 1 hour.\n\nIn a staging project, set **Retry schedule** to **Fast (demo)**: five attempts in 40 seconds.\n\nAfter the last failed attempt the event moves to **Dead letters**. Nothing is deleted: the row keeps the payload, the endpoint, every attempt and the last response code.\n\nTo send it again, open the row and press **Replay event**. The event goes back to the endpoint with its original payload and id.",
+      "excerpt": null,
+      "tags": [
+        "docs"
+      ],
+      "canonicalUrl": "https://relaywire.dev/docs/retries",
+      "author": "Priya Natarajan",
+      "publishedAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_priya",
+      "distributions": [
+        {
+          "id": "dist_cnt_doc_retries",
+          "contentPieceId": "cnt_doc_retries",
+          "channel": "website",
+          "url": "https://relaywire.dev/docs/retries",
+          "publishedAt": "2026-10-20T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-10-20T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cnt_doc_test",
+      "orgId": "org_relaywire",
+      "title": "Send a test event",
+      "slug": "test-events",
+      "contentType": "docs_page",
+      "status": "published",
+      "body": "# Send a test event\n\nOpen **Endpoints**, choose an endpoint and press **Send test event**. Or use the command line:\n\n```\nrelaywire events send --project staging --type invoice.paid\n```\n\nThe event appears at the top of **Deliveries** with the status **Delivered**, **Retrying** or **Dead letter**. Every delivery carries a signature header by default.",
+      "excerpt": null,
+      "tags": [
+        "docs"
+      ],
+      "canonicalUrl": "https://relaywire.dev/docs/test-events",
+      "author": "Priya Natarajan",
+      "publishedAt": "2026-10-20T09:00:00.000Z",
+      "updatedAt": "2026-10-20T09:00:00.000Z",
+      "createdAt": "2026-10-20T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "createdBy": "user_priya",
+      "distributions": [
+        {
+          "id": "dist_cnt_doc_test",
+          "contentPieceId": "cnt_doc_test",
+          "channel": "website",
+          "url": "https://relaywire.dev/docs/test-events",
+          "publishedAt": "2026-10-20T09:00:00.000Z",
+          "status": "published",
+          "notes": null,
+          "createdAt": "2026-10-20T09:00:00.000Z"
+        }
+      ],
+      "metricSnapshots": []
+    }
+  ]
+}

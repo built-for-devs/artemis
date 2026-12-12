@@ -24,7 +24,7 @@
       "prompt": "We don't have any AI visibility prompts yet. Set us up for the 'feature flags for mobile' category.",
       "expected_output": "Should read context, note that aiVisibility is absent, and switch to write-set mode. Should draft 10 to 50 prompts tagged problem_aware, comparison and branded, about half problem-aware, with no brand or competitor term in any problem-aware prompt. Should build brand_terms, competitor_terms from list_competitors only, and domains. Should save the draft as an artifact following the prompt-set template and end with one yes_with_changes decision, explaining that a yes becomes a propose_context_update the person approves in Quiver.",
       "assertions": [
-        "Calls get_context and says aiVisibility is missing before drafting",
+        "Calls get_context before drafting, and says that context has no aiVisibility set",
         "Tags every prompt with one of problem_aware, comparison, branded",
         "No problem-aware prompt contains a brand term or competitor term",
         "competitor_terms come only from list_competitors",

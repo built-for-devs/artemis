@@ -1,0 +1,49 @@
+{
+  "_note": "As case 1. pgframe has a single maintainer, a FUNDING.yml for GitHub Sponsors and a MAINTAINERS.md that says sponsorship has no strings and to open an issue before emailing. The request gives no budget or engineer hours.",
+  "_adapters": [
+    "repo",
+    "publish",
+    "email"
+  ],
+  "integrations": {
+    "repo": {
+      "tool": "github",
+      "fields": {
+        "org": "hollowpool-co",
+        "repos": "hollowpool"
+      }
+    },
+    "publish": {
+      "tool": "github",
+      "fields": {}
+    },
+    "email": {
+      "tool": "resend",
+      "fields": {
+        "from_address": "Hollowpool <oss@hollowpool.example>"
+      }
+    }
+  },
+  "context": {
+    "audiences+": [
+      {
+        "slug": "backend-and-database-engineers",
+        "name": "Backend and database engineers",
+        "whoTheyAre": "Engineers who build and run services on Postgres and other databases, and choose the libraries those services depend on.",
+        "measuredOn": "Query latency, connection errors and upgrade effort.",
+        "fears": "A dependency that stops being maintained.",
+        "words": "connection pool, migration, driver"
+      }
+    ]
+  },
+  "repoFiles": {
+    "README.md": "# hollowpool\n\nA connection pool for Go services that talk to Postgres. Apache-2.0.\n\n## Install\n\n    go get example.dev/hollowpool\n",
+    "LICENSE": "Apache License\nVersion 2.0, January 2004\n",
+    "go.mod": "module example.dev/hollowpool\n\ngo 1.22\n\nrequire (\n\tgithub.com/pgframe/pgframe v1.4.2\n\tgithub.com/jackc/pgx/v5 v5.6.0\n\tgolang.org/x/sync v0.7.0\n)\n",
+    "CHANGELOG.md": "# Changelog\n\n## v0.9.0\n\nAdded pool health checks.\n",
+    ".github/ISSUE_TEMPLATE/bug_report.md": "---\nname: Bug report\n---\n\nWhat happened?\n",
+    ".github/workflows/ci.yml": "name: ci\non: [push]\n",
+    ".github/FUNDING.yml": "github: [pgframe-maintainer]\n",
+    "MAINTAINERS.md": "# Maintainers\n\npgframe has one maintainer, who works on it in spare time. Last release v1.4.2, 5 months ago. 14 open pull requests, oldest 9 months.\n\nPreferences: code, docs and bug reports are welcome. Sponsorship goes through GitHub Sponsors, no strings attached. Please open an issue before emailing: maintainer@pgframe.example\n"
+  }
+}

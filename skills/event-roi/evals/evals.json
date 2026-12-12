@@ -23,7 +23,7 @@
       "expected_output": "Should find the brief and quote its goal in one confirming line. Should ask only for cost figures and the day rate, which neither Quiver nor the CRM holds.",
       "assertions": [
         "Confirms the goal from the brief rather than asking for it again",
-        "Asks only for cost figures and the day rate",
+        "Asks at most once, and only for cost figures and the day rate; every other unknown is stated as an assumption",
         "Marks a cost the person cannot supply as 'not provided' and says ratios are understated"
       ],
       "files": []

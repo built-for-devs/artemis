@@ -14,8 +14,8 @@ Audience: frontend-leads · 2026-11-24 · Owner: Cormac Dunne · Analytics tool:
 
 | Role | Holder | Cadence | Questions |
 |---|---|---|---|
-| Founder | Mira Castellanos | weekly | "Are signups and activated teams moving?" "Where do new teams come from?" "Is anyone finding us through AI assistants?" |
-| Marketing lead | Cormac Dunne | daily | "What left its usual range?" "Which docs pages do new teams read?" "Where do teams stall in setup?" |
+| Founder | Mira Castellanos | weekly | F1 Are signups moving? F2 Are activated teams moving? F3 Where do new teams come from? F4 Is anyone finding us through AI assistants? |
+| Marketing lead | Cormac Dunne | daily | M1 Are search clicks holding? M2 Which docs pages do new teams read? M3 Where do teams stall in setup? |
 
 Skipped: DevRel. No holder; Cormac covers community by his own account. A role is added when someone is named.
 
@@ -25,18 +25,18 @@ Skipped: DevRel. No holder; Cormac covers community by his own account. A role i
 
 | Tile | Question | Metric slug | Definition | Source | Where | Chart | Benchmark |
 |---|---|---|---|---|---|---|---|
-| Signups | Are signups moving? | `signups_28d` | count of `signup_completed`, rolling 28 days | analytics | analytics tool | line | usual 195 to 220; target 260 |
-| Activated teams | Are activated teams moving? | `activated_teams_28d` | unique teams with `first_preview_deployed`, rolling 28 days | analytics | analytics tool | line | not established; target blank |
-| Sources | Where do teams come from? | `signups_by_source_28d` | `signup_completed` by `utm_source`, rolling 28 days | analytics | analytics tool | bar | no external benchmark |
-| AI visibility | Is anyone finding us through AI assistants? | `ai_visibility_score_frontend-previews` | latest run score | visibility | Quiver Analytics page | number | usual not established |
+| Signups | F1 Are signups moving? | `signups_28d` | count of `signup_completed`, rolling 28 days | analytics | analytics tool | line | usual 195 to 220; target 260 |
+| Activated teams | F2 Are activated teams moving? | `activated_teams_28d` | unique teams with `first_preview_deployed`, rolling 28 days | analytics | analytics tool | line | not established; target blank |
+| Sources | F3 Where do new teams come from? | `signups_by_source_28d` | `signup_completed` by `utm_source`, rolling 28 days | analytics | analytics tool | bar | no external benchmark |
+| AI visibility | F4 Is anyone finding us through AI assistants? | `ai_visibility_score_frontend-previews` | score of the latest run of the frontend-previews prompt set, one reading per run | visibility | Quiver Analytics page | number | usual not established |
 
 ### Marketing lead
 
 | Tile | Question | Metric slug | Definition | Source | Where | Chart | Benchmark |
 |---|---|---|---|---|---|---|---|
-| Search clicks | What left its usual range? | `search_clicks_28d` | clicks, rolling 28 days | search_console | Quiver Analytics page | line | usual 430 to 500 |
-| Docs pages read by new teams | Which docs pages do new teams read? | `docs_pages_new_teams_28d` | `$pageview` on `/docs/*` by users with `signup_completed` in the last 14 days | analytics | analytics tool | table | no external benchmark |
-| Setup stall | Where do teams stall in setup? | `setup_funnel_28d` | funnel `signup_completed`, `repo_connected`, `first_preview_deployed` | analytics | analytics tool | funnel | needs tracking: `repo_connected` is not recorded; add it |
+| Search clicks | M1 Are search clicks holding? | `search_clicks_28d` | sum of Google search clicks on the whole site, rolling 28 days | search_console | Quiver Analytics page | line | usual 430 to 500 |
+| Docs pages read by new teams | M2 Which docs pages do new teams read? | `docs_pages_new_teams_28d` | `$pageview` on `/docs/*` by users with `signup_completed` in the last 14 days | analytics | analytics tool | table | no external benchmark |
+| Setup stall | M3 Where do teams stall in setup? | `setup_funnel_28d` | funnel `signup_completed`, `repo_connected`, `first_preview_deployed` | analytics | analytics tool | funnel | needs tracking: `repo_connected` is not recorded; add it |
 
 ## 3. Benchmarks
 

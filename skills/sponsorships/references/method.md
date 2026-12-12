@@ -17,7 +17,9 @@ Each criterion 0 to 5. Total out of 20. Shortlist at 14 or more, at most eight.
 |---|---|
 | Source | A URL or a document name, such as "media kit PDF, page 2" |
 | Date read | The day the number was read, in ISO form |
-| Label | `published` for the creator's own number; `Treg` for adapter data |
+| Label | `published` for the creator's own number; `Treg` for adapter data; `told by <name>`; `research <entry id>`; `proof point <entry id>` |
+| Form | `<number> <unit> (<label>, <source>, read <YYYY-MM-DD>)`, written in the cell or sentence itself, never only in a column header, and repeated wherever the number appears again in the artifact. Tasks carry no figures. Decisions carry only the score and, where the ceiling is crossed, the running-total line copied word for word; they point to the artifact for the rest |
+| Derived | The sum with each input's tag: `4,200 USD left = 6,000 ceiling (told by <name>, read <date>) - 1,800 committed (published, media kit, read <date>)` |
 | Age | A media kit older than 12 months is flagged "old" and scores 2 at most on evidence quality |
 | Missing | Written as `none published`, never estimated |
 
@@ -25,7 +27,7 @@ Each criterion 0 to 5. Total out of 20. Shortlist at 14 or more, at most eight.
 
 Formula: price in the creator's published currency divided by (published count divided by 1,000).
 
-Worked example. A newsletter publishes 12,400 subscribers (media kit, read 2026-11-30) and a dedicated-send price of 1,800 USD. Price per 1,000 subscribers is 1,800 / 12.4 = 145 USD. State it as "145 USD per 1,000 published subscribers"; it says nothing about opens.
+Worked example. A newsletter publishes 12,400 subscribers (media kit, read 2026-11-30) and a dedicated-send price of 1,800 USD. Price per 1,000 subscribers is 1,800 / 12.4 = 145 USD. State it as "1,800 / 12.4 = 145 USD per 1,000 published subscribers (inputs: price and count, published, media kit, read 2026-11-30)", with the input tags written out in that cell, not pointed to elsewhere; it says nothing about opens.
 
 ## Pitch form
 

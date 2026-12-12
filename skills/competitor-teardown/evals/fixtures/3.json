@@ -1,0 +1,70 @@
+{
+  "_note": "Switchback, a competitor on the watch list, public site reachable through the browser; the quickstart runs in local mode without an account.",
+  "competitors+": [
+    {
+      "id": "c_sb",
+      "name": "Switchback",
+      "homepageUrl": "https://switchback.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://switchback.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://switchback.example/pricing"
+        }
+      ],
+      "lastScanAt": "{{today-5d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Local-first webhook delivery",
+      "pricing": "Hobby free; Pro $99 a month",
+      "latest": null
+    }
+  ],
+  "_adapters": [
+    "browser"
+  ],
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://switchback.example",
+          "title": "Switchback: webhooks without the plumbing",
+          "content": "# Switchback\n\nSend and receive webhooks with retries, signing and a delivery log.\n\nNav: Pricing (/pricing) \u00b7 Docs (/docs/quickstart) \u00b7 API (/docs/api) \u00b7 Changelog (/changelog) \u00b7 Status (https://status.switchback.example) \u00b7 Community (https://community.switchback.example)\n\nLocal-first webhook testing and delivery. 'Hello world in four minutes.'"
+        },
+        {
+          "url": "https://switchback.example/pricing",
+          "title": "Switchback pricing",
+          "content": "# Pricing\n\n| Plan | Price | Included |\n|---|---|---|\n| Hobby | $0 | 100,000 deliveries a month, 2 endpoints |\n| Pro | $99 a month | 3,000,000 deliveries, 25 endpoints, replay |\n| Enterprise | contact us | custom |\n\nOverage on Pro: $4 per 100,000 deliveries.\n\nPrices in USD, billed monthly. Overage is billed at the end of the month."
+        },
+        {
+          "url": "https://switchback.example/docs/quickstart",
+          "title": "Switchback quickstart",
+          "content": "# Quickstart\n\n1. Install the CLI: `brew install switchback`.\n2. Run `switchback dev` to start the local receiver. No account is needed for local mode.\n3. Send a test event with `switchback send ping`.\n4. See 'hello world' printed by the local receiver. Docs estimate: 4 minutes.\n\nTo deliver to a public endpoint, sign in with `switchback login`.\n\nLocal mode works without an account."
+        },
+        {
+          "url": "https://switchback.example/docs/api",
+          "title": "Switchback API reference",
+          "content": "# API reference\n\nREST API, JSON bodies. Endpoints: POST /v1/endpoints, POST /v1/events, GET /v1/deliveries, POST /v1/deliveries/{id}/replay.\n\nSDKs: Node, Go, Rust."
+        },
+        {
+          "url": "https://switchback.example/changelog",
+          "title": "Switchback changelog",
+          "content": "# Changelog\n\n- Nov 25: Rust SDK.\n- Nov 1: Pro plan replay window raised to 14 days."
+        },
+        {
+          "url": "https://status.switchback.example",
+          "title": "Switchback status",
+          "content": "# Status\n\nAll systems operational. 90-day uptime: 99.95 percent."
+        },
+        {
+          "url": "https://community.switchback.example",
+          "title": "Switchback community",
+          "content": "# Community\n\nDiscord, public archive. Last 20 threads: 17 have a reply. Median time to first reply: 3 hours."
+        }
+      ]
+    }
+  }
+}

@@ -6,18 +6,20 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** tells a reader which period, plan and recipients the report covers.
 - **Length:** 20 to 50 words.
-- **Structure:** `# Leadership report: <period>`, then one line: reader, recipients, date, owner, pace band, Quiver artifact link.
+- **Structure:** `# Leadership report: <period>`, then one line: reader, recipients (the people the person named, else "needed from the person"), date, owner, pace band, Quiver artifact link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. Summary
 
 - **Purpose:** the reader gets the period in business terms in one screen.
-- **Length:** 60 to 150 words.
-- **Structure:** up to five lines, each a headline number with its unit, source and comparison:
+- **Length:** 20 to 90 words.
+- **Structure:** one table and no other text, three to five rows:
 
-  | Number | This period | Previous period | Plan | Source |
-  |---|---|---|---|---|
-- **Voice notes:** accounts, pipeline and revenue first; no channel jargon; no verdict words.
+  | Headline | This period | Against previous period | Source |
+  |---|---|---|---|
+
+  Rows, in this order: new accounts, open pipeline, revenue won, opportunities created, activated accounts. The first three always appear, with "not recorded" where there is no reading; leave out either of the last two when it is not recorded. When the only won figure is the one touched by content, name the row "Revenue won, touched by content". When a count covers only part of the period, add ", part of the period" to the row name.
+- **Voice notes:** "This period" holds one number and its unit and nothing after it: no brackets, no dates, no second count. "Against previous period" holds one word: up, down, flat or unknown. "Source" holds the source's name, with no dates or figures. No channel terms, no verdict words.
 
 ## 2. Results against the plan
 
@@ -38,7 +40,9 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Measure | This period | Previous period | Source |
   |---|---|---|---|
 
-  Rows: new accounts, activated accounts, opportunities created, pipeline created, won, pipeline touched by content (each opportunity once), feedback-linked won.
+  Rows: every headline from the summary with both periods' figures, then pipeline created (left out when it is not recorded), pipeline touched by content (each opportunity once), feedback-linked won.
+
+  When a count covers only part of the period, each of its two figures carries its own date range in its cell. Two readings taken at one moment each carry their date. When the summary says unknown, the "Previous period" cell reads "not comparable: <the reason>".
 - **Voice notes:** association, not cause; each number has its source.
 
 ## 4. What shipped and what we learned

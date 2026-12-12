@@ -34,7 +34,7 @@ Defaults used: capacity 80 percent, breadth 30 percent and 3 users, momentum 25 
 |---|---|
 | Evidence | Capacity: 23 of 25 concurrent environments at peak, 28 days to 2026-11-26 (analytics). Breadth: active users 12 to 17 against the prior 28 days (analytics). |
 | Play | Plan upgrade. Seats was close, but the limit is the thing that blocks the team; seats do not change it. |
-| Ask | Would a 20-minute review of the environment limit this week help? |
+| Ask | Would a 20-minute review of the environment limit help? |
 | Draft | Hi Joyce, Pellucid's team peaked at 23 of its 25 preview environments in the last four weeks, and five more people started using Tinderbox over the same period. When the cap is reached, new pull requests wait for an environment to free up. I can walk through what the next plan changes and whether teardown rules would free environments sooner. Would 20 minutes on Thursday suit you? Hamid |
 | What would make this wrong | The peak came from a one-off migration week; Joyce would know. |
 
@@ -53,6 +53,8 @@ Accounts 2 and 3 follow in the saved artifact in the same format.
 ## 5. Data coverage
 
 Adapters used: crm, analytics. Period: 2026-10-30 to 2026-11-26 against 2026-10-02 to 2026-10-29. Two accounts had no analytics data (Heron Works, Dunmore Print) and were skipped. The advocacy signal was not computed: no promoter scores exist in research entries.
+
+Exclusion checks: onboarding Tamsin Audio; open deal Galloway Mutual; churn watch Ostrander (report of 2026-11-24); already raised Fable Row (capacity); do not contact Quill & Ink.
 
 ## Open decisions
 

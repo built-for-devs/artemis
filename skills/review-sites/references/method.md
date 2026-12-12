@@ -2,7 +2,7 @@
 
 ## Site score
 
-Five criteria, each 0 to 5. The score is the average to one decimal. Choose sites at or above 3.5, at most four.
+Five criteria, each 0 to 5. The score is the average to one decimal. Every site, chosen or skipped, shows all five criterion scores and the total. Choose sites at or above 3.5, at most four.
 
 | Criterion | 5 | 3 | 0 |
 |---|---|---|---|
@@ -17,7 +17,7 @@ An "I" of 0 caps the site at 3.0 whatever the other scores. A site where the per
 ## Ask rules
 
 - Ask every customer in the segment the same way.
-- Define the segment by a product event ("deployed a schema to production") and the person names the event.
+- Define the segment by a product event ("deployed a schema to production"): take the event from the person's request, else from research or context, else assume "reached first value" and say so. Never ask for it.
 - Include one direct link, the time it takes, and why the review helps another engineer.
 - Leave out suggested wording and any request for a rating.
 - Keep volume to what the owner can answer. A reply window is part of the plan.
@@ -50,4 +50,4 @@ target = a number the person sets
 asks needed = target - workspace count, divided by the expected response share the person gives
 ```
 
-When the person has no response share, state the asks needed as "not computed" and ask for it.
+When the person has no response share, state the asks needed as "not computed" and list the response share as an open item, not as a question in a decision.

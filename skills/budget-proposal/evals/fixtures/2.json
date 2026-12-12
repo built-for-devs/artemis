@@ -1,0 +1,117 @@
+{
+  "_note": "A Q4 2026 budget report, the approved Q4 plan, the vendor register and two read-out experiments, as the budget, vendor-tracker and experiments skills save them. Priya in finance approved the plan.",
+  "artifacts+": [
+    {
+      "id": "art_bp_report",
+      "orgId": "org_relaywire",
+      "title": "Budget report: Q4 2026",
+      "type": "other",
+      "content": "# Budget report: Q4 2026 (2026-10-01 to 2026-12-31)\n\nUSD \u00b7 70 of 92 days elapsed \u00b7 sources: register, pasted \u00b7 Quiver: artifact \"Budget report: Q4 2026\"\n\n## 1. Plan against actual\n\n| Category | Plan | Actual | Committed | Difference | % of plan | Pace |\n|---|---|---|---|---|---|---|\n| agency | 18,000 | 14,000 | 4,000 | -4,000 | 78% | on pace (expected 13,696) |\n| contractor | 9,000 | 6,600 | 0 | -2,400 | 73% | on pace (expected 6,848) |\n| tools | 3,000 | 2,460 | 0 | -540 | 82% | ahead of plan (expected 2,283) |\n| events | 6,000 | 4,500 | 0 | -1,500 | 75% | lumpy |\n\n## 2. Spend by vendor\n\n| Vendor | Category | Channel | Amount in period | Source | Owner | Status |\n|---|---|---|---|---|---|---|\n| Northpath Studio | agency | content | 14,000 | register | Mina Hallberg | active |\n| Joaquin Reyes | contractor | docs | 6,600 | register | Tomas Eide | active |\n| Plausible | tools | analytics | 360 | register | Tomas Eide | active |\n| Ahrefs | tools | search | 2,100 | pasted | Mina Hallberg | pending renewal |\n| APIdays Berlin booth | events | events | 4,500 | pasted | Mina Hallberg | paid |\n\n## 3. Spend by channel\n\n| Channel | Amount in period | Share of total | Measure it serves | Latest reading |\n|---|---|---|---|---|\n| content | 14,000 | 49% | sign-ups (`signups_1d`) | see metrics |\n| docs | 6,600 | 23% | sign-ups (`signups_1d`) | see metrics |\n| events | 4,500 | 16% | `pipeline_open` | 14 open deals |\n| search | 2,100 | 7% | `search_clicks_28d` | see metrics |\n\n## 4. Renewals due\n\n| Vendor | Renewal date | Notice by | Amount | Owner | Open task |\n|---|---|---|---|---|---|\n| Ahrefs | 2026-12-14 | 2026-11-14 | 2,520 | Mina Hallberg | past notice |\n| Northpath Studio | 2027-01-31 | 2026-12-31 | 18,000 | Mina Hallberg | task due 2026-12-17 |\n\n## 5. Gaps\n\n- Plausible has no owner confirmed for the annual plan.\n",
+      "status": "approved",
+      "skillUsed": "artemis:budget",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "budget"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-12-08T09:00:00.000Z",
+      "updatedAt": "2026-12-08T09:00:00.000Z"
+    },
+    {
+      "id": "art_bp_plan",
+      "orgId": "org_relaywire",
+      "title": "Budget plan: Q4 2026",
+      "type": "other",
+      "content": "# Budget plan: Q4 2026\n\nUSD \u00b7 2026-10-01 to 2026-12-31 \u00b7 approved 2026-09-24 by Priya (finance)\n\n| Category | Planned amount |\n|---|---|\n| agency | 18,000 |\n| contractor | 9,000 |\n| tools | 3,000 |\n| events | 6,000 |\n| Total | 36,000 |\n",
+      "status": "approved",
+      "skillUsed": "artemis:budget-proposal",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "budget-plan"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-09-24T09:00:00.000Z",
+      "updatedAt": "2026-09-24T09:00:00.000Z"
+    },
+    {
+      "id": "art_bp_reg",
+      "orgId": "org_relaywire",
+      "title": "Vendor register",
+      "type": "other",
+      "content": "# Vendor register\n\n3 active, 1 trial, 0 ended \u00b7 last reviewed 2026-12-01 \u00b7 Quiver: artifact \"Vendor register\"\n\n## 1. Needs attention\n\n| Vendor | Flag | Detail | Owner | Task |\n|---|---|---|---|---|\n| Ahrefs | past notice | notice date 2026-11-14 passed, renews 2026-12-14 | Mina Hallberg | none |\n| Northpath Studio | notice due | notice by 2026-12-31 | Mina Hallberg | task due 2026-12-17 |\n\n## 2. Active vendors\n\n| Vendor | Kind | Function | Scope | Owner | Amount | Renewal | Notice by | Status | Last deliverable |\n|---|---|---|---|---|---|---|---|---|---|\n| Northpath Studio | agency | content | Incident-led posts, 2 a month | Mina Hallberg | 4,667 a month | 2027-01-31 | 2026-12-31 | active | 2026-12-02 |\n| Joaquin Reyes | contractor | docs | Replay API and webhook guides | Tomas Eide | 2,200 a month | rolling, 30 days' notice | none | active | 2026-12-05 |\n| Plausible | tool | analytics | Site analytics | Tomas Eide | 360 a year | 2027-05-01 | 2027-04-01 | active | none |\n| Ahrefs | tool | search | Keyword and backlink data | Mina Hallberg | 2,520 a year | 2026-12-14 | 2026-11-14 | trial | none |\n| APIdays Berlin booth | event | events | Booth and two speaking slots | Mina Hallberg | 4,500 once | none | none | paid | 2026-11-18 |\n\n## 3. Ended vendors\n\nNone.\n\n## 4. Gaps\n\n- Ahrefs: plan tier unknown; Mina Hallberg supplies it.\n\n## 5. Change log\n\n| Date | Vendor | Change | Source |\n|---|---|---|---|\n| 2026-12-01 | Ahrefs | status set to trial | person said |\n",
+      "status": "approved",
+      "skillUsed": "artemis:vendor-tracker",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "vendor-tracker"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-12-01T09:00:00.000Z",
+      "updatedAt": "2026-12-01T09:00:00.000Z"
+    },
+    {
+      "id": "art_bp_exp",
+      "orgId": "org_relaywire",
+      "title": "Experiment: replay guide rewrite 2026-11-03",
+      "type": "ab_test",
+      "content": "# Experiment: replay guide rewrite 2026-11-03\n\nAudience: backend-leads \u00b7 read out \u00b7 owner Tomas Eide \u00b7 2026-11-03 to 2026-12-01 \u00b7 Quiver: art_bp_exp\n\n## 1. Hypothesis\n\nRewriting the replay guide around a failed-deploy walkthrough for backend-leads will lift guide-to-sign-up clicks by at least 10%, because interviews name replay after a bad deploy as the first need (research: Forum thread: replay after a bad deploy).\n\n## 3. Measures\n\n| Role | Measure | Slug | Baseline | Usual range | Minimum effect |\n|---|---|---|---|---|---|\n| primary | Guide to sign-up click rate | guide_signup_rate | 3.1% | 2.8% to 3.4% | 10% relative |\n\n## 6. Result\n\nControl 3.0% (n 5,210), variant 3.7% (n 5,180). Relative lift 23%, 95% interval 6% to 41%. Guardrail (bounce rate) unchanged.\n\n## 7. Decision\n\nShip the rewrite. The docs contractor wrote it.\n",
+      "status": "approved",
+      "skillUsed": "artemis:experiments",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "experiments",
+        "backend-leads"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-12-01T10:00:00.000Z",
+      "updatedAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "art_bp_exp2",
+      "orgId": "org_relaywire",
+      "title": "Experiment: pricing page proof strip 2026-10-06",
+      "type": "ab_test",
+      "content": "# Experiment: pricing page proof strip 2026-10-06\n\nAudience: platform-engineers \u00b7 read out \u00b7 owner Mina Hallberg \u00b7 2026-10-06 to 2026-11-03 \u00b7 Quiver: art_bp_exp2\n\n## 1. Hypothesis\n\nAdding a customer proof strip to the pricing page will lift pricing-to-sign-up clicks by at least 10%, because it is a guess (\"guess\").\n\n## 6. Result\n\nControl 5.2% (n 3,900), variant 5.4% (n 3,870). Relative lift 4%, 95% interval -12% to 21%. Inconclusive.\n\n## 7. Decision\n\nKeep control.\n",
+      "status": "approved",
+      "skillUsed": "artemis:experiments",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "experiments",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-03T10:00:00.000Z",
+      "updatedAt": "2026-11-03T10:00:00.000Z"
+    }
+  ]
+}

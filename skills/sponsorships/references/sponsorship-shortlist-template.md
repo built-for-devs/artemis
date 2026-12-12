@@ -36,7 +36,7 @@ The skeleton every run of `artemis:sponsorships` fills. Each section has four pa
   |---|---|---|---|---|---|---|---|
 
   Below it, the running total of lowest published prices against the ceiling.
-- **Voice notes:** `none published` where nothing is published; no estimated numbers.
+- **Voice notes:** every count and price cell is `<number> <unit> (<label>, <source>, read <YYYY-MM-DD>)`; `none published` where nothing is published; no estimated numbers.
 
 ## 3. Candidate notes
 
@@ -48,13 +48,13 @@ The skeleton every run of `artemis:sponsorships` fills. Each section has four pa
   |---|---|---|---|
 
   and one line on risks and how sponsored content is labeled.
-- **Voice notes:** every evidence cell has a source; risks are specific.
+- **Voice notes:** every evidence cell has a source, and every number in it has its label and read date; risks are specific.
 
 ## 4. Pitch drafts
 
 - **Purpose:** the approver reads the exact message each creator would receive.
 - **Length:** 80 to 140 words per pitch.
-- **Structure:** a heading per creator with channel and contact, then the pitch in a block quote.
+- **Structure:** a heading per creator with channel and contact, then the pitch in a block quote, then one line outside the quote: `Numbers in this pitch: <number> (<label>, <source>, read <YYYY-MM-DD>)` for each, or `Numbers in this pitch: none`.
 - **Voice notes:** `brandVoice`; no word from `wordsToAvoid`; no price offered; one link; claims only from `proofPoints`; no em dashes.
 
 ## 5. Tracking plan
@@ -83,12 +83,12 @@ The skeleton every run of `artemis:sponsorships` fills. Each section has four pa
 
 - **Purpose:** the approver sees what was read and what Treg would add.
 - **Length:** 30 to 80 words.
-- **Structure:** one line of Quiver reads, one line of missing inputs, one line on Treg.
+- **Structure:** one line of Quiver reads (by id range or name, not a count), one line of missing inputs, one line on Treg. With Treg connected the Treg line always carries the date of the calls: `Treg, called <YYYY-MM-DD>: <n> calls made, <n> failed, cost $<n> of the $<cap> cap`. Without it the Treg line says what Treg would add.
 - **Voice notes:** facts only.
 
 ## Open decisions
 
 - **Purpose:** what a person has to choose before anyone is contacted.
-- **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one per creator, each with the recommended answer.
-- **Voice notes:** leave the section out when nothing is open. Never pad it.
+- **Length:** 0 to 350 words.
+- **Structure:** a numbered list, one per creator: the decision question, the recommended answer, and the reason in the same fixed form as the Quiver decision: `Score <n> of 20. Audience evidence: <research or quote ids, or the creator's published reader description and its page>. Figures with their sources: section 2.`
+- **Voice notes:** no figure, count or number word except the score and, in the reason for the creator whose price crosses the ceiling, the running-total line from section 2 copied word for word with its tags; the other figures are in section 2 with their tags. Leave the section out when nothing is open. Never pad it.

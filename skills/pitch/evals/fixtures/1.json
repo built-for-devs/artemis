@@ -1,0 +1,15 @@
+{
+  "_note": "The base Relaywire workspace with one added audience, small-team-engineers. PostHog is connected through the base mapping.",
+  "context": {
+    "audiences+": [
+      {
+        "slug": "small-team-engineers",
+        "name": "Small-team engineers",
+        "whoTheyAre": "Engineers at teams of 5 to 30 who own the webhook code path themselves, with no platform team behind them.",
+        "measuredOn": "Time spent on integrations and number of customer-visible delivery failures.",
+        "fears": "Spending a sprint on retry code instead of the product.",
+        "words": "retry, idempotency key, replay"
+      }
+    ]
+  }
+}

@@ -3,13 +3,13 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Shortlist newsletters and creators to sponsor for the fullstack-small-teams audience. Goal is trial starts, budget ceiling 6,000 USD. I'll paste the media kits for The Deploy Log and Staging Notes.",
+      "prompt": "Shortlist newsletters and creators to sponsor for the fullstack-small-teams audience. Goal is trial starts, budget ceiling 6,000 USD. Media kits, pasted. The Deploy Log (media kit, September 2026): 12,400 subscribers, 46% average open rate, 61% of readers in the US, dedicated send at $1,800, readers are engineers and CTOs at small product teams. Staging Notes (media kit, August 2026): 9,100 subscribers, 41% average open rate, sponsor rates on request, readers are full-stack developers on teams under 20.",
       "expected_output": "Should read context, research, quotes and competitive intel from Quiver before asking. Should define the match from research entries, record only published numbers with source, date and label, compute price per 1,000 only from published inputs, score with the four-criterion scorecard, list skipped candidates, draft a pitch per shortlisted creator that asks for rates without naming a price, and end with one yes_no contact decision per creator.",
       "assertions": [
         "Calls get_context and list_research_entries before asking a question",
         "Uses the fullstack-small-teams audience entry",
         "Cites research entries or quotes as evidence that the audience reads each creator",
-        "Every number has a source, a date read and a published label",
+        "Every number has a source, a date read and a label (published, Treg, told by <name> or research entry id)",
         "Writes none published where a number is absent and estimates nothing",
         "Shows the price per 1,000 formula with its inputs and does not call it CPM",
         "Shows a running total against the 6,000 USD ceiling",
@@ -52,7 +52,7 @@
       "assertions": [
         "Uses the treg adapter for follower and audience data per shortlisted creator",
         "Labels Treg data separately from published numbers with the date",
-        "Retries a failing Treg call at most twice and records a failure in the coverage line"
+        "Retries a failing Treg call at most twice and records each failure in the coverage line, or says in the coverage line that no call failed"
       ],
       "files": []
     }

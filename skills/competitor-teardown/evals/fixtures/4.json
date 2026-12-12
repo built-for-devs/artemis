@@ -1,0 +1,26 @@
+{
+  "_note": "Hookmill on the competitor watch list, with no browser adapter connected.",
+  "competitors+": [
+    {
+      "id": "c_hm",
+      "name": "Hookmill",
+      "homepageUrl": "https://hookmill.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://hookmill.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://hookmill.example/pricing"
+        }
+      ],
+      "lastScanAt": "{{today-5d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Webhook delivery with ordered delivery and a free tier",
+      "pricing": "Free to 1M deliveries; Team $79 a month",
+      "latest": null
+    }
+  ]
+}

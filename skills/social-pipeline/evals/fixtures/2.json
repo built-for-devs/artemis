@@ -1,0 +1,120 @@
+{
+  "_note": "Last week's social-week artifact and a me memory name platform-engineers, LinkedIn and X. The calendar for this week has two social slots.",
+  "memories+": [
+    {
+      "id": "mem_ps1",
+      "userId": "user_tessa",
+      "fact": "Weekly social drafts are for the platform-engineers audience, on LinkedIn and X, scheduled in America/New_York.",
+      "source": "artemis:social-pipeline",
+      "tags": [
+        "social"
+      ],
+      "status": "active",
+      "contradictsId": null,
+      "mergedIntoId": null,
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-10T10:00:00.000Z",
+      "lastRecalledAt": "2026-11-30T10:00:00.000Z",
+      "recallCount": 3,
+      "recalls": []
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_sw_prev",
+      "orgId": "org_relaywire",
+      "title": "Social week: platform-engineers {{today-7d}}",
+      "type": "social_content",
+      "outputType": "social-week",
+      "content": "# Social week: platform-engineers\n\nWeek of {{today-7d}} \u00b7 LinkedIn and X \u00b7 2 posts per platform \u00b7 Quiver: art_sw_prev",
+      "status": "approved",
+      "skillUsed": "artemis:social-pipeline",
+      "campaignId": "cmp_unassigned",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": null,
+      "tags": [
+        "artemis",
+        "social-pipeline",
+        "platform-engineers"
+      ],
+      "createdBy": "user_tessa",
+      "createdAt": "{{today-7d}}T10:00:00.000Z",
+      "updatedAt": "{{today-7d}}T10:00:00.000Z"
+    }
+  ],
+  "content+": [
+    {
+      "id": "cnt_s1",
+      "orgId": "org_relaywire",
+      "title": "Social slot: lost events found by customers first",
+      "slug": "cnt-s1",
+      "contentType": "social_thread",
+      "status": "draft",
+      "body": "Slot brief. Audience: platform-engineers. Source: cnt_1.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "platform-engineers",
+        "calendar-slot",
+        "social"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "{{today+1d}}T14:00:00.000Z",
+      "updatedAt": "{{today+1d}}T14:00:00.000Z",
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    },
+    {
+      "id": "cnt_s2",
+      "orgId": "org_relaywire",
+      "title": "Social slot: why backoff alone fails",
+      "slug": "cnt-s2",
+      "contentType": "social_thread",
+      "status": "draft",
+      "body": "Slot brief. Audience: platform-engineers. Source: cnt_2.",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": null,
+      "secondaryKeywords": [],
+      "tags": [
+        "platform-engineers",
+        "calendar-slot",
+        "social"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Tessa",
+      "publishedAt": "{{today+2d}}T14:00:00.000Z",
+      "updatedAt": "{{today+2d}}T14:00:00.000Z",
+      "createdAt": "2026-11-30T09:00:00.000Z",
+      "campaignId": "cmp_unassigned",
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": []
+    }
+  ]
+}

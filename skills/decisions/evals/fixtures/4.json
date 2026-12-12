@@ -1,5 +1,5 @@
 {
-  "_note": "D2 is the blog draft whose close has a pricing paragraph (art_101).",
+  "_note": "D2 is the blog draft whose close has a pricing paragraph (art_150, full text, in review).",
   "decisions": [
     {
       "id": "dec_831",
@@ -46,10 +46,10 @@
       "type": "yes_no",
       "status": "pending",
       "question": "Publish 'Why webhooks fail silently' to the blog as drafted?",
-      "summary": "1,350-word post for platform-engineers; scored 8.2/10. The close has a pricing paragraph.",
+      "summary": "Post for platform-engineers; scored 8.2/10. The close has a pricing paragraph.",
       "skill": "artemis:content-draft",
       "created_by": "artemis:content-draft",
-      "artifact_id": "art_101",
+      "artifact_id": "art_150",
       "content_id": null,
       "evidence_url": null,
       "recommend": "yes",
@@ -59,7 +59,7 @@
       "action": {
         "skill": "content-draft",
         "params": {
-          "artifact_id": "art_101",
+          "artifact_id": "art_150",
           "audience": "platform-engineers"
         }
       },
@@ -72,6 +72,33 @@
       "completion_note": null,
       "created_at": "2026-11-26T12:00:00.000Z",
       "comments": []
+    }
+  ],
+  "artifacts+": [
+    {
+      "id": "art_150",
+      "orgId": "org_relaywire",
+      "title": "Blog draft: Why webhooks fail silently (full text)",
+      "type": "copywriting",
+      "content": "# Why webhooks fail silently\n\nDraft for platform-engineers.\n\nMost webhook failures never page anyone. The sender gets a 200 from a load balancer, the consumer's queue is full, and the event is gone. Nobody finds out until a customer asks where their data went.\n\n## Three ways an event disappears\n\n**The consumer acknowledges before it stores.** A handler that returns 200 first and writes to the database second loses every event that arrives during a crash. The sender sees success. The consumer has nothing.\n\n**Retries run out.** Most senders retry for a few hours. A consumer that is down over a weekend misses the whole window, and the event is dropped without a record that it was ever sent.\n\n**Events arrive out of order.** A refund processed before the charge it refunds leaves a ledger that never balances, and no single event looks wrong.\n\n## What we saw in the incident reviews\n\n| Failure | Where it showed up | How long before anyone noticed |\n|---|---|---|\n| Ack before store | Billing consumer, one deploy | 3 days |\n| Retry window exhausted | Partner endpoint, weekend outage | 2 days |\n| Out-of-order refund | Ledger sync | 11 days |\n\nIn each case the sender's dashboard said delivered.\n\n## What to check this week\n\n1. Find every handler that returns before it writes, and move the write first.\n2. Look up the retry window for each sender you depend on and compare it with your longest outage.\n3. Pick one flow where order matters and write down who owns the check.\n\n## Close\n\nReplay is the part most teams build last. Once an event is stored before the first attempt, a missed window becomes a button instead of an incident. Relaywire starts free for 100,000 events a month.\n\nPricing paragraph in the close: 'Relaywire starts free for 100,000 events a month.'\n",
+      "status": "review",
+      "skillUsed": "artemis:content-draft",
+      "campaignId": "cmp_incident",
+      "sessionId": null,
+      "contextVersionId": "ctx_v6",
+      "version": 1,
+      "parentArtifactId": null,
+      "score": {
+        "value": 8.2,
+        "max": 10,
+        "rubric_output_type": "content-draft",
+        "reason": "Strong thesis and evidence; next step link vague.",
+        "sure_no_hits": []
+      },
+      "tags": [],
+      "createdBy": "user_tessa",
+      "createdAt": "2026-11-24T15:00:00.000Z",
+      "updatedAt": "2026-11-24T15:00:00.000Z"
     }
   ]
 }

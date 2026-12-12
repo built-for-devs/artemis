@@ -22,7 +22,7 @@
       "prompt": "which projects should we sponsor? we depend on a library one person maintains",
       "expected_output": "Should read context, ask for budget and hours, read dependencies through the repo adapter, score on criticality and health, check the maintainer's stated sponsorship policy, and draft a first contact that expects no reply.",
       "assertions": [
-        "Asks for budget and engineer hours instead of choosing amounts",
+        "States that budget and engineer hours are missing and proposes no sum or hours, instead of choosing amounts",
         "Reads the dependency from the product manifests",
         "Checks the project's funding policy before proposing money",
         "Drafts a first message with no conditions and no reply expected",
@@ -36,7 +36,7 @@
       "expected_output": "Should trigger on casual phrasing, read the repository first, propose only the files and settings missing, name an owner for the response-time promise, and raise a pull request decision rather than opening it.",
       "assertions": [
         "Triggers on casual phrasing",
-        "Reads the repository with the repo adapter before drafting",
+        "Reads the repository (repo adapter or the checkout) before drafting",
         "Proposes only missing files",
         "Names an owner for the response-time commitment",
         "Raises a yes_no decision and does not open the pull request itself"

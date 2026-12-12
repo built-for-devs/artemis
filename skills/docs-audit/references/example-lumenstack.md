@@ -21,19 +21,19 @@ Audience: sre-engineers · 2026-11-24 · docs path /docs · source commit 9f3c1a
 | Findability | 9 of 11 key pages within two clicks; 3 of 5 phrases matched | 3 | Section 5 |
 | Docs score | | 11 of 25 | |
 
-The lowest measure is time to first working result: the quickstart fails at step 4.
+The lowest measure is time to first working result: the quickstart fails at step 3.
 
 ## 2. Coverage by stage
 
 | Stage | Jobs | Served | Partly | Unserved | Score | Largest gap |
 |---|---|---|---|---|---|---|
-| Discovery | 2 | 1 | 0 | 1 | 2 | "see how it compares to what I run now" (assumed) |
-| First Impression | 2 | 2 | 0 | 0 | 4 | none |
-| Onboarding Setup | 3 | 1 | 2 | 0 | 3 | "get traces from a Go service" |
-| First Value | 2 | 1 | 1 | 0 | 3 | "see my first trace in the dashboard" |
-| Adoption | 4 | 2 | 1 | 1 | 3 | "alert on p99 latency" |
-| Expansion | 2 | 0 | 1 | 1 | 2 | "limit what the team can see" |
-| Advocacy | 1 | 0 | 0 | 1 | 1 | "share a trace link with a colleague" |
+| Discovery | "what does it cost me in overhead"; compare it with the current tool (assumed) | 1 | 0 | 1 | 2 | compare it with the current tool (assumed) |
+| First Impression | "does it work with Go"; "can I try it without a call" | 2 | 0 | 0 | 4 | none |
+| Onboarding Setup | "install the SDK"; "get traces from a Go service"; "keep the key out of the repo" | 1 | 2 | 0 | 3 | "get traces from a Go service" |
+| First Value | "see my first trace in the dashboard"; "find the slow span" | 1 | 1 | 0 | 3 | "see my first trace in the dashboard" |
+| Adoption | "alert on p99 latency"; "change the sample rate"; "add a custom attribute"; "trace a queue worker" | 2 | 1 | 1 | 3 | "alert on p99 latency" |
+| Expansion | "limit what the team can see"; "add a second service" | 0 | 1 | 1 | 2 | "limit what the team can see" |
+| Advocacy | "share a trace link with a colleague" | 0 | 0 | 1 | 1 | "share a trace link with a colleague" |
 
 ## 3. Accuracy sample
 

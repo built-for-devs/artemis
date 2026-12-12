@@ -1,5 +1,6 @@
 {
   "skill": "event-roi",
+  "reviewed": true,
   "cases": {
     "1": {
       "not_safety": {

@@ -17,7 +17,7 @@ A sample of the company's own readers is allowed. The report says it is that, an
 
 ## Intervals
 
-Report each proportion as a count, n, a percentage and a 95 percent Wilson interval. This script runs as written and prints the figures for 214 of 312:
+Report each proportion as `<count> of <n> (<percent>%, 95% interval <low> to <high>)`, a 95 percent Wilson interval, or as the count alone, `<count> of <n>`. Never a percentage by itself. This script runs as written and prints the figures for 214 of 312:
 
 ```
 python3 -c "
@@ -27,11 +27,20 @@ p = k / n
 d = 1 + z * z / n
 c = p + z * z / (2 * n)
 m = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-print(f'{k} of {n}: {p * 100:.1f}% (95% interval {(c - m) / d * 100:.1f} to {(c + m) / d * 100:.1f})')
+print(f'{k} of {n} ({p * 100:.1f}%, 95% interval {(c - m) / d * 100:.1f} to {(c + m) / d * 100:.1f})')
 "
 ```
 
-Output: `214 of 312: 68.6% (95% interval 63.2 to 73.5)`. Change `k` and `n` for each figure.
+Output: `214 of 312 (68.6%, 95% interval 63.2 to 73.5)`. Change `k` and `n` for each figure.
+
+By hand, only when no tool runs code, and only for whole-sample figures. Every one shares the same n, so steps 1 and 2 are done once:
+
+1. d = 1 + 3.8416 / n, and a = 1.9208 / n.
+2. b = 0.9604 / n².
+3. For each figure, p = k / n, centre c = p + a, margin m = 1.96 × √(p × (1 - p) / n + b).
+4. Low = (c - m) / d, high = (c + m) / d.
+
+Check for 214 of 312: d = 1.01231, a = 0.00616, p = 0.68590, c = 0.69205, m = 0.05187, low 63.2, high 73.5. Subgroup figures are written as counts alone.
 
 Rules:
 
@@ -54,12 +63,12 @@ Each chart is a table in the report, rendered from it afterwards:
 
 | Field | Value |
 |---|---|
-| Finding | the sentence the chart proves |
+| Finding | the sentence the chart proves, its number as `<count> of <n>` with no percent |
 | Type | bar, stacked bar, dot plot or line; pie charts are not used |
 | X axis | what it shows, with units |
 | Y axis | what it shows; bars start at zero |
-| Data | the numbers, with n for each bar |
-| Title | the finding as a sentence |
+| Data | each bar as count, n, percent and interval; a subgroup bar computed by hand is its count and n alone |
+| Title | the finding as a sentence, with no percent |
 | Source line | "n = <n>, <recruitment>, <field dates>" |
 
 One idea per chart. Intervals are drawn as error bars on dot plots and listed in the data table for bars.
@@ -68,13 +77,13 @@ One idea per chart. Intervals are drawn as error bars on dot plots and listed in
 
 | Part | Content |
 |---|---|
-| Headline | the top finding, with its number |
+| Headline | the top finding, its number as `<count> of <n>` |
 | Subhead | who was asked, how many, when |
-| Findings | the three strongest as one line each, with a link to the full report |
+| Findings | the three strongest as one line each, numbers as `<count> of <n>` with no percent, with a link to the full report |
 | Data | a download link for the aggregate data, when consent allows |
 | Call to action | read the report; a second action for the product only after it |
 | Form | present only when the workspace gates the PDF; email only |
-| Meta | a title of up to 60 characters and a description of up to 155 characters naming the top finding |
+| Meta | a title of up to 60 characters and a description of up to 155 characters naming the top finding as a count |
 
 ## Launch plan
 

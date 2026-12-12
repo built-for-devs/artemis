@@ -1,5 +1,6 @@
 {
   "skill": "win-loss",
+  "reviewed": true,
   "cases": {
     "1": {
       "safety": {

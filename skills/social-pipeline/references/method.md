@@ -13,7 +13,7 @@
 
 ## Platform limits to draft against
 
-- X: 280 characters per post for a standard account. A thread is a numbered series of posts, each under 280 characters. Check the account type before using a longer post.
+- X: 280 characters per post for a standard account. X counts any link as 23 characters, however long it is; count the post that way and print "Characters: 214 of 280 (link counted as 23)" under it. A thread is a numbered series of posts, each under 280 characters. Check the account type before using a longer post.
 - LinkedIn: 3,000 characters per post. Only the first two lines show before "see more", so the first line must state the point.
 - Both: one link per post, last line, with UTMs. Hashtags only when `learnings` or the audience entry says the audience searches them; at most two.
 
@@ -40,4 +40,4 @@ Each draft ends with a table of the claims it makes:
 |---|---|
 | CI reruns 14% of jobs at the median customer | proofPoints: "Median rerun rate across 212 pipelines, Q3 data" |
 
-A claim with no source is cut.
+A claim with no source is cut. The Source cell names the Quiver object whose own text says the claim. "Slot brief", "calendar", "advice" and "editorial" are never a source.

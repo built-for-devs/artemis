@@ -14,13 +14,13 @@ Audience: backend-engineers · 2026-11-24 · Walker: Artemis, browser adapter (P
 
 | Stage | Time | Status | Worst friction |
 |---|---|---|---|
-| Discovery | 04:10 | clear | Top result for the problem phrase is a competitor's tutorial |
-| First Impression | 00:48 | slowed | Home page names the product but not who it is for |
-| Onboarding Setup | 11:32 | slowed | Verification email took 02:05; API key shown once with no copy control |
-| First Value | 06:20 | blocked | Quickstart imports `Queue`; the package exports `TarnbridgeQueue` |
-| Adoption | 09:05 | slowed | No page lists error codes |
-| Expansion | 03:40 | stopped | Stopped at checkout by rule; plan limits stated in "job-units" with no definition |
-| Advocacy | 02:15 | slowed | Community link on the footer returns 404 |
+| Discovery | 04:10 | walked | Top result for the problem phrase is a competitor's tutorial |
+| First Impression | 00:48 | walked | Home page names the product but not who it is for |
+| Onboarding Setup | 11:32 | walked | Verification email took 02:05; API key shown once with no copy control |
+| First Value | 06:20 | walked | Quickstart imports `Queue`; the package exports `TarnbridgeQueue` |
+| Adoption | 09:05 | walked | No page lists error codes |
+| Expansion | 03:40 | walked | Plan limits stated in "job-units" with no definition |
+| Advocacy | 02:15 | walked | Community link on the footer returns 404 |
 
 Total time to first value (Onboarding Setup start to First Value stop): 17:52. The proof point says under 5:00. The import error accounts for 04:40 and the verification wait for 02:05.
 
@@ -73,7 +73,7 @@ Total time to first value (Onboarding Setup start to First Value stop): 17:52. T
 | Look up an error code | 05:20 | /docs/errors 404, entry 4 | shot-14 |
 | Move key to `TARNBRIDGE_API_KEY` | 09:05 | Documented on the install page | shot-16 |
 
-### Expansion (start: Adoption stop; stop: next tier cost and limits stated; 03:40, stopped)
+### Expansion (start: Adoption stop; stop: next tier cost and limits stated; 03:40)
 
 | Step | Clock | What happened | Evidence |
 |---|---|---|---|
@@ -97,10 +97,10 @@ Total time to first value (Onboarding Setup start to First Value stop): 17:52. T
 
 | # | Stage | Location | Severity | What happened | Likely cause | Evidence | Minutes lost |
 |---|---|---|---|---|---|---|---|
-| 1 | First Value | /docs/quickstart | Blocker | `SyntaxError: The requested module '@tarnbridge/queue' does not provide an export named 'Queue'` | Hypothesis: the export was renamed in 2.0 and the page was not updated | shot-11 | 4:40 |
-| 2 | Onboarding Setup | /signup/verify | Slow | Spinner for 02:05 awaiting the email | Hypothesis: queue on the sending provider | shot-07 | 2:05 |
-| 3 | Onboarding Setup | /app/keys | Slow | Key shown once, no copy control; the walker re-created it | Hypothesis: missing component | shot-08 | 1:50 |
-| 4 | Adoption | /docs/errors | Slow | Page returns 404; error `E_RATE_4012` found only through search | Hypothesis: page removed in a docs restructure | shot-14 | 3:10 |
+| 1 | First Value | /docs/quickstart | Blocker | "SyntaxError: The requested module '@tarnbridge/queue' does not provide an export named 'Queue'": the pasted code did not run | Hypothesis: the export was renamed in 2.0 and the page was not updated | https://tarnbridgequeue.example/docs/quickstart (screenshot, shot-11) | 4:40 |
+| 2 | Onboarding Setup | /signup/verify | Slow | "Waiting for you to confirm your email": spinner for 02:05 | Hypothesis: queue on the sending provider | https://tarnbridgequeue.example/signup/verify (screenshot, shot-07) | 2:05 |
+| 3 | Onboarding Setup | /app/keys | Slow | "This key will not be shown again": no copy control; the walker re-created the key | Hypothesis: missing component | https://tarnbridgequeue.example/app/keys (screenshot, shot-08) | 1:50 |
+| 4 | Adoption | /docs/errors | Slow | "404: page not found": error `E_RATE_4012` found only through search | Hypothesis: page removed in a docs restructure | https://tarnbridgequeue.example/docs/errors (screenshot, shot-14) | 3:10 |
 
 ## 6. Top fixes
 

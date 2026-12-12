@@ -25,7 +25,7 @@ The skeleton every run of `competitor-teardown` fills. Each section has four par
   | Stage | Walked | Access | Not walked because |
   |---|---|---|---|
 
-- **Voice notes:** must state "public only" when no account was used; must list every stage not walked.
+- **Voice notes:** must state "public only" when no account was used; must list every stage not walked. `Walked` holds `Yes`, `Yes, to step <n>` or `not walked`, nothing else; a stage that asks for an account at its first step is `not walked`.
 
 ## 3. Stage-by-stage walk
 
@@ -96,11 +96,11 @@ The skeleton every run of `competitor-teardown` fills. Each section has four par
   |---|---|---|---|
 
   Then one line on what Treg would add (traffic, keywords, backlinks) or the figures it provided, labelled estimates.
-- **Voice notes:** must say which tools were missing; must not imply coverage of a surface that was not read.
+- **Voice notes:** must say which tools were missing; must not imply coverage of a surface that was not read; every unknown of the run (our own price, a rate, an account) is a row here.
 
 ## Open decisions
 
-- **Purpose:** what a person has to choose before this teardown is final.
-- **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per line, each with the recommended answer.
-- **Voice notes:** leave the section out when nothing is open. Never pad it.
+- **Purpose:** the one choice a person makes: accept the teardown or not.
+- **Length:** 15 to 60 words.
+- **Structure:** one line: `D1 | yes_no | Accept the <competitor> teardown? | recommend: <yes or no> | reason: <the biggest reason>`.
+- **Voice notes:** one line only. An unknown goes in section 8, not here.

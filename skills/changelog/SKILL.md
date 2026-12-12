@@ -6,7 +6,7 @@ metadata:
   artemis-reads: "audience, voice"
   artemis-pulls: "content"
   artemis-writes: "content, decision"
-  artemis-adapters: "repo"
+  artemis-adapters: "repo, publish (optional)"
   artemis-output-type: "changelog"
   artemis-public: "true"
   artemis-decision: "yes_no"
@@ -22,19 +22,19 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 2. **Lists.** `list_content(content_type: "changelog")` for earlier entries, to match their format and avoid repeating one.
 3. **Memory.** `recall(query: "changelog", scope: "me")` and `recall(query: "changelog", scope: "workspace")` when the memory tools exist.
 4. **Rubric.** Look up the workspace rubric for `changelog` (conventions, section 5). When there is none, offer the shipped one in `references/changelog-rubric.md`.
-5. **Adapter.** Changes are read, and the result is delivered as a PR, through the workspace's `repo` adapter. When it is missing, stop here and say: "This step needs repo (GitHub or GitLab). Connect one and run again."
-6. **Questions.** Ask only what Quiver and the repo didn't answer. The range starts at the newest version already in `CHANGELOG.md`; confirm it in one line: "The changelog's newest entry is 3.7.2. Write notes for everything merged since, up to tag 3.8.0?" Ask for the version number only when the range has no tag.
+5. **Adapter.** Changes are read through the workspace's `repo` adapter. When it is missing, stop here and say: "This step needs repo (GitHub or GitLab). Connect one and run again." The PR after a yes needs the `publish` adapter; when it is missing then, complete the decision with an error that names it.
+6. **Questions.** Ask only what Quiver and the repo didn't answer. The range starts at the newest version already in `CHANGELOG.md`; confirm it in one line: "The changelog's newest entry is 3.7.2. Write notes for everything merged since, up to tag 3.8.0?" Ask for the version number only when the range has no tag. In an unattended run do not wait: state the range in that one line as an assumption (the newest version in `CHANGELOG.md` to the default branch's head when there is no tag) and go on, reading `CHANGELOG.md` with `read` first.
 
 ## Method
 
 Load `references/method.md` for the classification table, the entry formula and the semver check.
 
-1. **Fix the range.** From the newest version in `CHANGELOG.md` (or the changelog page) to the target tag, or to the default branch's head when there is no tag. List every merged PR and every commit without a PR in that range through the `repo` adapter, with title, body, labels, linked issues and diff.
+1. **Fix the range.** From the newest version in `CHANGELOG.md` (or the changelog page) to the target tag, or to the default branch's head when there is no tag. Read the range with the `repo` adapter: `read` for `CHANGELOG.md`, `diff(repo, base, head)` for every changed file with its patch (when there is no target tag, `head` is the default branch), and `pr(repo, number)` for each PR number the person gives or the diff names, with title, body and files. Every changed file in the diff belongs to some change; a change with no PR number is listed by its file.
 2. **Read the diffs, not only the titles.** A PR titled "cleanup" can remove a flag. A PR titled "fix typo" can change a default. Classification comes from what the diff changes in the public surface.
 3. **Classify each change** as user-facing or internal using the table in `references/method.md`. List every internal change in the Classification table with its reason, so a reader can disagree. A change added and reverted inside the range appears in neither.
-4. **Sort user-facing changes** into Added, Changed, Fixed, Deprecated, Removed and Security. Anything that breaks existing use goes first in a Breaking changes section, whatever its category, with the action a developer must take and the version it needs.
+4. **Sort user-facing changes** into Added, Changed, Fixed, Deprecated, Removed and Security. Anything that breaks existing use goes first in a Breaking changes section, whatever its category, with the action a developer must take and the version it needs. Every Breaking entry has all five parts, labelled: `Affects:`, `Before:`, `After:`, `Action:` and `Introduced in: <version>`. A changed default is Breaking when code that relied on the old value behaves differently.
 5. **Write one entry per change** by the entry formula: what a developer can do now or what no longer happens, naming the exact API, flag, command or config key in code format, ending with the PR link. At most 30 words. No "improved" or "enhanced" unless the entry states what is measurably different and the PR carries the benchmark.
-6. **Verify every entry against its diff.** Names, defaults, flags and behaviour in the entry must appear in the diff. Record the file and line. A number appears only when the PR or its linked issue states it.
+6. **Verify every entry against its diff.** Names, defaults, flags and behaviour in the entry must appear in the diff. Record `<path>:<line>` for each, such as `src/api/entries.ts:12`. The line comes from the hunk header: in `@@ -41,6 +41,14 @@` the hunk starts at new line 41, so count down from there, skipping `-` lines, to the line that confirms the claim; for a removed line count from the old number, skipping `+` lines, and write `<path>:<line> (removed)`. The patch always gives a line this way: never write that it has none. Fill the Verification table (template section 4) with one row per entry. A number in an entry appears only when the PR or its linked issue states it.
 7. **Settle version and date.** The version is the tag. The date is the tag's date. Check the semver: a Breaking change under a minor or patch bump, or a new feature under a patch bump, is raised under Open decisions with the facts.
 8. **Match the existing format.** Read the newest three entries: heading levels, date format, category names, link style, comparison links at the foot, contributor credit. Reproduce them. Do not impose Keep a Changelog on a repo that uses another layout.
 9. **Compose the entry** to prepend, and the matching entry for the changelog page when the repo keeps one separately.
@@ -49,19 +49,27 @@ Load `references/method.md` for the classification table, the entry formula and 
 
 ### The closing block
 
-End the run with the artifact link, a coverage line, the score and the Decisions block, as in conventions section 12. For this skill:
+End the run with the Classification table, the Verification table, the Open decisions, the content link, a coverage line, the score and the Decisions block. The content record holds only the entry, so the final message is where a reader sees the tables. Verification is always the table, one row per entry with its `<path>:<line>`, never a sentence saying the entries were checked. For this skill:
 
 ```text
+| PR | Title | Verdict | Category | Reason |
+|---|---|---|---|---|
+| #430 | cleanup | user-facing | Breaking | Default `limit` goes from 50 to 25 |
+
+| Entry | Claim | Diff evidence | Result |
+|---|---|---|---|
+| Default limit | 50 to 25 | src/api/entries.ts:12 | confirmed |
+
 Coverage: read 14 merged PRs and 2 commits between 3.7.2 and 3.8.0, plus the newest 3 changelog entries; no contributor credit convention found.
 Score: 31/35
 
 ## Decisions
-- D1 | yes_no | changelog | Open a PR adding the 3.8.0 entry to CHANGELOG.md? | recommend: yes | reason: 1 Breaking change with an action, every entry confirmed in its diff | score: 31/35 | evidence: https://github.com/parchly-example/parchly/compare/3.7.2..3.8.0 | artifact: chg-0112
+- D1 | yes_no | changelog | Open a PR adding the 3.8.0 entry to CHANGELOG.md? | recommend: yes | reason: 2 Breaking changes, each with an action, every entry confirmed in its diff | score: 31/35 | evidence: https://github.com/parchly-example/parchly/compare/3.7.2..3.8.0 | artifact: chg-0112
 ```
 
 ### Carrying out a yes
 
-This mode runs only on a decision answered yes. Through the `repo` adapter, open one PR from a new branch that changes only the changelog paths, titled `docs: changelog for <version>`, with the Classification table in the PR body. Do not merge and do not tag. Then `complete_decision(id, result_url)` with the PR URL, or `complete_decision(id, error)` when the PR could not be opened.
+This mode runs only on a decision answered yes: read it with `get_decision(id)` first and stop when its answer is not yes or its status is already `done`, `failed` or completed: a finished decision never opens a second PR, and you say so and open nothing. The `repo` adapter is read only, so the PR is opened with the `publish` adapter's `open_pr_to_repo_path` (`repo`, `base_branch`, `branch`, `path` set to `CHANGELOG.md`, `content` the changelog with the entry prepended, `title`, `body`, `draft` false). Open one PR from a new branch that changes only the changelog paths, titled `docs: changelog for <version>`, with the Classification table in the PR body. Read the draft entry with `get_content(content_id)` from the decision's `action.params`. Do not merge and do not tag. Then `complete_decision(id, result_url)` with the PR URL, or `complete_decision(id, error)` when the PR could not be opened.
 
 ## Pitfalls
 

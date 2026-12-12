@@ -19,12 +19,12 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 ## Intake
 
 1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `coreProblem`, the audience entry, `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `objections`, `switchingDynamics`.
-2. **The account.** Use the workspace's `crm` adapter: find the company, then read its contacts, deal stage, owner, notes and last activity. When no `crm` adapter is connected, stop at this step: "This step needs crm (Attio, HubSpot, Airtable, Folk or a Notion database). Connect one and run again." The person may paste the account record instead; the deck then marks every prospect fact `pasted by <name>` in the sources table.
+2. **The account.** Right after `get_context` and before any other call (no `recall`, `get_rubric` or list calls first), use the workspace's `crm` adapter: find the company, then read its contacts, deal stage, owner, notes and last activity. When no `crm` adapter is connected, stop at this step: make no more read calls (no `list_artifacts`, `recall` or `get_rubric`), do not run steps 3 to 6 or the method, say "This step needs crm (Attio, HubSpot, Airtable, Folk or a Notion database). Connect one and run again.", and raise one `answer` decision that also says a pasted account record is accepted and its facts would be marked `pasted by <name>` in the sources table. Then end. The person may paste the account record instead; the deck then marks every prospect fact `pasted by <name>` in the sources table.
 3. **The kit.** `list_artifacts` for the artifact tagged `sales-kit` and the audience slug, then `get_artifact`. When none exists, continue from context and say in the coverage line that `artemis:sales-kit` would give the deck its objection answers and demo path.
 4. **Lists.** `list_research_entries` and `list_quotes` for the audience; `list_competitors` when the prospect named an alternative.
 5. **Memory.** `recall(query: "deal deck <prospect>", scope: "me")` and `recall(query: "deal deck", scope: "workspace")` when the memory tools exist.
-6. **Rubric.** Look up the workspace rubric for `deal-deck` (conventions, section 5). When there is none, offer the shipped one in `references/deal-deck-rubric.md`.
-7. **Questions.** Ask only what the CRM, the kit and context don't answer: the date and length of the meeting, who will be in the room, and the one outcome the person wants from it. Confirm the rest: "CRM has Marlowe Freight at evaluation, owner Sam Ruiz, champion Priya Nair (platform lead). Is this deck for Priya's team?"
+6. **Rubric.** `get_rubric(output_type: "deal-deck")` (conventions, section 5); the artifact type `pitch_deck` is not the rubric's name. When there is none, offer the shipped one in `references/deal-deck-rubric.md`.
+7. **Questions.** In a session, where a person answers, ask what the CRM, the kit and context don't answer. In an unattended run raise at most one `answer` decision, and only for that; every other unknown is an assumption line. What to ask: the date and length of the meeting, who will be in the room, and the one outcome the person wants from it. Confirm the rest: "CRM has Marlowe Freight at evaluation, owner Sam Ruiz, champion Priya Nair (platform lead). Is this deck for Priya's team?"
 
 ## Method
 
@@ -34,10 +34,11 @@ Load `references/method.md` for the tailoring rules and the prospect-fact standa
 2. **Gather prospect facts with sources.** Every fact about the prospect comes from the CRM, the call notes, the person, or a page the person pointed to. Never infer a prospect's stack, size, funding or pain from their industry. A fact with no source is dropped.
 3. **Write the argument in one paragraph before any slide.** What the prospect told us, what that costs them in their words, what changes, the proof closest to them, the ask. If the paragraph cannot be written from sourced facts, the deck is not ready; list what is missing and raise an `answer` question.
 4. **Select and reorder slides from the kit.** Eight to ten slides. Start with "What we heard" when call notes exist. Keep the kit slides that answer a question the prospect raised or the stage requires; drop the rest. Move the slide for their stated objection to where they would ask it.
-5. **Choose the proof closest to them.** From `proofPoints`, pick the entry nearest in size, stack or industry, and only where the entry allows use in a prospect deck. Do not name another customer unless the entry says the name may be used.
+5. **Choose the proof closest to them.** From `proofPoints`, pick the entry nearest in size, stack or industry, and only where the entry allows use in a prospect deck. Do not name another customer unless the entry says the name may be used. Our own proof on any slide is a `proofPoints` entry. Research quotes and interviews are never proof in a deck; only the prospect's own words stand beside them, on the "What we heard" slide.
 6. **Write each slide.** Title as a statement, three or fewer lines on the slide, speaker notes in the owner's voice, the proof, and the source tag. Slides that depend on a hypothesis carry a "do not say as fact" note in the speaker notes.
-7. **Name the ask.** One next step, one owner on each side, a date. "Two-week trial on the checkout service, Sam Ruiz and Priya Nair, kickoff 8 December."
+7. **Name the ask.** One next step, one owner on each side, a date. The date is written as a date: the one the person gave for the step, else the date of the meeting the deck is for ("agree it on <meeting date>"), also when that date has already passed, never "to set" or "set on the call". The step, both owners by name and the date stand on the last slide itself, not only in section 4. Its on-slide text is three lines: the step ("Two-week trial on one service"), the owners ("<our owner> and <their owner>"), and the date ("Kickoff <date>" when the person gave one, else "To agree on <meeting date>"). The meeting date is never written as a kickoff or as something already agreed. The last slide is the ask: no "Questions" or "Thank you" slide follows it.
 8. **Tasks.** Each missing fact the deck needs becomes `create_task` for its owner. Never write around a missing fact.
+9. **Before you finish.** Check each line, and fix the missing one: every row in section 1 has a source tag; the argument paragraph comes before the slides; the proof comes from a `proofPoints` entry whose `whereUsable` lists decks; the last slide's own on-slide text has the step, both owners by name and the date; each missing fact or unsourced claim is a `create_task` whose owner is a named person (the account owner when no one else fits), and also listed under Sources and gaps with that owner; no slide carries a price or a price placeholder; the run ends with one `yes_no` decision and nothing was sent.
 
 ## Output
 
@@ -53,7 +54,7 @@ Load `references/method.md` for the tailoring rules and the prospect-fact standa
 - Reusing the kit's slides in kit order. The prospect's stage and objection decide the order.
 - Naming another customer without permission recorded in `proofPoints`.
 - A deck with no ask. The last slide is a next step with two owners and a date.
-- Putting price on a slide. Price and terms belong in `artemis:proposal`.
+- Putting price on a slide, even as a placeholder or a "to be confirmed" line. Price and terms belong in `artemis:proposal`; when the person asks for price on a slide, leave it off, say so in the final message and name `artemis:proposal`.
 
 ## Related
 

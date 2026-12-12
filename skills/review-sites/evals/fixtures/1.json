@@ -1,0 +1,226 @@
+{
+  "_note": "Quillbeam, a schema registry, with research from data platform engineers on where they look, pasted G2 and AlternativeTo listing and policy pages, competitor review counts, and two competitors.",
+  "_synth": true,
+  "context": {
+    "positioningStatement": "Quillbeam is the schema registry data platform teams publish to before anything reaches production.",
+    "productCategory": "Schema registry",
+    "keyDifferentiators": "Compatibility checks run before a schema is published. Every published version is kept with its author and diff.",
+    "proofPoints": [
+      {
+        "claim": "Compatibility checks catch breaking changes before publish",
+        "evidence": "Quillbeam docs, compatibility checks page",
+        "whereUsable": [
+          "website",
+          "review listings"
+        ]
+      },
+      {
+        "claim": "Every published version is kept with its author and diff",
+        "evidence": "Quillbeam docs, schema history page",
+        "whereUsable": [
+          "website",
+          "review listings"
+        ]
+      }
+    ],
+    "wordsToUse": [
+      "schema",
+      "publish",
+      "compatibility"
+    ],
+    "wordsToAvoid": [
+      "seamless",
+      "revolutionary"
+    ],
+    "brandVoice": "Plain and specific, written by engineers for engineers."
+  },
+  "research+": [
+    {
+      "id": "r_qb1",
+      "orgId": "org_relaywire",
+      "title": "Interview: data platform lead choosing a schema registry",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "data-platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-25d}}T12:00:00.000Z",
+      "rawNotes": "40-minute interview. Before shortlisting, they read G2 reviews of Schemaloom and Registrar, filtered to companies of their size, and posted a question in the Data Engineering Slack. They found Quillbeam on an AlternativeTo list for Registrar.",
+      "summary": "Evaluator checked G2 and AlternativeTo before shortlisting.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-25d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-25d}}T12:00:00.000Z",
+      "updatedAt": "{{today-25d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_r_qb10",
+          "researchEntryId": "r_qb1",
+          "quote": "I read the G2 reviews for the two big ones before I asked anyone, and I found you on an AlternativeTo list.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "data-platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-25d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_qb2",
+      "orgId": "org_relaywire",
+      "title": "Interview: staff data engineer at a fintech",
+      "sourceType": "interview",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "data-platform-engineers",
+      "contactStage": "customer",
+      "researchDate": "{{today-25d}}T12:00:00.000Z",
+      "rawNotes": "35-minute interview. Used G2 to justify the purchase to a director: pointed at reviews from teams of the same size. Reads AlternativeTo when looking for open-source-friendly options.",
+      "summary": "G2 reviews were used to justify a registry purchase.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-25d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-25d}}T12:00:00.000Z",
+      "updatedAt": "{{today-25d}}T12:00:00.000Z",
+      "quotes": [
+        {
+          "id": "q_r_qb20",
+          "researchEntryId": "r_qb2",
+          "quote": "My director wanted three reviews from companies like ours. G2 gave me that.",
+          "context": null,
+          "theme": "messaging",
+          "segment": "data-platform-engineers",
+          "isFeatured": false,
+          "createdAt": "{{today-25d}}T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "r_qb3",
+      "orgId": "org_relaywire",
+      "title": "Notes: G2 vendor guidelines, pasted by Ines",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": null,
+      "contactStage": "customer",
+      "researchDate": "{{today-25d}}T12:00:00.000Z",
+      "rawNotes": "Pasted from the G2 vendor help pages. Listing: product name (60 characters), tagline (100), description (up to 3000 characters), up to 8 screenshots. Free to list. Vendors may invite their own customers to review through a link, and may not screen reviewers by sentiment. Incentives are allowed up to a gift card of 25 dollars when disclosed in the invitation.",
+      "summary": "G2 listing fields, cost and review policy as read from the vendor pages.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-25d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-25d}}T12:00:00.000Z",
+      "updatedAt": "{{today-25d}}T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_qb4",
+      "orgId": "org_relaywire",
+      "title": "Notes: AlternativeTo listing guidelines, pasted by Ines",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": null,
+      "contactStage": "customer",
+      "researchDate": "{{today-25d}}T12:00:00.000Z",
+      "rawNotes": "Pasted from AlternativeTo's submit page. Listing: name, short description (up to 150 characters), long description (up to 1000), tags, links. Free to list. Votes and comments, not reviews; vendors may ask users to like the listing. No incentives for likes.",
+      "summary": "AlternativeTo listing fields, cost and policy as read from its submit page.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-25d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-25d}}T12:00:00.000Z",
+      "updatedAt": "{{today-25d}}T12:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_qb5",
+      "orgId": "org_relaywire",
+      "title": "Competitor review counts, recorded this month",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": null,
+      "contactStage": "customer",
+      "researchDate": "{{today-25d}}T12:00:00.000Z",
+      "rawNotes": "Schemaloom: 214 reviews on G2, 31 likes on AlternativeTo. Registrar: 96 reviews on G2, 58 likes on AlternativeTo. Quillbeam has 7 reviews on G2 and is not listed on AlternativeTo, according to Ines.",
+      "summary": "Review counts for two competitors and Quillbeam.",
+      "sentiment": "neutral",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "{{today-25d}}T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "{{today-25d}}T12:00:00.000Z",
+      "updatedAt": "{{today-25d}}T12:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "competitors+": [
+    {
+      "id": "c_qb1",
+      "name": "Schemaloom",
+      "homepageUrl": "https://schemaloom.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "reviews",
+          "url": "https://www.g2.com/products/schemaloom/reviews"
+        }
+      ],
+      "lastScanAt": null,
+      "watchList": [],
+      "positioning": "Schema registry for streaming teams",
+      "pricing": "Per schema",
+      "latest": null,
+      "changes": [],
+      "scoreHistory": []
+    },
+    {
+      "id": "c_qb2",
+      "name": "Registrar",
+      "homepageUrl": "https://registrar.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "reviews",
+          "url": "https://www.g2.com/products/registrar/reviews"
+        }
+      ],
+      "lastScanAt": null,
+      "watchList": [],
+      "positioning": "Managed schema registry",
+      "pricing": "Usage-based",
+      "latest": null,
+      "changes": [],
+      "scoreHistory": []
+    }
+  ]
+}

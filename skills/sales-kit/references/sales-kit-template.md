@@ -24,7 +24,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** a rep builds or checks a deck against it; a designer lays it out.
 - **Length:** 250 to 500 words.
-- **Structure:** a table, eight to twelve rows, in presentation order:
+- **Structure:** a table, up to eight rows, plus any appendix rows after Start, in presentation order:
 
   | # | Slide title | Buyer's question | The one claim | Proof | Source |
   |---|---|---|---|---|---|

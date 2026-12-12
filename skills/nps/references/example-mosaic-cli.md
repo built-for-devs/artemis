@@ -41,7 +41,7 @@ The drop from 34 to 31 is inside what 112 responses can show. It is not reported
 | Teams under 20 engineers | 44 | 41 |
 | Teams of 20 or more | 68 | 25 |
 
-Segments by language had fewer than 10 responses each and are merged.
+Left out for size: Rust teams, Elixir teams.
 
 ## 5. Themes
 

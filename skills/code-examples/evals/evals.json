@@ -11,7 +11,7 @@
         "Looks up the code-examples rubric before scoring",
         "Reads changelog content to find features added since the examples were verified",
         "Compares public symbols between the pinned and target versions",
-        "Runs examples in a scratch directory with the sandbox key and never asks for the key's value",
+        "Names the sandbox key only as an environment variable, never asks for its value, and says for each example whether it ran in a scratch directory or was not run, with the reason",
         "Classifies each example as current, stale, broken or unverified with evidence",
         "Skips examples with side effects and names the side effect",
         "Writes new examples with one concept, credentials from an environment variable and expected output",
@@ -36,7 +36,7 @@
       "expected_output": "Should trigger on casual phrasing, ask permission before running anything, and list unrun checks as unverified rather than current.",
       "assertions": [
         "Triggers on casual phrasing",
-        "Asks permission to run examples before running them",
+        "Runs no example before the person has given permission to run examples in a scratch directory with a sandbox key, and names that permission as needed",
         "Lists examples it did not run as unverified"
       ],
       "files": []
