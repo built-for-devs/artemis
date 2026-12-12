@@ -24,7 +24,7 @@
       "prompt": "Where's the money in our market? We haven't harvested use cases.",
       "expected_output": "Should find no harvest, stop and raise one yes_no decision to run use-case-harvest first, with the action naming use-case-harvest. Should rank nothing.",
       "assertions": [
-        "Looks for a harvest artifact before anything else",
+        "Looks for a harvest artifact before any analysis or ranking (calling get_context first is fine)",
         "Raises one yes_no decision whose action names use-case-harvest",
         "Produces no ranking or options without a harvest"
       ],
