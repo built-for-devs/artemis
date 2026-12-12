@@ -46,8 +46,8 @@ Audience: security-minded-backend-engineers · 2026-11-27 · Score 26/30 · Quiv
 | sg_1043 | Engineering size | 20 to 50 engineers | https://apiary-health.example/careers | 2026-11-27 | Inferred from open roles listed |
 | sg_1043 | Role | Engineering manager | https://apiary-health.example/team | 2026-11-27 | Single source |
 | sg_1043 | Seniority | Manager | https://apiary-health.example/team | 2026-11-27 | Inferred from the title "Engineering manager" |
-| sg_1044 | Company | Lumen & Pike | https://lumenpike.example | 2026-11-27 | Single source |
-| sg_1044 | What it does | Design agency | https://lumenpike.example | 2026-11-27 | Single source |
+| sg_1044 | Company | Lumen & Pike | https://lumenpike.example/about | 2026-11-27 | Single source |
+| sg_1044 | What it does | Design agency | https://lumenpike.example/about | 2026-11-27 | Single source |
 | sg_1045 | Company | Bellwether Data | https://bellwether-data.example/engineering | 2026-11-27 | Single source |
 | sg_1045 | What it does | Analytics warehouse | https://bellwether-data.example/engineering | 2026-11-27 | Single source |
 | sg_1045 | Engineering size | 200 to 500 engineers | https://bellwether-data.example/engineering | 2026-11-27 | Single source |

@@ -57,7 +57,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Contact id | Item | URL | Why it matters to the audience |
   |---|---|---|---|
 
-- **Voice notes:** one row per contact and field, so each field has its own label; repeat the URL when one page supports several. URLs are public; a note such as "person record" is not a source. An inferred field reads "Inferred from <basis>" in the Confidence column. A field whose sources disagree gets one row per value, each with its source, and its Profiles cell shows both values. Candidate matches has one row per field and value too, and its Source column names the source, with the URL when the lookup gave one; its values stay out of Profiles.
+- **Voice notes:** one row per contact and field, so each field has its own label; repeat the URL when one page supports several. URLs are public and each is one a tool returned or a page that was read; a note such as "person record", or a URL built from the email domain, is not a source. An inferred field reads "Inferred from <basis>" in the Confidence column. A field whose sources disagree gets one row per value, each with its source, and its Profiles cell shows both values. Candidate matches has one row per field and value too, and its Source column names the source, with the URL when the lookup gave one; its values stay out of Profiles.
 
 ## 4. Fit
 

@@ -128,9 +128,9 @@ Key Result 4 (optional): Improve [stage] → [stage] funnel conversion from X% t
 ### The executive summary formula
 
 Lead with the most important story. Three sentences:
-1. The headline number (North Star that moved most significantly)
+1. The headline number (North Star that moved most significantly; when no North Star is measured, the best measured number, labelled for what it is, never a sentence about the gap)
 2. The supporting evidence (what drove it)
-3. The risk or watch item (what needs attention)
+3. The one watch item (a single risk that needs attention; other risks go below the summary)
 
 **Example:** "Revenue influenced hit $1.82M this month: up 18% and the highest month on record. $757K of that is directly traceable to developer feedback we shipped this period, including the SDK simplification that doubled onboarding completion rates. The one watch item: TTV increased from 19 to 20 minutes, the first reversal in six months, and we're investigating the root cause before it compounds."
 

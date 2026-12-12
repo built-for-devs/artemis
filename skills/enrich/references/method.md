@@ -6,7 +6,7 @@ Only these fields are collected. Each carries its source, the date read and a co
 
 | Field | Meaning | Allowed sources |
 |---|---|---|
-| Company name | Legal or trading name | Company site, public registry, Treg when connected |
+| Company name | Legal or trading name | Company site, public registry, the person's public profile the lookup returned when it names the company, Treg when connected |
 | Company what-it-does | One sentence | Company site |
 | Company engineering size | A band, as published | Company site, public job listings count, Treg |
 | Company stage | Funding stage as announced | Company announcement, Treg |
@@ -24,7 +24,9 @@ Only these fields are collected. Each carries its source, the date read and a co
 |---|---|
 | confirmed | Two independent sources agree, or the source is first-party (the person's own site or the company's team page) |
 | single source | One public source |
-| inferred | Derived from other fields (seniority from a title, stack from repositories, a company name from a domain); the basis is stated, and the URL is the page the basis came from |
+| inferred | Derived from other fields (seniority from a title, stack from repositories); the basis is stated, and the URL is the page the basis came from |
+
+Every source URL is one a tool returned or a page that was read. A company name guessed from the email domain, with no such URL, is not a value: the cell reads "not found" and gaps names the domain.
 
 When sources disagree on a field, keep every value with its source, label it single source (sources disagree), and never call it confirmed or pick one silently.
 
