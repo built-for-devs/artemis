@@ -88,7 +88,7 @@ Objective: [Aspirational outcome, connects to company goal]
 Key Result 1: Reduce median TTV from [X] to [Y] by [date]
 Key Result 2: Grow developer active users from [X] to [Y] by [date]
 Key Result 3: Increase revenue influenced to $[X] by [date]
-Key Result 4 (optional): Improve [stage] → [stage] funnel conversion from X% to Y%
+Key Result 4 (optional): Improve [stage] → [stage] funnel conversion from X% to Y%, moving [the North Star or Key Number it feeds, such as Developer Active Users]
 ```
 
 ### Mapping OKRs to company stage
