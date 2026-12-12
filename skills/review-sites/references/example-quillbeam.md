@@ -14,18 +14,18 @@ Audience: data-platform-engineers · 2026-11-27 · Owner: Ines Varga · 2 sites 
 
 Category terms used: schema registry, event schema management.
 
-| Site | Score | Evidence the audience uses it | Competitor review count | Cost to list | Review policy source | Owner |
-|---|---|---|---|---|---|---|
-| G2 | 4.0 | research entries 14 and 22: "I check G2 for the security questions before I ask my lead" | Streamline Schema 214 (competitor intel, recorded 2026-11-02) | free, vendor profile | vendor guidelines page pasted by Ines | Ines Varga |
-| AlternativeTo | 3.8 | research entry 31: engineer names it when searching for a replacement | Streamline Schema listed, no review count | free | not stated | Tomas Reyes |
+| Site | R | I | G | E | P | Score | Evidence the audience uses it | Competitor review count | Cost to list | Review policy source | Owner |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| G2 | 5 | 4 | 5 | 3 | 3 | 4.0 | research entries 14 and 22: "I check G2 for the security questions before I ask my lead" | Streamline Schema 214 (competitor intel, recorded 2026-11-02) | free, vendor profile | vendor guidelines page pasted by Ines | Ines Varga |
+| AlternativeTo | 3 | 5 | 4 | 5 | 2 | 3.8 | research entry 31: engineer names it when searching for a replacement | Streamline Schema listed, no review count | free | not stated | Tomas Reyes |
 
 ## 2. Considered and skipped
 
-| Site | Score | Reason skipped |
-|---|---|---|
-| TrustRadius | 2.8 | I2: no research entry says evaluators cite it; competitor intel shows no listing |
-| Gartner Peer Insights | 2.4 | R1 and E2: no audience evidence, and the person says procurement is outside the audience |
-| Product Hunt | 2.2 | R1 and G1: no evidence the audience uses it for infrastructure choices; no competitor present |
+| Site | R | I | G | E | P | Score | Reason skipped |
+|---|---|---|---|---|---|---|---|
+| TrustRadius | 3 | 2 | 0 | 5 | 2 | 2.4 | I2: no research entry says evaluators cite it; competitor intel shows no listing |
+| Gartner Peer Insights | 0 | 1 | 3 | 2 | 2 | 1.6 | R0 and E2: no audience evidence, and the person says procurement is outside the audience |
+| Product Hunt | 0 | 1 | 0 | 5 | 2 | 1.6 | R0 and G0: no evidence the audience uses it for infrastructure choices; no competitor present |
 
 ## 3. Listing copy
 

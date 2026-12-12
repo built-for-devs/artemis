@@ -15,10 +15,10 @@ The skeleton every run of `review-sites` fills. Each section has four parts: **P
 - **Length:** 100 to 280 words, mostly table.
 - **Structure:** one sentence naming the category terms used, then a table:
 
-  | Site | Score | Evidence the audience uses it | Competitor review count | Cost to list | Review policy source | Owner |
-  |---|---|---|---|---|---|---|
+  | Site | R | I | G | E | P | Score | Evidence the audience uses it | Competitor review count | Cost to list | Review policy source | Owner |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
 
-- **Voice notes:** the evidence cell links a research entry, quote or competitor intel record. "Not stated" where the site's page was not supplied.
+- **Voice notes:** R audience presence, I buying influence, G competitor gap, E effort and cost, P policy fit, each 0 to 5; Score is their average. Every row fills all five and the Score. The evidence cell links a research entry, quote or competitor intel record. "Not stated" where the site's page was not supplied.
 
 ## 2. Considered and skipped
 
@@ -26,10 +26,10 @@ The skeleton every run of `review-sites` fills. Each section has four parts: **P
 - **Length:** 50 to 160 words.
 - **Structure:** a table:
 
-  | Site | Score | Reason skipped |
-  |---|---|---|
+  | Site | R | I | G | E | P | Score | Reason skipped |
+  |---|---|---|---|---|---|---|---|
 
-- **Voice notes:** the reason names the criterion and the evidence. "No evidence" is a reason only when none of the three sources names the site.
+- **Voice notes:** always present. Every place weighed and not chosen gets a row here, never a prose aside; with none, one row says "none weighed". The reason names the criterion and the evidence. "No evidence" is a reason only when none of the three sources names the site.
 
 ## 3. Listing copy
 

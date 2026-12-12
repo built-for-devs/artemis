@@ -72,7 +72,7 @@ Report counts with their base ("11 of 14"), not only shares.
 
 ## Questions for owners
 
-One question per top-five theme. A good question can be answered by looking at the evidence: "Four of nine voices are in CI and five are local. Does the fix differ?" A poor one gives an instruction: "Prioritise retries."
+One question per top-five theme. A good question can be answered by looking at the evidence: "Four of nine voices are in CI and five are local. Does the fix differ?" Build it from a split the records already hold (environment, stage, severity, company band, audience); a question about something the records do not record, such as what developers did or knew outside them, cannot be answered from the evidence. A poor one gives an instruction: "Prioritise retries."
 
 ## Worked example
 

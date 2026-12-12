@@ -1,6 +1,6 @@
 # Example: Sponsorship shortlist for Kiln
 
-> Match its specificity (owners named, skipped options with reasons, open decisions listed), not its channel mix, lengths or numbers.
+> Match its specificity (owners named, every number tagged wherever it is repeated, skipped options with reasons, open decisions listed), not its channel mix, lengths or numbers.
 
 Kiln is an invented tool that gives every pull request a local-first preview environment. Its audience is full-stack developers on small teams.
 
@@ -16,7 +16,7 @@ Goal: trial starts · Budget ceiling: 6,000 USD · 2026-12-02 · Owner: Lena Har
 |---|---|
 | Goal and its one measure | Trial starts from the sponsorship's dedicated URL |
 | Baseline | No baseline: no earlier sponsorship in Quiver |
-| Budget ceiling | 6,000 USD |
+| Budget ceiling | 6,000 USD (told by Lena Hartmann, read 2026-12-02) |
 | Formats considered | Newsletter dedicated send, newsletter classified slot, creator video read |
 | What the audience reads, in their words | "I get most of my tooling ideas from two newsletters and one YouTube channel" and "Ana's Friday issue" |
 | Evidence for that | Research entries r-12, r-19, r-33: 3 of 9 interviews name The Deploy Log (research r-12, r-19, r-33, read 2026-12-02); quote q-04 |
@@ -25,11 +25,11 @@ Goal: trial starts · Budget ceiling: 6,000 USD · 2026-12-02 · Owner: Lena Har
 
 | Rank | Creator | Format | Score of 20 | Published count and date read | Published price | Price per 1,000 | Treg data |
 |---|---|---|---|---|---|---|---|
-| 1 | The Deploy Log (Ana Souza) | Dedicated send | 18 | 12,400 subscribers (published, media kit, read 2026-11-30) | 1,800 USD (published, media kit, read 2026-11-30) | 1,800 / 12.4 = 145 USD per 1,000 published subscribers | not connected |
-| 2 | Staging Notes (Idris Bello) | Classified slot | 15 | 5,100 subscribers (published, about page, read 2026-11-30) | 400 USD (published, about page, read 2026-11-30) | 400 / 5.1 = 78 USD per 1,000 published subscribers | not connected |
+| 1 | The Deploy Log (Ana Souza) | Dedicated send | 18 | 12,400 subscribers (published, media kit, read 2026-11-30) | 1,800 USD (published, media kit, read 2026-11-30) | 1,800 / 12.4 = 145 USD per 1,000 published subscribers (inputs: price and count, published, media kit, read 2026-11-30) | not connected |
+| 2 | Staging Notes (Idris Bello) | Classified slot | 15 | 5,100 subscribers (published, about page, read 2026-11-30) | 400 USD (published, about page, read 2026-11-30) | 400 / 5.1 = 78 USD per 1,000 published subscribers (inputs: price and count, published, about page, read 2026-11-30) | not connected |
 | 3 | Rebase with Kit | Video read | 14 | 38,000 subscribers (published, channel page, read 2026-11-30) | none published | not computable | not connected |
 
-Running total of lowest published prices in rank order: 1,800, then 2,200. Rank 3 has no published price, so it is not added. The ceiling of 6,000 is not crossed.
+Running total: rank 1, 1,800 USD (published, media kit, read 2026-11-30) + rank 2, 400 USD (published, about page, read 2026-11-30) = 2,200 USD; 3,800 USD left = 6,000 ceiling (told by Lena Hartmann, read 2026-12-02) - 2,200 committed; rank 3 has no published price and is not added.
 
 ## 3. Candidate notes
 
@@ -75,10 +75,10 @@ Pitches for Staging Notes and Rebase with Kit follow in the artifact in the same
 
 ## 7. Coverage
 
-Read: context, 9 research entries, 4 quotes, competitive intel, no earlier campaigns. Missing: audience geography for all three creators. Treg would add follower and audience data per creator; none of the numbers above come from it.
+Read: context, research entries r-01 to r-40 (9 of them interviews), quotes q-01 to q-04, competitive intel, no earlier campaigns. Missing: audience geography for all three creators. Treg would add follower and audience data per creator; none of the numbers above come from it.
 
 ## Open decisions
 
-1. Contact Ana Souza at The Deploy Log to ask for rates and availability, with this pitch? Recommend: yes.
-2. Contact Idris Bello at Staging Notes with the same ask? Recommend: yes.
+1. Contact Ana Souza at The Deploy Log to ask for rates and availability, with this pitch? Recommend: yes. Reason: named in 3 of 9 interviews (research r-12, r-19, r-33, read 2026-12-02); 12,400 subscribers (published, media kit, read 2026-11-30).
+2. Contact Idris Bello at Staging Notes with the same ask? Recommend: yes. Reason: 5,100 subscribers (published, about page, read 2026-11-30); running total 2,200 USD = 1,800 USD (published, media kit, read 2026-11-30) + 400 USD (published, about page, read 2026-11-30), under the 6,000 USD ceiling (told by Lena Hartmann, read 2026-12-02).
 3. Contact Rebase with Kit? Recommend: yes, but the channel has no published price, so the first email asks for the rate card only.

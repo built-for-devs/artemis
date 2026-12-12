@@ -2,7 +2,7 @@
 
 ## Site score
 
-Five criteria, each 0 to 5. The score is the average to one decimal. Choose sites at or above 3.5, at most four.
+Five criteria, each 0 to 5. The score is the average to one decimal. Every site, chosen or skipped, shows all five criterion scores and the total. Choose sites at or above 3.5, at most four.
 
 | Criterion | 5 | 3 | 0 |
 |---|---|---|---|
@@ -50,4 +50,4 @@ target = a number the person sets
 asks needed = target - workspace count, divided by the expected response share the person gives
 ```
 
-When the person has no response share, state the asks needed as "not computed" and ask for it.
+When the person has no response share, state the asks needed as "not computed" and list the response share as an open item, not as a question in a decision.

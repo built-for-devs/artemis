@@ -2,6 +2,8 @@
 
 The skeleton every run of `research-report` fills. Sections 2 to 5 are the publishable body saved as the content record; the rest stay in the artifact. Each section has four parts: **Purpose**, **Length**, **Structure** and **Voice notes**.
 
+A short report (signals asked to support a prevalence claim) keeps every heading below; a section the data cannot fill holds one line, "Not applicable: <reason>", and the lengths do not apply.
+
 ## Title block
 
 - **Purpose:** tells the approver what the report is, for whom and on what data.

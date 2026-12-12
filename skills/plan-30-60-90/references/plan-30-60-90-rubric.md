@@ -21,7 +21,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 - 0 = no situation
 - 2 = prose with no readings
 - 4 = readings with ranges, targets or links missing
-- 5 = every measure with reading, range, strategy target or "no target in strategy", and link
+- 5 = every measure with reading, range, strategy target or `unset: set with <manager> by day 45`, and link
 
 **Maps to:** Cross-cutting.
 

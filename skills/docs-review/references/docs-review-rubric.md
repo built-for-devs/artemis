@@ -32,7 +32,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 - 0 = findings with no location
 - 2 = locations for some findings
 - 4 = every finding located; a few lack the quote
-- 5 = every finding has file, line and the quoted text, and repeats are grouped with a count
+- 5 = one row per line, each with file, line and that line's text quoted exactly
 
 **Maps to:** Cross-cutting.
 

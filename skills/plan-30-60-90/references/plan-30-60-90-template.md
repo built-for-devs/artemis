@@ -18,7 +18,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Measure | Reading | Usual range | Target in strategy | Source |
   |---|---|---|---|---|
 
-- **Voice notes:** facts from the Strategy artifact and the weekly report. "No target in strategy" where none.
+- **Voice notes:** facts from the Strategy artifact and the weekly report. Every measure the role touches has a row. Where the strategy holds no target, the cell reads `unset: set with <manager> by day 45`.
 
 ## 2. Inherited
 
@@ -58,7 +58,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Measure | Starting reading | Usual range | Target | Report due | Reviewer |
   |---|---|---|---|---|---|
 
-- **Voice notes:** target from the strategy, or "set with <manager> at day 45".
+- **Voice notes:** target from the strategy, or `unset: set with <manager> by day 45`.
 
 ## 6. Day 365
 
@@ -69,7 +69,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Outcome | Objective in strategy | Measure | Starting reading | Target |
   |---|---|---|---|---|
 
-- **Voice notes:** three outcomes. "No target in strategy" where none.
+- **Voice notes:** three outcomes. Each unset measure the role touches stays in this table, its target cell `unset: set with <manager> by day 45`.
 
 ## 7. Check-ins and risks
 

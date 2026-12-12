@@ -19,7 +19,7 @@
       "tags": [
         "artemis",
         "dashboards",
-        "backend-leads"
+        "frontend-leads"
       ],
       "createdBy": "user_tessa",
       "createdAt": "{{today-1d}}T10:00:00.000Z",

@@ -83,7 +83,7 @@ The skeleton every run of `artemis:sponsorships` fills. Each section has four pa
 
 - **Purpose:** the approver sees what was read and what Treg would add.
 - **Length:** 30 to 80 words.
-- **Structure:** one line of Quiver reads, one line of missing inputs, one line on Treg. With Treg connected the Treg line always carries the date of the calls: `Treg, called <YYYY-MM-DD>: <n> calls made, <n> failed, cost $<n> of the $<cap> cap`. Without it the Treg line says what Treg would add.
+- **Structure:** one line of Quiver reads (by id range or name, not a count), one line of missing inputs, one line on Treg. With Treg connected the Treg line always carries the date of the calls: `Treg, called <YYYY-MM-DD>: <n> calls made, <n> failed, cost $<n> of the $<cap> cap`. Without it the Treg line says what Treg would add.
 - **Voice notes:** facts only.
 
 ## Open decisions
@@ -91,4 +91,4 @@ The skeleton every run of `artemis:sponsorships` fills. Each section has four pa
 - **Purpose:** what a person has to choose before anyone is contacted.
 - **Length:** 0 to 150 words.
 - **Structure:** a numbered list, one per creator, each with the recommended answer.
-- **Voice notes:** leave the section out when nothing is open. Never pad it.
+- **Voice notes:** any number in a decision or reason carries its tag again, and a derived one its sum; leave the section out when nothing is open. Never pad it.

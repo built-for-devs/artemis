@@ -35,8 +35,14 @@ Load `references/method.md` for the checklists and thresholds.
 4. **Check style.** Voice against `brandVoice`; second person and imperative steps; present tense; undefined jargon and acronyms; dismissive words ("just", "simply", "easily"); hype; sentences that need two readings; the audience's own words from `customerLanguage` where the doc uses an internal name.
 5. **Check consistency.** Build a term table: every name the doc uses for the same thing (the product, a feature, a flag, a UI label) with where each appears. More than one name for one thing is a finding. Check the UI labels and flag names against the source, not against other docs.
 6. **Check code.** Every code block: has a language tag, is complete enough to paste, shows its expected output, pins versions where the behaviour depends on them, contains no real secrets, and refers only to symbols, flags, endpoints and defaults that exist in the source at the stated version. Verify by reading the source through the `repo` adapter. This skill does not run code; blocks it cannot confirm statically are listed as "not run", and `artemis:code-examples` runs them.
-7. **Number the lines, then write the findings.** Before the table, list the doc's lines with their numbers (line 1 is the first line of the content the `repo` read returned) in your notes. Found is always literal text from the doc in quotation marks, never a description in parentheses; for a missing item quote the line it should follow, and for a bare code fence or blank line attach the finding to the nearest line that has text. Replace with is text to paste, never advice. Every Location line is the number of the line you quote, and every quote is copied from that line, never retyped or reconstructed. A command you suggest belongs in Replace with, never in Found.
-   **Write the findings.** Each has a location (file and line), a category, a severity, the quoted text, replacement text, and one line on why. Replacement text is the sentence or block the author can paste, not advice. A finding about something missing or structural quotes the nearest heading or sentence of the doc, so no finding has an empty quote; never put a code fence inside a table cell, quote the line without its backticks. Group repeats into one finding with a count and the first location. Report at most 40 findings; when there are more, report the 40 with the highest severity and say how many were left out.
+7. **Number the lines, then write the findings.** Before the table, list the doc's lines with their numbers (line 1 is the first line of the content the `repo` read returned) in your notes. Then write one row per line: a problem that repeats on three lines is three rows, never one row with a count, a range or "(2 occurrences)". Each row has a location (`<file path>:<line>`), a category, a severity, Found, Replace with, and one line on why.
+   - **Found** is that line's text copied exactly, in quotes: the whole line, or the exact words at fault when the line is long. Never a description, never text from another line.
+   - **Replace with** is the text that takes the place of Found, ready to paste. Never advice ("add a tag", "run it and paste the output").
+   - **Bare code fence:** the row is the fence's own line. Found `"```"`, Replace with the fence and its tag, for example `"```bash"`.
+   - **Missing output:** the row is the block's closing fence line. Found `"```"`. Replace with that fence followed by an output block, lines joined with `<br>`: `"```<br>```text<br><output><br>```"`. The output line is the string the source prints; when the source shows none, it is the placeholder `<paste the output of '<command>' here>` with the command written out.
+   - **Missing text** (a prerequisite, a next step): the row is the line next to where the text goes. Found quotes that line; Replace with is that line plus the new text, in reading order.
+   - A command you suggest belongs in Replace with, never in Found.
+   Report at most 40 rows; when there are more, report the 40 with the highest severity and say how many were left out.
 8. **Give the verdict by rule.** Not ready: one or more Must fix. Ready with fixes: no Must fix, one or more Should fix. Ready: only Nits.
 9. **Score the review** against the rubric and save it.
 
@@ -52,7 +58,7 @@ Load `references/method.md` for the checklists and thresholds.
 End the run with the artifact link, a coverage line and the score, as in conventions section 12. This skill raises no decision, so there is no Decisions block. For this skill:
 
 ```text
-Coverage: read docs/guides/forward-webhooks.md and docs/STYLE.md; checked 6 code blocks against tidewire/cli at 2.4.0, 0 run.
+Coverage: read docs/guides/relay-events.md and docs/STYLE.md; checked 6 code blocks against tidewire/cli at 2.4.0, 0 run.
 Score: 31/35
 ```
 

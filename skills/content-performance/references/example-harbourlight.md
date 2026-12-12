@@ -21,15 +21,17 @@ Nine pieces were published in the window. Numbers come from the PostHog analytic
 | social (LinkedIn) | 4 | analytics | 2 | 2 |
 | direct/unknown | 7 | analytics (no UTM) | 0 | 7 |
 
+Search has no distribution or UTM string: Search Console reports it per piece URL, so "attributed" there means matched by URL.
+
 ## 2. Results by piece
 
 | Piece | Type | Published | Days measured | Channel | Views | Goal events | Same-type baseline | Position |
 |---|---|---|---|---|---|---|---|---|
-| "Tail logs across 40 hosts" | tutorial | 2026-10-28 | 28 | direct/unknown | 3,120 | 61 installs | median 1,900 views | above |
-| "Tail logs across 40 hosts" | tutorial | 2026-10-28 | 28 | LinkedIn | 410 | 6 installs | median 1,900 views | not established |
+| "Tail logs across 40 hosts" | tutorial | 2026-10-28 | 25 | direct/unknown | 3,120 | 61 installs | median 1,900 views | above |
+| "Tail logs across 40 hosts" | tutorial | 2026-10-28 | 25 | LinkedIn | 410 | 6 installs | median 1,900 views | not established |
 | "Harbourlight 2.4 changelog" | changelog | 2026-11-04 | 18 | direct/unknown | 520 | 9 docs visits | median 610 views | within |
-| "Why we dropped the agent" | opinion | 2026-11-12 | 10 | direct/unknown | 1,040 | 4 installs | not established (3 pieces) | not established |
-| "Retention policies" | docs | 2026-11-09 | 13 | direct/unknown | 780 | 22 installs | median 700 views | within |
+| "Why we dropped the agent" | opinion | 2026-11-12 | 10 (partial) | direct/unknown | 1,040 | 4 installs | not established (3 pieces) | not established |
+| "Retention policies" | docs | 2026-11-09 | 13 (partial) | direct/unknown | 780 | 22 installs | median 700 views | within |
 
 Rows for the remaining four pieces are in the Quiver artifact. Pieces under 14 days are marked partial and ranked separately.
 

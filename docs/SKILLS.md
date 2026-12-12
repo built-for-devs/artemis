@@ -176,7 +176,7 @@ A skill may also declare `artemis-quiver-tools` in its metadata: the exact Quive
 |---|---|---|---|
 | [`budget`](../skills/budget/SKILL.md) | Spend by vendor and channel against the plan, with renewals due. | none | none |
 | [`budget-proposal`](../skills/budget-proposal/SKILL.md) | The case for next period's marketing budget, built from results, the plan and benchmarks they supply. | none | yes_no |
-| [`content-performance`](../skills/content-performance/SKILL.md) | Per-piece, per-channel results for published content, recorded in Quiver, with a ranked list of what to recycle. | analytics | none |
+| [`content-performance`](../skills/content-performance/SKILL.md) | Per-piece, per-channel results for published content, recorded in Quiver, with a ranked list of what to recycle. | analytics, search-console (optional) | none |
 | [`daily-review`](../skills/daily-review/SKILL.md) | The day's numbers checked: every connected metric against its own usual range (the last eight weeks of that number), the plan's measures and the open tasks. | analytics (optional), search-console (optional), ai-visibility (optional), crm (optional), social (optional), email (optional), magister (optional) | per-item yes_no |
 | [`dashboards`](../skills/dashboards/SKILL.md) | Dashboards defined for specific roles, with benchmarks and anomaly alerts, and built in the analytics tool where it allows. | analytics | yes_no |
 | [`devrel-growth-advisor`](../skills/devrel-growth-advisor/SKILL.md) | An opinionated DevRel advisor using the "DevRel as a Growth Function" framework: developer relations strategy, developer experience, DevRel programs, time-to-value (TTV). | analytics (optional) | yes_no |

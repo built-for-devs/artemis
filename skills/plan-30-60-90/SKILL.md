@@ -16,7 +16,7 @@ metadata:
 
 Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, scoring, decisions and memory.
 
-The plan gives a new lead or hire four marks: 30, 60, 90 and 365 days. At each mark it says what they will have learned, changed, owned and delivered, in terms of the strategy's measures and bets. Targets come from the Strategy artifact; the first 30 days hold no targets, because the person is learning.
+The plan gives a new lead or hire four marks: 30, 60, 90 and 365 days. At each mark it says what they will have learned, changed, owned and delivered, in terms of the strategy's measures and bets. Targets come from the Strategy artifact; the first 30 days hold no targets, because the person is learning. A measure the Strategy artifact holds no target for is unset: in every table it appears in (situation, day 90, day 365) its target cell reads exactly `unset: set with <manager> by day 45`, naming the manager. An unset measure the role touches stays in the situation and day 365 tables, and in the day 90 table when it is the owned measure; it is never dropped or left without a setter and a day.
 
 ## Intake
 
@@ -35,8 +35,8 @@ Load `references/method.md` for what each mark holds, the target rule and the we
 2. **List what is inherited.** Vendors and budget lines the person takes over (from the register and the budget report), open tasks with no owner in their pillar, people who report to them, pending decisions in their area.
 3. **Write the first 30 days: learn.** Reading and listening, not changes. A list of people to meet with a question for each, systems to get access to, the artifacts to read, five customer or developer conversations or research entries to review, and one written summary of what they found, due to the manager at day 30. No targets.
 4. **Write days 31 to 60: change one thing.** One small change per pillar they own, each tied to a measure and a hypothesis from the learnings, each with a reviewer. Include the decisions they will answer. Targets only for the change's own output (for example, "one page updated"), not for the measure.
-5. **Write days 61 to 90: own a result.** One measure they own end to end, its starting reading, the usual range and the target the Strategy artifact holds, or "target set with the manager at day 45" if it holds none. The first report in their own words.
-6. **Write the 365-day view.** Three outcomes tied to the strategy's objectives, with the measure and the reading it starts from. Where a measure has no target, say so. Include what the person hands off by then, and what they have taught someone else.
+5. **Write days 61 to 90: own a result.** One measure they own end to end, its starting reading, the usual range and the target the Strategy artifact holds, or `unset: set with <manager> by day 45` if it holds none. The first report in their own words.
+6. **Write the 365-day view.** Three outcomes tied to the strategy's objectives, with the measure and the reading it starts from. Each unset measure the role touches keeps its row in the day 365 table, its target cell `unset: set with <manager> by day 45`; the outcomes stay three. Include what the person hands off by then, and what they have taught someone else.
 7. **Set check-ins.** A weekly one-to-one with the manager, a 30, 60 and 90 day review with a named reviewer, and what each review reads (the artifact, the weekly report). The reviews check the plan's own items, not performance in general.
 8. **Say what could stop it.** At most four risks: missing access, an inherited vendor past notice, a measure with no tracking, an owner who has left. From records only.
 9. **Write, score, save.** Fill `references/plan-30-60-90-template.md`, score against the rubric, save.
@@ -52,7 +52,7 @@ Load `references/method.md` for what each mark holds, the target rule and the we
 ## Pitfalls
 
 - Targets in the first 30 days. The first mark is learning.
-- A 365-day view that restates the strategy with new numbers. Targets come from the Strategy artifact or are marked unset.
+- A 365-day view that restates the strategy with new numbers. Targets come from the Strategy artifact or read `unset: set with <manager> by day 45`, never "no target" alone.
 - Activities with no measure. Every item ties to a measure, a bet or a person.
 - Giving the new person every inherited vendor to review on day one.
 - A plan for a lead that has no people items, or for a contributor that has direct-report items.

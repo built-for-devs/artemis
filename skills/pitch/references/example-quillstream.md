@@ -2,7 +2,7 @@
 
 > Match its specificity (owners named, skipped options with reasons, open decisions listed), not its channel mix, lengths or numbers.
 
-Quillstream is an invented company: a streaming log pipeline for teams of 5 to 40 engineers. All figures and sources are invented for this example.
+Quillstream is an invented company: a streaming log pipeline for small engineering teams. All figures and sources are invented for this example.
 
 ## Title block
 
@@ -12,16 +12,16 @@ Reader: investor · Action wanted: a 30-minute call about a seed round · 2026-0
 
 ## 1. The story in one paragraph
 
-Small engineering teams run log pipelines they did not choose to maintain: a collector, a queue and a search index that one person understands. Quillstream replaces the three with one binary and a hosted index. A change to a cloud provider's log pricing in January 2026 pushed teams under 40 engineers to look for alternatives. 1,840 teams run Quillstream weekly (measured, March 2026 to June 2026), and 71 percent of teams active in March were active in June (measured). We are raising a $2.5 million seed round to hire two engineers and a developer advocate.
+Small engineering teams run log pipelines they did not choose to maintain: a collector, a queue and a search index that one person understands. Quillstream replaces the three with one binary and a hosted index. A change to a cloud provider's log pricing in January 2026 pushed small teams to look for alternatives. 1,840 teams ran Quillstream in the week of 2026-06-22 (measured, analytics), and 71 percent of teams active in March were active in June (measured, analytics cohort). We are raising a $2.5 million seed round (provided, Priya Venkat) to hire engineers and a developer advocate.
 
 ## 2. The problem
 
-Teams under 40 engineers keep a log pipeline running without a person responsible for it.
+Small teams with no platform group keep a log pipeline running without a person responsible for it.
 
 | What they do | What it costs them | In their words | Source |
 |---|---|---|---|
-| Run a collector, a queue and a search cluster | One engineer's weekly attention; outages when it fills | "Nobody owns it, and everybody gets paged by it." | research/52 |
-| Pay a hosted provider per gigabyte | The bill doubled after the January pricing change | "We turned off debug logs to keep the bill flat." | quotes/19 |
+| Run a collector, a queue and a search cluster | An engineer's attention every week; outages when it fills | "Nobody owns it, and everybody gets paged by it." | research/52 |
+| Pay a hosted provider per gigabyte | The bill rose after the January pricing change | "We turned off debug logs to keep the bill flat." | quotes/19 |
 
 ## 3. Why now
 
@@ -38,14 +38,14 @@ It reads logs from files and stdout. It ships them to a hosted index in the team
 
 ## 5. Traction and fundraising metrics
 
-The strongest measured number is retention: 71 percent of teams active in March were active in June.
+The strongest measured number is retention: 71 percent of teams active in March were active in June (measured, analytics cohort).
 
 | Group | Metric | Value | Period | Source | Status |
 |---|---|---|---|---|---|
-| Growth | Teams active weekly | 1,840 | week of 2026-06-22 | analytics, `get_metrics` snapshot | measured |
+| Growth | Teams active weekly | 1,840 | week of 2026-06-22 | `get_metrics` snapshot of 2026-06-28 | measured |
 | Growth | Monthly recurring revenue | $61,400 | June 2026 | billing export from Joel Tran (finance) | provided |
 | Satisfaction | Developer satisfaction survey, share rating 4 or 5 of 5 | 83 percent of 214 respondents | May 2026 | research/58 | measured |
-| Retention | March cohort active in June | 71 percent | March to June 2026 | analytics cohort | measured |
+| Retention | March cohort active in June | 71 percent | March to June 2026 | analytics cohort from `get_metrics`, snapshot of 2026-06-28 | measured |
 | Engagement | Median searches per active team per week | 46 | June 2026 | analytics | measured |
 | Unit economics | Gross margin | none | none | none | missing |
 | Unit economics | CAC payback | none | none | none | missing |
@@ -56,15 +56,15 @@ Growth: weekly teams rose with each release of the CLI. Satisfaction: the survey
 
 | Alternative | Kind | Where it is ahead | Where we are ahead | Evidence |
 |---|---|---|---|---|
-| Self-run collector, queue and index | in-house | Full control, no vendor cost at small volume | No on-call load; 11 minutes median to first search | research/52, P-3 |
+| Self-run collector, queue and index | in-house | Full control, no vendor cost at small volume | No on-call load; no pipeline to run | research/52, P-3 |
 | Cloud provider's log service | platform feature | Already in the account, no new vendor review | Priced flat per team, not per gigabyte | pricing pages, 2026-01-08 |
-| Logsmith | named competitor | Larger feature set, 300 integrations | Setup in 11 minutes against Logsmith's published hour | intel/9 |
+| Logsmith | named competitor | Larger feature set and integration catalog | One binary to install against Logsmith's multi-part setup | intel/9 |
 
 ## 7. Market and business model
 
 | Item | Figure | How derived | Source | Status |
 |---|---|---|---|---|
-| Teams of 5 to 40 engineers in our regions | needs source | none | none | needs source |
+| Small engineering teams in our regions | needs source | none | none | needs source |
 | Price per team | $49 per month at the median plan | list price | pricing page | measured |
 | Gross margin | none | none | none | missing |
 
@@ -85,7 +85,7 @@ Priya Venkat, CEO: led logging infrastructure at a payments company. Tomas Reyes
 
 | Round | Amount | Use of funds | What it produces |
 |---|---|---|---|
-| Seed | $2.5 million | Two engineers, one developer advocate, 18 months of hosting | Hosted index in two more regions; a migration guide for each of the two largest alternatives |
+| Seed | $2.5 million | Two engineers, one developer advocate, 18 months of hosting (provided, Priya Venkat) | Hosted index in two more regions; a migration guide for each of the two largest alternatives |
 
 ## 11. Hard questions
 
