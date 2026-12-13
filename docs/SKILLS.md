@@ -24,7 +24,7 @@ A skill may also declare `artemis-quiver-tools` in its metadata: the exact Quive
 |---|---|---|---|
 | [`audience-review`](../skills/audience-review/SKILL.md) | Check each audience on file against real user data (seniority, stack, use case, company size) and the makeup of the brand's social followers, and get revisions proposed. | analytics, crm, treg (optional) | yes_no |
 | [`competitor-teardown`](../skills/competitor-teardown/SKILL.md) | A hands-on, evidence-backed walk of one competitor: their product, docs, pricing and community, scored against the workspace's positioning. | browser, treg (optional) | yes_no |
-| [`competitor-watch`](../skills/competitor-watch/SKILL.md) | Know what changed at the competitors the workspace watches and whether any change needs a response. | none | per-item yes_no |
+| [`competitor-watch`](../skills/competitor-watch/SKILL.md) | Know what changed at the competitors the workspace watches and whether any change needs a response. | browser (optional) | per-item yes_no |
 | [`developer-evaluation`](../skills/developer-evaluation/SKILL.md) | Developers who match an audience to evaluate the product: a screener, invitations, a session protocol with tasks. | email (optional) | yes_no |
 | [`developer-survey`](../skills/developer-survey/SKILL.md) | Survey the developer audience: design the questions, choose the sample, write the invitation, and then synthesise the responses into research and a report. | email (optional) | yes_no |
 | [`dogfooding`](../skills/dogfooding/SKILL.md) | The team to use its own product on real work and turn the friction and findings into feedback: a plan for what to use it for, a friction log. | tracker | none |

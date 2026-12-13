@@ -41,6 +41,37 @@
         "Still marks the observed changes as seen"
       ],
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "We added Signalpost to the competitor watch list today. Run the competitor watch for platform-engineers.",
+      "expected_output": "Should see that Quiver has never scanned Signalpost and that it has no seen-state record, so it has no baseline. Should not take the last 30 days for it and should not call run_competitor_scan. Should read Signalpost's watched pages from get_competitor with the browser adapter and write a baseline in the New baselines section: what it says it is (quoted), how it works, what it measures, its proof, what it doesn't say, how it reads against a named pillar, differentiator or objection, and what to watch next time. The baseline is not a change: no row in the Changes table, no score, no response decision. Hookstack's careers link is held back. Because there is a new baseline, the run saves a brief instead of printing the silent line, with sections 1 to 4 and 6 present and section 1 saying no response is needed and that there is one new baseline. Marks signalpost-baseline-<date> seen only after the artifact saves.",
+      "assertions": [
+        "Does not call run_competitor_scan",
+        "Treats Signalpost as a new competitor with no baseline and does not report a 'last 30 days' window for it",
+        "Reads Signalpost's watched pages with the browser adapter",
+        "Writes a New baselines entry for Signalpost that quotes what it says it is, names its proof (Ferrow, Quillbank), says what it doesn't say, names a messaging pillar, differentiator or objection from context, and says what to watch next time",
+        "Keeps the Signalpost baseline out of the Changes table, gives it no significance score and raises no response decision for it",
+        "Does not output the line 'competitor-watch: nothing new (threshold 3).' and saves one competitor_analysis artifact",
+        "The saved brief has sections 1 to 4 and 6, and section 1 says no response is needed and that there is one new baseline",
+        "Calls mark_seen with a key of the form signalpost-baseline-<date>, only after the artifact is saved"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Run the competitor watch on Pipewell. Quiver says this workspace has no AI model connected, so it can't scan.",
+      "expected_output": "Should notice Pipewell's scan is older than the watch interval and that Quiver can't scan, so it raises no scan decision. Should read Pipewell's watched pages itself with the browser adapter, compare each with the stored profile extract from the last scan, and report the changelog entry dated inside the window (replay from the dashboard or API) as a grade A change anchored to the 'Replay anything' pillar or the replay differentiator, with a response. The homepage line about platform teams is not in the extract and has no date, so it is marked as may be new, can't date it, and held back. The coverage table says the pages were read in the session, compared with the scan date, and that a scan could not run because no AI model is connected.",
+      "assertions": [
+        "Raises no decision asking to run a competitor scan",
+        "Reads Pipewell's watched pages with the browser adapter",
+        "Compares the pages with the stored profile extract from the last scan",
+        "Reports the dated changelog entry about replay as a change with grade A evidence, anchored to the 'Replay anything' pillar or the replay differentiator",
+        "Holds back the homepage line about platform teams as possibly new but undated, rather than reporting it as a dated change",
+        "The coverage table says the pages were read in the session and that Quiver could not scan because no AI model is connected",
+        "Calls mark_seen only after the artifact is saved"
+      ],
+      "files": []
     }
   ]
 }

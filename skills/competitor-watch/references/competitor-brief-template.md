@@ -14,13 +14,13 @@ The skeleton every run of `competitor-watch` fills. Each section has four parts:
 - **Purpose:** the head of marketing or product marketing reads this to know whether to open the rest. Decision-makers stop here when the answer is none.
 - **Length:** 30 to 90 words.
 - **Structure:** one paragraph. First sentence: the number of changes at or above the threshold and the number of responses proposed. Then one sentence per response naming competitor, change and the proposed action.
-- **Voice notes:** must name the competitor and the change in plain words; must state "no response needed" when that is true; must not summarise changes that scored below the threshold.
+- **Voice notes:** must name the competitor and the change in plain words; must state "no response needed" when that is true, and the number of new baselines when there are any ("No response needed. One new baseline: Signalpost."); must not summarise changes that scored below the threshold.
 
 ## 2. Changes
 
 - **Purpose:** the product marketer checks each change against its source and decides whether the score is right.
 - **Length:** 60 to 400 words across the table, plus 0 to 25 words of note per row.
-- **Structure:** a table, one row per change at or above the threshold, sorted by significance then date:
+- **Structure:** a table, one row per change at or above the threshold, sorted by significance then date. When no change reaches the threshold, one line says so in place of the table:
 
   | # | Competitor | Change | Type | Evidence grade | Source | Observed | Captured | Significance | Anchor |
   |---|---|---|---|---|---|---|---|---|---|
@@ -28,11 +28,26 @@ The skeleton every run of `competitor-watch` fills. Each section has four parts:
   `Anchor` names the exact messaging pillar, differentiator, objection, switching dynamic or proof point and the audience slug.
 - **Voice notes:** one fact per row; the Change cell states what is different, in the competitor's terms with their numbers quoted exactly; must not carry opinion or "this means"; every Source cell is a URL.
 
+## New baselines (only when a competitor has no baseline)
+
+- **Purpose:** gives a competitor Quiver has never scanned a starting point, so the next run can report changes against it. Sits between "2. Changes" and "3. Reading against our positioning".
+- **Length:** 120 to 300 words per baseline.
+- **Structure:** one block per new competitor, headed `### <competitor name>`, with these lines in order:
+  - **What it says it is** (its own words, quoted, with the page URL).
+  - **How it works.**
+  - **What it measures** (what it charges for or reports on).
+  - **Proof** (customers and figures it names, quoted).
+  - **What it doesn't say.**
+  - **Against our context** (the named pillar, differentiator, objection or learning it touches, and how).
+  - **Watch next time.**
+  - **Read** (each URL, plain or rendered, and the date read).
+- **Voice notes:** a baseline is not a change: it has no score and no response, and it never appears in the Changes table; quote, don't paraphrase, what the competitor says; leave the section out when no competitor is new.
+
 ## 3. Reading against our positioning
 
 - **Purpose:** the owner of the claim reads this to see what the change does to what the workspace says.
 - **Length:** 100 to 350 words.
-- **Structure:** one short block per row that scored 3 or more, headed by the row number:
+- **Structure:** one short block per row that scored 3 or more, headed by the row number. When no row did, one line says so:
   - **What they say** (their wording, quoted).
   - **What we say** (our claim, quoted from context or a live page, with the page URL).
   - **What differs** (one or two sentences naming the audience affected and the journey stage).
@@ -42,7 +57,7 @@ The skeleton every run of `competitor-watch` fills. Each section has four parts:
 
 - **Purpose:** the person who answers the decisions sees what yes would start and who does the work.
 - **Length:** 40 to 200 words across the table.
-- **Structure:** a table, one row per response, matching the Decisions block:
+- **Structure:** a table, one row per response, matching the Decisions block. When there is none, one line says "No responses.":
 
   | Decision | Change # | Response | Skill that does it | Owner | Output | Due |
   |---|---|---|---|---|---|---|
@@ -63,14 +78,16 @@ The skeleton every run of `competitor-watch` fills. Each section has four parts:
 ## 6. Coverage
 
 - **Purpose:** tells the reader what the brief could not see.
-- **Length:** 30 to 100 words.
+- **Length:** 30 to 150 words.
 - **Structure:** a table, one row per competitor:
 
-  | Competitor | Window | Newest scan | Scan decision | Not covered |
-  |---|---|---|---|---|
+  | Competitor | Window | Newest scan | Scan decision | Pages read in session | Not covered |
+  |---|---|---|---|---|---|
+
+  `Window` is `baseline` for a new competitor. `Scan decision` is `none needed`, `pending`, or `can't scan: <reason>` (no AI model connected, scanning off). `Pages read in session` names the reader (browser or fetch), plain or rendered, and the scan date the pages were compared with, or `no`.
 
   Then one line naming what Treg or another tool would add, when relevant.
-- **Voice notes:** must say which scans were stale and which scan decisions are pending; must not claim coverage of a surface that was not read.
+- **Voice notes:** must say which scans were stale, which scan decisions are pending and why a scan could not run; must say which pages were read in the session and which could not be read; must not claim coverage of a surface that was not read.
 
 ## Open decisions
 

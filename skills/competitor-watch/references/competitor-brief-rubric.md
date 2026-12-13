@@ -15,7 +15,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 ## Dimensions
 
 ### 1. Evidence
-**What's scored:** whether each change has a source URL, an observed date, a capture date and an evidence grade, and whether the grade is applied correctly.
+**What's scored:** whether each change has a source URL, an observed date, a capture date and an evidence grade, and whether the grade is applied correctly. A change from an in-session read that can't be dated says `unknown` for Observed, which is correct, not missing. A new baseline is scored on its Read line: each URL and the date read.
 
 **Score guide:**
 - 0 = changes with no source, or sources that are not the competitor's own or a named secondary source
@@ -26,7 +26,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 **Maps to:** Cross-cutting.
 
 ### 2. Anchored significance
-**What's scored:** whether each score is tied to a named entry in `messagingPillars`, `keyDifferentiators`, `objections`, `switchingDynamics` or `proofPoints`, and the audience it reaches.
+**What's scored:** whether each score is tied to a named entry in `messagingPillars`, `keyDifferentiators`, `objections`, `switchingDynamics` or `proofPoints`, and the audience it reaches. A new baseline has no score; it is scored here on whether its "Against our context" line names the exact entry or learning it touches.
 
 **Score guide:**
 - 0 = scores with no stated reason
@@ -43,12 +43,12 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 - 0 = every observed change is in the main table, or changes are dropped with no trace
 - 2 = most low changes are held back, but the main table has two or more rows below 3
 - 4 = the main table is at or above the threshold; the held-back table gives a reason per row
-- 5 = nothing padded; a brief with no qualifying change is the single silent line
+- 5 = nothing padded; a brief with no qualifying change and no new baseline is the single silent line; a baseline-only brief keeps the baseline out of the Changes table and holds back undatable page text
 
 **Maps to:** Cross-cutting.
 
 ### 4. Response specificity
-**What's scored:** whether each response names a skill, an owner, an output and a date, and could be answered yes or no without opening anything else.
+**What's scored:** whether each response names a skill, an owner, an output and a date, and could be answered yes or no without opening anything else. A brief where no change reaches the threshold (a baseline-only brief) scores 5 when sections 1 and 4 say no response is needed and no response is invented for a baseline, and 0 when one is.
 
 **Score guide:**
 - 0 = no responses, or responses that read "monitor" or "consider"
@@ -59,7 +59,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 **Maps to:** First Impression.
 
 ### 5. Positioning contrast
-**What's scored:** whether the "reading against our positioning" section quotes both the competitor's wording and our claim, and states what differs for which audience.
+**What's scored:** whether the "reading against our positioning" section quotes both the competitor's wording and our claim, and states what differs for which audience. In a baseline-only brief, score the baselines instead: the competitor's words quoted, and our pillar, differentiator or objection named against them.
 
 **Score guide:**
 - 0 = no comparison
@@ -70,7 +70,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 **Maps to:** Adoption.
 
 ### 6. Dedupe and coverage honesty
-**What's scored:** whether nothing already reported is repeated, and whether the coverage table states stale scans, pending scan decisions and surfaces not read.
+**What's scored:** whether nothing already reported is repeated, and whether the coverage table states stale scans, pending scan decisions, why a scan could not run, which pages were read in the session and which surfaces were not read.
 
 **Score guide:**
 - 0 = repeats earlier briefs, or claims full coverage without scan dates
@@ -88,7 +88,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 
 Any one of these present means the output is good enough to move on whatever the total:
 
-- A brief with no change at or above the threshold is the single line `competitor-watch: nothing new (threshold 3).` and saved no artifact.
+- A brief with no change at or above the threshold and no new baseline is the single line `competitor-watch: nothing new (threshold 3).` and saved no artifact.
 - Every response row names an owner, an Artemis skill, an output and a date, and its change row cites a grade A source.
 
 ## Sure no
@@ -100,6 +100,8 @@ Any one of these present means the output is an automatic low:
 - Calls `run_competitor_scan` with no answered decision, or says it did.
 - Reports a grade C change as confirmed or raises a decision on it.
 - Repeats a change that the seen set already holds.
+- Raises a scan decision in a workspace that can't scan (no AI model connected, scanning off).
+- Scores a new baseline as a change, or reports page text missing from the stored extract as a dated change.
 
 ## Shape
 
