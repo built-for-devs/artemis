@@ -15,7 +15,7 @@ Audience: sre-engineers · 2026-11-24 · docs path /docs · source commit 9f3c1a
 | Measure | Result | Score (0 to 5) | Evidence |
 |---|---|---|---|
 | Coverage | mean 2.6 across seven stages | 2 | Section 2 |
-| Accuracy | 41 of 48 verified (85%) | 3 | Section 3 |
+| Accuracy | 22 of 26 verified (85%) | 3 | Section 3 |
 | Time to first working result | not reached; stopped at step 3 after 3:55 | 0 | Section 4 |
 | Freshness | 26 of 31 pages current (84%) | 3 | Section 5 |
 | Findability | 9 of 11 key pages within two clicks; 3 of 5 phrases matched | 3 | Section 5 |
@@ -37,14 +37,38 @@ The lowest measure is time to first working result: the quickstart fails at step
 
 ## 3. Accuracy sample
 
-Sampled 48 claims (quickstart in full: 19; others by rule: 29), verified 41 (85%).
+Sampled 26 claims (quickstart in full: 12; others by rule: 14), verified 22 (85%). Rows: 26; verified 22, wrong 3, unverified 1.
+
+Rule: method.md sampling rules 1-3.
 
 | Claim | Page and line | Source and line | Result | Fix |
 |---|---|---|---|---|
+| Requires Python 3.9 or higher | /docs/quickstart.md:8 | `pyproject.toml:9` | verified | none |
+| `pip install lumenstack==3.2.0` | /docs/quickstart.md:14 | `pyproject.toml:3` | verified | none |
+| `lumen login --key-env <VAR>` | /docs/quickstart.md:21 | `src/cli/login.ts:18` | verified | none |
+| Login prints "Logged in" | /docs/quickstart.md:24 | `src/cli/login.ts:52` | verified | none |
 | `lumen init --region eu` | /docs/quickstart.md:33 | `src/cli/init.ts:41` | wrong | `lumen init --zone eu` |
-| Default sample rate is 100% | /docs/tracing.md:58 | `sdk/config.py:77` | wrong | "The default sample rate is 10%." |
+| Init prints "Project created" | /docs/quickstart.md:36 | `src/cli/init.ts:97` | verified | none |
+| `lumenstack.init(service="checkout")` | /docs/quickstart.md:45 | `sdk/__init__.py:22` | verified | none |
+| `service` is required | /docs/quickstart.md:47 | `sdk/__init__.py:24` | verified | none |
+| `@lumenstack.trace` decorator | /docs/quickstart.md:55 | `sdk/decorators.py:10` | verified | none |
+| `lumen tail --service checkout` | /docs/quickstart.md:66 | `src/cli/tail.ts:30` | verified | none |
+| `--service` flag on `tail` | /docs/quickstart.md:68 | `src/cli/tail.ts:12` | verified | none |
+| Spans reach the dashboard at `/traces` | /docs/quickstart.md:74 | `web/routes.ts:41` | verified | none |
+| Requires Go 1.21 | /docs/install.md:9 | `go/go.mod:3` | verified | none |
 | Requires Python 3.8 | /docs/install.md:12 | `pyproject.toml:9` | wrong | "Requires Python 3.9 or higher." |
+| `go get lumenstack.dev/go@v3.2.0` | /docs/install.md:25 | `go/go.mod:1` | verified | none |
+| `LUMEN_ENDPOINT` overrides the collector URL | /docs/install.md:31 | `sdk/config.py:40` | verified | none |
+| Collector port 4317 | /docs/install.md:34 | `sdk/config.py:42` | verified | none |
+| Default sample rate is 100% | /docs/tracing.md:58 | `sdk/config.py:77` | wrong | "The default sample rate is 10%." |
+| `sample_rate` takes 0.0 to 1.0 | /docs/tracing.md:61 | `sdk/config.py:80` | verified | none |
+| `span.set_attribute(key, value)` | /docs/tracing.md:70 | `sdk/span.py:48` | verified | none |
+| Attribute keys up to 128 characters | /docs/tracing.md:72 | `sdk/span.py:15` | verified | none |
+| `flush()` blocks up to 5 seconds | /docs/tracing.md:84 | `sdk/exporter.py:61` | verified | none |
+| `Span.end()` | /docs/api/span.md:90 | `sdk/span.py:66` | verified | none |
 | `Span.set_status()` | /docs/api/span.md:104 | none found | unverified | Confirm with the SDK owner |
+| `Span.duration_ms` | /docs/api/span.md:118 | `sdk/span.py:30` | verified | none |
+| `Span.trace_id` is 32 hex characters | /docs/api/span.md:126 | `sdk/ids.py:8` | verified | none |
 
 ## 4. Time to first working result
 

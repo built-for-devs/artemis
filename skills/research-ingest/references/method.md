@@ -29,8 +29,10 @@ Read the source once for shape, then once per field below. Keep the field order;
 
 A claim goes to a context proposal when either holds:
 
-1. Two or more independent sources agree. Independent means different speakers at different companies; two people on one call count once.
+1. Two or more independent sources agree. Independent means different speakers at different companies; two people at one company count once, and one speaker quoted twice counts once. A single thread, survey or call can hold several independent sources when its speakers work at different companies.
 2. One first-hand source contradicts a current context statement and the quote is unambiguous.
+
+Apply it per claim, in writing. For each claim: list the sources (role, company, quote id or entry link), mark each independent or not, count them, and name the limb met. Test both limbs; a contradiction does not excuse skipping the count. Then cut the proposed wording down to what met the threshold. When three speakers agree a step is the hard part but only one of them names why, the proposal says the step is the hard part and the reason stays research, marked `single source`.
 
 Worked example. Context `coreProblem` says "teams cannot see why a webhook failed". This call: "we see the failure fine, what we can't do is replay it without rewriting the payload." One source, first-hand, narrows the claim but does not contradict it. Record it as a theme, mark `single source`, add a follow-up task to ask two more people about replay. No proposal.
 

@@ -24,7 +24,10 @@ Audience: platform-engineers · Harvest: artifacts/uch-0003 · Repository: rillw
 
 - **Original:** Cartwell sends order and refund events to each merchant's URL and retries when the merchant is down (row 1).
 - **Rebuild:** an order service posts 1,000 events to 20 test endpoints the team owns, 5 of them returning 503 for ten minutes.
-- **What worked:** all 1,000 events arrived after the endpoints recovered; signatures verified on every endpoint.
+- **Product surfaces:** Rillway delivery API (send, retry policy, signing secrets), Node SDK.
+- **Working means:** the order service's tests pass; all 1,000 events reach all 20 endpoints within 15 minutes of the outage ending; each signature verifies with the endpoint's secret; no endpoint gets more than 10 requests a second.
+- **Out of scope:** real merchant URLs and refunds; test endpoints the team owns stand in for merchants.
+- **What worked:** tests passed; all 1,000 events arrived within 6 minutes of the outage ending; signatures verified on every endpoint.
 - **What broke:** a slow endpoint received 40 requests a second; the docs show no setting to cap it (new, `dx-notes` decision D2).
 - **Files:** `01-merchant-events/README.md`, `01-merchant-events/FRICTION.md`.
 
@@ -32,7 +35,10 @@ Audience: platform-engineers · Harvest: artifacts/uch-0003 · Repository: rillw
 
 - **Original:** a regional lender prospect receives payment events and must prove each arrived once (row 8).
 - **Rebuild:** a handler verifies inbound events and writes them to a ledger table with a unique event id.
-- **What worked:** signature checks rejected all 50 tampered events.
+- **Product surfaces:** Rillway inbound (event signatures, retries), Python SDK.
+- **Working means:** the handler's tests pass; 500 valid events land in the ledger; all 50 tampered events are rejected with 401; each event id appears once in the ledger after a forced retry.
+- **Out of scope:** the lender's real payment data and its reconciliation report; the build uses generated test payments.
+- **What worked:** tests passed; 500 valid events landed in the ledger; all 50 tampered events were rejected with 401.
 - **What broke:** after a forced retry, the handler received 3 events twice with the same id and no duplicate flag. Matches open issue rillway/platform#412.
 - **Files:** `02-billing-ledger/README.md`, `02-billing-ledger/FRICTION.md`.
 
@@ -40,7 +46,10 @@ Audience: platform-engineers · Harvest: artifacts/uch-0003 · Repository: rillw
 
 - **Original:** Tallyhouse replays the events its consumers missed during an outage (row 12).
 - **Rebuild:** a consumer goes down for 30 minutes; the build replays the window.
-- **What worked:** `rillway replay --since 2026-11-26T10:00Z --until 2026-11-26T10:30Z` replayed 412 events in order.
+- **Product surfaces:** Rillway replay API, Rillway CLI (`rillway replay`).
+- **Working means:** `rillway replay` exits 0 for the outage window; every event from the window arrives once, in order; replay can target one endpoint from the CLI.
+- **Out of scope:** Tallyhouse's consumers and alerting; the build uses one test consumer.
+- **What worked:** `rillway replay --since 2026-11-26T10:00Z --until 2026-11-26T10:30Z` exited 0 and replayed 412 events once each, in order.
 - **What broke:** `rillway replay --endpoint ep_7` fails with `unknown flag: --endpoint`; the API supports it. Docs problem, new, `dx-notes` decision D3.
 - **Files:** `03-replay/README.md`, `03-replay/FRICTION.md`.
 

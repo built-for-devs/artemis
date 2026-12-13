@@ -43,14 +43,15 @@ The skeleton every run of `content-draft` fills. Each section has four parts: **
   | Claim | Source | Used in section |
   |---|---|---|
 
-- **Voice notes:** one claim per row, in the order of the body, the Claim cell quoting the body's own sentence; every body sentence that is not a question or an instruction to the reader has a row, the thesis included, and a conclusion's row names the ids it follows from; the source is an id or URL, never "internal".
+- **Voice notes:** one claim per row, in the order of the body, the Claim cell quoting the body's own sentence; every body sentence that is not a question or a fact-free instruction has a row, checklist steps, how-to steps and code comments included, the thesis included, and a conclusion's row names the ids it follows from; the source is an id or URL, never "internal".
+- **Sentence walk:** under the table, a numbered list of every body sentence with one label each: `row <n>`, `question`, or `instruction, no fact`. A sentence with none of the three was cut or turned into a question before saving. The walk stays in the artifact, never in the content record.
 
 ## 4. Gaps
 
 - **Purpose:** shows what the draft left out because it had no source.
 - **Length:** 0 to 100 words.
 - **Structure:** a list, each item with the task link created for it.
-- **Voice notes:** leave the section out when empty.
+- **Voice notes:** leave the section out when empty. Nothing listed here appears in the body as a statement.
 
 ## Open decisions
 

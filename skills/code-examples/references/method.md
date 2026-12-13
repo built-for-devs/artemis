@@ -6,8 +6,8 @@
 |---|---|---|
 | Current | Static, run and sync checks pass at the target version | The command run and the output seen |
 | Stale | Runs, but uses a deprecated symbol, a removed option that still warns, or a pattern the docs no longer recommend | The warning text or the changelog entry |
-| Broken | Fails to run, or calls a symbol the source does not have | The error text or the source file and line |
-| Unverified | A check could not run | The reason and what would unlock it |
+| Broken | Ran and failed | The error text |
+| Unverified | Not run, or another check could not run. An example not run that calls a symbol the source lacks stays here | The reason, what would unlock it, and any failing source line |
 
 ## Side-effect rules
 

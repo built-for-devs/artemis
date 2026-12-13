@@ -53,5 +53,5 @@ The skeleton every run of `artemis:social-pipeline` fills. Each section has four
 
 - **Purpose:** what a person has to choose before the batch is final.
 - **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per post, each with the recommended answer.
+- **Structure:** a numbered list, one decision per post, each with the recommended answer. When the requested week had passed, one line summarises the shift to the new dates. It is not a separate question: each post's `yes_no` decision carries its new slot.
 - **Voice notes:** leave the section out when nothing is open. Never pad it.

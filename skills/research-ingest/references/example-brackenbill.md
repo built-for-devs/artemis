@@ -56,7 +56,12 @@ Overall: mixed. Q3 and Q4 are costs; Q1 states a clear goal with intent to adopt
 
 ## 6. Proposed context updates
 
-None clears the threshold. Q3 narrows `coreProblem` but comes from one speaker. Q4 contradicts H2 but H2 lives in `activeHypotheses`, which changes through the next review, not through a single call.
+None clears the threshold. The test per claim:
+
+| Claim | Sources (role, company, quote id) | Independent | Route met |
+|---|---|---|---|
+| `coreProblem`: replaying a failed request is the hard part | staff engineer, 40-person fintech, Q3 | 1 source, 1 company | none: one independent source, and it does not contradict the current `coreProblem` |
+| H2: retention, not ingest volume, is the cost concern | staff engineer, 40-person fintech, Q4 | 1 source, 1 company | none: one independent source; H2 lives in `activeHypotheses`, which changes through the hypothesis review, not through a single call |
 
 ## 7. Gaps and follow-ups
 

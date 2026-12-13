@@ -63,10 +63,13 @@ Alderglass is an invented schema registry for data platform teams.
 
 ## 6. Gaps
 
-- Mina Hallberg's row: stale (last confirmed 2026-08-12). Task created for Mina Hallberg.
-- Linear and the site repo: stale, links blank. Tasks created for Ines Varga and Dara Okafor.
-- blog-post reviewer: inferred, never confirmed, so stale. Task created for Dara Okafor.
-- changelog reviewer: not enough decisions to infer, so stale. Task created for the workspace owner.
+- Mina Hallberg's row: stale (last confirmed 2026-08-12). Task tsk-0441 for Mina Hallberg.
+- Linear: stale (last confirmed 2026-06-02), link blank. Task tsk-0442 for Ines Varga.
+- GitHub repo "alderglass-site": stale (last confirmed 2026-06-02), link blank. Task tsk-0443 for Dara Okafor.
+- blog-post reviewer: inferred, never confirmed, so stale. Task tsk-0388 for Dara Okafor (already open, reused).
+- changelog reviewer: not enough decisions to infer, so stale. Task tsk-0444 for the workspace owner.
+
+5 stale rows, 5 open tasks (4 new, 1 reused).
 
 ## Open decisions
 

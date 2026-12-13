@@ -67,7 +67,12 @@ Hearthstack is an invented company: reproducible local development environments 
 |---|---|---|---|---|
 | Onboarding in an afternoon | 41 minutes on day one | yes | R-60 | keep |
 | The one-file environment | `hearthstack import` converts compose files | yes | docs /import, PP-11 | keep |
+| The one-file environment | "most teams convert in under an hour" | no record | searched proofPoints, R-*, docs /import | cut: no record; left out of the doc |
 | Why env drift costs more than CI | "supports Docker Desktop only" | no | docs /runtimes lists Podman | task T-883: refresh the post |
+
+Cut for no record:
+
+- "most teams convert in under an hour" (The one-file environment). Searched proofPoints, R-*, docs /import.
 
 ## 4. Skipped
 

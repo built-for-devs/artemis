@@ -43,13 +43,13 @@ Format:
 ```
 ### Does Pinetar store my source code?
 
-No. Pinetar stores build outputs and their input hashes, not source files. Outputs are encrypted at rest.
+No, Pinetar stores build outputs and their input hashes, not source files. Outputs are encrypted at rest.
 ```
 
 Rules:
 
 - The heading is the question, in the visitor's words.
-- The first sentence stands alone as a complete answer and the first answer is 60 words or fewer.
+- The first sentence stands alone as a complete answer and the first answer is 60 words or fewer. It is a full sentence with a subject and verb that answers the exact question: "Yes, ..." or "No, ..." for a yes/no question, the price as a sentence for a cost question. Not a bare "Yes.", not a figure followed by a colon, not context before the answer.
 - Detail and links follow.
 - Each question has a source: a research entry, a quote, a support thread, or an AI visibility prompt.
 - No question that exists only to hold a keyword.
@@ -81,11 +81,11 @@ Count characters after drafting.
 
 Build it last, from the finished copy:
 
-1. List every claim and number on the page, including the meta and FAQ.
-2. For each, find the `proofPoints` entry or research entry.
-3. Read the entry's allowed uses. `yes`, `no` or `restricted: <where>`.
-4. For `no`, cut the claim or rewrite it to what the proof supports.
-5. For `restricted` where the page is not allowed, treat as `no` and raise an open decision to extend the proof point's uses.
+1. Read the page top to bottom, sentence by sentence: meta, hero, sections, objection answers, FAQ answers, closing. Each sentence that states a fact about the product, a price, a plan, a term, a customer or a number is a claim and gets a row.
+2. For each, find the `proofPoints` entry, research entry or context field.
+3. Read the entry's allowed uses: `yes`, `no` or `restricted: <where>`.
+4. Only `yes` stays on the page. A claim with no source, a `no`, or a `restricted` that excludes this page is cut from the copy or rewritten to what a `yes` source supports. Its row says `cut` under where it appears, and a task asks for the proof (for a restriction, an open decision to extend the proof point's uses).
+5. Check again: no sentence on the page states a fact without a `yes` row.
 
 ## PR carry-out (step: publish)
 
