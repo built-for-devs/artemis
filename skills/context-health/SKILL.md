@@ -39,7 +39,7 @@ A `recommend: "yes"` is this skill's suggestion, not an answer. A yes on one dec
 2. **Lists.**
    - `list_proposals(status: "pending")` and `list_proposals(status: "rejected")`.
    - `list_memories(scope: "workspace")` and `list_memories(scope: "me")`, when the memory tools exist. The agent's key has no person behind it, so an agent run reads the workspace scope only. That is the whole memory store for that run, not a failed read.
-   - `list_artifacts(status: "live")`, `list_artifacts(status: "approved")` and `list_artifacts(type: "rubric")`, with `get_artifact` only for artifacts a check needs to read in full.
+   - `list_artifacts(status: "live", limit: 500)`, `list_artifacts(status: "approved", limit: 500)` and `list_artifacts(type: "rubric", limit: 500)`, with `get_artifact` only for artifacts a check needs to read in full. Saved rubrics are approved artifacts too, so a workspace with many of them pushes other approved artifacts past a small limit. When a list comes back with as many rows as its limit, it may be cut: say so in coverage and name the list.
    - `list_research_entries(limit: 50)` and `list_quotes`.
    - `list_competitors`.
    - `list_sessions(mode: "feedback")`, with `get_session` only for sessions whose title names a customer or a call.
