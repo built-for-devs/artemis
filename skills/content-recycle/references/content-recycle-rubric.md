@@ -59,13 +59,13 @@ Score each dimension 0 to 5 from one redraft and its batch row. Add up the total
 **Maps to:** Cross-cutting.
 
 ### 5. Claims and traceability
-**What's scored:** every claim traces to the source post's evidence or `proofPoints`; the source is linked once.
+**What's scored:** every claim in the redraft has a `keep` row in the freshness table, and none is marked `cut: no record`; the source is linked once.
 
 **Score guide:**
 - 0 = an invented claim
 - 2 = a claim the source does not make
-- 4 = all claims in the source; link missing or doubled
-- 5 = all claims in the source's evidence, one link to it
+- 4 = every claim has a `keep` row; link missing or doubled
+- 5 = every claim has a `keep` row, none is `cut: no record`, one link to the source
 
 **Maps to:** Cross-cutting.
 
@@ -89,7 +89,7 @@ Score each dimension 0 to 5 from one redraft and its batch row. Add up the total
 Any one of these present means the output is good enough to move on whatever the total:
 
 - The candidate score is 8 or more, every claim has a freshness check row, and the "what is new" cell names a concrete addition.
-- Every claim in the redraft appears in the source post's evidence table.
+- Every claim in the redraft has a `keep` row in the freshness table, and none is marked `cut: no record`.
 
 ## Sure no
 

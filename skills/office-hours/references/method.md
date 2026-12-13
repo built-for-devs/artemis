@@ -46,7 +46,7 @@ Unanswerable question rule: the host says so, writes it in the parking lot, a ta
 ## Recording and consent
 
 - Default: notes only, no recording.
-- With a recording: say so in the promotion and at minute 0; anyone who speaks can ask for their part to be cut; the recording is held by a named person.
+- Whenever recording comes up, state the rule: a recording needs a notice in the promotion and at minute 0, and an opt-out for anyone who speaks (their part is cut), before anything is recorded. The recording is held by a named person.
 - Quotes: use an attendee's words in the recap or research only when they agreed. Otherwise paraphrase and give the role.
 
 ## Follow-up classification
@@ -66,4 +66,4 @@ Title: "Office hours <date>". Body: counts per class, three to five themes, para
 
 ## Review test
 
-After 8 sessions. The person sets the attendance number; when they gave none, propose one and ask them to set it. Keep when average attendance meets the person's number and at least half the sessions produced one filed feedback item. Change when one of the two holds. Stop when neither holds.
+The person sets every number: sessions before review, average attendance, and sessions with a filed feedback item. A number they did not give is a marked blank, `<you set>`, never a proposal. Keep when attendance and feedback both meet the person's numbers. Change when one of the two holds. Stop when neither holds.

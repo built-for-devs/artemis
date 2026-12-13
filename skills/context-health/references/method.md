@@ -5,7 +5,7 @@
 | # | Check | Stores | Reads | Finding when |
 |---|---|---|---|---|
 | C1 | Positioning against audience | context | `positioningStatement`, `icpDefinition`, `audiences` | the positioning names a buyer no audience entry describes |
-| C2 | Vocabulary overlap | context, rubrics | `wordsToUse`, `wordsToAvoid`, rubric sure-no lines | a word is in both lists, or a rubric bans a word in `wordsToUse` |
+| C2 | Vocabulary overlap | context, rubrics | `wordsToUse`, `wordsToAvoid`, sure-no lines of the rubrics for `context-health-report` and for each artifact type in the live and approved lists (say how many of how many listed) | a word is in both lists, or a rubric bans a word in `wordsToUse` |
 | C3 | Competitor records | context | `competitiveLandscape`, `list_competitors` | a name is in one and not the other |
 | C4 | Unsupported claims in live artifacts | artifacts | live and approved artifacts, `proofPoints` | a figure or customer appears with no matching proof point or cited source |
 | C5 | Banned words in live artifacts | artifacts | live artifacts, `wordsToAvoid` | a live artifact uses a word added to `wordsToAvoid` |
@@ -13,7 +13,7 @@
 | C7 | Memory against memory | memory | memories | two memories in one scope say opposite things |
 | S1 | Old proof | context | `proofPoints` evidence dates | evidence dated more than 12 months back |
 | S2 | Idle hypotheses | context | `activeHypotheses`, `get_context_history` | status `testing` and no change in 90 days |
-| S3 | Artifacts behind context | artifacts | `get_context_history`, artifact dates | a live artifact predates the last change to a field it quotes |
+| S3 | Artifacts behind context | artifacts | `get_context_history`, artifact text | a live artifact has a line the field's current value contradicts; quote both |
 | D1 | Duplicate list items | context | every list field | two items with the same meaning |
 | D2 | Duplicate artifacts | artifacts | type, title, subject | two live or approved artifacts of one type on one subject |
 | D3 | Duplicate memories | memory | memories | two memories with the same meaning |
@@ -22,6 +22,8 @@
 | U2 | Pains not in customer language | research, context | `list_quotes`, `customerLanguage` | a quoted pain in two or more entries that no `customerLanguage` item covers |
 
 ## Severity
+
+Number findings in one global order by severity (all 3s, then 2s, then 1s), not section by section.
 
 | Severity | Meaning | Checks that usually land here |
 |---|---|---|
@@ -39,7 +41,7 @@ A finding moves up one level when a live artifact depends on it.
 | memory | forget, after proposing any truth it holds | `create_decision` with action skill `memory` | `yes_no` decision |
 | artifacts, duplicate | archive the older | `create_decision` with action skill `context-health`, op `archive_artifact` | `yes_no` decision |
 | artifacts, behind context or unsupported claim | revise | `create_task` | task |
-| research, unfiled | file it | `create_decision` with action skill `context-health`, op `save_research_entry` | `yes_no` decision |
+| research, unfiled (any quote with no entry, in an artifact, session or quote list) | file it | `create_decision` with action skill `context-health`, op `save_research_entry` | `yes_no` decision |
 
 A decision created by this skill:
 
@@ -61,5 +63,6 @@ A decision created by this skill:
 
 - Two artifacts that emphasise different pillars.
 - A positioning statement that is old but uncontradicted.
+- An artifact written before a context change, with no line the current value contradicts.
 - A memory that is a working preference, however old.
 - A draft artifact with a banned word: drafts are scored when they are finished.

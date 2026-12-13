@@ -45,7 +45,7 @@ Lift is 5.6. Both groups exceed the minimum of 10 converted accounts Dana set.
 | Excluded: declined | 1 |
 | Excluded: single free-mail user | 22 |
 
-61 accounts are excluded before the rule applies. Of the other 103, 2 meet the rule, 2 are near and 99 do not. Both that meet it are proposed.
+Accounts read covers every CRM stage, the 31 paying accounts included. 61 accounts are excluded before the rule applies. Of the other 103, 2 meet the rule, 2 are near and 99 do not. Both that meet it are proposed.
 
 ## 4. Account briefs
 

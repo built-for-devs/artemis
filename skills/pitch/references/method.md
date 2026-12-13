@@ -31,7 +31,7 @@ Formulas for the person to confirm:
 
 Rules:
 
-1. A figure with no status is removed, wherever it sits: tables, the story paragraph, the product lines, competition cells and hard-question answers. A number with no source is never written, not even as "about" or "under"; the case is described in words instead. Dates and periods, section numbers, and counts of things read or listed are exempt.
+1. The story paragraph and the final message carry no figures; they name the metric in words and point to its table. Elsewhere, a figure with no status is removed, wherever it sits: tables, the product lines, competition cells and hard-question answers. A number with no source is never written, not even as "about" or "under"; the case is described in words instead. Dates and periods, section numbers, and counts of things read or listed are exempt.
 2. Never convert a missing figure to an estimate, a range or an industry benchmark.
 3. The narrative uses a figure only if it appears in the section 5, 7 or 10 table with the same value.
 4. When the analytics adapter is connected, `measured` takes precedence over a provided number; if they differ, show both and ask which is right.

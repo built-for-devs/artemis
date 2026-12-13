@@ -53,11 +53,13 @@ Worked example. 212 accounts reached First Value. 38 meet the rule; 17 of them c
 
 | Exclusion | Source |
 |---|---|
-| Paying customer | CRM stage |
+| Paying customer | CRM stage at the paid stage, or a paid date on the record |
 | Open deal | CRM |
 | Contacted by the owner inside the cool-down | CRM last contact |
 | Declined for hand-off inside the window | Earlier decisions |
 | Single user on a free-mail domain | Analytics and CRM, unless the rule says otherwise |
+
+Match every record the reads return to the candidate list by CRM record id, else by domain, never by name alone. The domain fallback never matches on a free-mail domain (gmail.com, outlook.com and the like). An account with no CRM record id and a free-mail domain stays unmerged and is listed separately with its count. The paid stage is read like any other, and each paying account it returns is counted under "Excluded: paying", not left outside the run.
 
 ## Brief format per account
 
