@@ -24,8 +24,18 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** an engineer or product owner reads one build without opening the repository.
 - **Length:** 100 to 250 words per build.
-- **Structure:** one subsection per build, `### <nn> <build name>`, with: Original, Rebuild, What worked, What broke (with issue links), and links to its `README.md` and `FRICTION.md`.
-- **Voice notes:** facts with the exact error where one matters. No adjectives about the product.
+- **Structure:** one subsection per build, `### <nn> <build name>`, with these lines in order, every one in every build:
+
+  - **Original:** what the original team does, with the harvest row.
+  - **Rebuild:** what this build does instead.
+  - **Product surfaces:** the product's APIs, SDKs, CLI or hosted features the build uses.
+  - **Working means:** the concrete checks that pass when the build works.
+  - **Out of scope:** what the build leaves out and why.
+  - **What worked:** results against "Working means"; `not built` for a planned build.
+  - **What broke:** with issue links; `not built` for a planned build.
+  - **Files:** its `README.md` and `FRICTION.md`.
+
+- **Voice notes:** facts with the exact error where one matters. No adjectives about the product. "Product surfaces", "Working means" and "Out of scope" are written before the build runs and are never left out, planned builds included.
 
 ## 3. Hiccups
 

@@ -80,11 +80,28 @@ Read the [local-evaluation quickstart](/docs/local-eval) and run the drill again
 | "we blocked the flag endpoint for ten minutes. With remote lookups p99 went from 41 ms to 1.9 s. With local evaluation p99 stayed within 3 ms of baseline." | research entry R-88 (staging drill, run by Dev Okafor) | The drill |
 | "Flag evaluation latency" covers speed | content/brk-0377 | Brief |
 
+Sentence walk:
+
+1. "When did you last test what happens if the flag service goes down?": question
+2. "If `client.Bool(ctx, "new-checkout")` makes an HTTP call, every request that reads a flag now depends on that call.": row 1
+3. "How long does your lookup wait before it gives up?": question
+4. "In our drill the timeout was 200 ms, and each request waited all of it before falling back.": row 2
+5. "A flag lookup that waits on the network turns the flag service's outage into yours.": row 3
+6. "Brackenly's Go library downloads the ruleset and evaluates flags in process.": row 4
+7. "A lookup reads memory.": row 5
+8. "The network is used only to refresh the ruleset.": row 5
+9. The code block: instruction, no fact
+10. "If the refresh fails, the client keeps serving the last ruleset it has, and loads `flags.snapshot.json` when it starts with no network.": row 6
+11. "In a drill we ran against a staging service, we blocked the flag endpoint for ten minutes.": row 7
+12. "With remote lookups p99 went from 41 ms to 1.9 s.": row 7
+13. "With local evaluation p99 stayed within 3 ms of baseline.": row 7
+14. "Read the local-evaluation quickstart and run the drill against your own staging service.": instruction, no fact
+
 ## 4. Gaps
 
 - No production incident quoted. Task created: "Source: a customer incident for 'Why your flag service shouldn't be on the request path'" (assigned Mara Ostrow).
 
 ## Open decisions
 
-1. Publish the post with the staging drill as the only measured result? Recommend: yes, the drill is labelled as staging and the claim is worded to match.
+1. The staging drill is the only measured result. It is labelled as staging and the claim is worded to match. This rides on the publish decision; it is not a separate one.
 2. Skipped: a comparison against two named alternatives. Reason: no sourced benchmark exists in research; a comparison would be unsourced.

@@ -31,19 +31,19 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|---|---|---|---|---|
 
   Jobs names every job at the stage, not a count. Served, Partly and Unserved are counts.
-- **Voice notes:** write each job, in Jobs and in Largest gap, in the words its source uses. Quotation marks only around words that appear in that source. Mark jobs with no research source `assumed` and leave the quotation marks off.
+- **Voice notes:** write each job, in Jobs and in Largest gap, in the words its source uses. Quotation marks only around an exact copy of words in that source, never around a paraphrase. Mark jobs with no research source `assumed` and leave the quotation marks off.
 
 ## 3. Accuracy sample
 
-- **Purpose:** the engineers who own the source see each wrong claim and its fix.
-- **Length:** one row per wrong claim, plus one line with the sample size and the rule used.
+- **Purpose:** every sampled claim and its result, with each wrong claim's fix.
+- **Length:** one row per sampled claim, plus one line with the sample size and the rule used.
 - **Structure:** a line "Sampled N claims, verified V (P%)", then a table.
 
   | Claim | Page and line | Source and line | Result | Fix |
   |---|---|---|---|---|
 
-  Result is wrong or unverified.
-- **Voice notes:** quote the claim; the fix is paste-ready text.
+  Result is verified, wrong or unverified. Fix is "none" for a verified claim. N is the number of rows and V the number of verified rows; count them before saving.
+- **Voice notes:** quote the claim. For wrong and unverified rows, the fix is paste-ready text.
 
 ## 4. Time to first working result
 
