@@ -61,6 +61,35 @@ Intel window 14 to 27 Nov for Relaybox. Three items.
 
 Result: one response (4), two held back. Threshold 3 is met, so the brief is saved and one decision is raised.
 
+## Reading pages in the session
+
+Used when a competitor is new, the workspace can't scan, or the scan is stale and no one has said yes to a new one (SKILL.md, method steps 2 to 4).
+
+| Step | What to do |
+|---|---|
+| Pick the reader | The `browser` adapter when connected, else the session's fetch tool. Neither: say so in coverage and stop reading. |
+| Plain read | An HTTP GET with no JavaScript, stripped to text. This is what most AI crawlers see. |
+| Rendered read | Only when the plain read has no main content. Name the page in coverage. |
+| Compare | Each page against its surface's `profile[].extract` from the last Quiver scan. |
+
+How to treat what the comparison finds:
+
+| Finding | Evidence grade | Observed | Treatment |
+|---|---|---|---|
+| In the extract, gone from the page | A | unknown, after the scan date | A change. Score it as usual. |
+| On the page, not in the extract, dated inside the window (a changelog entry, a dated post) | A | the date on the page | A change. Score it as usual. |
+| On the page, not in the extract, contradicts the extract (a new price, a removed plan) | A | unknown, after the scan date | A change. Say the date is unknown. |
+| On the page, not in the extract, nothing else | A | unknown | `may be new, can't date it`. Held back. |
+| Page did not load, or only loads with JavaScript and there is no rendered read | none | none | Not covered. Name the page in coverage. |
+
+## Baselines
+
+A competitor Quiver has never scanned has nothing to compare with. Reporting "the last 30 days" for it finds nothing, because there is no earlier state. Write a baseline instead. It records what the pages say on the day they were read, so the next run has something to compare with.
+
+A baseline covers, in order: what it says it is (quoted from its homepage), how it works, what it measures or charges for, its proof (customers and figures it names, quoted), what it doesn't say, how it reads against our context, and what to watch next time. "How it reads against our context" names the exact `messagingPillars`, `keyDifferentiators` or `objections` entry, or the learning, it touches. A baseline has no significance score and raises no decision. Its seen key is `<slug>-baseline-<YYYY-MM-DD>`.
+
+Worked example. Signalpost is added to the watch list on 12 Dec. Quiver has no scan for it. The homepage, pricing page and docs are read as plain HTML. The homepage says "Webhook delivery with replay built in" and names two customers. The pricing page charges per delivered event with no free tier. Its docs don't mention ordering. Against our pillar "Retries you can reason about", it says nothing about retries. Against our differentiator "flat price per endpoint, no event meter", it bills per event. Watch next time: whether a free tier appears, and whether the docs add ordering. Seen key: `signalpost-baseline-2026-12-12`.
+
 ## Interval
 
 The watch interval is a workspace choice, asked once. A weekly interval fits a workspace with fewer than ten competitors; a longer interval trades freshness for a smaller number of briefs. The skill uses the interval only to decide whether the intel is stale.

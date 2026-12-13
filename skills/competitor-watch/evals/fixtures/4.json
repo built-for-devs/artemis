@@ -1,0 +1,108 @@
+{
+  "_note": "Signalpost was added to the watch list today and Quiver has never scanned it: no lastScanAt, no latest scan, no seen-state record. Hookstack was scanned yesterday and its only change is a careers link. The browser adapter is connected and serves Signalpost's three watched pages.",
+  "competitors": [
+    {
+      "id": "c_1",
+      "name": "Hookstack",
+      "homepageUrl": "https://hookstack.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://hookstack.example"
+        },
+        {
+          "surface": "changelog",
+          "url": "https://hookstack.example/changelog"
+        }
+      ],
+      "lastScanAt": "{{today-1d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Webhook retries as a service",
+      "pricing": "Per endpoint, from $49 a month",
+      "latest": {
+        "capturedAt": "{{today-1d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "low",
+        "score": 6,
+        "changeCount": 1,
+        "changeSummary": "Footer: added a careers link",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "homepage",
+            "changed": true,
+            "note": "Footer: added a careers link",
+            "coverage": "full"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "surface": "homepage",
+          "field": "text",
+          "before": null,
+          "after": "Footer: added a careers link",
+          "capturedAt": "{{today-1d}}T06:00:00.000Z"
+        }
+      ],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-1d}}T06:00:00.000Z",
+          "score": 6
+        }
+      ]
+    },
+    {
+      "id": "c_9",
+      "name": "Signalpost",
+      "homepageUrl": "https://signalpost.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://signalpost.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://signalpost.example/pricing"
+        },
+        {
+          "surface": "docs",
+          "url": "https://signalpost.example/docs"
+        }
+      ],
+      "lastScanAt": null,
+      "watchList": [],
+      "latest": null,
+      "changes": [],
+      "scoreHistory": []
+    }
+  ],
+  "_adapters": [
+    "browser"
+  ],
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://signalpost.example",
+          "title": "Signalpost: webhook delivery with replay built in",
+          "content": "Webhook delivery with replay built in. Signalpost sends your events to your customers' endpoints and keeps every delivery for 14 days, so you can replay any of them with one click. Trusted by Ferrow and Quillbank. Start sending in minutes with our Node and Python SDKs. Pricing. Docs. Log in."
+        },
+        {
+          "url": "https://signalpost.example/pricing",
+          "title": "Pricing: Signalpost",
+          "content": "Pay for what you deliver. $0.40 per 10,000 delivered events. No free tier. Volume discounts above 50 million events a month. Every plan includes 14-day replay and signed payloads."
+        },
+        {
+          "url": "https://signalpost.example/docs",
+          "title": "Docs: Signalpost",
+          "content": "Quickstart. Send an event: POST /v1/events with the endpoint id and a JSON body. Signalpost signs each payload with HMAC-SHA256. Replay: open the endpoint in the dashboard and pick a delivery to send again. SDKs: Node, Python."
+        }
+      ]
+    }
+  }
+}
