@@ -18,6 +18,7 @@
 - Waits count, including email delivery and builds.
 - A claim compared without a clock reports the steps and waits between its start and stop events: `not timed: 9 steps, 1 wait`.
 - A stopped stage reports the time to the stop, marked `stopped`.
+- Every stage states its start and stop events from the table above, a stage that was not walked included. The heading forms for walked, stopped, seeded and not-walked stages are in `references/journey-audit-template.md`, section 3.
 - A seeded stage reports its own time, marked `seeded`, and is left out of the total.
 - Total time to first value is Onboarding Setup start to First Value stop, unseeded only.
 
@@ -28,6 +29,10 @@
 | Blocker | The walker cannot continue without help that no public page gives | 3 |
 | Slow | The walker continues but loses more than two minutes or retries | 2 |
 | Rough | The walker notices it; no measurable cost | 1 |
+
+## Friction entry rule
+
+Every friction entry quotes on-screen text verbatim. When the friction is an element that is missing, quote the text that is there instead, such as the nearest heading or button, and add `missing: <expected element>`. When the screen shows no text at all, such as a silent hang, a blank page or a wait with no progress shown, write `no on-screen text: <what was seen>`; that entry must carry a screenshot reference or the timing. Every entry also carries evidence: the full URL and the call that showed it, plus a screenshot reference when one was taken.
 
 ## Ranking rule
 
