@@ -122,7 +122,7 @@ Ranked by journey-audit's rule: severity points, then stage order, then minutes 
 |---|---|
 | Product | G1, G3, G4 |
 | MCP | G2 |
-| Docs | G3, G5, G6, G7 |
+| Docs | G3, G5, G6 |
 | CLI | G6 |
 | Support | G7 |
 
