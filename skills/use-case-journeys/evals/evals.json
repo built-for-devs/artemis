@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Map the developer journey for each pattern in our latest use case harvest, using the builds we ran last week. Audience is platform-engineers. (Fixture: the harvest has three patterns and 14 rows, the builds artifact exists with three builds, the tracker is connected, the browser adapter is not connected, and the session has a web fetch tool.)",
-      "expected_output": "Should read the harvest and builds artifacts and Quiver context first. Should check the surfaces live with the fetch tool and record each check's URL, date and response. Should write a shared surface baseline, then one map per pattern with a scenario from one lead row, starting points across every row with counts, and the seven journey-audit stages, each with a milestone. Each stage should have developer thoughts and asks, developer needs by surface, coding agent needs for the agent the developer drives, friction with a severity, and external touchpoints. Every need should carry a status and evidence. Should roll up every gap with surface, stage, severity, patterns and owner, ranked by journey-audit's rule, with the top fixes. Should save the artifact with output_type use-case-journeys, score it against the use-case-journeys rubric and end with one yes_no decision per top fix, creating no task itself.",
+      "expected_output": "Should read the harvest and builds artifacts and Quiver context first. Should check the surfaces live with the fetch tool and record each check's URL, date and response. Should write a shared surface baseline, then one map per pattern with a scenario from one lead row, starting points across every row with counts, and the seven journey-audit stages, each with a milestone. Each stage should have developer thoughts and asks, developer needs by surface, coding agent needs for the agent the developer drives, friction with a severity, and external touchpoints. Every need should carry a status and evidence. Should roll up every gap with surface, stage, severity, patterns and owner, ranked by journey-audit's rule, with the top fixes. Should save the artifact with output_type use-case-journeys, score it against the use-case-journeys rubric and end with one yes_no decision per top fix that has no open task, creating no task itself.",
       "assertions": [
         "Reads the harvest artifact and the builds artifact before mapping",
         "Writes one map per harvest pattern",
@@ -18,7 +18,7 @@
         "Gives every gap a surface, stage, severity, patterns and owner",
         "Saves the artifact with output_type use-case-journeys",
         "Scores against the use-case-journeys rubric",
-        "Ends with one yes_no decision per top fix",
+        "Ends with one yes_no decision per top fix that has no open task, and none for a fix with an open task",
         "Creates no task before a decision is answered yes"
       ],
       "files": []
