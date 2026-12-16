@@ -128,8 +128,8 @@ Ranked by journey-audit's rule: severity points, then stage order, then minutes 
 
 ### Where the coding agent lane breaks first
 
-1. It cannot read the docs (G5): every fetch returns no text.
-2. It cannot sign in to the hosted MCP without a person (G2).
+1. It cannot sign in to the hosted MCP without a person (G2).
+2. It cannot read the docs (G5): every fetch returns no text.
 3. It cannot replay one endpoint from the CLI (G6), so incident runbooks call the API by hand.
 
 What works today: the CLI with `--json` and `RILLWAY_TOKEN`, and copyable SDK examples (E3).
