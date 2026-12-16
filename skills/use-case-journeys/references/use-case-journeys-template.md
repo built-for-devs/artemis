@@ -68,7 +68,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Stage | Milestone | Developer thinks and asks | Developer needs | Coding agent needs | Friction | External touchpoints |
   |---|---|---|---|---|---|---|
 
-  Write **Thinks:** and **Asks:** in the thoughts cell. When starting points change what is asked or needed, split First Impression and Onboarding Setup with one italic label per starting point (`*Switching from another vendor:*`). Each need is `Surface: need [status] (evidence)`. Each friction entry is `<Severity> G<n>` with its tracker link.
+  Write **Thinks:** and **Asks:** in the thoughts cell. When starting points change what is asked or needed, split First Impression and Onboarding Setup with one italic label per starting point (`*Switching from another vendor:*`); starting points that ask the same thing at that stage share one label that names them all. Each need is `Surface: need [status] (evidence)`. Each friction entry is `<Severity> G<n>` with its tracker link.
 - **Voice notes:** thoughts in first person, in the scenario's voice and the source's words. Needs and friction are facts with evidence. People by role, never by name.
 
 ## 5. Rollup
