@@ -70,11 +70,11 @@ Load `references/method.md` for the surfaces, the status and evidence rules, the
 End the run with the artifact link, a coverage line, the score and the Decisions block, as in conventions section 12. For this skill:
 
 ```text
-Coverage: mapped 3 patterns from harvest uch-0003 and builds ucb-0002 (3 builds); 14 harvest rows researched for starting points (9 sourced, 4 likely, 1 unsure); 11 live checks with the session's fetch tool; tracker searched for 6 gaps; browser adapter not connected.
-Score: Scenario 5, Starting points 4, Stage coverage 5, Two lanes 4, Status 5, Severity and ranking 4, Rollup 5, Fact discipline 5 = 37/40 (9.3/10). Sure yes: met. Sure no: none.
+Coverage: mapped 3 patterns from harvest uch-0003 and builds ucb-0002 (3 builds); 14 harvest rows researched for starting points (9 sourced, 4 likely, 1 unsure); 11 live checks with the session's fetch tool; tracker searched for 4 gaps; browser adapter not connected.
+Score: Scenario 5, Starting points 4, Stage coverage 5, Two lanes 4, Status 5, Severity and ranking 4, Rollup 5, Fact discipline 5 = 37/40 (9.3/10). Sure yes: met. Sure no: none. Shape: strong scenarios and rollup; the coding agent lane rests on docs and live checks because the builds record no coding agent.
 
 ## Decisions
-- D1 | yes_no | use-case-journeys | Create a task to serve the docs as markdown with an llms.txt (docs, Rough, blocks all)? | recommend: yes | reason: every coding agent fetch returns an app shell; blocks all 3 patterns | score: 37/40 | evidence: E5 live check https://docs.rillway.example/llms.txt | artifact: ucj-0001
+- D1 | yes_no | use-case-journeys | Create a task to decide on a self-hosted or in-network option (product, Blocker, blocks P2 and P3)? | recommend: yes | reason: the only Blocker; two rows rule out hosted only | score: 37/40 | evidence: relayfox.example/customers/ledgerline | artifact: ucj-0001
 ```
 
 ### Carrying out a yes
