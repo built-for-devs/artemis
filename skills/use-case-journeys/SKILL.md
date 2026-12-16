@@ -100,4 +100,4 @@ This mode runs only on a decision answered yes whose `action.skill` is `use-case
 - `artemis:wheres-the-money`: reads the rollup as what the product lacks for each pattern.
 - `artemis:journey-audit`: the seven stages, the severity scale and the ranking rule, and a timed walk of the product as a stranger.
 - `artemis:dx-notes`: drafts each new product problem as a ticket.
-- `artemis:agent-readiness`: a deeper check of how ready the product is for coding agents.
+- `artemis:agent-readiness`: whether AI assistants and their crawlers can read the site, as a twenty-check audit.
