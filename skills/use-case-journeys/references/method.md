@@ -1,0 +1,108 @@
+# Method detail
+
+## Stages, severity and ranking
+
+The seven stages (Discovery, First Impression, Onboarding Setup, First Value, Adoption, Expansion, Advocacy), their start and stop events, the severity scale (Blocker 3, Slow 2, Rough 1) and the ranking rule are in `journey-audit`'s `references/method.md`. This skill uses them as written there and words each stop event for the pattern's job:
+
+| Stage | Generic stop event, from journey-audit | Worded for a pattern (example: billing events into a ledger) |
+|---|---|---|
+| First Value | The first real outcome for the audience | 500 signed test events land in the ledger table, each verified |
+| Adoption | A second task done in a project shaped like a real one | The handler runs in the team's deploy with the secret in the environment, and a forced retry writes each event once |
+
+A milestone is set before the grid is filled and does not move after the evidence is read.
+
+## Surfaces
+
+Every need sits on one surface. Check each live where the session can.
+
+| Surface | Developer needs, for example | Coding agent needs, for example | Live check |
+|---|---|---|---|
+| Website | A page that names the job; pricing; a path to docs | A public page it can fetch and read without JavaScript | Fetch the home page and the page for the job; note redirects and an app shell with no text |
+| Docs | A guide for the job; reference; limits; errors; changelog | Pages as markdown, an `llms.txt`, examples it can copy | Fetch `/llms.txt` and one page with `.md` appended; record status and first line |
+| Console or dashboard | Keys, projects, usage, logs, team invites | Nothing that only a person can click through, beyond creating the first key | Read with a test account the team owns, else from the docs; never a customer's account |
+| CLI | Install, auth, the job's commands | Output it can parse (`--json`), documented exit codes, a token for unattended runs, its own skill or rules file | Fetch the install target and the release page; run `--help` when the session has a shell |
+| SDKs and integrations | A package per stack the audience uses; framework guides | Typed errors it can act on; examples in the frameworks the rows use | Read the package registry page and the framework guide |
+| MCP | A server for the job, install steps | Install and sign-in without a browser, safe tool scopes, tool output it can read | Request the endpoint with no credentials and record the answer (401 with a sign-in method, 404, or a page) |
+| Support | Where to ask, where to report, status, changelog | A machine-readable changelog or status feed | Fetch the status and changelog pages |
+
+## Statuses and evidence
+
+| Status | Means | Evidence it needs |
+|---|---|---|
+| `exists` | Works today for this pattern | A build that used it, or a live check that shows it |
+| `partial` | Works with a gap: one engine, one stack, staging only, a workaround no page documents | The build or check that shows both what works and the gap |
+| `missing` | Not there | The check that looked for it, or the build that needed it |
+| `unverified` | Could not be checked | What blocked the check ("needs a test account", "no fetch tool in this session", "not built") |
+
+- Evidence is a build (`B01`), a gap ID (`G4`) or an evidence key (`E5`). A need may carry more than one.
+- Where sources disagree, a build wins over a live check, a live check over the docs, and the docs over the harvest. Say which lost: `[partial] (B02; docs say it works, E4)`.
+- A docs page alone shows that a page exists, not that the feature works. With no build or live check, the need is `unverified` unless the page itself is the need.
+- Without builds, needs at First Value and Adoption that only running code could show are `unverified (not built)`.
+
+## Starting points
+
+A starting point is what a team ran or did before it chose the vendor in its source. Typical states, an open list:
+
+- Ran their own infrastructure (servers, browsers, queues, a grid)
+- Switching from another vendor
+- Bringing existing scripts or code
+- Nothing built, no capacity to build
+- Must keep data in-house
+- Manual work done by people
+- A local tool on one machine
+
+**Research each row in this order**, and stop when one step states it:
+
+1. The full source: the whole customer story, talk or post, not the harvest's excerpt.
+2. Other public sources about the same team: a second story, a talk, an engineering blog post, a launch post.
+3. The company's own site: about, engineering blog, careers pages that name the stack.
+4. For a repository: the first commits (`git log --reverse`, or the commits API on the oldest page), the first README, and the creation date. A vendor present in the first commit means the project started on it.
+5. The founding date and team size, from the company's site or a public profile page. A team founded after the vendor launched, with a handful of people, is a basis for "nothing built".
+
+**Label each row's entry:**
+
+- **Sourced.** A source states it. Give the quote and the link.
+- **Likely: `<state>`; `<basis>`.** Inferred from the research. The basis is one clause naming what was found: "Likely: nothing built; founded the year the vendor launched, three people, vendor in the first commit".
+- **Unsure.** Only when every step above gives nothing. Name what was checked: "Unsure; story has no before, site has no engineering pages, no repository".
+
+Never write "not stated" or a bare "unknown". Never take the starting point from the vendor the team chose: a story on vendor A's site says the team uses vendor A, not what it ran before. One row has one primary starting point; a secondary state goes in parentheses and is not counted twice. Per pattern, list each starting point with its count and its rows; the counts add up to the pattern's row count.
+
+## Scenario test
+
+The scenario names all of these, from the lead row and its one or two supporting rows: who does the work (a role, never a person's name), which sites or systems, what files or records move, the volume and the cadence, today's stack, who waits on the result, and the constraint. Use the source's own pain wording.
+
+Test: could this scenario stand in for another pattern's map? When it could, it is too vague. Pick a richer lead row or add the missing facets.
+
+## Thought test
+
+- **Paste test.** A thought that could be pasted into another map unchanged is too vague. Name this scenario's system, file, volume or constraint.
+- **Their words.** Use the pain wording from the source, in first person.
+- **Asks are the docs' questions.** Each ask is a question a page, a console screen or a support answer must settle. When no surface answers it, that is a `missing` need.
+- **First Value and Adoption see the walls.** They name the walls the builds hit, with the build. Without builds, they name the walls the rows' pain describes.
+- **Starting points change the voice.** A team switching vendors asks what changes besides the endpoint; a team with nothing built asks what its coding agent needs to write the first job.
+
+## Severity from builds
+
+| Build friction severity (`use-case-builds`) | Map severity |
+|---|---|
+| `blocked` | Blocker, or Slow when a public page documents the workaround |
+| `slowed` | Slow |
+| `annoyed` | Rough |
+| `works` | no friction entry |
+
+Without builds, apply `journey-audit`'s definitions to the evidence: a `missing` need on the path to the stage's milestone with no public workaround is a Blocker. A safety or data-handling risk with no time cost is Rough with a risk note.
+
+## Rollup
+
+- **Group by cause.** Friction with the same cause across maps is one gap. The stage is the earliest stage any map places it in; the severity is the worst any pattern meets; the patterns are every map that cites it, or "all" when it is in the shared baseline.
+- **Rank** with `journey-audit`'s ranking rule: severity points descending, then stage order ascending, then minutes lost descending, summed from the builds' friction logs. When no build logged minutes for either gap, the gap that blocks more patterns ranks first, then the gap found first.
+- **Renumber** the gap IDs by rank once the table is final, and update every map's citations to match.
+- **Top ten as fixes.** For each of the first ten: the fix as an imperative, what it unblocks (patterns and the job), the cost seen (from builds, or "not built"), and the owner.
+- **Owner** is a suggestion: docs, product, CLI, MCP, SDKs, website, console or support. Two owners are fine when the fix spans them.
+- **Where the coding agent lane breaks first.** From the coding agent column of every map: the first three to five walls, in rank order, and what works today.
+
+## Worked example of a need line
+
+`CLI: replay one endpoint [missing] (G6; B03 got "unknown flag: --endpoint"; E3 shows the API parameter)`
+
+Surface first, the need, the status in brackets, then the evidence: the gap, the build and what it saw, and the source that disagrees.
