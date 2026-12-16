@@ -97,7 +97,7 @@ Ranked by journey-audit's rule: severity points, then stage order, then minutes 
 | Rank | Gap | Surface | Stage | Severity | Patterns | Evidence | Owner |
 |---|---|---|---|---|---|---|---|
 | 1 | G1. No self-hosted or in-network option: #9 and #13 keep event data in their own network; pricing and docs offer hosted only | Product | First Impression | Blocker | P2, P3 | E1 #9, #13; E3 pricing | Product |
-| 2 | G2. Hosted MCP signs in only through a browser: a project key gets `401 invalid_token` and there is no device flow, so a coding agent in CI cannot use it; the CLI with `RILLWAY_TOKEN` is the documented path | MCP | Onboarding Setup | Slow | P1, P3 | E4; [rillway/platform#455](https://github.example/rillway/platform/issues/455) | MCP |
+| 2 | G2. Hosted MCP signs in only through a browser: a project key gets `401 invalid_token` and there is no device flow, so a coding agent in CI cannot use it; the CLI with `RILLWAY_TOKEN` is the documented path | MCP | Onboarding Setup | Slow | all | E4; [rillway/platform#455](https://github.example/rillway/platform/issues/455) | MCP |
 | 3 | G3. No per-endpoint rate limit: a slow endpoint got 40 requests a second | Product, docs | First Value | Slow | P1 | B01 (25 minutes lost); E5 r_104; task open | Product |
 | 4 | G4. A retry delivers some events twice with the same id and no duplicate flag | Product | Adoption | Slow | P2 | B02 (35 minutes lost); E5 r_101; [rillway/platform#412](https://github.example/rillway/platform/issues/412) | Product |
 | 5 | G5. Docs can't be fetched as text: `llms.txt` and `.md` 404, pages render client side | Docs | First Impression | Rough | all | E4; [rillway/docs#88](https://github.example/rillway/docs/issues/88) | Docs |
@@ -109,7 +109,7 @@ Ranked by journey-audit's rule: severity points, then stage order, then minutes 
 | Rank | Fix | Unblocks | Cost seen | Owner |
 |---|---|---|---|---|
 | 1 | Decide on a self-hosted or in-network option for inbound and replay | Teams that keep event data in their network (P2, P3) | not built; #9 and #13 rule out hosted only | Product |
-| 2 | Accept a project key, or a device flow, on the hosted MCP | Coding agents in CI (P1, P3) | not built: the builds record no coding agent | MCP |
+| 2 | Accept a project key, or a device flow, on the hosted MCP | Coding agents in CI (all) | not built: the builds record no coding agent | MCP |
 | 3 | Add per-endpoint rate limits (task open: "Add per-endpoint rate limits") | Slow merchant endpoints (P1) | 25 minutes in B01 | Product |
 | 4 | Flag duplicate deliveries after a retry | Audit-grade ledgers (P2) | 35 minutes in B02 | Product |
 | 5 | Serve the docs as markdown with an `llms.txt` | Every coding agent reading the docs (all) | every fetch returns no text (E4) | Docs |
@@ -145,7 +145,7 @@ What works today: the CLI with `--json` and `RILLWAY_TOKEN`, and copyable SDK ex
 ## Decisions
 
 - D1 | yes_no | use-case-journeys | Create a task to decide on a self-hosted or in-network option (product, Blocker, blocks P2 and P3)? | recommend: yes | reason: the only Blocker; two rows rule out hosted only | score: 37/40 | evidence: relayfox.example/customers/ledgerline | artifact: ucj-0001
-- D2 | yes_no | use-case-journeys | Create a task to accept a project key or a device flow on the hosted MCP (MCP, Slow, blocks P1 and P3)? | recommend: yes | reason: no headless sign-in for coding agents; first Slow gap by stage | score: 37/40 | evidence: https://github.example/rillway/platform/issues/455 | artifact: ucj-0001
+- D2 | yes_no | use-case-journeys | Create a task to accept a project key or a device flow on the hosted MCP (MCP, Slow, blocks all)? | recommend: yes | reason: no headless sign-in for coding agents; blocks all 3 patterns | score: 37/40 | evidence: https://github.example/rillway/platform/issues/455 | artifact: ucj-0001
 - D3 | yes_no | use-case-journeys | Create a task to flag duplicate deliveries after a retry (product, Slow, blocks P2)? | recommend: yes | reason: 35 minutes lost in B02; auditors are P2's reason to buy | score: 37/40 | evidence: https://github.example/rillway/platform/issues/412 | artifact: ucj-0001
 - D4 | yes_no | use-case-journeys | Create a task to serve the docs as markdown with an llms.txt (docs, Rough, blocks all)? | recommend: yes | reason: blocks all 3 patterns; every coding agent fetch returns no text | score: 37/40 | evidence: https://docs.rillway.example/llms.txt | artifact: ucj-0001
 - D5 | yes_no | use-case-journeys | Create a task to add --endpoint to rillway replay (CLI, Rough, blocks P1 and P3)? | recommend: yes | reason: 10 minutes lost in B03; the API already supports it | score: 37/40 | evidence: ucb-0002 build 03 FRICTION.md | artifact: ucj-0001
