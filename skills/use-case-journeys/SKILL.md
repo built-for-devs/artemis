@@ -74,7 +74,7 @@ Coverage: mapped 3 patterns from harvest uch-0003 and builds ucb-0002 (3 builds)
 Score: Scenario 5, Starting points 4, Stage coverage 5, Two lanes 4, Status 5, Severity and ranking 4, Rollup 5, Fact discipline 5 = 37/40 (9.3/10). Sure yes: met. Sure no: none. Shape: strong scenarios and rollup; the coding agent lane rests on docs and live checks because the builds record no coding agent.
 
 ## Decisions
-- D1 | yes_no | use-case-journeys | Create a task to decide on a self-hosted or in-network option (product, Blocker, blocks P2 and P3)? | recommend: yes | reason: the only Blocker; two rows rule out hosted only | score: 37/40 | evidence: relayfox.example/customers/ledgerline | artifact: ucj-0001
+- D1 | yes_no | use-case-journeys | Create a task to decide on a self-hosted or in-network option (product, Blocker, blocks P2 and P3)? | recommend: yes | reason: the only Blocker; two rows rule out hosted only | score: 37/40 | evidence: https://rillway.example/pricing | artifact: ucj-0001
 ```
 
 ### Carrying out a yes
