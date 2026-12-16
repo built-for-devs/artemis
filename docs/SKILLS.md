@@ -70,7 +70,7 @@ A skill may also declare `artemis-quiver-tools` in its metadata: the exact Quive
 | [`journey-audit`](../skills/journey-audit/SKILL.md) | The product walked end to end as a new developer: the seven stages from Discovery to Advocacy, each timed, every friction point logged with evidence. | browser | per-item yes_no |
 | [`readme-writer`](../skills/readme-writer/SKILL.md) | A README or a quickstart page written or rewritten so a new developer reaches a first working result as fast as possible, with every command checked against the repo. | repo | yes_no |
 | [`sample-app`](../skills/sample-app/SKILL.md) | A starter repo or template app built for an audience's first project: a small app that runs in three commands, uses the product's core loop and is verified to run. | repo | yes_no |
-| [`use-case-journeys`](../skills/use-case-journeys/SKILL.md) | One journey map per use case pattern from a harvest: what a developer, and the coding agent that developer drives, think. | browser (optional), tracker (optional) | per-item yes_no |
+| [`use-case-journeys`](../skills/use-case-journeys/SKILL.md) | One journey map per use case pattern from a harvest, for a developer and the coding agent they drive, with every gap ranked. | browser (optional), tracker (optional) | per-item yes_no |
 
 ## Awareness and demand
 
