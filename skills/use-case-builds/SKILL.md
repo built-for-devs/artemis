@@ -82,6 +82,7 @@ This skill also runs on a decision `use-case-harvest` raised: "Rebuild one use c
 
 - `artemis:use-case-harvest`: the catalog this skill picks from.
 - `artemis:wheres-the-money`: ranks the patterns by who pays, using these builds for product fit.
+- `artemis:use-case-journeys`: map each pattern across the seven journey stages for a developer and their coding agent.
 - `artemis:dx-notes`: drafts each product problem as a ticket.
 - `artemis:dogfooding`: the team using the product on its own work.
 - `artemis:feedback-trends`: themes across these builds and other feedback.
