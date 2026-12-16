@@ -2,7 +2,7 @@
 name: wheres-the-money
 description: "When the person wants to find which use cases in their market bring in money and what that means for the product: patterns ranked by who pays and why, what buyers ask for, each claimed differentiator tested against the evidence, ranked options with 30-day tests, and a readout per team. Runs on a use-case-harvest artifact. Also use when they say 'where's the money', 'who actually pays for this', 'is there real money in these use cases', 'what should we sell first', 'commercialize the harvest', or casually 'ok but who pays'. For setting prices and packaging, see pricing. For objectives and bets for a period, see strategy."
 metadata:
-  artemis-inputs: "harvest artifact, builds artifact (optional), product, audiences for the readout"
+  artemis-inputs: "harvest artifact, builds artifact (optional), journeys artifact (optional), product, audiences for the readout"
   artemis-reads: "positioning, audience, messaging, competitors, proof, hypotheses"
   artemis-pulls: "research, competitors"
   artemis-writes: "artifact, task, decision"
@@ -22,11 +22,12 @@ This skill turns a use case harvest into a money answer. Every claim is either a
 
 1. **Harvest.** The harvest is saved with `type: "other"` and `output_type: "use-case-harvest"`; `use-case-harvest` is not an artifact type, so a list filtered by it always comes back empty. Run `list_artifacts(type: "other", limit: 100)` and take the newest artifact whose title starts `Use case harvest:`, or the one the person names. Only when that search finds none, stop: raise one `yes_no` decision, "Run use-case-harvest on <category> first?", with the action `{ "skill": "use-case-harvest", "params": { "mode": "run", "category": "<category from productCategory>" } }`, and end the run. Do this in an unattended run too: it is this skill's declared stop.
 2. **Builds.** In the same list, the newest artifact titled "Use case builds" on the same product. When there is one, its Fit by pattern section is the product-fit evidence. When there is none, say so and mark product fit `not built`.
-3. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `whyAlternativesFallShort`, `proofPoints`, `activeHypotheses`.
-4. **Own revenue and pipeline.** Only from Quiver research entries and, when connected, the `crm` adapter (`list_by_stage`). A figure the team holds nowhere is `not recorded`; never assume one. Placeholder deal values are reported as placeholders, not as buyer figures.
-5. **Memory.** `recall(query: "where's the money", scope: "me")` and `recall(query: "where's the money", scope: "workspace")` when the memory tools exist.
-6. **Rubric.** Look up the workspace rubric for `wheres-the-money` (conventions, section 5). When there is none, offer the shipped one in `references/wheres-the-money-rubric.md`.
-7. **Questions.** Ask only what Quiver didn't answer: the product to weigh, and which teams get the readout (default: engineering, product, sales or BD, marketing). Confirm the harvest and builds artifacts in one line.
+3. **Journeys.** In the same list, the newest artifact whose title starts `Use case journeys:` on the same product. When there is one, its Rollup is the evidence for what the product lacks per pattern: each gap with its severity and the patterns it blocks. When there is none, say so and take what the product lacks from the builds and buyer asks alone.
+4. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `whyAlternativesFallShort`, `proofPoints`, `activeHypotheses`.
+5. **Own revenue and pipeline.** Only from Quiver research entries and, when connected, the `crm` adapter (`list_by_stage`). A figure the team holds nowhere is `not recorded`; never assume one. Placeholder deal values are reported as placeholders, not as buyer figures.
+6. **Memory.** `recall(query: "where's the money", scope: "me")` and `recall(query: "where's the money", scope: "workspace")` when the memory tools exist.
+7. **Rubric.** Look up the workspace rubric for `wheres-the-money` (conventions, section 5). When there is none, offer the shipped one in `references/wheres-the-money-rubric.md`.
+8. **Questions.** Ask only what Quiver didn't answer: the product to weigh, and which teams get the readout (default: engineering, product, sales or BD, marketing). Confirm the harvest, builds and journeys artifacts in one line.
 
 ## Method
 
@@ -36,7 +37,7 @@ Load `references/method.md` for the ranking order, the differentiator verdicts, 
 2. **Rank.** Order patterns by the rule in `references/method.md`: named paying customers with a stated reason first, then public spend, then row count; demote a pattern where sources show buyers switching vendors to cut cost. Say for each rank which line decided it. Say plainly when few sources give a price.
 3. **What buyers ask for.** Every requirement the rows and the team's research name (a login or credential store, bot access, self-hosting, a compliance document, a price model), with the count, the patterns and example rows. A requirement no source names is not listed. The browser engine, the language or any feature the team assumes matters is listed only when a source names it.
 4. **Test the differentiators.** For each item in `keyDifferentiators` and each claim in `messagingPillars`: the evidence for and against from the harvest, the builds, `whyAlternativesFallShort` and the competitor list, and one verdict per claim: `holds`, `parity`, `fails` or `unproven`. When a claim fails or is unproven, `create_task` to review it with the evidence; this skill proposes no context change.
-5. **Options.** Three to six options. For each: who pays, the offer, the deal size with its source (or `no source`), time to first dollar (Judgment), what the product lacks for it (from builds and buyer asks), a 30-day test, and the result that kills it. Then the strongest case against the top option.
+5. **Options.** Three to six options. For each: who pays, the offer, the deal size with its source (or `no source`), time to first dollar (Judgment), what the product lacks for it (from builds, buyer asks and the journeys rollup when there is one), a 30-day test, and the result that kills it. Then the strongest case against the top option.
 6. **What every option needs first.** The things no option can skip (a way to take payment, a contract, a compliance document, a missing feature), from the evidence.
 7. **Label.** Follow the Labelling rule in `references/method.md`. Each claim is its own bullet with one label. `Sourced: <one sentence> (<link>)` is only for a sentence a reader can confirm in full by opening the link, and the link ends the bullet. Everything else is `Judgment:`, including what to do, what it means for us, and that no source exists; a judgment may name the facts it rests on. When unsure, write `Judgment:`. Headings state no claim, and no line of text introduces a list or table. Before saving, reread every bullet that starts with `Sourced:`, readout included: when it holds a second sentence or has no link, move the extra sentence to its own `Judgment:` bullet (a second **Use** line in the readout) or change the label. A revenue range appears only when the person asks for one, and only as Judgment with its assumptions.
 8. **Readout per team.** For each team the person named: what to read (links to sections), what the evidence lets them say or do, and what not to claim or promise yet. Sales gets the target list (named paying customers by pattern) and what can't be sold yet; marketing gets the message the evidence supports and the claims that failed; product gets buyer asks and fit gaps; engineering gets the product problems from the builds.
@@ -70,6 +71,7 @@ The `decisions` skill runs this skill's carry-out with the chosen option once a 
 
 - `artemis:use-case-harvest`: the catalog this skill weighs.
 - `artemis:use-case-builds`: the product-fit evidence.
+- `artemis:use-case-journeys`: the ranked gaps per pattern, read as what the product lacks.
 - `artemis:pricing`: set prices and packaging once an option is picked.
 - `artemis:strategy`: turn the picked option into objectives and bets.
 - `artemis:sales-enablement`: build the sales kit for the picked option.
