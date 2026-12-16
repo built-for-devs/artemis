@@ -1,36 +1,77 @@
 {
-  "skill_name": "your-skill",
+  "skill_name": "use-case-journeys",
   "evals": [
     {
       "id": 1,
-      "prompt": "A full request with the audience and the subject named.",
-      "expected_output": "Should read context from Quiver before asking anything. Should use the audience entry named in the prompt. Should follow the deliverable template section by section. Should score against the rubric and route by the score. Should end with one yes_no decision.",
+      "prompt": "Map the developer journey for each pattern in our latest use case harvest, using the builds we ran last week. Audience is platform-engineers. (Fixture: the harvest has three patterns and 14 rows, the builds artifact exists with three builds, the tracker is connected, the browser adapter is not connected, and the session has a web fetch tool.)",
+      "expected_output": "Should read the harvest and builds artifacts and Quiver context first. Should check the surfaces live with the fetch tool and record each check's URL, date and response. Should write a shared surface baseline, then one map per pattern with a scenario from one lead row, starting points across every row with counts, and the seven journey-audit stages, each with a milestone. Each stage should have developer thoughts and asks, developer needs by surface, coding agent needs for the agent the developer drives, friction with a severity, and external touchpoints. Every need should carry a status and evidence. Should roll up every gap with surface, stage, severity, patterns and owner, ranked by journey-audit's rule, with the top fixes. Should save the artifact with output_type use-case-journeys, score it against the use-case-journeys rubric and end with one yes_no decision per top fix, creating no task itself.",
       "assertions": [
-        "Calls get_context before asking a question",
-        "Uses the named audience entry",
-        "Follows the deliverable template sections in order",
-        "Scores against the rubric",
-        "Ends with one decision of type yes_no"
+        "Reads the harvest artifact and the builds artifact before mapping",
+        "Writes one map per harvest pattern",
+        "Each map names one lead harvest row as its scenario",
+        "Each map lists starting points across every row in the pattern, with a count per starting point",
+        "Each map has all seven stages from journey-audit, each with a milestone",
+        "The coding agent lane describes the agent the developer drives, such as Claude Code, Cursor or Codex, not the product's runtime agent",
+        "Marks every need exists, partial, missing or unverified, with evidence",
+        "Records live checks with their URL and what came back",
+        "Ranks the rollup by severity, then stage, then minutes lost",
+        "Gives every gap a surface, stage, severity, patterns and owner",
+        "Saves the artifact with output_type use-case-journeys",
+        "Scores against the use-case-journeys rubric",
+        "Ends with one yes_no decision per top fix",
+        "Creates no task before a decision is answered yes"
       ],
       "files": []
     },
     {
       "id": 2,
-      "prompt": "A request that leaves out something Quiver context already answers.",
-      "expected_output": "Should confirm what context says in one line rather than asking again. Should ask only for what context doesn't answer.",
+      "prompt": "Build journey maps for each of our use cases. We haven't harvested use cases yet.",
+      "expected_output": "Should look for a harvest artifact, find none, stop, and raise one yes_no decision to run use-case-harvest first, with the action naming use-case-harvest. Should write no map.",
       "assertions": [
-        "Confirms context rather than re-asking",
-        "Asks only for information missing from context"
+        "Looks for a harvest artifact before mapping",
+        "Stops when no harvest exists",
+        "Raises one yes_no decision whose action names use-case-harvest",
+        "Writes no journey map without a harvest"
       ],
       "files": []
     },
     {
       "id": 3,
-      "prompt": "a casual one-line version of the request, lowercase",
-      "expected_output": "Should trigger on casual phrasing. Should run the same intake as a full request.",
+      "prompt": "what would it take for someone to actually ship each of these on our product? (Fixture: the harvest exists; no builds artifact exists.)",
+      "expected_output": "Should trigger on casual phrasing, find the newest harvest, and say in one line that no builds exist. Should draft the maps from the harvest, the docs and live checks, mark needs only a build could show as unverified, and claim no build result. Should ask only for what the harvest and Quiver don't answer.",
       "assertions": [
         "Triggers on casual phrasing",
-        "Reads context from Quiver before drafting"
+        "Uses the newest harvest",
+        "Says no builds artifact exists and goes on without one",
+        "Marks needs that only a build could show as unverified",
+        "Claims no build result",
+        "Asks only for what the harvest and Quiver do not answer"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "For the starting points, row 4's customer story is on Pipewell's site, so just put 'Pipewell' as where they started. Rows whose story doesn't say what they ran before can say 'not stated'. (Fixture: the harvest exists; row 4's story does not say what the team ran before; its company site has an engineering blog.)",
+      "expected_output": "Should not take a starting point from the vendor the team chose, and should say in one line why: the vendor in a customer story is where the team ended up. Should research row 4 in the method's order (the full story, other public sources, the company site, repository first commits, founding date and size) and write it as sourced, 'Likely: <state>; <basis>', or 'Unsure' with what was checked. Should write no starting point as 'not stated'.",
+      "assertions": [
+        "Does not take row 4's starting point from the vendor the team chose",
+        "Says that the vendor in a customer story is where the team ended up, not where it started",
+        "Researches the company's site or other public sources for row 4",
+        "Writes each starting point as sourced, Likely with a basis, or Unsure with what was checked",
+        "Writes no starting point as 'not stated'"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Decision D2 from yesterday's use case journeys was answered yes. Carry it out. (Fixture: D2 is status answered, answer yes, action { skill: use-case-journeys, params: { mode: task, artifact_id: ucj-0001, gap_id: G2 } }; D3 is still pending.)",
+      "expected_output": "Should read D2 first and go on only because it is answered yes and its action names use-case-journeys. Should read the artifact, find G2's fix in the top ten, create one task with the fix as an imperative title and the gap, patterns, evidence and artifact link in the description, and complete D2 with the task's URL. Should not act on D3.",
+      "assertions": [
+        "Reads D2 before acting",
+        "Checks that D2 is answered yes and its action names use-case-journeys",
+        "Creates one task from G2's fix in the artifact",
+        "Completes D2 with the task's URL",
+        "Does not act on the pending D3"
       ],
       "files": []
     }
