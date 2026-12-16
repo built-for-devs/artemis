@@ -103,6 +103,6 @@ Without builds, apply `journey-audit`'s definitions to the evidence: a `missing`
 
 ## Worked example of a need line
 
-`Docs: guide that replays one endpoint from the CLI [missing] (G3; B03 got "unknown flag: --endpoint"; E4 shows the API parameter)`
+`CLI: replay one endpoint [missing] (G6; B03 got "unknown flag: --endpoint"; E3 shows the API parameter)`
 
 Surface first, the need, the status in brackets, then the evidence: the gap, the build and what it saw, and the source that disagrees.
