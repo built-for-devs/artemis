@@ -1,5 +1,5 @@
 {
-  "_note": "The run after a first baseline, with one page down. Signalpost's homepage and docs match the saved baseline from seven days ago; its pricing page, which loaded then, now returns a 503 error page. Scanning is off, the browser adapter is Playwright, local, and the session has no fetch tool.",
+  "_note": "The run after a first baseline, with one page down. Signalpost's homepage and docs match the saved baseline from seven days ago; its pricing page, which loaded then, now returns a 503 error page. Scanning is off, the browser adapter is Playwright, local, and the session has no fetch tool. The docs link lands on the same page at www with a trailing slash.",
   "settings": {
     "competitiveIntel": {
       "cadence": "off",
@@ -79,7 +79,7 @@
           "status": 503
         },
         {
-          "url": "https://signalpost.example/docs",
+          "url": "https://www.signalpost.example/docs/",
           "title": "Docs: Signalpost",
           "content": "Quickstart. Send an event: POST /v1/events with the endpoint id and a JSON body. Signalpost signs each payload with HMAC-SHA256. Replay: open the endpoint in the dashboard and pick a delivery to send again. SDKs: Node, Python."
         }
