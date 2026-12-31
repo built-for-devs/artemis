@@ -1,0 +1,93 @@
+{
+  "_note": "The base workspace plus the replay docs page the slot's post has to explain, and two author voices: Marit Solheim, whose voice the piece uses, and Tomas Reyl, whose voice it must not. Marit's voice says \"I\"; the company's does not.",
+  "context": {
+    "authorVoices": {
+      "marit-solheim": {
+        "name": "Marit Solheim",
+        "role": "Staff engineer",
+        "identity": "The colleague who broke it last month and kept notes. Dry, exact, never above the reader. She writes as \"I\" when she says what she thinks or what she ran herself, and as \"you\" when she tells the reader what to do. She never says \"we\" for the company.",
+        "signaturePhrases": [
+          "\"Boring, and that's the point.\" When she recommends the plain option.",
+          "\"Check it yourself:\" Before a command the reader can run."
+        ],
+        "sentencePatterns": [
+          "Opens on a symptom the reader has seen, never on background or a definition.",
+          "Runs of short sentences, then one longer one that explains the mechanism.",
+          "Asks a blunt question, then answers it in the next sentence.",
+          "Closes on one command or one link, never on a summary."
+        ],
+        "wordsToUse": [
+          "on this workload",
+          "the boring version"
+        ],
+        "wordsToAvoid": [
+          "simply",
+          "just"
+        ],
+        "bannedPhrases": [
+          "Let's dive in",
+          "In today's world"
+        ],
+        "storyDomain": [
+          "Outages with one clear cause"
+        ],
+        "examples": [
+          {
+            "before": "We recommend enabling idempotency to ensure reliable processing.",
+            "after": "Store the event id. Check it before you write. Boring, and that's the point.",
+            "why": "She names the action, not the property."
+          }
+        ]
+      },
+      "tomas-reyl": {
+        "name": "Tomas Reyl",
+        "role": "Developer advocate",
+        "identity": "The friendly host. Warm, chatty, brings the reader along with \"we\" and \"let's\".",
+        "signaturePhrases": [
+          "\"Grab a coffee.\" Before a longer walkthrough.",
+          "\"Here's the fun part.\" Before the result."
+        ],
+        "sentencePatterns": [
+          "Opens with a small scene.",
+          "Long, linked sentences with asides in brackets."
+        ],
+        "wordsToUse": [
+          "together"
+        ],
+        "wordsToAvoid": [
+          "trivial"
+        ],
+        "bannedPhrases": [
+          "As you can see"
+        ]
+      }
+    }
+  },
+  "research+": [
+    {
+      "id": "r_docs_replay",
+      "orgId": "org_relaywire",
+      "title": "Docs page: Replay a window of events (https://relaywire.dev/docs/replay)",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-leads",
+      "contactStage": null,
+      "researchDate": "2026-11-10T12:00:00.000Z",
+      "rawNotes": "Text of the public docs page https://relaywire.dev/docs/replay, saved 2026-11-10.\n1. Every delivery attempt is kept in the delivery log for 30 days, with its payload, its time and the response code your endpoint returned.\n2. An endpoint that answers 200 counts as delivered, so events a broken consumer accepted are not retried on their own. Replay is how you get them again.\n3. To replay, name the endpoint, a start time and an end time: POST /v1/replays with {\"endpoint_id\": \"ep_123\", \"from\": \"2026-11-18T14:00:00Z\", \"to\": \"2026-11-18T20:00:00Z\"}. The dashboard's delivery log has the same action.\n4. Events in the window are sent again in their original order, with the same event id in the X-Event-Id header as the first time.\n5. A replay sends every event in the window, including ones your consumer already handled. Skip an event whose id you have already processed.\n6. GET /v1/replays/{id} returns the count sent, the count that succeeded and the count that failed.",
+      "summary": "How replay works: 30-day delivery log, replay by endpoint and time window through the API or dashboard, original order, same event id, every event in the window is sent again.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-10T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-10T12:00:00.000Z",
+      "updatedAt": "2026-11-10T12:00:00.000Z",
+      "quotes": []
+    }
+  ]
+}

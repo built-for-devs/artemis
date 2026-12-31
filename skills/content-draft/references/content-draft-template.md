@@ -6,7 +6,7 @@ The skeleton every run of `content-draft` fills. Each section has four parts: **
 
 - **Purpose:** tells the approver in one glance what the piece is, for whom and from which slot.
 - **Length:** 20 to 40 words.
-- **Structure:** `# Content draft: <post title>`, then one line: audience slug, format, calendar slot or "off-calendar", date, owner, Quiver content link.
+- **Structure:** `# Content draft: <post title>`, then one line: audience slug, format, byline when there is one, calendar slot or "off-calendar", date, owner, Quiver content link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. Brief
@@ -20,6 +20,7 @@ The skeleton every run of `content-draft` fills. Each section has four parts: **
   | Reader | audience slug and the reader's question in their own words |
   | Thesis | one sentence a reader could disagree with |
   | Pillar | pillar name from the content strategy |
+  | Byline and voice | the author's name and author voice slug; or the name and "company voice" with the reason; or "none" |
   | Journey stage | one of the seven stages |
   | Next step | the single action and its link |
   | Target length | word range for the format |
@@ -32,7 +33,7 @@ The skeleton every run of `content-draft` fills. Each section has four parts: **
 - **Purpose:** the text a reader will read, ready to publish after approval.
 - **Length:** the range for the format in `references/method.md`.
 - **Structure:** a front-matter table (`title`, `slug`, `description` of 120 to 155 characters, `tags`, `audience`), then the body with headings in sentence case. Code blocks run as written. One link for the next step.
-- **Voice notes:** must follow `brandVoice` and use `wordsToUse`; must not contain any `wordsToAvoid` term, an unsourced figure, an em dash or a closing summary that repeats the post.
+- **Voice notes:** must follow the author voice named in the brief, or `brandVoice` when there is none (conventions section 4a), and use `wordsToUse`; must not contain any `wordsToAvoid` term, an unsourced figure, an em dash or a closing summary that repeats the post.
 
 ## 3. Evidence
 
@@ -44,7 +45,7 @@ The skeleton every run of `content-draft` fills. Each section has four parts: **
   |---|---|---|
 
 - **Voice notes:** one claim per row, in the order of the body, the Claim cell quoting the body's own sentence; every body sentence that is not a question or a fact-free instruction has a row, checklist steps, how-to steps and code comments included, the thesis included, and a conclusion's row names the ids it follows from; the source is an id or URL, never "internal".
-- **Sentence walk:** under the table, a numbered list of every body sentence with one label each: `row <n>`, `question`, or `instruction, no fact`. A sentence with none of the three was cut or turned into a question before saving. The walk stays in the artifact, never in the content record.
+- **Sentence walk:** under the table, a numbered list of every body sentence with one label each: `row <n>`, `question`, or `instruction, no fact`, plus `signature phrase` in a piece with an author voice. A sentence with none of these was cut or turned into a question before saving. The walk stays in the artifact, never in the content record.
 
 ## 4. Gaps
 

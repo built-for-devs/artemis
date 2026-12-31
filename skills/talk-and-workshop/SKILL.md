@@ -3,7 +3,7 @@ name: talk-and-workshop
 description: "When the person wants an abstract, outline and slide content for a conference talk, meetup talk or workshop, or answers to a call for proposals (CFP). Also use when they say 'write a CFP submission', 'abstract for the conference', 'outline a talk on', 'plan a workshop for', 'help me pitch a talk', or 'what should I speak about'. For choosing which events to speak at, see event-brief. For the live product walkthrough inside a talk, see demo-script."
 metadata:
   artemis-inputs: "audience, topic, format, event, length_minutes, speaker"
-  artemis-reads: "positioning, audience, messaging, voice, proof, learnings"
+  artemis-reads: "positioning, audience, messaging, voice, authorVoices, proof, learnings"
   artemis-pulls: "research, quotes, content, artifacts"
   artemis-writes: "artifact, task, decision"
   artemis-adapters: "none"
@@ -20,7 +20,7 @@ This skill drafts. It never submits a proposal. No adapter writes to a CFP form,
 
 ## Intake
 
-1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `coreProblem`, the audience entry, `messagingPillars`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `learnings` when present.
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `coreProblem`, the audience entry, `messagingPillars`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `authorVoices` (the list; read the one a piece needs with `get_author_voice`), `customerLanguage`, `proofPoints`, `learnings` when present. The abstract, the speaker notes and the close are the speaker's: write them in that person's author voice (conventions section 4a).
 2. **Lists.**
    - `list_research_entries(limit: 100)` and `list_quotes`, with no audience filter: evidence on the topic often sits under another audience. Read the rows on the topic for evidence, and the audience's own rows for the problems they name.
    - `list_content` for posts, docs and reports on the topic: material the speaker can build on and cite.

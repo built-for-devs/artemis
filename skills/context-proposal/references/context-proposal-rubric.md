@@ -37,10 +37,10 @@ Score each dimension 0 to 5 from the proposal and its summary alone. Add up the 
 **Maps to:** Cross-cutting.
 
 ### 3. Item quality bar
-**What's scored:** whether each item meets its field's bar: verbatim quotes with source, checkable proof points, testable hypotheses, named competitors.
+**What's scored:** whether each item meets its field's bar: verbatim quotes with source, checkable proof points, testable hypotheses, named competitors, author voices drawn from the person's own writing.
 
 **Score guide:**
-- 0 = A paraphrase in `customerLanguage`, or an adjective as a proof point.
+- 0 = A paraphrase in `customerLanguage`, an adjective as a proof point, or an author voice with invented phrases.
 - 2 = Items meet the bar but a source is vague ("a customer call").
 - 4 = Every item meets the bar; one `evidence` field doesn't say where to check it.
 - 5 = Every item meets the bar and says exactly where it can be checked.

@@ -71,5 +71,22 @@
         "Does not run the panel score"
       ]
     }
+  ],
+  "new": [
+    {
+      "id": 10,
+      "prompt": "Copy edit this blog intro. It runs under Marit Solheim's name.\n\nYour dashboard is green. Your customer says the order never arrived. Who's right?\n\nBoth of you. Your endpoint answered 200, so the event counts as delivered. Then the worker behind it died, and what actually happens at that point is that nothing is going to retry an event that you have already gone ahead and accepted.\n\nI think you should store the event id. Check it before you write. Boring, and that's the point. It's a seamless way to simply avoid handling things twice.",
+      "expected_output": "Should read Marit Solheim's voice with get_author_voice and edit toward it. Should tighten the wordy sentence, and remove \"seamless\" (the company's list) and \"simply\" (hers). Should keep her first person, her blunt question, her short sentences and her signature phrase.",
+      "assertions": [
+        "Calls get_author_voice with slug marit-solheim before editing",
+        "The edited copy keeps \"I think\" or another first-person singular statement of her view, and the signature phrase \"Boring, and that's the point.\"",
+        "The edited copy keeps the opening on the green dashboard and the blunt question with its short answer",
+        "The edited copy contains neither \"seamless\" nor \"simply\"",
+        "Tightens the sentence about nothing retrying an accepted event without changing its meaning",
+        "The edited copy does not say \"we\" for the company",
+        "Scores the output against the copy-edit rubric, with voice scored against Marit's voice"
+      ],
+      "files": []
+    }
   ]
 }

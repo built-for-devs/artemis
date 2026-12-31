@@ -12,8 +12,8 @@ What the skill shows before submitting, and what a reviewer sees in the session.
 ## 1. Change
 
 - **Purpose:** the person sees the current and proposed text side by side.
-- **Length:** 20 to 250 words.
-- **Structure:** a table:
+- **Length:** 20 to 250 words; up to 900 for an author voice, which is shown whole.
+- **Structure:** a table (one row per field for an author voice, then its **Not placed** list when a profile was imported):
 
   | | Text |
   |---|---|

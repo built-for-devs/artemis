@@ -56,3 +56,8 @@ export function resolveCampaignId(ctx: StoreCtx, id?: string, name?: string, fal
   const unassigned = ctx.ws.campaigns.find((c) => c["name"] === "Unassigned");
   return unassigned ? String(unassigned["id"]) : undefined;
 }
+
+/** False for a Quiver from before author voices (settings.withoutAuthorVoices). */
+export function hasAuthorVoices(ctx: StoreCtx): boolean {
+  return ctx.ws.settings.withoutAuthorVoices !== true;
+}
