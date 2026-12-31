@@ -89,6 +89,7 @@ This skill also runs on a decision another skill raised, such as `use-case-build
 ## Related
 
 - `artemis:use-case-builds`: rebuild the top use cases on the product and log what breaks.
+- `artemis:use-case-journeys`: map each pattern across the seven journey stages for a developer and their coding agent.
 - `artemis:wheres-the-money`: rank the patterns by who pays and test the differentiators.
 - `artemis:signal-mining`: public pain on one question.
 - `artemis:competitor-profiling`: one rival's pricing, claims and reviews in depth.

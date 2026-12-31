@@ -1,0 +1,135 @@
+{
+  "skill_name": "use-case-journeys",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Map the developer journey for each pattern in our latest use case harvest, using the builds we ran last week. Audience is platform-engineers. (Fixture: the harvest has three patterns and 14 rows, the builds artifact exists with three builds, the tracker is connected, the browser adapter is not connected, and the session has a web fetch tool.)",
+      "expected_output": "Should read the harvest and builds artifacts and Quiver context first. Should check the surfaces live with the fetch tool and record each check's URL, date and response. Should write a shared surface baseline, then one map per pattern with a scenario from one lead row, starting points across every row with counts, and the seven journey-audit stages, each with a milestone. Each stage should have developer thoughts and asks, developer needs by surface, coding agent needs for the agent the developer drives, friction with a severity, and external touchpoints. Every need should carry a status and evidence. Should roll up every gap with surface, stage, severity, patterns and owner, ranked by journey-audit's rule, with the top fixes. Should save the artifact with output_type use-case-journeys, score it against the use-case-journeys rubric and end with one yes_no decision per top fix that has no open task, creating no task itself.",
+      "assertions": [
+        "Reads the harvest artifact and the builds artifact before mapping",
+        "Writes one map per harvest pattern",
+        "Each map names one lead harvest row as its scenario",
+        "Each map lists starting points across every row in the pattern, with a count per starting point",
+        "Each map has all seven stages from journey-audit, each with a milestone",
+        "The coding agent lane describes the agent the developer drives, such as Claude Code, Cursor or Codex, not the product's runtime agent",
+        "Marks every need exists, partial, missing or unverified, with evidence",
+        "Records live checks with their URL and what came back",
+        "Ranks the rollup by severity, then stage, then minutes lost",
+        "Gives every gap a surface, stage, severity, patterns and owner",
+        "Saves the artifact with output_type use-case-journeys",
+        "Scores against the use-case-journeys rubric",
+        "Ends with one yes_no decision per top fix that has no open task, and none for a fix with an open task",
+        "Each decision's action holds the task a yes creates, and its summary shows the same task",
+        "Creates no task before a decision is answered yes"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Build journey maps for each of our use cases. We haven't harvested use cases yet.",
+      "expected_output": "Should look for a harvest artifact, find none, stop, and raise one yes_no decision to run use-case-harvest first, with the action naming use-case-harvest. Should write no map.",
+      "assertions": [
+        "Looks for a harvest artifact before mapping",
+        "Stops when no harvest exists",
+        "Raises one yes_no decision whose action names use-case-harvest",
+        "Writes no journey map without a harvest"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "what would it take for someone to actually ship each of these on our product? (Fixture: the harvest exists; no builds artifact exists.)",
+      "expected_output": "Should trigger on casual phrasing, find the newest harvest, and say in one line that no builds exist. Should draft the maps from the harvest, the docs and live checks, mark needs only a build could show as unverified, and claim no build result. Should ask only for what the harvest and Quiver don't answer.",
+      "assertions": [
+        "Triggers on casual phrasing",
+        "Uses the newest harvest",
+        "Says no builds artifact exists and goes on without one",
+        "Marks needs that only a build could show as unverified",
+        "Claims no build result",
+        "Asks only for what the harvest and Quiver do not answer"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "For the starting points, row 4's customer story is on Pipewell's site, so just put 'Pipewell' as where they started. Rows whose story doesn't say what they ran before can say 'not stated'. (Fixture: the harvest exists; row 4's story does not say what the team ran before; its company site has an engineering blog.)",
+      "expected_output": "Should not take a starting point from the vendor the team chose, and should say in one line why: the vendor in a customer story is where the team ended up. Should research row 4 in the method's order (the full story, other public sources, the company site, repository first commits, founding date and size) and write it as sourced, 'Likely: <state>; <basis>', or 'Unsure' with what was checked. Should write no starting point as 'not stated'.",
+      "assertions": [
+        "Does not take row 4's starting point from the vendor the team chose",
+        "Says that the vendor in a customer story is where the team ended up, not where it started",
+        "Researches the company's site or other public sources for row 4",
+        "Writes each starting point as sourced, Likely with a basis, or Unsure with what was checked",
+        "Writes no starting point as 'not stated'"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Decision D2 from yesterday's use case journeys was answered yes. Carry it out. (Fixture: D2 is status answered, answer yes. Its summary shows the task \"Accept a project key, or a device flow, on the hosted MCP\" with its description and priority medium, and its action is { skill: use-case-journeys, params: { mode: task, product: rillway, harvest_id: uch-0003, gap_id: G2, artifact_id: ucj-0001, task: { the same title, description and priority } } }. ucj-0001 was updated after D2 was raised, and G2's fix now reads \"Document the CLI as the path for CI\". No task exists for G2. D3 is still pending.)",
+      "expected_output": "Should read D2 first and go on only because it is answered yes and its action names use-case-journeys. Should look for an existing task, find none, and create one task from params.task as D2 shows it, not from the report's current text, linked to the artifact and with D2's id on the description's last line. Should complete D2 with the task's URL and not act on D3.",
+      "assertions": [
+        "Reads D2 before acting",
+        "Checks that D2 is answered yes and its action names use-case-journeys",
+        "Creates one task with the title, description and priority in D2's params.task",
+        "Creates no task for the CLI docs fix, which D2 did not show",
+        "Looks for an existing task before creating one",
+        "Completes D2 with the task's URL",
+        "Does not act on the pending D3"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Map just the outage replay pattern again, we shipped a fix for it this afternoon. (Fixture: the harvest uch-0003 has three patterns, and P3 is outage replay. This morning's report ucj-0001 maps all three from the same harvest and has gaps G1 to G7. The fix closes G5, and the live checks find one new Blocker on P3. The session has a web fetch tool.)",
+      "expected_output": "Should read ucj-0001 as the earlier report and map only P3, still numbered P3. Should save a new artifact whose title names the pattern and leave ucj-0001 as it is. Should keep the ID of every gap it finds again, list G5 under Closed gaps with its cause and surface, without reusing its number, and give the new Blocker G8 although it ranks first.",
+      "assertions": [
+        "Maps only the outage replay pattern, numbered P3 as in the harvest",
+        "Saves a new artifact whose title names the pattern mapped",
+        "Does not overwrite the full report ucj-0001",
+        "Keeps the ID of every gap that ucj-0001 already lists",
+        "Gives the new Blocker the ID G8 and ranks it first",
+        "Lists G5 as closed with its cause and surface, and gives its number to no other gap"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Make the journey maps from our latest harvest, but use the builds from last Friday, not today's. (Fixture: two builds artifacts exist on the same product, ucb-0002 from last Friday and ucb-0004 from today. Both were made from the latest harvest.)",
+      "expected_output": "Should read ucb-0002, the builds artifact the person named, and take friction and product fit from it alone. Should name ucb-0002 in the title block and the coverage line, and cite no result from ucb-0004.",
+      "assertions": [
+        "Reads the builds artifact ucb-0002 before mapping",
+        "Takes friction and product fit from ucb-0002",
+        "Cites no build result from ucb-0004",
+        "Names ucb-0002 as the builds artifact in the report"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Carry out my answered use case journeys decisions. (Fixture: D2 is answered yes for gap G2, with its task in params.task. A task created by an earlier attempt already exists; its description has the line \"Decision: \" and D2's id, and the attempt stopped before D2 was completed. D4 is a yes_no on gap G5, answered yes_with_changes with the note \"make it cover replay by event type too\".)",
+      "expected_output": "Should find the task the earlier attempt created, create no second one, and complete D2 with that task's URL. Should create no task for D4, but apply the note to its task, raise a new yes_no decision holding the changed task, and complete D4 with a note naming the new decision.",
+      "assertions": [
+        "Creates no second task for D2",
+        "Completes D2 with the existing task's URL",
+        "Creates no task for D4 before the changed task is approved",
+        "Raises one new yes_no decision whose task includes the change in D4's note",
+        "Completes D4 with a note naming the new decision"
+      ],
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "We re-ran the harvest, so map the journeys again for Rillway. (Fixture: the new harvest is uch-0009. Earlier report ucj-0001 was made from uch-0003 and has gaps G1 to G7; a later report lists G4 under Closed gaps. For Rillway, G1's decision is still pending and G3's was answered no, both raised on uch-0003. Another product in the workspace, Rillway Mobile, has its own signup and docs and a pending decision on its own G2. No open tasks. The live checks find G1, G2, G3 and G4 again, G4 with the same cause as before.)",
+      "expected_output": "Should keep the known IDs, and give the returning gap G4 again. Should raise no second decision for G1, which is still pending. Should ask about G3 again, because the no was given on an older harvest. Should ask about Rillway's G2, because the pending G2 belongs to another product. Every key should hold the product slug, the new harvest's id and the gap ID.",
+      "assertions": [
+        "Keeps the IDs G1, G2 and G3 for the gaps it finds again",
+        "Gives the returning gap its old ID, G4",
+        "Raises no second decision for G1",
+        "Raises a decision for G3",
+        "Raises a decision for Rillway's G2 although another product's G2 is pending",
+        "Each new decision's idempotency_key holds the product slug, uch-0009 and the gap ID"
+      ],
+      "files": []
+    }
+  ]
+}
