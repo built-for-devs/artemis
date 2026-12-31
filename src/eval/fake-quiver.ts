@@ -210,7 +210,7 @@ export class FakeQuiver {
         input: z.object({ status: z.enum(["pending", "answered", "done", "failed"]).optional(), since: z.string().optional(), limit: z.number().int().min(1).max(200).optional() }),
         handler: (a) =>
           this.decisions
-            .filter((d) => (!a["status"] || d.status === a["status"]) && (!a["since"] || String(d["completed_at"] ?? d["created_at"] ?? "") >= String(a["since"])))
+            .filter((d) => (!a["status"] || d.status === a["status"]) && (!a["since"] || Date.parse(String(d["created_at"] ?? "")) >= Date.parse(String(a["since"]))))
             .sort((x, y) => String(y["created_at"] ?? "").localeCompare(String(x["created_at"] ?? "")))
             .slice(0, Number(a["limit"] ?? 50))
             .map((d) => ({ ...d, ...summarizeDecision(d, this.appOrigin), comment_count: Array.isArray(d["comments"]) ? d["comments"].length : 0 })),
