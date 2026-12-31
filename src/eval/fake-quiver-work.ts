@@ -44,6 +44,8 @@ function contentTools(ctx: StoreCtx): Record<string, ToolSpec> {
   const ref = { content_id: opt(), slug: opt() };
   const fields = { excerpt: opt(), meta_title: opt(), meta_description: opt(), target_keyword: opt(), secondary_keywords: z.array(z.string()).optional(), tags: z.array(z.string()).optional(), author: opt(), ...(withVoices ? { author_voice: opt() } : {}), canonical_url: opt(), og_title: opt(), og_description: opt(), og_image_url: opt(), campaign_id: opt(), campaign_name: opt() };
   const colOf: Record<string, string> = { title: "title", body: "body", content_type: "contentType", excerpt: "excerpt", meta_title: "metaTitle", meta_description: "metaDescription", target_keyword: "targetKeyword", secondary_keywords: "secondaryKeywords", tags: "tags", author: "author", ...(withVoices ? { author_voice: "authorVoice" } : {}), canonical_url: "canonicalUrl", og_title: "ogTitle", og_description: "ogDescription", og_image_url: "ogImageUrl" };
+  /** Quiver stores a blank author_voice as null. */
+  const stored = (a: Row, k: string) => (k === "author_voice" ? a[k] || null : a[k]);
   const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
   return {
     list_content: {
@@ -72,7 +74,7 @@ function contentTools(ctx: StoreCtx): Record<string, ToolSpec> {
         if (!CONTENT_TYPES.includes(type)) fail(`Invalid content_type '${type}'. Valid values: ${CONTENT_TYPES.join(", ")}`);
         const now = ctx.now().toISOString();
         const row: Row = { id: ctx.id("cnt"), slug: a["slug"] ?? slugify(String(a["title"])), status: "draft", contentType: type, publishedAt: null, campaignId: resolveCampaignId(ctx, a["campaign_id"], a["campaign_name"]) ?? null, contextVersionId: ctx.ws.context["id"] ?? null, createdBy: "mcp", createdAt: now, updatedAt: now, distributions: [], metricSnapshots: [] };
-        for (const [k, col] of Object.entries(colOf)) if (a[k] !== undefined && k !== "content_type") row[col] = a[k];
+        for (const [k, col] of Object.entries(colOf)) if (a[k] !== undefined && k !== "content_type") row[col] = stored(a, k);
         ctx.ws.content.push(row);
         const { distributions: _d, metricSnapshots: _m, ...piece } = row;
         return { ...piece, public_api_url: `/api/public/content/${String(row["slug"])}` };
@@ -85,7 +87,7 @@ function contentTools(ctx: StoreCtx): Record<string, ToolSpec> {
         ctx.write("update_content", a);
         if (a["content_type"] !== undefined && !CONTENT_TYPES.includes(String(a["content_type"]))) fail(`Invalid content_type '${String(a["content_type"])}'. Valid values: ${CONTENT_TYPES.join(", ")}`);
         const p = resolve(a["content_id"], a["slug"]);
-        for (const [k, col] of Object.entries(colOf)) if (a[k] !== undefined) p[col] = a[k];
+        for (const [k, col] of Object.entries(colOf)) if (a[k] !== undefined) p[col] = stored(a, k);
         if (a["new_slug"]) p["slug"] = a["new_slug"];
         if (a["published_at"]) p["publishedAt"] = a["published_at"];
         p["updatedAt"] = ctx.now().toISOString();

@@ -39,6 +39,7 @@ describe("the agent proposes context but never applies it", () => {
     expect(FORBIDDEN_TOOLS).not.toContain("propose_context_update");
     expect(quiverToolsForScopes(["quiver.propose"])).toEqual(["propose_context_update"]);
     expect(quiverToolsForScopes(["quiver.read"])).not.toContain("propose_context_update");
+    expect(quiverToolsForScopes(["quiver.read"])).toContain("get_author_voice");
     const { client } = await fakeQuiver();
     expect((await client.listTools()).map((t) => t.name)).toContain("propose_context_update");
     const skill = await loadSkill("demo-post", PLUGIN);

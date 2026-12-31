@@ -31,7 +31,7 @@ When someone else asks for the voice, say in the summary whether the person it d
 | `slug` | the name in lowercase with hyphens: `marit-solheim` |
 | `name` | the name exactly as it appears in a byline, because skills match a piece's `author` to it |
 | `role` | optional, one line |
-| `identity` | one or two paragraphs (Quiver takes at most 2,000 characters in one value): stance, energy, who they are to the reader, when they say "I" |
+| `identity` | one or two paragraphs: stance, energy, who they are to the reader, when they say "I" |
 | `signaturePhrases` | up to eight, each quoted, each with when to use it; only those step 4 keeps, even when that is one or two |
 | `sentencePatterns` | rhythm, structure, opening and closing moves, one per item |
 | `wordsToUse`, `wordsToAvoid` | the author's own; not a copy of the company's lists |
@@ -54,7 +54,7 @@ Every list is an array of strings, except `examples`. A required list with nothi
 | Story domain | `storyDomain` |
 | Before and after (a table: Before, After, Why) | `examples` |
 
-Real profiles hold more than this. A paragraph, table or subheading inside a known section goes into that section's field: as Markdown in `identity`, as one item each in a list. Anything under another heading, and anything too long for its field, goes in a **Not placed** list in the summary with its heading and its text, and the person decides. Never drop a line silently, and never reword the person's own rules to make them fit.
+Real profiles hold more than this. A paragraph, table or subheading inside a known section goes into that section's field: as Markdown in `identity`, as one item each in a list. Anything under another heading, and anything Quiver refuses as too long, goes in a **Not placed** list in the summary with its heading and its text, and the person decides. Never drop a line silently, and never reword the person's own rules to make them fit.
 
 ## The proposal
 

@@ -2,7 +2,9 @@
 // get_author_voice, author_voice on content, and an older Quiver that has none of it.
 import { describe, expect, it } from "vitest";
 import { FakeQuiver, loadFixtureWorkspace, mergeOverlay } from "../src/eval/fake-quiver.ts";
-import { FIXTURE_WORKSPACE } from "./helpers.ts";
+import { buildRegistry, type RegistryOptions } from "../src/runner/tools.ts";
+import { loadSkill } from "../src/skills/loader.ts";
+import { FIXTURE_WORKSPACE, PLUGIN } from "./helpers.ts";
 
 type Row = Record<string, unknown>;
 
@@ -30,7 +32,18 @@ async function call(f: FakeQuiver, tool: string, args: Row = {}) {
 
 const schemaOf = (f: FakeQuiver, tool: string): Row => f.listTools().find((t) => t.name === tool)!.inputSchema["properties"] as Row;
 
+/** The tool names an eval run on the model gateway offers the model. */
+async function gatewayTools(f: FakeQuiver): Promise<string[]> {
+  const quiver = { listTools: async () => f.listTools(), call: async () => ({ text: "", isError: false }) } as unknown as RegistryOptions["quiver"];
+  return (await buildRegistry({ quiver, scopes: ["quiver.read"], skill: await loadSkill("demo-post", PLUGIN), plugin: PLUGIN })).names();
+}
+
 describe("author voices in the fake Quiver", () => {
+  it("offers get_author_voice to a gateway eval run, and not on an older Quiver", async () => {
+    expect(await gatewayTools(fake({}))).toContain("get_author_voice");
+    expect(await gatewayTools(fake({}, { withoutAuthorVoices: true }))).not.toContain("get_author_voice");
+  });
+
   const voices = { "marit-solheim": MARIT, "tomas-reyl": TOMAS };
   const short = [{ slug: "marit-solheim", name: "Marit Solheim", role: "Staff engineer" }, { slug: "tomas-reyl", name: "Tomas Reyl", role: null }];
 
@@ -73,6 +86,10 @@ describe("author voices in the fake Quiver", () => {
     expect(saved).toMatchObject({ author: "Marit Solheim", authorVoice: "marit-solheim" });
     await call(f, "update_content", { content_id: saved.id, author: "Tomas Reyl", author_voice: "tomas-reyl" });
     expect((await call(f, "get_content", { content_id: saved.id })).json()).toMatchObject({ author: "Tomas Reyl", authorVoice: "tomas-reyl" });
+    const cleared = await call(f, "update_content", { content_id: saved.id, author: "Ida Berg", author_voice: "" });
+    expect(cleared.json().authorVoice).toBeNull();
+    expect((await call(f, "save_content", { title: "No voice", body: "x", author_voice: "" })).json().authorVoice).toBeNull();
+    expect((await call(f, "get_content", { content_id: saved.id })).json()).toMatchObject({ author: "Ida Berg", authorVoice: null });
     expect((await call(f, "get_content", { content_id: "cnt_1" })).json().authorVoice).toBeNull();
   });
 

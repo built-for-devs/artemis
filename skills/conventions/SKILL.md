@@ -76,11 +76,12 @@ An author voice says how one named person writes: `identity`, `signaturePhrases`
 **Which voice.** The first rule that fits:
 
 1. The author voice the person names, by slug or name. A first name is enough when only one voice has it.
-2. The content piece's `authorVoice`. When Quiver has no voice with that slug, say so and go to rule 3.
-3. The voice whose `name` matches the piece's `author`, or the byline the person gave, ignoring case.
-4. Several could apply and it isn't clear which: ask. In an unattended run, use no author voice and state that assumption.
-5. A byline with no voice: use `brandVoice`, say so in one line, and offer to draft one from that person's own writing with `artemis:context-proposal`. Never borrow another author's voice.
-6. No byline: `brandVoice` only, with nothing to say about author voices.
+2. The voice whose `name` matches the byline the person gives in the request, ignoring case. When none matches, go to rule 6: the piece's saved voice belongs to the old byline.
+3. The content piece's `authorVoice`. When Quiver has no voice with that slug, say so and go to rule 4.
+4. The voice whose `name` matches the piece's `author`, ignoring case.
+5. Several could apply and it isn't clear which: ask. In an unattended run, use no author voice and state that assumption.
+6. A byline with no voice: use `brandVoice`, say so in one line, and offer to draft one from that person's own writing with `artemis:context-proposal`. Never borrow another author's voice.
+7. No byline: `brandVoice` only, with nothing to say about author voices.
 
 **How to read it.** `get_context` returns only the list. Read the chosen voice in full with `get_author_voice(slug)` before writing, scoring or editing a line. A voice comes only from Quiver, never from memory, a file, a skill's example or a guess at how the person sounds.
 
@@ -90,9 +91,9 @@ An author voice says how one named person writes: `identity`, `signaturePhrases`
 
 **A voice is not a source.** It says how the person writes, not what happened to them. A first-person experience or result needs the person's own words, a research entry or another source, like any claim. A first-person opinion needs the person's own words, or has to follow from points the piece already sources. Nothing in `signaturePhrases`, `storyDomain` or `examples` proves one.
 
-**Reviewing, editing and scoring.** Never turn an author's way of writing back into the company voice. Where a rubric scores voice against `brandVoice`, score a piece that has an author voice against that voice plus the company rules that win, including with a rubric the workspace saved before author voices existed.
+**Reviewing, editing and scoring.** Never turn an author's way of writing back into the company voice. Where a rubric scores voice against `brandVoice`, score a piece that has an author voice against that voice plus the company rules that win, including with a rubric the workspace saved before author voices existed. One of the author's `bannedPhrases` in a piece with an author voice is a sure-no, whether or not the rubric lists it.
 
-**Saving.** On `save_content` and `update_content`, `author` is the person's display name and `author_voice` is the slug. Send `author_voice` only when a voice was used.
+**Saving.** On `save_content` and `update_content`, `author` is the person's display name and `author_voice` is the slug. Send `author_voice` only when a voice was used, with one exception: when `update_content` changes the byline to a person with no voice, or removes it, and the record has an `authorVoice`, send `author_voice: ""` to clear it.
 
 ## 5. Rubric before output
 

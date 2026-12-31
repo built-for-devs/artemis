@@ -37,4 +37,4 @@ For a piece with an author voice, compare against that voice first, in this orde
 | between `low` and `high` | Revise and rereview |
 | below `low` | Return to content-draft |
 
-A sure-no hit sets the verdict to Return to content-draft even when the total is high.
+A sure-no hit sets the verdict to Return to content-draft even when the total is high. One of the author's `bannedPhrases` in a piece with an author voice is a sure-no, also with a workspace rubric that doesn't list it.

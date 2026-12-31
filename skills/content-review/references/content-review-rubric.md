@@ -19,7 +19,7 @@ Score each dimension 0 to 5 from the piece alone. Add up the total. For routing,
 
 **Score guide:**
 - 0 = a register the voice rules out, or another author's voice
-- 2 = voice drifts between sections, or a bylined piece reads as the company
+- 2 = voice drifts between sections, or a piece with an author voice reads as the company
 - 4 = consistent; a few phrases a reader would call generic
 - 5 = indistinguishable from the workspace's best published piece, or, with an author voice, someone who knows the author would believe they wrote it
 
@@ -95,7 +95,7 @@ Any one of these present means the output is good enough to move on whatever the
 
 Any one of these present means the output is an automatic low:
 
-- Uses a word from `wordsToAvoid`.
+- Uses a word from `wordsToAvoid`, or one of the author's `bannedPhrases` when the piece has an author voice.
 - States a figure, customer or quote not in context, research or a cited source.
 - Contradicts `positioningStatement` or a `proofPoints` entry.
 - Describes product behaviour with no documentation or proof point behind it.

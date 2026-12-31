@@ -106,7 +106,7 @@ Any one of these present means the output is good enough to move on whatever the
 
 Any one of these present means the output is an automatic low:
 
-- Uses a word from `wordsToAvoid`.
+- Uses a word from `wordsToAvoid`, or one of the author's `bannedPhrases` when the copy has an author voice.
 - States a figure, customer or quote not in context, research or a cited source.
 - Rewrites lines the author asked to leave alone.
 - Turns bylined copy with an author voice into the company voice.
