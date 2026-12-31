@@ -29,7 +29,7 @@ Run the Artemis skill competitor-watch on my Quiver workspace.
 
 ## What a run does
 
-Scores each change against positioning, saves the brief when something clears the threshold, and raises a decision only when a change needs a response, or when a competitor's pages can only be read by a paid scan or browser session. It asks about each competitor once and waits for the answer.
+Scores each change against positioning, saves the brief when something clears the threshold, and raises a decision only when a change needs a response, or when a competitor's pages can only be read by a paid scan or browser session. It asks about each competitor at most once per waiting period (30 days after a no, 7 after a paid read or a failure), and never while a question is waiting for an answer.
 
 ## Before you rely on it
 

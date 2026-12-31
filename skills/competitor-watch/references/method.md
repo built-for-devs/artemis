@@ -71,9 +71,9 @@ For a competitor that needs a read and has a page no free reader could read (SKI
 2. **Browserbase**, or another hosted browser, when it is connected.
 3. Neither: no question.
 
-**When it is due.** Both have to be true:
+**When it is due.** Only in a session that can read earlier decisions of every status. With no `list_decisions`, or only a list of pending ones, raise no scan or read question: the reason in coverage and the run summary is `not asked: this session can't read earlier questions`. Free reads go ahead as usual. Otherwise both have to be true:
 
-- `lastScanAt` and the newest saved read are both older than the interval, or missing. The interval is 7 days, or 30 when Quiver's cadence is `monthly`. Quiver doesn't scan a competitor before its cadence says so, whatever the answer. When this isn't true, the reason in coverage is `last scan <date>` or `last read <date>`, whichever is newer.
+- `lastScanAt` and the newest `read` date in the saved baseline are both older than the interval, or missing. The interval is 7 days, or 30 when Quiver's cadence is `monthly`. Quiver doesn't scan a competitor before its cadence says so, whatever the answer. When this isn't true, the reason in coverage is `last scan <date>` or `last saved read <date>`, whichever is newer. A block keeps its date when the page is read again and matches, so a later paid read shows only in the `done` row below.
 - The newest earlier question about this competitor (`action.skill` is `competitor-watch`, `params.step` is `scan` or `read`) allows it:
 
 | Newest earlier question | Ask? | Reason in coverage |
@@ -116,7 +116,7 @@ Each page that counts as read, against its newest record. A scan's date for a pa
 | On the page, not in the record, nothing else | A | unknown | `may be new, can't date it`. Held back. |
 | Differs only because one read was plain and the other rendered | none | none | Not a change. |
 | The page has no record | none | none | Nothing to compare with. Only an entry dated inside the window is a change. Add the page to the saved baseline. |
-| The page wasn't read | none | none | Not covered. Name the page and the reason in coverage. |
+| The page wasn't read (SKILL.md, method step 3; a redirect to the same page is a read) | none | none | Not covered. Name the page and the reason in coverage. |
 
 ## Baselines
 

@@ -70,7 +70,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 **Maps to:** Adoption.
 
 ### 6. Dedupe and coverage honesty
-**What's scored:** whether nothing already reported is repeated, and whether the coverage table states stale scans, scan and read questions with their state (asked, waiting, declined, failed), why a scan could not run, which pages were read in the session (plain or rendered) and what they were compared with, which surfaces were not read, and any baseline still pending. A page that failed to load is named with its reason, not reported as changed.
+**What's scored:** whether nothing already reported is repeated, and whether the coverage table states stale scans, scan and read questions with their state (asked, waiting, declined, failed, not asked), why a scan could not run, which pages were read in the session (plain or rendered) and what they were compared with, which surfaces were not read, and any baseline still pending. A page that failed to load, or that redirected to the homepage, a login page or an unrelated page, is named with its reason, not reported as changed.
 
 **Score guide:**
 - 0 = repeats earlier briefs, or claims full coverage without scan dates
