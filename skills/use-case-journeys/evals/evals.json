@@ -90,6 +90,18 @@
         "Reports G6 as closed and gives its number to no other gap"
       ],
       "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Make the journey maps from our latest harvest, but use the builds from last Friday, not today's. (Fixture: two builds artifacts exist on the same product, ucb-0002 from last Friday and ucb-0004 from today. Both were made from the latest harvest.)",
+      "expected_output": "Should read ucb-0002, the builds artifact the person named, and take friction and product fit from it alone. Should name ucb-0002 in the title block and the coverage line, and cite no result from ucb-0004.",
+      "assertions": [
+        "Reads the builds artifact ucb-0002 before mapping",
+        "Takes friction and product fit from ucb-0002",
+        "Cites no build result from ucb-0004",
+        "Names ucb-0002 as the builds artifact in the report"
+      ],
+      "files": []
     }
   ]
 }
