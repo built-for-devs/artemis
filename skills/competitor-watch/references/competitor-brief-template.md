@@ -30,18 +30,18 @@ The skeleton every run of `competitor-watch` fills. Each section has four parts:
 
 ## New baselines (only when a competitor has no baseline)
 
-- **Purpose:** gives a competitor Quiver has never scanned a starting point, so the next run can report changes against it. Sits between "2. Changes" and "3. Reading against our positioning".
+- **Purpose:** gives a competitor with no Quiver scan and no saved baseline a starting point, so the next run can report changes against it. Sits between "2. Changes" and "3. Reading against our positioning".
 - **Length:** 120 to 300 words per baseline.
 - **Structure:** one block per new competitor, headed `### <competitor name>`, with these lines in order:
   - **What it says it is** (its own words, quoted, with the page URL).
   - **How it works.**
   - **What it measures** (what it charges for or reports on).
   - **Proof** (customers and figures it names, quoted).
-  - **What it doesn't say.**
+  - **What it doesn't say** (on the pages that were read).
   - **Against our context** (the named pillar, differentiator, objection or learning it touches, and how).
   - **Watch next time.**
   - **Read** (each URL, plain or rendered, and the date read).
-- **Voice notes:** a baseline is not a change: it has no score and no response, and it never appears in the Changes table; quote, don't paraphrase, what the competitor says; leave the section out when no competitor is new.
+- **Voice notes:** a baseline is not a change: it has no score and no response, and it never appears in the Changes table; quote, don't paraphrase, what the competitor says; leave the section out when no competitor is new, or when no page of a new one was read.
 
 ## 3. Reading against our positioning
 
@@ -84,10 +84,10 @@ The skeleton every run of `competitor-watch` fills. Each section has four parts:
   | Competitor | Window | Newest scan | Scan decision | Pages read in session | Not covered |
   |---|---|---|---|---|---|
 
-  `Window` is `baseline` for a new competitor. `Scan decision` is `none needed`, `pending`, or `can't scan: <reason>` (no AI model connected, scanning off). `Pages read in session` names the reader (browser or fetch), plain or rendered, and the scan date the pages were compared with, or `no`.
+  `Window` is `baseline` for a new competitor, or `baseline pending` when none of its pages was read. `Scan decision` is `none needed`, `pending`, or `can't scan: <reason>` (no AI model connected, scanning off). `Pages read in session` names the reader and the read (`fetch, plain` or `browser, rendered`) and what the pages were compared with (the scan or the saved baseline, with its date), or `no`. `Not covered` names each page that was not read and why (`no fetch tool or browser adapter`, `waiting on a read decision`), and says `plain read not made: no fetch tool` when only the browser read the pages.
 
   Then one line naming what Treg or another tool would add, when relevant.
-- **Voice notes:** must say which scans were stale, which scan decisions are pending and why a scan could not run; must say which pages were read in the session and which could not be read; must not claim coverage of a surface that was not read.
+- **Voice notes:** must say which scans were stale, which scan and read decisions are pending and why a scan could not run; must say which pages were read in the session and which could not be read; must not claim coverage of a surface that was not read.
 
 ## Open decisions
 

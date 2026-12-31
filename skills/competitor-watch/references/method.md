@@ -67,28 +67,48 @@ Used when a competitor is new, the workspace can't scan, or the scan is stale an
 
 | Step | What to do |
 |---|---|
-| Pick the reader | The `browser` adapter when connected, else the session's fetch tool. Neither: say so in coverage and stop reading. |
-| Plain read | An HTTP GET with no JavaScript, stripped to text. This is what most AI crawlers see. |
-| Rendered read | Only when the plain read has no main content. Name the page in coverage. |
-| Compare | Each page against its surface's `profile[].extract` from the last Quiver scan. |
+| Plain read | An HTTP GET with no JavaScript, made with the session's fetch tool and stripped to text. This is what most AI crawlers see. The `browser` adapter can't make it: both of its tools run the page's JavaScript first. |
+| Rendered read | The `browser` adapter, only when the plain read has no main content or the session has no fetch tool. Name the page in coverage as rendered. |
+| Approval | Plain reads and local Playwright reads: none. Browserbase or another hosted browser: a `yes_no` decision first, because each `open` starts a paid session on the workspace's account. |
+| No reader | Say so in coverage and stop reading. A new competitor's baseline stays pending. |
+| Compare | Each page against its newest record: the surface's `profile[].extract` from the last Quiver scan, or the page's entry in the saved baseline, whichever is newer. |
 
 How to treat what the comparison finds:
 
 | Finding | Evidence grade | Observed | Treatment |
 |---|---|---|---|
-| In the extract, gone from the page | A | unknown, after the scan date | A change. Score it as usual. |
-| On the page, not in the extract, dated inside the window (a changelog entry, a dated post) | A | the date on the page | A change. Score it as usual. |
-| On the page, not in the extract, contradicts the extract (a new price, a removed plan) | A | unknown, after the scan date | A change. Say the date is unknown. |
-| On the page, not in the extract, nothing else | A | unknown | `may be new, can't date it`. Held back. |
+| In the record, gone from the page | A | unknown, after the record's date | A change. Score it as usual. |
+| On the page, not in the record, dated inside the window (a changelog entry, a dated post) | A | the date on the page | A change. Score it as usual. |
+| On the page, not in the record, contradicts the record (a new price, a removed plan) | A | unknown, after the record's date | A change. Say the date is unknown. |
+| On the page, not in the record, nothing else | A | unknown | `may be new, can't date it`. Held back. |
+| Differs only because one read was plain and the other rendered | none | none | Not a change. |
+| The page has no record | none | none | Nothing to compare with. Only an entry dated inside the window is a change. Add the page to the saved baseline. |
 | Page did not load, or only loads with JavaScript and there is no rendered read | none | none | Not covered. Name the page in coverage. |
 
 ## Baselines
 
-A competitor Quiver has never scanned has nothing to compare with. Reporting "the last 30 days" for it finds nothing, because there is no earlier state. Write a baseline instead. It records what the pages say on the day they were read, so the next run has something to compare with.
+A competitor Quiver has never scanned and that has no saved baseline has nothing to compare with. Reporting "the last 30 days" for it finds nothing, because there is no earlier state. Write a baseline instead. It records what the pages say on the day they were read, and the next run compares the pages with it.
 
 A baseline covers, in order: what it says it is (quoted from its homepage), how it works, what it measures or charges for, its proof (customers and figures it names, quoted), what it doesn't say, how it reads against our context, and what to watch next time. "How it reads against our context" names the exact `messagingPillars`, `keyDifferentiators` or `objections` entry, or the learning, it touches. A baseline has no significance score and raises no decision. Its seen key is `<slug>-baseline-<YYYY-MM-DD>`.
 
-Worked example. Signalpost is added to the watch list on 12 Dec. Quiver has no scan for it. The homepage, pricing page and docs are read as plain HTML. The homepage says "Webhook delivery with replay built in" and names two customers. The pricing page charges per delivered event with no free tier. Its docs don't mention ordering. Against our pillar "Retries you can reason about", it says nothing about retries. Against our differentiator "flat price per endpoint, no event meter", it bills per event. Watch next time: whether a free tier appears, and whether the docs add ordering. Seen key: `signalpost-baseline-2026-12-12`.
+A baseline needs at least one page that was read. With none, it is pending: nothing is written, saved or marked seen, and the next run that can read a page writes it.
+
+Worked example. Signalpost is added to the watch list on 12 Dec. Quiver has no scan for it and there is no saved baseline. The homepage, pricing page and docs are read as plain HTML with the session's fetch tool. The homepage says "Webhook delivery with replay built in" and names two customers. The pricing page charges per delivered event with no free tier. Its docs don't mention ordering. Against our pillar "Retries you can reason about", it says nothing about retries. Against our differentiator "flat price per endpoint, no event meter", it bills per event. Watch next time: whether a free tier appears, and whether the docs add ordering. Seen key: `signalpost-baseline-2026-12-12`.
+
+### The saved baseline
+
+The research entry `Competitor baseline: <competitor name> <YYYY-MM-DD>` is what the next run compares with, so it holds what the pages said, not the brief's reading of them. Its `raw_notes` has one block per page:
+
+```
+<surface> | <url> | <plain or rendered> | read <YYYY-MM-DD>
+<the page's own words: headline, what it says it does, every price, plan and limit, customers and figures it names, dated entries>
+```
+
+- Copy the words exactly. A paraphrase makes the next comparison report a change that didn't happen.
+- Each entry is complete. When a page couldn't be read this time, copy its block, with its old date, from the previous baseline.
+- The newest entry wins. On a same-day rerun, replace that day's entry with `update_research_entry(id, raw_notes: "<all blocks>")` in place of a second one.
+
+Worked example, continued. On 19 Dec Quiver still can't scan. The pricing page now says "$0.60 per 10,000 delivered events", with no date. The saved baseline of 12 Dec says "$0.40 per 10,000 delivered events". That contradicts the record, so it is a grade A pricing change: Observed `unknown, after 12 Dec`, Captured 19 Dec. The run saves `Competitor baseline: Signalpost 2026-12-19` with the new price, so the run after it doesn't report the same change.
 
 ## Interval
 
