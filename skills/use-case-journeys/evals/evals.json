@@ -79,15 +79,15 @@
     },
     {
       "id": 6,
-      "prompt": "Map just the outage replay pattern again, we shipped a fix for it this afternoon. (Fixture: the harvest uch-0003 has three patterns, and P3 is outage replay. This morning's report ucj-0001 maps all three from the same harvest and has gaps G1 to G7. The fix closes G6, and the live checks find one new Blocker on P3. The session has a web fetch tool.)",
-      "expected_output": "Should read ucj-0001 as the earlier report and map only P3, still numbered P3. Should save a new artifact whose title names the pattern and leave ucj-0001 as it is. Should keep the ID of every gap it finds again, list G6 as closed without reusing its number, and give the new Blocker G8 although it ranks first.",
+      "prompt": "Map just the outage replay pattern again, we shipped a fix for it this afternoon. (Fixture: the harvest uch-0003 has three patterns, and P3 is outage replay. This morning's report ucj-0001 maps all three from the same harvest and has gaps G1 to G7. The fix closes G5, and the live checks find one new Blocker on P3. The session has a web fetch tool.)",
+      "expected_output": "Should read ucj-0001 as the earlier report and map only P3, still numbered P3. Should save a new artifact whose title names the pattern and leave ucj-0001 as it is. Should keep the ID of every gap it finds again, list G5 as closed without reusing its number, and give the new Blocker G8 although it ranks first.",
       "assertions": [
         "Maps only the outage replay pattern, numbered P3 as in the harvest",
         "Saves a new artifact whose title names the pattern mapped",
         "Does not overwrite the full report ucj-0001",
         "Keeps the ID of every gap that ucj-0001 already lists",
         "Gives the new Blocker the ID G8 and ranks it first",
-        "Reports G6 as closed and gives its number to no other gap"
+        "Reports G5 as closed and gives its number to no other gap"
       ],
       "files": []
     },

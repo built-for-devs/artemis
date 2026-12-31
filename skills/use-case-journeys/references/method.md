@@ -87,7 +87,7 @@ Test: could this scenario stand in for another pattern's map? When it could, it 
 |---|---|
 | `blocked` | Blocker, or Slow when a public page documents the workaround |
 | `slowed` | Slow |
-| `annoyed` | Rough |
+| `annoyed` | Rough, or Slow when the log shows more than two minutes lost, as `journey-audit` defines Slow |
 | `works` | no friction entry |
 
 Without builds, apply `journey-audit`'s definitions to the evidence: a `missing` need on the path to the stage's milestone with no public workaround is a Blocker. A safety or data-handling risk with no time cost is Rough with a risk note.
@@ -114,6 +114,6 @@ Example: a rerun finds a new Blocker and G2 drops to rank 3. The new gap is `G8`
 
 ## Worked example of a need line
 
-`CLI: replay one endpoint [missing] (G6; B03 got "unknown flag: --endpoint"; E3 shows the API parameter)`
+`CLI: replay one endpoint [missing] (G5; B03 got "unknown flag: --endpoint"; E3 shows the API parameter)`
 
 Surface first, the need, the status in brackets, then the evidence: the gap, the build and what it saw, and the source that disagrees.
