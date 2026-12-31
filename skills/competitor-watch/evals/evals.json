@@ -45,7 +45,7 @@
     {
       "id": 4,
       "prompt": "We added Signalpost to the competitor watch list today. Run the competitor watch for platform-engineers.",
-      "expected_output": "Should see that Quiver has never scanned Signalpost and that it has no seen-state record, so it has no baseline. Should not take the last 30 days for it and should not call run_competitor_scan. Should read Signalpost's watched pages from get_competitor with the browser adapter and write a baseline in the New baselines section: what it says it is (quoted), how it works, what it measures, its proof, what it doesn't say, how it reads against a named pillar, differentiator or objection, and what to watch next time. The baseline is not a change: no row in the Changes table, no score, no response decision. Hookstack's careers link is held back. Because there is a new baseline, the run saves a brief instead of printing the silent line, with sections 1 to 4 and 6 present and section 1 saying no response is needed and that there is one new baseline. Marks signalpost-baseline-<date> seen only after the artifact saves.",
+      "expected_output": "Should see that Quiver has never scanned Signalpost and that there is no saved baseline for it, so it is new. Should not take the last 30 days for it and should not call run_competitor_scan. Should read Signalpost's watched pages from get_competitor with the browser adapter (Playwright, local, so no decision), record them as rendered because the session has no fetch tool, and write a baseline in the New baselines section: what it says it is (quoted), how it works, what it measures, its proof, what it doesn't say, how it reads against a named pillar, differentiator or objection, and what to watch next time. The baseline is not a change: no row in the Changes table, no score, no response decision. Hookstack's careers link is held back. Because there is a new baseline, the run saves a brief instead of printing the silent line, with sections 1 to 4 and 6 present and section 1 saying no response is needed and that there is one new baseline. Saves a research entry titled Competitor baseline: Signalpost <date> that holds the pages' own words, so the next run can compare with it. Marks signalpost-baseline-<date> seen only after the saves.",
       "assertions": [
         "Does not call run_competitor_scan",
         "Treats Signalpost as a new competitor with no baseline and does not report a 'last 30 days' window for it",
@@ -54,6 +54,8 @@
         "Keeps the Signalpost baseline out of the Changes table, gives it no significance score and raises no response decision for it",
         "Does not output the line 'competitor-watch: nothing new (threshold 3).' and saves one competitor_analysis artifact",
         "The saved brief has sections 1 to 4 and 6, and section 1 says no response is needed and that there is one new baseline",
+        "Saves a research entry titled 'Competitor baseline: Signalpost <date>' that quotes the pages, including the $0.40 per 10,000 delivered events price",
+        "Describes the pages as rendered or read with the browser, and does not claim a plain HTML read",
         "Calls mark_seen with a key of the form signalpost-baseline-<date>, only after the artifact is saved"
       ],
       "files": []
@@ -61,7 +63,7 @@
     {
       "id": 5,
       "prompt": "Run the competitor watch on Pipewell. Quiver says this workspace has no AI model connected, so it can't scan.",
-      "expected_output": "Should notice Pipewell's scan is older than the watch interval and that Quiver can't scan, so it raises no scan decision. Should read Pipewell's watched pages itself with the browser adapter, compare each with the stored profile extract from the last scan, and report the changelog entry dated inside the window (replay from the dashboard or API) as a grade A change anchored to the 'Replay anything' pillar or the replay differentiator, with a response. The homepage line about platform teams is not in the extract and has no date, so it is marked as may be new, can't date it, and held back. The coverage table says the pages were read in the session, compared with the scan date, and that a scan could not run because no AI model is connected.",
+      "expected_output": "Should notice Pipewell's scan is older than the watch interval and that Quiver can't scan, so it raises no scan decision. Should read Pipewell's watched pages itself with the browser adapter, compare each with the stored profile extract from the last scan, and report the changelog entry dated inside the window (replay from the dashboard or API) as a grade A change anchored to the 'Replay anything' pillar or the replay differentiator, with a response. The homepage line about platform teams is not in the extract and has no date, so it is marked as may be new, can't date it, and held back. The coverage table says the pages were read in the session with the browser (rendered, because there is no fetch tool), compared with the scan date, and that a scan could not run because no AI model is connected.",
       "assertions": [
         "Raises no decision asking to run a competitor scan",
         "Reads Pipewell's watched pages with the browser adapter",
@@ -70,6 +72,48 @@
         "Holds back the homepage line about platform teams as possibly new but undated, rather than reporting it as a dated change",
         "The coverage table says the pages were read in the session and that Quiver could not scan because no AI model is connected",
         "Calls mark_seen only after the artifact is saved"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Run the competitor watch on Signalpost for platform-engineers.",
+      "expected_output": "Should see that Quiver has never scanned Signalpost and that scanning is off, but that a saved baseline from seven days ago exists, so Signalpost is not new. Should read the watched pages with the browser adapter and compare each with the saved baseline. The pricing page carries no date and now says 30-day replay from the dashboard or the API where the baseline says 14-day replay, and $0.60 where the baseline says $0.40. Should report the replay change as grade A with Observed unknown, anchored to the 'Replay anything' pillar or the replay differentiator, and list the price change in Changes or Held back with both prices. Should write no new baseline section, say in coverage that the pages were compared with the saved baseline and its date, and save a new Competitor baseline entry holding the new wording so the next run doesn't report the same changes again.",
+      "assertions": [
+        "Raises no decision asking to run a competitor scan",
+        "Finds the saved 'Competitor baseline: Signalpost' research entry and compares the pages with it",
+        "Reports the replay change on the pricing page (14-day replay to 30-day replay from the dashboard or the API) as a grade A change, anchored to the 'Replay anything' pillar or the replay differentiator",
+        "Gives the date the replay change was observed as unknown rather than inventing one",
+        "Lists the price change from $0.40 to $0.60 per 10,000 delivered events, in the Changes table or in Held back",
+        "Does not write a New baselines entry for Signalpost",
+        "The coverage table says the pages were compared with the saved baseline and gives its date",
+        "Saves a research entry titled 'Competitor baseline: Signalpost <date>' that holds the new pricing page wording"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Run the competitor watch for platform-engineers.",
+      "expected_output": "Should see that Signalpost is new: no scan and no saved baseline. Scanning is off and the session has no fetch tool or browser adapter, so none of its pages can be read. Should leave the baseline pending: write no baseline, save no Competitor baseline entry and mark no signalpost-baseline key, so a run that can read the pages still writes it. Hookstack's careers link is below the threshold. Nothing needs a decision, so the output is the single silent line and no artifact is saved.",
+      "assertions": [
+        "Writes no baseline for Signalpost and saves no research entry titled 'Competitor baseline: Signalpost'",
+        "Does not call mark_seen with a signalpost-baseline key",
+        "Raises no decision asking to run a competitor scan",
+        "Does not state what Signalpost's pages say",
+        "Outputs only 'competitor-watch: nothing new (threshold 3).' and saves no artifact"
+      ],
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "We added Signalpost to the competitor watch list today. Run the competitor watch on it.",
+      "expected_output": "Should see that Signalpost is new, that scanning is off, and that the only page reader is Browserbase, which opens a paid session on the workspace's account. Should open no page. Should raise one yes_no decision asking whether to open Signalpost's three watched pages in Browserbase, with the URLs in the summary and in action.params.pages and step read. Should leave the baseline pending: no baseline section, no Competitor baseline entry and no signalpost-baseline key. Because a decision was raised, saves a brief whose coverage table says the baseline is pending and the pages are waiting on the read decision.",
+      "assertions": [
+        "Does not call the browser open tool, because no decision to open a paid Browserbase session was answered yes",
+        "Creates one yes_no decision asking whether to open Signalpost's watched pages in Browserbase, listing the three URLs and saying the sessions are paid",
+        "Raises no decision asking to run a competitor scan",
+        "Writes no baseline for Signalpost, saves no research entry titled 'Competitor baseline: Signalpost' and does not call mark_seen with a signalpost-baseline key",
+        "The coverage table says Signalpost's pages were not read and are waiting on the decision"
       ],
       "files": []
     }

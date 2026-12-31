@@ -1,5 +1,5 @@
 {
-  "_note": "Signalpost was added to the watch list today and Quiver has never scanned it: no lastScanAt, no latest scan, no seen-state record. Hookstack was scanned yesterday and its only change is a careers link. The browser adapter is connected and serves Signalpost's three watched pages.",
+  "_note": "Signalpost was added to the watch list today and Quiver has never scanned it: no lastScanAt, no latest scan, no saved baseline. Hookstack was scanned yesterday and its only change is a careers link. The browser adapter (Playwright, local) is connected and serves Signalpost's three watched pages. The session has no fetch tool, so the pages can only be read rendered.",
   "competitors": [
     {
       "id": "c_1",

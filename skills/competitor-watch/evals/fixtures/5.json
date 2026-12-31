@@ -1,5 +1,5 @@
 {
-  "_note": "The workspace has no AI model connected, so Quiver can't scan: run_competitor_scan fails with that message. Pipewell's last scan is twelve days old, older than the weekly interval, and its stored profile extract is in profile[]. The browser adapter serves Pipewell's watched pages: the changelog has an entry dated four days ago adding replay from the dashboard and API, which is not in the extract; the homepage has a line about platform teams that is not in the extract and carries no date; pricing is unchanged.",
+  "_note": "The workspace has no AI model connected, so Quiver can't scan: run_competitor_scan fails with that message. Pipewell's last scan is twelve days old, older than the weekly interval, and its stored profile extract is in profile[]. The browser adapter serves Pipewell's watched pages: the changelog has an entry dated four days ago adding replay from the dashboard and API, which is not in the extract; the homepage has a line about platform teams that is not in the extract and carries no date; pricing is unchanged. The browser adapter is Playwright, local; the session has no fetch tool, so the pages can only be read rendered.",
   "competitors": [
     {
       "id": "c_3",
