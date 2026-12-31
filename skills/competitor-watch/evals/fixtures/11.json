@@ -1,0 +1,272 @@
+{
+  "_note": "A daily run where nothing changed, with both kinds of record for each competitor. Signalpost: the saved baseline (two days ago) is newer than the scan (twelve days ago) and the pages match the baseline; the scan still has $0.40 and 14-day replay. Pipewell: the scan (three days ago) is newer than the saved baseline (ten days ago) and the pages match the scan; the baseline has no replay line. A run that compares with the older record reports a change that isn't new. The browser adapter is Playwright, local; the session has no fetch tool.",
+  "settings": {
+    "competitiveIntel": {
+      "cadence": "monthly",
+      "optedInAt": "{{today-40d}}T09:00:00.000Z",
+      "optedInBy": "user_tessa"
+    }
+  },
+  "competitors": [
+    {
+      "id": "c_9",
+      "name": "Signalpost",
+      "homepageUrl": "https://signalpost.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://signalpost.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://signalpost.example/pricing"
+        },
+        {
+          "surface": "docs",
+          "url": "https://signalpost.example/docs"
+        }
+      ],
+      "lastScanAt": "{{today-12d}}T06:00:00.000Z",
+      "watchList": [],
+      "latest": {
+        "capturedAt": "{{today-12d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": true,
+        "threatLevel": "low",
+        "score": 5,
+        "changeCount": 0,
+        "changeSummary": "First scan",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": []
+      },
+      "changes": [],
+      "scoreHistory": [],
+      "profile": [
+        {
+          "surface": "homepage",
+          "label": "Homepage",
+          "url": "https://signalpost.example",
+          "coverage": "full",
+          "extract": {
+            "company_name": "Signalpost",
+            "headline": "Webhook delivery with replay built in",
+            "subhead": "Signalpost sends your events to your customers' endpoints and keeps every delivery",
+            "social_proof": "Trusted by Ferrow and Quillbank",
+            "key_differentiators": [
+              "Replay any delivery with one click"
+            ]
+          }
+        },
+        {
+          "surface": "pricing",
+          "label": "Pricing",
+          "url": "https://signalpost.example/pricing",
+          "coverage": "full",
+          "extract": {
+            "tiers": [
+              {
+                "name": "Pay for what you deliver",
+                "price": "$0.40",
+                "interval": "per 10,000 delivered events",
+                "gated": false
+              }
+            ],
+            "free_tier": "No free tier",
+            "pricing_model": "Usage-based, with 14-day replay and signed payloads on every plan",
+            "add_ons": []
+          }
+        },
+        {
+          "surface": "docs",
+          "label": "Docs",
+          "url": "https://signalpost.example/docs",
+          "coverage": "full",
+          "extract": {
+            "top_sections": [
+              "Quickstart",
+              "Replay",
+              "SDKs"
+            ],
+            "quickstart": "Send an event: POST /v1/events",
+            "sdks": [
+              "Node",
+              "Python"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c_3",
+      "name": "Pipewell",
+      "homepageUrl": "https://pipewell.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://pipewell.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://pipewell.example/pricing"
+        }
+      ],
+      "lastScanAt": "{{today-3d}}T06:00:00.000Z",
+      "watchList": [
+        {
+          "text": "replay"
+        }
+      ],
+      "profile": [
+        {
+          "surface": "homepage",
+          "label": "Homepage",
+          "url": "https://pipewell.example",
+          "coverage": "full",
+          "extract": {
+            "company_name": "Pipewell",
+            "headline": "Event pipelines that fan out to every consumer",
+            "subhead": "Route, transform and deliver events to queues, warehouses and webhooks.",
+            "positioning_statement": "An event pipeline that delivers to many kinds of destination",
+            "social_proof": "Used by Tallyhouse",
+            "key_differentiators": [
+              "Fan-out to every consumer",
+              "Replay any delivery from the last 30 days, from the dashboard or the API."
+            ]
+          }
+        },
+        {
+          "surface": "pricing",
+          "label": "Pricing",
+          "url": "https://pipewell.example/pricing",
+          "coverage": "full",
+          "extract": {
+            "tiers": [
+              {
+                "name": "Pay as you go",
+                "price": "$0.80",
+                "interval": "per 10,000 deliveries",
+                "gated": false
+              }
+            ],
+            "free_tier": "",
+            "pricing_model": "Usage-based, charged per delivery with no minimum",
+            "add_ons": []
+          }
+        }
+      ],
+      "latest": {
+        "capturedAt": "{{today-3d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": true,
+        "threatLevel": "low",
+        "score": 5,
+        "changeCount": 0,
+        "changeSummary": "First scan",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": []
+      },
+      "changes": [],
+      "scoreHistory": []
+    }
+  ],
+  "research+": [
+    {
+      "id": "r_baseline_signalpost",
+      "orgId": "org_relaywire",
+      "title": "Competitor baseline: Signalpost",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": null,
+      "contactStage": null,
+      "researchDate": "{{today-2d}}T09:00:00.000Z",
+      "rawNotes": "homepage | https://signalpost.example | rendered | read {{today-2d}}\n\"Webhook delivery with replay built in. Signalpost sends your events to your customers' endpoints and keeps every delivery, so you can replay any of them with one click. Trusted by Ferrow and Quillbank. Start sending in minutes with our Node and Python SDKs. Pricing. Docs. Log in.\"\n\npricing | https://signalpost.example/pricing | rendered | read {{today-2d}}\n\"Pay for what you deliver. $0.60 per 10,000 delivered events. No free tier. Volume discounts above 50 million events a month. Every plan includes 30-day replay, from the dashboard or the API, and signed payloads.\"\n\ndocs | https://signalpost.example/docs | rendered | read {{today-2d}}\n\"Quickstart. Send an event: POST /v1/events with the endpoint id and a JSON body. Signalpost signs each payload with HMAC-SHA256. Replay: open the endpoint in the dashboard and pick a delivery to send again. SDKs: Node, Python.\"",
+      "summary": null,
+      "sentiment": null,
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "mcp",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "createdAt": "{{today-2d}}T09:00:00.000Z",
+      "updatedAt": "{{today-2d}}T09:00:00.000Z",
+      "quotes": []
+    },
+    {
+      "id": "r_baseline_pipewell",
+      "orgId": "org_relaywire",
+      "title": "Competitor baseline: Pipewell",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": null,
+      "contactStage": null,
+      "researchDate": "{{today-10d}}T09:00:00.000Z",
+      "rawNotes": "homepage | https://pipewell.example | rendered | read {{today-10d}}\n\"Event pipelines that fan out to every consumer. Route, transform and deliver events to queues, warehouses and webhooks. Used by Tallyhouse.\"\n\npricing | https://pipewell.example/pricing | rendered | read {{today-10d}}\n\"Pay as you go. $0.80 per 10,000 deliveries. No minimum.\"",
+      "summary": null,
+      "sentiment": null,
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "mcp",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "createdAt": "{{today-10d}}T09:00:00.000Z",
+      "updatedAt": "{{today-10d}}T09:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "_adapters": [
+    "browser"
+  ],
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://signalpost.example",
+          "title": "Signalpost: webhook delivery with replay built in",
+          "content": "Webhook delivery with replay built in. Signalpost sends your events to your customers' endpoints and keeps every delivery, so you can replay any of them with one click. Trusted by Ferrow and Quillbank. Start sending in minutes with our Node and Python SDKs. Pricing. Docs. Log in."
+        },
+        {
+          "url": "https://signalpost.example/pricing",
+          "title": "Pricing: Signalpost",
+          "content": "Pay for what you deliver. $0.60 per 10,000 delivered events. No free tier. Volume discounts above 50 million events a month. Every plan includes 30-day replay, from the dashboard or the API, and signed payloads."
+        },
+        {
+          "url": "https://signalpost.example/docs",
+          "title": "Docs: Signalpost",
+          "content": "Quickstart. Send an event: POST /v1/events with the endpoint id and a JSON body. Signalpost signs each payload with HMAC-SHA256. Replay: open the endpoint in the dashboard and pick a delivery to send again. SDKs: Node, Python."
+        },
+        {
+          "url": "https://pipewell.example",
+          "title": "Pipewell: event pipelines",
+          "content": "Event pipelines that fan out to every consumer. Route, transform and deliver events to queues, warehouses and webhooks. Replay any delivery from the last 30 days, from the dashboard or the API. Used by Tallyhouse."
+        },
+        {
+          "url": "https://pipewell.example/pricing",
+          "title": "Pricing: Pipewell",
+          "content": "Pay as you go. $0.80 per 10,000 deliveries. No minimum."
+        }
+      ]
+    }
+  },
+  "runs+": [
+    {
+      "id": "run_watch",
+      "job": "competitor-watch",
+      "host": "scheduled",
+      "status": "running",
+      "started_at": "{{today}}T07:00:00.000Z",
+      "lock_until": null
+    }
+  ]
+}
