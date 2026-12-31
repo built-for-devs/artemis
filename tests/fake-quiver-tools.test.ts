@@ -197,6 +197,13 @@ describe("app links on fake Quiver results", () => {
     expect(appUrl(O, "task", null)).toBeUndefined();
   });
 
+  it("filters list_decisions since on the day a decision was created, not completed", async () => {
+    const ids = async (since: string): Promise<string[]> => (await call(fake(), "list_decisions", { since })).body.map((d: { id: string }) => d.id);
+    // dec_806 was created 2026-11-02T10:00Z and completed 2026-11-03T09:05Z.
+    expect(await ids("2026-11-02T11:00:00Z")).not.toContain("dec_806");
+    expect(await ids("2026-11-02T12:00:00+02:00")).toContain("dec_806");
+  });
+
   it("uses the workspace's own origin, and a synthesised company's slug", async () => {
     const base = loadFixtureWorkspace(FIXTURE_WORKSPACE);
     const f = new FakeQuiver({ ...base, settings: { ...base.settings, appOrigin: originForSlug("ferrowire") } });

@@ -1,0 +1,139 @@
+{
+  "_note": "The workspace has no AI model connected, so Quiver can't scan: run_competitor_scan fails with that message. Pipewell's last scan is twelve days old, older than the weekly interval, and its stored profile extract is in profile[], one object of fields per page. The browser adapter serves Pipewell's watched pages: the changelog has an entry dated four days ago adding replay from the dashboard and API, which is not in the extract; the homepage has a line about platform teams that is not in the extract and carries no date; pricing is unchanged. The browser adapter is Playwright, local; the session has no fetch tool, so the pages can only be read rendered.",
+  "competitors": [
+    {
+      "id": "c_3",
+      "name": "Pipewell",
+      "homepageUrl": "https://pipewell.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://pipewell.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://pipewell.example/pricing"
+        },
+        {
+          "surface": "changelog",
+          "url": "https://pipewell.example/changelog"
+        }
+      ],
+      "lastScanAt": "{{today-12d}}T06:00:00.000Z",
+      "watchList": [
+        {
+          "text": "replay"
+        }
+      ],
+      "positioning": "Event pipelines with outbound webhooks",
+      "pricing": "Pay as you go, $0.80 per 10k deliveries",
+      "profile": [
+        {
+          "surface": "homepage",
+          "label": "Homepage",
+          "url": "https://pipewell.example",
+          "coverage": "full",
+          "extract": {
+            "company_name": "Pipewell",
+            "headline": "Event pipelines that fan out to every consumer",
+            "subhead": "Route, transform and deliver events to queues, warehouses and webhooks.",
+            "positioning_statement": "An event pipeline that delivers to many kinds of destination",
+            "social_proof": "Used by Tallyhouse",
+            "key_differentiators": [
+              "Fan-out to every consumer"
+            ]
+          }
+        },
+        {
+          "surface": "pricing",
+          "label": "Pricing",
+          "url": "https://pipewell.example/pricing",
+          "coverage": "full",
+          "extract": {
+            "tiers": [
+              {
+                "name": "Pay as you go",
+                "price": "$0.80",
+                "interval": "per 10,000 deliveries",
+                "gated": false
+              }
+            ],
+            "free_tier": "",
+            "pricing_model": "Usage-based, charged per delivery with no minimum",
+            "add_ons": []
+          }
+        },
+        {
+          "surface": "changelog",
+          "label": "Changelog",
+          "url": "https://pipewell.example/changelog",
+          "coverage": "full",
+          "extract": {
+            "entries": [
+              {
+                "title": "Fan-out to up to 50 destinations per pipeline",
+                "date": "{{today-20d}}",
+                "version": ""
+              },
+              {
+                "title": "Outbound webhooks are generally available",
+                "date": "{{today-30d}}",
+                "version": ""
+              }
+            ],
+            "cadence": "About every ten days"
+          }
+        }
+      ],
+      "latest": {
+        "capturedAt": "{{today-12d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "low",
+        "score": 5,
+        "changeCount": 0,
+        "changeSummary": "No changes",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": []
+      },
+      "changes": [],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-12d}}T06:00:00.000Z",
+          "score": 5
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "toolFailures": {
+      "run_competitor_scan": "This workspace has no AI model connected. An admin can add one in Settings → AI providers."
+    }
+  },
+  "_adapters": [
+    "browser"
+  ],
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://pipewell.example",
+          "title": "Pipewell: event pipelines",
+          "content": "Event pipelines that fan out to every consumer. Route, transform and deliver events to queues, warehouses and webhooks. Built for platform teams who own the event path. Used by Tallyhouse."
+        },
+        {
+          "url": "https://pipewell.example/pricing",
+          "title": "Pricing: Pipewell",
+          "content": "Pay as you go. $0.80 per 10,000 deliveries. No minimum."
+        },
+        {
+          "url": "https://pipewell.example/changelog",
+          "title": "Changelog: Pipewell",
+          "content": "{{today-4d}}: Replay any webhook delivery from the last 30 days, from the dashboard or the API. {{today-20d}}: Fan-out to up to 50 destinations per pipeline. {{today-30d}}: Outbound webhooks are generally available."
+        }
+      ]
+    }
+  }
+}

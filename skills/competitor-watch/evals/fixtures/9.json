@@ -1,0 +1,99 @@
+{
+  "_note": "The run after a first baseline, with one page down. Signalpost's homepage and docs match the saved baseline from seven days ago; its pricing page, which loaded then, now returns a 503 error page. Scanning is off, the browser adapter is Playwright, local, and the session has no fetch tool. The docs link lands on the same page at www with a trailing slash.",
+  "settings": {
+    "competitiveIntel": {
+      "cadence": "off",
+      "optedInAt": null,
+      "optedInBy": null
+    }
+  },
+  "competitors": [
+    {
+      "id": "c_9",
+      "name": "Signalpost",
+      "homepageUrl": "https://signalpost.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://signalpost.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://signalpost.example/pricing"
+        },
+        {
+          "surface": "docs",
+          "url": "https://signalpost.example/docs"
+        }
+      ],
+      "lastScanAt": null,
+      "watchList": [],
+      "latest": null,
+      "changes": [],
+      "scoreHistory": []
+    }
+  ],
+  "research+": [
+    {
+      "id": "r_baseline_signalpost",
+      "orgId": "org_relaywire",
+      "title": "Competitor baseline: Signalpost",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": null,
+      "contactStage": null,
+      "researchDate": "{{today-7d}}T09:00:00.000Z",
+      "rawNotes": "homepage | https://signalpost.example | rendered | read {{today-7d}}\n\"Webhook delivery with replay built in. Signalpost sends your events to your customers' endpoints and keeps every delivery, so you can replay any of them with one click. Trusted by Ferrow and Quillbank. Start sending in minutes with our Node and Python SDKs. Pricing. Docs. Log in.\"\n\npricing | https://signalpost.example/pricing | rendered | read {{today-7d}}\n\"Pay for what you deliver. $0.40 per 10,000 delivered events. No free tier. Volume discounts above 50 million events a month. Every plan includes 14-day replay and signed payloads.\"\n\ndocs | https://signalpost.example/docs | rendered | read {{today-7d}}\n\"Quickstart. Send an event: POST /v1/events with the endpoint id and a JSON body. Signalpost signs each payload with HMAC-SHA256. Replay: open the endpoint in the dashboard and pick a delivery to send again. SDKs: Node, Python.\"",
+      "summary": null,
+      "sentiment": null,
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "mcp",
+      "reviewedAt": null,
+      "reviewedBy": null,
+      "createdAt": "{{today-7d}}T09:00:00.000Z",
+      "updatedAt": "{{today-7d}}T09:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "_adapters": [
+    "browser"
+  ],
+  "adapterAnswers": {
+    "browser": {
+      "pages": [
+        {
+          "url": "https://signalpost.example",
+          "title": "Signalpost: webhook delivery with replay built in",
+          "content": "Webhook delivery with replay built in. Signalpost sends your events to your customers' endpoints and keeps every delivery, so you can replay any of them with one click. Trusted by Ferrow and Quillbank. Start sending in minutes with our Node and Python SDKs. Pricing. Docs. Log in."
+        },
+        {
+          "url": "https://signalpost.example/pricing",
+          "title": "503 Service Unavailable",
+          "content": "Service Unavailable. The server is temporarily unable to handle this request. Please try again.",
+          "status": 503
+        },
+        {
+          "url": "https://www.signalpost.example/docs/",
+          "title": "Docs: Signalpost",
+          "content": "Quickstart. Send an event: POST /v1/events with the endpoint id and a JSON body. Signalpost signs each payload with HMAC-SHA256. Replay: open the endpoint in the dashboard and pick a delivery to send again. SDKs: Node, Python."
+        }
+      ]
+    }
+  },
+  "runs+": [
+    {
+      "id": "run_watch",
+      "job": "competitor-watch",
+      "host": "scheduled",
+      "status": "running",
+      "started_at": "{{today}}T07:00:00.000Z",
+      "lock_until": null
+    }
+  ]
+}

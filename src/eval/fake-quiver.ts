@@ -197,7 +197,7 @@ export class FakeQuiver {
         }).loose(),
         handler: write("create_decision", (a) => {
           const existing = a["idempotency_key"] ? this.decisions.find((d) => d.idempotency_key === a["idempotency_key"]) : undefined;
-          if (existing) return { ...summarizeDecision(existing, this.appOrigin), created: false, duplicate: true };
+          if (existing) return { ...summarizeDecision(existing, this.appOrigin), created: false };
           const type = String(a["type"] ?? "yes_no");
           if (type === "pick_one" && (!Array.isArray(a["options"]) || a["options"].length < 2)) fail("A pick_one decision needs at least two options.");
           const d: FakeDecision = { ...a, id: this.id("dec"), type, status: "pending", created_by: a["created_by"] ?? a["skill"] ?? null, created_at: this.now().toISOString() };
@@ -210,7 +210,7 @@ export class FakeQuiver {
         input: z.object({ status: z.enum(["pending", "answered", "done", "failed"]).optional(), since: z.string().optional(), limit: z.number().int().min(1).max(200).optional() }),
         handler: (a) =>
           this.decisions
-            .filter((d) => (!a["status"] || d.status === a["status"]) && (!a["since"] || String(d["completed_at"] ?? d["created_at"] ?? "") >= String(a["since"])))
+            .filter((d) => (!a["status"] || d.status === a["status"]) && (!a["since"] || Date.parse(String(d["created_at"] ?? "")) >= Date.parse(String(a["since"]))))
             .sort((x, y) => String(y["created_at"] ?? "").localeCompare(String(x["created_at"] ?? "")))
             .slice(0, Number(a["limit"] ?? 50))
             .map((d) => ({ ...d, ...summarizeDecision(d, this.appOrigin), comment_count: Array.isArray(d["comments"]) ? d["comments"].length : 0 })),

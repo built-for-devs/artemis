@@ -23,13 +23,13 @@ Run the Artemis skill competitor-watch on my Quiver workspace.
 2. This is a scheduled run and no person will answer. Don't ask and don't wait. State each assumption in one line in the run summary, and under Open decisions when the deliverable has that section. Create no decision for an assumption. Finish every step that needs no approval.
 3. Create the decisions the skill and the conventions call for. Carry nothing out: do not publish, post, send, schedule, merge, open a pull request, spend over a cap set in onboarding, or contact anyone.
 4. get_skill opens the run. Do not call run_started. Use the run_id it returned for every write that takes one.
-5. When the skill's silent rule applies, save nothing and end with its one "nothing new" line.
+5. When the skill's silent rule applies, save no brief, raise no decision and end with its one "nothing new" line. The skill still updates its saved baselines and seen keys, and names pages it could not read in the run summary.
 6. Finish with run_finished(run_id, status, summary), even when the run failed or was silent. status is "done" or "failed". summary is always an object: the skill's finding record, or { headline, line, produced } when the skill has none. State the assumptions in its line as well as in an assumptions list. If get_skill returned no run_id, skip run records.
 ```
 
 ## What a run does
 
-Scores each change against positioning, saves the brief when something clears the threshold, and raises a decision only when a change needs a response.
+Scores each change against positioning, saves the brief when something clears the threshold, and raises a decision only when a change needs a response, or when a competitor's pages can only be read by a paid scan or browser session. It asks about each competitor at most once per waiting period (30 days after a no, 7 after a paid read or a failure), and never while a question is waiting for an answer.
 
 ## Before you rely on it
 

@@ -228,7 +228,7 @@ describe("fake Quiver work tools", () => {
     const f = fake();
     await run(f, [
       ["create_decision", { question: "Publish?", idempotency_key: "k1", action: { skill: "content-publish" } }, (b) => expect(b).toMatchObject({ type: "yes_no", status: "pending", created: true })],
-      ["create_decision", { question: "Publish?", idempotency_key: "k1" }, (b) => expect(b.created).toBe(false)],
+      ["create_decision", { question: "Publish?", idempotency_key: "k1" }, (b) => { expect(b).toMatchObject({ created: false, status: "pending" }); expect(b).not.toHaveProperty("duplicate"); }],
       ["get_decision", { id: "dec_801" }, (b) => expect(b.comments).toEqual([])],
       ["get_decision", { id: "zz" }, /Decision 'zz' not found/],
       ["answer_decision", { id: "dec_801", answer: { choice: "maybe" } }, /choice one of/],

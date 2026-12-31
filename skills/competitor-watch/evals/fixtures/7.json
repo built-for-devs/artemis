@@ -1,0 +1,91 @@
+{
+  "_note": "Signalpost is on the watch list with no scan and no saved baseline. Scanning is off, and the session has no fetch tool and no browser adapter, so its pages can't be read. Hookstack was scanned yesterday and its only change is a careers link.",
+  "settings": {
+    "competitiveIntel": {
+      "cadence": "off",
+      "optedInAt": null,
+      "optedInBy": null
+    }
+  },
+  "competitors": [
+    {
+      "id": "c_1",
+      "name": "Hookstack",
+      "homepageUrl": "https://hookstack.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://hookstack.example"
+        },
+        {
+          "surface": "changelog",
+          "url": "https://hookstack.example/changelog"
+        }
+      ],
+      "lastScanAt": "{{today-1d}}T06:00:00.000Z",
+      "watchList": [],
+      "positioning": "Webhook retries as a service",
+      "pricing": "Per endpoint, from $49 a month",
+      "latest": {
+        "capturedAt": "{{today-1d}}T06:00:00.000Z",
+        "status": "done",
+        "isBaseline": false,
+        "threatLevel": "low",
+        "score": 6,
+        "changeCount": 1,
+        "changeSummary": "Footer: added a careers link",
+        "briefArtifactId": null,
+        "proposalCount": 0,
+        "surfaces": [
+          {
+            "surface": "homepage",
+            "changed": true,
+            "note": "Footer: added a careers link",
+            "coverage": "full"
+          }
+        ]
+      },
+      "changes": [
+        {
+          "surface": "homepage",
+          "field": "text",
+          "before": null,
+          "after": "Footer: added a careers link",
+          "capturedAt": "{{today-1d}}T06:00:00.000Z"
+        }
+      ],
+      "scoreHistory": [
+        {
+          "capturedAt": "{{today-1d}}T06:00:00.000Z",
+          "score": 6
+        }
+      ]
+    },
+    {
+      "id": "c_9",
+      "name": "Signalpost",
+      "homepageUrl": "https://signalpost.example",
+      "isActive": true,
+      "watchedPages": [
+        {
+          "surface": "homepage",
+          "url": "https://signalpost.example"
+        },
+        {
+          "surface": "pricing",
+          "url": "https://signalpost.example/pricing"
+        },
+        {
+          "surface": "docs",
+          "url": "https://signalpost.example/docs"
+        }
+      ],
+      "lastScanAt": null,
+      "watchList": [],
+      "latest": null,
+      "changes": [],
+      "scoreHistory": []
+    }
+  ]
+}
