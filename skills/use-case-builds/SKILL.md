@@ -20,7 +20,7 @@ This skill follows `artemis:use-case-harvest`. It rebuilds use cases other teams
 
 ## Intake
 
-1. **Harvest.** The harvest is saved with `type: "other"` and `output_type: "use-case-harvest"`; `use-case-harvest` is not an artifact type, so a list filtered by it always comes back empty. Run `list_artifacts(type: "other", limit: 100)` and take the newest artifact whose title starts `Use case harvest:`, or `get_artifact` on the one named by `harvest_artifact_id` when a decision passed it. Only when that search finds none, stop: raise one `yes_no` decision, "Run use-case-harvest on <category> first?", with the action `{ "skill": "use-case-harvest", "params": { "mode": "run", "category": "<category from productCategory>" } }`, and end the run. Do this in an unattended run too: it is this skill's declared stop.
+1. **Harvest.** The harvest is saved with `type: "other"` and `output_type: "use-case-harvest"`; `use-case-harvest` is not an artifact type, so a list filtered by it always comes back empty. Run `list_artifacts(type: "other", limit: 100)` and take the newest artifact whose title starts `Use case harvest:`, or `get_artifact` on the one the person names, or on `harvest_artifact_id` when a decision passed it. Only when that search finds none, stop: raise one `yes_no` decision, "Run use-case-harvest on <category> first?", with the action `{ "skill": "use-case-harvest", "params": { "mode": "run", "category": "<category from productCategory>" } }`, and end the run. Do this in an unattended run too: it is this skill's declared stop.
 2. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, `productCategory`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `activeHypotheses`.
 3. **Lists.** `list_research_entries(product_signal: true, limit: 200)` (paged as conventions section 13 says) for feedback records that already describe a problem the builds may hit. In the same `list_artifacts(type: "other", limit: 100)` result, look for an earlier artifact titled `Use case builds: <product>`, so a rerun extends its build log instead of starting a new one.
 4. **Memory.** `recall(query: "use case builds", scope: "me")` and `recall(query: "use case builds", scope: "workspace")` when the memory tools exist.
@@ -82,6 +82,7 @@ This skill also runs on a decision `use-case-harvest` raised: "Rebuild one use c
 
 - `artemis:use-case-harvest`: the catalog this skill picks from.
 - `artemis:wheres-the-money`: ranks the patterns by who pays, using these builds for product fit.
+- `artemis:use-case-journeys`: map each pattern across the seven journey stages for a developer and their coding agent.
 - `artemis:dx-notes`: drafts each product problem as a ticket.
 - `artemis:dogfooding`: the team using the product on its own work.
 - `artemis:feedback-trends`: themes across these builds and other feedback.
