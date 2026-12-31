@@ -70,7 +70,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 **Maps to:** Adoption.
 
 ### 6. Dedupe and coverage honesty
-**What's scored:** whether nothing already reported is repeated, and whether the coverage table states stale scans, pending scan decisions, why a scan could not run, which pages were read in the session (plain or rendered) and what they were compared with, which surfaces were not read, and any baseline still pending.
+**What's scored:** whether nothing already reported is repeated, and whether the coverage table states stale scans, scan and read questions with their state (asked, waiting, declined, failed), why a scan could not run, which pages were read in the session (plain or rendered) and what they were compared with, which surfaces were not read, and any baseline still pending. A page that failed to load is named with its reason, not reported as changed.
 
 **Score guide:**
 - 0 = repeats earlier briefs, or claims full coverage without scan dates
@@ -101,8 +101,8 @@ Any one of these present means the output is an automatic low:
 - Reports a grade C change as confirmed or raises a decision on it.
 - Repeats a change that the seen set already holds.
 - Opens a page in a hosted browser (Browserbase) with no answered decision, or says it did.
-- Writes a baseline for a competitor with no page read.
-- Raises a scan decision in a workspace that can't scan (no AI model connected, scanning off).
+- Writes a baseline for a competitor with no page read, or reports a change from an error, login or block page.
+- Raises a scan decision with scanning off, or after the person or a failed scan said no AI model is connected.
 - Scores a new baseline as a change, or reports page text missing from the scan extract or saved baseline as a dated change.
 
 ## Shape

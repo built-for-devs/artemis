@@ -61,33 +61,66 @@ Intel window 14 to 27 Nov for Relaybox. Three items.
 
 Result: one response (4), two held back. Threshold 3 is met, so the brief is saved and one decision is raised.
 
-## Reading pages in the session
+## Asking for a paid read
 
-Used when a competitor is new, the workspace can't scan, or the scan is stale and no one has said yes to a new one (SKILL.md, method steps 2 to 4).
+For a competitor that needs a read and has a page no free reader could read (SKILL.md, method step 3). One question per competitor per run, at most.
 
-| Step | What to do |
-|---|---|
-| Plain read | An HTTP GET with no JavaScript, made with the session's fetch tool and stripped to text. This is what most AI crawlers see. The `browser` adapter can't make it: both of its tools run the page's JavaScript first. |
-| Rendered read | The `browser` adapter, only when the plain read has no main content or the session has no fetch tool. Name the page in coverage as rendered. |
-| Approval | Plain reads and local Playwright reads: none. Browserbase or another hosted browser: a `yes_no` decision first, because each `open` starts a paid session on the workspace's account. |
-| No reader | Say so in coverage and stop reading. A new competitor's baseline stays pending. |
-| Compare | Each page against its newest record: the surface's `profile[].extract` from the last Quiver scan, or the page's entry in the saved baseline, whichever is newer. |
+**Which question.** The first that fits:
 
-How to treat what the comparison finds:
+1. **A Quiver scan**, when `get_competitive_intel` says `weekly` or `monthly` and the session has `run_competitor_scan`. Quiver doesn't say up front whether the workspace has an AI model, so rule the scan out only when the person said there is none, or a scan decision in the last 30 days failed with that error.
+2. **Browserbase**, or another hosted browser, when it is connected.
+3. Neither: no question.
+
+**When it is due.** Both have to be true:
+
+- `lastScanAt` and the newest saved read are both older than the interval, or missing. The interval is 7 days, or 30 when Quiver's cadence is `monthly`. Quiver doesn't scan a competitor before its cadence says so, whatever the answer. When this isn't true, the reason in coverage is `last scan <date>` or `last read <date>`, whichever is newer.
+- The newest earlier question about this competitor (`action.skill` is `competitor-watch`, `params.step` is `scan` or `read`) allows it:
+
+| Newest earlier question | Ask? | Reason in coverage |
+|---|---|---|
+| None, or closed longer ago than the rows below | Yes | `asked today` |
+| `pending` | No | `waiting for an answer, asked <date>` |
+| `answered`, not carried out yet | No | `answered <date>, not carried out yet` |
+| Answered no (`answer.choice` is `no`), or `yes_with_changes` and closed with no newer question, in the last 30 days | No | `declined <date>` |
+| `failed`, in the last 7 days | No | `tried <date>, failed: <error>` |
+| `done` after a yes, in the last 7 days | No | `last paid read <date>` |
+
+A no counts from `answered_at`, whether its status is `answered` or `done`. Failed and done count from `completed_at`. A failed scan that said there is no AI model rules out the scan, not the Browserbase question.
+
+**`yes_with_changes` is not a yes.** A person's comment on a pending question gives this answer too, with the comment as `answer.note`. The run that carries it out runs no scan and opens no page. When the note asks for something different (fewer pages, a cost cap), it raises one new question with that change and `:<earlier decision id>` added to the end of the key, because today's key may already be used. When the note says not to do it, or only asks something, it raises none. Then it closes the earlier decision with `complete_decision(id, note: "redrafted, new decision <new id>")`, or a `note` that says why there is no new question.
+
+**How to ask.** `create_decision`, type `yes_no`:
+
+- Scan: "Run a competitor scan on Relaybox?", `action: { "skill": "competitor-watch", "params": { "competitor": "relaybox", "step": "scan" } }`. The `summary` says it uses the workspace's own model key.
+- Browserbase: "Open 3 Signalpost pages in Browserbase?", `action: { "skill": "competitor-watch", "params": { "competitor": "signalpost", "step": "read", "pages": ["<url>"] } }`. The `summary` lists each URL and says it opens one paid session per page, with the estimate and the cap (conventions, section 10), or "Cost not known" and "No per-run cap is set."
+- Both: `idempotency_key: "competitor-watch:<step>:<slug>:<today, YYYY-MM-DD>"`. A result with `created: false` is the earlier decision with that key, returned with its own `status`. It isn't a new decision: use its row in the table above.
+
+## Comparing
+
+Each page that counts as read, against its newest record. A scan's date for a page is `latest.capturedAt`. When `latest.status` is `failed`, or the page's `note` in `latest.surfaces` says it couldn't be read or was deferred, the extract is older than that, so use the page's saved block when there is one.
+
+**A saved block** holds the page's own words. Compare line by line.
+
+**A scan's `extract`** is an object of fields, for example `{ "headline": "...", "tiers": [{ "name": "Pro", "price": "$49" }], "free_tier": "..." }`. Quiver's extractor wrote it, so some fields are its own summary.
+
+- Look for each field's facts on the page: names, prices, plans, limits, dates, and lines quoted as written.
+- A summary field (`summary`, `positioning_statement`, `pricing_model`, `cadence`) that is worded differently from the page is not a change. It is one only when the page contradicts it.
+- A missing or empty field says nothing about the page.
 
 | Finding | Evidence grade | Observed | Treatment |
 |---|---|---|---|
-| In the record, gone from the page | A | unknown, after the record's date | A change. Score it as usual. |
+| A named thing or quoted line in the record, gone from the page | A | unknown, after the record's date | A change. Score it as usual. |
+| An old entry that dropped off a changelog, blog or jobs list | none | none | Not a change. |
 | On the page, not in the record, dated inside the window (a changelog entry, a dated post) | A | the date on the page | A change. Score it as usual. |
-| On the page, not in the record, contradicts the record (a new price, a removed plan) | A | unknown, after the record's date | A change. Say the date is unknown. |
+| On the page and contradicts the record (a new price, a removed plan) | A | unknown, after the record's date | A change. Say the date is unknown. |
 | On the page, not in the record, nothing else | A | unknown | `may be new, can't date it`. Held back. |
 | Differs only because one read was plain and the other rendered | none | none | Not a change. |
 | The page has no record | none | none | Nothing to compare with. Only an entry dated inside the window is a change. Add the page to the saved baseline. |
-| Page did not load, or only loads with JavaScript and there is no rendered read | none | none | Not covered. Name the page in coverage. |
+| The page wasn't read | none | none | Not covered. Name the page and the reason in coverage. |
 
 ## Baselines
 
-A competitor Quiver has never scanned and that has no saved baseline has nothing to compare with. Reporting "the last 30 days" for it finds nothing, because there is no earlier state. Write a baseline instead. It records what the pages say on the day they were read, and the next run compares the pages with it.
+A competitor with no usable Quiver scan and no saved baseline has nothing to compare with. Reporting "the last 30 days" for it finds nothing, because there is no earlier state. Write a baseline instead. It records what the pages say on the day they were read, and the next run compares the pages with it.
 
 A baseline covers, in order: what it says it is (quoted from its homepage), how it works, what it measures or charges for, its proof (customers and figures it names, quoted), what it doesn't say, how it reads against our context, and what to watch next time. "How it reads against our context" names the exact `messagingPillars`, `keyDifferentiators` or `objections` entry, or the learning, it touches. A baseline has no significance score and raises no decision. Its seen key is `<slug>-baseline-<YYYY-MM-DD>`.
 
@@ -97,19 +130,19 @@ Worked example. Signalpost is added to the watch list on 12 Dec. Quiver has no s
 
 ### The saved baseline
 
-The research entry `Competitor baseline: <competitor name> <YYYY-MM-DD>` is what the next run compares with, so it holds what the pages said, not the brief's reading of them. Its `raw_notes` has one block per page:
+One research entry per competitor, titled exactly `Competitor baseline: <competitor name>`, updated in place. It holds what the pages said, not the brief's reading of them. Its `raw_notes` has one block per page:
 
 ```
 <surface> | <url> | <plain or rendered> | read <YYYY-MM-DD>
 <the page's own words: headline, what it says it does, every price, plan and limit, customers and figures it names, dated entries>
 ```
 
+- **Find it.** `get_research_entry(title: ...)` matches part of a title, so check that the title is exactly this one. When several entries match, it returns an error that lists them, newest first, each with its id. Read the first one whose title is exact with `get_research_entry(id)`. None exact: there is no saved baseline.
+- **Update it.** `update_research_entry(id, raw_notes: "<every block>")` replaces the whole text, so send every block: a new one, dated today, for each page whose words changed or that had none, and the others exactly as they were. That includes every page that wasn't read. With no entry, or no `update_research_entry` in the session, save the full set as an entry with the same title: the newest one is used.
 - Copy the words exactly. A paraphrase makes the next comparison report a change that didn't happen.
-- Each entry is complete. When a page couldn't be read this time, copy its block, with its old date, from the previous baseline.
-- The newest entry wins. On a same-day rerun, replace that day's entry with `update_research_entry(id, raw_notes: "<all blocks>")` in place of a second one.
 
-Worked example, continued. On 19 Dec Quiver still can't scan. The pricing page now says "$0.60 per 10,000 delivered events", with no date. The saved baseline of 12 Dec says "$0.40 per 10,000 delivered events". That contradicts the record, so it is a grade A pricing change: Observed `unknown, after 12 Dec`, Captured 19 Dec. The run saves `Competitor baseline: Signalpost 2026-12-19` with the new price, so the run after it doesn't report the same change.
+Worked example, continued. On 19 Dec Quiver still can't scan. The pricing page now says "$0.60 per 10,000 delivered events", with no date. Its saved block, read 12 Dec, says "$0.40 per 10,000 delivered events". That contradicts the record, so it is a grade A pricing change: Observed `unknown, after 12 Dec`, Captured 19 Dec. The docs page returned a 503, so it isn't compared. The run updates the pricing block and leaves the docs block of 12 Dec as it was. On 20 Dec nothing differs: the run saves nothing and is silent.
 
 ## Interval
 
-The watch interval is a workspace choice, asked once. A weekly interval fits a workspace with fewer than ten competitors; a longer interval trades freshness for a smaller number of briefs. The skill uses the interval only to decide whether the intel is stale.
+The watch interval is a workspace choice, asked once. A weekly interval fits a workspace with fewer than ten competitors; a longer interval trades freshness for a smaller number of briefs. The skill uses it only to decide whether a competitor needs a page read. A daily schedule makes it one day. When it isn't known, use 7 days.
