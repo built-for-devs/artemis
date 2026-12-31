@@ -43,6 +43,7 @@ Field names as Quiver stores them:
 | `messaging` | `messagingPillars`, `keyDifferentiators` |
 | `competitors` | `competitiveLandscape`, `whyAlternativesFallShort`, plus `list_competitors` |
 | `voice` | `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage` |
+| `authorVoices` | `authorVoices` (`slug`, `name` and `role` of each), plus `get_author_voice` for the one the piece uses (section 4a) |
 | `proof` | `proofPoints` |
 | `hypotheses` | `activeHypotheses` |
 | `objections`, `switchingDynamics`, `learnings`, `aiVisibility` | the field of that name when present; when absent, say which field is missing and continue without it |
@@ -67,6 +68,32 @@ A skill uses the Quiver tools it names in `metadata.artemis-writes` and the adap
 ## 4. Voice
 
 Every draft uses `brandVoice`. Prefer `wordsToUse`; never use anything in `wordsToAvoid`; use `customerLanguage` for how the audience describes the problem. Claims about the product come only from `proofPoints`, context or a cited source. No invented figures, customers, quotes or dates.
+
+## 4a. Author voices
+
+An author voice says how one named person writes: `identity`, `signaturePhrases`, `sentencePatterns`, `wordsToUse`, `wordsToAvoid`, `bannedPhrases`, and optionally `storyDomain` and `examples`. It sits on top of the company's `brandVoice`, `wordsToUse` and `wordsToAvoid`. It applies only to a piece with a byline: one that goes out under a named person's name.
+
+**Which voice.** The first rule that fits:
+
+1. The author voice the person names, by slug or name. A first name is enough when only one voice has it.
+2. The voice whose `name` matches the byline the person gives in the request, ignoring case. When none matches, go to rule 6: the piece's saved voice belongs to the old byline.
+3. The content piece's `authorVoice`. When Quiver has no voice with that slug, say so and go to rule 4.
+4. The voice whose `name` matches the piece's `author`, ignoring case.
+5. Several could apply and it isn't clear which: ask. In an unattended run, use no author voice and state that assumption.
+6. A byline with no voice: use `brandVoice`, say so in one line, and offer to draft one from that person's own writing with `artemis:context-proposal`. Never borrow another author's voice.
+7. No byline: `brandVoice` only, with nothing to say about author voices.
+
+**How to read it.** `get_context` returns only the list. Read the chosen voice in full with `get_author_voice(slug)` before writing, scoring or editing a line. A voice comes only from Quiver, never from memory, a file, a skill's example or a guess at how the person sounds.
+
+**Older Quiver.** When context has no `authorVoices` field or the `get_author_voice` tool doesn't exist, use `brandVoice` for a bylined piece and say in one line that this Quiver has no author voices. Don't stop, don't offer to draft one, and leave `author_voice` off every save.
+
+**Which wins.** The company's rules win on facts, claims, names, spelling, punctuation and banned words. The author's voice wins on first person, sentence rhythm and structure. So a word in the company's `wordsToAvoid` stays out even when the author's list has it, a `brandVoice` that says "we" gives way to an author who writes "I", and the author's own `wordsToAvoid` and `bannedPhrases` stay out too.
+
+**A voice is not a source.** It says how the person writes, not what happened to them. A first-person experience or result needs the person's own words, a research entry or another source, like any claim. A first-person opinion needs the person's own words, or has to follow from points the piece already sources. Nothing in `signaturePhrases`, `storyDomain` or `examples` proves one.
+
+**Reviewing, editing and scoring.** Never turn an author's way of writing back into the company voice. Where a rubric scores voice against `brandVoice`, score a piece that has an author voice against that voice plus the company rules that win, including with a rubric the workspace saved before author voices existed. One of the author's `bannedPhrases` in a piece with an author voice is a sure-no, whether or not the rubric lists it.
+
+**Saving.** On `save_content` and `update_content`, `author` is the person's display name and `author_voice` is the slug. Send `author_voice` only when a voice was used, with one exception: when `update_content` changes the byline to a person with no voice, or removes it, and the record has an `authorVoice`, send `author_voice: ""` to clear it.
 
 ## 5. Rubric before output
 
@@ -239,11 +266,13 @@ The Quiver calls skills make most often, with their parameters as Quiver defines
 
 `save_research_entry`: `title`, `source_type` (call, interview, survey, review, forum, support_ticket, social, common_room, other), `raw_notes`, and optionally `contact_segment`, `contact_stage` (prospect, customer, churned, never_converted), `research_date`, `campaign_name`, `product_signal`, `product_note`. Quiver extracts summary, themes, sentiment and quotes itself.
 
-`save_content`: `title`, `body` (markdown), and optionally `content_type` (blog_post, case_study, landing_page, changelog, newsletter, social_thread, video_script, doc, other; default blog_post), `slug`, `excerpt`, `meta_title`, `meta_description`, `target_keyword`, `secondary_keywords`, `tags` (use `["artemis", "<skill>", "<audience slug>"]`), `author`, `canonical_url`, `og_title`, `og_description`, `og_image_url`, and `campaign_id` or `campaign_name`. It always saves a draft. There is no `type`, `content`, `skill_used` or `status` parameter.
+`save_content`: `title`, `body` (markdown), and optionally `content_type` (blog_post, case_study, landing_page, changelog, newsletter, social_thread, video_script, doc, other; default blog_post), `slug`, `excerpt`, `meta_title`, `meta_description`, `target_keyword`, `secondary_keywords`, `tags` (use `["artemis", "<skill>", "<audience slug>"]`), `author` (a display name), `author_voice` (an author voice's slug, section 4a), `canonical_url`, `og_title`, `og_description`, `og_image_url`, and `campaign_id` or `campaign_name`. It always saves a draft. There is no `type`, `content`, `skill_used` or `status` parameter.
 
 `list_content`: `status` (draft, review, approved, published, archived), `content_type`, `campaign_id` or `campaign_name`, `limit` (default 20). There is no audience or tag filter: filter the returned rows by title, or read `get_content` for tags.
 
 `list_artifacts`: `type`, `status`, `campaign_id` or `campaign_name`, `limit` (default 20). There is no tag filter, and the rows hold no tags: `id`, `title`, `type`, `status`, `campaign`, `skill_used`, `created_at`. Where a skill says "tagged `<tag>`" or "filtered to the tag", list with `limit: 100` and keep the rows whose `skill_used` is `artemis:<tag>` or whose title starts with that deliverable's name ("Strategy: ..."). `get_artifact` returns the tags. A list that shows no such row on titles either means there is none.
+
+`get_author_voice`: `{ "slug": "marit-solheim" }` returns that voice in full; an unknown slug errors and names the known ones. `{}` returns the same list of `slug`, `name` and `role` as `get_context`. `get_content` returns a piece's `author` and `authorVoice` (the slug).
 
 `update_content`: `content_id` or `slug` to find the piece, then any `save_content` field to change, plus `new_slug` and `published_at` (ISO 8601). `tags` replaces the whole list.
 

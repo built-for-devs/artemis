@@ -1,0 +1,6 @@
+{
+  "_note": "A workspace with an empty author voice list; the profile is in the prompt.",
+  "context": {
+    "authorVoices": {}
+  }
+}

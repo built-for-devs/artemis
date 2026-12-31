@@ -36,6 +36,7 @@ The skeleton printed after every `artemis:social-publish` run. One record per de
   ```text
   Length: <n> of <limit> characters (counted with code)
   or, with no code tool: Length: about <n> of <limit> characters (counted by hand: <a> + <b> + <c> + ... = <sum>)
+  or, for a short post with no code tool: Length: at most <n> of <limit> characters (word bound: (<w1> + <w2> + ...) words x 15 + <link> link = <n>; on X, link as 23)
   Link: <count> link, UTMs <present or missing>
   Vocabulary: <none found or the word>
   Placeholders: <none found or the text>

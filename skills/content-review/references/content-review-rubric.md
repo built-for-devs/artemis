@@ -15,21 +15,21 @@ Score each dimension 0 to 5 from the piece alone. Add up the total. For routing,
 ## Dimensions
 
 ### 1. Voice fit
-**What's scored:** register, person, sentence rhythm and punctuation against `brandVoice` and published pieces for the audience.
+**What's scored:** register, person, sentence rhythm and punctuation against `brandVoice` and published pieces for the audience. A piece with an author voice is scored on register, person and rhythm against that voice and the author's own published pieces, and on punctuation against the company's rules.
 
 **Score guide:**
-- 0 = a register the voice rules out
-- 2 = voice drifts between sections
+- 0 = a register the voice rules out, or another author's voice
+- 2 = voice drifts between sections, or a piece with an author voice reads as the company
 - 4 = consistent; a few phrases a reader would call generic
-- 5 = indistinguishable from the workspace's best published piece
+- 5 = indistinguishable from the workspace's best published piece, or, with an author voice, someone who knows the author would believe they wrote it
 
 **Maps to:** Cross-cutting.
 
 ### 2. Vocabulary
-**What's scored:** `wordsToUse` and `customerLanguage` present, `wordsToAvoid` absent, context's terms for the product and the problem.
+**What's scored:** `wordsToUse` and `customerLanguage` present, `wordsToAvoid` absent, the author's `bannedPhrases` absent when the piece has an author voice, context's terms for the product and the problem.
 
 **Score guide:**
-- 0 = any `wordsToAvoid` term, or the product named inconsistently
+- 0 = any `wordsToAvoid` term or banned phrase of the author's, or the product named inconsistently
 - 2 = no `wordsToUse` terms; the problem described in the company's words, not the customer's
 - 4 = context's terms throughout; one lapse
 - 5 = the audience's own phrases carry the argument and no term varies
@@ -95,7 +95,7 @@ Any one of these present means the output is good enough to move on whatever the
 
 Any one of these present means the output is an automatic low:
 
-- Uses a word from `wordsToAvoid`.
+- Uses a word from `wordsToAvoid`, or one of the author's `bannedPhrases` when the piece has an author voice.
 - States a figure, customer or quote not in context, research or a cited source.
 - Contradicts `positioningStatement` or a `proofPoints` entry.
 - Describes product behaviour with no documentation or proof point behind it.

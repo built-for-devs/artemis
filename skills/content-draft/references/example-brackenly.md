@@ -17,6 +17,7 @@ Audience: backend-leads · blog_post · slot 4 Dec 2026 (pillar: Reliability) ·
 | Reader | backend-leads: "will a flag outage take my API down?" |
 | Thesis | A flag lookup that waits on the network turns the flag service's outage into yours. |
 | Pillar | Reliability |
+| Byline and voice | none; company voice |
 | Journey stage | First Impression |
 | Next step | Read the local-evaluation quickstart: /docs/local-eval |
 | Target length | 200 to 1,600 words, set by the evidence |

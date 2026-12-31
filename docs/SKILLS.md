@@ -79,7 +79,7 @@ A skill may also declare `artemis-quiver-tools` in its metadata: the exact Quive
 | [`ai-visibility`](../skills/ai-visibility/SKILL.md) | Know whether AI assistants (ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews and Google AI Mode) name, cite and recommend the brand, who they name instead. | ai-visibility, treg (optional), magister (optional) | per-item yes_no |
 | [`change-pipeline`](../skills/change-pipeline/SKILL.md) | When a merge or deploy happens in a watched product repo and the team wants to know which changes users will notice. | repo | none |
 | [`community-reply`](../skills/community-reply/SKILL.md) | A reply drafted to a thread in a community, forum, subreddit, Discord, Slack group or Hacker News: in the brand's voice, answer first, one link at most. | none | yes_no |
-| [`content-draft`](../skills/content-draft/SKILL.md) | A post written in the workspace's voice for one audience, from a calendar slot or a topic: blog post, technical explainer, social thread, video script or doc. | none | yes_no |
+| [`content-draft`](../skills/content-draft/SKILL.md) | A post written for one audience from a calendar slot or topic, in the workspace's voice or a named author's: blog post, technical explainer, social thread. | none | yes_no |
 | [`content-publish`](../skills/content-publish/SKILL.md) | Carries out an approved publish decision: opens the pull request or creates the CMS entry for a content item, then completes the decision with the result link. | publish | none |
 | [`content-recycle`](../skills/content-recycle/SKILL.md) | Published posts redrafted in new formats: a thread, a doc, a script, a newsletter block, from the posts that earned it. | none | per-item yes_no |
 | [`content-review`](../skills/content-review/SKILL.md) | An editorial pass on a piece of content before it goes anywhere: voice, principles, claims and vocabulary checked against the workspace's context. | none | none |
@@ -196,7 +196,7 @@ A skill may also declare `artemis-quiver-tools` in its metadata: the exact Quive
 
 | Skill | What it does | Adapters | Ends with |
 |---|---|---|---|
-| [`context-proposal`](../skills/context-proposal/SKILL.md) | When a skill or the person has a reason to change Quiver context (positioning, audiences, messaging, competitors, voice, vocabulary, proof points, hypotheses, objections. | none | yes_no |
+| [`context-proposal`](../skills/context-proposal/SKILL.md) | When a skill or the person has a reason to change Quiver context (positioning, audiences, messaging, competitors, voice, author voices, vocabulary, proof points. | none | yes_no |
 | [`exec-update`](../skills/exec-update/SKILL.md) | An update or one-pager for executives in business terms, built from the week's and month's reports. | none | yes_no |
 | [`job-post`](../skills/job-post/SKILL.md) | A job description for a marketing or developer relations role, written from the strategy and the gaps in the team. | none | yes_no |
 | [`plan-30-60-90`](../skills/plan-30-60-90/SKILL.md) | A 30/60/90/365-day plan for a new marketing or developer relations lead or hire, built from the strategy: what they learn, change, own and deliver at each mark. | none | yes_no |
