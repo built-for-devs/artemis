@@ -70,7 +70,7 @@ Treg would add traffic and keyword movement for both domains; it is not connecte
 
 ## Variant: a run with one new competitor and no scan
 
-Two weeks later, Tallyhook adds Signalpost to the watch list. The workspace has no AI model connected, so Quiver has not scanned Signalpost and can't re-scan Relaybox or Hookmill. The run reads the watched pages itself, with the `browser` adapter, plain HTML first. Only the parts that differ from the brief above are shown.
+Two weeks later, Tallyhook adds Signalpost to the watch list. The workspace has no AI model connected, so Quiver has not scanned Signalpost and can't re-scan Relaybox or Hookmill. Signalpost has no saved baseline either. The run reads the watched pages itself with the session's fetch tool, as plain HTML. Every page has its main content without JavaScript, so no browser is needed. Only the parts that differ from the brief above are shown.
 
 ### 1. What needs a response
 
@@ -91,7 +91,7 @@ No change reached the threshold.
 - **What it doesn't say:** nothing about retry schedules or ordering on the homepage, pricing page or docs index.
 - **Against our context:** bills per event, against our differentiator "flat price per endpoint, no event meter". Silent on our pillar "Retries you can reason about".
 - **Watch next time:** a free tier on the pricing page; an ordering or retries page in the docs.
-- **Read:** signalpost.example, signalpost.example/pricing, signalpost.example/docs, all plain HTML, 11 Dec 2026.
+- **Read:** signalpost.example, signalpost.example/pricing, signalpost.example/docs, all plain, 11 Dec 2026.
 
 ### 3. Reading against our positioning
 
@@ -111,8 +111,25 @@ No responses.
 
 | Competitor | Window | Newest scan | Scan decision | Pages read in session | Not covered |
 |---|---|---|---|---|---|
-| Relaybox | 27 Nov to 11 Dec | 27 Nov | can't scan: no AI model connected | browser, plain; compared with the 27 Nov scan | none |
-| Hookmill | 27 Nov to 11 Dec | 27 Nov | can't scan: no AI model connected | browser, plain; compared with the 27 Nov scan | none |
-| Signalpost | baseline | none | can't scan: no AI model connected | browser, plain | Changelog, none listed |
+| Relaybox | 27 Nov to 11 Dec | 27 Nov | can't scan: no AI model connected | fetch, plain; compared with the 27 Nov scan | none |
+| Hookmill | 27 Nov to 11 Dec | 27 Nov | can't scan: no AI model connected | fetch, plain; compared with the 27 Nov scan | none |
+| Signalpost | baseline | none | can't scan: no AI model connected | fetch, plain; nothing to compare with | Changelog, none listed |
+
+Saved for the next run to compare with: the research entries `Competitor baseline: Signalpost 2026-12-11` and `Competitor baseline: Hookmill 2026-12-11` (its homepage differs from the 27 Nov extract). The pricing block of the first:
+
+```
+pricing | https://signalpost.example/pricing | plain | read 2026-12-11
+"$0.40 per 10,000 delivered events. No free tier."
+```
 
 Seen keys marked after the save: `signalpost-baseline-2026-12-11`, `hookmill-homepage-replay-any-hour-2026-12-11`.
+
+### The next run
+
+On 18 Dec Quiver still can't scan. Signalpost's pricing page has changed, with no date on it and no announcement. The run compares it with the saved baseline and reports one change:
+
+| # | Competitor | Change | Type | Evidence grade | Source | Observed | Captured | Significance | Anchor |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Signalpost | Price per 10,000 delivered events went from "$0.40" to "$0.60" | pricing | A | signalpost.example/pricing | unknown, after 11 Dec | 18 Dec | 4 | Differentiator "flat price per endpoint, no event meter"; platform-engineers |
+
+Coverage for Signalpost: window 11 to 18 Dec, `fetch, plain; compared with the 11 Dec saved baseline`. The run then saves `Competitor baseline: Signalpost 2026-12-18` with the new price.
