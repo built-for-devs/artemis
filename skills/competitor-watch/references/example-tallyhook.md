@@ -115,7 +115,7 @@ No responses.
 | Hookmill | 27 Nov to 11 Dec | 27 Nov | can't scan: no AI model connected | fetch, plain; compared with the 27 Nov scan | none |
 | Signalpost | baseline | none | can't scan: no AI model connected | fetch, plain; nothing to compare with | Changelog, none listed |
 
-Saved for the next run to compare with: the research entries `Competitor baseline: Signalpost 2026-12-11` and `Competitor baseline: Hookmill 2026-12-11` (its homepage differs from the 27 Nov extract). The pricing block of the first:
+Saved for the next run to compare with: the research entries `Competitor baseline: Signalpost` and `Competitor baseline: Hookmill` (its homepage has a line the 27 Nov extract doesn't). The pricing block of the first:
 
 ```
 pricing | https://signalpost.example/pricing | plain | read 2026-12-11
@@ -132,4 +132,4 @@ On 18 Dec Quiver still can't scan. Signalpost's pricing page has changed, with n
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Signalpost | Price per 10,000 delivered events went from "$0.40" to "$0.60" | pricing | A | signalpost.example/pricing | unknown, after 11 Dec | 18 Dec | 4 | Differentiator "flat price per endpoint, no event meter"; platform-engineers |
 
-Coverage for Signalpost: window 11 to 18 Dec, `fetch, plain; compared with the 11 Dec saved baseline`. The run then saves `Competitor baseline: Signalpost 2026-12-18` with the new price.
+Coverage for Signalpost: window 11 to 18 Dec, `fetch, plain; compared with the 11 Dec saved baseline`. The run then updates the pricing block of `Competitor baseline: Signalpost` and leaves the others as they were, so the run after it doesn't report the same change.
