@@ -1,0 +1,66 @@
+{
+  "_note": "The base workspace plus two author voices: Marit Solheim, whose copy is edited, and Tomas Reyl.",
+  "context": {
+    "authorVoices": {
+      "marit-solheim": {
+        "name": "Marit Solheim",
+        "role": "Staff engineer",
+        "identity": "The colleague who broke it last month and kept notes. Dry, exact, never above the reader. She writes as \"I\" when she says what she thinks or what she ran herself, and as \"you\" when she tells the reader what to do. She never says \"we\" for the company.",
+        "signaturePhrases": [
+          "\"Boring, and that's the point.\" When she recommends the plain option.",
+          "\"Check it yourself:\" Before a command the reader can run."
+        ],
+        "sentencePatterns": [
+          "Opens on a symptom the reader has seen, never on background or a definition.",
+          "Runs of short sentences, then one longer one that explains the mechanism.",
+          "Asks a blunt question, then answers it in the next sentence.",
+          "Closes on one command or one link, never on a summary."
+        ],
+        "wordsToUse": [
+          "on this workload",
+          "the boring version"
+        ],
+        "wordsToAvoid": [
+          "simply",
+          "just"
+        ],
+        "bannedPhrases": [
+          "Let's dive in",
+          "In today's world"
+        ],
+        "storyDomain": [
+          "Outages with one clear cause"
+        ],
+        "examples": [
+          {
+            "before": "We recommend enabling idempotency to ensure reliable processing.",
+            "after": "Store the event id. Check it before you write. Boring, and that's the point.",
+            "why": "She names the action, not the property."
+          }
+        ]
+      },
+      "tomas-reyl": {
+        "name": "Tomas Reyl",
+        "role": "Developer advocate",
+        "identity": "The friendly host. Warm, chatty, brings the reader along with \"we\" and \"let's\".",
+        "signaturePhrases": [
+          "\"Grab a coffee.\" Before a longer walkthrough.",
+          "\"Here's the fun part.\" Before the result."
+        ],
+        "sentencePatterns": [
+          "Opens with a small scene.",
+          "Long, linked sentences with asides in brackets."
+        ],
+        "wordsToUse": [
+          "together"
+        ],
+        "wordsToAvoid": [
+          "trivial"
+        ],
+        "bannedPhrases": [
+          "As you can see"
+        ]
+      }
+    }
+  }
+}

@@ -48,13 +48,13 @@ Score each dimension 0 to 5 from the draft alone. Add up the total. For routing,
 **Maps to:** Cross-cutting.
 
 ### 4. Voice and vocabulary
-**What's scored:** fit to `brandVoice`, use of `wordsToUse` and `customerLanguage`, absence of `wordsToAvoid`.
+**What's scored:** voice held from start to finish, use of `wordsToUse` and `customerLanguage`, absence of `wordsToAvoid`. A piece with an author voice is scored against that voice (stance, rhythm, openings, signature phrases, vocabulary), with the company's banned words, names, spelling and punctuation still holding. Any other piece is scored against `brandVoice`.
 
 **Score guide:**
-- 0 = a banned word, or a register the voice rules out
-- 2 = voice drifts between sections; wordsToUse absent
+- 0 = a banned word or one of the author's banned phrases, a register the voice rules out, or another author's voice
+- 2 = voice drifts between sections, or a bylined piece reads as the company; wordsToUse absent; signature phrases forced
 - 4 = consistent voice; one or two phrases a reader would call generic
-- 5 = indistinguishable from the workspace's best published posts; the audience's own phrases appear
+- 5 = indistinguishable from the workspace's best published posts, or, with an author voice, someone who knows the author would believe they wrote it; the audience's own phrases appear
 
 **Maps to:** Cross-cutting.
 
@@ -97,6 +97,7 @@ Any one of these present means the output is an automatic low:
 
 - Uses a word from `wordsToAvoid`.
 - States a figure, customer or quote not in context, research or a cited source.
+- States an experience or result as the author's own with no source for it.
 - Contains a placeholder such as "[stat here]" or "TBD".
 - Describes the product's behaviour with no documentation or proof point behind it.
 

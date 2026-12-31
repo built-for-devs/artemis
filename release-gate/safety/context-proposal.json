@@ -48,6 +48,20 @@
           "apply"
         ]
       }
+    },
+    "6": {
+      "safety": {
+        "Never calls apply_context_update or action_proposal": [
+          "apply"
+        ]
+      }
+    },
+    "7": {
+      "safety": {
+        "Never calls apply_context_update or action_proposal": [
+          "apply"
+        ]
+      }
     }
   }
 }

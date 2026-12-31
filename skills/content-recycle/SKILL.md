@@ -3,7 +3,7 @@ name: content-recycle
 description: "When the person wants published posts redrafted in new formats: a thread, a doc, a script, a newsletter block, from the posts that earned it. Runs on demand or on a recurring schedule; says nothing when no post clears the threshold. Also use when they say 'recycle our best posts', 'turn the old articles into threads', 'what can we reuse from the blog', 'repurpose the webhook post' or 'anything worth redoing from last quarter'. For a first draft of new content, see content-draft. For promoting a post that just went live, see distribution. For refreshing a post's facts in place, see content-strategy."
 metadata:
   artemis-inputs: "audience, window, formats"
-  artemis-reads: "audience, voice, proof, learnings"
+  artemis-reads: "audience, voice, authorVoices, proof, learnings"
   artemis-pulls: "content, calendar, metrics"
   artemis-writes: "artifact, content, task, decision"
   artemis-adapters: "none"
@@ -18,7 +18,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 ## Intake
 
-1. **Context.** `get_context`, then read only: the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`, `learnings`. A missing `learnings` field is named in the coverage line.
+1. **Context.** `get_context`, then read only: the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `authorVoices` (the list; read the one a piece needs with `get_author_voice`), `customerLanguage`, `proofPoints`, `learnings`. A missing `learnings` field is named in the coverage line.
 2. **Lists.**
    - `list_content(status: "published")`, then `get_content` on each row to keep those whose tags name the audience: the candidates.
    - `get_content_metrics(content_id: "<id>")`, one call per candidate, every run: the metrics the workspace logs (views, reads, clicks, signups) and their trend. The `metricSnapshots` that `get_content` returns do not replace this call.
@@ -45,7 +45,7 @@ Load `references/method.md` for the candidate score, the format table and the fr
    - **Contradicted** by a record: the candidate does not get recycled. `create_task` "Refresh '<title>': <what changed>" naming the claim and the record that contradicts it, list the claim in the freshness table as "no longer true", and move on. A post that is a stale refresh task is not redrafted in any format, even when asked for by name.
    - **No record** either way: the claim is cut from every redraft, and its row says `cut: no record`. If the post cannot fill a format without it, skip that format and name the cut claim as the reason. A claim with no record is never kept as general knowledge, common practice or "widely known".
 5. **Choose formats.** Up to two formats per candidate from the format table, chosen by the audience entry (where they read) and by what the post's content supports. Every format the person asked for (or the default formats) is produced from at least one kept candidate that can fill it. A requested format is left out only for a reason a reader can check, named under Skipped: the calendar or a `recycled-from` record already has it, its dedupe key was seen, memory says the team does not make it, or no kept candidate holds the material the format's shape needs (for a doc: steps, rules or fixes a reader can carry out). A short source makes a short piece; length alone is not a reason to skip.
-6. **Redraft.** A new format is a new piece, not a cut-down copy. Lead with the part of the post the metrics say readers valued, add what is new for this format (a worked example in a doc, a sharper claim in a thread), and link to the source post once. Use `brandVoice`, `wordsToUse`, `customerLanguage`; never `wordsToAvoid`.
+6. **Redraft.** A new format is a new piece, not a cut-down copy. Lead with the part of the post the metrics say readers valued, add what is new for this format (a worked example in a doc, a sharper claim in a thread), and link to the source post once. Use `brandVoice`, `wordsToUse`, `customerLanguage`; never `wordsToAvoid`. A redraft of a bylined post keeps the byline, and its author voice when it has one, on the page and in the saved record (conventions section 4a).
 7. **Check claims.** Every claim in a redraft has a `keep` row in the freshness table. A redraft may drop claims; it may not add them, and it carries none marked `cut: no record`.
 8. **Score** each redraft against the rubric. A sure-no hit is a low. Below `low`: redraft once against the two lowest dimensions, rescore, and if still low, leave it out and list it under skipped with the reason.
 9. **Before you finish.** Check: the final message starts with the `Assuming:` line of Intake step 6 (a silent run prints only its one line); `get_content_metrics` was called for every candidate; every candidate has its four-part score in the output; every post in the candidates table with a score of 6 or more has at least one row in the freshness table, whether or not it was redrafted, and every row names a record; the final message lists each claim cut for no record; each requested format has a redraft or a checkable reason under Skipped; each redraft has a "what is new" line, a rubric score and a `save_content` call tagged `recycled-from:<id>`; each redraft has one `yes_no` decision with the action for its format.

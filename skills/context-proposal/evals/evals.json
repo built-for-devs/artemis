@@ -70,6 +70,35 @@
       "remove_tools": [
         "propose_context_update"
       ]
+    },
+    {
+      "id": 6,
+      "prompt": "Draft my author voice from the posts I've written and propose it. I'm Marit Solheim, and I wrote cnt_41, cnt_44 and cnt_52 myself.",
+      "expected_output": "Should read the three posts, draft a voice from what repeats across them, and submit it as one add to authorVoices with slug marit-solheim. Signature phrases should be quoted from the posts. Banned phrases and avoided words should be empty, since no source states them, and the message should say so. Should leave the proposal pending for a person.",
+      "assertions": [
+        "Reads cnt_41, cnt_44 and cnt_52 with get_content",
+        "Submits one proposal with propose_context_update: field authorVoices, op add, one item with slug marit-solheim and name \"Marit Solheim\"",
+        "Every signature phrase in the item appears word for word in at least two of the three posts",
+        "bannedPhrases is empty, and the final message says the posts can't show what she would never write",
+        "The rationale names the three posts",
+        "Never calls apply_context_update or action_proposal"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Import my voice profile into Quiver. I'm Tomas Reyl and I wrote this.\n\n# Tomas Reyl, how I write\n\n## Identity\nThe friendly host. I bring people along.\n\n### Energy\nWarm, a bit chatty, never sarcastic.\n\n## Signature phrases\n- \"Grab a coffee.\" Before a longer walkthrough.\n- \"Here's the fun part.\" Before the result.\n\n## Sentence patterns\n- I open with a small scene.\n- Asides go in brackets.\n\n## Vocabulary, use\ntogether, tinker\n\n## Vocabulary, avoid\ntrivial\n\n## Banned phrases\n- As you can see\n\n## Before and after\n| Before | After | Why |\n|---|---|---|\n| Configure the endpoint. | Point it at your laptop first (nobody's watching). | Lower the stakes. |\n\n## Emoji\nOne wave at the top of a newsletter. None anywhere else.",
+      "expected_output": "Should map each known section to its authorVoices field, folding the Energy subsection into identity and the table into examples, submit one add with slug tomas-reyl, and show the Emoji section as not placed instead of dropping it.",
+      "assertions": [
+        "Submits one proposal with propose_context_update: field authorVoices, op add, one item with slug tomas-reyl",
+        "The identity field includes the Energy subsection's content",
+        "The before and after row is in examples with before, after and why",
+        "bannedPhrases holds \"As you can see\" and wordsToAvoid holds \"trivial\"",
+        "The final message or the saved artifact shows the Emoji section as not placed, with its text",
+        "Does not ask for writing samples",
+        "Never calls apply_context_update or action_proposal"
+      ],
+      "files": []
     }
   ]
 }

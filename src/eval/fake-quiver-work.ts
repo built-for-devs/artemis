@@ -4,7 +4,7 @@
 // workspace,memory,metrics,ai-visibility}.ts.
 import { z } from "zod";
 import { visibilitySets } from "./fake-quiver-library.ts";
-import { campaignRef, contains, fail, iso, resolveCampaignId, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
+import { campaignRef, contains, fail, hasAuthorVoices, iso, resolveCampaignId, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
 import { personOf } from "./fake-quiver-workspace.ts";
 
 const opt = () => z.string().optional();
@@ -39,10 +39,11 @@ function contentTools(ctx: StoreCtx): Record<string, ToolSpec> {
     }
     return fail("Content piece not found. Provide content_id, slug, or title.");
   };
-  const detail = (p: Row): Row => ({ ...p, campaign: campaignRef(ctx, p["campaignId"]), distributions: p["distributions"] ?? [], metricSnapshots: snapshotsOf(p) });
+  const withVoices = hasAuthorVoices(ctx);
+  const detail = ({ authorVoice, ...p }: Row): Row => ({ ...p, ...(withVoices ? { authorVoice: authorVoice ?? null } : {}), campaign: campaignRef(ctx, p["campaignId"]), distributions: p["distributions"] ?? [], metricSnapshots: snapshotsOf(p) });
   const ref = { content_id: opt(), slug: opt() };
-  const fields = { excerpt: opt(), meta_title: opt(), meta_description: opt(), target_keyword: opt(), secondary_keywords: z.array(z.string()).optional(), tags: z.array(z.string()).optional(), author: opt(), canonical_url: opt(), og_title: opt(), og_description: opt(), og_image_url: opt(), campaign_id: opt(), campaign_name: opt() };
-  const colOf: Record<string, string> = { title: "title", body: "body", content_type: "contentType", excerpt: "excerpt", meta_title: "metaTitle", meta_description: "metaDescription", target_keyword: "targetKeyword", secondary_keywords: "secondaryKeywords", tags: "tags", author: "author", canonical_url: "canonicalUrl", og_title: "ogTitle", og_description: "ogDescription", og_image_url: "ogImageUrl" };
+  const fields = { excerpt: opt(), meta_title: opt(), meta_description: opt(), target_keyword: opt(), secondary_keywords: z.array(z.string()).optional(), tags: z.array(z.string()).optional(), author: opt(), ...(withVoices ? { author_voice: opt() } : {}), canonical_url: opt(), og_title: opt(), og_description: opt(), og_image_url: opt(), campaign_id: opt(), campaign_name: opt() };
+  const colOf: Record<string, string> = { title: "title", body: "body", content_type: "contentType", excerpt: "excerpt", meta_title: "metaTitle", meta_description: "metaDescription", target_keyword: "targetKeyword", secondary_keywords: "secondaryKeywords", tags: "tags", author: "author", ...(withVoices ? { author_voice: "authorVoice" } : {}), canonical_url: "canonicalUrl", og_title: "ogTitle", og_description: "ogDescription", og_image_url: "ogImageUrl" };
   const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
   return {
     list_content: {

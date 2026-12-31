@@ -3,7 +3,7 @@ name: distribution
 description: "When the person wants a live post turned into per-channel drafts with tracked links: LinkedIn, X, community threads, a newsletter blurb, each written natively, each with its own UTMs. Also use when they say 'distribute this post', 'promote the article we just published', 'write the social posts for this', 'where should this go and what do we say', 'make the UTM links' or 'we published it, now what'. For the weekly social calendar, see social. For a full launch, see launch. For turning old posts into new formats, see content-recycle."
 metadata:
   artemis-inputs: "audience, content id or live URL, channels"
-  artemis-reads: "audience, messaging, voice, proof"
+  artemis-reads: "audience, messaging, voice, authorVoices, proof"
   artemis-pulls: "content, campaigns"
   artemis-writes: "artifact, decision"
   artemis-adapters: "none"
@@ -18,7 +18,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 ## Intake
 
-1. **Context.** `get_context`, then read only: the audience entry (where they read, what they follow, how they describe the problem), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`.
+1. **Context.** `get_context`, then read only: the audience entry (where they read, what they follow, how they describe the problem), `messagingPillars`, `keyDifferentiators`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `authorVoices` (the list; read the one a piece needs with `get_author_voice`), `customerLanguage`, `proofPoints`.
 2. **The post.** `get_content` for the content id, the slug or a title word the person gave ("the grep post": `list_content(status: "published")` and take the post whose title has that word), or the live URL when the post is not in Quiver. The record must be published and carry its live URL. A draft, or a published record with no URL, stops the run: print "This post isn't live yet. Publish it first with `artemis:content-publish`, then run this again." and nothing else. Call no more tools, write no drafts, and create no decision, not even an `answer` decision: a post that is not live is a stop, not a missing input.
 3. **Lists.** `list_campaigns`: a campaign the post belongs to supplies the `utm_campaign` value. `list_content`, then `get_content` on the rows whose tags name the same audience: earlier kits' channels and wording, so drafts don't repeat them.
 4. **Memory.** `recall(query: "distribution <audience>", scope: "me")` and `scope: "workspace"` when the memory tools exist: which channels this person skips, who posts from which account.
@@ -34,7 +34,7 @@ Load `references/method.md` for channel formats, the UTM rule and the community 
 3. **Draft natively.** Follow the format of each channel in `references/method.md`. Never post the same text on two channels. One link per draft, always the post's live URL with that channel's UTMs.
 4. **Build the UTMs.** `utm_source` is the channel, `utm_medium` the kind, `utm_campaign` the campaign slug or the post slug, `utm_content` the angle. Lowercase, hyphens, no spaces. Write the full URLs in the UTM table; a reader copies from the table.
 5. **Check claims.** Every number, name and comparison in a draft is in the post's evidence table or `proofPoints`. A draft may leave claims out; it may not add them.
-6. **Check voice and vocabulary.** `brandVoice`, `wordsToUse`, `wordsToAvoid`. Drafts for a person's account are first person and say what that person did; drafts for the company account say "we".
+6. **Check voice and vocabulary.** `brandVoice`, `wordsToUse`, `wordsToAvoid`. Drafts for a person's account are first person, say what that person did, and use that person's author voice (conventions section 4a); drafts for the company account say "we".
 7. **Disclose.** A draft in a community says the poster works at the company in its first or second sentence, and leads with something useful to the thread without the link.
 8. **Score.** Against the rubric. A sure-no hit is a low. Below `low`: redraft once against the two lowest dimensions and rescore.
 9. **Save and decide.** As in Output.

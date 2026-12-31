@@ -3,7 +3,7 @@ name: newsletter
 description: "When the person wants a newsletter issue written from the period's published content, launches and signals, in the workspace's voice, and pushed to the email tool as a draft. Also use when they say 'write this month's newsletter', 'put together the issue', 'what should go in the next send', 'newsletter draft', 'roundup of what we shipped and wrote' or 'push the issue to Loops'. For lifecycle and drip sequences, see emails. For a one-off announcement email, see launch. For cold outreach, see cold-email."
 metadata:
   artemis-inputs: "audience, period, issue number"
-  artemis-reads: "positioning, audience, voice, proof"
+  artemis-reads: "positioning, audience, voice, authorVoices, proof"
   artemis-pulls: "content, calendar, research, quotes, artifacts"
   artemis-writes: "artifact, content, decision"
   artemis-adapters: "email"
@@ -18,7 +18,7 @@ Load `artemis:conventions` first. It wins on tools, Quiver reads and writes, sco
 
 ## Intake
 
-1. **Context.** `get_context`, then read only: `positioningStatement`, the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `proofPoints`.
+1. **Context.** `get_context`, then read only: `positioningStatement`, the audience entry, `brandVoice`, `wordsToUse`, `wordsToAvoid`, `authorVoices` (the list; read the one a piece needs with `get_author_voice`), `customerLanguage`, `proofPoints`.
 2. **Period and number.** `list_content(content_type: "newsletter")`: the latest published issue (status published; ignore drafts) gives the number and the end of the last period; the new issue is that number plus one. The new period runs from that date to the issue date. With no earlier issue, ask for both in a session (step 7); in an unattended run the period is the last 28 days and the number is 1, stated as assumptions.
 3. **Lists for the period.**
    - `list_content(status: "published")` rows with `published_at` in the period, then `get_content` to keep those tagged with the audience: posts, guides, changelog entries.
@@ -37,7 +37,7 @@ Load `references/method.md` for item selection, subject lines and the carry-out 
 1. **Pool the items.** Every published piece, launch and signal in the period, each with its source id and link.
 2. **Select.** One lead, two to four items. An item stays when it is new in the period, relevant to the audience entry, linkable, and has a next step for the reader. Everything else goes in the "left out" table with a reason. A thin period gets a shorter issue, not filler. When fewer than two items qualify, say so and stop (check every published piece, launch and signal in the period first): "Only one item qualifies this period. A newsletter of one item is a post; run `artemis:distribution` on it instead."
 3. **Pick the lead.** The item with the most value to the reader without the product: a finding, a procedure, an answer to a question the audience asked. A launch leads only when the audience entry says they follow releases closely.
-4. **Write.** Lead in 120 to 200 words; other items in 40 to 90 words each, each ending in one link. Use `brandVoice`, `wordsToUse`, `customerLanguage`; never `wordsToAvoid`. Signals appear as "A question we got" with the question as the customer asked it and the answer, sourced to the research entry or quote.
+4. **Write.** Lead in 120 to 200 words; other items in 40 to 90 words each, each ending in one link. Use `brandVoice`, `wordsToUse`, `customerLanguage`; never `wordsToAvoid`. An issue signed by a person is written in their author voice (conventions section 4a). Signals appear as "A question we got" with the question as the customer asked it and the answer, sourced to the research entry or quote.
 5. **Subject and preview.** Three subject options, the strongest recommended, each under 50 characters and specific to the lead. Preview text of 40 to 90 characters that adds to the subject.
 6. **Links.** One link per item. UTMs: `utm_source=newsletter`, `utm_medium=email`, `utm_campaign=newsletter-<number>`, `utm_content=<item slot>`.
 7. **Check claims.** Every number, name and comparison traces to the item's source or `proofPoints`. The newsletter may shorten a source's claim; it may not strengthen it.

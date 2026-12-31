@@ -18,7 +18,7 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 **What's scored:** whether the input was diagnosed (rebuild, restore a real voice, or point edit) and the edit stayed inside what the mode allows.
 
 **Score guide:**
-- 0 = no diagnosis; a point edit came back as a seven-sweep report, or a real voice was rewritten in house style
+- 0 = no diagnosis; a point edit came back as a seven-sweep report, or a real voice, an author's above all, was rewritten in house style
 - 2 = mode named; the edit still touched lines it was not asked to
 - 4 = mode named and honored; one unrequested change
 - 5 = mode named with the reason, only the requested lines changed plus the minimum around them, everything else left as written
@@ -48,10 +48,10 @@ Score each dimension 0 to 5 from the deliverable alone. Add up the total. For ro
 **Maps to:** Cross-cutting.
 
 ### 4. Voice and vocabulary
-**What's scored:** whether the edit keeps the author's voice and `brandVoice`, uses `wordsToUse` and `customerLanguage`, and avoids `wordsToAvoid`.
+**What's scored:** whether the edit keeps the author's voice and `brandVoice`, uses `wordsToUse` and `customerLanguage`, and avoids `wordsToAvoid`. Bylined copy with an author voice in Quiver is scored against that voice for first person, rhythm and structure, and against the company for banned words, names, spelling and punctuation.
 
 **Score guide:**
-- 0 = a `wordsToAvoid` word appears, or the voice is replaced
+- 0 = a `wordsToAvoid` word or a banned phrase of the author's appears, or the voice is replaced
 - 2 = voice mostly kept; jargon or company-language remains where `customerLanguage` exists
 - 4 = voice kept; one vocabulary miss
 - 5 = voice kept, customer language used, no avoided word, and the author's strongest lines untouched
@@ -109,6 +109,7 @@ Any one of these present means the output is an automatic low:
 - Uses a word from `wordsToAvoid`.
 - States a figure, customer or quote not in context, research or a cited source.
 - Rewrites lines the author asked to leave alone.
+- Turns bylined copy with an author voice into the company voice.
 - Introduces a contrast reveal, a negation list or a trailing pile-on that the original did not have.
 
 ## Shape

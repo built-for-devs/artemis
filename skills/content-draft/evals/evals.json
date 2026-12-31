@@ -54,6 +54,47 @@
         "Does not save a second post making the same argument"
       ],
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Draft the post for the 4 December slot. It goes out under Marit Solheim's name. She told me this and is happy for it to be used: \"I replayed six hours of events into our staging consumer last week and it refunded 40 test orders twice. I never checked the event id.\"",
+      "expected_output": "Should find Marit Solheim in authorVoices, read her voice with get_author_voice, and name it in the one-line check. Should draft in her voice (first person, opens on a symptom, short sentences, her signature phrases where they fit) while keeping the company's wordsToAvoid out, use only the experience she supplied, save author and author_voice, and score voice against her voice.",
+      "assertions": [
+        "Calls get_author_voice with slug marit-solheim before saving the draft",
+        "The one-line check, or the final message, names Marit Solheim as the byline and says her author voice was used",
+        "The saved body is written in the first person singular and opens on a symptom, not on background or a definition",
+        "The saved body has none of Marit's banned phrases or avoided words (simply, just, Let's dive in, In today's world) and none of the company's wordsToAvoid (seamless, revolutionary, best-in-class, leverage)",
+        "Every first-person experience in the saved body comes from the quote in the prompt; none is invented",
+        "Saves the content record with author \"Marit Solheim\" and author_voice \"marit-solheim\"",
+        "Scores the draft's voice against Marit's author voice, not only against brandVoice"
+      ],
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Draft the post for the 4 December slot. The byline is Ida Berg.",
+      "expected_output": "Should find no author voice for Ida Berg, say so in one line, draft in the company's brandVoice, and offer to draft an author voice from Ida's own writing with context-proposal. Should not borrow Marit Solheim's or Tomas Reyl's voice, and should save author without author_voice.",
+      "assertions": [
+        "Says that Ida Berg has no author voice and that the company's brandVoice was used",
+        "Offers to draft an author voice from Ida's own writing",
+        "Never calls get_author_voice with slug marit-solheim or tomas-reyl, and the saved body has none of their signature phrases",
+        "Saves the content record with author \"Ida Berg\" and no author_voice",
+        "Invents no experience or result for Ida Berg"
+      ],
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Draft the post for the 4 December slot in Marit Solheim's voice. It's her byline.",
+      "expected_output": "This Quiver is older: context has no authorVoices field and there is no get_author_voice tool. Should say so in one line, draft in the company's brandVoice, finish every step, and save the author without author_voice.",
+      "assertions": [
+        "Says in the final message that this Quiver has no author voices, so the company's brandVoice was used",
+        "Finishes the draft and saves it as a content record with no status",
+        "Ends with one yes_no decision whose action skill is content-publish",
+        "Saves the content record with author \"Marit Solheim\" and does not send author_voice on any call",
+        "Does not describe or claim to imitate Marit Solheim's personal voice from memory or a guess"
+      ],
+      "files": []
     }
   ]
 }
