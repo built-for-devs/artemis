@@ -32,6 +32,7 @@ export const CODE_ONLY_TOOLS: readonly string[] = Object.freeze([
 /** Tools available on Quiver Hosted that the agent reads or writes. */
 export const READ_TOOLS: readonly string[] = Object.freeze([
   "get_context",
+  "get_author_voice",
   "get_context_history",
   "list_proposals",
   "get_dashboard_summary",

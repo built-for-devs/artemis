@@ -13,8 +13,8 @@ The skeleton every run of `pitch` fills. Each section has four parts: **Purpose*
 
 - **Purpose:** the reader decides in a minute whether to read on.
 - **Length:** 100 to 180 words.
-- **Structure:** one paragraph in this order: the developer and the problem, why now, what the product does, the strongest measured number, the ask.
-- **Voice notes:** every figure appears in section 5 with the same value and status. No superlatives, no word from `wordsToAvoid`.
+- **Structure:** one paragraph in this order: the developer and the problem, why now, what the product does, the strongest measured metric named in words with a pointer to section 5, the ask in words with a pointer to section 10.
+- **Voice notes:** no figures: no counts, percentages or amounts (dates are fine). Values live in the tables, each with its status. No superlatives, no word from `wordsToAvoid`.
 
 ## 2. The problem
 
@@ -69,7 +69,7 @@ The skeleton every run of `pitch` fills. Each section has four parts: **Purpose*
   |---|---|---|---|---|
 
   Kinds: do nothing, in-house, open source, platform feature, named competitor.
-- **Voice notes:** every row names a place where the alternative is ahead. Evidence is a research entry, intel record or cited page.
+- **Voice notes:** every "Where it is ahead" cell names a concrete strength from the Evidence source (a capability, a price, a fit, an existing presence), or reads "not found in <what was read>". A scan or monitoring status is never the cell's content. Evidence is a research entry, intel record or cited page.
 
 ## 7. Market and business model (investor mode) or What each side brings (partner mode)
 

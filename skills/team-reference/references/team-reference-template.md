@@ -70,9 +70,13 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 ## 6. Gaps
 
 - **Purpose:** the owner sees what is stale, blank or inferred.
-- **Length:** 0 to 200 words.
-- **Structure:** a list: row, issue (stale, blank, inferred), who confirms, task link.
-- **Voice notes:** one line each. Leave out when none.
+- **Length:** 0 to 200 words. With many stale rows, the cap does not apply: one line per row, however many.
+- **Structure:** a list, one line per stale or blank row: row, issue (stale, blank, inferred), who confirms, task link. Every stale row in the tables above has its own line and its own task. Then one line with the two counts. For example:
+
+  - Linear: stale (last confirmed 2026-06-02). Ines Varga confirms. Task tsk-0412.
+  - blog-post reviewer: inferred, so stale. Dara Okafor confirms. Task tsk-0388 (already open, reused).
+  - 2 stale rows, 2 open tasks.
+- **Voice notes:** never put two rows on one line. Leave out when none.
 
 ## Open decisions
 

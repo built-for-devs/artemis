@@ -60,7 +60,7 @@ The skeleton every run of `office-hours` fills. Each section has four parts: **P
 - **Purpose:** the person publishes the announcement, post and invite.
 - **Length:** 40 to 100 words per channel.
 - **Structure:** a heading per channel (community announcement, social post, calendar invite), then the text.
-- **Voice notes:** real date, time and time zone; one link; what to bring; what is not covered; the recording line. Brand voice.
+- **Voice notes:** every draft, the social post and invite included, has the first session's real date, time and time zone, one link, what to bring, what is not covered and the recording line. Brand voice.
 
 ## 6. Session log
 
@@ -77,15 +77,22 @@ The skeleton every run of `office-hours` fills. Each section has four parts: **P
 
 - **Purpose:** the hosts and the community see what was answered and what is open.
 - **Length:** 150 to 400 words.
-- **Structure:** three parts: the recap post text; a table of feedback items for `artemis:feedback-capture`:
+- **Structure:** four parts, in order:
+  - A question table, one row per question asked:
 
-  | Item | Type | Asker's role | Quote or paraphrase |
-  |---|---|---|---|
+    | # | Asker's role | Class | Answer or open item |
+    |---|---|---|---|
 
-  then a table of tasks:
+  - The recap post text.
+  - A feedback table, the items for `artemis:feedback-capture`:
 
-  | Task | Owner | Due |
-  |---|---|---|
+    | Item | Type | Asker's role | Quote or paraphrase |
+    |---|---|---|---|
+
+  - A task table:
+
+    | Task | Owner | Due |
+    |---|---|---|
 
 - **Voice notes:** no names or quotes without consent. Answers state product facts only from docs, context or proof points. Leave the section out until a session has been held.
 
@@ -94,7 +101,7 @@ The skeleton every run of `office-hours` fills. Each section has four parts: **P
 - **Purpose:** the owner knows how the program is judged.
 - **Length:** 40 to 100 words.
 - **Structure:** the number of sessions before review, the attendance number, the feedback-item number and the keep, change and stop outcomes.
-- **Voice notes:** the person sets the numbers. When they gave none, write proposed numbers and the "You set these numbers" line from `SKILL.md`, plan run step 7.
+- **Voice notes:** only the person's numbers. A number they did not give is a marked blank, `<you set>`, with the "You set these numbers" line from `SKILL.md`, plan run step 7.
 
 ## Open decisions
 

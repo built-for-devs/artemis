@@ -25,6 +25,8 @@ export interface WorkspaceSettings {
   quiverConnected?: boolean;
   notifications?: Row;
   competitiveIntel?: Row;
+  /** A Quiver from before author voices: no authorVoices field, get_author_voice tool or author_voice parameter. */
+  withoutAuthorVoices?: boolean;
   /** The workspace's app origin for `url` links on results (default https://relaywire.quivergtm.dev). */
   appOrigin?: string;
 }

@@ -20,7 +20,7 @@ When the workspace logs no metrics for a post, Performance is 0 and the coverage
 | From | To | Shape | Length |
 |---|---|---|---|
 | `blog_post` | `social_thread` | Claim, one supporting point per post, one example, one link at the end | 5 to 9 posts, 40 to 70 words each |
-| `blog_post` | `doc` | A task-oriented page: prerequisites, numbered steps, expected results, troubleshooting | 400 to 1,000 words |
+| `blog_post` | `doc` | A task-oriented page: prerequisites, numbered steps, expected results, troubleshooting | Up to 1,000 words; a short post makes a short doc |
 | `blog_post` | `video_script` | Hook, problem on screen, demonstration steps with what to say and show, close | 300 to 600 spoken words |
 | `blog_post` | `newsletter` | A block: the finding, one detail, one link | 80 to 150 words |
 | `doc` | `blog_post` | The reasoning behind the steps, with the steps as one worked example | 900 to 1,400 words |
@@ -28,7 +28,11 @@ When the workspace logs no metrics for a post, Performance is 0 and the coverage
 
 ## The freshness check
 
-For each candidate, list: every product behaviour stated, every number, every dated reference, every named tool or version. Check each against `proofPoints`, current documentation (a repo or pages the person supplied) or context. One failed check is enough to move the candidate to a refresh task. The task text names the claim that changed and the source that now says otherwise.
+For each candidate, list its claims: every product behaviour stated, every number given as a measured result, every statement about customers or third parties, every dated reference, every named tool or version. The post's advice to the reader (steps, fixes, rules of thumb) is not on this list; it is what the redraft carries. Check each against `proofPoints`, current documentation (a repo or pages the person supplied), research entries or context. The source post does not count as a record for its own claims.
+
+- A record supports the claim: `keep`, with the record's id or field.
+- A record contradicts it: one is enough to move the candidate to a refresh task. The task text names the claim that changed and the source that now says otherwise.
+- No record either way: `cut: no record`, with the records searched. The claim leaves every redraft; the rest of the post can still be recycled. "General practice" is not a record.
 
 ## What is new
 

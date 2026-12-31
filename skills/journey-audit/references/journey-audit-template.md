@@ -36,8 +36,14 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 ## 3. Stages
 
 - **Purpose:** the owner of each stage sees what happened step by step.
-- **Length:** 70 to 140 words per stage, seven stages, in the journey order.
-- **Structure:** for each of the seven stages an H3 in exactly this form, then a table: `### Adoption (start: <start event>; stop: <stop event>; <mm:ss, or not timed: n steps, n waits>)`. Adoption, Expansion and Advocacy carry their own start and stop events like the first four; a stopped stage adds `, stopped` and a stage that was not walked adds `, not walked`.
+- **Length:** 70 to 140 words per walked, stopped or seeded stage, seven stages, in the journey order. A not-walked stage is exempt: its section is one line.
+- **Structure:** for each of the seven stages an H3 in one of these forms. Every stage states its own start and stop events from `references/method.md`, Adoption, Expansion and Advocacy included.
+  - Walked: `### Adoption (start: <start event>; stop: <stop event>; <mm:ss, or not timed: n steps, n waits>)`, then the table.
+  - Stopped: `### First Value (start: <start event>; stop: <stop event>; <mm:ss or not timed: n steps, n waits>, stopped)`, then the table, ending at the Blocker.
+  - Seeded: `### Adoption (start: <start event>; stop: <stop event>; <mm:ss or not timed: n steps, n waits>, seeded)`, then the table.
+  - Not walked: `### Expansion (start: Adoption stop; stop: next tier cost and limits stated; not walked)`, then one line saying why, such as "Not walked: First Value stopped and no account was supplied." No table.
+
+  The table for the first three forms:
 
   | Step | Clock | What happened | Evidence |
   |---|---|---|---|
@@ -66,7 +72,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | # | Stage | Location | Severity | What happened | Likely cause | Evidence | Minutes lost |
   |---|---|---|---|---|---|---|---|
 
-- **Voice notes:** What happened opens with the screen text in quotation marks, then what went wrong; for something missing, quote the heading or line that stands where it should be. Evidence is the full URL and the call that showed it (`https://example.com/docs (read)`), in every row. Likely cause begins with "Hypothesis:".
+- **Voice notes:** What happened opens with verbatim screen text in quotation marks, then what went wrong, in every row; for something missing, quote the text that is there instead (the nearest heading or button), then `missing: <expected element>`. When the screen shows no text (a silent hang, a blank page, a wait with no progress shown), write `no on-screen text: <what was seen>`, and the Evidence cell must include a screenshot reference or the timing. Evidence is the full URL and the call that showed it, plus the screenshot reference when one was taken (`https://example.com/docs (read; screenshot shot-04)`), in every row. Likely cause begins with "Hypothesis:".
 
 ## 6. Top fixes
 

@@ -83,7 +83,7 @@ The skeleton every page of `site-copy` fills. One document per page. Each sectio
 
 - **Purpose:** gives visitors, search engines and AI assistants direct answers.
 - **Length:** 150 to 500 words.
-- **Structure:** a block per question: the question as a heading, then an answer whose first sentence is complete and 60 words or fewer, then detail.
+- **Structure:** a block per question: the question as a heading, then an answer whose first sentence is a full sentence that directly answers it ("Yes, ...", "No, ...", or the number stated as a sentence) in 60 words or fewer, then detail.
 - **Voice notes:** five to eight questions taken from research, quotes, support or AI visibility prompts. Each has a source. No filler questions.
 
 ## 7. Closing call to action and links
@@ -107,7 +107,7 @@ The skeleton every page of `site-copy` fills. One document per page. Each sectio
   |---|---|---|---|
 
   Allowed is `yes`, `no` or `restricted: <where>`.
-- **Voice notes:** a row marked `no` is removed from the copy before the decision. Numbers carry period and method in the Claim cell.
+- **Voice notes:** one row for every sentence on the page that states a fact or number, FAQ and objection answers included. Only `yes` rows stay on the page; any other row says `cut` under where it appears and the claim is gone from the copy. Numbers carry period and method in the Claim cell.
 
 ## 9. Publishing
 
@@ -117,13 +117,13 @@ The skeleton every page of `site-copy` fills. One document per page. Each sectio
 
   | Item | Value |
   |---|---|
-  | Publish adapter | connected (name) or not connected |
+  | Publish adapter | connected (name), not connected, or not requested (no PR wanted) |
   | Repository | |
   | Path | |
   | Format | |
   | Pull request | none; opened only when the decision is answered yes |
 
-- **Voice notes:** state facts. When the adapter is not connected, say which connection unlocks the pull request.
+- **Voice notes:** state facts. When the adapter is not connected, say which connection unlocks the pull request. When no PR is wanted, Repository and Path say "not requested"; do not ask for them.
 
 ## Open decisions
 

@@ -54,4 +54,4 @@ More than one can apply to a measure; name each. State only what the evidence sh
 
 ## Worked example
 
-Quickstart has 7 steps and 5 commands. Run with the sandbox key: step 3 fails with `Error: unknown option '--region'`. The page names `--region`; the source at `src/cli/init.ts:41` names `--zone`. Time to the stop: 3:55. Accuracy sample 41 of 48 verified (85%), scoring 3. Time to first working result: not reached, scoring 0.
+Quickstart has 7 steps and 5 commands. Run with the sandbox key: step 3 fails with `Error: unknown option '--region'`. The page names `--region`; the source at `src/cli/init.ts:41` names `--zone`. Time to the stop: 3:55. Accuracy sample 22 of 26 verified (85%), scoring 3. Time to first working result: not reached, scoring 0.

@@ -15,16 +15,30 @@ The evidence sets the length. Count the sourced facts before drafting: six facts
 
 ## The claim-checking pass
 
-First read the body one sentence at a time. Each sentence is a row in the evidence table, a question to the reader, or an instruction to the reader. Cut every other sentence.
+First read the body one sentence at a time. Each sentence is a row in the evidence table, a question to the reader, an instruction that states no fact, or, in a piece with an author voice, a signature phrase that states no fact. A checklist item, how-to step or code comment that says how something behaves is a claim and needs a row. Cut every other sentence.
 
 Then, for each sentence that contains a number, a name, a date, a comparison or a verb of effect ("reduces", "prevents"):
 
 1. Find the source: a `proofPoints` entry, a research entry id, a quote id, a supplied document, a public URL.
 2. If the source supports a weaker claim than the sentence makes, rewrite the sentence to the weaker claim.
-3. If there is no source, delete the sentence.
+3. If there is no source, delete the sentence or rewrite it as a question the reader checks in their own docs, and list it in Gaps. It never stays in the body as a statement.
 4. Write the row in the evidence table: claim, source, where it is used.
 
 A sentence that describes how the product behaves needs the documentation or a `proofPoints` entry. Never infer behaviour from the product's name or category.
+
+A first-person sentence is a claim about the author. What they did or saw ("I measured", "this bit me") is sourced only by their own words in the request, a research entry or a quote; with none, make the point without the "I" if it has its own source, or cut it. What they recommend ("I'd start with the failed deliveries") may also follow from rows already in the table: its row names their ids. The author's voice never supplies the experience.
+
+## The voice pass
+
+Run it on a piece with an author voice, after the claim check, with the voice from `get_author_voice` beside the draft.
+
+1. **Opening.** The first paragraph opens the way `sentencePatterns` says.
+2. **Middle.** Read the two middle sections alone. A voice most often goes flat there. Rewrite sentences that could be anyone's in the author's rhythm, without adding a claim.
+3. **Phrases.** Each signature phrase is used where its note says, once at most.
+4. **Words.** Nothing from the author's `wordsToAvoid` or `bannedPhrases`, and nothing from the company's `wordsToAvoid`, even in a signature phrase.
+5. **Company rules.** Names, spelling and punctuation follow the company.
+
+A sentence changed here goes back through the claim check.
 
 ## Choosing the one next step
 

@@ -8,7 +8,8 @@ Rules:
 
 - The situation is an event or condition, not a persona ("when a deploy fails at night", not "as a DevOps engineer").
 - The motivation is progress, not a feature ("find the failing request", not "use search").
-- The outcome is what changes for the developer ("get back to sleep", "ship before the freeze").
+- The outcome is what changes for the developer ("hand the report to finance on time", "ship before the freeze").
+- The form is fixed: "When", then "I want to" followed by a verb, then "so I can" followed by a verb. Check each statement has the three markers, each followed by a verb. A negative outcome a participant said is kept, worded "so I can avoid <x>" or "so I can stop <x>".
 - All three parts are always written. An outcome nobody stated is the closest reading of the notes, followed by "(outcome inferred)". An inferred outcome is a question to validate, never evidence.
 - Use words from the notes and `customerLanguage`. Do not tidy them into marketing words.
 
@@ -53,3 +54,7 @@ Frequency is the count of distinct participants who wrote a note in the cluster.
 - Compare against the current field with `get_context`. A job already stated is not proposed again.
 - The proposed value is the complete field text with the change, not a diff.
 - The rationale cites the workshop artifact and the research entries.
+
+## Closing decision
+
+Every synthesise run ends with one `yes_no` decision. With updates that cleared the threshold: "Propose these <n> context updates from the <audience> workshop?". With none: "Propose no context updates from the <audience> workshop, since none cleared the threshold?". A yes to that one closes the workshop with nothing proposed.

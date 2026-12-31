@@ -58,9 +58,9 @@ Question: "What are backend engineers hiring a managed job queue to do?"
 
 | Job statement | Frequency | Importance | Status | Evidence |
 |---|---|---|---|---|
-| When a deploy restarts workers, I want queued jobs to survive, so I can ship without checking mail logs. | 4 of 4 customers | 41% | supported | 3 entries |
+| When a deploy restarts workers, I want to keep queued jobs through the restart, so I can ship without checking mail logs. | 4 of 4 customers | 41% | supported | 3 entries |
 | When a job hangs, I want to see why and retry it, so I can fix it without a redeploy. | 3 of 4 | 33% | supported | 2 entries |
-| When traffic spikes, I want workers to scale on queue depth, so I can stop tuning autoscaling. | 1 of 4, 3 of 3 team | 8% | team belief | none |
+| When traffic spikes, I want to scale workers on queue depth, so I can stop tuning autoscaling. | 1 of 4, 3 of 3 team | 8% | team belief | none |
 
 ## 7. Forces
 

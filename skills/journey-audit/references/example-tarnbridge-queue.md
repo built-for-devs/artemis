@@ -77,6 +77,7 @@ Total time to first value (Onboarding Setup start to First Value stop): 17:52. T
 
 | Step | Clock | What happened | Evidence |
 |---|---|---|---|
+| Read /pricing | 01:10 | "Pro: 50,000 job-units a month" with no definition of a job-unit, entry 5 | shot-17 |
 | Find usage page | 02:00 | /app/usage shows jobs, not job-units | shot-18 |
 | Open checkout | 03:40 | Stopped before the payment form | shot-19 |
 
@@ -97,10 +98,11 @@ Total time to first value (Onboarding Setup start to First Value stop): 17:52. T
 
 | # | Stage | Location | Severity | What happened | Likely cause | Evidence | Minutes lost |
 |---|---|---|---|---|---|---|---|
-| 1 | First Value | /docs/quickstart | Blocker | "SyntaxError: The requested module '@tarnbridge/queue' does not provide an export named 'Queue'": the pasted code did not run | Hypothesis: the export was renamed in 2.0 and the page was not updated | https://tarnbridgequeue.example/docs/quickstart (screenshot, shot-11) | 4:40 |
-| 2 | Onboarding Setup | /signup/verify | Slow | "Waiting for you to confirm your email": spinner for 02:05 | Hypothesis: queue on the sending provider | https://tarnbridgequeue.example/signup/verify (screenshot, shot-07) | 2:05 |
-| 3 | Onboarding Setup | /app/keys | Slow | "This key will not be shown again": no copy control; the walker re-created the key | Hypothesis: missing component | https://tarnbridgequeue.example/app/keys (screenshot, shot-08) | 1:50 |
-| 4 | Adoption | /docs/errors | Slow | "404: page not found": error `E_RATE_4012` found only through search | Hypothesis: page removed in a docs restructure | https://tarnbridgequeue.example/docs/errors (screenshot, shot-14) | 3:10 |
+| 1 | First Value | /docs/quickstart | Blocker | "SyntaxError: The requested module '@tarnbridge/queue' does not provide an export named 'Queue'": the pasted code did not run | Hypothesis: the export was renamed in 2.0 and the page was not updated | https://tarnbridgequeue.example/docs/quickstart (read; screenshot shot-11) | 4:40 |
+| 2 | Onboarding Setup | /signup/verify | Slow | "Waiting for you to confirm your email": spinner for 02:05 | Hypothesis: queue on the sending provider | https://tarnbridgequeue.example/signup/verify (read; screenshot shot-07) | 2:05 |
+| 3 | Onboarding Setup | /app/keys | Slow | "This key will not be shown again": no copy control; the walker re-created the key | Hypothesis: missing component | https://tarnbridgequeue.example/app/keys (read; screenshot shot-08) | 1:50 |
+| 4 | Adoption | /docs/errors | Slow | "404: page not found": error `E_RATE_4012` found only through search | Hypothesis: page removed in a docs restructure | https://tarnbridgequeue.example/docs/errors (read; screenshot shot-14) | 3:10 |
+| 5 | Expansion | /pricing | Rough | "Pro: 50,000 job-units a month": missing: definition of a job-unit | Hypothesis: the unit was named for billing and never documented | https://tarnbridgequeue.example/pricing (read; screenshot shot-17) | 0:00 |
 
 ## 6. Top fixes
 

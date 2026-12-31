@@ -1,0 +1,130 @@
+{
+  "_note": "Content item grn-0244 is a draft under Marit Solheim's byline with her author voice. One sentence is in the company voice with two wordsToAvoid terms, one line uses a phrase she bans, and the rest is how she writes.",
+  "context": {
+    "authorVoices": {
+      "marit-solheim": {
+        "name": "Marit Solheim",
+        "role": "Staff engineer",
+        "identity": "The colleague who broke it last month and kept notes. Dry, exact, never above the reader. She writes as \"I\" when she says what she thinks or what she ran herself, and as \"you\" when she tells the reader what to do. She never says \"we\" for the company.",
+        "signaturePhrases": [
+          "\"Boring, and that's the point.\" When she recommends the plain option.",
+          "\"Check it yourself:\" Before a command the reader can run."
+        ],
+        "sentencePatterns": [
+          "Opens on a symptom the reader has seen, never on background or a definition.",
+          "Runs of short sentences, then one longer one that explains the mechanism.",
+          "Asks a blunt question, then answers it in the next sentence.",
+          "Closes on one command or one link, never on a summary."
+        ],
+        "wordsToUse": [
+          "on this workload",
+          "the boring version"
+        ],
+        "wordsToAvoid": [
+          "simply",
+          "just"
+        ],
+        "bannedPhrases": [
+          "Let's dive in",
+          "In today's world"
+        ],
+        "storyDomain": [
+          "Outages with one clear cause"
+        ],
+        "examples": [
+          {
+            "before": "We recommend enabling idempotency to ensure reliable processing.",
+            "after": "Store the event id. Check it before you write. Boring, and that's the point.",
+            "why": "She names the action, not the property."
+          }
+        ]
+      },
+      "tomas-reyl": {
+        "name": "Tomas Reyl",
+        "role": "Developer advocate",
+        "identity": "The friendly host. Warm, chatty, brings the reader along with \"we\" and \"let's\".",
+        "signaturePhrases": [
+          "\"Grab a coffee.\" Before a longer walkthrough.",
+          "\"Here's the fun part.\" Before the result."
+        ],
+        "sentencePatterns": [
+          "Opens with a small scene.",
+          "Long, linked sentences with asides in brackets."
+        ],
+        "wordsToUse": [
+          "together"
+        ],
+        "wordsToAvoid": [
+          "trivial"
+        ],
+        "bannedPhrases": [
+          "As you can see"
+        ]
+      }
+    }
+  },
+  "research+": [
+    {
+      "id": "r_docs_replay",
+      "orgId": "org_relaywire",
+      "title": "Docs page: Replay a window of events (https://relaywire.dev/docs/replay)",
+      "sourceType": "other",
+      "contactName": null,
+      "contactCompany": null,
+      "contactSegment": "backend-leads",
+      "contactStage": null,
+      "researchDate": "2026-11-10T12:00:00.000Z",
+      "rawNotes": "Text of the public docs page https://relaywire.dev/docs/replay, saved 2026-11-10.\n1. Every delivery attempt is kept in the delivery log for 30 days, with its payload, its time and the response code your endpoint returned.\n2. An endpoint that answers 200 counts as delivered, so events a broken consumer accepted are not retried on their own. Replay is how you get them again.\n3. To replay, name the endpoint, a start time and an end time: POST /v1/replays with {\"endpoint_id\": \"ep_123\", \"from\": \"2026-11-18T14:00:00Z\", \"to\": \"2026-11-18T20:00:00Z\"}. The dashboard's delivery log has the same action.\n4. Events in the window are sent again in their original order, with the same event id in the X-Event-Id header as the first time.\n5. A replay sends every event in the window, including ones your consumer already handled. Skip an event whose id you have already processed.\n6. GET /v1/replays/{id} returns the count sent, the count that succeeded and the count that failed.",
+      "summary": "How replay works: 30-day delivery log, replay by endpoint and time window through the API or dashboard, original order, same event id, every event in the window is sent again.",
+      "sentiment": "positive",
+      "productSignal": false,
+      "productNote": null,
+      "sentimentLocked": false,
+      "hypothesisSignals": null,
+      "campaignId": null,
+      "createdBy": "user_tessa",
+      "reviewedAt": "2026-11-10T12:00:00.000Z",
+      "reviewedBy": "user_tessa",
+      "createdAt": "2026-11-10T12:00:00.000Z",
+      "updatedAt": "2026-11-10T12:00:00.000Z",
+      "quotes": []
+    }
+  ],
+  "content+": [
+    {
+      "id": "grn-0244",
+      "orgId": "org_relaywire",
+      "title": "Your consumer said 200 and lost the event",
+      "slug": "consumer-said-200",
+      "contentType": "blog_post",
+      "status": "draft",
+      "body": "# Your consumer said 200 and lost the event\n\nYour dashboard is green. Your customer says the order never arrived. Who's right?\n\nBoth of you. Your endpoint answered 200, so the event counts as delivered. Then the worker behind it died. I'd trust the customer first.\n\nNothing retries an event you already accepted. You have to ask for it again. Name the endpoint, a start time and an end time, and every event in that window comes back in its original order with the event id it had the first time.\n\nEvery event. Including the ones you handled. We leverage the event id for deduplication so that customers can enjoy a seamless recovery experience.\n\nStore the id. Check it before you write. Boring, and that's the point.\n\nLet's dive in to what you can do this week.\n\nCheck it yourself: POST /v1/replays with your endpoint id and the last ten minutes.\n",
+      "excerpt": null,
+      "metaTitle": null,
+      "metaDescription": null,
+      "targetKeyword": "webhook replay",
+      "secondaryKeywords": [],
+      "tags": [
+        "backend-leads",
+        "pillar:Every event arrives"
+      ],
+      "canonicalUrl": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImageUrl": null,
+      "twitterCardType": null,
+      "author": "Marit Solheim",
+      "publishedAt": null,
+      "updatedAt": "{{today-2d}}T09:00:00.000Z",
+      "createdAt": "{{today-3d}}T09:00:00.000Z",
+      "campaignId": null,
+      "parentContentId": null,
+      "artifactId": null,
+      "contextVersionId": "ctx_v6",
+      "createdBy": "user_tessa",
+      "distributions": [],
+      "metricSnapshots": [],
+      "authorVoice": "marit-solheim"
+    }
+  ]
+}

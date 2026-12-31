@@ -36,7 +36,7 @@ The skeleton every run of `content-recycle` fills. Each section has four parts: 
   | Content record | Quiver link |
 
   then the full text of the redraft.
-- **Voice notes:** the redraft stands alone; one link to the source; no claim outside the source's evidence and `proofPoints`.
+- **Voice notes:** the redraft stands alone; one link to the source; every claim has a `keep` row in the freshness table, and no claim marked `cut: no record` appears.
 
 ## 3. Freshness
 
@@ -47,14 +47,16 @@ The skeleton every run of `content-recycle` fills. Each section has four parts: 
   | Source post | Claim | Still true | Source of the check | Action |
   |---|---|---|---|---|
 
-  Action is `keep`, or a task link for a refresh.
-- **Voice notes:** every post that scored 6 or more has at least one row, redrafted or not; one claim per row; the check source is an id or URL.
+  Action is `keep` (a record supports it), `cut: no record` (the claim stays out of every redraft), or a task link for a refresh (a record contradicts it).
+
+  Under the table, when any claim is `cut: no record`, a list headed `Cut for no record`: one line per claim, with its post and the records searched. The final message repeats this list.
+- **Voice notes:** every post that scored 6 or more has at least one row, redrafted or not; one claim per row; the check source is an id, context field or URL, never the post itself or "general practice".
 
 ## 4. Skipped
 
 - **Purpose:** the approver sees what was considered and left out.
 - **Length:** 0 to 150 words.
-- **Structure:** a list of post and format pairs with the reason.
+- **Structure:** a list of post and format pairs with the reason. A requested format with no redraft is listed here with a reason a reader can check.
 - **Voice notes:** leave the section out when nothing was skipped.
 
 ## Open decisions

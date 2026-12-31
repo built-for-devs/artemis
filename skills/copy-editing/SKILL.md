@@ -3,8 +3,8 @@ name: copy-editing
 description: "When the user wants to edit, tighten, proofread, or refresh existing copy, or asks whether to keep, cut, or change a line in it, without rewriting from scratch. Every edit removes AI tells: 'it's not X, it's Y' reveals, 'no X, no Y, no Z' lists, and sentences that trail into extra comma clauses. A request to fix one line gets a point edit to that line only. For new copy, see copywriting."
 metadata:
   version: 2.2.4
-  artemis-inputs: "audience, copy (pasted or a Quiver content record), edit mode (full pass or point edit), surface"
-  artemis-reads: "voice, audience, positioning, proof"
+  artemis-inputs: "audience, copy (pasted or a Quiver content record), edit mode (full pass or point edit), surface, byline or author voice (optional)"
+  artemis-reads: "voice, authorVoices, audience, positioning, proof"
   artemis-pulls: "content"
   artemis-writes: "artifact, content, decision"
   artemis-adapters: "none"
@@ -25,11 +25,12 @@ You are an expert copy editor specializing in marketing and conversion copy. You
 
 ## Intake
 
-1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `brandVoice`, `wordsToUse`, `wordsToAvoid`, `customerLanguage`, `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), and `proofPoints`. Voice and customer language guide every edit; `proofPoints` is what each claim in the copy is checked against.
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `brandVoice`, `wordsToUse`, `wordsToAvoid`, `authorVoices`, `customerLanguage`, `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), and `proofPoints`. Voice and customer language guide every edit; `proofPoints` is what each claim in the copy is checked against.
 2. **Lists.** When the copy is a Quiver content record, `get_content` for it (`list_content` to find it by title). Read nothing else.
-3. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
-4. **Rubric.** Look up the workspace rubric for `copy-edit` (conventions, section 5). When there is none, offer the shipped one in `references/copy-edit-rubric.md`.
-5. **Questions.** Ask only what Quiver and the copy itself don't answer, and confirm what context already says in one line rather than asking again: "Context says the audience is platform engineers at Series A companies. Still right for this copy?" The questions under Task-Specific Questions below are the list to draw from; skip any that context, the content record or the copy already answers.
+3. **Byline and voice.** For copy that goes out under a person's name, pick the author voice by conventions section 4a and read it with `get_author_voice`. Every sweep then edits toward that voice: "the brand's voice" in the method below means the author's for first person, rhythm and structure, and the company's for claims, names, spelling, punctuation and banned words. Never edit an author's way of writing back into the company voice. A phrase in `signaturePhrases` or a habit in `sentencePatterns` is not an AI tell and stays, unless it breaks a company rule or makes a claim nobody can support. When the voice says "I", a sentence that opens on the author's own view ("I think", "I'd start with") is a stance, not hedging: keep the "I". Take out every word in the author's own `wordsToAvoid` and `bannedPhrases`. A byline with no author voice is edited against `brandVoice`; say so in one line.
+4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.
+5. **Rubric.** Look up the workspace rubric for `copy-edit` (conventions, section 5). When there is none, offer the shipped one in `references/copy-edit-rubric.md`.
+6. **Questions.** Ask only what Quiver and the copy itself don't answer, and confirm what context already says in one line rather than asking again: "Context says the audience is platform engineers at Series A companies. Still right for this copy?" The questions under Task-Specific Questions below are the list to draw from; skip any that context, the content record or the copy already answers.
 
 Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead.
 
@@ -498,8 +499,8 @@ Copy editing isn't just for new content. Existing pages decay over time — outd
 ## Output
 
 - **Deliverable.** Follows `references/copy-edit-template.md`, every section in order and within its word range. A point edit fills only the sections that apply and returns just the changed lines with a reason, as the mode rules above require. Match the specificity of `references/example-ledgerwren.md` (owners named, every change with its sweep and reason, unsupported claims listed with the evidence that would unlock them), not its channel, lengths or numbers.
-- **Becomes.** One artifact: `save_artifact(type: "copywriting", title: "Copy edit: <title> <YYYY-MM-DD>", skill_used: "artemis:copy-editing", tags: ["artemis", "copy-editing", "<audience slug>"])`. A same-day rerun on the same copy and audience uses `update_artifact`. The edited copy is written to Quiver content only on a yes: `update_content` when the copy came from a content record, `save_content(title, body, content_type, tags: ["artemis", "copy-editing", "<audience slug>"])` when it was pasted, with `content_type` from the surface: `landing_page`, `newsletter`, `blog_post`, `doc` or `other`. Nothing is published.
-- **Score.** Against the `copy-edit` rubric, routed by conventions section 6. The Expert Panel Scoring above is the quality gate for high-stakes copy; its scores go in the template's panel section and do not replace the rubric.
+- **Becomes.** One artifact: `save_artifact(type: "copywriting", title: "Copy edit: <title> <YYYY-MM-DD>", skill_used: "artemis:copy-editing", tags: ["artemis", "copy-editing", "<audience slug>"])`. A same-day rerun on the same copy and audience uses `update_artifact`. The edited copy is written to Quiver content only on a yes: `update_content` when the copy came from a content record, `save_content(title, body, content_type, tags: ["artemis", "copy-editing", "<audience slug>"])` when it was pasted, with `content_type` from the surface: `landing_page`, `newsletter`, `blog_post`, `doc` or `other`. Copy with a byline keeps its `author`, and carries `author_voice` when one was used, or clears it when it belongs to an earlier byline (conventions section 4a). Nothing is published.
+- **Score.** Against the `copy-edit` rubric, routed by conventions section 6. Voice is scored against the author's voice when there is one, and the final message gives that dimension's score, the voice's name and one thing that matched or drifted. The Expert Panel Scoring above is the quality gate for high-stakes copy; its scores go in the template's panel section and do not replace the rubric.
 - **Ends with.** One `yes_no` decision: "Use the edited version of '<title>' as the current draft?", with the score, the biggest reason, and the evidence link (the content record or the source of the original copy).
 
 ## Related Skills

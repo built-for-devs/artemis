@@ -36,7 +36,7 @@ Severity 3: 3 · 2: 5 · 1: 4
 |---|---|---|---|---|---|
 | 5 | 2 | `proofPoints`: "Used by 300 teams" | Evidence dated 2025-06-30 | context | Proposal: correct the claim with the November usage export (res_131: 512 teams) |
 | 6 | 2 | `activeHypotheses`: "Teams adopt the emulator before deploying" (testing) | Unchanged since 2026-07-22 | context | Task: Hamid to decide validate or invalidate with the emulator funnel by 2026-12-04 |
-| 7 | 2 | Live docs-hub copy quotes the old positioning ("serverless at the edge") | Positioning changed 2026-10-14; artifact last edited 2026-09-30 | artifact art_455 | Task: revise art_455 to the current positioning |
+| 7 | 2 | Live docs-hub copy: "the edge runtime for backend API teams" | `positioningStatement` since 2026-10-14: "edge functions for frontend platform teams"; artifact last edited 2026-09-30 | artifact art_455 | Task: revise art_455 to the current positioning |
 
 Skipped: `brandVoice` is 14 months old but nothing contradicts it, so it is not a finding.
 
@@ -76,7 +76,7 @@ Not flagged: the homepage line "Debug the edge on your laptop" is the team's cop
 
 ## 7. Coverage
 
-Context: all fields, 10 history versions. Memory: 23 workspace, 9 for Hamid. Artifacts: 41 live or approved listed, 6 opened in full, 4 rubrics. Research: 50 entries, 212 quotes. Sessions: 3 feedback sessions, 1 opened. Not checked: `aiVisibility` (absent from this workspace's context). Score: 27/30 (9.0/10); lowest, Coverage 4, because the session list was capped at 10.
+Context: all fields, 10 history versions. Memory: 23 workspace, 9 for Hamid. Artifacts: 41 live or approved listed, 6 opened in full, 4 rubrics. Research: 50 entries, 212 quotes. Sessions: 3 feedback sessions, 1 opened. Checks: C1 1 · C2 1 (4 of 4 rubrics listed: context-health-report, landing_page, competitor_analysis, copywriting) · C3 0 · C4 1 · C5 0 · C6 1 · C7 0 · S1 1 · S2 1 · S3 1 · D1 1 · D2 1 · D3 1 · D4 0 · U1 1 · U2 1. Not checked: `aiVisibility` (absent from this workspace's context). Score: 27/30 (9.0/10); lowest, Coverage 4, because the session list was capped at 10.
 
 ## Open decisions
 

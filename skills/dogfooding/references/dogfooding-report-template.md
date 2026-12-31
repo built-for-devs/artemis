@@ -31,7 +31,7 @@ The skeleton every run of this skill fills. Plan mode fills sections 1 to 3; rep
 
 - **Purpose:** the owner knows when logs are collected.
 - **Length:** 20 to 60 words.
-- **Structure:** dates, owner, location of the logs.
+- **Structure:** dates, owner, location of the logs, then the tracker line from the skill's plan mode, naming the `tracker` adapter for the report step.
 - **Voice notes:** calendar dates only.
 
 ## 4. Coverage

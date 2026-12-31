@@ -59,11 +59,11 @@ Cairnway office hours start Thursday 3 December at 16:00 UTC on the Discord stag
 
 ### Social post
 
-Weekly office hours for QA engineers: Thursdays 16:00 UTC, first session 3 December. Bring a flaky test. discord.example/cairnway/office-hours
+Weekly office hours for QA engineers: first session Thursday 3 December, 16:00 UTC. Bring a flaky test; billing isn't covered. Notes only, not recorded. discord.example/cairnway/office-hours
 
 ### Calendar invite
 
-Cairnway office hours. 30 minutes, open questions, notes only. Join the Discord stage at discord.example/cairnway/office-hours.
+Cairnway office hours, first session Thursday 3 December, 16:00 to 16:30 UTC, then weekly. Open questions; bring a failing test. Billing and private data aren't covered. Notes only, not recorded. Join the Discord stage at discord.example/cairnway/office-hours.
 
 ## 6. Session log
 
@@ -72,6 +72,21 @@ Cairnway office hours. 30 minutes, open questions, notes only. Join the Discord 
 | 2026-11-19 (pilot) | 7 | 12 | 9 | 3 | 4 | RE-47 | T-402, T-403, T-404 |
 
 ## 7. Follow-up from the latest session
+
+| # | Asker's role | Class | Answer or open item |
+|---|---|---|---|
+| 1 | QA engineer | answered | Waits after a page load: the wait-for-network-idle step |
+| 2 | QA engineer | answered | Selectors that change between builds: the data-test attribute option |
+| 3 | SDET | bug | Open: recorder can't pause during a login redirect (T-404) |
+| 4 | QA lead | feature request | Export as plain scripts: not available; logged |
+| 5 | QA engineer | docs gap | Open: the waits guide is hard to find (T-403) |
+| 6 | SDET | feature request | Open: Safari headless runs (T-402) |
+| 7 | QA lead | answered | Parallel runs in CI: set the workers option |
+| 8 | SDET | comparison | How it differs from a codegen tool: recorded steps stay editable |
+| 9 | QA engineer | answered | Retries: per-test retry count in settings |
+| 10 | QA engineer | answered | Per-run variables: the environment file |
+| 11 | SDET | answered | Screenshots on failure: on by default |
+| 12 | QA lead | answered | Seat billing: not covered here; pointed to support |
 
 Recap post for 2026-11-19:
 
@@ -92,9 +107,12 @@ Recap post for 2026-11-19:
 
 ## 8. Review test
 
-Review after 8 sessions. Keep when average attendance is at least 8 (Femi's number) and at least 4 sessions produced a filed feedback item. Change when one holds. Stop when neither does.
+Review after 8 sessions (Femi's number). Keep when average attendance is at least 8 (Femi's number) and at least `<you set>` sessions produced a filed feedback item. Change when one holds. Stop when neither does.
+
+You set these numbers: sessions with a filed feedback item. Reply with yours.
 
 ## Open decisions
 
 1. Recording is off because no consent process exists. Write one, or keep notes only. Recommend: keep notes only.
-2. Louisa's 2 hours a week are confirmed by her manager only for this quarter. Confirm the longer commitment. Recommend: confirm.
+2. Sessions with a filed feedback item needed to keep the program: your number, left blank.
+3. Louisa's 2 hours a week are confirmed by her manager only for this quarter. Confirm the longer commitment. Recommend: confirm.

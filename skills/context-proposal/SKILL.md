@@ -1,16 +1,16 @@
 ---
 name: context-proposal
-description: "When a skill or the person has a reason to change Quiver context (positioning, audiences, messaging, competitors, voice, vocabulary, proof points, hypotheses, objections, learnings) and needs it proposed with its evidence for a person to approve in Quiver. Never applies the change. Also use when they say \"update our positioning\", \"add this quote to customer language\", \"we should stop saying X\", \"propose this to context\", \"that's wrong in our context\" or \"log this learning\". For a sweep of everything that is stale or contradictory, see context-health."
+description: "When a skill or the person has a reason to change Quiver context (positioning, audiences, messaging, competitors, voice, author voices, vocabulary, proof points, hypotheses, objections, learnings) and needs it proposed with its evidence for a person to approve in Quiver. Also drafts an author voice from a person's own writing, or imports a voice profile they have. Never applies the change. Also use when they say \"update our positioning\", \"add this quote to customer language\", \"we should stop saying X\", \"propose this to context\", \"that's wrong in our context\", \"draft my author voice\", \"learn how I write\" or \"log this learning\". For a sweep of everything that is stale or contradictory, see context-health."
 metadata:
-  artemis-inputs: "the proposed change, its evidence, the originating skill (optional)"
-  artemis-reads: "positioning, audience, messaging, competitors, voice, proof, hypotheses, objections, switchingDynamics, learnings, aiVisibility"
-  artemis-pulls: "proposals, context-history, research, quotes"
+  artemis-inputs: "the proposed change or a person's writing samples, its evidence, the originating skill (optional)"
+  artemis-reads: "positioning, audience, messaging, competitors, voice, authorVoices, proof, hypotheses, objections, switchingDynamics, learnings, aiVisibility"
+  artemis-pulls: "proposals, context-history, research, quotes, content"
   artemis-writes: "context-proposal, research, decision"
   artemis-adapters: "none"
   artemis-output-type: "context-proposal"
   artemis-public: "false"
   artemis-decision: "yes_no"
-  artemis-quiver-tools: "get_context, get_context_history, list_proposals, get_research_entry, list_quotes, recall, get_rubric, propose_context_update, save_research_entry, create_decision"
+  artemis-quiver-tools: "get_context, get_author_voice, get_context_history, list_content, get_content, list_proposals, get_research_entry, list_quotes, recall, get_rubric, propose_context_update, save_research_entry, create_decision"
 ---
 
 # Context proposal
@@ -22,17 +22,17 @@ Every change to Quiver context goes through this skill, whether the person asks 
 ## Intake
 
 1. **Context.** `get_context`, then read only the field or fields the change touches, by their Quiver names (conventions section 1). The current value is needed to choose between adding and correcting and to copy an item's exact text.
-2. **Lists.** `list_proposals(status: "pending")` to avoid a second proposal for the same field. `list_proposals(status: "rejected")` and `get_context_history` to see whether the same change was proposed and rejected before, or applied and reverted. When the evidence is a research entry or quote, `get_research_entry` or `list_quotes` to confirm it says what the proposal claims.
+2. **Lists.** `list_proposals(status: "pending")` to avoid a second proposal for the same field. `list_proposals(status: "rejected")` and `get_context_history` to see whether the same change was proposed and rejected before, or applied and reverted. When the evidence is a research entry or quote, `get_research_entry` or `list_quotes` to confirm it says what the proposal claims. For an author voice, `list_content` and `get_content` for the pieces the person wrote.
 3. **Memory.** `recall(query: "context proposals", scope: "me")` and the same with `scope: "workspace"`, when the memory tools exist. Memory shapes how proposals are presented ("show me the diff"), never their content.
 4. **Rubric.** Look up the workspace rubric for `context-proposal` (conventions section 5). When there is none, offer the shipped one in `references/context-proposal-rubric.md`.
 5. **Questions.** Ask only for what is missing: usually the evidence. When the person states a change without a source, ask once: "What shows this? A call, a ticket, a metric, a release?" When the request names its evidence (a research entry id, "one prospect said", "three tickets"), that is the evidence: confirm it with `get_research_entry` when an id is given and continue without asking. In an unattended run (conventions 11a), never ask: use the evidence in the request or passed by the calling skill. Confirm the field in one line when it is clear: "That goes in wordsToAvoid. Right?"
 
 ## Method
 
-The op shapes, item shapes and field table are in `references/method.md`.
+The op shapes, item shapes and field table are in `references/method.md`. When the change is an author voice (a person's writing to learn from, or a voice profile to import), work through `references/author-voice.md` first: it drafts the entry that steps 1 to 9 then check, score and submit.
 
-1. **Name the field.** Map the change to one Quiver field. One proposal per field per call; a change that touches two fields is two proposals in one call. A vocabulary change always covers both lists: the word to stop goes in `wordsToAvoid` and its replacement in `wordsToUse`. When nobody gave a replacement, propose the one list and say in the summary that `wordsToUse` has no replacement yet. Fields: `positioningStatement`, `productCategory`, `businessModel`, `icpDefinition`, `coreProblem`, `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `whyAlternativesFallShort`, `customerLanguage`, `proofPoints`, `activeHypotheses`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, plus `audiences`, `objections`, `switchingDynamics`, `learnings` and `aiVisibility` when the workspace has them. When a field is absent, say so and propose into the nearest present field only when the person agrees.
-2. **Check the evidence.** No evidence, no proposal. Evidence is a research entry, a verbatim quote with its source, a metric with its period, a release note, a competitor's public page, or the person's own instruction for a matter of their own judgement (vocabulary, brand voice). Not evidence: a draft's own wording, a model's summary, memory. When the evidence is missing, stop and say what would support the change. Judgment: a positioning or audience correction needs evidence from more than one source; one call is a hypothesis, so propose it to `activeHypotheses` instead and say so. A hypothesis item is always an object with `status: "untested"`, never a plain string, and its `evidence` ends with both tests, "Validated if ..." and "Invalidated if ...":
+1. **Name the field.** Map the change to one Quiver field. One proposal per field per call; a change that touches two fields is two proposals in one call. A vocabulary change always covers both lists: the word to stop goes in `wordsToAvoid` and its replacement in `wordsToUse`. When nobody gave a replacement, propose the one list and say in the summary that `wordsToUse` has no replacement yet. Fields: `positioningStatement`, `productCategory`, `businessModel`, `icpDefinition`, `coreProblem`, `messagingPillars`, `keyDifferentiators`, `competitiveLandscape`, `whyAlternativesFallShort`, `customerLanguage`, `proofPoints`, `activeHypotheses`, `brandVoice`, `wordsToUse`, `wordsToAvoid`, plus `audiences`, `authorVoices`, `objections`, `switchingDynamics`, `learnings` and `aiVisibility` when the workspace has them. When a field is absent, say so and propose into the nearest present field only when the person agrees. `authorVoices` has no nearest field: never put one person's voice into `brandVoice`.
+2. **Check the evidence.** No evidence, no proposal. Evidence is a research entry, a verbatim quote with its source, a metric with its period, a release note, a competitor's public page, or the person's own instruction for a matter of their own judgement (vocabulary, brand voice). For an author voice it is that person's own writing, their own instruction or a voice profile they supplied. Not evidence: a draft's own wording, a model's summary, memory. When the evidence is missing, stop and say what would support the change. Judgment: a positioning or audience correction needs evidence from more than one source; one call is a hypothesis, so propose it to `activeHypotheses` instead and say so. A hypothesis item is always an object with `status: "untested"`, never a plain string, and its `evidence` ends with both tests, "Validated if ..." and "Invalidated if ...":
 
    ```json
    { "field": "activeHypotheses", "op": "add", "items": [ { "hypothesis": "Buyers see us as webhook delivery infrastructure, not webhook infrastructure.", "status": "untested", "evidence": "One prospect call (research entry res_80). Validated if two more prospect calls or win notes use the same category. Invalidated if the next five prospect calls name a different one." } ], "rationale": "One prospect said it; a category change needs two or more independent sources." }
@@ -61,6 +61,7 @@ The op shapes, item shapes and field table are in `references/method.md`.
 - A proof point with an adjective instead of a number, a named customer or a shipped capability.
 - Proposing from memory, a draft's own copy, or a model summary.
 - Proposing a change that was rejected before without new evidence.
+- An author voice guessed from a job title, from an agent's draft or from another author's voice.
 - Storing the change in memory instead.
 - An `activeHypotheses` item without `status: "untested"`.
 - Ending on questions about wording or entry ids instead of the one submit question.
@@ -68,6 +69,7 @@ The op shapes, item shapes and field table are in `references/method.md`.
 ## Related
 
 - `artemis:context-health`: finds what needs proposing across context, memory and artifacts.
+- `artemis:content-draft`, `artemis:content-review` and `artemis:copy-editing`: use an author voice once a person accepts it.
 - `artemis:memory`: where working preferences go instead.
 - `artemis:research-ingest`: turns a call or document into the research entry a proposal cites.
 - `artemis:decisions`: carries out an agent-raised context change in a person's session.

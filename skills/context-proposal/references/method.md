@@ -19,6 +19,7 @@
 | `activeHypotheses` | list | `{ "hypothesis", "status", "evidence" }` | `hypothesis` |
 | `wordsToUse` | list | string | the word |
 | `wordsToAvoid` | list | string | the word |
+| `authorVoices` | list, when present | `{ "slug", "name", "role", "identity", "signaturePhrases", "sentencePatterns", "wordsToUse", "wordsToAvoid", "bannedPhrases", "storyDomain", "examples" }`, see `author-voice.md` | `slug` |
 | `audiences`, `objections`, `switchingDynamics`, `learnings`, `aiVisibility` | when present | the shape the workspace's context shows | read it from `get_context` |
 
 Quality bar per list:
@@ -26,6 +27,7 @@ Quality bar per list:
 - `customerLanguage`: a verbatim quote a customer or prospect said; `source` names who and where (call, review, ticket, date). Never the team's words.
 - `proofPoints`: a specific, attributable fact (a number, a named customer, a shipped capability); `evidence` says where it can be checked.
 - `activeHypotheses`: a testable belief, `status: "untested"` (or `testing`, `validated`, `invalidated`), `evidence` stating what result would validate or invalidate it.
+- `authorVoices`: one named person, drafted from their own writing or their own profile; every phrase quoted from a source, nothing guessed.
 - `competitiveLandscape`: a named company or named alternative, never a category.
 
 ## The three op shapes
@@ -89,6 +91,7 @@ Correct a text field:
 |---|---|
 | A word in `wordsToUse` or `wordsToAvoid` | the person's instruction |
 | `brandVoice` | the person's instruction plus examples |
+| An author voice | three pieces the person wrote, or a voice profile they supplied; with one or two pieces, say the voice is thin |
 | A customer quote | the transcript, ticket or review it came from |
 | A proof point | a checkable source: dashboard export, public changelog, signed case study |
 | A competitor | the competitor's public page |

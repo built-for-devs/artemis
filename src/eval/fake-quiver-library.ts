@@ -3,7 +3,7 @@
 // Hosted's mcp/tools/{context,research,artifacts,rubrics,competitors,sessions,integrations}.ts.
 import { z } from "zod";
 import { artifactTools } from "./fake-quiver-artifacts.ts";
-import { campaignRef, contains, fail, iso, resolveCampaignId, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
+import { campaignRef, contains, fail, hasAuthorVoices, iso, resolveCampaignId, type Row, type StoreCtx, type ToolSpec } from "./fake-quiver-types.ts";
 
 const CONTEXT_FIELDS = [
   "positioningStatement", "productCategory", "businessModel", "icpDefinition", "coreProblem", "messagingPillars",
@@ -11,17 +11,28 @@ const CONTEXT_FIELDS = [
   "activeHypotheses", "brandVoice", "wordsToUse", "wordsToAvoid", "audiences", "objections", "switchingDynamics",
   "learnings", "aiVisibility",
 ];
+/** The fields this workspace's Quiver knows: one from before author voices has no `authorVoices`. */
+const contextFields = (ctx: StoreCtx): string[] => (hasAuthorVoices(ctx) ? [...CONTEXT_FIELDS, "authorVoices"] : CONTEXT_FIELDS);
 const SOURCE_TYPES = ["call", "interview", "survey", "review", "forum", "support_ticket", "social", "common_room", "other"];
 const CONTACT_STAGES = ["prospect", "customer", "churned", "never_converted"];
 const THEMES = ["pricing", "onboarding", "competitor_mention", "feature_gap", "messaging", "icp_fit", "other"];
 const SURFACES = ["homepage", "pricing", "features", "docs", "changelog", "blog", "careers", "other"] as const;
 const opt = () => z.string().optional();
 
-export function audienceList(context: Row): Row[] {
-  const raw = context["audiences"];
+/** A context field kept as a list of rows with a slug, or as a map keyed by slug, read as the list. */
+function slugRows(raw: unknown): Row[] {
   if (Array.isArray(raw)) return raw as Row[];
   if (raw && typeof raw === "object") return Object.entries(raw as Record<string, Row>).map(([slug, a]) => ({ slug, ...a }));
   return [];
+}
+
+export function audienceList(context: Row): Row[] {
+  return slugRows(context["audiences"]);
+}
+
+/** What get_context and a slugless get_author_voice show of each author voice. */
+function authorVoiceSummaries(context: Row): Row[] {
+  return slugRows(context["authorVoices"]).map((v) => ({ slug: v["slug"], name: v["name"], role: v["role"] ?? null }));
 }
 
 export function visibilitySets(context: Row): Row[] {
@@ -30,16 +41,37 @@ export function visibilitySets(context: Row): Row[] {
   return Array.isArray(raw?.["sets"]) ? (raw["sets"] as Row[]) : [];
 }
 
+function authorVoiceTool(active: () => Row): ToolSpec {
+  return {
+    description: "Read one author voice from the context by its slug: how one named person writes, on top of the company's brand voice. Without a slug, lists every author voice's slug, name and role.",
+    input: z.object({ slug: z.string().trim().max(64).optional() }),
+    handler: (a) => {
+      const context = active();
+      if (!a["slug"]) return authorVoiceSummaries(context);
+      const list = slugRows(context["authorVoices"]);
+      return (
+        list.find((v) => String(v["slug"]).toLowerCase() === String(a["slug"]).toLowerCase()) ??
+        fail(`No author voice '${String(a["slug"])}'. Known: ${list.length ? list.map((v) => v["slug"]).join(", ") : "none; propose one with propose_context_update"}.`)
+      );
+    },
+  };
+}
+
 function contextTools(ctx: StoreCtx): Record<string, ToolSpec> {
   const active = (): Row => {
     if (Object.keys(ctx.ws.context).length === 0) fail("No active context version found. Complete onboarding at /setup first.");
     return ctx.ws.context;
   };
+  const withVoices = hasAuthorVoices(ctx);
+  const validFields = contextFields(ctx).join(", ");
   return {
     get_context: {
       description:
-        "Get the current active product marketing context, positioning, product category, business model, ICP, core problem, messaging pillars, key differentiators, competitive landscape, why alternatives fall short, brand voice, customer language, proof points, audiences, objections, switching dynamics, learnings and the AI visibility prompt sets. Use get_audience to read one audience by slug.",
-      handler: () => active(),
+        `Get the current active product marketing context, positioning, product category, business model, ICP, core problem, messaging pillars, key differentiators, competitive landscape, why alternatives fall short, brand voice, customer language, proof points, audiences, objections, switching dynamics, learnings and the AI visibility prompt sets. Use get_audience to read one audience by slug.${withVoices ? " authorVoices lists each author voice's slug, name and role only: use get_author_voice to read one in full." : ""}`,
+      handler: () => {
+        const { authorVoices: _full, ...context } = active();
+        return withVoices ? { ...context, authorVoices: authorVoiceSummaries(active()) } : context;
+      },
     },
     get_audience: {
       description: "Read one audience from the context by its slug: who they are, what they are measured on, what they fear, the words they use. Without a slug, lists every audience slug and name. Drafting skills take an audience and read exactly one.",
@@ -52,6 +84,7 @@ function contextTools(ctx: StoreCtx): Record<string, ToolSpec> {
         return { slug: hit["slug"], name: hit["name"] ?? "", whoTheyAre: hit["whoTheyAre"] ?? "", measuredOn: hit["measuredOn"] ?? "", fears: hit["fears"] ?? "", words: hit["words"] ?? "" };
       },
     },
+    ...(withVoices ? { get_author_voice: authorVoiceTool(active) } : {}),
     get_context_history: {
       description: "List all previous versions of the product marketing context with version number, change summary, who changed it, and when.",
       input: z.object({ limit: z.number().optional().default(10) }),
@@ -62,7 +95,7 @@ function contextTools(ctx: StoreCtx): Record<string, ToolSpec> {
           .map((v) => ({ id: v["id"], version: v["version"], changeSummary: v["changeSummary"] ?? null, updateSource: v["updateSource"] ?? null, updatedBy: v["updatedBy"] ?? null, createdAt: v["createdAt"] })),
     },
     propose_context_update: {
-      description: `Propose changes to the product marketing context for a person to review in the Quiver UI before they take effect. Call get_context first. "add" appends only new items to a list field; "correct" fixes one list item (replaces + item) or one non-list field (value) and needs what_is_wrong. One proposal per field. Valid fields: ${CONTEXT_FIELDS.join(", ")}.`,
+      description: `Propose changes to the product marketing context for a person to review in the Quiver UI before they take effect. Call get_context first. "add" appends only new items to a list field; "correct" fixes one list item (replaces + item) or one non-list field (value) and needs what_is_wrong. One proposal per field. Valid fields: ${validFields}.`,
       input: z.object({
         proposals: z
           .array(
@@ -86,8 +119,8 @@ function contextTools(ctx: StoreCtx): Record<string, ToolSpec> {
       handler: (a) => {
         ctx.write("propose_context_update", a);
         const proposals = a["proposals"] as Row[];
-        const bad = proposals.map((p) => String(p["field"])).filter((f) => !CONTEXT_FIELDS.includes(f));
-        if (bad.length) fail(`Invalid context field(s): ${bad.join(", ")}. Valid fields: ${CONTEXT_FIELDS.join(", ")}`);
+        const bad = proposals.map((p) => String(p["field"])).filter((f) => !contextFields(ctx).includes(f));
+        if (bad.length) fail(`Invalid context field(s): ${bad.join(", ")}. Valid fields: ${validFields}`);
         const refused = proposals.filter((p) => p["op"] === "correct" && !p["what_is_wrong"]);
         const ok = proposals.filter((p) => !refused.includes(p));
         if (ok.length === 0) fail(`No proposal was created.\n${refused.map((p) => `${String(p["field"])}: a correction needs what_is_wrong.`).join("\n")}`);

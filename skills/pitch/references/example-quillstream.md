@@ -12,7 +12,7 @@ Reader: investor · Action wanted: a 30-minute call about a seed round · 2026-0
 
 ## 1. The story in one paragraph
 
-Small engineering teams run log pipelines they did not choose to maintain: a collector, a queue and a search index that one person understands. Quillstream replaces the three with one binary and a hosted index. A change to a cloud provider's log pricing in January 2026 pushed small teams to look for alternatives. 1,840 teams ran Quillstream in the week of 2026-06-22 (measured, analytics), and 71 percent of teams active in March were active in June (measured, analytics cohort). We are raising a $2.5 million seed round (provided, Priya Venkat) to hire engineers and a developer advocate.
+Small engineering teams run log pipelines they did not choose to maintain: a collector, a queue and a search index that one person understands. Quillstream replaces the three with one binary and a hosted index. It reads the logs teams already write, from files and stdout. A change to a cloud provider's log pricing in January 2026 pushed small teams to look for alternatives. The strongest measured number is cohort retention, with weekly active teams rising release over release; both are in section 5. We are raising a seed round to hire engineers and a developer advocate; section 10 has the amount and use of funds.
 
 ## 2. The problem
 

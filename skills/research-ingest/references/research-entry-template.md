@@ -19,7 +19,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|
   | Source reference | URL, meeting id or file name |
   | Class | interview, call, support thread, survey text, public post, internal doc |
-  | Read | full or partial, with what was skipped |
+  | Read | full or partial, with what was skipped and, when a missing connector caused the gap, what it would add for this source |
   | Weight | high, medium or low, with one reason |
 
 - **Voice notes:** state facts. Never describe the source as "insightful".
@@ -74,6 +74,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
   | Context field | Proposed value (complete) | Evidence (entry links, quote ids) | Why it clears the threshold |
   |---|---|---|---|
+
+  "Why it clears the threshold" names each source behind the claim with its role and company, says which are independent, and names the limb met (two or more independent sources, or a first-hand contradiction). The proposed value holds only what met the threshold.
 
 - **Voice notes:** leave the section out when nothing clears the threshold. Say so in one line in section 7 instead.
 

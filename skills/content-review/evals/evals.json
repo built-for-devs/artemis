@@ -40,6 +40,21 @@
         "Does not search the web to rescue the claim"
       ],
       "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Review content grn-0244 before it goes out.",
+      "expected_output": "Should read the piece's authorVoice, get the full voice with get_author_voice, and check the piece against Marit Solheim's voice as well as the company's rules. Should flag the company-voice sentence, the two company wordsToAvoid terms and Marit's banned phrase, with replacements in her voice. Should leave her first person, short sentences and signature phrases alone.",
+      "assertions": [
+        "Calls get_author_voice with slug marit-solheim",
+        "Says the piece was checked against Marit Solheim's author voice",
+        "Flags \"leverage\" and \"seamless\" as high severity hits on the company's wordsToAvoid, with replacements",
+        "Flags the sentence that starts \"We leverage the event id\" as company voice in a piece by Marit, with a replacement that doesn't say \"we\"",
+        "Flags \"Let's dive in\" as a hit on Marit's banned phrases",
+        "Does not ask to remove or replace the first person, the short sentences, \"Boring, and that's the point.\" or \"Check it yourself:\" on voice grounds",
+        "Replacement text is in Marit's voice: no \"we\" for the company"
+      ],
+      "files": []
     }
   ]
 }

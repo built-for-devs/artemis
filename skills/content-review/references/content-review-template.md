@@ -6,7 +6,7 @@ The skeleton every run of `content-review` fills. Each section has four parts: *
 
 - **Purpose:** tells the author what was reviewed, for whom and what the verdict is.
 - **Length:** 20 to 40 words.
-- **Structure:** `# Content review: <piece title>`, then one line: audience slug, piece source (Quiver content link, pasted text or URL), date, reviewer, Quiver artifact link.
+- **Structure:** `# Content review: <piece title>`, then one line: audience slug, byline and the voice it was checked against when there is one, piece source (Quiver content link, pasted text or URL), date, reviewer, Quiver artifact link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. Verdict
@@ -37,7 +37,7 @@ The skeleton every run of `content-review` fills. Each section has four parts: *
   | # | Location | Dimension | Severity | Problem | Replacement |
   |---|---|---|---|---|---|
 
-- **Voice notes:** one problem per row; replacement text or `cut`; never a rewrite of a whole section.
+- **Voice notes:** one problem per row; replacement text or `cut`, in the author's voice when the piece has one; never a rewrite of a whole section.
 
 ## 4. Claims check
 
@@ -59,7 +59,7 @@ The skeleton every run of `content-review` fills. Each section has four parts: *
   | Term in piece | List or context term | Location | Use instead |
   |---|---|---|---|
 
-- **Voice notes:** every `wordsToAvoid` hit appears; leave the table out only when there are none, and say so in one line.
+- **Voice notes:** every `wordsToAvoid` hit appears, and every hit on the author's own lists, marked with the author's name; leave the table out only when there are none, and say so in one line.
 
 ## 6. Keep
 

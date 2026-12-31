@@ -6,7 +6,7 @@ The skeleton every run of this skill fills. It builds on `checklist.md` (the swe
 
 - **Purpose:** tells a reader in one glance what was edited, for whom, and in which mode.
 - **Length:** 20 to 40 words.
-- **Structure:** `# Copy edit: <title>`, then one line: audience, date, owner, mode (A rebuild, B restore the voice, C point edit, or refresh), Quiver artifact or content link.
+- **Structure:** `# Copy edit: <title>`, then one line: audience, byline and author voice when there is one, date, owner, mode (A rebuild, B restore the voice, C point edit, or refresh), Quiver artifact or content link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. Mode and scope
@@ -24,7 +24,7 @@ The skeleton every run of this skill fills. It builds on `checklist.md` (the swe
 - **Purpose:** the author reads and uses the new version without reconstructing it from a list of changes.
 - **Length:** the length of the original, plus or minus 30%.
 - **Structure:** the full edited text, in the original's order and headings. Changed lines are marked in the saved artifact with a leading `>`.
-- **Voice notes:** uses `brandVoice` and `wordsToUse`; never a word in `wordsToAvoid`. Em dashes appear nowhere in headlines, subheads, CTAs, ads, social posts or subject lines, and at most two in a long page. No new AI tells. Leave the section out for a point edit: section 3 holds the changed lines.
+- **Voice notes:** uses the author's voice when the copy has a byline and Quiver has that voice, else `brandVoice`, and `wordsToUse`; never a word in `wordsToAvoid`. Em dashes appear nowhere in headlines, subheads, CTAs, ads, social posts or subject lines, and at most two in a long page. No new AI tells. Leave the section out for a point edit: section 3 holds the changed lines.
 
 ## 3. Changes and reasons
 

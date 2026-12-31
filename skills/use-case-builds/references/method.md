@@ -21,7 +21,7 @@ One spec per build, at the top of its `README.md`:
 |---|---|
 | Harvest row | The pattern and row number, with the source link |
 | Original | What the original team does, from the source |
-| Rebuild | What this build does instead, and what it leaves out |
+| Rebuild | What this build does instead (what it leaves out goes in Out of scope) |
 | Product surfaces | The APIs, SDKs, CLIs or hosted services used |
 | Working means | The checks that pass when the build works (records read, file delivered, test green, alert sent) |
 | Out of scope | What the build doesn't reproduce and why |

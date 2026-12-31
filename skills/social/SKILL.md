@@ -4,7 +4,7 @@ description: "When the user wants organic social content for LinkedIn, X, Instag
 metadata:
   version: 2.7.0
   artemis-inputs: "audience, platforms, goal, account (company or person), source material (commits, a post, a transcript), period"
-  artemis-reads: "positioning, audience, messaging, voice, proof, learnings"
+  artemis-reads: "positioning, audience, messaging, voice, authorVoices, proof, learnings"
   artemis-pulls: "content, research, calendar"
   artemis-writes: "artifact, task, decision"
   artemis-adapters: "social (optional), listening (optional), treg (optional)"
@@ -27,9 +27,9 @@ Whatever the platform, storytelling and connecting with your audience come first
 
 ## Intake
 
-Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead. Brand files (colors, type, logos, imagery style) are not in Quiver: ask for them only when carousels or graphics are in scope. Voice comes from Quiver context.
+Where this skill's method mentions `.agents/product-marketing.md` or product marketing context, read Quiver context instead. Brand files (colors, type, logos, imagery style) are not in Quiver: ask for them only when carousels or graphics are in scope. Voice comes from Quiver context: posts for a person's account use that person's author voice (conventions section 4a), posts for the company account use `brandVoice`.
 
-1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars` (the starting point for content pillars), `brandVoice`, `wordsToUse`, `wordsToAvoid` and `customerLanguage`, `proofPoints` (the only source for numbers and customer claims in a post), and `learnings` when present (what earlier posts taught). When `learnings` is absent, say so and continue without it.
+1. **Context.** `get_context`, then read only the fields in `artemis-reads`: `positioningStatement`, the audience entry (`audiences.<slug>`, else `icpDefinition`), `messagingPillars` (the starting point for content pillars), `brandVoice`, `wordsToUse`, `wordsToAvoid` and `customerLanguage`, `authorVoices` (the list; read the one a post needs with `get_author_voice`), `proofPoints` (the only source for numbers and customer claims in a post), and `learnings` when present (what earlier posts taught). When `learnings` is absent, say so and continue without it.
 2. **Lists.** `list_content` for published posts, changelog entries and videos to repurpose; `get_content_calendar` for what is already slotted this period; `list_research_entries` filtered to the audience for the questions and stories they raise.
 3. **Adapters.** The workspace's `social` adapter (optional) reads post-level stats for the weekly review; it never posts from this skill. The `listening` adapter (optional) supplies threads and signals for engagement targets. `treg` (optional) adds follower and profile data and creator post data for reverse-engineering a niche; without it, ask for exports and say in the coverage line that the creator sample came from the person. Scheduling and posting happen only in `artemis:social-publish`, on a decision answered yes.
 4. **Memory.** `recall(query: <the task>, scope: "me")` and `recall(query: <the task>, scope: "workspace")` when the memory tools exist.

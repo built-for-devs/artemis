@@ -36,8 +36,8 @@ Load `references/method.md` for the row formats, the reviewer inference and the 
 2. **Apply the change.** Edit only the named rows. Set `last confirmed` to the run date on a row the person states or confirms. Never set it on an inferred row.
 3. **Infer reviewers.** For each output type with decisions in the last 90 days, the people who answered them and how often. Show "inferred" beside the name. A person who answered at least 80% of the type's decisions, with at least three decisions, is the inferred primary reviewer.
 4. **Check tools and links.** Each tool row has a name, purpose, owner, link and access note. Owners from the vendor register where the tool is in it. Leave a link blank rather than guess one.
-5. **Mark stale rows.** A row is stale when `last confirmed` is over 90 days old or blank. A row this run inferred or added from Quiver records has an empty last confirmed cell, never the run date, so it is stale too and gets its task in step 6: tools and reviewers you added as much as people. The adapters and jobs tables have no last confirmed column, so their rows are never stale. Mark each "stale" and list it under gaps.
-6. **Open tasks.** For each stale row, one `create_task` to its owner: "Confirm the team reference row for <item>", priority low. For a row with no owner, one task to the workspace owner. No duplicates.
+5. **Mark stale rows.** In the people, reviewers and tools tables, every row without a `last confirmed` date in the last 90 days is stale. That includes a row whose date is older than 90 days, blank, "n/a" or "not confirmed", and every inferred row, since an inferred row never gets a date. Rows this run added from Quiver records count too. The adapters and jobs tables have no last confirmed column, so their rows are never stale, even when the same tool has a stale row in the tools table. A person row marked "left" is not stale and gets no confirm task; the rows that person owned get their tasks assigned to the workspace owner. Mark each stale row "stale" and give it its own line under gaps.
+6. **Tasks: exactly one open task per stale row.** First check `list_tasks` for an open task that already confirms the same row. If one exists, reuse it and count it; don't create another. Otherwise `create_task` to the row's owner: "Confirm the team reference row for <item>", priority low. A row with no owner, or whose owner is marked "left", gets its task assigned to the workspace owner. Never merge two rows into one task, even when they share an owner or a topic, and never have two open tasks for one row. Before saving, count: stale rows must equal open tasks for them, new or existing. If the numbers differ, find the row without a task, or the extra task, and fix it.
 7. **Score, save.** Fill `references/team-reference-template.md`, score against the rubric, `update_artifact` on the reference (or `save_artifact` the first time).
 
 ## Output
@@ -45,12 +45,13 @@ Load `references/method.md` for the row formats, the reviewer inference and the 
 - **Deliverable.** Follows `references/team-reference-template.md`, every section in order and within its word range. Match the specificity of `references/example-alderglass.md`, not its lengths, tools or names.
 - **Becomes.** One artifact, kept current: `save_artifact(type: "other", title: "Team reference", skill_used: "artemis:team-reference", tags: ["artemis", "team-reference"])` the first time; `update_artifact` every time after.
 - **Score.** Against the rubric, routed by conventions section 6. This skill raises no decision of its own. Only when the redraft still scores below the low line does it raise one `answer` decision with the score and the biggest reason.
-- **Ends with.** The artifact link, the rows changed, the rows inferred and unconfirmed, the stale rows with their tasks, the score.
+- **Ends with.** The artifact link, the rows changed, the rows inferred and unconfirmed, the stale rows with their tasks (one open task per row, new or reused, and the two counts), the score.
 
 ## Pitfalls
 
 - Putting credentials, passwords or tokens in the reference. Access notes say where access is granted, not how to log in.
-- Treating an inferred reviewer as confirmed.
+- Treating an inferred reviewer as confirmed, or leaving an inferred row out of the stale list.
+- One task for two stale rows. Each stale row gets its own task.
 - Guessing a URL.
 - Leaving a person's row after they leave. Mark it "left" with the date and reassign their rows' tasks.
 - Two references. Keep one.

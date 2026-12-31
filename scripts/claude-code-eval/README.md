@@ -93,7 +93,9 @@ Each eval's workspace is built in layers:
    (`"research+": [...]`); a null removes a key (`"integrations": { "crm": null }`). Its
    `settings` can set `removeTools`, `toolFailures`, `thisWeekUnavailable`, `removeRubrics` and
    `person`, and `agentKey: true` for a run on the agent key (`me` memory and answering
-   decisions are refused), and `quiverConnected: false` for a session with no Quiver connector.
+   decisions are refused), `quiverConnected: false` for a session with no Quiver connector, and
+   `withoutAuthorVoices: true` for a Quiver from before author voices (no `authorVoices` field, no
+   `get_author_voice` tool, no `author_voice` parameter).
    `repoFiles` (path to text) puts the person's repo in the working folder, where the run may read
    it. `crmRecords` fills the CRM and `trackerIssues` the tracker (layer 7), and `adapterAnswers` the other adapters. Keys starting with `_` are not merged: `_note` says what the overlay sets up, `_treg` forces the
    Treg server on or off, and `_synth: true` still applies a synthesised context. An eval with

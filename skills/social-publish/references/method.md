@@ -33,7 +33,9 @@ Count the exact string that goes to the social tool: every letter, space, line b
 
 A hand count can be off by a few percent. When it is within 10% of the limit, on either side, count again word by word. The post passes only when both counts are under the limit by at least 5 characters. It fails as over the limit when both are over. Anything else fails with "Length not confirmed": sending a post that may be over is not an option.
 
-The sum goes in the `Length` line every time, also when the post is clearly short. The publish record repeats the same line.
+**Short post: the word bound.** When the post is clearly short and no code tool exists, an upper bound is enough. A word is any run of non-space characters, bullets, hashtags and emoji included. Count the words per paragraph, allow 15 characters for each (a word of 13 characters or more counts at its own length plus 2), and add the link: its full length, or 23 on X. `Length: at most 1,010 of 3,000 characters (word bound: (21 + 30 + 9) words x 15 + 110 link = 1,010)`. The bound is an upper bound, not an estimate: no "about", no rounding, no recount, and it passes when it is under the limit. When it is not under the limit, do the piece count above. On X, at 15 characters a word, the bound passes only about 17 words, so most X posts take the piece count.
+
+The sum goes in the `Length` line every time, also when the post is clearly short. A hand or word-bound `Length` line with no `=` in it was not counted: fix it before the send call. A code line says "counted with code" instead. The publish record repeats the same line.
 
 ## Idempotency
 

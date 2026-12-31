@@ -25,7 +25,7 @@ The report every run fills. Each section has **Purpose**, **Length**, **Structur
 
 - **Purpose:** the reader sees each pair of statements that can't both be true.
 - **Length:** 0 to 300 words.
-- **Structure:** a table, highest severity first:
+- **Structure:** a table. Finding numbers are global across sections 2 to 5, in severity order (all 3s, then 2s, then 1s); rows here are in number order:
 
   | # | Severity | Statement A | Statement B | Where | Fix |
   |---|---|---|---|---|---|
@@ -80,8 +80,8 @@ The report every run fills. Each section has **Purpose**, **Length**, **Structur
 ## 7. Coverage
 
 - **Purpose:** the reader sees what was read and what was skipped.
-- **Length:** 20 to 80 words.
-- **Structure:** one line per store: what was read (counts), what was skipped and why, any tool missing or failing.
+- **Length:** 30 to 120 words.
+- **Structure:** one line per store: what was read (counts), what was skipped and why, any tool missing or failing. Then one line with all sixteen checks from the method and each one's result: `C1 0 · C2 1 · ... · U2 0`, with "not run" and the reason where a store could not be read, and "not run: limited by the person" where the person excluded its store.
 - **Voice notes:** name missing tools exactly.
 
 ## Open decisions

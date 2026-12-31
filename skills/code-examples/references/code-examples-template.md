@@ -19,7 +19,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|
 
   Rows: Current, Stale, Broken, Unverified, New proposed.
-- **Voice notes:** counts. Unverified is its own row and is never folded into Current.
+- **Voice notes:** counts. Unverified is its own row and is never folded into Current or Broken; every example not run counts there.
 
 ## 2. Inventory
 
@@ -55,7 +55,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Item | Reason | What would unlock it |
   |---|---|---|
 
-  Rows include rendered pages not checked when no `browser` adapter is connected, and docs blocks duplicated from example files.
+  One row per example not run, named by its path, never a single row for all of them. Rows also include rendered pages not checked when no `browser` adapter is connected, and docs blocks duplicated from example files.
 - **Voice notes:** leave the section out when every check ran.
 
 ## Open decisions

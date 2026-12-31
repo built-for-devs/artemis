@@ -65,7 +65,7 @@ The skeleton every run of this skill fills. Prepare mode fills sections 1 to 5; 
   | Job statement | Frequency (participants) | Importance (share of dots) | Evidence status | Evidence |
   |---|---|---|---|---|
 
-- **Voice notes:** statements in the participants' words, each with all three parts; "(outcome inferred)" after one whose outcome nobody stated. Evidence status is supported, team belief or contradicted. Leave the section out in prepare mode.
+- **Voice notes:** statements in the participants' words, each with all three parts: "When", "I want to" plus a verb, "so I can" plus a verb. A negative outcome a participant said stays, worded "so I can avoid <x>" or "so I can stop <x>". "(outcome inferred)" goes after one whose outcome nobody stated. Evidence status is supported, team belief or contradicted. Leave the section out in prepare mode.
 
 ## 7. Forces
 
@@ -104,5 +104,5 @@ The skeleton every run of this skill fills. Prepare mode fills sections 1 to 5; 
 
 - **Purpose:** what a person has to choose before this deliverable is final.
 - **Length:** 0 to 150 words.
-- **Structure:** a numbered list, one decision per line, each with the recommended answer.
+- **Structure:** a numbered list, one decision per line, each with the recommended answer. Synthesise mode always ends with one `yes_no` decision: "Propose these <n> context updates from the <audience> workshop?", or, when none cleared the threshold, "Propose no context updates from the <audience> workshop, since none cleared the threshold?". A yes to the second closes the workshop with nothing proposed.
 - **Voice notes:** leave the section out when nothing is open. Never pad it.
