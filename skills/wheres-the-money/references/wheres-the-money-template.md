@@ -25,7 +25,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Rank | Pattern | Rows | Named paying customers | Public figures | Compliance signals | Switching for price | Product fit | Decided by (Judgment) | Basis |
   |---|---|---|---|---|---|---|---|---|---|
 
-- **Voice notes:** "Decided by" names the ranking line from `references/method.md`, and whether the demotion applied and why. Basis holds `Sourced:` and the links. Nothing follows the table: a note on a count or a rank goes in the "Decided by (Judgment)" cell.
+- **Voice notes:** Product fit from builds on another harvest ends with `(from <report link>, another harvest)`. "Decided by" names the ranking line from `references/method.md`, and whether the demotion applied and why. Basis holds `Sourced:` and the links. Nothing follows the table: a note on a count or a rank goes in the "Decided by (Judgment)" cell.
 
 ## 3. What buyers ask for
 
@@ -60,7 +60,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   |---|---|---|---|---|---|---|---|---|
 
   Then the heading `### Doesn't survive`, one bullet per dropped option with the reason, then the heading `### The strongest case against option 1`, two to four bullets.
-- **Voice notes:** deal size shows its source or `no source`. Basis holds `Sourced:` and the links for who pays, deal size and what the product lacks; the headers already mark the rest as Judgment. Every bullet under the two headings starts with one label.
+- **Voice notes:** deal size shows its source or `no source`. What the product lacks, when it comes from builds or journeys on another harvest, ends with `(from <report link>, another harvest)`. Basis holds `Sourced:` and the links for who pays, deal size and what the product lacks; the headers already mark the rest as Judgment. Every bullet under the two headings starts with one label.
 
 ## 6. What every option needs first
 

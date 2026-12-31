@@ -84,10 +84,10 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
   When a gap has closed, the Closed gaps table follows, and an in-place update keeps its rows. Leave it out when none has:
 
-  | Closed gap | Surface | Closed on | Evidence |
-  |---|---|---|---|
+  | Closed gap | Surface | Closed on | Last decision | Evidence |
+  |---|---|---|---|---|
 
-  Closed gap holds the ID and the cause, as the gap table had them.
+  Closed gap holds the ID and the cause, as the gap table had them. Last decision is the ID of the newest decision on the gap when it closed, or `none`. The row stays when the gap returns to the gap table.
 
   Then three subsections:
 

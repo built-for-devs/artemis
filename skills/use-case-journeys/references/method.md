@@ -17,7 +17,7 @@ A milestone is set before the grid is filled and does not move after the evidenc
 
 - **The product** is what a developer signs up for: one signup, one set of docs. Its name is the one in `positioningStatement`, or the one the earlier reports' titles use. A named part of it is the same product: "Rillway delivery" and "Rillway replay" are Rillway, and are weighed on the Product fit lines. Two things with separate signups are two products, each with its own report and its own gap series, also when they share a harvest. One run maps one product.
 - **The product slug** is that name in lowercase with hyphens (`rillway`). Titles use the name; decisions and tasks use the slug.
-- **Same pattern** means the same pattern name. When a later harvest reworded the name, it is the pattern that holds the same rows, by their Key column. `P<n>` and `#N` are local to one harvest and never match across two.
+- **Same pattern** means the same pattern name. When a later harvest reworded the name, it is the pattern that holds the same rows, by their Key column: open the other harvest, named in the artifact's title block, to compare them. `P<n>` and `#N` are local to one harvest and never match across two.
 - **Which artifact.** The one the person names; else the newest on the product made from this harvest (its title block names it); else the newest on the product, used only for patterns that match by the rule above. Say in Coverage when an artifact is from another harvest.
 
 ## Surfaces
@@ -117,7 +117,7 @@ A gap's ID says which gap it is; the Rank column says where it stands today. Dec
 - **One series per product**, across every `Use case journeys:` report on it, whatever the date, harvest or patterns mapped. Read the gap table and the Closed gaps table of each before giving a number.
 - **The first report** numbers its gaps by rank: rank 1 is `G1`.
 - **Every other run** matches each gap to the earlier reports by cause and surface, not by wording. A match keeps its ID. A new gap gets the next number above the highest any report has used. When a match is unsure, keep the known ID and say so in Coverage.
-- **A closed gap** is one whose cause new evidence shows fixed. It moves from the gap table to Closed gaps, with its ID, cause and surface, and an in-place update keeps the closed rows already there. Its number is never given to another gap, and a gap that returns with the same cause and surface gets its ID back. A gap that only touches patterns this run did not map is not closed: leave it out of the table and say in Coverage that those patterns were not mapped.
+- **A closed gap** is one whose cause new evidence shows fixed. It moves from the gap table to Closed gaps, with its ID, cause, surface and Last decision (the ID of the newest decision on the gap when it closed, or `none`), and an in-place update keeps the closed rows already there. Its number is never given to another gap, and a gap that returns with the same cause and surface gets its ID back: it is listed in the gap table again, and its closed row stays as it was. A gap in both tables of one report is open. When it closes again, update the row. A gap that only touches patterns this run did not map is not closed: leave it out of the table and say in Coverage that those patterns were not mapped.
 
 Example: a rerun finds a new Blocker and G2 drops to rank 3. The new gap is `G8` at rank 1, and G2 is still `G2`.
 
@@ -129,11 +129,11 @@ Before raising a decision for a top fix, look for what was already asked, in thi
 |---|---|
 | An open task (`list_tasks`) whose description starts `Gap: <product slug>/<gap id>`, or one the team wrote for the same fix on the same surface | Name the task in the rollup. No decision |
 | A `pending` decision, or an `answered` one that is not a no, whatever its harvest | No new decision. A pending one goes in the Decisions block as Quiver holds it |
-| The newest decision is from this harvest, and it `failed`, or the gap has closed and come back since | Raise it again, with `:after-<that decision's id>` added to the key |
+| The newest decision is from this harvest, and it `failed`, or the gap has come back and this decision is the Last decision in its newest Closed gaps row | Raise it again, with `:after-<that decision's id>` added to the key. After a failure, the new question names the earlier error, so the person can say no when it would only fail again |
 | The newest decision is `done` or answered no, and from this harvest | No new decision: a no, or a yes already carried out, holds until there is a new harvest. Coverage says which |
 | None, or the newest is `done`, `failed` or answered no, and from an older harvest | Raise it |
 
-Find decisions with `list_decisions(limit: 200)`, then again with `status: "pending"` and `status: "answered"`, and match `action.params` on `product` and `gap_id`. When the fix has changed since the decision found, say so in Coverage.
+Find decisions with `list_decisions(limit: 200)`, `list_decisions(status: "pending", limit: 200)` and `list_decisions(status: "answered", limit: 200)`, and match `action.params` on `product` and `gap_id`. When the fix has changed since the decision found, say so in Coverage.
 
 The key is `use-case-journeys:<product slug>:<harvest artifact id>:<gap id>`. A create that returns `created: false` raised nothing: treat the decision it returned by its `status`, as in the table.
 
