@@ -94,12 +94,23 @@ Without builds, apply `journey-audit`'s definitions to the evidence: a `missing`
 
 ## Rollup
 
-- **Group by cause.** Friction with the same cause across maps is one gap. The stage is the earliest stage any map places it in; the severity is the worst any pattern meets; the patterns are every map that cites it, or "all" when it is in the shared baseline.
+- **Group by cause.** Friction with the same cause across maps is one gap. The stage is the earliest stage any map places it in; the severity is the worst any pattern meets; the patterns are every map that cites it, or "all" when it is in the shared baseline. "All" means every pattern this report maps, so a report on some patterns says nothing about the others.
 - **Rank** with `journey-audit`'s ranking rule: severity points descending, then stage order ascending, then minutes lost descending, summed from the builds' friction logs. When no build logged minutes for either gap, the gap that blocks more patterns ranks first, then the gap found first.
-- **Renumber** the gap IDs by rank once the table is final, and update every map's citations to match.
+- **Give the IDs** once the table is final (Gap IDs, below), and cite them in every map.
 - **Top ten as fixes.** For each of the first ten: the fix as an imperative, what it unblocks (patterns and the job), the cost seen (from builds, or "not built"), and the owner.
 - **Owner** is a suggestion: docs, product, CLI, MCP, SDKs, website, console or support. Two owners are fine when the fix spans them.
 - **Where the coding agent lane breaks first.** From the coding agent column of every map: the first three to five walls, in rank order, and what works today.
+
+## Gap IDs
+
+A gap's ID says which gap it is; the Rank column says where it stands today. Decisions, tasks, research entries and `wheres-the-money` cite the ID, so it never moves.
+
+- **One series per product**, across every `Use case journeys:` report on it, whatever the date, harvest or patterns mapped.
+- **The first report** numbers its gaps by rank: rank 1 is `G1`.
+- **Every other run** matches each gap to the earlier reports by cause and surface, not by wording. A match keeps its ID. A new gap gets the next number above the highest any report has used. When a match is unsure, keep the known ID and say so in Coverage.
+- **A closed gap** is one whose cause new evidence shows fixed. It leaves the table and Coverage lists it. Its number is never given to another gap, and it gets the same ID back if it returns. A gap that only touches patterns this run did not map is not closed: leave it out of the table and say in Coverage that those patterns were not mapped.
+
+Example: a rerun finds a new Blocker and G2 drops to rank 3. The new gap is `G8` at rank 1, and G2 is still `G2`.
 
 ## Worked example of a need line
 

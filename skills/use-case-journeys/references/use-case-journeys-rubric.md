@@ -76,7 +76,7 @@ Score each dimension 0 to 5 from the deliverable and its linked sources alone. A
 - 0 = no severities, or an invented scale
 - 2 = severities present; rollup unranked or ranked by feel
 - 4 = ranked by the rule; same-cause entries not grouped
-- 5 = severities from the scale, build severities mapped as the method says, same-cause items grouped, ranked by severity, stage and minutes lost with the stated tie-breaks, IDs renumbered by rank
+- 5 = severities from the scale, build severities mapped as the method says, same-cause items grouped, ranked by severity, stage and minutes lost with the stated tie-breaks; IDs by rank in a product's first report, and every known gap's ID kept on a rerun
 
 **Maps to:** Cross-cutting.
 

@@ -6,7 +6,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** tells a reader the product, the harvest and builds the maps came from, and the date.
 - **Length:** 20 to 50 words.
-- **Structure:** `# Use case journeys: <product>`, then one line: audience, harvest artifact link, builds artifact link or `not built`, products weighed, coding agents covered, date, Quiver artifact link.
+- **Structure:** `# Use case journeys: <product>`, then one line: audience, harvest artifact link, patterns mapped (`all <n>`, or their numbers and names when only some), builds artifact link or `not built`, products weighed, coding agents covered, date, Quiver artifact link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. How to read a map
@@ -47,7 +47,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** for each pattern, what a developer and their coding agent need at each stage, and what is there today.
 - **Length:** 150 to 400 words of prose per map, outside the tables.
-- **Structure:** one subsection per harvest pattern, `### P<n>. <pattern>`, in the harvest's order. Each has a header table, then the grid.
+- **Structure:** one subsection per pattern mapped, `### P<n>. <pattern>`, in the harvest's order and with the harvest's number and name. Each has a header table, then the grid.
 
   Header, these lines in order, every one in every map:
 
@@ -80,9 +80,11 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Rank | Gap | Surface | Stage | Severity | Patterns | Evidence | Owner |
   |---|---|---|---|---|---|---|---|
 
+  Rows are in rank order. The Gap cell starts with the gap's ID, `G<n>.`, which matches the rank only in a product's first report: later runs keep the ID and move the rank (`references/method.md`, Gap IDs).
+
   Then three subsections:
 
-  - `### The first ten, as fixes`: a table `| Rank | Fix | Unblocks | Cost seen | Owner |`, up to ten rows. A fix with an open task names the task.
+  - `### The first ten, as fixes`: a table `| Rank | Fix | Unblocks | Cost seen | Owner |`, up to ten rows. Fix starts with the gap's ID. A fix with an open task names the task.
   - `### Gaps per surface`: a table `| Surface | Gaps |`.
   - `### Where the coding agent lane breaks first`: a numbered list of three to five walls in rank order, then one line on what works today.
 - **Voice notes:** Gap is one line with the cause and what was seen. Owner is a suggestion.
@@ -91,7 +93,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** a reader judges what the maps rest on and what they could not check.
 - **Length:** 40 to 150 words.
-- **Structure:** patterns mapped; rows researched for starting points (sourced, likely, unsure); builds read, and the coding agent each used when the builds record it; live checks run and the tool; tracker searched or not; what was `unverified` and why; on a rerun, changed statuses, new gaps and closed gaps.
+- **Structure:** patterns mapped; rows researched for starting points (sourced, likely, unsure); builds read, and the coding agent each used when the builds record it; live checks run and the tool; tracker searched or not; what was `unverified` and why; on a rerun, changed statuses, new gaps and closed gaps, by ID; builds made from another harvest; fixes already asked about, with the decision's status.
 - **Voice notes:** counts and plain limits. No apology.
 
 ## Open decisions

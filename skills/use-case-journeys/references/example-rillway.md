@@ -8,14 +8,14 @@ Rillway is an invented company that sells hosted webhook delivery. It follows th
 
 # Use case journeys: Rillway
 
-Audience: platform-engineers · Harvest: artifacts/uch-0003 · Builds: artifacts/ucb-0002 · Products: Rillway delivery, Rillway inbound, Rillway replay · Coding agents: Claude Code, Cursor, Codex · 2026-12-01 · Quiver: artifacts/ucj-0001
+Audience: platform-engineers · Harvest: artifacts/uch-0003 · Patterns: all 3 · Builds: artifacts/ucb-0002 · Products: Rillway delivery, Rillway inbound, Rillway replay · Coding agents: Claude Code, Cursor, Codex · 2026-12-01 · Quiver: artifacts/ucj-0001
 
 ## 1. How to read a map
 
 - **Two lanes.** The developer, and the coding agent the developer drives to integrate Rillway (Claude Code, Cursor, Codex). Rillway has no runtime agent; if it had one, it would not be a lane.
 - **Header.** Scenario, starting points, developer, environment, job to be done, entry path, product fit, harvest rows, builds.
 - **Grid.** One row per stage, in journey order: milestone, what the developer thinks and asks, developer needs by surface, coding agent needs, friction, external touchpoints.
-- **Statuses.** `[exists]`, `[partial]`, `[missing]`, `[unverified]`, each with a build (B01 to B03), a gap (G1 to G7, ranked in section 5) or an evidence key (E1 to E6).
+- **Statuses.** `[exists]`, `[partial]`, `[missing]`, `[unverified]`, each with a build (B01 to B03), a gap (G1 to G7, listed in section 5) or an evidence key (E1 to E6).
 
 ## 2. Evidence keys
 
@@ -92,7 +92,7 @@ Audience: platform-engineers · Harvest: artifacts/uch-0003 · Builds: artifacts
 
 ## 5. Rollup
 
-Ranked by journey-audit's rule: severity points, then stage order, then minutes lost from the builds; same-cause entries grouped. "All" means every pattern meets the gap through the shared baseline.
+Ranked by journey-audit's rule: severity points, then stage order, then minutes lost from the builds; same-cause entries grouped. "All" means every pattern mapped here meets the gap through the shared baseline. This is the product's first report, so the IDs follow the ranks.
 
 | Rank | Gap | Surface | Stage | Severity | Patterns | Evidence | Owner |
 |---|---|---|---|---|---|---|---|
@@ -108,13 +108,13 @@ Ranked by journey-audit's rule: severity points, then stage order, then minutes 
 
 | Rank | Fix | Unblocks | Cost seen | Owner |
 |---|---|---|---|---|
-| 1 | Decide on a self-hosted or in-network option for inbound and replay | Teams that keep event data in their network (P2, P3) | not built; #9 and #13 rule out hosted only | Product |
-| 2 | Accept a project key, or a device flow, on the hosted MCP | Coding agents in CI (all) | not built: the builds record no coding agent | MCP |
-| 3 | Add per-endpoint rate limits (task open: "Add per-endpoint rate limits") | Slow merchant endpoints (P1) | 25 minutes in B01 | Product |
-| 4 | Flag duplicate deliveries after a retry | Audit-grade ledgers (P2) | 35 minutes in B02 | Product |
-| 5 | Serve the docs as markdown with an `llms.txt` | Every coding agent reading the docs (all) | every fetch returns no text (E4) | Docs |
-| 6 | Add `--endpoint` to `rillway replay` | Incident replays for one customer (P1, P3) | 10 minutes in B03 | CLI |
-| 7 | Publish the changelog as a feed | Teams waiting on a fix (all) | not built | Docs |
+| 1 | G1. Decide on a self-hosted or in-network option for inbound and replay | Teams that keep event data in their network (P2, P3) | not built; #9 and #13 rule out hosted only | Product |
+| 2 | G2. Accept a project key, or a device flow, on the hosted MCP | Coding agents in CI (all) | not built: the builds record no coding agent | MCP |
+| 3 | G3. Add per-endpoint rate limits (task open: "Add per-endpoint rate limits") | Slow merchant endpoints (P1) | 25 minutes in B01 | Product |
+| 4 | G4. Flag duplicate deliveries after a retry | Audit-grade ledgers (P2) | 35 minutes in B02 | Product |
+| 5 | G5. Serve the docs as markdown with an `llms.txt` | Every coding agent reading the docs (all) | every fetch returns no text (E4) | Docs |
+| 6 | G6. Add `--endpoint` to `rillway replay` | Incident replays for one customer (P1, P3) | 10 minutes in B03 | CLI |
+| 7 | G7. Publish the changelog as a feed | Teams waiting on a fix (all) | not built | Docs |
 
 ### Gaps per surface
 
@@ -150,3 +150,24 @@ What works today: the CLI with `--json` and `RILLWAY_TOKEN`, and copyable SDK ex
 - D4 | yes_no | use-case-journeys | Create a task to serve the docs as markdown with an llms.txt (docs, Rough, blocks all)? | recommend: yes | reason: blocks all 3 patterns; every coding agent fetch returns no text | score: 37/40 | evidence: https://docs.rillway.example/llms.txt | artifact: ucj-0001
 - D5 | yes_no | use-case-journeys | Create a task to add --endpoint to rillway replay (CLI, Rough, blocks P1 and P3)? | recommend: yes | reason: 10 minutes lost in B03; the API already supports it | score: 37/40 | evidence: ucb-0002 build 03 FRICTION.md | artifact: ucj-0001
 - D6 | yes_no | use-case-journeys | Create a task to publish the changelog as a feed (support, Rough, blocks all)? | recommend: yes | reason: blocks all 3 patterns | score: 37/40 | evidence: https://rillway.example/changelog | artifact: ucj-0001
+
+D1 as raised in Quiver carries the task a yes creates. Its `summary` shows the same title, description and priority:
+
+```json
+{
+  "action": {
+    "skill": "use-case-journeys",
+    "params": {
+      "mode": "task",
+      "artifact_id": "ucj-0001",
+      "gap_id": "G1",
+      "task": {
+        "title": "Decide on a self-hosted or in-network option for inbound and replay",
+        "description": "Gap G1: no self-hosted or in-network option; pricing and docs offer hosted only. Blocks: Receiving and verifying payment and billing events; Replaying events after an outage. Evidence: harvest uch-0003 rows #9 and #13; https://rillway.example/pricing. Report: artifacts/ucj-0001",
+        "priority": "high"
+      }
+    }
+  },
+  "idempotency_key": "use-case-journeys:uch-0003:G1"
+}
+```
