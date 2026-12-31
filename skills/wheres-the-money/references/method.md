@@ -32,7 +32,7 @@ Quote the evidence for each verdict with its link. One row, one verdict word. Wh
 | Who pays | The buyer, by pattern and example rows |
 | Deal size | A figure with its source, or `no source` |
 | Time to first dollar | Judgment, with what it assumes |
-| What the product lacks | From buyer asks, builds and the rollup of the use-case-journeys report on this harvest when there is one, citing its gap IDs |
+| What the product lacks | From buyer asks, builds and the use-case-journeys rollup picked in Intake when there is one, citing its gap IDs |
 | 30-day test | One action a person can take in 30 days that a buyer can answer (a priced proposal, a reply to a quote) |
 | Kills it | The result that ends the option |
 
