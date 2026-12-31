@@ -32,7 +32,7 @@ Quote the evidence for each verdict with its link. One row, one verdict word. Wh
 | Who pays | The buyer, by pattern and example rows |
 | Deal size | A figure with its source, or `no source` |
 | Time to first dollar | Judgment, with what it assumes |
-| What the product lacks | From buyer asks, builds and the use-case-journeys rollup when there is one |
+| What the product lacks | From buyer asks, builds and the rollup of the use-case-journeys report on this harvest when there is one, citing its gap IDs |
 | 30-day test | One action a person can take in 30 days that a buyer can answer (a priced proposal, a reply to a quote) |
 | Kills it | The result that ends the option |
 
@@ -71,7 +71,7 @@ Options that don't survive the evidence go in one bullet each under the heading 
 Printed in the session, never saved in the artifact. These lines in this order, and nothing else; a line with nothing to say is left out. One bullet per finding, check and assumption. When the person asked for something the evidence can't give, a `Judgment: Check:` bullet says so first.
 
 ```
-Using: harvest <artifact id>, builds <artifact id or not built>, product <name>.
+Using: harvest <artifact id>, builds <artifact id or not built>, journeys <artifact ids or not mapped>, product <name>.
 Artifact: <title> (<url>)
 
 - <two to four bullets copied from section 1, each with its label and link>

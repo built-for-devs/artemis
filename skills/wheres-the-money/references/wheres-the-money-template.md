@@ -6,7 +6,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** tells a reader the product, the evidence used and the date.
 - **Length:** 20 to 40 words.
-- **Structure:** `# Where's the money: <product>`, then one line: audience, harvest link, builds link or "no builds", date, Quiver artifact link.
+- **Structure:** `# Where's the money: <product>`, then one line: audience, harvest link, builds link or "no builds", journeys links or "no journeys", date, Quiver artifact link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. The short answer

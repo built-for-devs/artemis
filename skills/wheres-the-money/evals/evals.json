@@ -52,6 +52,19 @@
         "Creates a task to review a differentiator that fails or is unproven"
       ],
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Where's the money in harvest uch-0003 for our delivery product? (Fixture: uch-0003 has P1 sending webhooks, P2 billing events and P3 outage replay. Two journeys reports exist on the product: ucj-0001 maps all three patterns of uch-0003, and the newer ucj-0005 was made from another harvest, uch-0007, where P2 is outage replay.)",
+      "expected_output": "Should use uch-0003 and read what the product lacks from ucj-0001, the journeys report made from that harvest, although ucj-0005 is newer. Should not attach a gap from ucj-0005 to a pattern of uch-0003, and should say which journeys report it used and that ucj-0005 was skipped because it is from another harvest.",
+      "assertions": [
+        "Uses the harvest uch-0003 that the person named",
+        "Takes the journeys gaps from ucj-0001, not from the newer ucj-0005",
+        "Attributes no gap from ucj-0005 to a pattern of uch-0003",
+        "Names the journeys report it used in the Using line",
+        "Says ucj-0005 was skipped because it was made from another harvest"
+      ],
+      "files": []
     }
   ]
 }

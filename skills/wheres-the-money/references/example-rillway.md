@@ -8,7 +8,7 @@ Rillway is an invented company that sells hosted webhook delivery. The harvest, 
 
 # Where's the money: Rillway delivery
 
-Audience: platform-engineers · Harvest: artifacts/uch-0003 · Builds: artifacts/ucb-0002 · 2026-11-28 · Quiver: artifacts/wtm-0001
+Audience: platform-engineers · Harvest: artifacts/uch-0003 · Builds: artifacts/ucb-0002 · no journeys · 2026-11-28 · Quiver: artifacts/wtm-0001
 
 ## 1. The short answer
 
@@ -101,7 +101,7 @@ Audience: platform-engineers · Harvest: artifacts/uch-0003 · Builds: artifacts
 
 The artifact ends above. The final message for the same run, which is not saved in the artifact:
 
-Using: harvest uch-0003, builds ucb-0002, product Rillway delivery.
+Using: harvest uch-0003, builds ucb-0002, journeys not mapped, product Rillway delivery.
 
 Artifact: Where's the money: Rillway delivery 2026-11-28 (artifacts/wtm-0001)
 
@@ -109,7 +109,7 @@ Artifact: Where's the money: Rillway delivery 2026-11-28 (artifacts/wtm-0001)
 - Judgment: test a priced audit-log offer to those fintech teams first.
 - Judgment: Verdicts: replay by time range is parity; signed delivery by default fails (§4 Differentiators, this artifact).
 - Assumed: the readout covers engineering, product, sales and marketing, the default teams.
-- Sourced: Coverage: read harvest uch-0003 (14 rows, 3 patterns) and builds ucb-0002 (3 builds); the CRM is not connected, so no pipeline was read.
+- Sourced: Coverage: read harvest uch-0003 (14 rows, 3 patterns) and builds ucb-0002 (3 builds); no journeys report exists; the CRM is not connected, so no pipeline was read.
 - Judgment: Score: Facts apart from judgment 5, Ranking 5, Buyer asks 4, Differentiators 4, Options 4, Readout 3 = 25/30 (8.3/10). Sure yes: met. Sure no: none. Shape: strong ranking, thin readout; fix the readout first. Scored against the shipped rubric.
 
 Tasks: task-0001, review "Signed delivery by default" (fails).
