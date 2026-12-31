@@ -197,7 +197,7 @@ export class FakeQuiver {
         }).loose(),
         handler: write("create_decision", (a) => {
           const existing = a["idempotency_key"] ? this.decisions.find((d) => d.idempotency_key === a["idempotency_key"]) : undefined;
-          if (existing) return { ...summarizeDecision(existing, this.appOrigin), created: false, duplicate: true };
+          if (existing) return { ...summarizeDecision(existing, this.appOrigin), created: false };
           const type = String(a["type"] ?? "yes_no");
           if (type === "pick_one" && (!Array.isArray(a["options"]) || a["options"].length < 2)) fail("A pick_one decision needs at least two options.");
           const d: FakeDecision = { ...a, id: this.id("dec"), type, status: "pending", created_by: a["created_by"] ?? a["skill"] ?? null, created_at: this.now().toISOString() };
