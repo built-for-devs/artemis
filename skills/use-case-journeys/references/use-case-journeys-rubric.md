@@ -65,7 +65,7 @@ Score each dimension 0 to 5 from the deliverable and its linked sources alone. A
 - 0 = needs without statuses
 - 2 = statuses on most needs; evidence missing on many
 - 4 = status and evidence on every need; live checks missing where the session could have run them
-- 5 = every need has a status and a build, gap or evidence key; live checks recorded with URL, date and response; `unverified` says what blocked the check
+- 5 = every need has a status and a build, gap or evidence key; live checks recorded with URL, date and what the tool returned; `unverified` says what blocked the check
 
 **Maps to:** First Value.
 

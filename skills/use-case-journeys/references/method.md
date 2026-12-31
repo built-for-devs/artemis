@@ -11,6 +11,15 @@ The seven stages (Discovery, First Impression, Onboarding Setup, First Value, Ad
 
 A milestone is set before the grid is filled and does not move after the evidence is read.
 
+## Product and pattern matching
+
+`wheres-the-money` uses these rules too.
+
+- **The product** is what a developer signs up for: one signup, one set of docs. Its name is the one in `positioningStatement`, or the one the earlier reports' titles use. A named part of it is the same product: "Rillway delivery" and "Rillway replay" are Rillway, and are weighed on the Product fit lines. Two things with separate signups are two products, each with its own report and its own gap series, also when they share a harvest. One run maps one product.
+- **The product slug** is that name in lowercase with hyphens (`rillway`). Titles use the name; decisions and tasks use the slug.
+- **Same pattern** means the same pattern name. When a later harvest reworded the name, it is the pattern that holds the same rows, by their Key column. `P<n>` and `#N` are local to one harvest and never match across two.
+- **Which artifact.** The one the person names; else the newest on the product made from this harvest (its title block names it); else the newest on the product, used only for patterns that match by the rule above. Say in Coverage when an artifact is from another harvest.
+
 ## Surfaces
 
 Every need sits on one surface. Check each live where the session can.
@@ -18,7 +27,7 @@ Every need sits on one surface. Check each live where the session can.
 | Surface | Developer needs, for example | Coding agent needs, for example | Live check |
 |---|---|---|---|
 | Website | A page that names the job; pricing; a path to docs | A public page it can fetch and read without JavaScript | Fetch the home page and the page for the job; note redirects and an app shell with no text |
-| Docs | A guide for the job; reference; limits; errors; changelog | Pages as markdown, an `llms.txt`, examples it can copy | Fetch `/llms.txt` and one page with `.md` appended; record status and first line |
+| Docs | A guide for the job; reference; limits; errors; changelog | Pages as markdown, an `llms.txt`, examples it can copy | Fetch `/llms.txt` and one page with `.md` appended; record what came back |
 | Console or dashboard | Keys, projects, usage, logs, team invites | Nothing that only a person can click through, beyond creating the first key | Read with a test account the team owns, else from the docs; never a customer's account |
 | CLI | Install, auth, the job's commands | Output it can parse (`--json`), documented exit codes, a token for unattended runs, its own skill or rules file | Fetch the install target and the release page; run `--help` when the session has a shell |
 | SDKs and integrations | A package per stack the audience uses; framework guides | Typed errors it can act on; examples in the frameworks the rows use | Read the package registry page and the framework guide |
@@ -105,12 +114,28 @@ Without builds, apply `journey-audit`'s definitions to the evidence: a `missing`
 
 A gap's ID says which gap it is; the Rank column says where it stands today. Decisions, tasks, research entries and `wheres-the-money` cite the ID, so it never moves.
 
-- **One series per product**, across every `Use case journeys:` report on it, whatever the date, harvest or patterns mapped.
+- **One series per product**, across every `Use case journeys:` report on it, whatever the date, harvest or patterns mapped. Read the gap table and the Closed gaps table of each before giving a number.
 - **The first report** numbers its gaps by rank: rank 1 is `G1`.
 - **Every other run** matches each gap to the earlier reports by cause and surface, not by wording. A match keeps its ID. A new gap gets the next number above the highest any report has used. When a match is unsure, keep the known ID and say so in Coverage.
-- **A closed gap** is one whose cause new evidence shows fixed. It leaves the table and Coverage lists it. Its number is never given to another gap, and it gets the same ID back if it returns. A gap that only touches patterns this run did not map is not closed: leave it out of the table and say in Coverage that those patterns were not mapped.
+- **A closed gap** is one whose cause new evidence shows fixed. It moves from the gap table to Closed gaps, with its ID, cause and surface, and an in-place update keeps the closed rows already there. Its number is never given to another gap, and a gap that returns with the same cause and surface gets its ID back. A gap that only touches patterns this run did not map is not closed: leave it out of the table and say in Coverage that those patterns were not mapped.
 
 Example: a rerun finds a new Blocker and G2 drops to rank 3. The new gap is `G8` at rank 1, and G2 is still `G2`.
+
+## Asking about a gap
+
+Before raising a decision for a top fix, look for what was already asked, in this order, and stop at the first that applies.
+
+| Found for this product and gap | Do |
+|---|---|
+| An open task (`list_tasks`) whose description starts `Gap: <product slug>/<gap id>`, or one the team wrote for the same fix on the same surface | Name the task in the rollup. No decision |
+| A `pending` decision, or an `answered` one that is not a no, whatever its harvest | No new decision. A pending one goes in the Decisions block as Quiver holds it |
+| The newest decision is from this harvest, and it `failed`, or the gap has closed and come back since | Raise it again, with `:after-<that decision's id>` added to the key |
+| The newest decision is `done` or answered no, and from this harvest | No new decision: a no, or a yes already carried out, holds until there is a new harvest. Coverage says which |
+| None, or the newest is `done`, `failed` or answered no, and from an older harvest | Raise it |
+
+Find decisions with `list_decisions(limit: 200)`, then again with `status: "pending"` and `status: "answered"`, and match `action.params` on `product` and `gap_id`. When the fix has changed since the decision found, say so in Coverage.
+
+The key is `use-case-journeys:<product slug>:<harvest artifact id>:<gap id>`. A create that returns `created: false` raised nothing: treat the decision it returned by its `status`, as in the table.
 
 ## Worked example of a need line
 

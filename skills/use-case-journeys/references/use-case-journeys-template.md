@@ -5,8 +5,8 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 ## Title block
 
 - **Purpose:** tells a reader the product, the harvest and builds the maps came from, and the date.
-- **Length:** 20 to 50 words.
-- **Structure:** `# Use case journeys: <product>`, then one line: audience, harvest artifact link, patterns mapped (`all <n>`, or their numbers and names when only some), builds artifact link or `not built`, products weighed, coding agents covered, date, Quiver artifact link.
+- **Length:** 20 to 80 words.
+- **Structure:** `# Use case journeys: <product>`, then one line: audience, harvest artifact link, patterns mapped (each number and name, then `(all <n>)` or `(<k> of <n>)`), builds artifact link or `not built`, products weighed, coding agents covered, date, Quiver artifact link.
 - **Voice notes:** no tagline, no adjectives.
 
 ## 1. How to read a map
@@ -28,7 +28,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
   | Build | Pattern | Writeup |
   |---|---|---|
 
-  Live checks list their URL, date and what came back. Without builds, the second table is one line: `No builds: needs only a build could show are unverified.`
+  Live checks list their URL, date and what the tool returned, with nothing filled in that it did not return. Without builds, the second table is one line: `No builds: needs only a build could show are unverified.`
 - **Voice notes:** links, dates and short commit or version ids. No commentary.
 
 ## 3. What every pattern shares today
@@ -82,6 +82,13 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
   Rows are in rank order. The Gap cell starts with the gap's ID, `G<n>.`, which matches the rank only in a product's first report: later runs keep the ID and move the rank (`references/method.md`, Gap IDs).
 
+  When a gap has closed, the Closed gaps table follows, and an in-place update keeps its rows. Leave it out when none has:
+
+  | Closed gap | Surface | Closed on | Evidence |
+  |---|---|---|---|
+
+  Closed gap holds the ID and the cause, as the gap table had them.
+
   Then three subsections:
 
   - `### The first ten, as fixes`: a table `| Rank | Fix | Unblocks | Cost seen | Owner |`, up to ten rows. Fix starts with the gap's ID. A fix with an open task names the task.
@@ -93,7 +100,7 @@ The skeleton every run of this skill fills. Each section has four parts: **Purpo
 
 - **Purpose:** a reader judges what the maps rest on and what they could not check.
 - **Length:** 40 to 150 words.
-- **Structure:** patterns mapped; rows researched for starting points (sourced, likely, unsure); builds read, and the coding agent each used when the builds record it; live checks run and the tool; tracker searched or not; what was `unverified` and why; on a rerun, changed statuses, new gaps and closed gaps, by ID; builds made from another harvest; fixes already asked about, with the decision's status.
+- **Structure:** patterns mapped; rows researched for starting points (sourced, likely, unsure); builds read, and the coding agent each used when the builds record it; live checks run and the tool; tracker searched or not; what was `unverified` and why; on a rerun, changed statuses, new gaps and closed gaps, by ID; builds made from another harvest; fixes already asked about, with the decision's status and answer.
 - **Voice notes:** counts and plain limits. No apology.
 
 ## Open decisions

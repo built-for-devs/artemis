@@ -8,7 +8,7 @@ Rillway is an invented company that sells hosted webhook delivery. It follows th
 
 # Use case journeys: Rillway
 
-Audience: platform-engineers · Harvest: artifacts/uch-0003 · Patterns: all 3 · Builds: artifacts/ucb-0002 · Products: Rillway delivery, Rillway inbound, Rillway replay · Coding agents: Claude Code, Cursor, Codex · 2026-12-01 · Quiver: artifacts/ucj-0001
+Audience: platform-engineers · Harvest: artifacts/uch-0003 · Patterns: P1 Sending webhooks to customers from a SaaS product, P2 Receiving and verifying payment and billing events, P3 Replaying events after an outage (all 3) · Builds: artifacts/ucb-0002 · Products: Rillway delivery, Rillway inbound, Rillway replay · Coding agents: Claude Code, Cursor, Codex · 2026-12-01 · Quiver: artifacts/ucj-0001
 
 ## 1. How to read a map
 
@@ -151,7 +151,7 @@ What works today: the CLI with `--json` and `RILLWAY_TOKEN`, and copyable SDK ex
 - D5 | yes_no | use-case-journeys | Create a task to serve the docs as markdown with an llms.txt (docs, Rough, blocks all)? | recommend: yes | reason: blocks all 3 patterns; every coding agent fetch returns no text | score: 37/40 | evidence: https://docs.rillway.example/llms.txt | artifact: ucj-0001
 - D6 | yes_no | use-case-journeys | Create a task to publish the changelog as a feed (support, Rough, blocks all)? | recommend: yes | reason: blocks all 3 patterns | score: 37/40 | evidence: https://rillway.example/changelog | artifact: ucj-0001
 
-D1 as raised in Quiver carries the task a yes creates. Its `summary` shows the same title, description and priority:
+D1 as raised in Quiver. Its `summary` shows the same title, description and priority:
 
 ```json
 {
@@ -159,15 +159,17 @@ D1 as raised in Quiver carries the task a yes creates. Its `summary` shows the s
     "skill": "use-case-journeys",
     "params": {
       "mode": "task",
-      "artifact_id": "ucj-0001",
+      "product": "rillway",
+      "harvest_id": "uch-0003",
       "gap_id": "G1",
+      "artifact_id": "ucj-0001",
       "task": {
         "title": "Decide on a self-hosted or in-network option for inbound and replay",
-        "description": "Gap G1: no self-hosted or in-network option; pricing and docs offer hosted only. Blocks: Receiving and verifying payment and billing events; Replaying events after an outage. Evidence: harvest uch-0003 rows #9 and #13; https://rillway.example/pricing. Report: artifacts/ucj-0001",
+        "description": "Gap: rillway/G1\nNo self-hosted or in-network option; pricing and docs offer hosted only. Blocks: Receiving and verifying payment and billing events; Replaying events after an outage. Evidence: harvest uch-0003 rows #9 and #13; https://rillway.example/pricing",
         "priority": "high"
       }
     }
   },
-  "idempotency_key": "use-case-journeys:uch-0003:G1"
+  "idempotency_key": "use-case-journeys:rillway:uch-0003:G1"
 }
 ```
